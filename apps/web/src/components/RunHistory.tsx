@@ -9,6 +9,8 @@ import {
   type ModuleProgress,
   type ProgressRecord,
 } from '@ct/course-core';
+import { getAssessment, getCapstoneAssessment } from '../content/index.ts';
+import { correctAnswers, questionCount } from './ReviewedAttempt.tsx';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { formatLocalDate, formatLocalDateTime, formatLocalTimeZone } from '../format/date.ts';
@@ -23,6 +25,14 @@ const STATUS_KEY: Record<GradingStatus, MessageKey> = {
 /** Keep a run-history date or timestamp on one line when its text wraps. */
 function RunDate({ value }: { value: string }) {
   return <span className="run-date">{value}</span>;
+}
+
+function questionTotal(attempt: Attempt): number {
+  const parts =
+    getAssessment(attempt.assessmentId)?.parts ??
+    getCapstoneAssessment(attempt.assessmentId)?.parts ??
+    [];
+  return questionCount(parts);
 }
 
 function ArchivedAttempts({ attempts }: { attempts: readonly Attempt[] }) {
@@ -43,8 +53,8 @@ function ArchivedAttempts({ attempts }: { attempts: readonly Attempt[] }) {
             <span className="mono run-date">{formatLocalDateTime(attempt.at, lang)}</span>{' '}
             {t('assessment.attemptLine', {
               variant: attempt.variant,
-              score: attempt.score,
-              max: attempt.maxScore,
+              correct: correctAnswers(attempt, questionTotal(attempt)),
+              total: questionTotal(attempt),
             })}{' '}
             <span className={`tag ${attempt.passed ? 'tag-ok' : 'tag-warn'}`}>
               {t(STATUS_KEY[attempt.status])}

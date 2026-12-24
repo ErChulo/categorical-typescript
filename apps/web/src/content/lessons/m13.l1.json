@@ -12,26 +12,27 @@
   "instructionalContract": {
     "IC01": {
       "status": "present",
-      "evidence": "sections.0 presents a payment rule that the program must pass, store and return as a value"
+      "evidence": "sections.0 states a fictional pension rule in prose"
     },
     "IC02": {
       "status": "present",
-      "evidence": "pilot entry: no module or lesson prerequisite; sections.0 recalls M12.L2 as background"
+      "evidence": "prerequisites"
     },
     "IC03": {
       "status": "present",
-      "evidence": "sections.0 to sections.3"
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
     },
     "IC04": {
       "status": "present",
-      "evidence": "sections.1 and sections.2 define B^A, eval and the universal property; sections.2 gives the finite count"
+      "evidence": "sections.2 gives the definition"
     },
     "IC05": {
       "status": "present",
-      "evidence": "sections.0 to sections.3 explain function type, exponential, B^A, eval, curry(g), id_A, the map product, composition, cardinality and the TypeScript arrow syntax; the 0 and 1 counts come from M12"
+      "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.1.figure exponential-property"
     },
     "IC07": {
       "status": "present",
@@ -39,19 +40,19 @@
     },
     "IC08": {
       "status": "present",
-      "evidence": "sections.3 explains function type expressions, aliases and parameter names; example.steps[5], [6] and [8] explain the import, the ambient declaration and the directive"
+      "evidence": "sections and example.steps explain the syntax"
     },
     "IC09": {
       "status": "present",
-      "evidence": "example.steps and sections.2 and sections.3"
+      "evidence": "example.steps"
     },
     "IC10": {
       "status": "present",
-      "evidence": "example.steps[8] is the expected wrong-return error; practice M13.L1.P2 asks for it; sections.2 and sections.3 state the limits"
+      "evidence": "the files show an expected compiler error or a failing counterexample"
     },
     "IC11": {
       "status": "present",
-      "evidence": "sections.1 to sections.3 state that the compiler checks assignability, not uniqueness, totality or equality, and that any and non-total functions are outside the model"
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
     },
     "IC12": {
       "status": "present",
@@ -59,15 +60,15 @@
     },
     "IC13": {
       "status": "present",
-      "evidence": "practice M13.L1.P1 to M13.L1.P3"
+      "evidence": "practice"
     },
     "IC14": {
       "status": "present",
-      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 and sections.2 connect M12; sections.1 connects M13.L2; sections.3 adds M14"
+      "evidence": "sections.0 or sections.3 connects the other lessons"
     },
     "IC16": {
       "status": "present",
@@ -75,7 +76,9 @@
     }
   },
   "prerequisites": {
-    "modules": ["M12"],
+    "modules": [
+      "M12"
+    ],
     "lessons": []
   },
   "version": {
@@ -135,89 +138,381 @@
   "sections": [
     {
       "heading": {
-        "en": "A rule is a value",
-        "es": "Una regla es un valor"
+        "en": "A rule that changes with the plan",
+        "es": "Una regla que cambia con el plan"
       },
       "paragraphs": [
         {
-          "en": "Lesson 12.2 closed the two boundaries of a type: `never` has no values, and `Unit = undefined` has one. pension-lab now needs a different object. A `PaymentRule` maps a participant to a monthly amount. The rule is a value: the program passes it to a function, stores it in a record and returns it from another function. TypeScript gives that value a function type. Mathematics calls the type of all such functions an exponential object.",
-          "es": "La lección 12.2 cerró las dos fronteras de un tipo: `never` no tiene valores, y `Unit = undefined` tiene uno. pension-lab ahora necesita otro objeto. Una `PaymentRule` asigna a un participante un importe mensual. La regla es un valor: el programa la pasa a una función, la guarda en un registro y la devuelve desde otra función. TypeScript da a ese valor un tipo de función. Las matemáticas llaman al tipo de todas esas funciones un objeto exponencial."
+          "en": "The rule (fictional): \"In the basic plan, a participant of 65 or more gets 900 euros each month, and a younger participant gets 1200. In the fixed plan, each participant gets 1000.\"",
+          "es": "La regla (ficticia): «En el plan básico, un participante de 65 años o más recibe 900 euros cada mes, y uno más joven recibe 1200. En el plan fijo, cada participante recibe 1000.»"
         },
         {
-          "en": "Use `Set`, the category whose objects are sets and whose maps are total functions. For two sets `A` and `B`, the set of all functions from `A` to `B` is written `B^A` and read \"B raised to the A\". The notation is not a metaphor: when both sets are finite, the number of functions is `|B^A| = |B|^|A|`. A rule is one element of this set. The lesson states two assumptions: `strictNullChecks` is on, and `any` is outside the model, because it is assignable to every type except `never`.",
-          "es": "Usa `Set`, la categoría cuyos objetos son conjuntos y cuyos mapas son funciones totales. Para dos conjuntos `A` y `B`, el conjunto de todas las funciones de `A` a `B` se escribe `B^A` y se lee «B elevado a la A». La notación no es una metáfora: cuando ambos conjuntos son finitos, el número de funciones es `|B^A| = |B|^|A|`. Una regla es un elemento de este conjunto. La lección declara dos supuestos: `strictNullChecks` está activo, y `any` queda fuera del modelo, porque es asignable a cada tipo excepto `never`."
-        },
-        {
-          "en": "The engineering need comes first. A pension rule changes with the plan, and the program must choose one rule at run time without copying its arithmetic into every caller. A function value carries the rule, and a function type names what the caller must supply and what it receives. This lesson defines that type, counts its values and shows where the compiler stops.",
-          "es": "La necesidad de ingeniería viene primero. Una regla de pensión cambia con el plan, y el programa debe elegir una regla en ejecución sin copiar su aritmética en cada llamador. Un valor de función lleva la regla, y un tipo de función nombra lo que el llamador debe entregar y lo que recibe. Esta lección define ese tipo, cuenta sus valores y muestra dónde se detiene el compilador."
+          "en": "The program must apply the rule of the plan. More plans will come later.",
+          "es": "El programa debe aplicar la regla del plan. Más tarde llegarán otros planes."
         }
       ]
     },
     {
       "heading": {
-        "en": "The exponential and evaluation",
-        "es": "El exponencial y la evaluación"
+        "en": "Send the name of the rule",
+        "es": "Enviar el nombre de la regla"
       },
       "paragraphs": [
         {
-          "en": "Let `A` and `B` be objects. An exponential object `B^A` comes with an evaluation map `eval: B^A × A → B`. In `Set`, `B^A` is the set of all total functions from `A` to `B`, and `eval(f, a) = f(a)`. The product `B^A × A` is the product from lesson 10.1: a pair of a function and an argument. Evaluation applies the function to the argument. In TypeScript the pair becomes `RulePair = readonly [PaymentRule, Participant]`, and `evalRule` reads the two parts.",
-          "es": "Sean `A` y `B` objetos. Un objeto exponencial `B^A` viene con un mapa de evaluación `eval: B^A × A → B`. En `Set`, `B^A` es el conjunto de todas las funciones totales de `A` a `B`, y `eval(f, a) = f(a)`. El producto `B^A × A` es el producto de la lección 10.1: un par de una función y un argumento. La evaluación aplica la función al argumento. En TypeScript el par se convierte en `RulePair = readonly [PaymentRule, Participant]`, y `evalRule` lee las dos partes."
+          "en": "The simple function gets a name and has one branch for each rule: `payByName(name, participant)`.",
+          "es": "La función simple recibe un nombre y tiene una rama para cada regla: `payByName(name, participant)`."
         },
         {
-          "en": "The exponential is not only a set of functions. It satisfies a universal property. For every object `C` and every map `g: C × A → B`, there is exactly one map `curry(g): C → B^A` such that `eval ∘ (curry(g) × id_A) = g`. The diagram has two paths from `C × A` to `B`: the map `g`, and the composite of `curry(g) × id_A` with `eval`. The equation says the two paths are equal. In `Set`, `curry(g)(c)(a) = g(c, a)` for every `c` in `C` and every `a` in `A`; the map `id_A` is the identity on `A`, `∘` is composition from lesson 8.1, and `curry(g) × id_A` sends `(c, a)` to `(curry(g)(c), a)`.",
-          "es": "El exponencial no es solo un conjunto de funciones. Satisface una propiedad universal. Para cada objeto `C` y cada mapa `g: C × A → B`, existe exactamente un mapa `curry(g): C → B^A` tal que `eval ∘ (curry(g) × id_A) = g`. El diagrama tiene dos caminos de `C × A` a `B`: el mapa `g`, y la composición de `curry(g) × id_A` con `eval`. La ecuación dice que los dos caminos son iguales. En `Set`, `curry(g)(c)(a) = g(c, a)` para cada `c` de `C` y cada `a` de `A`; el mapa `id_A` es la identidad en `A`, `∘` es la composición de la lección 8.1, y `curry(g) × id_A` envía `(c, a)` a `(curry(g)(c), a)`."
-        },
-        {
-          "en": "Uniqueness follows from the equation. If two maps `h` and `h'` from `C` to `B^A` both satisfy it, then `h(c)(a) = g(c, a) = h'(c)(a)` for every `c` and every `a`. Two functions with the same result for every input are equal, so `h = h'`. This uses function extensionality. The property speaks about every object `C`, not about one test case. The map `curry` gets its name here; lesson 13.2 studies it. The lesson does not prove that every category has exponentials; `Set` has all of them, and TypeScript has function types.",
-          "es": "La unicidad se sigue de la ecuación. Si dos mapas `h` y `h'` de `C` a `B^A` la satisfacen, entonces `h(c)(a) = g(c, a) = h'(c)(a)` para cada `c` y cada `a`. Dos funciones con el mismo resultado para cada entrada son iguales, así que `h = h'`. Esto usa la extensionalidad de funciones. La propiedad habla de cada objeto `C`, no de un caso de prueba. El mapa `curry` recibe aquí su nombre; la lección 13.2 lo estudia. La lección no demuestra que cada categoría tenga exponenciales; `Set` los tiene todos, y TypeScript tiene tipos de función."
+          "en": "Each new plan changes this function. A name with a spelling error compiles, and the function then uses the last branch. The name is not the rule. It only points to a rule in a different place.",
+          "es": "Cada plan nuevo cambia esta función. Un nombre con una errata compila, y la función usa entonces la última rama. El nombre no es la regla. Solo apunta a una regla en otro lugar."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "You keep the functions themselves in a record: `rules = { age: ageRule, fixed: fixedRule }`. Then you write `rules.aeg`, with a spelling error. What occurs?",
+          "es": "Guardas las propias funciones en un registro: `rules = { age: ageRule, fixed: fixedRule }`. Después escribes `rules.aeg`, con una errata. ¿Qué ocurre?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The compiler shows an error.",
+              "es": "El compilador muestra un error."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The record has no field with this name. The same mistake in a text was invisible.",
+              "es": "El registro no tiene ningún campo con ese nombre. El mismo error en un texto era invisible."
+            }
+          },
+          {
+            "text": {
+              "en": "The program uses the last rule.",
+              "es": "El programa usa la última regla."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "That occurs with a text and a last branch. A record has no last branch.",
+              "es": "Eso ocurre con un texto y una última rama. Un registro no tiene última rama."
+            }
+          },
+          {
+            "text": {
+              "en": "The program uses `age`.",
+              "es": "El programa usa `age`."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The program does not guess the correct name.",
+              "es": "El programa no adivina el nombre correcto."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
-        "en": "Counting the functions",
-        "es": "Contar las funciones"
+        "en": "The type of all the functions",
+        "es": "El tipo de todas las funciones"
       },
       "paragraphs": [
         {
-          "en": "The finite rule counts the exponential without listing its elements. `|B^A| = |B|^|A|`: each of the `|A|` inputs chooses one of the `|B|` outputs, and the choices are independent. Example: `Bool → Bool` has `2^2 = 4` functions. They are the identity, negation, the constant `true` function and the constant `false` function. A function on `Bool` is fixed by its two results, and the test checks that the four results are distinct.",
-          "es": "La regla finita cuenta el exponencial sin enumerar sus elementos. `|B^A| = |B|^|A|`: cada una de las `|A|` entradas elige una de las `|B|` salidas, y las elecciones son independientes. Ejemplo: `Bool → Bool` tiene `2^2 = 4` funciones. Son la identidad, la negación, la función constante `true` y la función constante `false`. Una función sobre `Bool` queda fijada por sus dos resultados, y la prueba comprueba que los cuatro resultados son distintos."
+          "en": "Send the rule itself. A function is a value: you can pass it, keep it in a record, and return it. `PaymentRule` is the type of each function from a `Participant` to a number.",
+          "es": "Envía la propia regla. Una función es un valor: puedes pasarla, guardarla en un registro y devolverla. `PaymentRule` es el tipo de cada función de un `Participant` a un número."
         },
         {
-          "en": "Lesson 12.1 counted the boundary cases. They agree with the exponent rule. `|A → Unit| = 1^|A| = 1`: the constant function, or the empty function when `A` is `Never`. `|Never → A| = |A|^0 = 1`: the empty function, because there is no input to map. `|Unit → A| = |A|^1 = |A|`: one constant function for each value of `A`, not one function in total. `|A → Never| = 0^|A|`: it is `0` when `A` has a value, because a total function must return a value of the empty set, and it is `1` when `A` is `Never`, because the empty function is the only map. The case `0^0 = 1` is this last case.",
-          "es": "La lección 12.1 contó los casos frontera. Coinciden con la regla del exponente. `|A → Unit| = 1^|A| = 1`: la función constante, o la función vacía cuando `A` es `Never`. `|Never → A| = |A|^0 = 1`: la función vacía, porque no hay entrada que mapear. `|Unit → A| = |A|^1 = |A|`: una función constante por cada valor de `A`, no una sola función en total. `|A → Never| = 0^|A|`: es `0` cuando `A` tiene un valor, porque una función total debe devolver un valor del conjunto vacío, y es `1` cuando `A` es `Never`, porque la función vacía es el único mapa. El caso `0^0 = 1` es este último."
+          "en": "There is one thing to do with a rule: apply it. `evalRule` is the arrow `eval`. Its input is a pair, a rule and a participant.",
+          "es": "Con una regla hay una cosa que hacer: aplicarla. `evalRule` es la flecha `eval`. Su entrada es un par, una regla y un participante."
         },
         {
-          "en": "A type with three values and a type with two values give `2^3 = 8` functions. A union of two plan names and a Boolean result give `2^2 = 4` rules. The count is a statement about total functions. A JavaScript function that throws, loops or returns `undefined` outside its declared type is not one of these functions. The lesson keeps the mathematical count and the TypeScript representation apart.",
-          "es": "Un tipo con tres valores y un tipo con dos valores dan `2^3 = 8` funciones. Una unión de dos nombres de plan y un resultado booleano dan `2^2 = 4` reglas. El conteo es una afirmación sobre funciones totales. Una función de JavaScript que lanza un error, entra en un bucle o devuelve `undefined` fuera de su tipo declarado no es una de estas funciones. La lección mantiene separados el conteo matemático y la representación en TypeScript."
+          "en": "Why is it a power? Each input selects one output, and the selections are independent. So multiply `|B|` by itself, one time for each input. The table shows small cases.",
+          "es": "¿Por qué es una potencia? Cada entrada elige una salida, y las elecciones son independientes. Así que multiplica `|B|` por sí mismo, una vez para cada entrada. La tabla muestra casos pequeños."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Exponential object",
+            "es": "Objeto exponencial"
+          },
+          "formula": "B^A",
+          "meaning": {
+            "en": "The type of all the total functions from `A` to `B`, with the arrow `eval : B^A × A → B`, where `eval(f, a) = f(a)`.",
+            "es": "El tipo de todas las funciones totales de `A` a `B`, con la flecha `eval : B^A × A → B`, donde `eval(f, a) = f(a)`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Universal property",
+            "es": "Propiedad universal"
+          },
+          "formula": "eval ∘ (curry(g) × id_A) = g",
+          "meaning": {
+            "en": "For each `g : C × A → B`, exactly one function `curry(g) : C → B^A` obeys the equation. For values: `curry(g)(c)(a) = g(c, a)`.",
+            "es": "Para cada `g : C × A → B`, exactamente una función `curry(g) : C → B^A` cumple la ecuación. Con valores: `curry(g)(c)(a) = g(c, a)`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Number of functions",
+            "es": "Número de funciones"
+          },
+          "formula": "|B^A| = |B|^|A|",
+          "meaning": {
+            "en": "For finite types, count the functions with a power.",
+            "es": "Con tipos finitos, cuenta las funciones con una potencia."
+          }
+        }
+      ],
+      "table": {
+        "caption": {
+          "en": "Count the functions",
+          "es": "Contar las funciones"
+        },
+        "columns": [
+          {
+            "en": "Functions",
+            "es": "Funciones"
+          },
+          {
+            "en": "Power",
+            "es": "Potencia"
+          },
+          {
+            "en": "What they are",
+            "es": "Cuáles son"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "`Bool → Bool`",
+              "es": "`Bool → Bool`"
+            },
+            {
+              "en": "`2^2 = 4`",
+              "es": "`2^2 = 4`"
+            },
+            {
+              "en": "the identity, the negation, always `true`, always `false`",
+              "es": "la identidad, la negación, siempre `true`, siempre `false`"
+            }
+          ],
+          [
+            {
+              "en": "3 inputs, 2 outputs",
+              "es": "3 entradas, 2 salidas"
+            },
+            {
+              "en": "`2^3 = 8`",
+              "es": "`2^3 = 8`"
+            },
+            {
+              "en": "two choices, three times",
+              "es": "dos elecciones, tres veces"
+            }
+          ],
+          [
+            {
+              "en": "`A → 1`",
+              "es": "`A → 1`"
+            },
+            {
+              "en": "`1^|A| = 1`",
+              "es": "`1^|A| = 1`"
+            },
+            {
+              "en": "the constant function of lesson 12.1",
+              "es": "la función constante de la lección 12.1"
+            }
+          ],
+          [
+            {
+              "en": "`0 → A`",
+              "es": "`0 → A`"
+            },
+            {
+              "en": "`|A|^0 = 1`",
+              "es": "`|A|^0 = 1`"
+            },
+            {
+              "en": "the empty function of lesson 12.1",
+              "es": "la función vacía de la lección 12.1"
+            }
+          ],
+          [
+            {
+              "en": "`1 → A`",
+              "es": "`1 → A`"
+            },
+            {
+              "en": "`|A|^1 = |A|`",
+              "es": "`|A|^1 = |A|`"
+            },
+            {
+              "en": "one function for each value of `A`",
+              "es": "una función para cada valor de `A`"
+            }
+          ]
+        ]
+      },
+      "figure": {
+        "caption": {
+          "en": "Path 1 first makes a rule from `c`, and then applies the rule to `a`. Path 2 gives both values to `g` at once. The result is the same.",
+          "es": "El camino 1 primero forma una regla con `c` y después aplica la regla a `a`. El camino 2 da los dos valores a `g` a la vez. El resultado es el mismo."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "exponential-property",
+          "title": "The universal property of the exponential",
+          "objects": [
+            {
+              "id": "ca",
+              "label": "C × A"
+            },
+            {
+              "id": "ea",
+              "label": "B^A × A"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "c",
+              "label": "curry(g) × id_A",
+              "from": "ca",
+              "to": "ea"
+            },
+            {
+              "id": "e",
+              "label": "eval",
+              "from": "ea",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "g",
+              "from": "ca",
+              "to": "b"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "eval ∘ (curry(g) × id_A) = g",
+              "left": [
+                "c",
+                "e"
+              ],
+              "right": [
+                "g"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "ca",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "ea",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "Let `g(c, a) = c + a`. What is `curry(g)(10)`?",
+            "es": "Sea `g(c, a) = c + a`. ¿Qué es `curry(g)(10)`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The number 10.",
+                "es": "El número 10."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`curry(g)` gives an element of `B^A`, and that is a function.",
+                "es": "`curry(g)` da un elemento de `B^A`, y eso es una función."
+              }
+            },
+            {
+              "text": {
+                "en": "A function that adds 10.",
+                "es": "Una función que suma 10."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "It still waits for `a`. `eval` supplies `a` later.",
+                "es": "Todavía espera `a`. `eval` da `a` después."
+              }
+            },
+            {
+              "text": {
+                "en": "An error, because `a` is missing.",
+                "es": "Un error, porque falta `a`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A missing `a` is the purpose of `curry`: the result is a rule that waits for it.",
+                "es": "Que falte `a` es el propósito de `curry`: el resultado es una regla que lo espera."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
-        "en": "Function types in TypeScript",
-        "es": "Tipos de función en TypeScript"
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
       },
       "paragraphs": [
         {
-          "en": "A function type expression describes the parameter and return types of a function value. `type PaymentRule = (participant: Participant) => number` names the type of every function that accepts a `Participant` and returns a `number`. Parameter names are documentation only: `(person: Participant) => number` is the same type. A type alias gives the type a name, so the lesson can say `PaymentRule` instead of repeating the expression.",
-          "es": "Una expresión de tipo de función describe los tipos de parámetro y de retorno de un valor de función. `type PaymentRule = (participant: Participant) => number` nombra el tipo de cada función que acepta un `Participant` y devuelve un `number`. Los nombres de parámetro son solo documentación: `(person: Participant) => number` es el mismo tipo. Un alias de tipo da un nombre al tipo, así la lección puede decir `PaymentRule` en lugar de repetir la expresión."
+          "en": "The compiler rejects a rule that returns the plan and not a number. It accepts `(threshold: number) => PaymentRule`, a function that returns a rule. That is the shape `C → B^A`.",
+          "es": "El compilador rechaza una regla que devuelve el plan y no un número. Acepta `(threshold: number) => PaymentRule`, una función que devuelve una regla. Esa es la forma `C → B^A`."
         },
         {
-          "en": "A function type is an object type. A value of that type can be assigned to a variable, passed as an argument and returned from a function. `const matching: PaymentRule = ageRule` compiles because `ageRule` accepts a `Participant` and returns a `number`. A function type can also be a return type: `(threshold: number) => PaymentRule` is the type of a function that returns a rule. That shape is the codomain `B^A` in the universal property, written as a type.",
-          "es": "Un tipo de función es un tipo de objeto. Un valor de ese tipo se puede asignar a una variable, pasar como argumento y devolver desde una función. `const matching: PaymentRule = ageRule` compila porque `ageRule` acepta un `Participant` y devuelve un `number`. Un tipo de función también puede ser un tipo de retorno: `(threshold: number) => PaymentRule` es el tipo de una función que devuelve una regla. Esa forma es el codominio `B^A` de la propiedad universal, escrito como tipo."
+          "en": "The tests apply three rules, and they find four different functions from `Bool` to `Bool`. One test shows the name with a spelling error.",
+          "es": "Las pruebas aplican tres reglas, y encuentran cuatro funciones distintas de `Bool` a `Bool`. Una prueba muestra el nombre con una errata."
         },
         {
-          "en": "The compiler checks assignability. A function is assignable to `PaymentRule` when it accepts every `Participant` and its return type is assignable to `number`. A function that returns `participant.plan` returns `'basic' | 'plus'`, so the compiler reports TS2322. It does not prove that a function is total, pure or equal to another function on every input. `strictNullChecks` and the exclusion of `any` keep the counting model honest. The six tests are evidence for their inputs; the universal property is proved from the definitions. M14 states universal properties and isomorphisms in general; this lesson uses one universal property.",
-          "es": "El compilador comprueba la asignabilidad. Una función es asignable a `PaymentRule` cuando acepta cada `Participant` y su tipo de retorno es asignable a `number`. Una función que devuelve `participant.plan` devuelve `'basic' | 'plus'`, así que el compilador informa TS2322. No demuestra que una función sea total, pura o igual a otra en cada entrada. `strictNullChecks` y la exclusión de `any` mantienen honesto el modelo de conteo. Las seis pruebas son evidencia para sus entradas; la propiedad universal se demuestra a partir de las definiciones. La lección 14 enuncia las propiedades universales y los isomorfismos en general; esta lección usa una propiedad universal."
+          "en": "Why exactly one `curry(g)`? Let `h` and `k` obey the equation. Then `h(c)(a) = g(c, a) = k(c)(a)` for each `c` and each `a`. Two functions with the same result for each input are equal, so `h = k`.",
+          "es": "¿Por qué exactamente un `curry(g)`? Supón que `h` y `k` cumplen la ecuación. Entonces `h(c)(a) = g(c, a) = k(c)(a)` para cada `c` y cada `a`. Dos funciones con el mismo resultado para cada entrada son iguales, así que `h = k`."
+        },
+        {
+          "en": "The count is for total functions only. The compiler does not check that a function always returns, or that two functions are equal.",
+          "es": "El conteo es solo para funciones totales. El compilador no comprueba que una función siempre retorne, ni que dos funciones sean iguales."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof",
+        "limits"
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Open pension-lab from lesson 12.2. Add src/exponentials.ts, add an import and a compile-only block to src/type-checks.ts, and add test/exponentials.test.js. Check the types, compile, then run six tests. The pension values are fictional.",
-      "es": "Abre pension-lab de la lección 12.2. Agrega src/exponentials.ts, añade una importación y un bloque de solo compilación a src/type-checks.ts, y agrega test/exponentials.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los valores de pensión son ficticios."
+      "en": "Continue in pension-lab. Compare the name of a rule with the rule itself.",
+      "es": "Continúa en pension-lab. Compara el nombre de una regla con la propia regla."
     },
     "steps": [
       {
@@ -225,125 +520,44 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 12.2.",
-          "es": "Entra en el proyecto de la lección 12.2."
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
         }
       },
       {
-        "text": "export type Participant = {\n  readonly id: string;\n  readonly age: number;\n  readonly plan: 'basic' | 'plus';\n};\n\nexport type PaymentRule = (participant: Participant) => number;\n\nexport const ageRule: PaymentRule = (participant) =>\n  participant.age >= 65 ? 900 : 1200;",
+        "text": "// src/exponentials-simple.ts\nimport type { Participant } from './exponentials.js';\n\nexport function payByName(name: string, participant: Participant): number {\n  if (name === 'age') return participant.age >= 65 ? 900 : 1200;\n  return 1000;\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of src/exponentials.ts. PaymentRule is a function type; ageRule is one value of that type.",
-          "es": "Guarda esto como el inicio de src/exponentials.ts. PaymentRule es un tipo de función; ageRule es un valor de ese tipo."
+          "en": "Each new rule needs a new branch here.",
+          "es": "Cada regla nueva necesita una rama nueva aquí."
         }
       },
       {
-        "text": "\n\nexport function applyRule(rule: PaymentRule, participant: Participant): number {\n  return rule(participant);\n}\n\nexport type RulePair = readonly [PaymentRule, Participant];\n\nexport function evalRule(pair: RulePair): number {\n  const [rule, participant] = pair;\n  return rule(participant);\n}",
+        "text": "// src/exponentials.ts\nexport type Participant = {\n  readonly id: string;\n  readonly age: number;\n  readonly plan: 'basic' | 'fixed';\n};\n\nexport type PaymentRule = (participant: Participant) => number;\n\nexport const thresholdRule =\n  (threshold: number): PaymentRule =>\n  (participant) =>\n    participant.age >= threshold ? 900 : 1200;\n\nexport const ageRule: PaymentRule = thresholdRule(65);\n\nexport function constantRule(amount: number): PaymentRule {\n  return () => amount;\n}\n\nexport type RulePair = readonly [PaymentRule, Participant];\n\nexport function evalRule([rule, participant]: RulePair): number {\n  return rule(participant);\n}\n\nexport type BoolFunction = (value: boolean) => boolean;\n\nexport const boolFunctions: readonly BoolFunction[] = [\n  (value) => value,\n  (value) => !value,\n  () => true,\n  () => false,\n];\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this part. applyRule takes the two arguments; evalRule is the evaluation map on a pair.",
-          "es": "Agrega esta parte. applyRule toma los dos argumentos; evalRule es el mapa de evaluación sobre un par."
+          "en": "A new plan is a new value of the type `PaymentRule`. `evalRule` does not change.",
+          "es": "Un plan nuevo es un valor nuevo del tipo `PaymentRule`. `evalRule` no cambia."
         }
       },
       {
-        "text": "\n\nexport function constantRule(amount: number): PaymentRule {\n  return () => amount;\n}\n\nexport function emptyRule(_value: never): PaymentRule {\n  throw new Error('unreachable');\n}",
+        "text": "// src/exponentials-checks.ts\nimport { thresholdRule, type PaymentRule } from './exponentials.js';\n\n// A function that returns a rule has the shape C → B^A.\nexport const returning: (threshold: number) => PaymentRule = thresholdRule;\n\n// @ts-expect-error the plan is a text, not a number.\nexport const wrongReturn: PaymentRule = (participant) => participant.plan;\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this part. constantRule returns the same amount for every participant; emptyRule has no valid input.",
-          "es": "Agrega esta parte. constantRule devuelve el mismo importe para cada participante; emptyRule no tiene entrada válida."
+          "en": "The compiler checks the input and the output of a rule.",
+          "es": "El compilador comprueba la entrada y la salida de una regla."
         }
       },
       {
-        "text": "\n\nexport type BoolFunction = (value: boolean) => boolean;\n\nexport const boolFunctions: readonly BoolFunction[] = [\n  (value) => value,\n  (value) => !value,\n  () => true,\n  () => false,\n];\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The array holds the four functions from Bool to Bool.",
-          "es": "Agrega esta última parte. El arreglo contiene las cuatro funciones de Bool a Bool."
-        }
-      },
-      {
-        "text": "import {\n  ageRule,\n  evalRule,\n  type Participant,\n  type PaymentRule,\n  type RulePair,\n} from './exponentials.js';\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Add this import at the top of src/type-checks.ts, above the existing ./units.js import. The file is checked but not run.",
-          "es": "Añade esta importación al inicio de src/type-checks.ts, antes de la importación existente de ./units.js. El archivo se comprueba, pero no se ejecuta."
-        }
-      },
-      {
-        "text": "\ndeclare const participant: Participant;\n\nconst matching: PaymentRule = ageRule;\nconst pair: RulePair = [ageRule, participant];\nconst evaluated: number = evalRule(pair);",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The ambient declaration supplies one participant for the checks; the three values compile.",
-          "es": "Agrega esta parte. La declaración ambiental aporta un participante para las comprobaciones; los tres valores compilan."
-        }
-      },
-      {
-        "text": "\n\nconst thresholdRule =\n  (threshold: number) =>\n  (person: Participant): number =>\n    person.age >= threshold ? 900 : 1200;\n\nconst returningRule: (threshold: number) => PaymentRule = thresholdRule;",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. A function that returns a function is assignable to a function type whose return type is PaymentRule.",
-          "es": "Agrega esta parte. Una función que devuelve una función es asignable a un tipo de función cuyo tipo de retorno es PaymentRule."
-        }
-      },
-      {
-        "text": "\n\n// @ts-expect-error the return type is string, not number.\nconst wrongReturn: PaymentRule = (person) => person.plan;\n\nexport const functionChecks = [\n  matching,\n  pair,\n  evaluated,\n  returningRule,\n  wrongReturn,\n];\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The directive marks one expected error; the export uses every value.",
-          "es": "Agrega esta última parte. La directiva marca un error esperado; la exportación usa cada valor."
-        }
-      },
-      {
-        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  ageRule,\n  applyRule,\n  boolFunctions,\n  constantRule,\n  emptyRule,\n  evalRule,\n} from '../dist/exponentials.js';\n\nconst monthly = { id: 'p-001', age: 64, plan: 'basic' };",
+        "text": "// test/exponentials.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  ageRule, boolFunctions, constantRule, evalRule, thresholdRule,\n} from '../dist/exponentials.js';\nimport { payByName } from '../dist/exponentials-simple.js';\n\nconst ana = { id: 'P1', age: 66, plan: 'basic' };\nconst leo = { id: 'P2', age: 40, plan: 'basic' };\n\ntest('a name with a spelling error selects a different rule', () => {\n  assert.equal(payByName('age', ana), 900);\n  assert.equal(payByName('aeg', ana), 1000);\n});\n\ntest('evalRule applies a rule to a participant', () => {\n  assert.equal(evalRule([ageRule, ana]), 900);\n  assert.equal(evalRule([ageRule, leo]), 1200);\n});\n\ntest('a constant rule ignores the participant', () => {\n  assert.equal(evalRule([constantRule(1000), ana]), 1000);\n  assert.equal(evalRule([constantRule(1000), leo]), 1000);\n});\n\ntest('a function can return a rule', () => {\n  assert.equal(evalRule([thresholdRule(30), leo]), 900);\n});\n\ntest('Bool to Bool has four different functions', () => {\n  const results = boolFunctions.map((f) => `${f(false)} ${f(true)}`);\n  assert.equal(new Set(results).size, 4);\n});\n",
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of test/exponentials.test.js. The test imports the emitted file.",
-          "es": "Guarda esto como el inicio de test/exponentials.test.js. La prueba importa el archivo emitido."
-        }
-      },
-      {
-        "text": "\n\ntest('applyRule evaluates a rule on a participant', () => {\n  assert.equal(applyRule(ageRule, monthly), 1200);\n});\n\ntest('evalRule evaluates the pair of a rule and a participant', () => {\n  assert.equal(evalRule([ageRule, { id: 'p-002', age: 70, plan: 'plus' }]), 900);\n});",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the two evaluation tests. The second uses the pair form.",
-          "es": "Agrega las dos pruebas de evaluación. La segunda usa la forma de par."
-        }
-      },
-      {
-        "text": "\n\ntest('constantRule returns the same value for every participant', () => {\n  const rule = constantRule(500);\n  assert.equal(rule(monthly), 500);\n  assert.equal(rule({ id: 'p-003', age: 70, plan: 'plus' }), 500);\n});\n\ntest('emptyRule throws when it is forced to run', () => {\n  assert.throws(() => emptyRule(), /unreachable/);\n});",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the constant and empty-function tests. A valid never input cannot be built, so the test forces the body.",
-          "es": "Agrega las pruebas de la función constante y de la función vacía. No se puede construir una entrada válida de tipo never, así que la prueba fuerza el cuerpo."
-        }
-      },
-      {
-        "text": "\n\ntest('Bool to Bool has four distinct functions', () => {\n  const results = boolFunctions.map((rule) => `${rule(true)}|${rule(false)}`);\n  assert.equal(new Set(results).size, 4);\n});\n\ntest('the pension rule is exact at the age boundary', () => {\n  assert.equal(ageRule({ id: 'p-004', age: 65, plan: 'basic' }), 900);\n  assert.equal(ageRule({ id: 'p-005', age: 64, plan: 'plus' }), 1200);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the last two tests. Four distinct results on the two Boolean inputs mean four distinct functions.",
-          "es": "Agrega las dos últimas pruebas. Cuatro resultados distintos en las dos entradas booleanas significan cuatro funciones distintas."
-        }
-      },
-      {
-        "text": "npx tsc --noEmit",
-        "language": "bash",
-        "kind": "command",
-        "comment": {
-          "en": "Checks the two TypeScript files and writes nothing. The // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los dos archivos de TypeScript y no escribe nada. La línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "The last test counts the four functions by their results.",
+          "es": "La última prueba cuenta las cuatro funciones por sus resultados."
         }
       },
       {
@@ -351,8 +565,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes dist/exponentials.js and dist/type-checks.js. A clean run prints nothing and exits with code 0.",
-          "es": "Escribe dist/exponentials.js y dist/type-checks.js. Una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
         }
       },
       {
@@ -360,37 +574,12 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reports six passing tests and exits with code 0.",
-          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
         }
       }
     ],
-    "notes": [
-      {
-        "en": "The four code steps from Participant to boolFunctions make src/exponentials.ts. The import step and the three compile-check steps extend src/type-checks.ts. The four test steps make test/exponentials.test.js. Keep each file in order.",
-        "es": "Los cuatro pasos de código desde Participant hasta boolFunctions forman src/exponentials.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. Los cuatro pasos de prueba forman test/exponentials.test.js. Mantén cada archivo en orden."
-      },
-      {
-        "en": "The // @ts-expect-error line is an expected compile failure: the function returns 'basic' | 'plus' and PaymentRule returns number. tsc fails if the error disappears. Without the directive, the diagnostic is TS2322: Type 'string' is not assignable to type 'number'.",
-        "es": "La línea // @ts-expect-error es un fallo de compilación esperado: la función devuelve 'basic' | 'plus' y PaymentRule devuelve number. tsc falla si el error desaparece. Sin la directiva, el diagnóstico es TS2322: Type 'string' is not assignable to type 'number'."
-      },
-      {
-        "en": "The test imports dist/exponentials.js. Run npx tsc after each change to src/exponentials.ts, or the test checks an old build. Six tests are evidence for their inputs, not a proof of the universal property.",
-        "es": "La prueba importa dist/exponentials.js. Ejecuta npx tsc después de cada cambio en src/exponentials.ts, o la prueba comprueba una compilación antigua. Seis pruebas son evidencia para sus entradas, no una prueba de la propiedad universal."
-      },
-      {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Six tests pass. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Seis pruebas pasan. La página del navegador no tiene compilador de TypeScript (OI-035)."
-      },
-      {
-        "en": "The pension values are fictional. The rule uses whole euros: 900 at age 65 or more, and 1200 below 65. The tests call emptyRule() only to force its body; a valid never input cannot be built.",
-        "es": "Los valores de pensión son ficticios. La regla usa euros enteros: 900 a los 65 años o más, y 1200 por debajo de 65. Las pruebas llaman a emptyRule() solo para forzar su cuerpo; no se puede construir una entrada válida de tipo never."
-      },
-      {
-        "en": "The line `declare const participant: Participant;` is an ambient declaration: it tells the compiler that one participant exists for this check, and it emits no JavaScript. The directive `// @ts-expect-error` makes tsc fail if the next line stops being an error.",
-        "es": "La línea `declare const participant: Participant;` es una declaración ambiental: dice al compilador que existe un participante para esta comprobación, y no emite JavaScript. La directiva `// @ts-expect-error` hace que tsc falle si la línea siguiente deja de ser un error."
-      }
-    ]
+    "notes": []
   },
   "practice": [
     {

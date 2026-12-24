@@ -212,10 +212,9 @@ test('the offline single file matches the hosted build layout across routes, siz
       for (const route of ROUTES) {
         await page.goto(buildUrl(build, lang, route));
         await settle(page);
-        const expectedTheme = route.startsWith('/preview/') ? 'light' : theme;
         await expect(page.locator('html'), `${build} ${route} theme`).toHaveAttribute(
           'data-theme',
-          expectedTheme,
+          theme,
         );
         await expect(page.locator('html'), `${build} ${route} lang`).toHaveAttribute('lang', lang);
         layouts[build].set(route, await readLayout(page));

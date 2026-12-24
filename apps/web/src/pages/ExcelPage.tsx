@@ -43,9 +43,10 @@ export function ExcelPage() {
                   </h3>
                   <p className="meta">
                     {t('excel.items', { count: module.practiceTarget })} ·{' '}
+                    {t('curriculum.prerequisites')}:{' '}
                     {module.prerequisites.length === 0
-                      ? t('curriculum.none')
-                      : `${t('curriculum.prerequisites')}: ${module.prerequisites.join(', ')}`}
+                      ? t('curriculum.none').toLowerCase()
+                      : module.prerequisites.join(', ')}
                   </p>
                 </div>
                 <div className="module-actions">

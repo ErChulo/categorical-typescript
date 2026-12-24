@@ -4,17 +4,111 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ## [Unreleased]
 
+### Added
+
+- The browser tab names each page. A wrong address gets a heading in words in place of "404".
+- A failed assessment groups the wrong answers by lesson and links each lesson. After a reload, the
+  page still names the parts and the lessons.
+- The theme can follow the device ("System" in Settings), and a new learner starts with it. The
+  progress file is now version 8; versions 1 to 7 still load (ADR 0028).
+- A completed lesson ends with "You can now" and its objectives. Its arrow joins the path of the
+  module, and the page names the composite.
+- Module 07 has three pension charts: a line of service, the vesting percentage for each year, and
+  six months of salary and contribution. You move a point and read the result. Each chart has one
+  question. All data is fictional.
+- Module 39 has two charts of time. You select how many questions are open at the same time, and
+  read when the last answer comes.
+- Each lesson of modules 1 to 43 has
+  a figure and a question that you answer before you read on. No answer is stored.
+- Select a path in a figure and a dot moves along its arrows. Each value appears when the dot
+  arrives. `Next` and `Play` in the composition panel do the same. With reduced motion, you see
+  the result immediately.
+- Amounts of money have their own colour in the charts and in the new figures.
+
 ### Changed
 
+- Lesson 8.1 and its composition panel use one fictional pension rule: 12 monthly amounts, then a
+  yearly supplement. The formulas and the laws have their own form.
+- The home page gives the course name and its subtitle. Before your first lesson, it shows the idea of
+  the course in one square with one question.
+- Each prerequisite has its title and a link. "Excel Casting" is after "Sources" in the menu, and the
+  curriculum links to it.
+- The note about the review of an assessment is one line below its title.
+- Numbers in the lessons have one format.
+- The lesson figures are larger on a wide page. On a phone their text is 12px or more.
+- The composition panel asks for the prediction first, and `Next` is the main button. The two paths
+  have different lines from the start.
+- The home page shows the capstones in one closed row. The row opens when you can start a capstone.
+- Pages without a lesson have a maximum width of 60rem.
+- A submit with a blank field sends nothing and uses no attempt. The page lists each blank field.
+  A complete submit asks one question before it uses an attempt.
+- The browser keeps your unsent assessment answers.
+- The self-check criteria appear after an attempt, with your own text. A result says how many of
+  the 10 answers are correct.
+- When no attempts are left, the assessment page offers the chapter reset and its scope.
+- You can mark a lesson as not complete before the module is passed. You can bring back an exercise
+  answer that you cleared, and the editors have undo.
+- The exercise of lesson 4.2 has two short parts. It no longer checks the text of a file as a
+  command.
+- A lesson that names another lesson or module links to it. The first use of an earlier term links
+  to its glossary entry.
+- The glossary has a filter and alphabetical order, and four more terms: semigroup, applicative,
+  comonad and lens.
+- Commands and file names in lessons 1.1 to 4.2 have the code form.
+- "Curriculum" stays marked in a chapter, an assessment and a capstone. When all lessons are done,
+  "Open the assessment" is the main button.
+- Internal ids are in one closed record at the end of the assessment page.
+- On a phone, a line under the header says which section you read, for example "Section 3 of 7",
+  and opens the list of sections.
+- On a phone, each row of a table in a capstone brief is one block, so no name breaks. The code of
+  the composition lab wraps. Controls are 44 px tall on a touch screen.
+- Capstone briefs, the glossary and the notes have the line length of the lessons. A capstone and an
+  assessment no longer jump while they load.
+- The edge of a secondary button has more contrast. The slider and the resizer of the composition
+  lab have larger targets.
+- The lesson preview uses your theme and links to the module.
+- A definition or a law has its own block with a name, a formula and one sentence. A rule with
+  cases is a table. Each check says in the data if it is the compiler, the tests, the proof or a
+  limit.
+- A figure with two equations shows the paths of each one. A counterexample shows its two paths and
+  its two values. Figures say the unit of their numbers.
+- The composition lab uses the signs of the figures, has a field for your prediction, and has one
+  menu for the panel size.
+- In a worked example, the explanation is above each file, and the caption says where to save it.
+- The sources of a lesson are one closed row after it. The Sources page has a filter, and it marks
+  the record that you open from a lesson.
+- The curriculum opens only the phase of your next module. Each module says when its assessment
+  opens and which earlier modules it uses.
+- The rail also lists the exercise and the composition lab.
+- Lessons 9.1 to 14.2 have the form of the newer lessons: one fictional rule, a simple solution,
+  its limit, the concept, and what each check shows. Their files are complete, and a test compiles
+  and runs them. Internal codes are no longer in the lesson text.
+- The worked example names each file and its part, and a code line does not wrap.
+- After an attempt, the page goes to the result. The result lists the questions to read again with
+  your answers. The form no longer asks for a number of hints.
+- A capstone brief starts with its situation. The rail lists the sections of the open lesson.
+- Formulas look different from code. The composition visual has a fourth step for `h`.
 - 65 lessons no longer start with the same sentence and the same two headings. Each one opens with
   its own situation or question. The rules, the code and the answers are the same.
 - The interface text speaks to the learner with more natural sentences.
 - The assessment page shows the questions first, and links to the next module after a pass.
 - The curriculum has links to each phase and one filled button, for the next module.
 - The dashboard names the next lesson. Text lines are shorter.
+- Sources: each document is one row that you open. The page was 123,000 px tall, and is now
+  12,000 px.
+- Glossary: on a phone each term is one block, and the module link stays on the screen.
+- All pages use four text sizes below the headings. Text in a figure has 12 px or more.
 
 ### Added
 
+- The dashboard and a passed module show your course as a path of eight arrows. Finished phases
+  compose, for example `B ∘ A`. A pass also names the assessments that it opens.
+- In a figure, select a path in the legend to see it alone.
+- 28 figures in 27 lessons, each with a caption and one question with feedback. The schema checks
+  each figure, and the page draws it from the data.
+- 15 glossary terms, Spanish term names, and a link from each term to its module.
+- One sentence for each phase that says what you can do after it.
+- A wrong command in an exercise now says what kind of difference it has.
 - The Impeccable design skill 4.13.20 (Apache-2.0) in `.claude/`, for development only. Its
   telemetry is off. The course does not use it at run time.
 

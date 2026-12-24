@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { fileCaption } from '../components/lessonForms.ts';
 
 /**
  * Compile and run the code of each lesson that gives complete files.
@@ -75,7 +76,7 @@ const runNode = (folder, args) =>
   });
 
 /** Each module whose lessons give complete files. Add a module with its lessons. */
-const MODULES_WITH_FILES = ['M05', 'M06', 'M07', 'M08', 'M15', 'M16', 'M17', 'M18', 'M19', 'M20', 'M21', 'M22', 'M23', 'M24', 'M25', 'M26', 'M27', 'M28', 'M29', 'M30', 'M31', 'M32', 'M33', 'M34', 'M35', 'M36', 'M37', 'M38', 'M39', 'M40', 'M41', 'M42', 'M43'];
+const MODULES_WITH_FILES = ['M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'M12', 'M13', 'M14', 'M15', 'M16', 'M17', 'M18', 'M19', 'M20', 'M21', 'M22', 'M23', 'M24', 'M25', 'M26', 'M27', 'M28', 'M29', 'M30', 'M31', 'M32', 'M33', 'M34', 'M35', 'M36', 'M37', 'M38', 'M39', 'M40', 'M41', 'M42', 'M43'];
 
 describe('lessons with complete files', () => {
   it('finds each lesson of the version 1.1 modules', () => {
@@ -88,8 +89,8 @@ describe('lessons with complete files', () => {
     const files = code.map((step) => {
       const path = FILE_LINE.exec(step.text)?.[1];
       expect(path, `the first line of a code step: ${step.text.slice(0, 60)}`).toBeDefined();
-      expect(step.comment.en).toContain(path);
-      expect(step.comment.es).toContain(path);
+      // The caption above the code says "Save as" with this name, in both languages.
+      expect(fileCaption(step.text)?.name).toBe(path);
       return [path, step.text];
     });
     const command = lesson.example.steps.find((step) => step.text.startsWith('node --test '));

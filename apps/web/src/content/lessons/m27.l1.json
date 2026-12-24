@@ -173,7 +173,48 @@
           "en": "In a second rule you write the loop and the limits again. A wrong index, for example `i + 1` at the end of the list, gives `undefined`, and the type does not show it.",
           "es": "En una segunda regla escribes otra vez el bucle y los límites. Un índice incorrecto, por ejemplo `i + 1` al final de la lista, da `undefined`, y el tipo no lo muestra."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The balances are 10000, 12500 and 12000. The office sends them with the newest month first. What does the simple solution give for the month with 12500?",
+          "es": "Los saldos son 10000, 12500 y 12000. La oficina los envía con el mes más nuevo primero. ¿Qué da la solución simple para el mes con 12500?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "2500, the correct change",
+              "es": "2500, el cambio correcto"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "2500 is 12500 - 10000. But 10000 is now after 12500 in the list.",
+              "es": "2500 es 12500 - 10000. Pero 10000 está ahora después de 12500 en la lista."
+            }
+          },
+          {
+            "text": {
+              "en": "500, the change from the wrong month",
+              "es": "500, el cambio desde el mes equivocado"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The neighbor before is now 12000, and 12500 - 12000 = 500. The index knows positions, and it does not know dates.",
+              "es": "El vecino anterior es ahora 12000, y 12500 - 12000 = 500. El índice conoce posiciones, y no conoce fechas."
+            }
+          },
+          {
+            "text": {
+              "en": "An error",
+              "es": "Un error"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Each position has a number, so nothing stops the program.",
+              "es": "Cada posición tiene un número, así que nada para el programa."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -190,10 +231,153 @@
           "es": "Una regla es una función `(focus: Focus<A>) => B`. Ve el contexto y da un valor. `extend(rule)` mueve la posición por la lista y llama a la regla en cada posición. Por eso escribes la regla de un mes, y `extend` escribe el bucle."
         },
         {
-          "en": "Compare this with module 26. A monad has `of: A → M<A>` and functions `A → M<B>`, where the effect is in the output. A comonad has `extract: W<A> → A` and functions `W<A> → B`, where the context is in the input. The arrows go in the other direction.",
-          "es": "Compáralo con el módulo 26. Una mónada tiene `of: A → M<A>` y funciones `A → M<B>`, donde el efecto está en la salida. Una comónada tiene `extract: W<A> → A` y funciones `W<A> → B`, donde el contexto está en la entrada. Las flechas van en la otra dirección."
+          "en": "This is module 26 with the arrows in the other direction. A monad has `of: A → M<A>` and functions `A → M<B>`, where the effect is in the output. A comonad has `extract: W<A> → A` and functions `W<A> → B`, where the context is in the input.",
+          "es": "Es el módulo 26 con las flechas en la otra dirección. Una mónada tiene `of: A → M<A>` y funciones `A → M<B>`, donde el efecto está en la salida. Una comónada tiene `extract: W<A> → A` y funciones `W<A> → B`, donde el contexto está en la entrada."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "First law",
+            "es": "Primera ley"
+          },
+          "formula": "extend(extract)(w) = w",
+          "meaning": {
+            "en": "Read each position and write it back: nothing changes.",
+            "es": "Lee cada posición y escríbela otra vez: nada cambia."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Second law",
+            "es": "Segunda ley"
+          },
+          "formula": "extract(extend(rule)(w)) = rule(w)",
+          "meaning": {
+            "en": "Calculate all positions and read one, or calculate only this one.",
+            "es": "Calcula todas las posiciones y lee una, o calcula solo esa."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "The balances of three months, with the second month selected. `change` looks at the month before and gives 2500. `extend(change)` does this for each month.",
+          "es": "Los saldos de tres meses, con el segundo mes elegido. `change` mira el mes anterior y da 2500. `extend(change)` lo hace en cada mes."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "comonad-triangle",
+          "title": "Calculate all, or calculate one",
+          "objects": [
+            {
+              "id": "w",
+              "label": "Focus<number>"
+            },
+            {
+              "id": "v",
+              "label": "Focus<number>"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "e",
+              "label": "extend(change)",
+              "from": "w",
+              "to": "v"
+            },
+            {
+              "id": "x",
+              "label": "extract",
+              "from": "v",
+              "to": "n"
+            },
+            {
+              "id": "c",
+              "label": "change",
+              "from": "w",
+              "to": "n"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "extract ∘ extend(change) = change",
+              "left": [
+                "e",
+                "x"
+              ],
+              "right": [
+                "c"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "w",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "v",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "w": "10000, [12500], 12000",
+          "v": "0, [2500], -500",
+          "n": "2500"
+        },
+        "unit": {
+          "en": "Amounts in cents. The brackets show the selected month.",
+          "es": "Importes en céntimos. Los corchetes muestran el mes elegido."
+        },
+        "check": {
+          "question": {
+            "en": "The third month is selected. What does `change` give?",
+            "es": "El tercer mes está elegido. ¿Qué da `change`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "−500",
+                "es": "−500"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Right: 12000 − 12500 = −500. The rule read a neighbor.",
+                "es": "Correcto: 12000 − 12500 = −500. La regla leyó un vecino."
+              }
+            },
+            {
+              "text": {
+                "en": "12000",
+                "es": "12000"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That is `extract`, which reads only the selected month.",
+                "es": "Eso es `extract`, que lee solo el mes elegido."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -213,6 +397,11 @@
           "en": "The proof of the second law: `extend(rule)` puts at position `i` the value of `rule` with the focus at `i`. The position of the result is the original position `p`. So `extract` reads the value of `rule` with the focus at `p`, and this is `rule(focus)`.",
           "es": "La demostración de la segunda ley: `extend(rule)` pone en la posición `i` el valor de `rule` con el foco en `i`. La posición del resultado es la posición original `p`. Por eso `extract` lee el valor de `rule` con el foco en `p`, y esto es `rule(focus)`."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -236,8 +425,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/focus-simple.ts. The rule and the loop are together.",
-          "es": "Guarda esto como src/focus-simple.ts. La regla y el bucle están juntos."
+          "en": "The rule and the loop are together.",
+          "es": "La regla y el bucle están juntos."
         }
       },
       {
@@ -245,8 +434,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/focus.ts. `change` is the rule for one month. `extend` uses it for each month. In `focus`, `at = 0` gives a default value: a call with no position uses 0.",
-          "es": "Guarda esto como src/focus.ts. `change` es la regla de un mes. `extend` la usa en cada mes. En `focus`, `at = 0` da un valor por defecto: una llamada sin posición usa 0."
+          "en": "`change` is the rule for one month. `extend` uses it for each month. In `focus`, `at = 0` gives a default value: a call with no position uses 0.",
+          "es": "`change` es la regla de un mes. `extend` la usa en cada mes. En `focus`, `at = 0` da un valor por defecto: una llamada sin posición usa 0."
         }
       },
       {
@@ -254,8 +443,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/focus-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/focus-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -263,8 +452,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/focus.test.js. The last two tests are the laws.",
-          "es": "Guarda esto como test/focus.test.js. Las dos últimas pruebas son las leyes."
+          "en": "The last two tests are the laws.",
+          "es": "Las dos últimas pruebas son las leyes."
         }
       },
       {
@@ -296,8 +485,8 @@
         "es": "El foco está en la posición 1 de `[10000, 12500, 12000]`. Da `extract(w)`, `neighbor(w, 1)` y `neighbor(w, 2)`."
       },
       "answer": {
-        "en": "12 500, 12 000 and `undefined`. Position 3 is outside the list.",
-        "es": "12 500, 12 000 y `undefined`. La posición 3 está fuera de la lista."
+        "en": "12500, 12000 and `undefined`. Position 3 is outside the list.",
+        "es": "12500, 12000 y `undefined`. La posición 3 está fuera de la lista."
       }
     },
     {

@@ -12,23 +12,23 @@
   "instructionalContract": {
     "IC01": {
       "status": "present",
-      "evidence": "sections.0 presents the pension state with a free string and the cost of a misspelled word"
+      "evidence": "sections.0 states a fictional pension rule in prose"
     },
     "IC02": {
       "status": "present",
-      "evidence": "prerequisites.modules: M10; prerequisites.lessons: M10.L2"
+      "evidence": "prerequisites"
     },
     "IC03": {
       "status": "present",
-      "evidence": "sections.0 to sections.3"
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
     },
     "IC04": {
       "status": "present",
-      "evidence": "sections.1 defines a literal type and a union of literal types; sections.3 defines satisfies"
+      "evidence": "sections.2 gives the definition"
     },
     "IC05": {
       "status": "present",
-      "evidence": "sections.0 to sections.3 explain literal type, union, widening, const, as const, satisfies and tag"
+      "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
       "status": "planned"
@@ -39,19 +39,19 @@
     },
     "IC08": {
       "status": "present",
-      "evidence": "sections.1 and sections.2 explain the literal annotation, the union bar, let and const inference, and as const; sections.3 explains satisfies syntax"
+      "evidence": "sections and example.steps explain the syntax"
     },
     "IC09": {
       "status": "present",
-      "evidence": "example.steps and sections.3"
+      "evidence": "example.steps"
     },
     "IC10": {
       "status": "present",
-      "evidence": "sections.2 and sections.3 state the misspelled tag, the widened annotation and the misspelled key; practice M11.L1.P1 to M11.L1.P3"
+      "evidence": "the files show an expected compiler error or a failing counterexample"
     },
     "IC11": {
       "status": "present",
-      "evidence": "sections.1 to sections.3 state the compile-time limit, the erased type, the runtime JSON value and the finite test set; example.notes.5"
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
     },
     "IC12": {
       "status": "present",
@@ -59,15 +59,15 @@
     },
     "IC13": {
       "status": "present",
-      "evidence": "practice M11.L1.P1 to M11.L1.P3"
+      "evidence": "practice"
     },
     "IC14": {
       "status": "present",
-      "evidence": "example.steps records tsc --noEmit, tsc and seven passing tests"
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 and sections.3 connect M10.L2 to M11.L2"
+      "evidence": "sections.0 or sections.3 connects the other lessons"
     },
     "IC16": {
       "status": "present",
@@ -141,89 +141,324 @@
   "sections": [
     {
       "heading": {
-        "en": "A state that accepts any word",
-        "es": "Un estado que acepta cualquier palabra"
+        "en": "Two states and no other",
+        "es": "Dos estados y ninguno más"
       },
       "paragraphs": [
         {
-          "en": "A pension record carries a state: active or retired. If the state has type string, the misspelling 'actve' compiles. The comparison state === 'active' is then false, and no compiler error points to the typo. The record accepts any word, so a value that is not a state can travel through the program.",
-          "es": "Un registro de pensión lleva un estado: activo o retirado. Si el estado tiene tipo string, la palabra mal escrita 'actve' compila. La comparación state === 'active' da false, y ningún error del compilador señala la errata. El registro acepta cualquier palabra, así que un valor que no es un estado puede recorrer el programa."
+          "en": "The rule (fictional): \"The state of a pension is active or retired. No other state exists.\"",
+          "es": "La regla (ficticia): «El estado de una pensión es activo o jubilado. No existe otro estado.»"
         },
         {
-          "en": "A tag is a property that names which alternative a value belongs to. This lesson gives the tag a literal type, so the compiler knows the finite set of names. Lesson 10.2 ended with optional records and announced sums. This lesson builds the tag; lesson 11.2 combines tagged records into a sum.",
-          "es": "Una etiqueta es una propiedad que nombra a qué alternativa pertenece un valor. Esta lección da a la etiqueta un tipo literal, así que el compilador conoce el conjunto finito de nombres. La lección 10.2 terminó con registros opcionales y anunció las sumas. Esta lección construye la etiqueta; la lección 11.2 combina registros etiquetados en una suma."
+          "en": "Module 10 put values together with \"and\". This rule has the word \"or\". The first step is a type for the names of the two states.",
+          "es": "El módulo 10 unió valores con «y». Esta regla tiene la palabra «o». El primer paso es un tipo para los nombres de los dos estados."
         }
       ]
     },
     {
       "heading": {
-        "en": "A type that names one value",
-        "es": "Un tipo que nombra un valor"
+        "en": "Use a text",
+        "es": "Usar un texto"
       },
       "paragraphs": [
         {
-          "en": "A literal type names one value. type Active = 'active' is a type with one value. type PensionState = 'active' | 'retired' is a union of two literal types, so it names a finite set of two values. The quotes belong to the type: 'active' is a string literal type, 66 is a numeric literal type, and true and false are the two boolean literal types. boolean is the union true | false.",
-          "es": "Un tipo literal nombra un valor. type Active = 'active' es un tipo con un valor. type PensionState = 'active' | 'retired' es una unión de dos tipos literales, así que nombra un conjunto finito de dos valores. Las comillas pertenecen al tipo: 'active' es un tipo literal de cadena, 66 es un tipo literal numérico, y true y false son los dos tipos literales booleanos. boolean es la unión true | false."
+          "en": "The simple type is `state: string`. The function compares it with `'active'`, and each other text means retired.",
+          "es": "El tipo simple es `state: string`. La función lo compara con `'active'`, y cualquier otro texto significa jubilado."
         },
         {
-          "en": "The annotation limits the set. const state: PensionState = 'active' compiles. const bad: PensionState = 'actve' fails with TS2820, and the compiler suggests 'active'. The check happens before the program runs. The type is erased at runtime: the value is still the string \"active\", and no code checks the name.",
-          "es": "La anotación limita el conjunto. const state: PensionState = 'active' compila. const bad: PensionState = 'actve' falla con TS2820, y el compilador sugiere 'active'. La comprobación ocurre antes de que el programa se ejecute. El tipo se borra en ejecución: el valor sigue siendo la cadena \"active\", y ningún código comprueba el nombre."
-        },
-        {
-          "en": "A literal type is useful in a union. A function can accept only 'active' or 'retired', and a caller cannot pass 'paused'. The type does not check data that arrives as text. JSON.parse returns a JavaScript value, not a PensionState. Lesson 9.2 supplied the type predicate; parsePensionState uses isPensionState to check the runtime value before it returns the typed state.",
-          "es": "Un tipo literal es útil en una unión. Una función puede aceptar solo 'active' o 'retired', y quien llama no puede pasar 'paused'. El tipo no comprueba datos que llegan como texto. JSON.parse devuelve un valor de JavaScript, no un PensionState. La lección 9.2 aportó el predicado de tipo; parsePensionState usa isPensionState para comprobar el valor en ejecución antes de devolver el estado tipado."
+          "en": "The text `'actve'` has a spelling error, and it compiles. The function then reports a retired member. The type permits each text, but the rule permits two.",
+          "es": "El texto `'actve'` tiene una errata, y compila. La función informa entonces de un miembro jubilado. El tipo permite cualquier texto, pero la regla permite dos."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Four texts come from a form: `'active'`, `'Active'`, `' active'` and `'retired'`. For how many does the simple function say that the member still works?",
+          "es": "Cuatro textos vienen de un formulario: `'active'`, `'Active'`, `' active'` y `'retired'`. ¿Para cuántos dice la función simple que el miembro todavía trabaja?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "1",
+              "es": "1"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Only the first text is equal, letter for letter. A capital letter or a space makes a retired member.",
+              "es": "Solo el primer texto es igual, letra por letra. Una mayúscula o un espacio hace un miembro jubilado."
+            }
+          },
+          {
+            "text": {
+              "en": "2",
+              "es": "2"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`===` compares each letter. `A` and `a` are different, and a space counts too.",
+              "es": "`===` compara cada letra. `A` y `a` son distintas, y un espacio también cuenta."
+            }
+          },
+          {
+            "text": {
+              "en": "3",
+              "es": "3"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A person reads the same word three times. The program reads three different texts.",
+              "es": "Una persona lee la misma palabra tres veces. El programa lee tres textos distintos."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
-        "en": "Why the type widens",
-        "es": "Por qué se amplía el tipo"
+        "en": "A type with one value",
+        "es": "Un tipo con un valor"
       },
       "paragraphs": [
         {
-          "en": "TypeScript infers a type for every value. let changing = 'active' gives changing the type string, because the variable can receive another string later. const current = 'active' gives current the literal type 'active', because the binding cannot change. The keyword decides the inference: let widens the literal to its general type, and const keeps it.",
-          "es": "TypeScript infiere un tipo para cada valor. let changing = 'active' da a changing el tipo string, porque la variable puede recibir otra cadena después. const current = 'active' da a current el tipo literal 'active', porque la vinculación no puede cambiar. La palabra clave decide la inferencia: let amplía el literal a su tipo general, y const lo conserva."
+          "en": "In a type, `'active'` is a literal type: it contains only that text. The union `'active' | 'retired'` contains two. A tag is a field that has such a type and names the case.",
+          "es": "En un tipo, `'active'` es un tipo literal: contiene solo ese texto. La unión `'active' | 'retired'` contiene dos. Una etiqueta es un campo que tiene un tipo así y nombra el caso."
         },
         {
-          "en": "An object property widens too. In const record = { kind: 'active' }, the property kind has type string, because the object can be changed: record.kind = 'retired' is allowed. const annotated: { kind: PensionState } = { kind: 'active' } gives annotated.kind the type PensionState. The annotation limits the property to PensionState: annotated.kind = 'retired' is still allowed, but annotated.kind = 'actve' is not. The information that the value is specifically 'active' is lost.",
-          "es": "Una propiedad de objeto también se amplía. En const record = { kind: 'active' }, la propiedad kind tiene tipo string, porque el objeto se puede cambiar: record.kind = 'retired' está permitido. const annotated: { kind: PensionState } = { kind: 'active' } da a annotated.kind el tipo PensionState. La anotación limita la propiedad a PensionState: annotated.kind = 'retired' todavía está permitido, pero annotated.kind = 'actve' no. Se pierde la información de que el valor es concretamente 'active'."
+          "en": "The compiler selects a type for each value that you write. A `const` keeps the literal type. A `let` or a field can change later, so the compiler widens the type to `string`. The table shows four ways to write the same record.",
+          "es": "El compilador elige un tipo para cada valor que escribes. Un `const` conserva el tipo literal. Un `let` o un campo puede cambiar después, así que el compilador amplía el tipo a `string`. La tabla muestra cuatro formas de escribir el mismo registro."
         },
         {
-          "en": "The as const suffix keeps the literal types of every property and marks them readonly. const frozen = { kind: 'active' } as const gives frozen.kind the type 'active', and frozen.kind = 'retired' fails with TS2540. as const acts like const for the type system. It is a compile-time assertion, not a runtime freeze; lesson 10.2 showed that readonly does not stop a write through another alias. It also makes the whole object readonly, which is broader than a check.",
-          "es": "El sufijo as const conserva los tipos literales de cada propiedad y las marca como de solo lectura. const frozen = { kind: 'active' } as const da a frozen.kind el tipo 'active', y frozen.kind = 'retired' falla con TS2540. as const actúa como const para el sistema de tipos. Es una aserción de compilación, no un congelamiento en ejecución; la lección 10.2 mostró que readonly no impide una escritura por otro alias. También hace de solo lectura todo el objeto, lo que es más amplio que una comprobación."
+          "en": "Use `satisfies` when you want the two results: the compiler checks the record against the type, and `kind` keeps its literal type.",
+          "es": "Usa `satisfies` cuando quieres los dos resultados: el compilador comprueba el registro contra el tipo, y `kind` conserva su tipo literal."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Literal type",
+            "es": "Tipo literal"
+          },
+          "meaning": {
+            "en": "A type with one value, for example `'active'`, `66` or `true`.",
+            "es": "Un tipo con un valor, por ejemplo `'active'`, `66` o `true`."
+          }
+        }
+      ],
+      "table": {
+        "caption": {
+          "en": "The type of `kind` in four records",
+          "es": "El tipo de `kind` en cuatro registros"
+        },
+        "columns": [
+          {
+            "en": "You write",
+            "es": "Escribes"
+          },
+          {
+            "en": "Type of `kind`",
+            "es": "Tipo de `kind`"
+          },
+          {
+            "en": "What you can write later",
+            "es": "Qué puedes escribir después"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "`{ kind: 'active' }`",
+              "es": "`{ kind: 'active' }`"
+            },
+            {
+              "en": "`string`",
+              "es": "`string`"
+            },
+            {
+              "en": "each text",
+              "es": "cualquier texto"
+            }
+          ],
+          [
+            {
+              "en": "an annotation `{ kind: PensionState }`",
+              "es": "una anotación `{ kind: PensionState }`"
+            },
+            {
+              "en": "`PensionState`",
+              "es": "`PensionState`"
+            },
+            {
+              "en": "each of the two states",
+              "es": "cualquiera de los dos estados"
+            }
+          ],
+          [
+            {
+              "en": "`{ kind: 'active' } as const`",
+              "es": "`{ kind: 'active' } as const`"
+            },
+            {
+              "en": "`'active'`",
+              "es": "`'active'`"
+            },
+            {
+              "en": "nothing: the field is `readonly`",
+              "es": "nada: el campo es `readonly`"
+            }
+          ],
+          [
+            {
+              "en": "`{ kind: 'active' } satisfies { kind: PensionState }`",
+              "es": "`{ kind: 'active' } satisfies { kind: PensionState }`"
+            },
+            {
+              "en": "`'active'`",
+              "es": "`'active'`"
+            },
+            {
+              "en": "only `'active'`",
+              "es": "solo `'active'`"
+            }
+          ]
+        ]
+      },
+      "figure": {
+        "caption": {
+          "en": "The arrow `⊂` means \"is a part of\". The number is how many texts each type contains. A value can go along the arrows with no check. In the other direction, the program must compare the text, as `isPensionState` does.",
+          "es": "La flecha `⊂` significa «es una parte de». El número es cuántos textos contiene cada tipo. Un valor puede ir con las flechas sin comprobación. En la otra dirección, el programa debe comparar el texto, como hace `isPensionState`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "three-sizes",
+          "title": "Three types, from small to large",
+          "objects": [
+            {
+              "id": "a",
+              "label": "'active'"
+            },
+            {
+              "id": "b",
+              "label": "PensionState"
+            },
+            {
+              "id": "c",
+              "label": "string"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "⊂",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "⊂",
+              "from": "b",
+              "to": "c"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "1",
+          "b": "2",
+          "c": "∞"
+        },
+        "check": {
+          "question": {
+            "en": "A function needs a `PensionState`. The table has four ways to write a record. For how many of them can you pass `kind` to the function?",
+            "es": "Una función necesita un `PensionState`. La tabla tiene cuatro formas de escribir un registro. ¿Con cuántas de ellas puedes pasar `kind` a la función?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1",
+                "es": "1"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The annotation gives the type `PensionState`, but a smaller type is also correct.",
+                "es": "La anotación da el tipo `PensionState`, pero un tipo más pequeño también es correcto."
+              }
+            },
+            {
+              "text": {
+                "en": "3",
+                "es": "3"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Two of them give `'active'`, and one gives `PensionState`. Only the first record gives `string`, and that is too large.",
+                "es": "Dos de ellas dan `'active'`, y una da `PensionState`. Solo el primer registro da `string`, y es demasiado grande."
+              }
+            },
+            {
+              "text": {
+                "en": "4",
+                "es": "4"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "In the first record, `kind` has the type `string`. The arrow does not go back.",
+                "es": "En el primer registro, `kind` tiene el tipo `string`. La flecha no va hacia atrás."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
-        "en": "satisfies checks and keeps the tag",
-        "es": "satisfies comprueba y conserva la etiqueta"
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
       },
       "paragraphs": [
         {
-          "en": "The satisfies operator checks an expression against a type and keeps the inferred type of the expression. const checked = { kind: 'active', age: 66 } satisfies { kind: PensionState; age: number } gives checked.kind the type 'active'. The object is checked, but it is not widened and it is not made readonly. The release notes state the purpose: ensure that an expression matches a type, and keep the most specific type for inference.",
-          "es": "El operador satisfies comprueba una expresión contra un tipo y conserva el tipo inferido de la expresión. const checked = { kind: 'active', age: 66 } satisfies { kind: PensionState; age: number } da a checked.kind el tipo 'active'. El objeto se comprueba, pero no se amplía ni se hace de solo lectura. Las notas de la versión declaran el propósito: asegurar que una expresión coincide con un tipo y conservar el tipo más específico para la inferencia."
+          "en": "The compiler rejects the text `'actve'` with the code TS2820, and it suggests `'active'`. It also rejects a field name that is not in the type.",
+          "es": "El compilador rechaza el texto `'actve'` con el código TS2820, y sugiere `'active'`. También rechaza un nombre de campo que no está en el tipo."
         },
         {
-          "en": "satisfies also rejects a property that the type does not allow. { kind: 'active', years: 35 } satisfies { kind: PensionState; age: number } fails with TS2353, because years is not in the type. A misspelled tag fails with TS2820. The check is still a compile-time check. It does not validate JSON, a form or a value from a database. parsePensionState does that work at runtime.",
-          "es": "satisfies también rechaza una propiedad que el tipo no permite. { kind: 'active', years: 35 } satisfies { kind: PensionState; age: number } falla con TS2353, porque years no está en el tipo. Una etiqueta mal escrita falla con TS2820. La comprobación sigue siendo de compilación. No valida JSON, un formulario ni un valor de una base de datos. parsePensionState hace ese trabajo en ejecución."
+          "en": "The tests run the two states and send two texts through the parser. One test shows the wrong answer of the simple function.",
+          "es": "Las pruebas ejecutan los dos estados y pasan dos textos por el analizador. Una prueba muestra la respuesta incorrecta de la función simple."
         },
         {
-          "en": "The tag is the part that lesson 11.2 uses. A discriminated union has one record for each alternative, and every record carries a different literal tag. Lesson 11.2 uses the tag to select one alternative; this lesson stops at the tag. M10.1 supplied products, and M10.2 added optional and readonly fields; this lesson supplies the finite tag; 11.2 supplies the sum, its injections and its eliminator.",
-          "es": "La etiqueta es la parte que usa la lección 11.2. Una unión discriminada tiene un registro por cada alternativa, y cada registro lleva una etiqueta literal distinta. La lección 11.2 usa la etiqueta para seleccionar una alternativa; esta lección termina en la etiqueta. La lección 10.1 aportó productos, y la 10.2 añadió campos opcionales y de solo lectura; esta lección aporta la etiqueta finita; la 11.2 aporta la suma, sus inyecciones y su eliminador."
-        },
-        {
-          "en": "Seven tests check the functions on chosen inputs. They do not prove that every external string is a valid state. The guard knows two names, so a third state needs a new literal in PensionState and a new comparison in isPensionState. A test set is evidence for its inputs, not a proof for all inputs.",
-          "es": "Siete pruebas comprueban las funciones con entradas elegidas. No demuestran que toda cadena externa sea un estado válido. La guarda conoce dos nombres, así que un tercer estado necesita un literal nuevo en PensionState y una comparación nueva en isPensionState. Un conjunto de pruebas es evidencia para sus entradas, no una prueba para todas las entradas."
+          "en": "Types do not exist when the program runs. A text from outside can be `\"paused\"`, and no type stops it. The guard `isPensionState` (lesson 9.2) compares the value with the two names. For a third state, change the type and the guard.",
+          "es": "Los tipos no existen cuando el programa se ejecuta. Un texto de fuera puede ser `\"paused\"`, y ningún tipo lo detiene. La guarda `isPensionState` (lección 9.2) compara el valor con los dos nombres. Para un tercer estado, cambia el tipo y la guarda."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "limits"
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Open pension-lab from lesson 10.2. Add src/sums.ts, src/type-checks.ts and test/sums.test.js. Check the compile-only fixture, compile, then run seven tests. The pension states are fictional.",
-      "es": "Abre pension-lab de la lección 10.2. Agrega src/sums.ts, src/type-checks.ts y test/sums.test.js. Comprueba el archivo de solo compilación, compila y ejecuta siete pruebas. Los estados de pensión son ficticios."
+      "en": "Continue in pension-lab. Compare a free text with a type of two names.",
+      "es": "Continúa en pension-lab. Compara un texto libre con un tipo de dos nombres."
     },
     "steps": [
       {
@@ -231,125 +466,44 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 10.2.",
-          "es": "Entra en el proyecto de la lección 10.2."
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
         }
       },
       {
-        "text": "export type PensionState = 'active' | 'retired';\n\nexport function isPensionState(value: unknown): value is PensionState {\n  return value === 'active' || value === 'retired';\n}\n",
+        "text": "// src/state-simple.ts\nexport function describeText(state: string): string {\n  return state === 'active' ? 'still working' : 'retired';\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of src/sums.ts. The tag is a union of two literal types.",
-          "es": "Guarda esto como el inicio de src/sums.ts. La etiqueta es una unión de dos tipos literales."
+          "en": "Each text that is not `active` means retired.",
+          "es": "Cada texto que no es `active` significa jubilado."
         }
       },
       {
-        "text": "\nexport function parsePensionState(text: string): PensionState {\n  const value: unknown = JSON.parse(text);\n  if (!isPensionState(value)) throw new Error('invalid pension state');\n  return value;\n}\n",
+        "text": "// src/state.ts\nexport type PensionState = 'active' | 'retired';\n\nexport function describePensionState(state: PensionState): string {\n  return state === 'active' ? 'still working' : 'retired';\n}\n\nexport function isPensionState(value: unknown): value is PensionState {\n  return value === 'active' || value === 'retired';\n}\n\nexport function parsePensionState(text: string): PensionState {\n  const value: unknown = JSON.parse(text);\n  if (!isPensionState(value)) throw new Error('invalid pension state');\n  return value;\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this part. The parser checks the runtime value before it returns a state.",
-          "es": "Agrega esta parte. El analizador comprueba el valor en ejecución antes de devolver un estado."
+          "en": "The type has two names. The guard has the same two names for data from outside.",
+          "es": "El tipo tiene dos nombres. La guarda tiene los mismos dos nombres para los datos de fuera."
         }
       },
       {
-        "text": "\nexport function describePensionState(state: PensionState): string {\n  return state === 'active' ? 'still working' : 'retired';\n}\n\nexport const defaultState = 'active' as const;\n",
+        "text": "// src/state-checks.ts\nimport type { PensionState } from './state.js';\n\ntype Tagged = { kind: PensionState; age: number };\n\nconst wide = { kind: 'active', age: 66 };\nconst frozen = { kind: 'active', age: 66 } as const;\nconst checked = { kind: 'active', age: 66 } satisfies Tagged;\n\n// These two keep the literal type.\nexport const fromFrozen: 'active' = frozen.kind;\nexport const fromChecked: 'active' = checked.kind;\n\n// @ts-expect-error the field has the type string.\nexport const fromWide: 'active' = wide.kind;\n\n// @ts-expect-error the text has a spelling error.\nexport const misspelledTag: PensionState = 'actve';\n\n// @ts-expect-error the field name is not in the type.\nexport const misspelledKey = { kind: 'active', years: 35 } satisfies Tagged;\n\nexport function change(): void {\n  // @ts-expect-error as const makes the field readonly.\n  frozen.kind = 'retired';\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this last part. defaultState keeps the literal type 'active'.",
-          "es": "Agrega esta última parte. defaultState conserva el tipo literal 'active'."
+          "en": "Four errors. Each one shows a row of the table or a spelling error.",
+          "es": "Cuatro errores. Cada uno muestra una fila de la tabla o una errata."
         }
       },
       {
-        "text": "import type { PensionState } from './sums.js';\n\nconst current = 'active';\nlet changing = 'active';\nconst retired: PensionState = 'retired';\n\nconst frozen = { kind: 'active', age: 66 } as const;\nconst checked = { kind: 'active', age: 66 } satisfies { kind: PensionState; age: number };\nconst annotated: { kind: PensionState; age: number } = checked;\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Save this as the start of src/type-checks.ts. The file is checked but not run.",
-          "es": "Guarda esto como el inicio de src/type-checks.ts. El archivo se comprueba, pero no se ejecuta."
-        }
-      },
-      {
-        "text": "\nconst currentLiteral: 'active' = current;\nconst frozenLiteral: 'active' = frozen.kind;\nconst checkedLiteral: 'active' = checked.kind;\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. These lines compile only if each tag keeps the literal type.",
-          "es": "Agrega esta parte. Estas líneas compilan solo si cada etiqueta conserva el tipo literal."
-        }
-      },
-      {
-        "text": "\n// @ts-expect-error let widens the literal to string.\nconst changingLiteral: 'active' = changing;\n\n// @ts-expect-error a type annotation widens the tag to the union.\nconst annotatedLiteral: 'active' = annotated.kind;\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. Both lines are expected compile failures.",
-          "es": "Agrega esta parte. Las dos líneas son fallos de compilación esperados."
-        }
-      },
-      {
-        "text": "\n// @ts-expect-error a misspelled tag is not a PensionState.\nconst misspelledTag: PensionState = 'actve';\n\n// @ts-expect-error a checked object with a misspelled key is rejected.\nconst misspelledKey = { kind: 'active', years: 35 } satisfies { kind: PensionState; age: number };\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The tag and the key are checked in the same way.",
-          "es": "Agrega esta parte. La etiqueta y la clave se comprueban de la misma forma."
-        }
-      },
-      {
-        "text": "\n// @ts-expect-error as const makes the tag readonly.\nfrozen.kind = 'retired';\n\nvoid [currentLiteral, frozenLiteral, checkedLiteral, retired, misspelledKey];\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The write is an expected error; the void line uses the values.",
-          "es": "Agrega esta última parte. La escritura es un error esperado; la línea void usa los valores."
-        }
-      },
-      {
-        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  defaultState,\n  describePensionState,\n  isPensionState,\n  parsePensionState,\n} from '../dist/sums.js';\n\ntest('a const keeps its literal value', () => {\n  assert.equal(defaultState, 'active');\n});\n",
+        "text": "// test/state.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { describePensionState, isPensionState, parsePensionState } from '../dist/state.js';\nimport { describeText } from '../dist/state-simple.js';\n\ntest('a spelling error becomes a retired member', () => {\n  assert.equal(describeText('actve'), 'retired');\n});\n\ntest('each state has its description', () => {\n  assert.equal(describePensionState('active'), 'still working');\n  assert.equal(describePensionState('retired'), 'retired');\n});\n\ntest('the guard accepts the two names only', () => {\n  assert.equal(isPensionState('active'), true);\n  assert.equal(isPensionState('retired'), true);\n  assert.equal(isPensionState('paused'), false);\n});\n\ntest('the parser returns a state', () => {\n  assert.equal(parsePensionState('\"retired\"'), 'retired');\n});\n\ntest('the parser rejects another text', () => {\n  assert.throws(() => parsePensionState('\"paused\"'), /invalid pension state/);\n});\n",
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of test/sums.test.js. The test imports the emitted file.",
-          "es": "Guarda esto como el inicio de test/sums.test.js. La prueba importa el archivo emitido."
-        }
-      },
-      {
-        "text": "\ntest('the guard accepts active', () => {\n  assert.equal(isPensionState('active'), true);\n});\n\ntest('the guard accepts retired', () => {\n  assert.equal(isPensionState('retired'), true);\n});\n\ntest('the guard rejects an unknown tag', () => {\n  assert.equal(isPensionState('paused'), false);\n  assert.equal(isPensionState(null), false);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The guard accepts the two names and rejects another value.",
-          "es": "Agrega esta parte. La guarda acepta los dos nombres y rechaza otro valor."
-        }
-      },
-      {
-        "text": "\ntest('the parser returns a known state', () => {\n  assert.equal(parsePensionState('\"active\"'), 'active');\n});\n\ntest('the parser rejects an unknown tag', () => {\n  assert.throws(() => parsePensionState('\"paused\"'), /invalid pension state/);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The parser accepts a known state and rejects an unknown tag.",
-          "es": "Agrega esta parte. El analizador acepta un estado conocido y rechaza una etiqueta desconocida."
-        }
-      },
-      {
-        "text": "\ntest('the description covers both alternatives', () => {\n  assert.equal(describePensionState('active'), 'still working');\n  assert.equal(describePensionState('retired'), 'retired');\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The function reads both literal tags.",
-          "es": "Agrega esta última parte. La función lee las dos etiquetas literales."
-        }
-      },
-      {
-        "text": "npx tsc --noEmit",
-        "language": "bash",
-        "kind": "command",
-        "comment": {
-          "en": "Checks both files and writes nothing. The five // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los dos archivos y no escribe nada. Las cinco líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "The first test shows the wrong answer of the simple function.",
+          "es": "La primera prueba muestra la respuesta incorrecta de la función simple."
         }
       },
       {
@@ -357,75 +511,54 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes dist/sums.js and dist/type-checks.js. A clean run prints nothing and exits with code 0.",
-          "es": "Escribe dist/sums.js y dist/type-checks.js. Una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
         }
       },
       {
-        "text": "node --test test/sums.test.js",
+        "text": "node --test test/state.test.js",
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reports seven passing tests and exits with code 0.",
-          "es": "Informa siete pruebas aprobadas y termina con el código 0."
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
         }
       }
     ],
-    "notes": [
-      {
-        "en": "The three code steps from PensionState to defaultState make src/sums.ts. The five steps from the import to the void line make src/type-checks.ts. The four test steps make test/sums.test.js. Save each file in order.",
-        "es": "Los tres pasos de código desde PensionState hasta defaultState forman src/sums.ts. Los cinco pasos desde el import hasta la línea void forman src/type-checks.ts. Los cuatro pasos de prueba forman test/sums.test.js. Guarda cada archivo en orden."
-      },
-      {
-        "en": "The five // @ts-expect-error lines are expected compile failures: let widens to string, the annotation widens the tag, the tag is misspelled, the key is misspelled, and the as const property is readonly. tsc fails if one of these errors disappears.",
-        "es": "Las cinco líneas // @ts-expect-error son fallos de compilación esperados: let amplía a string, la anotación amplía la etiqueta, la etiqueta está mal escrita, la clave está mal escrita y la propiedad as const es de solo lectura. tsc falla si uno de estos errores desaparece."
-      },
-      {
-        "en": "The test imports dist/sums.js. Run npx tsc after each change to src/sums.ts, or the test checks an old build.",
-        "es": "La prueba importa dist/sums.js. Ejecuta npx tsc después de cada cambio en src/sums.ts, o la prueba comprueba una compilación antigua."
-      },
-      {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Seven tests pass. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Siete pruebas pasan. La página del navegador no tiene compilador de TypeScript (OI-035)."
-      },
-      {
-        "en": "The pension states are fictional teaching conventions. Literal types and satisfies are erased at runtime; parsePensionState validates the JSON text. as const is a compile-time readonly marker, not a runtime freeze.",
-        "es": "Los estados de pensión son convenciones ficticias de enseñanza. Los tipos literales y satisfies se borran en ejecución; parsePensionState valida el texto JSON. as const es una marca de solo lectura en compilación, no un congelamiento en ejecución."
-      }
-    ]
+    "notes": []
   },
   "practice": [
     {
       "id": "M11.L1.P1",
       "question": {
-        "en": "For type PensionState = 'active' | 'retired', which of these lines compile: const a: PensionState = 'active'; const b: PensionState = 'paused'; let c = 'retired'; const d: 'retired' = c? Give the type of c.",
-        "es": "Para type PensionState = 'active' | 'retired', ¿cuáles de estas líneas compilan: const a: PensionState = 'active'; const b: PensionState = 'paused'; let c = 'retired'; const d: 'retired' = c? Indica el tipo de c."
+        "en": "For `type PensionState = 'active' | 'retired'`, which of these lines compile: `const a: PensionState = 'active'`; `const b: PensionState = 'paused'`; `let c = 'retired'`; `const d: 'retired' = c`? Give the type of c.",
+        "es": "Para `type PensionState = 'active' | 'retired'`, ¿cuáles de estas líneas compilan: `const a: PensionState = 'active'`; `const b: PensionState = 'paused'`; `let c = 'retired'`; `const d: 'retired' = c`? Indica el tipo de c."
       },
       "answer": {
-        "en": "a compiles. b fails because 'paused' is not in the union. c compiles, but let widens its type to string. d fails because c has type string, not 'retired'.",
-        "es": "a compila. b falla porque 'paused' no está en la unión. c compila, pero let amplía su tipo a string. d falla porque c tiene tipo string, no 'retired'."
+        "en": "a compiles. b fails because `'paused'` is not in the union. c compiles, but let widens its type to `string`. d fails because c has type `string`, not `'retired'`.",
+        "es": "a compila. b falla porque `'paused'` no está en la unión. c compila, pero let amplía su tipo a `string`. d falla porque c tiene tipo `string`, no `'retired'`."
       }
     },
     {
       "id": "M11.L1.P2",
       "question": {
-        "en": "For const member = { kind: 'active', age: 66 }, what is the type of member.kind? Name two ways to keep the type 'active', and one difference between them.",
-        "es": "Para const member = { kind: 'active', age: 66 }, ¿cuál es el tipo de member.kind? Nombra dos formas de conservar el tipo 'active' y una diferencia entre ellas."
+        "en": "For `const member = { kind: 'active', age: 66 }`, what is the type of `member.kind`? Name two ways to keep the type `'active'`, and one difference between them.",
+        "es": "Para `const member = { kind: 'active', age: 66 }`, ¿cuál es el tipo de `member.kind`? Nombra dos formas de conservar el tipo `'active'` y una diferencia entre ellas."
       },
       "answer": {
-        "en": "member.kind has type string. Add as const to keep 'active' and make the properties readonly, or add satisfies { kind: PensionState; age: number } to keep 'active' without readonly. as const also keeps the other properties literal and readonly; satisfies checks the declared shape.",
-        "es": "member.kind tiene tipo string. Agrega as const para conservar 'active' y hacer las propiedades de solo lectura, o agrega satisfies { kind: PensionState; age: number } para conservar 'active' sin readonly. as const también conserva los otros literales y los hace de solo lectura; satisfies comprueba la forma declarada."
+        "en": "`member.kind` has type `string`. Add `as const` to keep `'active'` and make the properties `readonly`, or add `satisfies { kind: PensionState; age: number }` to keep `'active'` without `readonly`. `as const` also keeps the other properties literal and `readonly`; `satisfies` checks the declared shape.",
+        "es": "`member.kind` tiene tipo `string`. Agrega `as const` para conservar `'active'` y hacer las propiedades de solo lectura, o agrega `satisfies { kind: PensionState; age: number }` para conservar `'active'` sin `readonly`. `as const` también conserva los otros literales y los hace de solo lectura; `satisfies` comprueba la forma declarada."
       }
     },
     {
       "id": "M11.L1.P3",
       "question": {
-        "en": "Write a type Contribution with kind: 'monthly' | 'annual' and amount: number. Write one value with satisfies that keeps kind as 'monthly', and one line that a misspelled tag must reject. What does satisfies not check?",
-        "es": "Escribe un tipo Contribution con kind: 'monthly' | 'annual' y amount: number. Escribe un valor con satisfies que conserve kind como 'monthly', y una línea que una etiqueta mal escrita deba rechazar. ¿Qué no comprueba satisfies?"
+        "en": "Write a type Contribution with `kind: 'monthly' | 'annual'` and `amount: number`. Write one value with `satisfies` that keeps kind as `'monthly'`, and one line that a misspelled tag must reject. What does `satisfies` not check?",
+        "es": "Escribe un tipo Contribution con `kind: 'monthly' | 'annual'` y `amount: number`. Escribe un valor con `satisfies` que conserve kind como `'monthly'`, y una línea que una etiqueta mal escrita deba rechazar. ¿Qué no comprueba `satisfies`?"
       },
       "answer": {
-        "en": "type Contribution = { kind: 'monthly' | 'annual'; amount: number }; const c = { kind: 'monthly', amount: 100 } satisfies Contribution; const bad = { kind: 'monthlyy', amount: 100 } satisfies Contribution; c.kind keeps type 'monthly', and bad fails with TS2820. satisfies checks the compile-time shape only; it does not check JSON or another runtime value, so validate before use.",
-        "es": "type Contribution = { kind: 'monthly' | 'annual'; amount: number }; const c = { kind: 'monthly', amount: 100 } satisfies Contribution; const bad = { kind: 'monthlyy', amount: 100 } satisfies Contribution; c.kind conserva el tipo 'monthly', y bad falla con TS2820. satisfies solo comprueba la forma en compilación; no comprueba JSON ni otro valor en ejecución, así que valida antes de usar."
+        "en": "`type Contribution = { kind: 'monthly' | 'annual'; amount: number }`; const c = { kind: `'monthly'`, amount: 100 } `satisfies` Contribution; const bad = { kind: 'monthlyy', amount: 100 } `satisfies` Contribution; `c.kind` keeps type `'monthly'`, and bad fails with TS2820. `satisfies` checks the compile-time shape only; it does not check JSON or another runtime value, so validate before use.",
+        "es": "`type Contribution = { kind: 'monthly' | 'annual'; amount: number }`; const c = { kind: `'monthly'`, amount: 100 } `satisfies` Contribution; const bad = { kind: 'monthlyy', amount: 100 } `satisfies` Contribution; `c.kind` conserva el tipo `'monthly'`, y bad falla con TS2820. `satisfies` solo comprueba la forma en compilación; no comprueba JSON ni otro valor en ejecución, así que valida antes de usar."
       }
     }
   ]

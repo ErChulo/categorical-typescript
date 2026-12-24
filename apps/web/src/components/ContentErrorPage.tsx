@@ -3,6 +3,7 @@ import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { translate, type Lang } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import type { ContentProblem } from '../content/index.ts';
+import { shownTheme } from '../state/theme.ts';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
 
 interface StoredRecord {
@@ -35,7 +36,7 @@ export function ContentErrorPage({ problems }: { problems: readonly ContentProbl
     translate(lang, key, vars);
 
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = stored.theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = shownTheme(stored.theme);
     document.documentElement.lang = lang;
     document.title = `${translate(lang, 'error.titleTag')} — Categorical TypeScript`;
   }, [lang, stored]);

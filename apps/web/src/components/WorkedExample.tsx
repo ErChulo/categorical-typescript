@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { BlockKind, BlockLanguage } from '@ct/course-core';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { InlineText } from './InlineText.tsx';
+import { fileCaption } from './lessonForms.ts';
 
 export interface WorkedStep {
   /** The exact text of the block, as the lesson stores it. */
@@ -30,7 +31,7 @@ function legacyCopy(text: string): boolean {
 }
 
 function selectCommand(button: HTMLElement): void {
-  const code = button.parentElement?.querySelector('.example-code');
+  const code = button.closest('li')?.querySelector('.example-code');
   if (code === null || code === undefined) return;
   const range = document.createRange();
   range.selectNodeContents(code);
@@ -84,12 +85,48 @@ function CopyCommand({
   );
 }
 
-/** A long block, such as a complete file, takes the full width and has its explanation below. */
-const isFile = (step: WorkedStep): boolean => step.text.split('\n').length > 3;
+/** A long block, such as a complete file, takes the full width and has its explanation above. */
+const isFile = (step: WorkedStep): boolean => {
+  const lines = step.text.split('\n');
+  return lines.length > 3 || lines.some((line) => line.length > MAX_SIDE_LINE);
+};
 
-/** The worked example of a lesson: commands in a left column, explanations beside them. */
+/** A longer line does not fit beside its explanation. */
+const MAX_SIDE_LINE = 62;
+
+export interface ExampleCaptions {
+  /** Null when every step is a command; then the note above the example says so. */
+  readonly command: string | null;
+  readonly saveAs: string;
+  readonly test: string;
+  readonly simple: string;
+  readonly error: string;
+}
+
+/** Says what a block is before the learner reads it: a file, its part in the example, a command. */
+function StepCaption({ step, captions }: { step: WorkedStep; captions: ExampleCaptions }) {
+  const file = fileCaption(step.text);
+  if (file === null) {
+    return step.kind === 'command' && captions.command !== null ? (
+      <p className="example-caption">{captions.command}</p>
+    ) : null;
+  }
+  return (
+    <p className="example-caption">
+      <span>
+        {captions.saveAs} <span className="mono">{file.name}</span>
+      </span>
+      {file.role !== 'file' && <span>{captions[file.role]}</span>}
+    </p>
+  );
+}
+
+/** The worked example of a lesson. A command has its explanation beside it, and a file above it. */
 export function WorkedExample({
   heading,
+  headingId,
+  level: Heading = 'h3',
+  captions,
   intro,
   note,
   steps,
@@ -99,6 +136,10 @@ export function WorkedExample({
   copiedLabel,
 }: {
   heading: string;
+  headingId: string;
+  /** The preview has no lesson title at level 2, so its parts start there. */
+  level?: 'h2' | 'h3';
+  captions: ExampleCaptions;
   intro: string;
   note?: string;
   steps: readonly WorkedStep[];
@@ -108,9 +149,11 @@ export function WorkedExample({
   copiedLabel: string;
 }) {
   return (
-    <section className="lesson-section">
+    <section className="lesson-section worked-example">
       <div className="section-head">
-        <h3>{heading}</h3>
+        <Heading id={headingId} tabIndex={-1}>
+          {heading}
+        </Heading>
         <span className="section-count mono">{countLabel}</span>
       </div>
       <p>
@@ -121,21 +164,23 @@ export function WorkedExample({
       <ol className="example-steps">
         {steps.map((step, index) => (
           <li className={isFile(step) ? 'example-step is-file' : 'example-step'} key={index}>
-            <div className="example-cmd">
+            <div className="example-head">
               <span className="example-num" aria-hidden="true">
                 {index + 1}.
               </span>
-              <CodeBlock
-                text={step.text}
-                language={step.language}
-                kind={step.kind}
-                className="example-code"
-              />
+              <StepCaption step={step} captions={captions} />
               <CopyCommand text={step.text} label={copyLabel} copiedLabel={copiedLabel} />
             </div>
             <p className="example-note">
               <InlineText text={step.comment} />
             </p>
+            <CodeBlock
+              text={step.text}
+              language={step.language}
+              kind={step.kind}
+              className="example-code"
+              wrap={false}
+            />
           </li>
         ))}
       </ol>

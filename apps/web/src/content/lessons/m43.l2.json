@@ -169,14 +169,55 @@
       },
       "paragraphs": [
         {
-          "en": "The simple solution looks for each number in the part of the list before it. It is short and correct. For 100 numbers it makes at most 4 950 comparisons, and nobody sees the time.",
-          "es": "La solución simple busca cada número en la parte de la lista anterior a él. Es corta y correcta. Con 100 números hace como máximo 4 950 comparaciones, y nadie ve el tiempo."
+          "en": "The simple solution looks for each number in the part of the list before it. It is short and correct. For 100 numbers it makes at most 4950 comparisons, and nobody sees the time.",
+          "es": "La solución simple busca cada número en la parte de la lista anterior a él. Es corta y correcta. Con 100 números hace como máximo 4950 comparaciones, y nadie ve el tiempo."
         },
         {
-          "en": "For 100 000 different numbers there are 4 999 950 000 comparisons. When the list is 10 times longer, the work is about 100 times more.",
-          "es": "Con 100 000 números distintos hay 4 999 950 000 comparaciones. Cuando la lista es 10 veces más larga, el trabajo es unas 100 veces mayor."
+          "en": "For 100000 different numbers there are 4 999 950 000 comparisons. When the list is 10 times longer, the work is about 100 times more.",
+          "es": "Con 100000 números distintos hay 4 999 950 000 comparaciones. Cuando la lista es 10 veces más larga, el trabajo es unas 100 veces mayor."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A list has 10 different numbers. How many comparisons does the simple solution make?",
+          "es": "Una lista tiene 10 números distintos. ¿Cuántas comparaciones hace la solución simple?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "10",
+              "es": "10"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Each number is compared with all the numbers before it, not with one.",
+              "es": "Cada número se compara con todos los anteriores, no con uno."
+            }
+          },
+          {
+            "text": {
+              "en": "45",
+              "es": "45"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "0 + 1 + 2 + … + 9 = 45. For a short list this is nothing.",
+              "es": "0 + 1 + 2 + … + 9 = 45. Con una lista corta no es nada."
+            }
+          },
+          {
+            "text": {
+              "en": "100",
+              "es": "100"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "A number is not compared with itself or with the numbers after it.",
+              "es": "Un número no se compara consigo mismo ni con los siguientes."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -196,7 +237,149 @@
           "en": "A package is a folder with a `package.json`. `exports` names the public doors. `types` names the file with the types, and `files` names what goes in the package. All other files stay private, so you can change them later. A version has three numbers. Increase the first when a change can break other programs, the second for a new function, and the third for a correction. Here we write these fields as a TypeScript value, so that the compiler and a test can check them.",
           "es": "Un paquete es una carpeta con un `package.json`. `exports` nombra las puertas públicas. `types` nombra el archivo con los tipos, y `files` nombra lo que entra en el paquete. Los demás archivos quedan privados, así que puedes cambiarlos más tarde. Una versión tiene tres números. Aumenta el primero cuando un cambio puede romper otros programas, el segundo con una función nueva y el tercero con una corrección. Aquí escribimos estos campos como un valor de TypeScript, para que el compilador y una prueba puedan comprobarlos."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "`n` is the length of a list of different numbers. `simple` is the number of steps of `simpleDoubles`, and `Set` is the number of steps of `doubles`. The list becomes 10 times longer, but the work does not always become 10 times larger.",
+          "es": "`n` es la longitud de una lista de números distintos. `simple` es el número de pasos de `simpleDoubles`, y `Set` es el número de pasos de `doubles`. La lista pasa a ser 10 veces más larga, pero el trabajo no siempre es 10 veces mayor."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "growth",
+          "title": "The list grows, and the work grows",
+          "objects": [
+            {
+              "id": "a",
+              "label": "n"
+            },
+            {
+              "id": "b",
+              "label": "n"
+            },
+            {
+              "id": "c",
+              "label": "simple"
+            },
+            {
+              "id": "d",
+              "label": "simple"
+            },
+            {
+              "id": "e",
+              "label": "Set"
+            },
+            {
+              "id": "f",
+              "label": "Set"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "i",
+              "label": "× 10",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "j",
+              "label": "≈ × 100",
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "id": "k",
+              "label": "× 10",
+              "from": "e",
+              "to": "f"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "e",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "f",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "1000",
+          "b": "10000",
+          "c": "499500",
+          "d": "49995000",
+          "e": "1000",
+          "f": "10000"
+        },
+        "check": {
+          "question": {
+            "en": "The list becomes 2 times longer. How much larger is the work of `simpleDoubles`?",
+            "es": "La lista pasa a ser 2 veces más larga. ¿Cuánto mayor es el trabajo de `simpleDoubles`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "About 2 times",
+                "es": "Unas 2 veces"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the growth of `doubles`. Its work follows the length.",
+                "es": "Este es el crecimiento de `doubles`. Su trabajo sigue a la longitud."
+              }
+            },
+            {
+              "text": {
+                "en": "About 4 times",
+                "es": "Unas 4 veces"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The work follows the square of the length, and 2 × 2 = 4.",
+                "es": "El trabajo sigue al cuadrado de la longitud, y 2 × 2 = 4."
+              }
+            },
+            {
+              "text": {
+                "en": "About 100 times",
+                "es": "Unas 100 veces"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is for a list that is 10 times longer.",
+                "es": "Esto es con una lista 10 veces más larga."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -216,6 +399,11 @@
           "en": "A proof about the work: for `n` different numbers, the simple solution compares number `i` with the `i` numbers before it, from 0 to `n − 1`. The sum is `n × (n − 1) / 2`. The new solution asks the first `Set` one time for each number, and the second `Set` at most one time. So it asks at most `2 × n` questions.",
           "es": "Una demostración sobre el trabajo: con `n` números distintos, la solución simple compara el número `i` con los `i` números anteriores, desde 0 hasta `n − 1`. La suma es `n × (n − 1) / 2`. La solución nueva pregunta al primer `Set` una vez por cada número, y al segundo `Set` como máximo una vez. Por eso hace como máximo `2 × n` preguntas."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -239,8 +427,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/doubles-simple.ts. `ids.entries()` gives each index with its element. `steps` counts the comparisons.",
-          "es": "Guarda esto como src/doubles-simple.ts. `ids.entries()` da cada índice con su elemento. `steps` cuenta las comparaciones."
+          "en": "`ids.entries()` gives each index with its element. `steps` counts the comparisons.",
+          "es": "`ids.entries()` da cada índice con su elemento. `steps` cuenta las comparaciones."
         }
       },
       {
@@ -248,8 +436,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/doubles.ts. A `Set` keeps the order of the first `add`. `default: code` gives the field `default` the new name `code`. `Object.values` gives the values of a record.",
-          "es": "Guarda esto como src/doubles.ts. Un `Set` conserva el orden del primer `add`. `default: code` da al campo `default` el nombre nuevo `code`. `Object.values` da los valores de un registro."
+          "en": "A `Set` keeps the order of the first `add`. `default: code` gives the field `default` the new name `code`. `Object.values` gives the values of a record.",
+          "es": "Un `Set` conserva el orden del primer `add`. `default: code` da al campo `default` el nombre nuevo `code`. `Object.values` da los valores de un registro."
         }
       },
       {
@@ -257,8 +445,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/doubles-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/doubles-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -266,8 +454,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/doubles.test.js. The second test demands a number of steps and not a time.",
-          "es": "Guarda esto como test/doubles.test.js. La segunda prueba exige un número de pasos y no un tiempo."
+          "en": "The second test demands a number of steps and not a time.",
+          "es": "La segunda prueba exige un número de pasos y no un tiempo."
         }
       },
       {
@@ -299,8 +487,8 @@
         "es": "¿Cuántas comparaciones hace la solución simple con 10 números distintos? ¿Y con 100? ¿Cuántas preguntas hace la solución nueva?"
       },
       "answer": {
-        "en": "10 × 9 / 2 = 45, and 100 × 99 / 2 = 4 950. The new solution asks 10 and 100 questions, because all the numbers are different.",
-        "es": "10 × 9 / 2 = 45, y 100 × 99 / 2 = 4 950. La solución nueva hace 10 y 100 preguntas, porque todos los números son distintos."
+        "en": "10 × 9 / 2 = 45, and 100 × 99 / 2 = 4950. The new solution asks 10 and 100 questions, because all the numbers are different.",
+        "es": "10 × 9 / 2 = 45, y 100 × 99 / 2 = 4950. La solución nueva hace 10 y 100 preguntas, porque todos los números son distintos."
       }
     },
     {

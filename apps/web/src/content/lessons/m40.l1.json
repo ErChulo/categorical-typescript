@@ -168,7 +168,48 @@
           "en": "The type is `(dueDay: number) => number`, but the function has two more inputs that nobody sees: today and the table. The same call can give a different result tomorrow. A test that passes today can fail next week.",
           "es": "El tipo es `(dueDay: number) => number`, pero la función tiene dos entradas más que nadie ve: el día de hoy y la tabla. La misma llamada puede dar mañana un resultado distinto. Una prueba que pasa hoy puede fallar la próxima semana."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "On day 100, a test says that `simpleFeeToday(97)` is `150`, and it passes. What does the same call give on day 102?",
+          "es": "El día 100, una prueba dice que `simpleFeeToday(97)` es `150`, y pasa. ¿Qué da la misma llamada el día 102?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`150`",
+              "es": "`150`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The function reads the clock, so the late days increase.",
+              "es": "La función lee el reloj, así que los días de retraso aumentan."
+            }
+          },
+          {
+            "text": {
+              "en": "`250`",
+              "es": "`250`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "5 late days × 50 = 250. The test fails, and nobody changed the code.",
+              "es": "5 días de retraso × 50 = 250. La prueba falla, y nadie ha cambiado el código."
+            }
+          },
+          {
+            "text": {
+              "en": "An error",
+              "es": "Un error"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The call is correct. Only its hidden input is different.",
+              "es": "La llamada es correcta. Solo su entrada oculta es distinta."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -188,7 +229,139 @@
           "en": "The table does not change: `withFee(table, cents)` gives a new table with the next version number. Old cases can keep the old table. A value that never changes is safe to share.",
           "es": "La tabla no cambia: `withFee(table, cents)` da una tabla nueva con el número de versión siguiente. Los casos antiguos pueden conservar la tabla antigua. Un valor que no cambia nunca se puede compartir con seguridad."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "`withFee` makes a second table and does not change the first. The old case and the new case use the same function with different tables. The second line of a table is its fee for one day.",
+          "es": "`withFee` crea una segunda tabla y no cambia la primera. El caso antiguo y el caso nuevo usan la misma función con tablas distintas. La segunda línea de una tabla es su comisión por un día."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "old-table-stays",
+          "title": "A new table, and the old table stays",
+          "objects": [
+            {
+              "id": "a",
+              "label": "version 1"
+            },
+            {
+              "id": "b",
+              "label": "version 2"
+            },
+            {
+              "id": "m",
+              "label": "number"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "withFee",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "feeOn(100, 97)",
+              "from": "a",
+              "to": "m"
+            },
+            {
+              "id": "h",
+              "label": "feeOn(100, 97)",
+              "from": "b",
+              "to": "n"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "m",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "50",
+          "b": "80",
+          "m": "150",
+          "n": "240"
+        },
+        "unit": {
+          "en": "Amounts in cents (fictional).",
+          "es": "Importes en céntimos (ficticios)."
+        },
+        "money": [
+          "a",
+          "b",
+          "m",
+          "n"
+        ],
+        "check": {
+          "question": {
+            "en": "The office makes a version 3 with 100 cents. An old case keeps version 1, with the due day 98. Which fee does it have on day 100?",
+            "es": "La oficina crea una versión 3 con 100 céntimos. Un caso antiguo conserva la versión 1, con el día límite 98. ¿Qué comisión tiene el día 100?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "100 cents",
+                "es": "100 céntimos"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "2 late days × 50 = 100. No later version can change this result.",
+                "es": "2 días de retraso × 50 = 100. Ninguna versión posterior puede cambiar este resultado."
+              }
+            },
+            {
+              "text": {
+                "en": "160 cents",
+                "es": "160 céntimos"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the result with version 2.",
+                "es": "Este es el resultado con la versión 2."
+              }
+            },
+            {
+              "text": {
+                "en": "200 cents",
+                "es": "200 céntimos"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the result with version 3.",
+                "es": "Este es el resultado con la versión 3."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -208,6 +381,11 @@
           "en": "A proof that the result depends only on the parameters: `feeOn` calls only `Math.max` and reads only its three parameters. So two calls with equal parameters give equal results. You cannot say this about `simpleFeeToday`.",
           "es": "Una demostración de que el resultado depende solo de los parámetros: `feeOn` llama solo a `Math.max` y lee solo sus tres parámetros. Por eso dos llamadas con parámetros iguales dan resultados iguales. No puedes decir esto de `simpleFeeToday`."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -231,8 +409,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/clock-simple.ts. `Date.now()` gives the milliseconds since 1 January 1970, and one day has 86 400 000. The clock and the table are hidden inputs.",
-          "es": "Guarda esto como src/clock-simple.ts. `Date.now()` da los milisegundos desde el 1 de enero de 1970, y un día tiene 86 400 000. El reloj y la tabla son entradas ocultas."
+          "en": "`Date.now()` gives the milliseconds since 1 January 1970, and one day has 86 400 000. The clock and the table are hidden inputs.",
+          "es": "`Date.now()` da los milisegundos desde el 1 de enero de 1970, y un día tiene 86 400 000. El reloj y la tabla son entradas ocultas."
         }
       },
       {
@@ -240,8 +418,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/clock.ts. `feeOn` has no hidden input. `makeFee` connects it to an office.",
-          "es": "Guarda esto como src/clock.ts. `feeOn` no tiene ninguna entrada oculta. `makeFee` la conecta con una oficina."
+          "en": "`feeOn` has no hidden input. `makeFee` connects it to an office.",
+          "es": "`feeOn` no tiene ninguna entrada oculta. `makeFee` la conecta con una oficina."
         }
       },
       {
@@ -249,8 +427,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/clock-checks.ts. The two marked lines are expected errors. The last line is the only place with the real clock.",
-          "es": "Guarda esto como src/clock-checks.ts. Las dos líneas marcadas son errores esperados. La última línea es el único lugar con el reloj real."
+          "en": "The two marked lines are expected errors. The last line is the only place with the real clock.",
+          "es": "Las dos líneas marcadas son errores esperados. La última línea es el único lugar con el reloj real."
         }
       },
       {
@@ -258,8 +436,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/clock.test.js. The second test changes the day by hand. No test waits for the real clock.",
-          "es": "Guarda esto como test/clock.test.js. La segunda prueba cambia el día a mano. Ninguna prueba espera el reloj real."
+          "en": "The second test changes the day by hand. No test waits for the real clock.",
+          "es": "La segunda prueba cambia el día a mano. Ninguna prueba espera el reloj real."
         }
       },
       {

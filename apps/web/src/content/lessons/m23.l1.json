@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure two-passes"
     },
     "IC07": {
       "status": "present",
@@ -149,8 +150,8 @@
           "es": "La regla (ficticia): «Cada pago mensual sube un 2 por ciento, redondeado hacia abajo a un céntimo entero. Después se resta una comisión de 100 céntimos. La regla se aplica a la lista de pagos de una oficina y al pago de un miembro. Un miembro puede no tener pago»."
         },
         {
-          "en": "The rule for one payment is a composite: first `raise`, then `subtractFee`. For 10 000 cents it gives 10 200 and then 10 100. The list and the missing payment are not part of this calculation.",
-          "es": "La regla para un pago es una compuesta: primero `raise`, después `subtractFee`. Con 10 000 céntimos da 10 200 y después 10 100. La lista y el pago ausente no forman parte de este cálculo."
+          "en": "The rule for one payment is a composite: first `raise`, then `subtractFee`. For 10000 cents it gives 10200 and then 10100. The list and the missing payment are not part of this calculation.",
+          "es": "La regla para un pago es una compuesta: primero `raise`, después `subtractFee`. Con 10000 céntimos da 10200 y después 10100. La lista y el pago ausente no forman parte de este cálculo."
         }
       ]
     },
@@ -168,7 +169,48 @@
           "en": "The rule is now in two places. When the plan changes the fee, a person must find both. The code for the structure and the code for the rule are mixed, so you cannot test the rule alone.",
           "es": "La regla está ahora en dos lugares. Cuando el plan cambia la comisión, una persona debe encontrar los dos. El código de la estructura y el código de la regla están mezclados, así que no puedes probar la regla sola."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "In the second copy, somebody subtracts the fee of 100 first and then adds the 2 percent. The payment is 10000 cents (fictional). How does this copy compare with the first one?",
+          "es": "En la segunda copia, alguien resta primero la comisión de 100 y después suma el 2 por ciento. El pago es de 10000 céntimos (ficticio). ¿Cómo se compara esta copia con la primera?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "It gives the same amount.",
+              "es": "Da el mismo importe."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The two steps are the same, but their order is not. The first copy raises 10000, and this copy raises only 9900.",
+              "es": "Los dos pasos son los mismos, pero su orden no. La primera copia sube 10000, y esta copia sube solo 9900."
+            }
+          },
+          {
+            "text": {
+              "en": "It gives 2 cents less.",
+              "es": "Da 2 céntimos menos."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The first copy gives 10100, and this copy gives 10098. The difference is so small that nobody looks for it.",
+              "es": "La primera copia da 10100, y esta copia da 10098. La diferencia es tan pequeña que nadie la busca."
+            }
+          },
+          {
+            "text": {
+              "en": "It gives 2 cents more.",
+              "es": "Da 2 céntimos más."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The raise is now 2 percent of a smaller number.",
+              "es": "La subida es ahora el 2 por ciento de un número menor."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -181,14 +223,168 @@
           "es": "Escribe la regla una vez, para un valor: `newPayment : number → number`. Después deja que cada estructura la aplique. `mapArray(f, items)` aplica `f` a cada elemento. `mapOption(f, option)` aplica `f` al valor si existe."
         },
         {
-          "en": "`Option` is a type constructor: it takes a type `A` and gives the type `Option<A>`. A type constructor alone is not a functor. A functor on types is a type constructor `F` together with a `map` that obeys two laws. Identity: `map(id) = id`. Composition: `map(g ∘ f) = map(g) ∘ map(f)`.",
-          "es": "`Option` es un constructor de tipos: recibe un tipo `A` y da el tipo `Option<A>`. Un constructor de tipos solo no es un funtor. Un funtor sobre tipos es un constructor de tipos `F` junto con un `map` que cumple dos leyes. Identidad: `map(id) = id`. Composición: `map(g ∘ f) = map(g) ∘ map(f)`."
+          "en": "`Option` is a type constructor: it takes a type `A` and gives the type `Option<A>`. A type constructor alone is not a functor. It also needs a `map` that obeys the two laws below.",
+          "es": "`Option` es un constructor de tipos: recibe un tipo `A` y da el tipo `Option<A>`. Un constructor de tipos solo no es un funtor. Necesita además un `map` que cumpla las dos leyes de abajo."
         },
         {
           "en": "The laws say that `map` changes the values and keeps the structure. The composition law has a practical use. Two passes over a list, first `raise` and then `subtractFee`, give the same list as one pass with `newPayment`.",
           "es": "Las leyes dicen que `map` cambia los valores y conserva la estructura. La ley de composición tiene un uso práctico. Dos pasadas por una lista, primero `raise` y después `subtractFee`, dan la misma lista que una pasada con `newPayment`."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Functor on types",
+            "es": "Funtor sobre tipos"
+          },
+          "meaning": {
+            "en": "A type constructor `F` together with a `map` that obeys the identity law and the composition law.",
+            "es": "Un constructor de tipos `F` junto con un `map` que cumple la ley de identidad y la ley de composición."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Identity",
+            "es": "Identidad"
+          },
+          "formula": "map(id) = id",
+          "meaning": {
+            "en": "To do nothing to each value is to do nothing to the structure.",
+            "es": "No hacer nada a cada valor es no hacer nada a la estructura."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Composition",
+            "es": "Composición"
+          },
+          "formula": "map(g ∘ f) = map(g) ∘ map(f)",
+          "meaning": {
+            "en": "One pass with both steps gives the same as two passes.",
+            "es": "Una pasada con los dos pasos da lo mismo que dos pasadas."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 makes a list in the middle. Path 2 makes no such list. The composition law says that the last list is the same.",
+          "es": "El camino 1 forma una lista intermedia. El camino 2 no la forma. La ley de composición dice que la última lista es la misma."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "two-passes",
+          "title": "Two passes or one pass",
+          "objects": [
+            {
+              "id": "a",
+              "label": "number[]"
+            },
+            {
+              "id": "b",
+              "label": "number[]"
+            },
+            {
+              "id": "c",
+              "label": "number[]"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "map(raise)",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "map(subtractFee)",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "map(newPayment)",
+              "from": "a",
+              "to": "c"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "map(subtractFee) ∘ map(raise) = map(newPayment)",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "[10000, 2550]",
+          "b": "[10200, 2601]",
+          "c": "[10100, 2501]"
+        },
+        "check": {
+          "question": {
+            "en": "What does the law let you do?",
+            "es": "¿Qué te permite hacer la ley?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Replace two passes with one pass.",
+                "es": "Cambiar dos recorridos por uno."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The result stays the same for each list, and the program does less work.",
+                "es": "El resultado es el mismo para cada lista, y el programa trabaja menos."
+              }
+            },
+            {
+              "text": {
+                "en": "Do the two passes in the other order.",
+                "es": "Hacer los dos recorridos en el otro orden."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "For 10000, fee first gives 9900 and then 10098. The rule gives 10100.",
+                "es": "Con 10000, primero la comisión da 9900 y después 10098. La regla da 10100."
+              }
+            }
+          ]
+        },
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
+        }
+      }
     },
     {
       "heading": {
@@ -212,6 +408,12 @@
           "en": "The law joins two passes. It does not join two roundings. A raise of 2 percent and then of 3 percent, each rounded down, is not always one raise of 5.06 percent. For 199 cents the results are 208 and 209.",
           "es": "La ley une dos pasadas. No une dos redondeos. Una subida del 2 por ciento y después del 3 por ciento, cada una redondeada hacia abajo, no siempre es una sola subida del 5,06 por ciento. Con 199 céntimos los resultados son 208 y 209."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof",
+        "limits"
       ]
     }
   ],
@@ -235,8 +437,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/payments-simple.ts. The rule is written two times.",
-          "es": "Guarda esto como src/payments-simple.ts. La regla está escrita dos veces."
+          "en": "The rule is written two times.",
+          "es": "La regla está escrita dos veces."
         }
       },
       {
@@ -244,8 +446,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/raise.ts. It is the rule for one payment.",
-          "es": "Guarda esto como src/raise.ts. Es la regla para un pago."
+          "en": "It is the rule for one payment.",
+          "es": "Es la regla para un pago."
         }
       },
       {
@@ -253,8 +455,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/option.ts. It has the two structures and no pension rule.",
-          "es": "Guarda esto como src/option.ts. Tiene las dos estructuras y ninguna regla de pensiones."
+          "en": "It has the two structures and no pension rule.",
+          "es": "Tiene las dos estructuras y ninguna regla de pensiones."
         }
       },
       {
@@ -262,8 +464,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/functor-checks.ts. The first value is an expected error. The function mapPositive has a correct type and is not a lawful map.",
-          "es": "Guarda esto como src/functor-checks.ts. El primer valor es un error esperado. La función mapPositive tiene un tipo correcto y no es un map que cumpla las leyes."
+          "en": "The first value is an expected error. The function mapPositive has a correct type and is not a lawful map.",
+          "es": "El primer valor es un error esperado. La función mapPositive tiene un tipo correcto y no es un map que cumpla las leyes."
         }
       },
       {
@@ -271,8 +473,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/functor.test.js. The tests show both laws, a counterexample and the limit of the composition law.",
-          "es": "Guarda esto como test/functor.test.js. Las pruebas muestran las dos leyes, un contraejemplo y el límite de la ley de composición."
+          "en": "The tests show both laws, a counterexample and the limit of the composition law.",
+          "es": "Las pruebas muestran las dos leyes, un contraejemplo y el límite de la ley de composición."
         }
       },
       {

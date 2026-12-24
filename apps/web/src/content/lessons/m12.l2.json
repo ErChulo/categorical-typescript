@@ -12,23 +12,23 @@
   "instructionalContract": {
     "IC01": {
       "status": "present",
-      "evidence": "sections.0 presents a payment that cannot return, a log that returns nothing useful, an acknowledgement and a missing JSON property"
+      "evidence": "sections.0 states a fictional pension rule in prose"
     },
     "IC02": {
       "status": "present",
-      "evidence": "prerequisites.modules: M11; prerequisites.lessons: M12.L1"
+      "evidence": "prerequisites"
     },
     "IC03": {
       "status": "present",
-      "evidence": "sections.0 to sections.3"
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
     },
     "IC04": {
       "status": "present",
-      "evidence": "sections.1 to sections.3 define never, void, undefined, null and Unit, and sections.3 classifies 0, 1, null, undefined, void and never"
+      "evidence": "sections.2 gives the definition"
     },
     "IC05": {
       "status": "present",
-      "evidence": "sections.0 to sections.3 explain type, value, return marker, bottom type, strictNullChecks, assignability, unknown, any, literal and contextual void functions, the union bar |, and runtime events"
+      "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
       "status": "planned"
@@ -39,35 +39,35 @@
     },
     "IC08": {
       "status": "present",
-      "evidence": "example.steps[1] adds the never and void functions; example.steps[3] starts the void, null and undefined checks; example.steps[4] adds the three expected errors; example.notes.1 and example.notes.2 explain the emitted files"
+      "evidence": "sections and example.steps explain the syntax"
     },
     "IC09": {
       "status": "present",
-      "evidence": "example.steps and sections.3"
+      "evidence": "example.steps"
     },
     "IC10": {
       "status": "present",
-      "evidence": "example.steps[3] and example.steps[4] and practice M12.L2.P1 to M12.L2.P3 state the void, null and never failures; sections.2 to sections.3 state the limits"
+      "evidence": "the files show an expected compiler error or a failing counterexample"
     },
     "IC11": {
       "status": "present",
-      "evidence": "sections.2 and sections.3 state compile-time versus runtime events, no any, no totality proof, no browser compiler and the strictNullChecks assumption"
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
     },
     "IC12": {
       "status": "present",
-      "evidence": "example.steps records tsc --noEmit, tsc and eleven passing tests"
+      "evidence": "example.steps"
     },
     "IC13": {
       "status": "present",
-      "evidence": "practice M12.L2.P1 to M12.L2.P3"
+      "evidence": "practice"
     },
     "IC14": {
       "status": "present",
-      "evidence": "example.steps and example.notes.4 record TypeScript 7.0.2, Node.js 24.22.1 and the test result"
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 and sections.3 connect M12.L1 to M12.L2, M13 and M38"
+      "evidence": "sections.0 or sections.3 connects the other lessons"
     },
     "IC16": {
       "status": "present",
@@ -151,101 +151,347 @@
   "sections": [
     {
       "heading": {
-        "en": "Four results, not one",
-        "es": "Cuatro resultados, no uno"
+        "en": "Four ways to have nothing",
+        "es": "Cuatro formas de no tener nada"
       },
       "paragraphs": [
         {
-          "en": "`noPayment()` from lesson 12.1 cannot return a payment. `acknowledge()` returns the same unit value for every payment. `logPayment()` is a placeholder that returns no useful value; it writes no log in this example. A payment record read from JSON can omit `amount`; the missing property is `undefined`. These four results are easy to call \"nothing\", but they are different.",
-          "es": "`noPayment()` de la lección 12.1 no puede devolver un pago. `acknowledge()` devuelve el mismo valor unitario para cada pago. `logPayment()` es un marcador de posición que no devuelve un valor útil; no escribe ningún registro en este ejemplo. Un registro de pago leído de JSON puede omitir `amount`; la propiedad faltante es `undefined`. Estos cuatro resultados son fáciles de llamar «nada», pero son distintos."
+          "en": "The rule (fictional): \"The office reads the amount of a payment. If the amount is absent, the program stops with a message.\"",
+          "es": "La regla (ficticia): «La oficina lee el importe de un pago. Si el importe falta, el programa termina con un mensaje.»"
         },
         {
-          "en": "`never` is a type with no values. `void` is a return-type marker. `undefined` and `null` are types with one value each under `strictNullChecks`. The first is a compile-time impossibility; the second describes a function result that the caller should not use; the last two are runtime values. This lesson keeps the four apart.",
-          "es": "`never` es un tipo sin valores. `void` es una marca de tipo de retorno. `undefined` y `null` son tipos con un valor cada uno con `strictNullChecks`. El primero es una imposibilidad en tiempo de compilación; el segundo describe un resultado que quien llama no debe usar; los dos últimos son valores en ejecución. Esta lección mantiene separados los cuatro."
-        },
-        {
-          "en": "The lesson assumes `strictNullChecks` is on and `any` is not used in the model. The pension data is fictional. The examples continue `pension-lab` from lesson 12.1. The next sections define `never`, `void`, `undefined` and `null`, then classify all six boundary words: `0`, `1`, `null`, `undefined`, `void` and `never`.",
-          "es": "La lección supone que `strictNullChecks` está activo y que `any` no se usa en el modelo. Los datos de pensión son ficticios. Los ejemplos continúan `pension-lab` de la lección 12.1. Las secciones siguientes definen `never`, `void`, `undefined` y `null`, y luego clasifican las seis palabras límite: `0`, `1`, `null`, `undefined`, `void` y `never`."
+          "en": "A program can have \"nothing\" in different ways: a function that never returns, a result that nobody uses, a field that is absent, an empty value that a person wrote. TypeScript has a word for each: `never`, `void`, `undefined` and `null`.",
+          "es": "Un programa puede tener «nada» de distintas formas: una función que nunca retorna, un resultado que nadie usa, un campo que falta, un valor vacío que escribió una persona. TypeScript tiene una palabra para cada una: `never`, `void`, `undefined` y `null`."
         }
       ]
     },
     {
       "heading": {
-        "en": "Never: no value, every type",
-        "es": "Never: ningún valor, todos los tipos"
+        "en": "One `undefined` for each problem",
+        "es": "Un `undefined` para cada problema"
       },
       "paragraphs": [
         {
-          "en": "`never` is the bottom type. No value has type `never`. It is assignable to every type; no type except `never` is assignable to `never`. `T | never` is `T`, because a union with `never` adds no value. The vertical bar `|` is the union operator from lesson 11.2. The compiler uses `never` to mark a branch that it can prove unreachable.",
-          "es": "`never` es el tipo inferior. Ningún valor tiene tipo `never`. Es asignable a cada tipo; ningún tipo excepto `never` es asignable a `never`. `T | never` es `T`, porque una unión con `never` no agrega ningún valor. La barra vertical `|` es el operador de unión de la lección 11.2. El compilador usa `never` para marcar una rama que puede demostrar inalcanzable."
+          "en": "The simple function catches each problem and returns `undefined`. The caller gets one clear type: `number | undefined`.",
+          "es": "La función simple atrapa cada problema y devuelve `undefined`. Quien llama recibe un tipo claro: `number | undefined`."
         },
         {
-          "en": "A function with return type `never` must not return normally. It can throw, loop forever, or return another `never` expression. The compiler checks that a `return` does not produce a value; it does not prove that the function terminates. `failPayment(reason): never` throws. `noPayment()` from lesson 12.1 has the same shape. A valid `never` argument cannot be constructed, so the tests call these functions only to force the throws.",
-          "es": "Una función con tipo de retorno `never` no debe retornar normalmente. Puede lanzar un error, repetir para siempre o devolver otra expresión `never`. El compilador comprueba que un `return` no produzca un valor; no demuestra que la función termine. `failPayment(reason): never` lanza un error. `noPayment()` de la lección 12.1 tiene la misma forma. No se puede construir una entrada válida de tipo `never`, así que las pruebas llaman a estas funciones solo para forzar los lanzamientos."
-        },
-        {
-          "en": "`never` is a compile-time type with no runtime value. The compiler accepts `declare const empty: never; const s: string = empty;` because `never` is assignable to `string`. It rejects `const x: never = 'x'` because no string value has type `never`. The check disappears from the emitted JavaScript; a thrown error is a runtime event, not a value of type `never`.",
-          "es": "`never` es un tipo de tiempo de compilación sin valor en ejecución. El compilador acepta `declare const empty: never; const s: string = empty;` porque `never` es asignable a `string`. Rechaza `const x: never = 'x'` porque ningún valor de tipo `string` tiene tipo `never`. La comprobación desaparece del JavaScript emitido; un error lanzado es un evento en ejecución, no un valor de tipo `never`."
-        },
-        {
-          "en": "`any` breaks the rule: it is assignable to every type except `never`, and every type is assignable to `any`. The model excludes it. A function that throws or loops is not total, and the compiler does not enforce totality; `never` marks the cases where no normal return is possible.",
-          "es": "`any` rompe la regla: es asignable a cada tipo excepto `never`, y cada tipo es asignable a `any`. El modelo lo excluye. Una función que lanza un error o entra en un bucle no es total, y el compilador no impone la totalidad; `never` marca los casos en que no es posible un retorno normal."
+          "en": "But a broken text and a payment with no amount give the same result. The first is an error of the sender. The second is a normal record that is not complete. The caller cannot know which one occurred.",
+          "es": "Pero un texto roto y un pago sin importe dan el mismo resultado. El primero es un error de quien envía. El segundo es un registro normal que no está completo. Quien llama no puede saber cuál ocurrió."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The simple function reads `amount` from the text `{\"amount\":null}`. Its result type is `number | undefined`. What does it return?",
+          "es": "La función simple lee `amount` del texto `{\"amount\":null}`. Su tipo de resultado es `number | undefined`. ¿Qué devuelve?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The field is there, and nothing throws, so `catch` does not run.",
+              "es": "El campo está ahí, y nada lanza un error, así que `catch` no se ejecuta."
+            }
+          },
+          {
+            "text": {
+              "en": "`0`",
+              "es": "`0`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "JavaScript does not change the value when it reads a field.",
+              "es": "JavaScript no cambia el valor cuando lee un campo."
+            }
+          },
+          {
+            "text": {
+              "en": "`null`",
+              "es": "`null`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The type does not contain this value, but `JSON.parse` gives `any`, and the compiler asks nothing. There is more than one \"nothing\".",
+              "es": "El tipo no contiene este valor, pero `JSON.parse` da `any`, y el compilador no pregunta nada. Hay más de una «nada»."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
-        "en": "Void: no useful result",
-        "es": "Void: sin resultado útil"
+        "en": "What each word promises",
+        "es": "Qué promete cada palabra"
       },
       "paragraphs": [
         {
-          "en": "`void` is the return type of a function whose result the caller should not use. It is not a type with exactly one value in this course, and it is not `Unit`. A function annotated `(): void` can return no value; a function that reaches its end returns `undefined` at runtime. `void` and `undefined` are different types: `undefined` is assignable to `void`, but `void` is not assignable to `undefined`.",
-          "es": "`void` es el tipo de retorno de una función cuyo resultado quien llama no debe usar. No es un tipo con exactamente un valor en este curso, y no es `Unit`. Una función anotada `(): void` no puede devolver un valor; una función que llega a su final devuelve `undefined` en ejecución. `void` y `undefined` son tipos distintos: `undefined` es asignable a `void`, pero `void` no es asignable a `undefined`."
+          "en": "`never` is the empty type of lesson 12.1. A function with the result `never` throws or never stops. You can use it in each place, because it adds no value: `number | never` is `number`. So `payment.amount ?? failPayment(…)` has the type `number`.",
+          "es": "`never` es el tipo vacío de la lección 12.1. Una función con el resultado `never` lanza un error o nunca termina. Puedes usarlo en cada lugar, porque no añade ningún valor: `number | never` es `number`. Así que `payment.amount ?? failPayment(…)` tiene el tipo `number`."
         },
         {
-          "en": "The position matters. A literal function annotated `(): void` must not return a value: `const bad: () => void = (): void => 42;` fails with TS2322. A contextual `() => void` callback may return a value that is ignored: `[1, 2].forEach((value) => value + 1)` compiles. The callback's result is discarded, and the compiler does not warn.",
-          "es": "La posición importa. Una función literal anotada `(): void` no debe devolver un valor: `const bad: () => void = (): void => 42;` falla con TS2322. Una función de retorno `() => void` en posición contextual puede devolver un valor que se ignora: `[1, 2].forEach((value) => value + 1)` compila. El resultado de la función se descarta, y el compilador no avisa."
+          "en": "`void` speaks to the caller: do not use this result. In this course it is not `1`, because it does not say what the value is. When the function runs, it gives `undefined`.",
+          "es": "`void` le habla a quien llama: no uses este resultado. En este curso no es `1`, porque no dice cuál es el valor. Cuando la función se ejecuta, da `undefined`."
         },
         {
-          "en": "`noReturn(): void {}` reaches its end; at runtime the result is `undefined`. `logPayment(amount): void` is a placeholder that writes no log in this example and returns no useful value; at runtime it also returns `undefined`. The type tells the caller to ignore the result; the runtime value is still `undefined`. TypeScript erases the `void` annotation, so the emitted function returns an ordinary `undefined`.",
-          "es": "`noReturn(): void {}` llega a su final; en ejecución el resultado es `undefined`. `logPayment(amount): void` es un marcador de posición que no escribe ningún registro en este ejemplo y no devuelve un valor útil; en ejecución también devuelve `undefined`. El tipo dice a quien llama que ignore el resultado; el valor en ejecución sigue siendo `undefined`. TypeScript borra la anotación `void`, así que la función emitida devuelve un `undefined` normal."
-        },
-        {
-          "en": "`void` is not `never`. `never` has no normal return at all; `void` returns, but the result has no use. A function that throws has type `never`; a function that falls through has type `void` and returns `undefined`. The tests compare the runtime results.",
-          "es": "`void` no es `never`. `never` no tiene ningún retorno normal; `void` retorna, pero el resultado no tiene uso. Una función que lanza un error tiene tipo `never`; una función que termina sin retorno tiene tipo `void` y devuelve `undefined`. Las pruebas comparan los resultados en ejecución."
+          "en": "The position of `void` matters. A function that you write as `(): void` cannot return 42. But `forEach` accepts a function that returns a number, because `forEach` ignores the result.",
+          "es": "La posición de `void` importa. Una función que escribes como `(): void` no puede devolver 42. Pero `forEach` acepta una función que devuelve un número, porque `forEach` ignora el resultado."
         }
-      ]
+      ],
+      "table": {
+        "caption": {
+          "en": "Four words for \"nothing\"",
+          "es": "Cuatro palabras para «nada»"
+        },
+        "columns": [
+          {
+            "en": "Type",
+            "es": "Tipo"
+          },
+          {
+            "en": "Values",
+            "es": "Valores"
+          },
+          {
+            "en": "When the program runs",
+            "es": "Cuando el programa se ejecuta"
+          },
+          {
+            "en": "Use it for",
+            "es": "Úsalo para"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "`never`",
+              "es": "`never`"
+            },
+            {
+              "en": "none: this is `0`",
+              "es": "ninguno: este es `0`"
+            },
+            {
+              "en": "The function does not return.",
+              "es": "La función no retorna."
+            },
+            {
+              "en": "a path that cannot return",
+              "es": "un camino que no puede retornar"
+            }
+          ],
+          [
+            {
+              "en": "`void`",
+              "es": "`void`"
+            },
+            {
+              "en": "not a set of values",
+              "es": "no es un conjunto de valores"
+            },
+            {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            {
+              "en": "a result that the caller must ignore",
+              "es": "un resultado que quien llama debe ignorar"
+            }
+          ],
+          [
+            {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            {
+              "en": "one: this is `Unit`, a `1`",
+              "es": "uno: este es `Unit`, un `1`"
+            },
+            {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            {
+              "en": "a value that is absent",
+              "es": "un valor que falta"
+            }
+          ],
+          [
+            {
+              "en": "`null`",
+              "es": "`null`"
+            },
+            {
+              "en": "one: a different `1`",
+              "es": "uno: un `1` distinto"
+            },
+            {
+              "en": "`null`",
+              "es": "`null`"
+            },
+            {
+              "en": "an empty value that you write",
+              "es": "un valor vacío que escribes"
+            }
+          ]
+        ]
+      },
+      "figure": {
+        "caption": {
+          "en": "If the amount is there, it goes directly to `number`. If it is absent, `failPayment` throws. The arrow `absurd` keeps the types correct, but no value goes along it.",
+          "es": "Si el importe está, va directamente a `number`. Si falta, `failPayment` lanza un error. La flecha `absurd` mantiene los tipos correctos, pero ningún valor pasa por ella."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "never-adds-nothing",
+          "title": "The path through never brings no value",
+          "objects": [
+            {
+              "id": "a",
+              "label": "payment"
+            },
+            {
+              "id": "b",
+              "label": "number"
+            },
+            {
+              "id": "c",
+              "label": "undefined"
+            },
+            {
+              "id": "d",
+              "label": "never"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "amount",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "absent",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "throw",
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "id": "i",
+              "label": "absurd",
+              "from": "d",
+              "to": "b"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "You change the result type of `failPayment` from `never` to `void`. The function still throws. What occurs in `amountOf`?",
+            "es": "Cambias el tipo del resultado de `failPayment` de `never` a `void`. La función todavía lanza un error. ¿Qué ocurre en `amountOf`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Nothing changes.",
+                "es": "No cambia nada."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The program does the same, but the compiler reads only the type.",
+                "es": "El programa hace lo mismo, pero el compilador lee solo el tipo."
+              }
+            },
+            {
+              "text": {
+                "en": "The compiler shows an error.",
+                "es": "El compilador muestra un error."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The result is now `number | void`, and `void` does not go into `number`. Only `never` goes into each type.",
+                "es": "El resultado es ahora `number | void`, y `void` no entra en `number`. Solo `never` entra en cada tipo."
+              }
+            },
+            {
+              "text": {
+                "en": "`amountOf` returns `undefined`.",
+                "es": "`amountOf` devuelve `undefined`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The function still throws, so there is no result.",
+                "es": "La función todavía lanza un error, así que no hay resultado."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
-        "en": "Unit, null and absence",
-        "es": "Unidad, null y ausencia"
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
       },
       "paragraphs": [
         {
-          "en": "Under `strictNullChecks`, `undefined` and `null` are distinct types with one value each. They are assignable to `any` and `unknown`, and `undefined` is also assignable to `void`; neither is assignable to the other, and neither is assignable to `never`. `type Unit = undefined` is a course alias for the one-value `undefined` type, not a new runtime value.",
-          "es": "Con `strictNullChecks`, `undefined` y `null` son tipos distintos con un valor cada uno. Son asignables a `any` y `unknown`, y `undefined` también es asignable a `void`; ninguno es asignable al otro, y ninguno es asignable a `never`. `type Unit = undefined` es un alias del curso para el tipo `undefined` de un valor, no un valor nuevo en ejecución."
+          "en": "The compiler accepts `undefined` in the place of `void`, but not the opposite. It rejects `null` in the place of `undefined`. The option `strictNullChecks` must be on. Without it, `null` and `undefined` go into almost each type.",
+          "es": "El compilador acepta `undefined` en el lugar de `void`, pero no lo contrario. Rechaza `null` en el lugar de `undefined`. La opción `strictNullChecks` debe estar activada. Sin ella, `null` y `undefined` entran en casi todos los tipos."
         },
         {
-          "en": "`undefined` as unit is a representation choice. A missing property, an unassigned variable and a function with no return all read as `undefined`; the type alone does not say why. `null` is a separate value: `null === undefined` is false and `typeof null` is `'object'`. A tag, or the Option type in M38, keeps absence and unit apart when the difference matters.",
-          "es": "`undefined` como unidad es una elección de representación. Una propiedad faltante, una variable sin asignar y una función sin retorno se leen como `undefined`; el tipo por sí solo no dice por qué. `null` es un valor separado: `null === undefined` es falso y `typeof null` es `'object'`. Una etiqueta, o el tipo Option de M38, mantiene separadas la ausencia y la unidad cuando la diferencia importa."
+          "en": "The tests run the four words. They show the one result that hides two problems, and the message of `failPayment`.",
+          "es": "Las pruebas ejecutan las cuatro palabras. Muestran el resultado único que oculta dos problemas, y el mensaje de `failPayment`."
         },
         {
-          "en": "The runtime events are not types. `never` has no runtime value; `void` is erased; `undefined` and `null` are values. A missing JSON property is `undefined` at runtime. A thrown payment failure is an error, not a `never` value. A function without `return` produces `undefined`. The tests observe these events; the compiler only checks the annotations.",
-          "es": "Los eventos en ejecución no son tipos. `never` no tiene valor en ejecución; `void` se borra; `undefined` y `null` son valores. Una propiedad JSON faltante es `undefined` en ejecución. Un fallo de pago lanzado es un error, no un valor `never`. Una función sin `return` produce `undefined`. Las pruebas observan estos eventos; el compilador solo comprueba las anotaciones."
-        },
-        {
-          "en": "The classification is: `0` (the empty type, represented by `never`) has zero values; `1` is the terminal object, and `Unit = undefined` is a one-value type; `null` is a separate one-value type; `void` is a return marker, not the unit type; `null` and `undefined` are two one-value types, not one two-value type. A two-value `Schedule` is neither 0 nor 1. Without `strictNullChecks`, `null` and `undefined` are assignable to almost every type but not to `never`, so the compiler no longer models the distinction. The model excludes `any`; the compiler checks assignability, not totality, a safe JSON read, or an intentional absence. Lesson 13 studies exponential objects, which start from the function type rather than these boundary cases. The browser page has no TypeScript compiler (OI-035).",
-          "es": "La clasificación es: `0` (el tipo vacío, representado por `never`) tiene cero valores; `1` es el objeto terminal, y `Unit = undefined` es un tipo de un valor; `null` es un tipo de un valor separado; `void` es una marca de retorno, no el tipo unitario; `null` y `undefined` son dos tipos de un valor, no un tipo de dos valores. Un `Schedule` de dos valores no es 0 ni 1. Sin `strictNullChecks`, `null` y `undefined` son asignables a casi todos los tipos pero no a `never`, así que el compilador ya no modela la distinción. El modelo excluye `any`; el compilador comprueba asignabilidad, no totalidad, una lectura JSON segura ni una ausencia intencional. La lección 13 estudia los objetos exponenciales, que parten del tipo de función y no de estos casos límite. La página del navegador no tiene compilador de TypeScript (OI-035)."
+          "en": "`undefined` does not say why it is there: an absent field, a variable with no value and a function with no `return` look the same. When the reason matters, give each case a tag (lesson 11.2). Lesson 38.1 does this for a value that can be absent.",
+          "es": "`undefined` no dice por qué está ahí: un campo que falta, una variable sin valor y una función sin `return` se ven iguales. Cuando la razón importa, da una etiqueta a cada caso (lección 11.2). La lección 38.1 lo hace con un valor que puede faltar."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "limits"
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Open pension-lab from lesson 12.1. Append three functions to src/units.ts, replace the units import in src/type-checks.ts, add a compile-only block, replace the units import in test/units.test.js, and append five tests. Check the types, compile, then run eleven tests. The pension values are fictional.",
-      "es": "Abre pension-lab de la lección 12.1. Agrega tres funciones a src/units.ts, reemplaza la importación de units en src/type-checks.ts, añade un bloque de solo compilación, reemplaza la importación de units en test/units.test.js y agrega cinco pruebas. Comprueba los tipos, compila y ejecuta once pruebas. Los valores de pensión son ficticios."
+      "en": "Continue in pension-lab. Compare one `undefined` for each problem with the four words.",
+      "es": "Continúa en pension-lab. Compara un `undefined` para cada problema con las cuatro palabras."
     },
     "steps": [
       {
@@ -253,107 +499,44 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 12.1.",
-          "es": "Entra en el proyecto de la lección 12.1."
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
         }
       },
       {
-        "text": "\nexport function failPayment(reason: string): never {\n  throw new Error(reason);\n}\n\nexport function noReturn(): void {\n  // No return statement: the caller receives undefined at runtime.\n}\n\nexport function logPayment(_amount: number): void {\n  // This placeholder writes no log; it returns no useful value.\n}\n",
+        "text": "// src/nothing-simple.ts\nexport function readAmount(text: string): number | undefined {\n  try {\n    return JSON.parse(text).amount;\n  } catch {\n    return undefined;\n  }\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append these functions to src/units.ts. failPayment cannot return; noReturn and logPayment return no useful value; logPayment is a placeholder.",
-          "es": "Agrega estas funciones a src/units.ts. failPayment no puede retornar; noReturn y logPayment no devuelven un valor útil; logPayment es un marcador de posición."
+          "en": "Two different problems give the same `undefined`.",
+          "es": "Dos problemas distintos dan el mismo `undefined`."
         }
       },
       {
-        "text": "import {\n  absurd,\n  failPayment,\n  logPayment,\n  noReturn,\n  toUnit,\n  type Unit,\n  type Schedule,\n} from './units.js';\n",
+        "text": "// src/nothing.ts\nexport function failPayment(reason: string): never {\n  throw new Error(reason);\n}\n\nexport function noReturn(): void {\n  // There is no return statement.\n}\n\nexport function amountOf(payment: { amount?: number }): number {\n  return payment.amount ?? failPayment('the amount is absent');\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Replace the existing ./units.js import in src/type-checks.ts with this block. It brings the new functions into the type checks.",
-          "es": "Reemplaza la importación existente de ./units.js en src/type-checks.ts por este bloque. Lleva las funciones nuevas a las comprobaciones de tipos."
+          "en": "`amountOf` has the result `number`, because `never` adds no value.",
+          "es": "`amountOf` tiene el resultado `number`, porque `never` no añade ningún valor."
         }
       },
       {
-        "text": "\nconst nullValue: null = null;\nconst undefinedValue: undefined = undefined;\nconst voidValue: void = undefinedValue;\nconst unknownNull: unknown = nullValue;\nconst unknownUndefined: unknown = undefinedValue;\nconst anyNull: any = nullValue;\nconst anyUndefined: any = undefinedValue;\nconst contextualVoid: () => void = () => 42;",
+        "text": "// src/nothing-checks.ts\nimport { noReturn } from './nothing.js';\n\n// undefined goes into void, and a caller can ignore a number.\nexport const allowed: void = undefined;\n[1, 2].forEach((value) => value + 1);\n\n// @ts-expect-error void does not go into undefined.\nexport const notUndefined: undefined = noReturn();\n\n// @ts-expect-error null is not undefined.\nexport const notNull: undefined = null;\n\n// @ts-expect-error a function that you write as void returns no number.\nexport const badVoid = (): void => 42;\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Start the block. These values compile; any is a compile-only check.",
-          "es": "Inicia el bloque. Estos valores compilan; any es una comprobación de solo compilación."
+          "en": "Two lines that compile, and three that do not.",
+          "es": "Dos líneas que compilan, y tres que no."
         }
       },
       {
-        "text": "\n\n// @ts-expect-error void is not undefined.\nconst voidIsNotUndefined: undefined = voidValue;\n\n// @ts-expect-error null is not undefined.\nconst nullIsNotUndefined: undefined = null;\n\n// @ts-expect-error a literal void function cannot return a value.\nconst badVoid: () => void = (): void => 42;",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the three expected errors. The file is checked but not run.",
-          "es": "Agrega los tres errores esperados. El archivo se comprueba, pero no se ejecuta."
-        }
-      },
-      {
-        "text": "\n\nconst failure: never = failPayment('no payment');\nconst nothing: void = noReturn();\nconst logged: void = logPayment(1200);",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the calls. failPayment is never; noReturn and logPayment are void.",
-          "es": "Agrega las llamadas. failPayment es never; noReturn y logPayment son void."
-        }
-      },
-      {
-        "text": "\n\nexport const voidChecks = [\n  nullValue,\n  undefinedValue,\n  voidValue,\n  unknownNull,\n  unknownUndefined,\n  anyNull,\n  anyUndefined,\n  contextualVoid,\n  voidIsNotUndefined,\n  nullIsNotUndefined,\n  badVoid,\n  failure,\n  nothing,\n  logged,\n];\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the export. It uses every value in the block.",
-          "es": "Agrega la exportación. Usa cada valor del bloque."
-        }
-      },
-      {
-        "text": "import { absurd, acknowledge, failPayment, logPayment, noPayment, noReturn, toUnit } from '../dist/units.js';\n",
+        "text": "// test/nothing.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { amountOf, failPayment, noReturn } from '../dist/nothing.js';\nimport { readAmount } from '../dist/nothing-simple.js';\n\ntest('one undefined hides two problems', () => {\n  assert.equal(readAmount('{\"kind\":\"monthly\"}'), undefined);\n  assert.equal(readAmount('{broken'), undefined);\n});\n\ntest('never: failPayment throws', () => {\n  assert.throws(() => failPayment('no payment'), /no payment/);\n});\n\ntest('void: a function with no return gives undefined', () => {\n  assert.equal(noReturn(), undefined);\n});\n\ntest('undefined: an absent field stops with a message', () => {\n  assert.equal(amountOf({ amount: 1200 }), 1200);\n  assert.throws(() => amountOf(JSON.parse('{\"kind\":\"monthly\"}')), /the amount is absent/);\n});\n\ntest('null is a different value', () => {\n  assert.equal(null === undefined, false);\n  assert.equal(typeof null, 'object');\n});\n",
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Replace the existing units import in test/units.test.js with this line.",
-          "es": "Reemplaza la importación existente de units en test/units.test.js por esta línea."
-        }
-      },
-      {
-        "text": "\ntest('null and undefined stay distinct', () => {\n  assert.equal(null === undefined, false);\n  assert.equal(typeof null, 'object');\n  assert.equal(typeof undefined, 'undefined');\n});\n\ntest('a missing JSON property reads as undefined', () => {\n  const raw = JSON.parse('{\"kind\":\"monthly\"}');\n  assert.equal(raw.amount, undefined);\n});",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the null/undefined and missing-JSON tests.",
-          "es": "Agrega las pruebas de null/undefined y de la propiedad JSON faltante."
-        }
-      },
-      {
-        "text": "\n\ntest('failPayment throws instead of returning', () => {\n  assert.throws(() => failPayment('no payment'), /no payment/);\n});\n\ntest('noReturn returns undefined at runtime', () => {\n  assert.equal(noReturn(), undefined);\n});",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the failure and no-return tests.",
-          "es": "Agrega las pruebas de fallo y de ausencia de retorno."
-        }
-      },
-      {
-        "text": "\n\ntest('logPayment returns undefined at runtime', () => {\n  assert.equal(logPayment(1200), undefined);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the log test. The file now has eleven tests.",
-          "es": "Agrega la prueba de registro. El archivo ahora tiene once pruebas."
-        }
-      },
-      {
-        "text": "npx tsc --noEmit",
-        "language": "bash",
-        "kind": "command",
-        "comment": {
-          "en": "Checks the TypeScript files and writes nothing. The clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los archivos de TypeScript y no escribe nada. La ejecución limpia no imprime nada y termina con el código 0."
+          "en": "Each test has the name of one word. The first shows the simple function.",
+          "es": "Cada prueba tiene el nombre de una palabra. La primera muestra la función simple."
         }
       },
       {
@@ -361,46 +544,21 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes dist/sums.js, dist/units.js and dist/type-checks.js. A clean run prints nothing and exits with code 0.",
-          "es": "Escribe dist/sums.js, dist/units.js y dist/type-checks.js. Una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
         }
       },
       {
-        "text": "node --test test/units.test.js",
+        "text": "node --test test/nothing.test.js",
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reports eleven passing tests and exits with code 0.",
-          "es": "Informa once pruebas aprobadas y termina con el código 0."
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
         }
       }
     ],
-    "notes": [
-      {
-        "en": "The three functions make the rest of src/units.ts. Replace the units import and add the compile block in src/type-checks.ts. Replace the units import and append the five tests in test/units.test.js. Keep each file in order.",
-        "es": "Las tres funciones forman el resto de src/units.ts. Reemplaza la importación de units y agrega el bloque de compilación en src/type-checks.ts. Reemplaza la importación de units y agrega las cinco pruebas en test/units.test.js. Mantén cada archivo en orden."
-      },
-      {
-        "en": "The six M12 directives include the three from 12.1 and three new: void to undefined, null to undefined, and a literal void function that returns a number. Without the directives, the new lines give TS2322 three times. The whole fixture reports fifteen errors because the M11 and 12.1 directives are also removed.",
-        "es": "Las seis directivas de M12 incluyen las tres de 12.1 y tres nuevas: void a undefined, null a undefined, y una función literal void que devuelve un número. Sin las directivas, las líneas nuevas dan TS2322 tres veces. El archivo completo informa quince errores porque también se quitan las directivas de M11 y 12.1."
-      },
-      {
-        "en": "The test imports dist/units.js. Run npx tsc after each change to src/units.ts, or the test checks an old build. Eleven tests cover three toUnit inputs, absurd, noPayment, acknowledge, the null/undefined distinction, a missing JSON property, failPayment, noReturn and logPayment.",
-        "es": "La prueba importa dist/units.js. Ejecuta npx tsc después de cada cambio en src/units.ts, o la prueba comprueba una compilación antigua. Once pruebas cubren tres entradas de toUnit, absurd, noPayment, acknowledge, la distinción null/undefined, una propiedad JSON faltante, failPayment, noReturn y logPayment."
-      },
-      {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Eleven tests pass. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Once pruebas pasan. La página del navegador no tiene compilador de TypeScript (OI-035)."
-      },
-      {
-        "en": "never and void are compile-time types; undefined and null are runtime values. The test calls failPayment only to force its throw; a valid never input cannot be built.",
-        "es": "never y void son tipos de tiempo de compilación; undefined y null son valores en ejecución. La prueba llama a failPayment solo para forzar su lanzamiento; no se puede construir una entrada válida de tipo never."
-      },
-      {
-        "en": "The any assignments are compile-only checks of assignability. The model excludes any; no runtime code uses it. The contextual void callback returns a number, and the compiler ignores that result.",
-        "es": "Las asignaciones a any son comprobaciones de asignabilidad de solo compilación. El modelo excluye any; ningún código en ejecución lo usa. La función contextual void devuelve un número, y el compilador ignora ese resultado."
-      }
-    ]
+    "notes": []
   },
   "practice": [
     {

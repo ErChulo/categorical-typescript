@@ -170,7 +170,48 @@
           "en": "It asks 3 times about a wrong plan, although the answer cannot change. It also shows a message such as \"x is not a function\" to the member. The member can do nothing with it.",
           "es": "Pregunta 3 veces por un plan incorrecto, aunque la respuesta no puede cambiar. También muestra al miembro un mensaje como «x is not a function». El miembro no puede hacer nada con él."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The other office does not answer the first call, and gives the rate at the second. How many calls does the simple solution make?",
+          "es": "La otra oficina no responde a la primera llamada, y da la tasa en la segunda. ¿Cuántas llamadas hace la solución simple?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "1",
+              "es": "1"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The first call throws, so the loop continues.",
+              "es": "La primera llamada lanza una excepción, así que el bucle continúa."
+            }
+          },
+          {
+            "text": {
+              "en": "2",
+              "es": "2"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "`return` ends the loop at the first answer. For this group of failures, the simple solution is good.",
+              "es": "`return` termina el bucle en la primera respuesta. Con este grupo de fallos, la solución simple es buena."
+            }
+          },
+          {
+            "text": {
+              "en": "3",
+              "es": "3"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "3 is the largest number of calls, not the fixed number.",
+              "es": "3 es el número máximo de llamadas, no el número fijo."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -190,7 +231,158 @@
           "en": "`retry` looks only at the group. It repeats a `temporary` failure while it can, and gives each other failure back immediately. A `defect` keeps the original exception in the field `cause`, so nothing is hidden.",
           "es": "`retry` mira solo el grupo. Repite un fallo `temporary` mientras puede, y devuelve inmediatamente cualquier otro fallo. Un `defect` conserva la excepción original en el campo `cause`, así que nada queda oculto."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Only a `temporary` failure goes down to the next call. Each other answer leaves immediately. At the last call there is no way down, so each answer leaves.",
+          "es": "Solo un fallo `temporary` baja a la llamada siguiente. Cualquier otra respuesta sale inmediatamente. En la última llamada no se puede bajar, así que sale cualquier respuesta."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "retry-ladder",
+          "title": "Only one group goes down",
+          "objects": [
+            {
+              "id": "a",
+              "label": "retry(ask, 3)"
+            },
+            {
+              "id": "b",
+              "label": "retry(ask, 2)"
+            },
+            {
+              "id": "c",
+              "label": "retry(ask, 1)"
+            },
+            {
+              "id": "x",
+              "label": "Answer"
+            },
+            {
+              "id": "y",
+              "label": "Answer"
+            },
+            {
+              "id": "z",
+              "label": "Answer"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "temporary",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "temporary",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "return",
+              "from": "a",
+              "to": "x"
+            },
+            {
+              "id": "i",
+              "label": "return",
+              "from": "b",
+              "to": "y"
+            },
+            {
+              "id": "j",
+              "label": "return",
+              "from": "c",
+              "to": "z"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "x",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "y",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "z",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "x": "≠ temporary",
+          "y": "≠ temporary",
+          "z": "any"
+        },
+        "check": {
+          "question": {
+            "en": "The first answer is a `temporary` failure, and the second is an `input` failure. How many calls does `retry(ask, 3)` make?",
+            "es": "La primera respuesta es un fallo `temporary`, y la segunda es un fallo `input`. ¿Cuántas llamadas hace `retry(ask, 3)`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1",
+                "es": "1"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The first failure is `temporary`, so there is a second call.",
+                "es": "El primer fallo es `temporary`, así que hay una segunda llamada."
+              }
+            },
+            {
+              "text": {
+                "en": "2",
+                "es": "2"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "One step down, and then the `input` failure leaves. The member must act now.",
+                "es": "Un paso hacia abajo, y después sale el fallo `input`. Ahora debe actuar el miembro."
+              }
+            },
+            {
+              "text": {
+                "en": "3",
+                "es": "3"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The third call comes only after a second `temporary` failure.",
+                "es": "La tercera llamada llega solo después de un segundo fallo `temporary`."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -210,6 +402,11 @@
           "en": "A proof that `retry` ends, if each call of `ask` ends: the number of tries that remain is a whole number. Each repeated call makes it 1 smaller, and `retry` does not repeat a call when the number is 1. So there are at most `tries` calls, if `tries` is a whole number from 1.",
           "es": "Una demostración de que `retry` termina, si cada llamada a `ask` termina: el número de intentos que quedan es un número entero. Cada llamada repetida lo hace 1 menor, y `retry` no repite una llamada cuando el número es 1. Por eso hay como máximo `tries` llamadas, si `tries` es un número entero desde 1."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -233,8 +430,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/failure-simple.ts. Each exception gives the same action. `String(cause)` changes the exception into a text.",
-          "es": "Guarda esto como src/failure-simple.ts. Cada excepción da la misma acción. `String(cause)` convierte la excepción en un texto."
+          "en": "Each exception gives the same action. `String(cause)` changes the exception into a text.",
+          "es": "Cada excepción da la misma acción. `String(cause)` convierte la excepción en un texto."
         }
       },
       {
@@ -242,8 +439,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/failure.ts. `guarded` puts each unexpected exception in the group `defect`.",
-          "es": "Guarda esto como src/failure.ts. `guarded` pone cada excepción inesperada en el grupo `defect`."
+          "en": "`guarded` puts each unexpected exception in the group `defect`.",
+          "es": "`guarded` pone cada excepción inesperada en el grupo `defect`."
         }
       },
       {
@@ -251,8 +448,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/failure-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/failure-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -260,8 +457,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/failure.test.js. `calls.count++` gives the count and then adds 1. The function `office` gives the prepared answers in order.",
-          "es": "Guarda esto como test/failure.test.js. `calls.count++` da la cuenta y después suma 1. La función `office` da en orden las respuestas preparadas."
+          "en": "`calls.count++` gives the count and then adds 1. The function `office` gives the prepared answers in order.",
+          "es": "`calls.count++` da la cuenta y después suma 1. La función `office` da en orden las respuestas preparadas."
         }
       },
       {

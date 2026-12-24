@@ -12,23 +12,23 @@
   "instructionalContract": {
     "IC01": {
       "status": "present",
-      "evidence": "sections.0 presents a quote rule that is configured once by a band and reused for many salaries"
+      "evidence": "sections.0 states a fictional pension rule in prose"
     },
     "IC02": {
       "status": "present",
-      "evidence": "prerequisites.modules: M13; prerequisites.lessons: M13.L2"
+      "evidence": "prerequisites"
     },
     "IC03": {
       "status": "present",
-      "evidence": "sections.0 to sections.3"
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
     },
     "IC04": {
       "status": "present",
-      "evidence": "sections.0 defines the three requirements; sections.1 defines eval and the universal property; sections.2 defines curry as the abstraction rule"
+      "evidence": "sections.2 gives the definition"
     },
     "IC05": {
       "status": "present",
-      "evidence": "sections.0 to sections.3 explain the terminal object, products, exponentials, eval, the universal property, the simply typed lambda calculus, generic parameters and readonly tuples"
+      "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
       "status": "planned"
@@ -39,19 +39,19 @@
     },
     "IC08": {
       "status": "present",
-      "evidence": "sections.2 and sections.3 explain function types, readonly tuples and generic inference; example.steps[5], [6] and [7] explain the import, the assignments and the directive"
+      "evidence": "sections and example.steps explain the syntax"
     },
     "IC09": {
       "status": "present",
-      "evidence": "example.steps and sections.1 and sections.2"
+      "evidence": "example.steps"
     },
     "IC10": {
       "status": "present",
-      "evidence": "example.steps[7] is the expected TS2345; practice M14.L1.P2 asks for it; sections.3 states the limits"
+      "evidence": "the files show an expected compiler error or a failing counterexample"
     },
     "IC11": {
       "status": "present",
-      "evidence": "sections.3 states that the compiler checks types, not the equation, totality or purity, and that any and non-total functions are outside the model"
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
     },
     "IC12": {
       "status": "present",
@@ -59,15 +59,15 @@
     },
     "IC13": {
       "status": "present",
-      "evidence": "practice M14.L1.P1 to M14.L1.P3"
+      "evidence": "practice"
     },
     "IC14": {
       "status": "present",
-      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 connects M11 and M12; sections.1 connects M13; sections.3 adds M14.L2 and M15"
+      "evidence": "sections.0 or sections.3 connects the other lessons"
     },
     "IC16": {
       "status": "present",
@@ -130,104 +130,359 @@
   },
   "objectives": [
     {
-      "en": "State the three requirements for a Cartesian closed category and give the TypeScript model of each.",
-      "es": "Enunciar los tres requisitos de una categoría cerrada cartesiana y dar el modelo de TypeScript de cada uno."
+      "en": "Name the three constructions of a Cartesian closed category, and give the TypeScript type of each one.",
+      "es": "Nombrar las tres construcciones de una categoría cerrada cartesiana, y dar el tipo de TypeScript de cada una."
     },
     {
-      "en": "Define evaluation and the universal property, and explain how curry gives the unique map.",
-      "es": "Definir la evaluación y la propiedad universal, y explicar cómo curry da el mapa único."
+      "en": "Define evaluation, state its universal property, and explain how `curry` gives the only arrow.",
+      "es": "Definir la evaluación, enunciar su propiedad universal y explicar cómo `curry` da la única flecha."
     },
     {
-      "en": "Use the generic curry and uncurry from lesson 13.2, write generic evalFunction, and separate the type check from the equation.",
-      "es": "Usar curry y uncurry genéricos de la lección 13.2, escribir evalFunction genérico y separar la comprobación de tipos de la ecuación."
+      "en": "Write a generic `evalFunction`, and separate the check of the types from the proof of the equation.",
+      "es": "Escribir una función genérica `evalFunction`, y separar la comprobación de los tipos de la demostración de la ecuación."
     }
   ],
   "sections": [
     {
       "heading": {
-        "en": "The three requirements",
-        "es": "Los tres requisitos"
+        "en": "What does a language of rules need?",
+        "es": "¿Qué necesita un lenguaje de reglas?"
       },
       "paragraphs": [
         {
-          "en": "A Cartesian closed category has three pieces of structure: a terminal object `1`, a product `A × B` for every pair of objects, and an exponential `B^A` for every pair. `Set` is one example. In TypeScript, `Unit` models `1`, a readonly tuple models a product, and a function type models an exponential. This lesson states the structure and works one quote rule. The quote rule is fictional.",
-          "es": "Una categoría cerrada cartesiana tiene tres piezas de estructura: un objeto terminal `1`, un producto `A × B` para cada par de objetos y un exponencial `B^A` para cada par. `Set` es un ejemplo. En TypeScript, `Unit` modela `1`, una tupla de solo lectura modela un producto y un tipo de función modela un exponencial. Esta lección enuncia la estructura y trabaja una regla de cotización. La regla de cotización es ficticia."
+          "en": "The rule (fictional): \"A quote is 5% of the salary in the basic band and 8% in the plus band. The office fixes the band and quotes many salaries.\"",
+          "es": "La regla (ficticia): «Una cotización de precio es el 5 % del salario en la banda básica y el 8 % en la banda plus. La oficina fija la banda y calcula muchos salarios.»"
         },
         {
-          "en": "The terminal object has exactly one value, `undefined`. A product keeps two values together; a readonly tuple is one representation. An exponential is a type of functions: `B^A` is the type of total functions from `A` to `B`. A category that also has an initial object and coproducts is bicartesian closed. In it, the product distributes over the coproduct: `A × (B + C) ≅ (A × B) + (A × C)`. This is a theorem, not an extra condition; lesson 14.2 gives the reason. This lesson needs the first three pieces, and it names the rest to connect M11 and M12.",
-          "es": "El objeto terminal tiene exactamente un valor, `undefined`. Un producto mantiene dos valores juntos; una tupla de solo lectura es una representación. Un exponencial es un tipo de funciones: `B^A` es el tipo de funciones totales de `A` a `B`. Una categoría que además tiene objeto inicial y coproductos es cerrada bicartesiana. En ella, el producto distribuye sobre el coproducto: `A × (B + C) ≅ (A × B) + (A × C)`. Esto es un teorema, no una condición adicional; la lección 14.2 da la razón. Esta lección necesita las tres primeras piezas y nombra las demás para conectar M11 y M12."
-        },
-        {
-          "en": "The quote rule takes a band and a salary and returns an amount. The band type has two values, `basic` and `plus`. The rule is `salary * 5 / 100` for `basic` and `salary * 8 / 100` for `plus`. A caller can fix the band once and reuse the resulting function for many salaries. That is the shape that evaluation and currying make precise.",
-          "es": "La regla de cotización toma una banda y un salario y devuelve un importe. El tipo de banda tiene dos valores, `basic` y `plus`. La regla es `salary * 5 / 100` para `basic` y `salary * 8 / 100` para `plus`. Quien llama puede fijar la banda una vez y reutilizar la función resultante para muchos salarios. Esa es la forma que la evaluación y la currificación precisan."
+          "en": "Modules 10, 12 and 13 gave three constructions: pairs, the type with one value, and function types. This lesson asks which programs you can write with these three only.",
+          "es": "Los módulos 10, 12 y 13 dieron tres construcciones: los pares, el tipo con un valor y los tipos de función. Esta lección pregunta qué programas puedes escribir solo con estas tres."
         }
       ]
     },
     {
       "heading": {
-        "en": "Evaluation and the universal property",
-        "es": "La evaluación y la propiedad universal"
+        "en": "Keep the answers in a table",
+        "es": "Guardar las respuestas en una tabla"
       },
       "paragraphs": [
         {
-          "en": "Evaluation is a function `eval: B^A × A → B`, with `eval(f, a) = f(a)`. It takes a function and an input as a pair. In the example, `evalFunction([curried('basic'), 2000])` returns `100`. The pair is the product `B^A × A`; the result is in `B`.",
-          "es": "La evaluación es una función `eval: B^A × A → B`, con `eval(f, a) = f(a)`. Toma una función y una entrada como un par. En el ejemplo, `evalFunction([curried('basic'), 2000])` devuelve `100`. El par es el producto `B^A × A`; el resultado está en `B`."
+          "en": "Without function values, the program can calculate the answers before it needs them, and keep them in a record: one row for each band and each salary.",
+          "es": "Sin valores de función, el programa puede calcular las respuestas antes de necesitarlas, y guardarlas en un registro: una fila para cada banda y cada salario."
         },
         {
-          "en": "The universal property says that for every `g: C × A → B` there is exactly one `h: C → B^A` with `eval ∘ (h × id_A) = g`. In code, `h` is `curry(g)` from lesson 13.2. For the quote rule, `g` is `quote` with `C = Band`, `A = number` and `B = number`. The equation says that currying a rule and then evaluating it gives the same result as the rule.",
-          "es": "La propiedad universal dice que para cada `g: C × A → B` hay exactamente un `h: C → B^A` con `eval ∘ (h × id_A) = g`. En código, `h` es `curry(g)` de la lección 13.2. Para la regla de cotización, `g` es `quote` con `C = Band`, `A = number` y `B = number`. La ecuación dice que currificar una regla y luego evaluarla da el mismo resultado que la regla."
-        },
-        {
-          "en": "The equation holds for every input by the definition of `curry`: both sides apply the same rule to the same pair. The six tests check two bands and several salaries, not every input. `uncurry` goes back to the two-argument form, and the test checks that round trip on samples. The proof covers all inputs; the tests are evidence for their inputs.",
-          "es": "La ecuación vale para cada entrada por la definición de `curry`: ambos lados aplican la misma regla al mismo par. Las seis pruebas comprueban dos bandas y varios salarios, no cada entrada. `uncurry` vuelve a la forma de dos argumentos, y la prueba comprueba esa ida y vuelta en muestras. La prueba cubre todas las entradas; las pruebas son evidencia para sus entradas."
+          "en": "A salary that is not in the table has no answer. For a finite list, the table and the function have the same information. But the salaries are not a short list.",
+          "es": "Un salario que no está en la tabla no tiene respuesta. Con una lista finita, la tabla y la función tienen la misma información. Pero los salarios no son una lista corta."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The table has rows for the salaries 1000 and 2000 only. Somebody writes `quoteTable.basic[2500] + 10`. What occurs?",
+          "es": "La tabla tiene filas solo para los salarios 1000 y 2000. Alguien escribe `quoteTable.basic[2500] + 10`. ¿Qué ocurre?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The compiler shows an error.",
+              "es": "El compilador muestra un error."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The type of the table promises a number for each salary, so the compiler accepts the line.",
+              "es": "El tipo de la tabla promete un número para cada salario, así que el compilador acepta la línea."
+            }
+          },
+          {
+            "text": {
+              "en": "The result is 10.",
+              "es": "El resultado es 10."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The absent row is `undefined`, and not 0.",
+              "es": "La fila que falta es `undefined`, y no 0."
+            }
+          },
+          {
+            "text": {
+              "en": "The result is `NaN`.",
+              "es": "El resultado es `NaN`."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "`undefined + 10` is `NaN`. A table has gaps, but a total function has none.",
+              "es": "`undefined + 10` es `NaN`. Una tabla tiene huecos, pero una función total no tiene ninguno."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
-        "en": "Types as objects, functions as morphisms",
-        "es": "Tipos como objetos, funciones como morfismos"
+        "en": "Three constructions in one category",
+        "es": "Tres construcciones en una categoría"
       },
       "paragraphs": [
         {
-          "en": "A simply typed lambda calculus uses the same three pieces. Types are objects, functions are morphisms, pairing and projection use the product, and abstraction and application use the exponential. `curry` is the abstraction rule. The equation `eval ∘ (curry(g) × id) = g` is the computation rule for abstraction and application.",
-          "es": "Un cálculo lambda simplemente tipado usa las mismas tres piezas. Los tipos son objetos, las funciones son morfismos, el emparejamiento y la proyección usan el producto, y la abstracción y la aplicación usan el exponencial. `curry` es la regla de abstracción. La ecuación `eval ∘ (curry(g) × id) = g` es la regla de cálculo para abstracción y aplicación."
+          "en": "Each row of the table has a property that you know. In each one, exactly one arrow exists.",
+          "es": "Cada fila de la tabla tiene una propiedad que conoces. En cada una existe exactamente una flecha."
         },
         {
-          "en": "In TypeScript, `readonly [f, a]` is the product of a function and its input, and `evalFunction` applies `f` to `a`. `curry` and `uncurry` are generic, so the compiler chooses the three type parameters from the argument. A function to `Unit` has one value for each input type. When the input type is `Never`, the function is the empty function, as in M12.",
-          "es": "En TypeScript, `readonly [f, a]` es el producto de una función y su entrada, y `evalFunction` aplica `f` a `a`. `curry` y `uncurry` son genéricos, así que el compilador elige los tres parámetros de tipo a partir del argumento. Una función a `Unit` tiene un valor para cada tipo de entrada. Cuando el tipo de entrada es `Never`, la función es la función vacía, como en M12."
+          "en": "With the three together you can write a small language. A variable is a projection. A function `(a) => …` is `curry`. A call `f(a)` is `eval`. Logic calls this language the simply typed lambda calculus.",
+          "es": "Con las tres juntas puedes escribir un lenguaje pequeño. Una variable es una proyección. Una función `(a) => …` es `curry`. Una llamada `f(a)` es `eval`. La lógica llama a este lenguaje el cálculo lambda simplemente tipado."
         },
         {
-          "en": "The three pieces are structure, not a new TypeScript type. A product can be a tuple or a record, and an exponential is a function type. The lesson keeps the model small: total functions, `strictNullChecks` on, and `any` outside. M15 studies how TypeScript assigns one structural type to another.",
-          "es": "Las tres piezas son estructura, no un tipo nuevo de TypeScript. Un producto puede ser una tupla o un registro, y un exponencial es un tipo de función. La lección mantiene el modelo pequeño: funciones totales, `strictNullChecks` activo y `any` fuera. La lección 15 estudia cómo TypeScript asigna un tipo estructural a otro."
+          "en": "If the category also has `0` and `A + B` (modules 12 and 11), it is bicartesian closed. Lesson 14.2 uses this larger set.",
+          "es": "Si la categoría también tiene `0` y `A + B` (módulos 12 y 11), es cerrada bicartesiana. La lección 14.2 usa este conjunto más grande."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Cartesian closed category",
+            "es": "Categoría cerrada cartesiana"
+          },
+          "meaning": {
+            "en": "A category with a terminal object `1`, a product `A × B` for each two objects, and an exponential `B^A` for each two objects. `Set` is an example.",
+            "es": "Una categoría con un objeto terminal `1`, un producto `A × B` para cada dos objetos, y un exponencial `B^A` para cada dos objetos. `Set` es un ejemplo."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Write a function, then call it",
+            "es": "Escribe una función y después llámala"
+          },
+          "formula": "eval ∘ (curry(g) × id_A) = g",
+          "meaning": {
+            "en": "If you fix the first input with `curry` and then apply the result, you get the same value as `g`.",
+            "es": "Si fijas la primera entrada con `curry` y después aplicas el resultado, obtienes el mismo valor que con `g`."
+          }
+        }
+      ],
+      "table": {
+        "caption": {
+          "en": "The three constructions",
+          "es": "Las tres construcciones"
+        },
+        "columns": [
+          {
+            "en": "Construction",
+            "es": "Construcción"
+          },
+          {
+            "en": "TypeScript",
+            "es": "TypeScript"
+          },
+          {
+            "en": "Exactly one arrow",
+            "es": "Exactamente una flecha"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "terminal object `1`",
+              "es": "objeto terminal `1`"
+            },
+            {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            {
+              "en": "`toUnit : A → 1` for each `A`",
+              "es": "`toUnit : A → 1` para cada `A`"
+            }
+          ],
+          [
+            {
+              "en": "product `A × B`",
+              "es": "producto `A × B`"
+            },
+            {
+              "en": "`readonly [A, B]`",
+              "es": "`readonly [A, B]`"
+            },
+            {
+              "en": "`h : C → A × B` for each `q : C → A` and `r : C → B`",
+              "es": "`h : C → A × B` para cada `q : C → A` y `r : C → B`"
+            }
+          ],
+          [
+            {
+              "en": "exponential `B^A`",
+              "es": "exponencial `B^A`"
+            },
+            {
+              "en": "`(a: A) => B`",
+              "es": "`(a: A) => B`"
+            },
+            {
+              "en": "`curry(g) : C → B^A` for each `g : C × A → B`",
+              "es": "`curry(g) : C → B^A` para cada `g : C × A → B`"
+            }
+          ]
+        ]
+      },
+      "figure": {
+        "caption": {
+          "en": "An arrow from `1` selects one value. Path 1 selects the band and then makes its rule. Path 2 selects the rule immediately. `B^A` is the type of the functions from a salary to a quote.",
+          "es": "Una flecha desde `1` elige un valor. El camino 1 elige la banda y después hace su regla. El camino 2 elige la regla de inmediato. `B^A` es el tipo de las funciones de un salario a una cotización."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "a-rule-is-a-value",
+          "title": "A rule is a value too",
+          "objects": [
+            {
+              "id": "a",
+              "label": "1"
+            },
+            {
+              "id": "b",
+              "label": "Band"
+            },
+            {
+              "id": "c",
+              "label": "B^A"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "'plus'",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "curry(quote)",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "plusRule",
+              "from": "a",
+              "to": "c"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "curry(quote) ∘ 'plus' = plusRule",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "b": "plus",
+          "c": "8%"
+        },
+        "check": {
+          "question": {
+            "en": "The office adds a third band with its own percentage. Which function must you change?",
+            "es": "La oficina añade una tercera banda con su propio porcentaje. ¿Qué función debes cambiar?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`quote`",
+                "es": "`quote`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Only the rule knows the bands. The other two operate on each type, so they stay the same.",
+                "es": "Solo la regla conoce las bandas. Las otras dos funcionan con cualquier tipo, así que no cambian."
+              }
+            },
+            {
+              "text": {
+                "en": "`curry`",
+                "es": "`curry`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`curry` never reads the band. It only gives the inputs one at a time.",
+                "es": "`curry` no lee nunca la banda. Solo da las entradas una a una."
+              }
+            },
+            {
+              "text": {
+                "en": "`evalFunction`",
+                "es": "`evalFunction`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`evalFunction` applies a function to its input, for each function.",
+                "es": "`evalFunction` aplica una función a su entrada, para cualquier función."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
-        "en": "What the compiler checks",
-        "es": "Lo que comprueba el compilador"
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks the function types, the readonly tuple and the generic result. The compile-only block assigns `curry(quote)` to `(band: Band) => (salary: number) => number`, evaluates the pair and checks the function to `Unit`. It also checks one expected error: a string salary gives TS2345, `Argument of type 'string' is not assignable to parameter of type 'number'`.",
-          "es": "El compilador comprueba los tipos de función, la tupla de solo lectura y el resultado genérico. El bloque de solo compilación asigna `curry(quote)` a `(band: Band) => (salary: number) => number`, evalúa el par y comprueba la función a `Unit`. También comprueba un error esperado: un salario de tipo cadena da TS2345, `Argument of type 'string' is not assignable to parameter of type 'number'`."
+          "en": "The compiler checks the pair that goes into `evalFunction`: the function and its input must agree. It rejects the text `'2000'` for a salary with the code TS2345.",
+          "es": "El compilador comprueba el par que entra en `evalFunction`: la función y su entrada deben concordar. Rechaza el texto `'2000'` para un salario con el código TS2345."
         },
         {
-          "en": "The compiler does not prove the universal equation for every input, and it does not prove that a function is total or pure. The proof uses the definitions and function extensionality. The tests check samples. `any`, side effects and non-total functions stay outside the model, and the compiler cannot enforce the category laws.",
-          "es": "El compilador no demuestra la ecuación universal para cada entrada, ni que una función sea total o pura. La prueba usa las definiciones y la extensionalidad de funciones. Las pruebas comprueban muestras. `any`, los efectos secundarios y las funciones no totales quedan fuera del modelo, y el compilador no puede imponer las leyes de la categoría."
+          "en": "The tests compare the two sides of the equation for two bands and two salaries. One test asks the table for a salary that it does not have.",
+          "es": "Las pruebas comparan los dos lados de la ecuación con dos bandas y dos salarios. Una prueba pide a la tabla un salario que no tiene."
         },
         {
-          "en": "M14.L2 uses the same structure to prove isomorphisms, and M15 studies structural typing. The browser page has no TypeScript compiler (OI-035), so the commands run on Node. The quote values are fictional, and the lesson labels the rule.",
-          "es": "La lección 14.2 usa la misma estructura para probar isomorfismos, y la 15 estudia el tipado estructural. La página del navegador no tiene compilador de TypeScript (OI-035), así que los comandos se ejecutan en Node. Los valores de cotización son ficticios, y la lección etiqueta la regla."
+          "en": "The proof follows one pair `(c, a)`. The arrow `curry(g) × id_A` gives `(curry(g)(c), a)`. Then `eval` gives `curry(g)(c)(a)`, and this is `g(c, a)` by the definition of `curry`.",
+          "es": "La demostración sigue un par `(c, a)`. La flecha `curry(g) × id_A` da `(curry(g)(c), a)`. Después `eval` da `curry(g)(c)(a)`, y esto es `g(c, a)` por la definición de `curry`."
+        },
+        {
+          "en": "TypeScript is only a model of `Set` in a small part: total functions, `strictNullChecks` on, no `any` and no side effects. The compiler does not check that you stay in that part.",
+          "es": "TypeScript es un modelo de `Set` solo en una parte pequeña: funciones totales, `strictNullChecks` activado, sin `any` y sin efectos secundarios. El compilador no comprueba que te quedes en esa parte."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof",
+        "limits"
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Open pension-lab from lesson 13.2. Add src/ccc.ts, which reuses src/currying.ts, add an import and a compile-only block to src/type-checks.ts, and add test/ccc.test.js. Check the types, compile, then run six tests. The quote values are fictional.",
-      "es": "Abre pension-lab de la lección 13.2. Agrega src/ccc.ts, que reutiliza src/currying.ts, añade una importación y un bloque de solo compilación a src/type-checks.ts, y agrega test/ccc.test.js. Comprueba los tipos, compila y ejecuta seis pruebas. Los valores de cotización son ficticios."
+      "en": "Continue in pension-lab. Compare a table of answers with a function value.",
+      "es": "Continúa en pension-lab. Compara una tabla de respuestas con un valor de función."
     },
     "steps": [
       {
@@ -235,107 +490,44 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 13.2.",
-          "es": "Entra en el proyecto de la lección 13.2."
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
         }
       },
       {
-        "text": "export { curry, uncurry } from './currying.js';\n",
+        "text": "// src/ccc-simple.ts\nexport const quoteTable: { [band: string]: { [salary: number]: number } } = {\n  basic: { 1000: 50, 2000: 100 },\n  plus: { 1000: 80, 2000: 160 },\n};\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of src/ccc.ts. It reuses curry and uncurry from lesson 13.2.",
-          "es": "Guarda esto como el inicio de src/ccc.ts. Reutiliza curry y uncurry de la lección 13.2."
+          "en": "The table has four answers and no more.",
+          "es": "La tabla tiene cuatro respuestas y ninguna más."
         }
       },
       {
-        "text": "\nexport type Band = 'basic' | 'plus';\n\nexport type Quote = (band: Band, salary: number) => number;\n\nexport const quote: Quote = (band, salary) =>\n  band === 'basic' ? (salary * 5) / 100 : (salary * 8) / 100;",
+        "text": "// src/ccc.ts\nexport type Band = 'basic' | 'plus';\n\nexport const quote = (band: Band, salary: number): number =>\n  band === 'basic' ? (salary * 5) / 100 : (salary * 8) / 100;\n\nexport const toUnit = <A>(_value: A): undefined => undefined;\n\nexport const curry =\n  <C, A, B>(g: (c: C, a: A) => B) =>\n  (c: C) =>\n  (a: A): B =>\n    g(c, a);\n\nexport const evalFunction = <A, B>([fn, a]: readonly [(a: A) => B, A]): B => fn(a);\n\nexport const curried = curry(quote);\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append the types and the quote rule. The rule takes a pair; the arithmetic is exact for whole-euro salaries.",
-          "es": "Agrega los tipos y la regla de cotización. La regla toma un par; la aritmética es exacta para salarios en euros enteros."
+          "en": "The terminal object, the exponential, and a pair as the input of `evalFunction`.",
+          "es": "El objeto terminal, el exponencial, y un par como entrada de `evalFunction`."
         }
       },
       {
-        "text": "\n\nexport const evalFunction = <A, B>([fn, a]: readonly [(a: A) => B, A]): B => fn(a);\n\nexport const toUnit = <A>(_a: A): undefined => undefined;\n",
+        "text": "// src/ccc-checks.ts\nimport { curried, evalFunction, toUnit, type Band } from './ccc.js';\n\nexport const fixed: (band: Band) => (salary: number) => number = curried;\nexport const nothing: undefined = evalFunction([toUnit, 'basic']);\n\n// @ts-expect-error a salary is a number, not a text.\nexport const wrong = (): number => curried('basic')('2000');\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this last part. eval takes the pair of a function and an input; toUnit is the one function to Unit.",
-          "es": "Agrega esta última parte. eval toma el par de una función y una entrada; toUnit es la única función a Unit."
+          "en": "`evalFunction` works with each function, also with `toUnit`.",
+          "es": "`evalFunction` funciona con cada función, también con `toUnit`."
         }
       },
       {
-        "text": "import { evalFunction, quote, toUnit, type Band } from './ccc.js';\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Add this import above the existing import. curry stays in the existing import from ./currying.js.",
-          "es": "Añade esta importación antes de la importación existente. curry permanece en la importación existente de ./currying.js."
-        }
-      },
-      {
-        "text": "\nconst cccCurried: (band: Band) => (salary: number) => number = curry(quote);\nconst cccEvaluated: number = evalFunction([cccCurried('basic'), 2000]);\nconst cccUnit: undefined = evalFunction([toUnit, 'basic']);",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The three assignments compile: the curried rule, the evaluated pair and the function to Unit.",
-          "es": "Agrega esta parte. Las tres asignaciones compilan: la regla currificada, el par evaluado y la función a Unit."
-        }
-      },
-      {
-        "text": "\n\n// @ts-expect-error a salary is a number, not a string.\nconst cccWrong: number = cccCurried('basic')('2000');\n\nexport const cccChecks = [cccCurried, cccEvaluated, cccUnit, cccWrong];\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The directive marks one expected error; the export uses every value.",
-          "es": "Agrega esta última parte. La directiva marca un error esperado; la exportación usa cada valor."
-        }
-      },
-      {
-        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { curry, evalFunction, quote, toUnit, uncurry } from '../dist/ccc.js';\n\ntest('curry then eval gives the original result', () => {\n  const curried = curry(quote);\n  assert.equal(evalFunction([curried('basic'), 2000]), quote('basic', 2000));\n  assert.equal(evalFunction([curried('plus'), 2500]), quote('plus', 2500));\n});",
+        "text": "// test/ccc.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { curried, evalFunction, quote, toUnit } from '../dist/ccc.js';\nimport { quoteTable } from '../dist/ccc-simple.js';\n\ntest('the table has no answer for a new salary', () => {\n  assert.equal(quoteTable.basic[2000], quote('basic', 2000));\n  assert.equal(quoteTable.basic[2500], undefined);\n  assert.equal(quote('basic', 2500), 125);\n});\n\ntest('curry and then eval gives the rule', () => {\n  for (const band of ['basic', 'plus']) {\n    for (const salary of [2000, 2500]) {\n      assert.equal(evalFunction([curried(band), salary]), quote(band, salary));\n    }\n  }\n});\n\ntest('the office fixes the band and quotes many salaries', () => {\n  assert.deepEqual([1000, 2000].map(curried('plus')), [80, 160]);\n});\n\ntest('each type has one function to the terminal object', () => {\n  assert.equal(evalFunction([toUnit, 'basic']), undefined);\n  assert.equal(evalFunction([toUnit, 2000]), undefined);\n});\n",
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of test/ccc.test.js. The test imports the emitted file and checks both bands.",
-          "es": "Guarda esto como el inicio de test/ccc.test.js. La prueba importa el archivo emitido y comprueba ambas bandas."
-        }
-      },
-      {
-        "text": "\n\ntest('partial application then eval keeps the band', () => {\n  const configured = (band) => (salary) => evalFunction([curry(quote)(band), salary]);\n  assert.equal(configured('basic')(1000), 50);\n  assert.equal(configured('plus')(2000), 160);\n});",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the second test. It configures a function from a band and applies it to a salary.",
-          "es": "Agrega la segunda prueba. Configura una función a partir de una banda y la aplica a un salario."
-        }
-      },
-      {
-        "text": "\n\ntest('uncurry recovers the two-argument rule', () => {\n  assert.equal(uncurry(curry(quote))('basic', 2000), 100);\n  assert.equal(uncurry(curry(quote))('plus', 2500), 200);\n});\n\ntest('every function to Unit gives the same value', () => {\n  assert.equal(evalFunction([toUnit, 'basic']), undefined);\n  assert.equal(evalFunction([toUnit, 2000]), undefined);\n});",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append tests 3 and 4. They check uncurry and the one value of the function to Unit.",
-          "es": "Agrega las pruebas 3 y 4. Comprueban uncurry y el único valor de la función a Unit."
-        }
-      },
-      {
-        "text": "\n\ntest('the fictional quote is exact for whole-euro salaries', () => {\n  assert.equal(quote('basic', 1000), 50);\n  assert.equal(quote('plus', 2000), 160);\n});\n\ntest('eval on the curried rule keeps the band fixed', () => {\n  const basic = curry(quote)('basic');\n  assert.equal(evalFunction([basic, 2500]), 125);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append the last two tests. The suite now has six tests.",
-          "es": "Agrega las dos últimas pruebas. La suite ahora tiene seis pruebas."
-        }
-      },
-      {
-        "text": "npx tsc --noEmit",
-        "language": "bash",
-        "kind": "command",
-        "comment": {
-          "en": "Checks the two TypeScript files and writes nothing. The // @ts-expect-error line is an expected error; a clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los dos archivos de TypeScript y no escribe nada. La línea // @ts-expect-error es un error esperado; una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "The second test compares the two paths of the equation.",
+          "es": "La segunda prueba compara los dos caminos de la ecuación."
         }
       },
       {
@@ -343,8 +535,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes dist/ccc.js and dist/type-checks.js. A clean run prints nothing and exits with code 0.",
-          "es": "Escribe dist/ccc.js y dist/type-checks.js. Una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
         }
       },
       {
@@ -352,37 +544,12 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reports six passing tests and exits with code 0.",
-          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+          "en": "Runs the tests. 4 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 4 pruebas."
         }
       }
     ],
-    "notes": [
-      {
-        "en": "The three code steps from the re-export to toUnit make src/ccc.ts. The import step and the two compile-check steps extend src/type-checks.ts. The four test steps make test/ccc.test.js. The ccc names avoid a clash with the M13.L2 names.",
-        "es": "Los tres pasos de código desde la reexportación hasta toUnit forman src/ccc.ts. El paso de importación y los dos pasos de comprobación amplían src/type-checks.ts. Los cuatro pasos de prueba forman test/ccc.test.js. Los nombres ccc evitan un choque con los nombres de la lección 13.2."
-      },
-      {
-        "en": "The // @ts-expect-error line is an expected compile failure: a salary is a number and the call passes a string. tsc fails if the error disappears. Without the directive, the diagnostic is TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.",
-        "es": "La línea // @ts-expect-error es un fallo de compilación esperado: un salario es un número y la llamada pasa una cadena. tsc falla si el error desaparece. Sin la directiva, el diagnóstico es TS2345: Argument of type 'string' is not assignable to parameter of type 'number'."
-      },
-      {
-        "en": "The test imports dist/ccc.js. Run npx tsc after each change to src/ccc.ts, or the test checks an old build. The six tests cover two bands and several salaries; they do not check every input.",
-        "es": "La prueba importa dist/ccc.js. Ejecuta npx tsc después de cada cambio en src/ccc.ts, o la prueba comprueba una compilación antigua. Las seis pruebas cubren dos bandas y varios salarios; no comprueban cada entrada."
-      },
-      {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. tsc --noEmit exited 0, tsc exited 0, and six tests passed. The browser page has no TypeScript compiler (OI-035).",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. tsc --noEmit terminó con 0, tsc terminó con 0 y seis pruebas pasaron. La página del navegador no tiene compilador de TypeScript (OI-035)."
-      },
-      {
-        "en": "The quote values are fictional. The rate is 5 percent for basic and 8 percent for plus. The example salaries are multiples of 100, so the results are whole euros; the code does not round.",
-        "es": "Los valores de cotización son ficticios. La tasa es del 5 por ciento para basic y del 8 por ciento para plus. Los salarios del ejemplo son múltiplos de 100, así que los resultados son euros enteros; el código no redondea."
-      },
-      {
-        "en": "The type parameters `<A>`, `<B>` and `<C>` are chosen by the compiler from the argument to `curry`, `uncurry` or `evalFunction`. The tuple `readonly [(a: A) => B, A]` is the product of the function and its input. The directive `// @ts-expect-error` makes tsc fail if the next line stops being an error.",
-        "es": "El compilador elige los parámetros de tipo `<A>`, `<B>` y `<C>` a partir del argumento de `curry`, `uncurry` o `evalFunction`. La tupla `readonly [(a: A) => B, A]` es el producto de la función y su entrada. La directiva `// @ts-expect-error` hace que tsc falle si la línea siguiente deja de ser un error."
-      }
-    ]
+    "notes": []
   },
   "practice": [
     {

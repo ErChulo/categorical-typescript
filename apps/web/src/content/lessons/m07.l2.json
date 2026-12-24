@@ -151,10 +151,94 @@
           "es": "La regla (ficticia): «La tasa de aportación de un miembro es la aportación dividida entre el salario, en porcentaje. Un miembro sin salario no tiene tasa. El informe muestra una tasa o el texto 'no rate' para cada miembro»."
         },
         {
-          "en": "A contribution of 5 000 cents and a salary of 100 000 cents give 5 percent. A salary of 0 has no rate.",
-          "es": "Una aportación de 5 000 céntimos y un salario de 100 000 céntimos dan 5 por ciento. Un salario de 0 no tiene tasa."
+          "en": "A contribution of 5000 cents and a salary of 100000 cents give 5 percent. A salary of 0 has no rate.",
+          "es": "Una aportación de 5000 céntimos y un salario de 100000 céntimos dan 5 por ciento. Un salario de 0 no tiene tasa."
         }
-      ]
+      ],
+      "chart": {
+        "kind": "cash-flow",
+        "caption": {
+          "en": "These are six months of one member (fictional data). Each box is a salary, and the filled part is the contribution. The rate is the filled part of the box. In month 3 the member has unpaid leave.",
+          "es": "Son seis meses de un miembro (datos ficticios). Cada caja es un salario y la parte rellena es la aportación. La tasa es la parte rellena de la caja. En el mes 3 el miembro tiene un permiso sin sueldo."
+        },
+        "input": {
+          "en": "Month",
+          "es": "Mes"
+        },
+        "start": 1,
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
+        },
+        "whole": {
+          "en": "Salary",
+          "es": "Salario"
+        },
+        "part": {
+          "en": "Contribution",
+          "es": "Aportación"
+        },
+        "none": {
+          "en": "no rate",
+          "es": "sin tasa"
+        },
+        "periods": [
+          {
+            "whole": 100000,
+            "part": 5000
+          },
+          {
+            "whole": 100000,
+            "part": 5000
+          },
+          {
+            "whole": 0,
+            "part": 0
+          },
+          {
+            "whole": 100000,
+            "part": 0
+          },
+          {
+            "whole": 100000,
+            "part": 10000
+          },
+          {
+            "whole": 120000,
+            "part": 12000
+          }
+        ],
+        "check": {
+          "question": {
+            "en": "Months 3 and 4 both have a contribution of 0. Why does only month 3 have no rate?",
+            "es": "Los meses 3 y 4 tienen una aportación de 0. ¿Por qué solo el mes 3 no tiene tasa?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Its contribution is 0.",
+                "es": "Su aportación es 0."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The contribution of month 4 is also 0, and its rate is 0 percent.",
+                "es": "La aportación del mes 4 también es 0, y su tasa es 0 por ciento."
+              }
+            },
+            {
+              "text": {
+                "en": "Its salary is 0.",
+                "es": "Su salario es 0."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "There is no box, so there is no part of it to measure. Month 4 has a box with nothing in it, so its rate is 0 percent.",
+                "es": "No hay caja, así que no hay una parte que medir. El mes 4 tiene una caja sin nada dentro, así que su tasa es 0 por ciento."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -170,7 +254,48 @@
           "en": "For a salary of 0, JavaScript gives `Infinity`, and `0 / 0` gives `NaN`. Both have the type `number`. One `NaN` in the report makes the average of all rates `NaN`. The type promises a rate, and for some inputs there is no rate.",
           "es": "Con un salario de 0, JavaScript da `Infinity`, y `0 / 0` da `NaN`. Los dos tienen el tipo `number`. Un solo `NaN` en el informe convierte en `NaN` la media de todas las tasas. El tipo promete una tasa, y para algunas entradas no hay tasa."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The report puts a member in the list \"low\" if `rate < 5`, and in the list \"normal\" if `rate >= 5`. The rate of one member is `NaN`. Where does this member go?",
+          "es": "El informe pone a un miembro en la lista «baja» si `rate < 5`, y en la lista «normal» si `rate >= 5`. La tasa de un miembro es `NaN`. ¿Adónde va este miembro?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "To the list \"low\"",
+              "es": "A la lista «baja»"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`NaN < 5` is `false`. `NaN` is not a small number.",
+              "es": "`NaN < 5` es `false`. `NaN` no es un número pequeño."
+            }
+          },
+          {
+            "text": {
+              "en": "To the list \"normal\"",
+              "es": "A la lista «normal»"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`NaN >= 5` is also `false`.",
+              "es": "`NaN >= 5` es también `false`."
+            }
+          },
+          {
+            "text": {
+              "en": "To no list",
+              "es": "A ninguna lista"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The two comparisons are `false`, so the member is not in the report, and no error tells you.",
+              "es": "Las dos comparaciones son `false`, así que el miembro no está en el informe, y ningún error te avisa."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -210,6 +335,11 @@
           "en": "The function has two branches. For a salary that is not greater than 0, or that is `NaN`, it gives the text. The rule assumes that the two amounts pass `isCents` of lesson 5.1. Then each other salary is 1 or more, so the quotient is a finite number and is not more than `contribution * 100`.",
           "es": "La función tiene dos ramas. Con un salario que no es mayor que 0, o que es `NaN`, da el texto. La regla supone que los dos importes cumplen `isCents` de la lección 5.1. Entonces cualquier otro salario es 1 o más, así que el cociente es un número finito y no es mayor que `contribution * 100`."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -233,8 +363,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/rate-simple.ts. It has no valid answer for a salary of 0.",
-          "es": "Guarda esto como src/rate-simple.ts. No tiene respuesta válida para un salario de 0."
+          "en": "It has no valid answer for a salary of 0.",
+          "es": "No tiene respuesta válida para un salario de 0."
         }
       },
       {
@@ -242,8 +372,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/contribution-rate.ts. RateRule is the type of the rule. reportLine takes the rule as its first input.",
-          "es": "Guarda esto como src/contribution-rate.ts. RateRule es el tipo de la regla. reportLine recibe la regla como primera entrada."
+          "en": "RateRule is the type of the rule. reportLine takes the rule as its first input.",
+          "es": "RateRule es el tipo de la regla. reportLine recibe la regla como primera entrada."
         }
       },
       {
@@ -251,8 +381,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/rate-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/rate-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -260,8 +390,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/contribution-rate.test.js. The last test gives two different rules to the same report.",
-          "es": "Guarda esto como test/contribution-rate.test.js. La última prueba da dos reglas distintas al mismo informe."
+          "en": "The last test gives two different rules to the same report.",
+          "es": "La última prueba da dos reglas distintas al mismo informe."
         }
       },
       {

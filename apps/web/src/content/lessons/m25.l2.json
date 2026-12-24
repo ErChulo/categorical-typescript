@@ -166,7 +166,48 @@
           "en": "The simple solution returns at the first error. The code is short. The clerk corrects the first day, sends the form again, and only then sees the second error. The rule does not permit this.",
           "es": "La solución simple termina en el primer error. El código es corto. La persona de la oficina corrige el primer día, envía otra vez el formulario, y solo entonces ve el segundo error. La regla no lo permite."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Somebody now runs the three checks always and shows all the errors. The first day is 400.5 and the last day is 10. The clerk sees `wrong first day`. What else?",
+          "es": "Alguien ejecuta ahora siempre las tres comprobaciones y muestra todos los errores. El primer día es 400.5 y el último es 10. La persona de la oficina ve `wrong first day`. ¿Qué más?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Nothing more",
+              "es": "Nada más"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The third check also runs, and 10 is less than 400.5.",
+              "es": "La tercera comprobación también se ejecuta, y 10 es menor que 400.5."
+            }
+          },
+          {
+            "text": {
+              "en": "`wrong last day`",
+              "es": "`wrong last day`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "10 is a whole number and not more than 365, so this day is correct.",
+              "es": "10 es un número entero y no es mayor que 365, así que este día es correcto."
+            }
+          },
+          {
+            "text": {
+              "en": "`wrong order`",
+              "es": "`wrong order`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "This error is about a day that is already wrong. A correct first day can make it disappear, so it only confuses the clerk.",
+              "es": "Este error trata de un día que ya es incorrecto. Un primer día correcto puede hacerlo desaparecer, así que solo confunde."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -186,7 +227,123 @@
           "en": "With three checks you can write `both(both(a, b), c)` or `both(a, both(b, c))`. The clerk must see the same list of errors. This is true because the join of lists is associative: it is a monoid.",
           "es": "Con tres comprobaciones puedes escribir `both(both(a, b), c)` o `both(a, both(b, c))`. La persona de la oficina debe ver la misma lista de errores. Es verdad porque unir listas es asociativo: es un monoide."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The checks of the two days do not need each other, so `both` runs them and joins the errors. The check of the order needs the two days, so `then` runs it only when they are correct.",
+          "es": "Las comprobaciones de los dos días no se necesitan entre sí, así que `both` las ejecuta y une los errores. La comprobación del orden necesita los dos días, así que `then` la ejecuta solo cuando son correctos."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "together-then-next",
+          "title": "Together first, then in sequence",
+          "objects": [
+            {
+              "id": "a",
+              "label": "first"
+            },
+            {
+              "id": "b",
+              "label": "last"
+            },
+            {
+              "id": "c",
+              "label": "both"
+            },
+            {
+              "id": "d",
+              "label": "Span"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "firstDay",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "g",
+              "label": "lastDay",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "then",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "The form gets a third field: the name of the member, which must not be empty. Where do you put the check of the name?",
+            "es": "El formulario recibe un tercer campo: el nombre del miembro, que no debe estar vacío. ¿Dónde pones la comprobación del nombre?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "In `both`",
+                "es": "En `both`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The name does not need the days. The clerk sees an empty name together with the wrong days.",
+                "es": "El nombre no necesita los días. La persona de la oficina ve un nombre vacío junto con los días incorrectos."
+              }
+            },
+            {
+              "text": {
+                "en": "After `then`",
+                "es": "Después de `then`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It compiles, but the clerk sees the empty name only after the days are correct.",
+                "es": "Compila, pero la persona de la oficina ve el nombre vacío solo cuando los días son correctos."
+              }
+            },
+            {
+              "text": {
+                "en": "The place is not important.",
+                "es": "El lugar no es importante."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The types permit the two places, but the clerk sees different lists of errors.",
+                "es": "Los tipos permiten los dos lugares, pero la persona de la oficina ve listas de errores distintas."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -206,6 +363,11 @@
           "en": "A proof reads `both`. If one or two checks fail, the result is the first list and then the second list, where a correct value has the empty list. So each error of each check is in the result, one time and in order.",
           "es": "Una demostración lee `both`. Si fallan una o dos comprobaciones, el resultado es la primera lista y después la segunda, donde un valor correcto tiene la lista vacía. Por eso cada error de cada comprobación está en el resultado, una vez y en orden."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -229,8 +391,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/span-simple.ts. It stops at the first error.",
-          "es": "Guarda esto como src/span-simple.ts. Termina en el primer error."
+          "en": "It stops at the first error.",
+          "es": "Termina en el primer error."
         }
       },
       {
@@ -238,8 +400,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/span.ts. `both` joins independent checks. `then` starts a check that needs the values.",
-          "es": "Guarda esto como src/span.ts. `both` une comprobaciones independientes. `then` empieza una comprobación que necesita los valores."
+          "en": "`both` joins independent checks. `then` starts a check that needs the values.",
+          "es": "`both` une comprobaciones independientes. `then` empieza una comprobación que necesita los valores."
         }
       },
       {
@@ -247,8 +409,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/span-checks.ts. One line is an expected error. `loses` compiles.",
-          "es": "Guarda esto como src/span-checks.ts. Una línea es un error esperado. `loses` compila."
+          "en": "One line is an expected error. `loses` compiles.",
+          "es": "Una línea es un error esperado. `loses` compila."
         }
       },
       {
@@ -256,8 +418,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/span.test.js. The last test shows the lost error.",
-          "es": "Guarda esto como test/span.test.js. La última prueba muestra el error perdido."
+          "en": "The last test shows the lost error.",
+          "es": "La última prueba muestra el error perdido."
         }
       },
       {

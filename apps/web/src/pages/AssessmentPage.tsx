@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
   MAX_ATTEMPTS,
-  MAX_SCORE,
   VARIANTS,
   deriveModuleStatus,
   lessonProgress,
@@ -17,14 +16,20 @@ import {
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { ChapterReset } from '../components/ChapterReset.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
+import { CoursePath } from '../components/CoursePath.tsx';
 import {
   AttemptHistory,
   AttemptResultCard,
   ReviewedAttemptForm,
+  correctAnswers,
+  questionCount,
+  type AttemptReview,
 } from '../components/ReviewedAttempt.tsx';
 import { getAssessment, getBankItem } from '../content/index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
+import { NotFound } from '../components/NotFound.tsx';
 import { InlineText } from '../components/InlineText.tsx';
 
 type AssignmentFailure = Extract<OpenRunAttemptResult, { readonly ok: false }>;
@@ -47,6 +52,7 @@ export function AssessmentPage() {
   const { record, attempts, submitAttempt, openAssignment } = useProgress();
   const [assignmentId, setAssignmentId] = useState<string | null>(null);
   const [assignmentError, setAssignmentError] = useState<AssignmentFailure | null>(null);
+  const [review, setReview] = useState<(AttemptReview & { readonly moduleId: string }) | null>(null);
   const [practiceError, setPracticeError] = useState<AssignmentFailure | null>(null);
   const found = COURSE_MODULES.find((item) => item.id === moduleId);
   const assessmentForAssignment = found === undefined ? undefined : getAssessment(found.id);
@@ -88,21 +94,20 @@ export function AssessmentPage() {
   ]);
 
   if (found === undefined) {
-    return (
-      <div className="stack">
-        <h1>404</h1>
-        <p>{lang === 'es' ? 'Ese módulo no existe.' : 'That module does not exist.'}</p>
-        <Link className="button" to={`/${lang}/curriculum`}>
-          {t('chapter.back')}
-        </Link>
-      </div>
-    );
+    return <NotFound what="module" />;
   }
 
   const module = found;
   const assessment = getAssessment(module.id);
   const state = deriveModuleStatus(record, module, COURSE_MODULES);
   const needed = missingPrerequisites(record, module);
+  // The assessments that this pass opens: they need this module, and nothing else is missing.
+  const opened = COURSE_MODULES.filter(
+    (item) =>
+      item.prerequisites.includes(module.id) &&
+      deriveModuleStatus(record, item, COURSE_MODULES) !== 'PASSED' &&
+      missingPrerequisites(record, item).length === 0,
+  );
   const history = attempts(module.id);
   const earlierPractice = record.earlierPractice[module.id]?.length ?? 0;
   const summary = summarizeAttempts(history);
@@ -184,6 +189,9 @@ export function AssessmentPage() {
     );
   }
 
+  const total = questionCount(assessment.parts);
+  const best = Math.max(0, ...history.map((attempt) => correctAnswers(attempt, total)));
+
   return (
     <div className="stack">
       <nav className="small">
@@ -195,11 +203,10 @@ export function AssessmentPage() {
         <p className="lead">
           <span className="mono muted">{module.id}</span> {pick(module.title)}
         </p>
+        <p className="small muted" role="note">
+          {t('assessment.reviewedNotice')}
+        </p>
       </header>
-
-      <p className="banner" role="note">
-        {t('assessment.reviewedNotice', { module: module.id })}
-      </p>
 
       {needed.length > 0 && (
         <p className="banner banner-warn">
@@ -221,7 +228,7 @@ export function AssessmentPage() {
         <div>
           <dt>{t('assessment.bestLabel')}</dt>
           <dd className="mono">
-            {summary.bestScore}/{MAX_SCORE}
+            {history.length === 0 ? '—' : `${best}/${total}`}
           </dd>
         </div>
       </dl>
@@ -230,13 +237,38 @@ export function AssessmentPage() {
         <p className="small warn-text">{t('assessment.lessonsFirst')}</p>
       )}
 
-      {last !== undefined && <AttemptResultCard attempt={last} />}
+      {last !== undefined && (
+        <AttemptResultCard
+          attempt={last}
+          parts={assessment.parts}
+          review={review?.moduleId === module.id ? review : null}
+          lessonOf={(partId) =>
+            getBankItem(assessment.parts.find((part) => part.id === partId)?.bankItemIds[0])
+              ?.lessonId
+          }
+        />
+      )}
 
       {state === 'PASSED' ? (
         <div className="stack">
           <p className="banner" role="status">
             {t('assessment.modulePassed', { module: module.id })}
           </p>
+          <CoursePath record={record} />
+          {opened.length > 0 && (
+            <p>
+              {t('assessment.opened')}{' '}
+              {opened.map((item, index) => (
+                <span key={item.id}>
+                  {index > 0 && ', '}
+                  <Link to={`/${lang}/assessment/${item.id}`}>
+                    {item.id} {pick(item.title)}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
           {nextModule !== undefined && (
             <Link className="button" to={`/${lang}/chapter/${nextModule.id}`}>
               {t('assessment.nextModule', { module: nextModule.id })}
@@ -266,49 +298,19 @@ export function AssessmentPage() {
           lead={t('assessment.leadBank')}
           rule={t('assessment.factCheckRule')}
           submitLabel={t('assessment.submit')}
-          errorPrefix={t('assessment.engineNote')}
-          errorClassName="warn-text small"
-          onSubmit={(input, responses) => submitAttempt(module.id, input, responses)}
+          draftId={`${module.id}.ANSWERS`}
+          draftKey={`${record.activeRunId}/${assignment.id}`}
+          onSubmit={(input, responses) => {
+            const outcome = submitAttempt(module.id, input, responses);
+            if (outcome.ok) setReview({ moduleId: module.id, parts: assessment.parts, responses });
+            return outcome;
+          }}
         />
       )}
 
-      {assignment !== null && assignment.submittedAt === null && (
-        <p className="small muted">
-          {t('assessment.assignmentNote', {
-            count: assignment.assignment.itemIds.length,
-            items: assignment.assignment.itemIds.join(', '),
-          })}
-        </p>
+      {needed.length === 0 && state !== 'PASSED' && (
+        <ChapterReset module={module} offer={variant === null && !summary.passed} />
       )}
-
-      <details className="rubric-details">
-        <summary>{t('assessment.rubricTitle')}</summary>
-        <p className="small muted">{t('assessment.evidenceRule')}</p>
-        <div className="table-scroll">
-          <table className="table rubric-table">
-            <thead>
-              <tr>
-                <th scope="col">{t('assessment.rubricPart')}</th>
-                <th scope="col">{t('assessment.rubricCriterion')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {assessment.parts.flatMap((part) =>
-                part.rubric.map((criterion, index) => (
-                  <tr key={`${part.id}-${criterion.id}`}>
-                    {index === 0 && (
-                      <th scope="row" rowSpan={part.rubric.length}>
-                        {pick(part.title)}
-                      </th>
-                    )}
-                    <td>{pick(criterion.text)}</td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
-        </div>
-      </details>
 
       {referencesUnlocked && last !== undefined && (
         <section>
@@ -323,7 +325,6 @@ export function AssessmentPage() {
                   if (item === undefined) return null;
                   return (
                     <div className="stack" key={bankItemId}>
-                      <p className="mono small muted">{bankItemId}</p>
                       <p><InlineText text={pick(item.prompt)} /></p>
                       <p>
                         <strong>{t('assessment.referenceAnswer')}</strong>{' '}
@@ -339,7 +340,7 @@ export function AssessmentPage() {
         </section>
       )}
 
-      <AttemptHistory history={history} />
+      <AttemptHistory history={history} total={total} />
       {earlierPractice > 0 && (
         <p className="small muted">{t('assessment.earlierPractice', { count: earlierPractice })}</p>
       )}
@@ -368,7 +369,6 @@ export function AssessmentPage() {
               <ol className="practice-items">
                 {practiceItems.map(({ id, item }) => (
                   <li key={id} className="practice-item">
-                    <p className="mono small muted">{id}</p>
                     <p><InlineText text={pick(item.prompt)} /></p>
                     <p className="small muted"><InlineText text={pick(item.rubric)} /></p>
                     <details>
@@ -384,6 +384,18 @@ export function AssessmentPage() {
       )}
 
       <PassingPolicy record={record} />
+
+      {assignment !== null && assignment.submittedAt === null && (
+        <details className="self-check">
+          <summary>{t('assessment.assignmentTitle')}</summary>
+          <p className="small muted">
+            {t('assessment.assignmentNote', {
+              count: assignment.assignment.itemIds.length,
+              items: assignment.assignment.itemIds.join(', '),
+            })}
+          </p>
+        </details>
+      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkExerciseAnswers, type ExerciseGradingSpec } from './exercise.ts';
+import { checkExerciseAnswers, mismatchReason, type ExerciseGradingSpec } from './exercise.ts';
 
 const grading: ExerciseGradingSpec = {
   steps: [
@@ -96,5 +96,19 @@ describe('exercise check', () => {
     expect(passes('git add .', 'git add "."')).toBe(true);
     expect(passes('cd ~', 'cd ~')).toBe(true);
     expect(passes('ls *.ts', 'ls *.ts')).toBe(true);
+  });
+});
+
+describe('mismatchReason', () => {
+  const grading = { steps: [{ accepts: ['mkdir -p rules/2026', 'mkdir rules'] }] };
+  it.each([
+    ['touch rules', 'command'],
+    ['mkdir', 'missing-word'],
+    ['mkdir -p rules/2026 other', 'extra-word'],
+    ['mkdir -p rules/2025', 'word'],
+  ])('%s gives %s', (text, reason) => {
+    const finding = checkExerciseAnswers(grading, text).findings[0]!;
+    expect(finding.code).toBe('mismatch');
+    expect(mismatchReason(grading, text, finding)).toBe(reason);
   });
 });

@@ -49,7 +49,7 @@ import {
 } from './schema.ts';
 
 /**
- * Version 7 adds waived prerequisites and earlier practice, so progress from before ADR 0027
+ * Version 8 adds the theme `system`. Version 7 adds waived prerequisites and earlier practice, so progress from before ADR 0027
  * still loads. Version 6 adds explicit chapter and run ids to archived progress entries. Version 5 added
  * archived module and capstone progress for chapter resets and course restarts. Version 4 added
  * capstone attempt history and nullable capstone passes. A capstone pass needs a reviewed
@@ -59,7 +59,8 @@ import {
 export { PROGRESS_SCHEMA_VERSION, authoredLessons, writtenModules };
 
 export type Language = 'en' | 'es';
-export type Theme = 'dark' | 'light';
+/** `system` follows the setting of the device. */
+export type Theme = 'system' | 'dark' | 'light';
 
 export const PROGRESS_STATES = [
   'ROADMAP',
@@ -402,6 +403,38 @@ export function markLessonComplete(
     modules: {
       ...record.modules,
       [module.id]: { ...own, lessonsCompleted },
+    },
+    updatedAt: now,
+  };
+  return validatedCandidate(candidate, context, { allowPendingPass: true });
+}
+
+/**
+ * Take back one lesson mark. A passed module keeps its marks, because the pass needs them; a
+ * chapter reset is the way to start such a module again.
+ */
+export function markLessonIncomplete(
+  record: ProgressRecord,
+  module: CourseModule,
+  lessonId: string,
+  now: string,
+  context: ProgressImportContext,
+): ProgressUpdate {
+  const own = moduleRecord(record, module.id);
+  if (!own.lessonsCompleted.includes(lessonId)) {
+    return { ok: false, error: `Lesson ${lessonId} is not marked complete.` };
+  }
+  if (own.passedAt !== null) {
+    return { ok: false, error: `Module ${module.id} is passed. Reset the chapter to start again.` };
+  }
+  const candidate: ProgressRecord = {
+    ...record,
+    modules: {
+      ...record.modules,
+      [module.id]: {
+        ...own,
+        lessonsCompleted: own.lessonsCompleted.filter((id) => id !== lessonId),
+      },
     },
     updatedAt: now,
   };

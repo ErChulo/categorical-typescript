@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure read-decide-do"
     },
     "IC07": {
       "status": "present",
@@ -171,7 +172,48 @@
           "en": "But the loop pays the first members before it knows the full sum. When it finds that the budget is too small, some payments can already be made. To test this, you need a bank.",
           "es": "Pero el bucle paga a los primeros miembros antes de conocer la suma completa. Cuando encuentra que el presupuesto es demasiado pequeño, es posible que algunos pagos ya estén hechos. Para probarlo, necesitas un banco."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The loop pays member A and then stops, because the budget is too small. The office makes the budget larger and runs the program again. What occurs to member A?",
+          "es": "El bucle paga al miembro A y después para, porque el presupuesto es demasiado pequeño. La oficina aumenta el presupuesto y ejecuta el programa otra vez. ¿Qué le ocurre al miembro A?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Member A gets the pension two times.",
+              "es": "El miembro A recibe la pensión dos veces."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The loop starts from the first member and does not know about the first run. A decision before the payments prevents this case.",
+              "es": "El bucle empieza por el primer miembro y no sabe nada de la primera ejecución. Una decisión antes de los pagos evita este caso."
+            }
+          },
+          {
+            "text": {
+              "en": "The program sees the payment and continues with the next member.",
+              "es": "El programa ve el pago y continúa con el miembro siguiente."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Nothing in the loop reads the old payments.",
+              "es": "Nada en el bucle lee los pagos antiguos."
+            }
+          },
+          {
+            "text": {
+              "en": "The bank refuses the second payment.",
+              "es": "El banco rechaza el segundo pago."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "For the bank, these are two correct orders. The program does not say that they are the same one.",
+              "es": "Para el banco, son dos órdenes correctas. El programa no dice que sean la misma."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -191,7 +233,123 @@
           "en": "The core does not import the database. The database code is written for the interface of the core. So the arrow of the dependency has the opposite direction, and you can exchange the database without a change of the rule.",
           "es": "El centro no importa la base de datos. El código de la base de datos se escribe para la interfaz del centro. Así la flecha de la dependencia tiene la dirección contraria, y puedes cambiar la base de datos sin cambiar la regla."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Read, decide, do. The first and the last arrow touch the outside. Only `decide` has rules, and it changes nothing outside.",
+          "es": "Leer, decidir, hacer. La primera y la última flecha tocan el exterior. Solo `decide` tiene reglas, y no cambia nada fuera."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "read-decide-do",
+          "title": "Read, decide, do",
+          "objects": [
+            {
+              "id": "i",
+              "label": "Ports"
+            },
+            {
+              "id": "m",
+              "label": "Pensioner[]"
+            },
+            {
+              "id": "a",
+              "label": "Action[]"
+            },
+            {
+              "id": "o",
+              "label": "Ports"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "r",
+              "label": "readMembers",
+              "from": "i",
+              "to": "m"
+            },
+            {
+              "id": "d",
+              "label": "decide",
+              "from": "m",
+              "to": "a"
+            },
+            {
+              "id": "p",
+              "label": "perform",
+              "from": "a",
+              "to": "o"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "i",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "a",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "o",
+                "x": 3,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "Which arrow can you test without a bank and without a database?",
+            "es": "¿Qué flecha puedes probar sin un banco y sin una base de datos?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`readMembers`",
+                "es": "`readMembers`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It reads the database.",
+                "es": "Lee la base de datos."
+              }
+            },
+            {
+              "text": {
+                "en": "`decide`",
+                "es": "`decide`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "It receives a list and a budget, and gives data. The test compares two values.",
+                "es": "Recibe una lista y un presupuesto, y da datos. La prueba compara dos valores."
+              }
+            },
+            {
+              "text": {
+                "en": "`perform`",
+                "es": "`perform`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It sends money or letters through a port.",
+                "es": "Envía dinero o cartas a través de un puerto."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -211,6 +369,11 @@
           "en": "A proof of \"pay nobody\": `decide` calculates the sum before it gives an action. If the sum is more than the budget, it returns a list with only `warn`. `runMonth` pays only for an action `pay`. So in this case there is no payment. A bank that fails in the middle of the list is a different problem, and this proof does not cover it.",
           "es": "Una demostración de «no pagues a nadie»: `decide` calcula la suma antes de dar una acción. Si la suma es mayor que el presupuesto, devuelve una lista con solo `warn`. `runMonth` paga solo con una acción `pay`. Por eso en este caso no hay ningún pago. Un banco que falla en medio de la lista es otro problema, y esta demostración no lo trata."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -234,8 +397,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/month-simple.ts. `Promise<void>` is a promise with no value. This loop pays before it knows the full sum.",
-          "es": "Guarda esto como src/month-simple.ts. `Promise<void>` es una promesa sin valor. Este bucle paga antes de conocer la suma completa."
+          "en": "`Promise<void>` is a promise with no value. This loop pays before it knows the full sum.",
+          "es": "`Promise<void>` es una promesa sin valor. Este bucle paga antes de conocer la suma completa."
         }
       },
       {
@@ -243,8 +406,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/month.ts. `decide` has no `await`. `perform` connects one action to one port.",
-          "es": "Guarda esto como src/month.ts. `decide` no tiene ningún `await`. `perform` conecta una acción con un puerto."
+          "en": "`decide` has no `await`. `perform` connects one action to one port.",
+          "es": "`decide` no tiene ningún `await`. `perform` conecta una acción con un puerto."
         }
       },
       {
@@ -252,8 +415,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/month-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/month-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -261,8 +424,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/month.test.js. The last test shows a payment that the rule does not permit.",
-          "es": "Guarda esto como test/month.test.js. La última prueba muestra un pago que la regla no permite."
+          "en": "The last test shows a payment that the rule does not permit.",
+          "es": "La última prueba muestra un pago que la regla no permite."
         }
       },
       {

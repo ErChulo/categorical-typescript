@@ -613,3 +613,152 @@ describe('validateLessonSet', () => {
     expect(codes([lesson(), parsed(second)], modules)).toContain('PREREQUISITE_ORDER');
   });
 });
+
+describe('section figures', () => {
+  const figure = () => ({
+    caption: { en: 'Caption.', es: 'Leyenda.' },
+    diagram: {
+      schemaVersion: 1,
+      kind: 'commutative-diagram',
+      id: 'triangle',
+      title: 'Triangle',
+      objects: ['a', 'b', 'c'].map((id) => ({ id, label: id.toUpperCase() })),
+      arrows: [
+        { id: 'f', label: 'f', from: 'a', to: 'b' },
+        { id: 'g', label: 'g', from: 'b', to: 'c' },
+        { id: 'h', label: 'h', from: 'a', to: 'c' },
+      ],
+      equations: [{ id: 'e', statement: 'g ∘ f = h', left: ['f', 'g'], right: ['h'] }],
+      layout: { nodes: ['a', 'b', 'c'].map((id, x) => ({ id, x, y: 0 })) },
+    },
+    values: { a: '1' } as Record<string, string>,
+    check: {
+      question: { en: 'Which?', es: '¿Cuál?' },
+      options: [true, false].map((correct) => ({
+        text: { en: 'One', es: 'Uno' },
+        correct,
+        feedback: { en: 'Because.', es: 'Porque.' },
+      })),
+    },
+  });
+  const withFigure = (change: (value: ReturnType<typeof figure>) => void) => {
+    const raw = base();
+    const value = figure();
+    change(value);
+    (raw.sections as Record<string, unknown>[])[0]!.figure = value;
+    return parseLessonContent(raw).ok;
+  };
+
+  it('accepts a complete figure', () => {
+    expect(withFigure(() => {})).toBe(true);
+  });
+
+  const differs = (rightValue: string) => (value: ReturnType<typeof figure>) =>
+    Object.assign(value, {
+      differs: {
+        left: value.diagram.equations[0]!.left,
+        right: value.diagram.equations[0]!.right,
+        leftValue: '1',
+        rightValue,
+      },
+      diagram: { ...value.diagram, kind: 'directed-graph', equations: [] },
+    });
+
+  it('accepts a counterexample with two paths and two values', () => {
+    expect(withFigure(differs('2'))).toBe(true);
+    expect(withFigure(differs('1'))).toBe(false);
+  });
+
+  it.each<[string, (value: ReturnType<typeof figure>) => void]>([
+    ['an equation between paths that do not meet', (v) => (v.diagram.equations[0]!.right = ['g'])],
+    ['an object with no position', (v) => v.diagram.layout.nodes.pop()],
+    ['two objects in one position', (v) => (v.diagram.layout.nodes[1]!.x = 0)],
+    ['a position between two cells', (v) => (v.diagram.layout.nodes[1]!.x = 0.5)],
+    ['a value for an unknown object', (v) => (v.values = { z: '1' })],
+    ['money without a unit', (v) => Object.assign(v, { money: ['a'] })],
+    ['money without a value', (v) => Object.assign(v, { money: ['b'], unit: { en: 'Cents.', es: 'Céntimos.' } })],
+    ['two correct options', (v) => (v.check.options[1]!.correct = true)],
+    ['no correct option', (v) => (v.check.options[0]!.correct = false)],
+  ])('refuses %s', (_, change) => {
+    expect(withFigure(change)).toBe(false);
+  });
+});
+
+describe('section charts', () => {
+  const text = { en: 'One', es: 'Uno' };
+  const option = (correct: boolean) => ({ text, correct, feedback: text });
+  const words = { caption: text, input: text, start: 1, check: { question: text, options: [option(true), option(false)] } };
+  const timeline = { ...words, kind: 'service-timeline', max: 8, bands: [0, 3].map((from) => ({ from, label: text })) };
+  const steps = { ...words, kind: 'vesting-steps', max: 8, call: 'f', bands: [0, 3].map((from) => ({ from, percent: from })) };
+  const cash = {
+    ...words,
+    kind: 'cash-flow',
+    unit: text,
+    whole: text,
+    part: text,
+    none: text,
+    periods: [
+      { whole: 100, part: 5 },
+      { whole: 0, part: 0 },
+    ],
+  };
+  const schedule = { ...words, kind: 'schedule', unit: text, tasks: [1, 3].map((seconds) => ({ name: text, seconds })) };
+  const accepts = (chart: unknown, extra = {}) => {
+    const raw = base();
+    Object.assign((raw.sections as Record<string, unknown>[])[0]!, { chart }, extra);
+    return parseLessonContent(raw).ok;
+  };
+
+  it('accepts a question alone, but not beside a chart that has one', () => {
+    expect(accepts(undefined, { predict: words.check })).toBe(true);
+    expect(accepts(timeline, { predict: words.check })).toBe(false);
+  });
+
+  it('accepts each kind of chart', () => {
+    expect([timeline, steps, cash, schedule].map((chart) => accepts(chart))).toEqual([true, true, true, true]);
+  });
+
+  it.each<[string, unknown]>([
+    ['bands that do not start at 0', { ...timeline, bands: timeline.bands.slice(1).concat({ from: 5, label: text }) }],
+    ['bands that go down', { ...steps, bands: [0, 5, 3].map((from) => ({ from, percent: 0 })) }],
+    ['a band after the end of the axis', { ...steps, max: 3 }],
+    ['a start after the end of the axis', { ...timeline, start: 9 }],
+    ['a start with no period', { ...cash, start: 3 }],
+    ['a part larger than its whole', { ...cash, periods: [cash.periods[0], { whole: 0, part: 1 }] }],
+    ['periods with no amount', { ...cash, periods: [cash.periods[1], cash.periods[1]] }],
+    ['a limit larger than the number of tasks', { ...schedule, start: 3 }],
+    ['a permitted limit larger than the number of tasks', { ...schedule, permitted: 3 }],
+    ['an unknown kind', { ...cash, kind: 'pie' }],
+  ])('refuses %s', (_, chart) => {
+    expect(accepts(chart)).toBe(false);
+  });
+});
+
+describe('statements, tables and evidence', () => {
+  const text = { en: 'One', es: 'Uno' };
+  const withSection = (extra: Record<string, unknown>) => {
+    const raw = base();
+    Object.assign((raw.sections as Record<string, unknown>[])[0]!, extra);
+    return parseLessonContent(raw).ok;
+  };
+  const law = { kind: 'law', name: text, formula: 'f ∘ id = f', meaning: text };
+
+  it('accepts a law with a formula and a definition without one', () => {
+    const { formula: _, ...definition } = { ...law, kind: 'definition' };
+    expect(withSection({ statements: [law, definition] })).toBe(true);
+    expect(withSection({ statements: [{ ...definition, kind: 'law' }] })).toBe(false);
+  });
+
+  it('accepts a table only with complete rows', () => {
+    const table = (rows: unknown[][]) => ({ table: { caption: text, columns: [text, text], rows } });
+    expect(withSection(table([[text, text], [text, text]]))).toBe(true);
+    expect(withSection(table([[text, text], [text]]))).toBe(false);
+  });
+
+  it('needs one evidence kind for each paragraph', () => {
+    const paragraphs = [text, text];
+    expect(withSection({ paragraphs, evidence: ['compiler', 'limits'] })).toBe(true);
+    expect(withSection({ paragraphs, evidence: ['compiler'] })).toBe(false);
+    expect(withSection({ paragraphs, evidence: ['compiler', 'opinion'] })).toBe(false);
+  });
+});

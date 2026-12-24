@@ -149,8 +149,22 @@
           "es": "La regla (ficticia): «Tres oficinas envían las aportaciones del mes. El informe muestra el número de aportaciones y la aportación media de todas las oficinas. El resultado no debe depender de qué oficinas se combinan primero»."
         },
         {
-          "en": "The last sentence is a law about an operation. Write `x • y` for \"combine x and y\". The law is `(x • y) • z = x • (y • z)`. It is the associative law.",
-          "es": "La última frase es una ley sobre una operación. Escribe `x • y` para «combina x e y». La ley es `(x • y) • z = x • (y • z)`. Es la ley asociativa."
+          "en": "The last sentence is a law about an operation. Write `x • y` for \"combine x and y\".",
+          "es": "La última frase es una ley sobre una operación. Escribe `x • y` para «combina x e y»."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "Associativity",
+            "es": "Asociatividad"
+          },
+          "formula": "(x • y) • z = x • (y • z)",
+          "meaning": {
+            "en": "You can combine the first two first, or the last two first.",
+            "es": "Puedes combinar primero los dos primeros o primero los dos últimos."
+          }
         }
       ]
     },
@@ -168,7 +182,140 @@
           "en": "Take the averages 10, 20 and 50. Combine the first two first: `(15 + 50) / 2 = 32.5`. Combine the last two first: `(10 + 35) / 2 = 22.5`. The results are different, so the operation is not associative. Neither result is the answer. If each office has one contribution, the average is `80 / 3`.",
           "es": "Toma las medias 10, 20 y 50. Combina primero las dos primeras: `(15 + 50) / 2 = 32.5`. Combina primero las dos últimas: `(10 + 35) / 2 = 22.5`. Los resultados son distintos, así que la operación no es asociativa. Ninguno de los dos es la respuesta. Si cada oficina tiene una aportación, la media es `80 / 3`."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The same three averages, 10, 20 and 50, in two groups. The two results are different, so the average of averages is not associative.",
+          "es": "Las mismas tres medias, 10, 20 y 50, en dos grupos. Los dos resultados son distintos, así que la media de las medias no es asociativa."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "average-groups",
+          "title": "Two groupings of three averages",
+          "objects": [
+            {
+              "id": "t",
+              "label": "x, y, z"
+            },
+            {
+              "id": "l",
+              "label": "x • y, z"
+            },
+            {
+              "id": "r",
+              "label": "x, y • z"
+            },
+            {
+              "id": "v",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "a",
+              "label": "10 • 20",
+              "from": "t",
+              "to": "l"
+            },
+            {
+              "id": "b",
+              "label": "15 • 50",
+              "from": "l",
+              "to": "v"
+            },
+            {
+              "id": "c",
+              "label": "20 • 50",
+              "from": "t",
+              "to": "r"
+            },
+            {
+              "id": "d",
+              "label": "10 • 35",
+              "from": "r",
+              "to": "v"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "l",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "r",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "v",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "t": "10, 20, 50",
+          "l": "15, 50",
+          "r": "10, 35",
+          "v": "?"
+        },
+        "unit": {
+          "en": "Average contributions in cents.",
+          "es": "Aportaciones medias en céntimos."
+        },
+        "differs": {
+          "left": [
+            "a",
+            "b"
+          ],
+          "right": [
+            "c",
+            "d"
+          ],
+          "leftValue": "32.5",
+          "rightValue": "22.5"
+        },
+        "check": {
+          "question": {
+            "en": "What information does an average lose?",
+            "es": "¿Qué información pierde una media?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "How many contributions it has.",
+                "es": "Cuántas aportaciones tiene."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Right. An average of 10 can come from one contribution or from a thousand.",
+                "es": "Correcto. Una media de 10 puede venir de una aportación o de mil."
+              }
+            },
+            {
+              "text": {
+                "en": "The order of the offices.",
+                "es": "El orden de las oficinas."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The order did not change here. Only the groups changed.",
+                "es": "El orden no cambió aquí. Solo cambiaron los grupos."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -181,12 +328,25 @@
           "es": "La media pierde información: no dice cuántas aportaciones hay. Guarda los dos datos que necesitas: `Subtotal = { count, total }`. Combina dos subtotales sumando los recuentos y sumando los totales. Calcula la media una vez, al final."
         },
         {
-          "en": "A set with an associative operation is a semigroup. `Subtotal` with `combine` is a semigroup. A pair of averages with `(x + y) / 2` is not. The question \"is it a semigroup?\" is about the type and the operation together.",
-          "es": "Un conjunto con una operación asociativa es un semigrupo. `Subtotal` con `combine` es un semigrupo. Las medias con `(x + y) / 2` no lo son. La pregunta «¿es un semigrupo?» trata del tipo y de la operación juntos."
+          "en": "`Subtotal` with `combine` is a semigroup. A pair of averages with `(x + y) / 2` is not. The question \"is it a semigroup?\" is about the type and the operation together.",
+          "es": "`Subtotal` con `combine` es un semigrupo. Las medias con `(x + y) / 2` no lo son. La pregunta «¿es un semigrupo?» trata del tipo y de la operación juntos."
         },
         {
           "en": "The law gives a freedom. A program can combine the offices from the left, from the right or in two groups on two machines. The grouping can change. The order of the offices stays the same.",
           "es": "La ley da una libertad. Un programa puede combinar las oficinas desde la izquierda, desde la derecha o en dos grupos en dos máquinas. Puede cambiar la agrupación. El orden de las oficinas no cambia."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Semigroup",
+            "es": "Semigrupo"
+          },
+          "meaning": {
+            "en": "A set with an associative operation.",
+            "es": "Un conjunto con una operación asociativa."
+          }
         }
       ]
     },
@@ -208,6 +368,11 @@
           "en": "The proof uses the addition of integers. The count of `(x • y) • z` is `(a + b) + c`, the count of `x • (y • z)` is `a + (b + c)`, and these are equal. The totals are the same case. The proof needs whole cents and safe integers. With decimal numbers, `(0.1 + 0.2) + 0.3` and `0.1 + (0.2 + 0.3)` are different in JavaScript.",
           "es": "La demostración usa la suma de enteros. El recuento de `(x • y) • z` es `(a + b) + c`, el recuento de `x • (y • z)` es `a + (b + c)`, y son iguales. Los totales son el mismo caso. La demostración necesita céntimos enteros y enteros seguros. Con números decimales, `(0.1 + 0.2) + 0.3` y `0.1 + (0.2 + 0.3)` son distintos en JavaScript."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -231,8 +396,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/average-simple.ts. It combines two averages.",
-          "es": "Guarda esto como src/average-simple.ts. Combina dos medias."
+          "en": "It combines two averages.",
+          "es": "Combina dos medias."
         }
       },
       {
@@ -240,8 +405,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/subtotal.ts. average is total for the subtotals of this rule. An empty office gives a text.",
-          "es": "Guarda esto como src/subtotal.ts. average es total para los subtotales de esta regla. Una oficina vacía da un texto."
+          "en": "average is total for the subtotals of this rule. An empty office gives a text.",
+          "es": "average es total para los subtotales de esta regla. Una oficina vacía da un texto."
         }
       },
       {
@@ -249,8 +414,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/subtotal.test.js. The second test also shows the wrong answer 30 of the simple solution.",
-          "es": "Guarda esto como test/subtotal.test.js. La segunda prueba también muestra la respuesta equivocada 30 de la solución simple."
+          "en": "The second test also shows the wrong answer 30 of the simple solution.",
+          "es": "La segunda prueba también muestra la respuesta equivocada 30 de la solución simple."
         }
       },
       {

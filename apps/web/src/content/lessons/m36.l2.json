@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure application-states"
     },
     "IC07": {
       "status": "present",
@@ -167,7 +168,48 @@
           "en": "This record can say \"accepted\" with no amount, or \"draft\" with a reason. It can also go from draft to accepted in one step. No type prevents this.",
           "es": "Este registro puede decir «aceptada» sin importe, o «borrador» con un motivo. También puede ir de borrador a aceptada en un paso. Ningún tipo lo impide."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "An application is refused with the reason `'no signature'`. Later, the simple function writes the status `'accepted'` and an amount, and copies the other fields. What does the record contain?",
+          "es": "Una solicitud está rechazada con el motivo `'no signature'`. Más tarde, la función simple escribe el estado `'accepted'` y un importe, y copia los otros campos. ¿Qué contiene el registro?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The new status and the amount only",
+              "es": "Solo el estado nuevo y el importe"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The function copies the old fields, and nobody removes the reason.",
+              "es": "La función copia los campos antiguos, y nadie elimina el motivo."
+            }
+          },
+          {
+            "text": {
+              "en": "The new status, the amount and the old reason",
+              "es": "El estado nuevo, el importe y el motivo antiguo"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The record says \"accepted\" and \"no signature\" at the same time. The letter to the member can show the two.",
+              "es": "El registro dice «aceptada» y «sin firma» al mismo tiempo. La carta al miembro puede mostrar los dos."
+            }
+          },
+          {
+            "text": {
+              "en": "Nothing: the compiler stops it.",
+              "es": "Nada: el compilador lo impide."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "All the fields are optional, so each combination has the correct type.",
+              "es": "Todos los campos son opcionales, así que cada combinación tiene el tipo correcto."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -187,7 +229,132 @@
           "en": "`next(state, event)` contains the full rule. It gives the new state, or `undefined` when the rule does not permit the event. Nothing else in the program changes a state.",
           "es": "`next(state, event)` contiene la regla completa. Da el estado nuevo, o `undefined` cuando la regla no permite el evento. Nada más en el programa cambia un estado."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "An application starts at `draft`. The figure has 4 arrows, and there are 4 × 3 = 12 pairs of a state and an event. The other 8 pairs give `undefined`.",
+          "es": "Una solicitud empieza en `draft`. La figura tiene 4 flechas, y hay 4 × 3 = 12 pares de un estado y un evento. Los otros 8 pares dan `undefined`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "state-machine",
+          "id": "application-states",
+          "title": "The states of an application",
+          "initial": "draft",
+          "states": [
+            {
+              "id": "draft",
+              "label": "draft"
+            },
+            {
+              "id": "sent",
+              "label": "sent"
+            },
+            {
+              "id": "accepted",
+              "label": "accepted"
+            },
+            {
+              "id": "refused",
+              "label": "refused"
+            }
+          ],
+          "events": [
+            {
+              "id": "send",
+              "label": "send"
+            },
+            {
+              "id": "accept",
+              "label": "accept"
+            },
+            {
+              "id": "refuse",
+              "label": "refuse"
+            }
+          ],
+          "transitions": [
+            {
+              "id": "t1",
+              "from": "draft",
+              "event": "send",
+              "to": "sent"
+            },
+            {
+              "id": "t2",
+              "from": "sent",
+              "event": "accept",
+              "to": "accepted"
+            },
+            {
+              "id": "t3",
+              "from": "sent",
+              "event": "refuse",
+              "to": "refused"
+            },
+            {
+              "id": "t4",
+              "from": "refused",
+              "event": "send",
+              "to": "sent"
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "draft",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "sent",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "accepted",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "refused",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "The event `accept` arrives when the state is `refused`. What is the result?",
+            "es": "El evento `accept` llega cuando el estado es `refused`. ¿Cuál es el resultado?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`accepted`",
+                "es": "`accepted`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "No arrow `accept` starts at `refused`. The person must send the application again.",
+                "es": "Ninguna flecha `accept` empieza en `refused`. La persona debe enviar otra vez la solicitud."
+              }
+            },
+            {
+              "text": {
+                "en": "`undefined`",
+                "es": "`undefined`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The figure has no such arrow, so the rule does not permit it.",
+                "es": "La figura no tiene esa flecha, así que la regla no lo permite."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -207,6 +374,11 @@
           "en": "A proof about many steps: `accepted` is only possible after `sent`, because the event `accept` gives a new state only from `sent`. And `sent` is only possible after an event `send`. So each accepted application was sent.",
           "es": "Una demostración sobre muchos pasos: `accepted` solo es posible después de `sent`, porque el evento `accept` da un estado nuevo solo desde `sent`. Y `sent` solo es posible después de un evento `send`. Por eso cada solicitud aceptada fue enviada."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -230,8 +402,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/application-simple.ts. This function accepts an application from each status.",
-          "es": "Guarda esto como src/application-simple.ts. Esta función acepta una solicitud desde cualquier estado."
+          "en": "This function accepts an application from each status.",
+          "es": "Esta función acepta una solicitud desde cualquier estado."
         }
       },
       {
@@ -239,8 +411,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/application.ts. `next` is the rule. `allowed` is a table for a screen or a document. Two `case` lines together use the same code.",
-          "es": "Guarda esto como src/application.ts. `next` es la regla. `allowed` es una tabla para una pantalla o un documento. Dos líneas `case` seguidas usan el mismo código."
+          "en": "`next` is the rule. `allowed` is a table for a screen or a document. Two `case` lines together use the same code.",
+          "es": "`next` es la regla. `allowed` es una tabla para una pantalla o un documento. Dos líneas `case` seguidas usan el mismo código."
         }
       },
       {
@@ -248,8 +420,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/application-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/application-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -257,8 +429,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/application.test.js. The first test uses the table to check the function for all the pairs.",
-          "es": "Guarda esto como test/application.test.js. La primera prueba usa la tabla para comprobar la función con todos los pares."
+          "en": "The first test uses the table to check the function for all the pairs.",
+          "es": "La primera prueba usa la tabla para comprobar la función con todos los pares."
         }
       },
       {

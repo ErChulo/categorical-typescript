@@ -171,7 +171,37 @@
           "en": "Now give it the list of retired members. The program compiles with `strict`, the list contains a member with no pension, and the sum is `NaN`.",
           "es": "Ahora dale la lista de jubilados. El programa compila con `strict`, la lista contiene un miembro sin pensión, y la suma es `NaN`."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The office adds a guard before the payment: `if (sum <= 0) stop()`. The sum is `NaN`. Does the guard stop the payment?",
+          "es": "La oficina añade una guarda antes del pago: `if (sum <= 0) stop()`. La suma es `NaN`. ¿Detiene la guarda el pago?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Yes",
+              "es": "Sí"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`NaN <= 0` is `false`. Each comparison of size with `NaN` is false.",
+              "es": "`NaN <= 0` es `false`. Cada comparación de tamaño con `NaN` es falsa."
+            }
+          },
+          {
+            "text": {
+              "en": "No",
+              "es": "No"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "`NaN <= 0` is `false`, so the program continues. The wrong value goes through a check that looks safe.",
+              "es": "`NaN <= 0` es `false`, así que el programa continúa. El valor incorrecto pasa por una comprobación que parece segura."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -195,7 +225,127 @@
           "en": "The solution for the first limit is a list that only gives values: `readonly A[]`. It has no `push`, so covariance is safe. The function `register` returns a new list, and its type says which members are in it.",
           "es": "La solución del primer límite es una lista que solo da valores: `readonly A[]`. No tiene `push`, así que la covarianza es segura. La función `register` devuelve una lista nueva, y su tipo dice qué miembros contiene."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "There is only one array, and two types describe it. `Member[]` permits the `push` of P-2. `Retired[]` promises a pension for each value, and P-2 has none.",
+          "es": "Hay un solo array, y dos tipos lo describen. `Member[]` permite el `push` de P-2. `Retired[]` promete una pensión para cada valor, y P-2 no tiene ninguna."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "one-array-two-types",
+          "title": "One array, two types",
+          "objects": [
+            {
+              "id": "a",
+              "label": "Member[]"
+            },
+            {
+              "id": "b",
+              "label": "array"
+            },
+            {
+              "id": "c",
+              "label": "Retired[]"
+            },
+            {
+              "id": "d",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "push",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "read",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "sum",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "b": "P-1, P-2",
+          "d": "NaN"
+        },
+        "check": {
+          "question": {
+            "en": "You change only the type of the parameter in `pushMember` to `readonly Member[]`. Which line does the compiler reject now?",
+            "es": "Cambias solo el tipo del parámetro de `pushMember` a `readonly Member[]`. ¿Qué línea rechaza ahora el compilador?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`list.push(member)`",
+                "es": "`list.push(member)`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The readonly type has no `push`. The first arrow is gone, so the array keeps its promise.",
+                "es": "El tipo de solo lectura no tiene `push`. La primera flecha ya no está, así que el array cumple su promesa."
+              }
+            },
+            {
+              "text": {
+                "en": "The call with the list of retired members",
+                "es": "La llamada con la lista de jubilados"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This call is still permitted, and it is safe now: the function can only read.",
+                "es": "Esta llamada todavía está permitida, y ahora es segura: la función solo puede leer."
+              }
+            },
+            {
+              "text": {
+                "en": "The sum",
+                "es": "La suma"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The sum reads a `Retired[]`, and its type did not change.",
+                "es": "La suma lee un `Retired[]`, y su tipo no ha cambiado."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -215,6 +365,11 @@
           "en": "A proof of soundness would show that no program has a wrong value. Our three programs are counterexamples, so there is no such proof for TypeScript. A clean result from `tsc` is useful evidence and not a proof.",
           "es": "Una demostración de solidez mostraría que ningún programa tiene un valor incorrecto. Nuestros tres programas son contraejemplos, así que esa demostración no existe para TypeScript. Un resultado limpio de `tsc` es una evidencia útil y no una demostración."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -238,8 +393,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/registry-simple.ts. The two types are the same as in lesson 18.1. This file compiles, and its sum is wrong.",
-          "es": "Guarda esto como src/registry-simple.ts. Los dos tipos son iguales que en la lección 18.1. Este archivo compila, y su suma es incorrecta."
+          "en": "The two types are the same as in lesson 18.1. This file compiles, and its sum is wrong.",
+          "es": "Los dos tipos son iguales que en la lección 18.1. Este archivo compila, y su suma es incorrecta."
         }
       },
       {
@@ -247,8 +402,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/registry.ts. register returns a new list of members and does not change the first list.",
-          "es": "Guarda esto como src/registry.ts. register devuelve una lista nueva de miembros y no cambia la primera lista."
+          "en": "register returns a new list of members and does not change the first list.",
+          "es": "register devuelve una lista nueva de miembros y no cambia la primera lista."
         }
       },
       {
@@ -256,8 +411,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/registry-checks.ts. Two lines are expected errors. The last two functions show limits of the compiler.",
-          "es": "Guarda esto como src/registry-checks.ts. Dos líneas son errores esperados. Las dos últimas funciones muestran límites del compilador."
+          "en": "Two lines are expected errors. The last two functions show limits of the compiler.",
+          "es": "Dos líneas son errores esperados. Las dos últimas funciones muestran límites del compilador."
         }
       },
       {
@@ -265,8 +420,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/registry.test.js. Three tests show a wrong value that the types do not show.",
-          "es": "Guarda esto como test/registry.test.js. Tres pruebas muestran un valor incorrecto que los tipos no muestran."
+          "en": "Three tests show a wrong value that the types do not show.",
+          "es": "Tres pruebas muestran un valor incorrecto que los tipos no muestran."
         }
       },
       {

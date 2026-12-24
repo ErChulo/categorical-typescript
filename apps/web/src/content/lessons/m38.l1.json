@@ -174,7 +174,48 @@
           "en": "The type of the function is `(text: string) => number`. It does not say that the function can fail. The caller can forget the `try`, and the compiler says nothing. In the `catch` you have only a message as text.",
           "es": "El tipo de la función es `(text: string) => number`. No dice que la función puede fallar. Quien la llama puede olvidar el `try`, y el compilador no dice nada. En el `catch` tienes solo un mensaje como texto."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A member writes the salary in quotation marks: `{\"plan\":\"plus\",\"salary\":\"200\"}`. What does `simpleContribution` do?",
+          "es": "Un miembro escribe el salario entre comillas: `{\"plan\":\"plus\",\"salary\":\"200\"}`. ¿Qué hace `simpleContribution`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "It throws an exception.",
+              "es": "Lanza una excepción."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The text is correct JSON and the plan is known, so nothing throws.",
+              "es": "El texto es JSON correcto y el plan es conocido, así que nada lanza una excepción."
+            }
+          },
+          {
+            "text": {
+              "en": "It gives `16`.",
+              "es": "Da `16`."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "JavaScript changes the text to a number in the multiplication. The wrong field passes, and nobody sees it.",
+              "es": "JavaScript convierte el texto en un número en la multiplicación. El campo incorrecto pasa, y nadie lo ve."
+            }
+          },
+          {
+            "text": {
+              "en": "It gives `NaN`.",
+              "es": "Da `NaN`."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This occurs for a text that is not a number, such as `\"two\"`.",
+              "es": "Esto ocurre con un texto que no es un número, como `\"two\"`."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -194,7 +235,168 @@
           "en": "Each step has its own error type. `then` joins them: the error type of the full calculation is the union `E | F`. You know the operation from module 26. Only the union is new.",
           "es": "Cada paso tiene su propio tipo de error. `then` los une: el tipo de error del cálculo completo es la unión `E | F`. Conoces la operación del módulo 26. Solo la unión es nueva."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "A correct text goes down through the three steps. Each step has one exit with its own reason. After an exit, `then` does not call the next step.",
+          "es": "Un texto correcto baja por los tres pasos. Cada paso tiene una salida con su propio motivo. Después de una salida, `then` no llama al paso siguiente."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "three-exits",
+          "title": "One way down, three exits",
+          "objects": [
+            {
+              "id": "t",
+              "label": "string"
+            },
+            {
+              "id": "u",
+              "label": "unknown"
+            },
+            {
+              "id": "i",
+              "label": "Input"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            },
+            {
+              "id": "x",
+              "label": "'not-json'"
+            },
+            {
+              "id": "y",
+              "label": "'wrong-field'"
+            },
+            {
+              "id": "z",
+              "label": "'unknown-plan'"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "attempt",
+              "from": "t",
+              "to": "u"
+            },
+            {
+              "id": "g",
+              "label": "check",
+              "from": "u",
+              "to": "i"
+            },
+            {
+              "id": "h",
+              "label": "contribution",
+              "from": "i",
+              "to": "n"
+            },
+            {
+              "id": "p",
+              "label": "error",
+              "from": "t",
+              "to": "x"
+            },
+            {
+              "id": "q",
+              "label": "error",
+              "from": "u",
+              "to": "y"
+            },
+            {
+              "id": "r",
+              "label": "error",
+              "from": "i",
+              "to": "z"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "u",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "i",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "n",
+                "x": 0,
+                "y": 3
+              },
+              {
+                "id": "x",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "y",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "z",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "A text has two mistakes: the plan is `gold`, and the salary is a text. Which reason does the member get?",
+            "es": "Un texto tiene dos errores: el plan es `gold`, y el salario es un texto. ¿Qué motivo recibe el miembro?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`'wrong-field'`",
+                "es": "`'wrong-field'`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "`check` comes before `contribution`, and the first exit ends the calculation. To get the two reasons, you need the applicative of module 25.",
+                "es": "`check` va antes que `contribution`, y la primera salida termina el cálculo. Para recibir los dos motivos, necesitas el aplicativo del módulo 25."
+              }
+            },
+            {
+              "text": {
+                "en": "`'unknown-plan'`",
+                "es": "`'unknown-plan'`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The program looks at the plan name only in the last step. It does not get there.",
+                "es": "El programa mira el nombre del plan solo en el último paso. No llega allí."
+              }
+            },
+            {
+              "text": {
+                "en": "The two reasons",
+                "es": "Los dos motivos"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "An `Outcome` holds one error. The steps go in order.",
+                "es": "Un `Outcome` contiene un solo error. Los pasos van en orden."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -214,6 +416,11 @@
           "en": "A proof that a wrong text cannot stop the program: only `JSON.parse` can throw here, and it is inside the `try` of `attempt`. The checks after it only read values and compare them. This argument reads the code, and a new call can make it false.",
           "es": "Una demostración de que un texto incorrecto no puede parar el programa: aquí solo `JSON.parse` puede lanzar una excepción, y está dentro del `try` de `attempt`. Las comprobaciones posteriores solo leen valores y los comparan. Este argumento lee el código, y una llamada nueva puede hacerlo falso."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -237,8 +444,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/outcome-simple.ts. `JSON.parse` gives `any`, so the compiler checks nothing about `data`.",
-          "es": "Guarda esto como src/outcome-simple.ts. `JSON.parse` da `any`, así que el compilador no comprueba nada sobre `data`."
+          "en": "`JSON.parse` gives `any`, so the compiler checks nothing about `data`.",
+          "es": "`JSON.parse` da `any`, así que el compilador no comprueba nada sobre `data`."
         }
       },
       {
@@ -246,8 +453,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/outcome.ts. `attempt` receives a function, so that the call occurs inside the `try`. `catch` with no name ignores the exception value.",
-          "es": "Guarda esto como src/outcome.ts. `attempt` recibe una función, para que la llamada ocurra dentro del `try`. `catch` sin nombre ignora el valor de la excepción."
+          "en": "`attempt` receives a function, so that the call occurs inside the `try`. `catch` with no name ignores the exception value.",
+          "es": "`attempt` recibe una función, para que la llamada ocurra dentro del `try`. `catch` sin nombre ignora el valor de la excepción."
         }
       },
       {
@@ -255,8 +462,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/outcome-checks.ts. The two marked lines are expected errors. The last function compiles, and it can throw.",
-          "es": "Guarda esto como src/outcome-checks.ts. Las dos líneas marcadas son errores esperados. La última función compila, y puede lanzar una excepción."
+          "en": "The two marked lines are expected errors. The last function compiles, and it can throw.",
+          "es": "Las dos líneas marcadas son errores esperados. La última función compila, y puede lanzar una excepción."
         }
       },
       {
@@ -264,8 +471,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/outcome.test.js. `assert.throws` passes when the function throws an exception.",
-          "es": "Guarda esto como test/outcome.test.js. `assert.throws` pasa cuando la función lanza una excepción."
+          "en": "`assert.throws` passes when the function throws an exception.",
+          "es": "`assert.throws` pasa cuando la función lanza una excepción."
         }
       },
       {
@@ -315,12 +522,12 @@
     {
       "id": "M38.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The contribution must not be more than 10 000 cents. If it is, tell the member.\" Which code do you add? Which existing test fails?",
-        "es": "Regla ficticia nueva: «La contribución no debe ser mayor que 10 000 céntimos. Si lo es, dilo al miembro». ¿Qué código añades? ¿Qué prueba existente falla?"
+        "en": "New fictional rule: \"The contribution must not be more than 10000 cents. If it is, tell the member.\" Which code do you add? Which existing test fails?",
+        "es": "Regla ficticia nueva: «La contribución no debe ser mayor que 10000 céntimos. Si lo es, dilo al miembro». ¿Qué código añades? ¿Qué prueba existente falla?"
       },
       "answer": {
-        "en": "Add the step `const limit = (cents: number): Outcome<'too-much', number> => (cents > 10000 ? error('too-much') : ok(cents))`, and write `then(…, limit)` around the calculation. Add `'too-much'` to the type and the `switch` of `explain`. The first test fails, because 16 000 is more than the limit. Use a salary of 100 000 there, which gives 8 000.",
-        "es": "Añade el paso `const limit = (cents: number): Outcome<'too-much', number> => (cents > 10000 ? error('too-much') : ok(cents))` y escribe `then(…, limit)` alrededor del cálculo. Añade `'too-much'` al tipo y al `switch` de `explain`. La primera prueba falla, porque 16 000 es más que el límite. Usa ahí un salario de 100 000, que da 8 000."
+        "en": "Add the step `const limit = (cents: number): Outcome<'too-much', number> => (cents > 10000 ? error('too-much') : ok(cents))`, and write `then(…, limit)` around the calculation. Add `'too-much'` to the type and the `switch` of `explain`. The first test fails, because 16000 is more than the limit. Use a salary of 100000 there, which gives 8000.",
+        "es": "Añade el paso `const limit = (cents: number): Outcome<'too-much', number> => (cents > 10000 ? error('too-much') : ok(cents))` y escribe `then(…, limit)` alrededor del cálculo. Añade `'too-much'` al tipo y al `switch` de `explain`. La primera prueba falla, porque 16000 es más que el límite. Usa ahí un salario de 100000, que da 8000."
       }
     }
   ]

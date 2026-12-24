@@ -174,10 +174,40 @@
           "es": "La solución simple es `const toYear = (month: number): number => month * 12`. Es correcta. Un buen nombre de variable, como `monthCents`, ayuda a quien lee."
         },
         {
-          "en": "The compiler does not read names. `toYear(toYear(1000))` compiles and gives 144 000. For this rule there must be 12 000.",
-          "es": "El compilador no lee los nombres. `toYear(toYear(1000))` compila y da 144 000. Según la regla deben ser 12 000."
+          "en": "The compiler does not read names. `toYear(toYear(1000))` compiles and gives 144000. For this rule there must be 12000.",
+          "es": "El compilador no lee los nombres. `toYear(toYear(1000))` compila y da 144000. Según la regla deben ser 12000."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The number 30000 is already an amount for a year. You write `toYear(30000)` with the simple solution. What occurs?",
+          "es": "El número 30000 ya es un importe de un año. Escribes `toYear(30000)` con la solución simple. ¿Qué ocurre?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "It compiles and gives 360000.",
+              "es": "Compila y da 360000."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The type asks only for a number. The result is 12 times too large, and nothing tells you.",
+              "es": "El tipo pide solo un número. El resultado es 12 veces demasiado grande, y nada te avisa."
+            }
+          },
+          {
+            "text": {
+              "en": "The compiler shows an error.",
+              "es": "El compilador muestra un error."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The compiler sees a number, and `toYear` accepts each number.",
+              "es": "El compilador ve un número, y `toYear` acepta cualquier número."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -197,7 +227,111 @@
           "en": "The rule has two containers: a list and an optional value. Both have a `map`. In TypeScript you cannot write a type variable `F` and then `F<A>`. So this course uses a table: `Containers<A>` has one row for each container, and `Containers<A>[F]` means \"the container `F` of `A`\". Then `yearly` is one function for all the rows.",
           "es": "La regla tiene dos contenedores: una lista y un valor opcional. Los dos tienen un `map`. En TypeScript no puedes escribir una variable de tipo `F` y después `F<A>`. Por eso este curso usa una tabla: `Containers<A>` tiene una fila para cada contenedor, y `Containers<A>[F]` significa «el contenedor `F` de `A`». Entonces `yearly` es una función para todas las filas."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "`monthCents` is the door: it checks the number and gives the brand. If the number is wrong, it gives `undefined` and no month. `toYear` starts only at a month.",
+          "es": "`monthCents` es la puerta: comprueba el número y da la marca. Si el número es incorrecto, da `undefined` y ningún mes. `toYear` sale solo de un mes."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "period-door",
+          "title": "The door to a branded type",
+          "objects": [
+            {
+              "id": "n",
+              "label": "number"
+            },
+            {
+              "id": "m",
+              "label": "MonthCents"
+            },
+            {
+              "id": "y",
+              "label": "YearCents"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "monthCents",
+              "from": "n",
+              "to": "m"
+            },
+            {
+              "id": "g",
+              "label": "toYear",
+              "from": "m",
+              "to": "y"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "n",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "y",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "n": "1000",
+          "m": "1000",
+          "y": "12000"
+        },
+        "unit": {
+          "en": "Salary in cents.",
+          "es": "Salario en céntimos."
+        },
+        "money": [
+          "n",
+          "m",
+          "y"
+        ],
+        "check": {
+          "question": {
+            "en": "You have the `YearCents` 12000. Can you give it to `toYear` again?",
+            "es": "Tienes el `YearCents` 12000. ¿Puedes darlo otra vez a `toYear`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes, it is a number at run time.",
+                "es": "Sí, en ejecución es un número."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The compiler does not run the program. It compares the brands, and they are different.",
+                "es": "El compilador no ejecuta el programa. Compara las marcas, y son distintas."
+              }
+            },
+            {
+              "text": {
+                "en": "No, the arrow `toYear` starts at `MonthCents`.",
+                "es": "No, la flecha `toYear` sale de `MonthCents`."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The second conversion is a compiler error now, so the 144000 of the simple solution cannot occur.",
+                "es": "La segunda conversión es ahora un error del compilador, así que no pueden aparecer los 144000 de la solución simple."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -217,6 +351,11 @@
           "en": "A proof about the door reads its one `return` with a brand. It is after the check, so each `MonthCents` from the door is a whole number from 0. For every `MonthCents` in the program, this is true only when no other code makes one with an assertion. The compiler does not prevent this, so search for the text `as MonthCents`.",
           "es": "Una demostración sobre la puerta lee su único `return` con marca. Está después de la comprobación, así que cada `MonthCents` de la puerta es un número entero desde 0. Para todos los `MonthCents` del programa, esto es verdad solo cuando ningún otro código crea uno con una aserción. El compilador no lo impide, así que busca el texto `as MonthCents`."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -240,8 +379,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/period-simple.ts. The compiler does not see the unit.",
-          "es": "Guarda esto como src/period-simple.ts. El compilador no ve la unidad."
+          "en": "The compiler does not see the unit.",
+          "es": "El compilador no ve la unidad."
         }
       },
       {
@@ -249,8 +388,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/period.ts. monthCents is the door. yearly is one function for the two containers.",
-          "es": "Guarda esto como src/period.ts. monthCents es la puerta. yearly es una función para los dos contenedores."
+          "en": "monthCents is the door. yearly is one function for the two containers.",
+          "es": "monthCents es la puerta. yearly es una función para los dos contenedores."
         }
       },
       {
@@ -258,8 +397,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/period-checks.ts. The three marked lines are expected errors.",
-          "es": "Guarda esto como src/period-checks.ts. Las tres líneas marcadas son errores esperados."
+          "en": "The three marked lines are expected errors.",
+          "es": "Las tres líneas marcadas son errores esperados."
         }
       },
       {
@@ -267,8 +406,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/period.test.js. The tests are JavaScript, so they can give normal numbers.",
-          "es": "Guarda esto como test/period.test.js. Las pruebas son JavaScript, así que pueden dar números normales."
+          "en": "The tests are JavaScript, so they can give normal numbers.",
+          "es": "Las pruebas son JavaScript, así que pueden dar números normales."
         }
       },
       {

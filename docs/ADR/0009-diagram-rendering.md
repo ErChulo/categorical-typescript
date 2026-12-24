@@ -34,3 +34,8 @@ single-file build (ADR 0004) and the no-network rule limit what a library may fe
 - React Flow's own styles must be reconciled with the light and dark tokens in `styles.css`.
 - The dependency is a dev-time bundle input, never a network call. G24.04 and G24.10 stay
   `NOT VERIFIED` until the browser tests and the offline run exist.
+
+## Addition, 2026-12-24
+
+The read-only figures in the lessons use plain SVG, not React Flow. They need no editing, and one
+small layout function draws them. React Flow stays the decision for the diagram editor.

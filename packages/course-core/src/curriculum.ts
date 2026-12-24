@@ -71,6 +71,42 @@ export const PHASE_TITLES: Readonly<Record<PhaseId, LocalizedText>> = {
   H: { en: 'Phase H: Production engineering', es: 'Fase H: Ingeniería de producción' },
 };
 
+/** What a learner can do at the end of each phase. */
+export const PHASE_OUTCOMES: Readonly<Record<PhaseId, LocalizedText>> = {
+  A: {
+    en: 'You can start a typed project, run its checks and read its errors.',
+    es: 'Puedes empezar un proyecto tipado, ejecutar sus comprobaciones y leer sus errores.',
+  },
+  B: {
+    en: 'You can say what a value does at run time, after the types are gone.',
+    es: 'Puedes decir qué hace un valor en ejecución, cuando los tipos ya no están.',
+  },
+  C: {
+    en: 'You can read a rule as sets, functions and predicates, and compose the functions.',
+    es: 'Puedes leer una regla como conjuntos, funciones y predicados, y componer las funciones.',
+  },
+  D: {
+    en: 'You can select a data shape that permits only the cases of the rule.',
+    es: 'Puedes elegir una forma de datos que permite solo los casos de la regla.',
+  },
+  E: {
+    en: 'You can make the compiler find a wrong use before the program runs.',
+    es: 'Puedes hacer que el compilador encuentre un uso incorrecto antes de ejecutar el programa.',
+  },
+  F: {
+    en: 'You can write a rule one time and use it for lists, missing values, errors and nested data.',
+    es: 'Puedes escribir una regla una vez y usarla con listas, valores ausentes, errores y datos anidados.',
+  },
+  G: {
+    en: 'You can turn prose into a model and connect each requirement to its code and its test.',
+    es: 'Puedes convertir un texto en un modelo y conectar cada requisito con su código y su prueba.',
+  },
+  H: {
+    en: 'You can put the rule in a program that handles failures, waits, input and other people.',
+    es: 'Puedes poner la regla en un programa que trata fallos, esperas, entradas y a otras personas.',
+  },
+};
+
 type ModuleSeed = {
   id: string;
   phase: PhaseId;

@@ -34,6 +34,7 @@ import bankJson from './exercise-bank.json';
 import capstoneAssessmentsJson from './capstone-assessments.json';
 import conceptsJson from './concepts.json';
 import { VERSION } from '../version.ts';
+import { courseRefs } from './courseRefs.ts';
 
 const LESSON_DIR = 'apps/web/src/content/lessons';
 const CONCEPTS_FILE = 'apps/web/src/content/concepts.json';
@@ -224,6 +225,18 @@ export function getCapstoneAssessment(
 export const LESSONS: ReadonlyMap<string, LessonContent> = new Map(
   collected.lessons.map((lesson) => [lesson.id, lesson] as const),
 );
+
+/** The earlier modules that the lessons of a module name, in course order. */
+export function moduleReuse(moduleId: string): readonly string[] {
+  const named = [...LESSONS.values()]
+    .filter((lesson) => lesson.moduleId === moduleId)
+    .flatMap((lesson) => [
+      ...lesson.sections.flatMap((section) => section.paragraphs),
+      ...lesson.example.steps.map((step) => step.comment),
+    ])
+    .flatMap((text) => courseRefs(text.en).map((ref) => ref.moduleId));
+  return [...new Set(named)].filter((id) => id < moduleId).sort();
+}
 
 export function getLesson(id?: string): LessonContent | undefined {
   return id === undefined ? undefined : LESSONS.get(id);

@@ -174,7 +174,37 @@
           "en": "By hand you can write one `map` with the three calls inside. But if the steps come from different parts of the program, no place has all three.",
           "es": "A mano puedes escribir un `map` con las tres llamadas dentro. Pero si los pasos vienen de partes distintas del programa, ningún lugar tiene los tres."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The list has two pensions. In the simple solution, `raise` stops with an error at the second one. Did the program make the line of text for the first pension before it stopped?",
+          "es": "La lista tiene dos pensiones. En la solución simple, `raise` para con un error en la segunda. ¿Hizo el programa la línea de texto de la primera pensión antes de parar?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Yes",
+              "es": "Sí"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The first `map` must finish the full list before the next `map` starts.",
+              "es": "El primer `map` debe terminar la lista completa antes de que empiece el siguiente `map`."
+            }
+          },
+          {
+            "text": {
+              "en": "No",
+              "es": "No"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The program was still in the first walk. With one pass, the first line is made before the error.",
+              "es": "El programa estaba todavía en el primer recorrido. Con una sola pasada, la primera línea se hace antes del error."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -198,7 +228,158 @@
           "en": "A function has two ends. `dimap(before, after)(rule)` changes the input with `before` and the output with `after`. The input goes backward and the output goes forward, as in lesson 18.1. So a rule in cents can serve a screen in euros.",
           "es": "Una función tiene dos extremos. `dimap(before, after)(rule)` cambia la entrada con `before` y la salida con `after`. La entrada va hacia atrás y la salida va hacia delante, como en la lección 18.1. Por eso una regla en céntimos puede servir a una pantalla en euros."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The rule `raise` knows only cents. Path 1 goes into cents, applies the rule, and makes the text. Path 2 is the one function that `dimap` gives: `raiseEuros`.",
+          "es": "La regla `raise` conoce solo céntimos. El camino 1 pasa a céntimos, aplica la regla y hace el texto. El camino 2 es la única función que da `dimap`: `raiseEuros`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "two-ends-of-a-rule",
+          "title": "Change the two ends of a rule",
+          "objects": [
+            {
+              "id": "a",
+              "label": "euros"
+            },
+            {
+              "id": "b",
+              "label": "cents"
+            },
+            {
+              "id": "c",
+              "label": "cents"
+            },
+            {
+              "id": "d",
+              "label": "text"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "toCents",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "raise",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "line",
+              "from": "c",
+              "to": "d"
+            },
+            {
+              "id": "i",
+              "label": "raiseEuros",
+              "from": "a",
+              "to": "d"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "line ∘ raise ∘ toCents = raiseEuros",
+              "left": [
+                "f",
+                "g",
+                "h"
+              ],
+              "right": [
+                "i"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "1000",
+          "b": "100000",
+          "c": "102000",
+          "d": "1020.00 EUR"
+        },
+        "unit": {
+          "en": "Pension in euros and in cents (fictional).",
+          "es": "Pensión en euros y en céntimos (ficticia)."
+        },
+        "money": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "check": {
+          "question": {
+            "en": "A new screen gives the pension as a text, `'1000'`, and not as a number. Which part of `dimap(before, after)(rule)` do you change?",
+            "es": "Una pantalla nueva da la pensión como un texto, `'1000'`, y no como un número. ¿Qué parte de `dimap(before, after)(rule)` cambias?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`before`",
+                "es": "`before`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Only the input is different. The rule still gets cents, and the text at the end is the same.",
+                "es": "Solo la entrada es distinta. La regla recibe todavía céntimos, y el texto del final es el mismo."
+              }
+            },
+            {
+              "text": {
+                "en": "`after`",
+                "es": "`after`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`after` makes the output. The output did not change.",
+                "es": "`after` hace la salida. La salida no ha cambiado."
+              }
+            },
+            {
+              "text": {
+                "en": "`rule`",
+                "es": "`rule`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Then the rule must know the screen, and its tests change too.",
+                "es": "Entonces la regla debe conocer la pantalla, y sus pruebas también cambian."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -218,6 +399,11 @@
           "en": "The proof that the results are equal uses the composition law of module 23: `map(g)` after `map(f)` is `map` of the composition. `now(mapLater(mapLater(later(list), f), g))` is `list.map((a) => g(f(a)))`, and this is `list.map(f).map(g)`. The law needs pure steps. If a step writes to the screen, the order of the writes changes.",
           "es": "La demostración de que los resultados son iguales usa la ley de composición del módulo 23: `map(g)` después de `map(f)` es `map` de la composición. `now(mapLater(mapLater(later(list), f), g))` es `list.map((a) => g(f(a)))`, y esto es `list.map(f).map(g)`. La ley necesita pasos puros. Si un paso escribe en la pantalla, cambia el orden de las escrituras."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -241,8 +427,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/later-simple.ts. `toFixed(2)` writes a number with two decimals. Each `map` makes a new list.",
-          "es": "Guarda esto como src/later-simple.ts. `toFixed(2)` escribe un número con dos decimales. Cada `map` crea una lista nueva."
+          "en": "`toFixed(2)` writes a number with two decimals. Each `map` makes a new list.",
+          "es": "`toFixed(2)` escribe un número con dos decimales. Cada `map` crea una lista nueva."
         }
       },
       {
@@ -250,8 +436,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/later.ts. Only `now` walks the list. `raiseEuros` uses the rule in cents.",
-          "es": "Guarda esto como src/later.ts. Solo `now` recorre la lista. `raiseEuros` usa la regla en céntimos."
+          "en": "Only `now` walks the list. `raiseEuros` uses the rule in cents.",
+          "es": "Solo `now` recorre la lista. `raiseEuros` usa la regla en céntimos."
         }
       },
       {
@@ -259,8 +445,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/later-checks.ts. The three marked lines are expected errors.",
-          "es": "Guarda esto como src/later-checks.ts. Las tres líneas marcadas son errores esperados."
+          "en": "The three marked lines are expected errors.",
+          "es": "Las tres líneas marcadas son errores esperados."
         }
       },
       {
@@ -268,8 +454,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/later.test.js. `calls.splice(0)` gives the recorded calls and makes the list empty. This test shows the one pass.",
-          "es": "Guarda esto como test/later.test.js. `calls.splice(0)` da las llamadas registradas y vacía la lista. Esta prueba muestra el único recorrido."
+          "en": "`calls.splice(0)` gives the recorded calls and makes the list empty. This test shows the one pass.",
+          "es": "`calls.splice(0)` da las llamadas registradas y vacía la lista. Esta prueba muestra el único recorrido."
         }
       },
       {
@@ -323,8 +509,8 @@
         "es": "Regla ficticia nueva: «Una pantalla envía la pensión como texto en céntimos, como `100000`, y muestra la pensión aumentada como un número de céntimos». Usa `dimap` con `raise`. ¿Qué falta para un texto incorrecto?"
       },
       "answer": {
-        "en": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`. For `100000` it gives 102 000. For a wrong text such as `x`, `Number` gives `NaN`, and the rule gives `NaN`. For an empty text, `Number` gives 0, and nobody sees the mistake. So check the text first, as in lesson 28.2, and call the rule only with a correct number.",
-        "es": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`. Con `100000` da 102 000. Con un texto incorrecto como `x`, `Number` da `NaN`, y la regla da `NaN`. Con un texto vacío, `Number` da 0, y nadie ve el error. Por eso comprueba primero el texto, como en la lección 28.2, y llama a la regla solo con un número correcto."
+        "en": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`. For `100000` it gives 102000. For a wrong text such as `x`, `Number` gives `NaN`, and the rule gives `NaN`. For an empty text, `Number` gives 0, and nobody sees the mistake. So check the text first, as in lesson 28.2, and call the rule only with a correct number.",
+        "es": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`. Con `100000` da 102000. Con un texto incorrecto como `x`, `Number` da `NaN`, y la regla da `NaN`. Con un texto vacío, `Number` da 0, y nadie ve el error. Por eso comprueba primero el texto, como en la lección 28.2, y llama a la regla solo con un número correcto."
       }
     }
   ]

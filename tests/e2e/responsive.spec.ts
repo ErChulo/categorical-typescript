@@ -77,7 +77,7 @@ async function waitForStoredRecord(page: Page): Promise<void> {
           const raw = localStorage.getItem('ct.progress.v1');
           if (raw === null) return false;
           const record = JSON.parse(raw) as { schemaVersion?: unknown; activeRunId?: unknown };
-          return record.schemaVersion === 7 && typeof record.activeRunId === 'string';
+          return record.schemaVersion === 8 && typeof record.activeRunId === 'string';
         } catch {
           return false;
         }
@@ -112,8 +112,7 @@ async function expectRouteInside(
   const url = `/${lang}${route}`;
   await page.goto(url);
   await settle(page);
-  const expectedTheme = route.startsWith('/preview/') ? 'light' : theme;
-  await expect(page.locator('html'), `${label} theme`).toHaveAttribute('data-theme', expectedTheme);
+  await expect(page.locator('html'), `${label} theme`).toHaveAttribute('data-theme', theme);
   await expect(page.locator('html'), `${label} language`).toHaveAttribute('lang', lang);
   expect(await pageOverflow(page), `${label} page overflow`).toBeLessThanOrEqual(1);
 }
@@ -246,6 +245,9 @@ test('the wide workspace exceeds 1200 px and prose stays between 60 and 75 chara
     await page.goto(route);
     await settle(page);
     const stats = await page.evaluate(() => {
+      for (const group of document.querySelectorAll<HTMLDetailsElement>('details.source-document')) {
+        group.open = true;
+      }
       const chFor = (element: Element): number => {
         const probe = document.createElement('span');
         const style = getComputedStyle(element);
@@ -265,8 +267,11 @@ test('the wide workspace exceeds 1200 px and prose stays between 60 and 75 chara
         }
         paragraphs.push(rect.width / chFor(element));
       }
+      // The code and a figure use the wide column. The paragraph limit above still covers their text.
       const lessonColumns = Array.from(
-        document.querySelectorAll('.lesson-body > .lesson-section:not(.composition-lab)'),
+        document.querySelectorAll(
+          '.lesson-body > .lesson-section:not(.composition-lab, .worked-example, :has(> .diagram-figure))',
+        ),
       )
         .filter((element) => element.getBoundingClientRect().width > 0)
         .map((element) => element.getBoundingClientRect().width / chFor(element));
@@ -474,6 +479,7 @@ test('the composition panel resizes by pointer and keyboard and keeps the layout
 
   const diagramWidth = () => page.locator('.composition-diagram').evaluate((element) => element.getBoundingClientRect().width);
   const normalWidth = await diagramWidth();
+  await page.getByText('Panel size', { exact: true }).click();
   await page.getByRole('button', { name: 'Expand panel' }).click();
   await expect(lab).toHaveClass(/is-expanded/);
   await expect(page.locator('.composition-diagram')).toBeVisible();
@@ -487,6 +493,7 @@ test('the composition panel resizes by pointer and keyboard and keeps the layout
   await page.reload();
   await expect(lab).toHaveClass(/is-expanded/);
   expect(await diagramWidth()).toBeGreaterThan(normalWidth + 1);
+  await page.getByText('Panel size', { exact: true }).click();
   await page.getByRole('button', { name: 'Collapse panel' }).click();
   await expect(lab).not.toHaveClass(/is-expanded/);
 
@@ -525,7 +532,7 @@ test('the composition panel resizes by pointer and keyboard and keeps the layout
   await expect(lab).toHaveClass(/is-two-column/);
   await expect(handle).toHaveAttribute('aria-valuenow', String(afterArrow));
 
-  await page.getByRole('button', { name: 'Restore default' }).click();
+  await page.getByRole('button', { name: 'Restore size' }).click();
   await expect(lab).not.toHaveClass(/is-expanded/);
   await expect(handle).toHaveAttribute('aria-valuenow', '62');
   expect(await page.evaluate(() => localStorage.getItem('ct.layout.v1'))).toBeNull();
@@ -540,10 +547,11 @@ test.describe('composition panel on touch screens', () => {
       collapse: 'Collapse panel',
       focus: 'Focus mode',
       exit: 'Exit focus mode',
-      restore: 'Restore default',
-      step1: 'Step 1: the value 5 waits at A.',
-      step2: 'Step 2: f sends 5 to 10.',
-      step3: 'g sends 10 to 20. The composition gives 20.',
+      restore: 'Restore size',
+      size: 'Panel size',
+      step1: 'Step 1: the value 100 waits at A.',
+      step2: 'Step 2: f sends 100 to 1200.',
+      step3: 'g sends 1200 to 1500. The composition gives 1500.',
     },
     es: {
       next: 'Siguiente',
@@ -552,10 +560,11 @@ test.describe('composition panel on touch screens', () => {
       collapse: 'Contraer panel',
       focus: 'Modo enfoque',
       exit: 'Salir del enfoque',
-      restore: 'Restaurar',
-      step1: 'Paso 1: el valor 5 espera en A.',
-      step2: 'Paso 2: f lleva 5 a 10.',
-      step3: 'g lleva 10 a 20. La composición da 20.',
+      restore: 'Restaurar tamaño',
+      size: 'Tamaño del panel',
+      step1: 'Paso 1: el valor 100 espera en A.',
+      step2: 'Paso 2: f lleva 100 a 1200.',
+      step3: 'g lleva 1200 a 1500. La composición da 1500.',
     },
   } as const;
 
@@ -580,6 +589,7 @@ test.describe('composition panel on touch screens', () => {
         expect(await page.evaluate(() => window.matchMedia('(pointer: coarse)').matches)).toBe(true);
         expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
+        await page.getByText(labels.size, { exact: true }).tap();
         const targets = await page.evaluate(() => {
           const nodes = Array.from(document.querySelectorAll('.composition-lab .button'));
           const range = document.querySelector('.composition-controls input[type="range"]');
@@ -603,7 +613,7 @@ test.describe('composition panel on touch screens', () => {
         await expect(page.locator('.composition-trace')).toContainText(labels.step2);
         await page.getByRole('button', { name: labels.next, exact: true }).tap();
         await expect(page.locator('.composition-trace')).toContainText(labels.step3);
-        await expect(page.locator('.composition-node-value')).toHaveText(['5', '10', '20']);
+        await expect(page.locator('.composition-node-value')).toHaveText(['100', '1200', '1500']);
         expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
         await page.getByRole('button', { name: labels.reset, exact: true }).tap();
@@ -664,7 +674,8 @@ test('composition values, diagram and playback survive resizing', async ({ page 
   const range = page.locator('.composition-controls input[type="range"]');
   await range.focus();
   for (let step = 0; step < 3; step += 1) await page.keyboard.press('ArrowRight');
-  await expect(page.locator('.composition-input-value')).toHaveText('8');
+  // Three steps of 10 from 100. Then 12 * 130 = 1560, and 1560 + 300 = 1860.
+  await expect(page.locator('.composition-input-value')).toHaveText('130');
 
   const snapshot = () =>
     page.evaluate(() => {
@@ -690,9 +701,9 @@ test('composition values, diagram and playback survive resizing', async ({ page 
     });
 
   await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 8 to 16.');
+  await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 130 to 1560.');
   const before = await snapshot();
-  expect(before.nodes).toEqual(['8', '16', 'pending']);
+  expect(before.nodes).toEqual(['130', '1560', 'pending']);
   expect(before.activeLines).toBe(1);
   expect(before.viewBox).toBe('0 0 640 205');
   expect(before.svgWidth).toBeGreaterThan(0);
@@ -704,7 +715,8 @@ test('composition values, diagram and playback survive resizing', async ({ page 
   expect(narrow.trace).toBe(before.trace);
   expect(narrow.nodes).toEqual(before.nodes);
   expect(narrow.activeLines).toBe(before.activeLines);
-  expect(narrow.viewBox).toBe('0 0 640 205');
+  // The narrow drawing has its own size, so its text stays at 13px.
+  expect(narrow.viewBox).toBe('0 0 320 190');
   expect(narrow.overflow).toBeLessThanOrEqual(1);
   if (narrow.figure === null || narrow.side === null) throw new Error('stacked panels are missing');
   expect(narrow.side.y).toBeGreaterThanOrEqual(narrow.figure.y + narrow.figure.height - 1);
@@ -725,7 +737,7 @@ test('composition values, diagram and playback survive resizing', async ({ page 
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(lab).toHaveClass(/is-two-column/);
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
-  await expect(page.locator('.composition-trace')).toHaveText('Step 1: the value 8 waits at A.');
+  await expect(page.locator('.composition-trace')).toHaveText('Step 1: the value 130 waits at A.');
 
   await page.evaluate(() => {
     const trace = document.querySelector('.composition-trace');
@@ -756,27 +768,30 @@ test('composition values, diagram and playback survive resizing', async ({ page 
     'aria-pressed',
     'true',
   );
-  await expect(page.locator('.composition-trace')).toContainText('Step 2: f sends 8 to 16.', {
+  await expect(page.locator('.composition-trace')).toContainText('Step 2: f sends 130 to 1560.', {
     timeout: 4_000,
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(page.locator('.composition-trace')).toContainText(
-    'Step 3: g sends 16 to 26. The composition gives 26.',
+    'Step 3: g sends 1560 to 1860. The composition gives 1860.',
     { timeout: 4_000 },
   );
+  // h(8) = 2 * 8 + 10 = 26, the same value as g(f(8)).
+  const direct = 'Step 4: h sends 130 directly to 1860. The two paths agree.';
+  await expect(page.locator('.composition-trace')).toContainText(direct, { timeout: 4_000 });
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();
 
   const log = await page.evaluate(
     () => (window as unknown as { __compositionTraceLog?: string[] }).__compositionTraceLog ?? [],
   );
-  expect(log[0]).toBe('Step 1: the value 8 waits at A.');
-  const step2 = log.indexOf('Step 2: f sends 8 to 16.');
-  const step3 = log.indexOf('Step 3: g sends 16 to 26. The composition gives 26.');
+  expect(log[0]).toBe('Step 1: the value 130 waits at A.');
+  const step2 = log.indexOf('Step 2: f sends 130 to 1560.');
+  const step3 = log.indexOf('Step 3: g sends 1560 to 1860. The composition gives 1860.');
   expect(step2).toBeGreaterThan(0);
   expect(step3).toBeGreaterThan(step2);
   const final = await snapshot();
-  expect(final.nodes).toEqual(['8', '16', '26']);
-  expect(final.trace).toBe('Step 3: g sends 16 to 26. The composition gives 26.');
+  expect(final.nodes).toEqual(['130', '1560', '1860']);
+  expect(final.trace).toBe(direct);
   expect(final.viewBox).toBe('0 0 640 205');
   expect(final.activeLines).toBe(3);
   expect(final.overflow).toBeLessThanOrEqual(1);
@@ -867,15 +882,12 @@ test('editor drafts, workbench entries and assessment answers survive viewport r
   await page.goto('/en/assessment/M13');
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
   const evidence = page.locator('.assessment-parts textarea').first();
-  const criterion = page.locator('.rubric-check input').first();
   const fact = page.locator('.fact-check-input').first();
   await evidence.fill('Evidence kept across resize.');
-  await criterion.check();
   await fact.fill('4');
   for (const size of sizes) {
     await page.setViewportSize(size);
     await expect(evidence).toHaveValue('Evidence kept across resize.');
-    await expect(criterion).toBeChecked();
     await expect(fact).toHaveValue('4');
     expect(await pageOverflow(page), `assessment overflow at ${size.width}`).toBeLessThanOrEqual(1);
   }
@@ -899,7 +911,7 @@ test.describe('reduced motion', () => {
     await expect(lab).toContainText('Motion is off. Use Previous and Next to see each step.');
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();
     const durations = await page.evaluate(() => {
-      const circle = document.querySelector('.composition-circle');
+      const circle = document.querySelector('.composition-box');
       const arrow = document.querySelector('.composition-arrow');
       return {
         circle: circle === null ? '0s' : getComputedStyle(circle).transitionDuration,
@@ -919,9 +931,13 @@ test.describe('reduced motion', () => {
     expect(seconds(durations.arrow)).toBeLessThanOrEqual(0.01);
 
     await page.getByRole('button', { name: 'Next', exact: true }).click();
-    await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+    await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 100 to 1200.');
+    // The moving dot is not shown, and the value is there immediately.
+    await expect(page.locator('.traveller')).toBeHidden();
+    await expect(page.locator('.composition-node-value').nth(1)).toHaveCSS('opacity', '1');
+    await expect(page.locator('.composition-node-value').nth(1)).toHaveCSS('animation-name', 'none');
     await page.setViewportSize({ width: 390, height: 844 });
-    await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 5 to 10.');
+    await expect(page.locator('.composition-trace')).toHaveText('Step 2: f sends 100 to 1200.');
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();
     await expect(lab).toContainText('Motion is off');
 

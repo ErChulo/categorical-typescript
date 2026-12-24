@@ -176,7 +176,37 @@
           "en": "There is a second trap. `NaN` means \"not a number\", and `NaN === NaN` is `false`. A calculation that goes wrong gives a value that is not equal to itself.",
           "es": "Hay una segunda trampa. `NaN` significa «no es un número», y `NaN === NaN` es `false`. Un cálculo que sale mal da un valor que no es igual a sí mismo."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "What does `addsUp(0.5, 0.25, 0.75)` give?",
+          "es": "¿Qué da `addsUp(0.5, 0.25, 0.75)`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`true`",
+              "es": "`true`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "0.5 and 0.25 are 1/2 and 1/4, so a binary fraction holds them exactly. Some decimals work, and this hides the mistake.",
+              "es": "0.5 y 0.25 son 1/2 y 1/4, así que una fracción binaria los contiene exactamente. Algunos decimales funcionan, y esto oculta el error."
+            }
+          },
+          {
+            "text": {
+              "en": "`false`",
+              "es": "`false`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Not each decimal has the problem. 0.1 is 1/10, and this has no exact binary fraction. 0.5 is 1/2, and it has one.",
+              "es": "No todos los decimales tienen el problema. 0.1 es 1/10, y no tiene una fracción binaria exacta. 0.5 es 1/2, y sí la tiene."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -192,7 +222,156 @@
           "en": "The predicate `isCents` says when a number is a valid amount. The rule becomes four predicates joined by \"and\": the three amounts are cents, and the parts add up. `NaN`, `0.1` and `-5` fail `isCents`, so the second sentence of the rule is now in the code too.",
           "es": "El predicado `isCents` dice cuándo un número es un importe válido. La regla pasa a ser cuatro predicados unidos por «y»: los tres importes son céntimos, y las partes suman el total. `NaN`, `0.1` y `-5` no cumplen `isCents`, así que la segunda frase de la regla también está ahora en el código."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 changes euros to cents and then adds. Path 2 adds the euros and then changes the sum. On paper the two paths agree. In the computer they do not.",
+          "es": "El camino 1 cambia los euros a céntimos y después suma. El camino 2 suma los euros y después cambia la suma. En papel los dos caminos coinciden. En el ordenador no."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "add-or-convert-first",
+          "title": "Convert first, or add first",
+          "objects": [
+            {
+              "id": "a",
+              "label": "euros"
+            },
+            {
+              "id": "b",
+              "label": "cents"
+            },
+            {
+              "id": "c",
+              "label": "euros"
+            },
+            {
+              "id": "d",
+              "label": "cents"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "× 100",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "+",
+              "from": "b",
+              "to": "d"
+            },
+            {
+              "id": "h",
+              "label": "+",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "i",
+              "label": "× 100",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "0.1, 0.2",
+          "b": "10, 20",
+          "c": "0.1 + 0.2",
+          "d": "?"
+        },
+        "differs": {
+          "left": [
+            "f",
+            "g"
+          ],
+          "right": [
+            "h",
+            "i"
+          ],
+          "leftValue": "30",
+          "rightValue": "30.000000000000004"
+        },
+        "unit": {
+          "en": "Amounts in euros and in cents (fictional).",
+          "es": "Importes en euros y en céntimos (ficticios)."
+        },
+        "money": [
+          "a",
+          "b",
+          "c"
+        ],
+        "check": {
+          "question": {
+            "en": "Which record does `acceptRecord` accept?",
+            "es": "¿Qué registro acepta `acceptRecord`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`(10.5, 20, 30.5)`",
+                "es": "`(10.5, 20, 30.5)`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The sum is exact here, but 10.5 is not a whole number of cents.",
+                "es": "Aquí la suma es exacta, pero 10.5 no es un número entero de céntimos."
+              }
+            },
+            {
+              "text": {
+                "en": "`(0, 0, 0)`",
+                "es": "`(0, 0, 0)`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "0 is a whole number and is not negative, and 0 + 0 is 0. The rule does not ask for more.",
+                "es": "0 es un número entero y no es negativo, y 0 + 0 es 0. La regla no pide más."
+              }
+            },
+            {
+              "text": {
+                "en": "`(-10, 20, 10)`",
+                "es": "`(-10, 20, 10)`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The sum is correct, but `isCents` refuses a negative amount.",
+                "es": "La suma es correcta, pero `isCents` rechaza un importe negativo."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -212,6 +391,11 @@
           "en": "A short proof covers all accepted records. Assume that the three amounts are cents and that the test says that the sum is equal to the total. The total is at most `2^53 - 1`. If the true sum were `2^53` or more, the computed sum would also be `2^53` or more, and it could not be equal to the total. So the true sum is a safe integer, the addition is exact and the record is correct.",
           "es": "Una demostración corta cubre todos los registros aceptados. Supón que los tres importes son céntimos y que la comprobación dice que la suma es igual al total. El total es como máximo `2^53 - 1`. Si la suma verdadera fuera `2^53` o más, la suma calculada también sería `2^53` o más y no podría ser igual al total. Por tanto, la suma verdadera es un entero seguro, la suma es exacta y el registro es correcto."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -235,8 +419,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/contribution-simple.ts. It copies the rule and takes amounts in euros.",
-          "es": "Guarda esto como src/contribution-simple.ts. Copia la regla y recibe importes en euros."
+          "en": "It copies the rule and takes amounts in euros.",
+          "es": "Copia la regla y recibe importes en euros."
         }
       },
       {
@@ -244,8 +428,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/contribution.ts. Each amount is now a whole number of cents.",
-          "es": "Guarda esto como src/contribution.ts. Cada importe es ahora un número entero de céntimos."
+          "en": "Each amount is now a whole number of cents.",
+          "es": "Cada importe es ahora un número entero de céntimos."
         }
       },
       {
@@ -253,8 +437,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/contribution-checks.ts. The first call is an expected error. The second call shows a limit of the type number.",
-          "es": "Guarda esto como src/contribution-checks.ts. La primera llamada es un error esperado. La segunda muestra un límite del tipo number."
+          "en": "The first call is an expected error. The second call shows a limit of the type number.",
+          "es": "La primera llamada es un error esperado. La segunda muestra un límite del tipo number."
         }
       },
       {
@@ -262,8 +446,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/contribution.test.js. The first three tests show the problem. The last three test the new predicate.",
-          "es": "Guarda esto como test/contribution.test.js. Las tres primeras pruebas muestran el problema. Las tres últimas prueban el predicado nuevo."
+          "en": "The first three tests show the problem. The last three test the new predicate.",
+          "es": "Las tres primeras pruebas muestran el problema. Las tres últimas prueban el predicado nuevo."
         }
       },
       {

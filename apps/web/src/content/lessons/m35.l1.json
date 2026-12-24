@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure agreement-equalizer"
     },
     "IC07": {
       "status": "present",
@@ -174,7 +175,48 @@
           "en": "The payment function then receives a normal `Member`. Its type does not say that somebody compared the two programs. A new part of the program can call it with a member that nobody checked.",
           "es": "La función de pago recibe después un `Member` normal. Su tipo no dice que alguien comparó los dos programas. Una parte nueva del programa puede llamarla con un miembro que nadie comprobó."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The salary of one member is `NaN`, because the program read the text `none` as a number. The two programs give `NaN`. Where does the `if` put this member?",
+          "es": "El salario de un miembro es `NaN`, porque el programa leyó el texto `none` como un número. Los dos programas dan `NaN`. ¿Dónde pone el `if` a este miembro?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "With the paid members",
+              "es": "Con los miembros pagados"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The two results look the same, but `NaN === NaN` is `false`.",
+              "es": "Los dos resultados parecen iguales, pero `NaN === NaN` es `false`."
+            }
+          },
+          {
+            "text": {
+              "en": "In the list for a person",
+              "es": "En la lista para una persona"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "`NaN` is not equal to itself, so the member goes to the `else`. Here this is good luck: a person looks at the case.",
+              "es": "`NaN` no es igual a sí mismo, así que el miembro va al `else`. Aquí es buena suerte: una persona mira el caso."
+            }
+          },
+          {
+            "text": {
+              "en": "In no list",
+              "es": "En ninguna lista"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "An `if` with an `else` always selects one of the two.",
+              "es": "Un `if` con un `else` elige siempre uno de los dos."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -183,8 +225,8 @@
       },
       "paragraphs": [
         {
-          "en": "The members for whom two functions agree are the equalizer of the two functions. It is one example of a limit. A limit is the best answer to a group of conditions: each other answer goes through it in exactly one way.",
-          "es": "Los miembros en los que dos funciones coinciden son el ecualizador de las dos funciones. Es un ejemplo de límite. Un límite es la mejor respuesta a un grupo de condiciones: cualquier otra respuesta pasa por él de una única forma."
+          "en": "The equalizer is one example of a limit. A limit is the best answer to a group of conditions: each other answer goes through it in exactly one way.",
+          "es": "El ecualizador es un ejemplo de límite. Un límite es la mejor respuesta a un grupo de condiciones: cualquier otra respuesta pasa por él de una única forma."
         },
         {
           "en": "In code, `Agreed` is a branded type (lesson 21.2), and in this program only `compare` makes it. Let another function give only members for whom the two programs agree. Then `compare` accepts each result of this function, and gives it the type `Agreed`.",
@@ -194,7 +236,139 @@
           "en": "Products (module 10) are also limits. Reverse all the arrows, and a limit becomes a colimit. A sum is a colimit: `Agreed` or `Different`. To leave a sum you need one function for each case. `cases(f, g)` joins them in one function.",
           "es": "Los productos (módulo 10) también son límites. Invierte todas las flechas, y un límite pasa a ser un colímite. Una suma es un colímite: `Agreed` o `Different`. Para salir de una suma necesitas una función para cada caso. `cases(f, g)` las une en una sola función."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Equalizer",
+            "es": "Ecualizador"
+          },
+          "formula": "oldProgram(m) = newProgram(m)",
+          "meaning": {
+            "en": "All the members `m` for whom the two functions agree.",
+            "es": "Todos los miembros `m` en los que las dos funciones coinciden."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "A salary of 2004 is in `Agreed`: both programs give 200. The two arrows on the right are different functions, but after `include` you cannot see a difference.",
+          "es": "Un salario de 2004 está en `Agreed`: los dos programas dan 200. Las dos flechas de la derecha son funciones distintas, pero después de `include` no se ve ninguna diferencia."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "agreement-equalizer",
+          "title": "The equalizer of two programs",
+          "objects": [
+            {
+              "id": "e",
+              "label": "Agreed"
+            },
+            {
+              "id": "m",
+              "label": "Retiree"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "i",
+              "label": "include",
+              "from": "e",
+              "to": "m"
+            },
+            {
+              "id": "o",
+              "label": "oldProgram",
+              "from": "m",
+              "to": "n"
+            },
+            {
+              "id": "w",
+              "label": "newProgram",
+              "from": "m",
+              "to": "n"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "oldProgram ∘ include = newProgram ∘ include",
+              "left": [
+                "i",
+                "o"
+              ],
+              "right": [
+                "i",
+                "w"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "e",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "e": "2004",
+          "m": "2004",
+          "n": "200"
+        },
+        "check": {
+          "question": {
+            "en": "A member has the salary 2005. The old program rounds down and the new program rounds to the nearest number. Is the member in `Agreed`?",
+            "es": "Un miembro tiene el salario 2005. El programa antiguo redondea hacia abajo y el nuevo redondea al número más cercano. ¿Está el miembro en `Agreed`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes",
+                "es": "Sí"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "200.5 becomes 200 in one program and 201 in the other.",
+                "es": "200.5 pasa a ser 200 en un programa y 201 en el otro."
+              }
+            },
+            {
+              "text": {
+                "en": "No",
+                "es": "No"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The results are 200 and 201, so this member goes to the list for a person.",
+                "es": "Los resultados son 200 y 201, así que este miembro va a la lista para una persona."
+              }
+            }
+          ]
+        },
+        "unit": {
+          "en": "Salary and pension in cents.",
+          "es": "Salario y pensión en céntimos."
+        }
+      }
     },
     {
       "heading": {
@@ -214,6 +388,11 @@
           "en": "The proof that no member is lost: `compare` gives exactly one of two cases for each member, because the two numbers are equal or are not equal. `map` keeps the number of elements. So there is one line in the report for each member.",
           "es": "La demostración de que ningún miembro se pierde: `compare` da exactamente uno de los dos casos con cada miembro, porque los dos números son iguales o no lo son. `map` conserva el número de elementos. Por eso el informe tiene una línea para cada miembro."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -237,8 +416,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/agree-simple.ts. The two programs do not round in the same way.",
-          "es": "Guarda esto como src/agree-simple.ts. Los dos programas no redondean de la misma forma."
+          "en": "The two programs do not round in the same way.",
+          "es": "Los dos programas no redondean de la misma forma."
         }
       },
       {
@@ -246,8 +425,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/agree.ts. `Extract` takes the case with the tag `different` from the union.",
-          "es": "Guarda esto como src/agree.ts. `Extract` toma de la unión el caso con la etiqueta `different`."
+          "en": "`Extract` takes the case with the tag `different` from the union.",
+          "es": "`Extract` toma de la unión el caso con la etiqueta `different`."
         }
       },
       {
@@ -255,8 +434,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/agree-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/agree-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -264,8 +443,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/agree.test.js. P-2 has the only salary for which the programs are different.",
-          "es": "Guarda esto como test/agree.test.js. P-2 tiene el único salario en el que los programas son distintos."
+          "en": "P-2 has the only salary for which the programs are different.",
+          "es": "P-2 tiene el único salario en el que los programas son distintos."
         }
       },
       {

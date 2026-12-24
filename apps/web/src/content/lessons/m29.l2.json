@@ -170,7 +170,48 @@
           "en": "If the monthly amount is 0, the loop never ends. The rule of one month, the change of the debt and the condition to stop are mixed in the loop.",
           "es": "Si el importe mensual es 0, el bucle no termina nunca. La regla de un mes, el cambio de la deuda y la condición de parada están mezclados en el bucle."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Somebody types the monthly amount as -5 by mistake. The debt is 1000. What does the loop do?",
+          "es": "Alguien escribe por error -5 como importe mensual. La deuda es 1000. ¿Qué hace el bucle?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "It stops immediately.",
+              "es": "Para de inmediato."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "It stops only when the rest is 0 or less, and the rest is 1000.",
+              "es": "Para solo cuando el resto es 0 o menos, y el resto es 1000."
+            }
+          },
+          {
+            "text": {
+              "en": "The debt grows, and the loop never ends.",
+              "es": "La deuda crece, y el bucle no termina nunca."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The smaller of -5 and 1000 is -5. To subtract -5 is to add 5, so the rest is 1005, then 1010, and so on.",
+              "es": "El menor de -5 y 1000 es -5. Restar -5 es sumar 5, así que el resto es 1005, después 1010, etcétera."
+            }
+          },
+          {
+            "text": {
+              "en": "It gives an empty plan.",
+              "es": "Da un plan vacío."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The rest is more than 0, so the loop starts.",
+              "es": "El resto es mayor que 0, así que el bucle empieza."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -190,7 +231,153 @@
           "en": "An unfold and then a fold is a frequent form. For example, build the plan and add its payments. The result must be the original debt, and this is a good test.",
           "es": "Un despliegue y después un plegado es una forma frecuente. Por ejemplo, construye el plan y suma sus pagos. El resultado debe ser la deuda original, y esta es una buena prueba."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Coalgebra",
+            "es": "Coálgebra"
+          },
+          "formula": "step : S → (A × S) + 1",
+          "meaning": {
+            "en": "One step gives a value and the next state, or it stops. In the code, `undefined` is the stop.",
+            "es": "Un paso da un valor y el estado siguiente, o para. En el código, `undefined` es la parada."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each box is a state: the debt that is left. Each arrow is one step, and its number is the payment. The plan is the numbers on the arrows: 400, 400, 200. At 0 the step gives `undefined`.",
+          "es": "Cada caja es un estado: la deuda que queda. Cada flecha es un paso, y su número es el pago. El plan son los números de las flechas: 400, 400, 200. En 0 el paso da `undefined`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "debt-to-plan",
+          "title": "A debt becomes a list",
+          "objects": [
+            {
+              "id": "a",
+              "label": "debt"
+            },
+            {
+              "id": "b",
+              "label": "debt"
+            },
+            {
+              "id": "c",
+              "label": "debt"
+            },
+            {
+              "id": "d",
+              "label": "debt"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "400",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "400",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "200",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 3
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "1000",
+          "b": "600",
+          "c": "200",
+          "d": "0"
+        },
+        "unit": {
+          "en": "Debt in cents (fictional).",
+          "es": "Deuda en céntimos (ficticia)."
+        },
+        "money": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "check": {
+          "question": {
+            "en": "The member wants to see the debt that is left next to each payment. What do you change?",
+            "es": "El miembro quiere ver la deuda que queda junto a cada pago. ¿Qué cambias?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The value that the step gives",
+                "es": "El valor que da el paso"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The step knows the payment and the rest, so it can give the two in one value. The states stay the same.",
+                "es": "El paso conoce el pago y el resto, así que puede dar los dos en un solo valor. Los estados no cambian."
+              }
+            },
+            {
+              "text": {
+                "en": "The function `unfold`",
+                "es": "La función `unfold`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`unfold` only repeats the step. It does not know what a value contains.",
+                "es": "`unfold` solo repite el paso. No sabe qué contiene un valor."
+              }
+            },
+            {
+              "text": {
+                "en": "The condition to stop",
+                "es": "La condición de parada"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The plan ends at the same place, so the condition is the same.",
+                "es": "El plan termina en el mismo lugar, así que la condición es la misma."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -210,6 +397,11 @@
           "en": "The proof that it ends: the debt is a whole number from 0. `paymentPlan` accepts only an amount from 1, so each payment is 1 or more while the debt is more than 0. Each step makes the debt smaller, and it never goes under 0. A whole number cannot become smaller without end, so the debt becomes 0 and the step stops.",
           "es": "La demostración de que termina: la deuda es un número entero desde 0. `paymentPlan` acepta solo un importe desde 1, así que cada pago es 1 o más mientras la deuda es mayor que 0. Cada paso hace menor la deuda, y nunca baja de 0. Un número entero no puede disminuir sin fin, así que la deuda llega a 0 y el paso para."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -233,8 +425,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/debt-simple.ts. Do not call it with an amount of 0. It does not end.",
-          "es": "Guarda esto como src/debt-simple.ts. No la llames con un importe de 0. No termina."
+          "en": "Do not call it with an amount of 0. It does not end.",
+          "es": "No la llames con un importe de 0. No termina."
         }
       },
       {
@@ -242,8 +434,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/debt.ts. `monthly` is the rule for one month. `paymentPlan` checks the numbers first.",
-          "es": "Guarda esto como src/debt.ts. `monthly` es la regla de un mes. `paymentPlan` comprueba primero los números."
+          "en": "`monthly` is the rule for one month. `paymentPlan` checks the numbers first.",
+          "es": "`monthly` es la regla de un mes. `paymentPlan` comprueba primero los números."
         }
       },
       {
@@ -251,8 +443,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/debt-checks.ts. One line is an expected error.",
-          "es": "Guarda esto como src/debt-checks.ts. Una línea es un error esperado."
+          "en": "One line is an expected error.",
+          "es": "Una línea es un error esperado."
         }
       },
       {
@@ -260,8 +452,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/debt.test.js. The third test joins an unfold and a fold.",
-          "es": "Guarda esto como test/debt.test.js. La tercera prueba une un despliegue y un plegado."
+          "en": "The third test joins an unfold and a fold.",
+          "es": "La tercera prueba une un despliegue y un plegado."
         }
       },
       {
@@ -289,8 +481,8 @@
     {
       "id": "M29.L2.P1",
       "question": {
-        "en": "Give the plan for a debt of 1 250 and a monthly amount of 500. How many times does `unfold` call the step?",
-        "es": "Da el plan de una deuda de 1 250 y un importe mensual de 500. ¿Cuántas veces llama `unfold` al paso?"
+        "en": "Give the plan for a debt of 1250 and a monthly amount of 500. How many times does `unfold` call the step?",
+        "es": "Da el plan de una deuda de 1250 y un importe mensual de 500. ¿Cuántas veces llama `unfold` al paso?"
       },
       "answer": {
         "en": "The plan is `[500, 500, 250]`. There are 4 calls: three calls give a payment, and the last call gives `undefined`.",
@@ -315,8 +507,8 @@
         "es": "Regla ficticia nueva: «El plan muestra también el resto después de cada pago». ¿Qué cambias?"
       },
       "answer": {
-        "en": "Change the value of the step: `{ value: { payment, rest: debt - payment }, next: debt - payment }`, with the type `Step<number, { payment: number; rest: number }>`. Change also the return type of `paymentPlan` to `readonly { payment: number; rest: number }[] | undefined`. For 1 000 and 400 the rests are 600, 200 and 0. The first three tests must change, because each value is now a record. `unfold` does not change.",
-        "es": "Cambia el valor del paso: `{ value: { payment, rest: debt - payment }, next: debt - payment }`, con el tipo `Step<number, { payment: number; rest: number }>`. Cambia también el tipo de retorno de `paymentPlan` a `readonly { payment: number; rest: number }[] | undefined`. Con 1 000 y 400 los restos son 600, 200 y 0. Las tres primeras pruebas deben cambiar, porque cada valor es ahora un registro. `unfold` no cambia."
+        "en": "Change the value of the step: `{ value: { payment, rest: debt - payment }, next: debt - payment }`, with the type `Step<number, { payment: number; rest: number }>`. Change also the return type of `paymentPlan` to `readonly { payment: number; rest: number }[] | undefined`. For 1000 and 400 the rests are 600, 200 and 0. The first three tests must change, because each value is now a record. `unfold` does not change.",
+        "es": "Cambia el valor del paso: `{ value: { payment, rest: debt - payment }, next: debt - payment }`, con el tipo `Step<number, { payment: number; rest: number }>`. Cambia también el tipo de retorno de `paymentPlan` a `readonly { payment: number; rest: number }[] | undefined`. Con 1000 y 400 los restos son 600, 200 y 0. Las tres primeras pruebas deben cambiar, porque cada valor es ahora un registro. `unfold` no cambia."
       }
     }
   ]

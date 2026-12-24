@@ -148,8 +148,8 @@
           "es": "Una función que te gusta da céntimos y necesitas euros. Otra recibe céntimos y tienes un miembro. Puedes conservar las dos."
         },
         {
-          "en": "The rule (fictional): \"The import gives an amount in cents or an error code for each record. The report shows amounts in euros and errors as sentences. A payment of more than 50 000 cents needs a second check. The office makes that check on the member record.\"",
-          "es": "La regla (ficticia): «La importación da un importe en céntimos o un código de error para cada registro. El informe muestra los importes en euros y los errores como frases. Un pago de más de 50 000 céntimos necesita una segunda comprobación. La oficina hace esa comprobación sobre el registro del miembro»."
+          "en": "The rule (fictional): \"The import gives an amount in cents or an error code for each record. The report shows amounts in euros and errors as sentences. A payment of more than 50000 cents needs a second check. The office makes that check on the member record.\"",
+          "es": "La regla (ficticia): «La importación da un importe en céntimos o un código de error para cada registro. El informe muestra los importes en euros y los errores como frases. Un pago de más de 50000 céntimos necesita una segunda comprobación. La oficina hace esa comprobación sobre el registro del miembro»."
         },
         {
           "en": "The first part changes the output of a calculation. The second part has a predicate on cents, but the input is a member.",
@@ -168,10 +168,51 @@
           "es": "La solución simple es una función `reportText` con un `if`: para un error escribe la frase, y para un importe escribe euros. La segunda comprobación repite el límite: `member.payment > 50000`."
         },
         {
-          "en": "For one report this is good. A second report in Spanish needs other sentences and the same amounts, so you copy the function. The limit of 50 000 is also in more than one place.",
-          "es": "Para un informe es una buena solución. Un segundo informe en español necesita otras frases y los mismos importes, así que copias la función. El límite de 50 000 también está en más de un lugar."
+          "en": "For one report this is good. A second report in Spanish needs other sentences and the same amounts, so you copy the function. The limit of 50000 is also in more than one place.",
+          "es": "Para un informe es una buena solución. Un segundo informe en español necesita otras frases y los mismos importes, así que copias la función. El límite de 50000 también está en más de un lugar."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The rule changes to \"50000 cents or more\". Somebody corrects the limit in one place and leaves `> 50000` in the other. For which payment do the two places disagree?",
+          "es": "La regla cambia a «50000 céntimos o más». Alguien corrige el límite en un lugar y deja `> 50000` en el otro. ¿Para qué pago no coinciden los dos lugares?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "49999",
+              "es": "49999"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The two places say no: this payment is below the limit.",
+              "es": "Los dos lugares dicen que no: este pago está por debajo del límite."
+            }
+          },
+          {
+            "text": {
+              "en": "50000",
+              "es": "50000"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "One place asks for the second check, and the other does not. Only this one amount shows the mistake.",
+              "es": "Un lugar pide la segunda comprobación, y el otro no. Solo este importe muestra el error."
+            }
+          },
+          {
+            "text": {
+              "en": "50001",
+              "es": "50001"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The two places say yes: this payment is above the limit.",
+              "es": "Los dos lugares dicen que sí: este pago está por encima del límite."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -188,10 +229,153 @@
           "es": "Un predicado tiene el tipo `Predicate<A> = (a: A) => boolean`. Aquí `A` es una entrada. Tienes un predicado sobre céntimos y una función `paymentOf : Member → number`. Primero toma el pago, después compruébalo. El resultado es un predicado sobre miembros: `contramap(paymentOf, isLarge)`."
         },
         {
-          "en": "Look at the direction. The function goes from `Member` to `number`. The predicates go from `Predicate<number>` to `Predicate<Member>`. The direction is inverted, so `Predicate` is a contravariant functor. Its laws are `contramap(id) = id` and `contramap(g ∘ f) = contramap(f) ∘ contramap(g)`.",
-          "es": "Mira la dirección. La función va de `Member` a `number`. Los predicados van de `Predicate<number>` a `Predicate<Member>`. La dirección se invierte, así que `Predicate` es un funtor contravariante. Sus leyes son `contramap(id) = id` y `contramap(g ∘ f) = contramap(f) ∘ contramap(g)`."
+          "en": "Look at the direction. The function goes from `Member` to `number`. The predicates go from `Predicate<number>` to `Predicate<Member>`. The direction is inverted, so `Predicate` is a contravariant functor.",
+          "es": "Mira la dirección. La función va de `Member` a `number`. Los predicados van de `Predicate<number>` a `Predicate<Member>`. La dirección se invierte, así que `Predicate` es un funtor contravariante."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "Identity",
+            "es": "Identidad"
+          },
+          "formula": "contramap(id) = id",
+          "meaning": {
+            "en": "To do nothing to the input is to do nothing to the predicate.",
+            "es": "No hacer nada a la entrada es no hacer nada al predicado."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Composition, inverted",
+            "es": "Composición, invertida"
+          },
+          "formula": "contramap(g ∘ f) = contramap(f) ∘ contramap(g)",
+          "meaning": {
+            "en": "The order changes, because the function acts on the input.",
+            "es": "El orden cambia, porque la función actúa sobre la entrada."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "A member with a payment of 60000 cents. `isLarge` needs a number, so `paymentOf` goes first. The dashed arrow is the new predicate.",
+          "es": "Un miembro con un pago de 60000 céntimos. `isLarge` necesita un número, así que `paymentOf` va primero. La flecha discontinua es el predicado nuevo."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "contramap-triangle",
+          "title": "A predicate moved to another input",
+          "objects": [
+            {
+              "id": "m",
+              "label": "Member"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            },
+            {
+              "id": "b",
+              "label": "boolean"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "p",
+              "label": "paymentOf",
+              "from": "m",
+              "to": "n"
+            },
+            {
+              "id": "i",
+              "label": "isLarge",
+              "from": "n",
+              "to": "b"
+            },
+            {
+              "id": "c",
+              "label": "contramap(paymentOf, isLarge)",
+              "from": "m",
+              "to": "b"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "isLarge ∘ paymentOf = contramap(paymentOf, isLarge)",
+              "left": [
+                "p",
+                "i"
+              ],
+              "right": [
+                "c"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "m",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "m": "Member A, 60000",
+          "n": "60000",
+          "b": "true"
+        },
+        "unit": {
+          "en": "Payment in cents.",
+          "es": "Pago en céntimos."
+        },
+        "check": {
+          "question": {
+            "en": "You have a predicate on `Member`. Can `paymentOf` turn it into a predicate on numbers?",
+            "es": "Tienes un predicado sobre `Member`. ¿Puede `paymentOf` convertirlo en un predicado sobre números?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Yes, with `contramap`.",
+                "es": "Sí, con `contramap`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`contramap` needs a function that starts at the new input. This one starts at `Member`.",
+                "es": "`contramap` necesita una función que empiece en la entrada nueva. Esta empieza en `Member`."
+              }
+            },
+            {
+              "text": {
+                "en": "No, the arrow has the wrong direction.",
+                "es": "No, la flecha tiene la dirección equivocada."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Right. You need a function from `number` to `Member`, and one number does not give a member.",
+                "es": "Correcto. Necesitas una función de `number` a `Member`, y un número no da un miembro."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -200,8 +384,8 @@
       },
       "paragraphs": [
         {
-          "en": "The compiler checks the direction. If you give `contramap` a function from `number` to `Member`, it reports an error. It does not check the limit 50 000 and it does not check the laws.",
-          "es": "El compilador comprueba la dirección. Si das a `contramap` una función de `number` a `Member`, informa de un error. No comprueba el límite de 50 000 y no comprueba las leyes."
+          "en": "The compiler checks the direction. If you give `contramap` a function from `number` to `Member`, it reports an error. It does not check the limit 50000 and it does not check the laws.",
+          "es": "El compilador comprueba la dirección. Si das a `contramap` una función de `number` a `Member`, informa de un error. No comprueba el límite de 50000 y no comprueba las leyes."
         },
         {
           "en": "The tests sample one error, one amount and the two values around the limit. They also sample the laws.",
@@ -211,6 +395,11 @@
           "en": "The proof for `bimap` has two cases, error and value, as for `Option` in lesson 23.1. The proof for `contramap` is one line. Both sides of the second law take `x` and give `p(g(f(x)))`. The first step of each side is `f`, which is why the order changes.",
           "es": "La demostración para `bimap` tiene dos casos, error y valor, como para `Option` en la lección 23.1. La demostración para `contramap` es una línea. Los dos lados de la segunda ley reciben `x` y dan `p(g(f(x)))`. El primer paso de cada lado es `f`, y por eso cambia el orden."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -234,8 +423,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/result.ts. It has the structures and no pension rule.",
-          "es": "Guarda esto como src/result.ts. Tiene las estructuras y ninguna regla de pensiones."
+          "en": "It has the structures and no pension rule.",
+          "es": "Tiene las estructuras y ninguna regla de pensiones."
         }
       },
       {
@@ -243,8 +432,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/report-simple.ts. It mixes the sentences and the format of the amount.",
-          "es": "Guarda esto como src/report-simple.ts. Mezcla las frases y el formato del importe."
+          "en": "It mixes the sentences and the format of the amount.",
+          "es": "Mezcla las frases y el formato del importe."
         }
       },
       {
@@ -252,8 +441,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/report.ts. Each part of the rule is one small function.",
-          "es": "Guarda esto como src/report.ts. Cada parte de la regla es una función pequeña."
+          "en": "Each part of the rule is one small function.",
+          "es": "Cada parte de la regla es una función pequeña."
         }
       },
       {
@@ -261,8 +450,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/bifunctor-checks.ts. The last line is an expected error.",
-          "es": "Guarda esto como src/bifunctor-checks.ts. La última línea es un error esperado."
+          "en": "The last line is an expected error.",
+          "es": "La última línea es un error esperado."
         }
       },
       {
@@ -270,8 +459,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/bifunctor.test.js. The tests compare the two reports and check the laws for samples.",
-          "es": "Guarda esto como test/bifunctor.test.js. Las pruebas comparan los dos informes y comprueban las leyes con muestras."
+          "en": "The tests compare the two reports and check the laws for samples.",
+          "es": "Las pruebas comparan los dos informes y comprueban las leyes con muestras."
         }
       },
       {

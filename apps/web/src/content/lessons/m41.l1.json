@@ -167,7 +167,48 @@
           "en": "A person selects the examples, and a person who forgets a case in the code also forgets it in the test. Here two cases are forgotten.",
           "es": "Una persona elige los ejemplos, y una persona que olvida un caso en el código lo olvida también en la prueba. Aquí hay dos casos olvidados."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A family has no names in the list: `[]`. What do you get after `simpleWrite` and `simpleRead`?",
+          "es": "Una familia no tiene nombres en la lista: `[]`. ¿Qué recibes después de `simpleWrite` y `simpleRead`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`[]`",
+              "es": "`[]`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is correct, but `''.split(';')` does not give an empty list.",
+              "es": "Esto sería lo correcto, pero `''.split(';')` no da una lista vacía."
+            }
+          },
+          {
+            "text": {
+              "en": "`['']`",
+              "es": "`['']`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "You get one name that is empty. The list has one element more than before.",
+              "es": "Recibes un nombre vacío. La lista tiene un elemento más que antes."
+            }
+          },
+          {
+            "text": {
+              "en": "An error",
+              "es": "Un error"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`join` and `split` accept these values. Nothing tells you about the mistake.",
+              "es": "`join` y `split` aceptan estos valores. Nada te avisa del error."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -187,7 +228,130 @@
           "en": "A found input is often long. `shrink` gives smaller versions of it: a list with one name less, or a name with one character less. While one smaller version also fails, continue with it. The end is a small counterexample that is easy to read.",
           "es": "Una entrada encontrada es a menudo larga. `shrink` da versiones más pequeñas: una lista con un nombre menos, o un nombre con un carácter menos. Mientras una versión más pequeña falle también, continúa con ella. El final es un contraejemplo pequeño que es fácil de leer."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 writes the empty list and reads it again with the simple solution. Path 2 does nothing. The property says that the two paths agree, and here they do not.",
+          "es": "El camino 1 escribe la lista vacía y la lee otra vez con la solución simple. El camino 2 no hace nada. La propiedad dice que los dos caminos coinciden, y aquí no coinciden."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "broken-round-trip",
+          "title": "A round trip that does not come back",
+          "objects": [
+            {
+              "id": "a",
+              "label": "Names"
+            },
+            {
+              "id": "b",
+              "label": "string"
+            },
+            {
+              "id": "c",
+              "label": "Names"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "write",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "read",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "h",
+              "label": "id",
+              "from": "a",
+              "to": "c"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "[]",
+          "b": "''",
+          "c": "?"
+        },
+        "differs": {
+          "left": [
+            "f",
+            "g"
+          ],
+          "right": [
+            "h"
+          ],
+          "leftValue": "['']",
+          "rightValue": "[]"
+        },
+        "check": {
+          "question": {
+            "en": "Which other list is a counterexample for the simple solution?",
+            "es": "¿Qué otra lista es un contraejemplo para la solución simple?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`['Ana', '']`",
+                "es": "`['Ana', '']`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The line is `Ana;`, and `split` gives the same two names.",
+                "es": "La línea es `Ana;`, y `split` da los mismos dos nombres."
+              }
+            },
+            {
+              "text": {
+                "en": "`['Ana;Luis']`",
+                "es": "`['Ana;Luis']`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "One name comes back as two, because the semicolon in the name looks like the mark between names.",
+                "es": "Un nombre vuelve como dos, porque el punto y coma del nombre parece la marca entre nombres."
+              }
+            },
+            {
+              "text": {
+                "en": "`['Ana', 'Ana']`",
+                "es": "`['Ana', 'Ana']`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Two equal names are two elements, and they come back.",
+                "es": "Dos nombres iguales son dos elementos, y vuelven."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -207,6 +371,11 @@
           "en": "A proof that the search for a smaller case ends: each step removes one name or one character. So the number of names plus the number of characters becomes smaller, and it is a whole number from 0.",
           "es": "Una demostración de que termina la búsqueda de un caso más pequeño: cada paso quita un nombre o un carácter. Por eso el número de nombres más el número de caracteres disminuye, y es un número entero desde 0."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -230,8 +399,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/round-trip-simple.ts. `join` makes one text from a list, and `split` divides a text at each semicolon.",
-          "es": "Guarda esto como src/round-trip-simple.ts. `join` crea un texto a partir de una lista, y `split` divide un texto en cada punto y coma."
+          "en": "`join` makes one text from a list, and `split` divides a text at each semicolon.",
+          "es": "`join` crea un texto a partir de una lista, y `split` divide un texto en cada punto y coma."
         }
       },
       {
@@ -239,8 +408,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/round-trip.ts. `encodeURIComponent` writes `;` as `%3B`, and `decodeURIComponent` reads it back. `slice(0, -1)` removes the last element.",
-          "es": "Guarda esto como src/round-trip.ts. `encodeURIComponent` escribe `;` como `%3B`, y `decodeURIComponent` lo lee otra vez. `slice(0, -1)` quita el último elemento."
+          "en": "`encodeURIComponent` writes `;` as `%3B`, and `decodeURIComponent` reads it back. `slice(0, -1)` removes the last element.",
+          "es": "`encodeURIComponent` escribe `;` como `%3B`, y `decodeURIComponent` lo lee otra vez. `slice(0, -1)` quita el último elemento."
         }
       },
       {
@@ -248,8 +417,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/round-trip-checks.ts. The marked line is an expected error.",
-          "es": "Guarda esto como src/round-trip-checks.ts. La línea marcada es un error esperado."
+          "en": "The marked line is an expected error.",
+          "es": "La línea marcada es un error esperado."
         }
       },
       {
@@ -257,8 +426,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/round-trip.test.js. The simple solution fails for the empty list and for a name with a semicolon.",
-          "es": "Guarda esto como test/round-trip.test.js. La solución simple falla con la lista vacía y con un nombre con punto y coma."
+          "en": "The simple solution fails for the empty list and for a name with a semicolon.",
+          "es": "La solución simple falla con la lista vacía y con un nombre con punto y coma."
         }
       },
       {

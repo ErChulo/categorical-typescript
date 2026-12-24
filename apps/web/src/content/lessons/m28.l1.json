@@ -168,7 +168,37 @@
           "en": "If the archive later also has months, each report needs a third loop. If a new calculation comes, you write the two loops again.",
           "es": "Si más tarde el archivo tiene también meses, cada informe necesita un tercer bucle. Si llega un cálculo nuevo, escribes otra vez los dos bucles."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The archive has three years with the payments `[500, 700]`, `[]` and `[900]`. Which number of payments does the report show?",
+          "es": "El archivo tiene tres años con los pagos `[500, 700]`, `[]` y `[900]`. ¿Qué número de pagos muestra el informe?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "3",
+              "es": "3"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The inner loop does not run for the empty year, so that year adds nothing.",
+              "es": "El bucle interior no se ejecuta en el año vacío, así que ese año no añade nada."
+            }
+          },
+          {
+            "text": {
+              "en": "4",
+              "es": "4"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "An empty year is a year, but it has no payment to count.",
+              "es": "Un año vacío es un año, pero no tiene ningún pago que contar."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -188,7 +218,147 @@
           "en": "Now a report is only a monoid. The sum uses `+` and 0. The number of payments uses the same monoid with the function `() => 1`. The largest uses `Math.max` and 0, because no payment is negative.",
           "es": "Ahora un informe es solo un monoide. La suma usa `+` y 0. El número de pagos usa el mismo monoide con la función `() => 1`. El más grande usa `Math.max` y 0, porque ningún pago es negativo."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 puts all the payments in one list and adds them. Path 2 adds each year, and then adds the years. The empty year gives 0, the empty value of the monoid.",
+          "es": "El camino 1 pone todos los pagos en una lista y los suma. El camino 2 suma cada año y después suma los años. El año vacío da 0, el valor vacío del monoide."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "two-level-fold",
+          "title": "Two levels and one flat list",
+          "objects": [
+            {
+              "id": "a",
+              "label": "Year[]"
+            },
+            {
+              "id": "l",
+              "label": "number[]"
+            },
+            {
+              "id": "y",
+              "label": "number[]"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "flat",
+              "from": "a",
+              "to": "l"
+            },
+            {
+              "id": "g",
+              "label": "sum",
+              "from": "l",
+              "to": "n"
+            },
+            {
+              "id": "h",
+              "label": "map(sum)",
+              "from": "a",
+              "to": "y"
+            },
+            {
+              "id": "k",
+              "label": "sum",
+              "from": "y",
+              "to": "n"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "sum ∘ flat = sum ∘ map(sum)",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h",
+                "k"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "l",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "y",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "[500, 700], [], [900]",
+          "l": "500, 700, 900",
+          "y": "1200, 0, 900",
+          "n": "2100"
+        },
+        "unit": {
+          "en": "Payments in cents.",
+          "es": "Pagos en céntimos."
+        },
+        "money": [
+          "a",
+          "l",
+          "y",
+          "n"
+        ],
+        "check": {
+          "question": {
+            "en": "You use the monoid `largest` in place of `sum` at the two levels. What does path 2 give?",
+            "es": "Usas el monoide `largest` en lugar de `sum` en los dos niveles. ¿Qué da el camino 2?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "900",
+                "es": "900"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The years give 700, 0 and 900, and the largest of these is 900. Path 1 gives the same.",
+                "es": "Los años dan 700, 0 y 900, y el más grande es 900. El camino 1 da lo mismo."
+              }
+            },
+            {
+              "text": {
+                "en": "1200",
+                "es": "1200"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the largest sum of a year. It uses `sum` in the years and `largest` after it, so these are two different monoids.",
+                "es": "Esta es la suma anual más grande. Usa `sum` en los años y `largest` después, así que son dos monoides distintos."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -208,6 +378,11 @@
           "en": "A proof about the composed walk: the inner walk gives the combination of one year. The outer walk combines these values in the order of the years. The empty value of each year changes nothing (identity law). By this law and by associativity, this is equal to one combination of all the payments in order. So the two levels give the same result as one flat list.",
           "es": "Una demostración sobre el recorrido compuesto: el recorrido interior da la combinación de un año. El recorrido exterior combina estos valores en el orden de los años. El valor vacío de cada año no cambia nada (ley de identidad). Por esta ley y por asociatividad, esto es igual a una combinación de todos los pagos en orden. Por eso los dos niveles dan el mismo resultado que una lista plana."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -231,8 +406,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/archive-simple.ts. The walk and the three calculations are together.",
-          "es": "Guarda esto como src/archive-simple.ts. El recorrido y los tres cálculos están juntos."
+          "en": "The walk and the three calculations are together.",
+          "es": "El recorrido y los tres cálculos están juntos."
         }
       },
       {
@@ -240,8 +415,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/archive.ts. There is one walk, and each result has its own monoid.",
-          "es": "Guarda esto como src/archive.ts. Hay un recorrido, y cada resultado tiene su propio monoide."
+          "en": "There is one walk, and each result has its own monoid.",
+          "es": "Hay un recorrido, y cada resultado tiene su propio monoide."
         }
       },
       {
@@ -249,8 +424,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/archive-checks.ts. One line is an expected error. `notMonoid` compiles.",
-          "es": "Guarda esto como src/archive-checks.ts. Una línea es un error esperado. `notMonoid` compila."
+          "en": "One line is an expected error. `notMonoid` compiles.",
+          "es": "Una línea es un error esperado. `notMonoid` compila."
         }
       },
       {
@@ -258,8 +433,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/archive.test.js. The last test is a counterexample.",
-          "es": "Guarda esto como test/archive.test.js. La última prueba es un contraejemplo."
+          "en": "The last test is a counterexample.",
+          "es": "La última prueba es un contraejemplo."
         }
       },
       {

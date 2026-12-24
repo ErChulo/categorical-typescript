@@ -3,7 +3,10 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '../i18n/index.tsx';
+import { figureGraph } from './figureLayout.ts';
+import { getLesson } from '../content/index.ts';
 import { CompositionLab } from './CompositionLab.tsx';
+import { DiagramFigure } from './DiagramFigure.tsx';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -71,6 +74,10 @@ describe('CompositionLab interactions', () => {
         (item) => item.textContent,
       ),
     ).toEqual(['5', '10', '20']);
+    // The composite h is one more step: h(5) = 2 * 5 + 10 = 20.
+    expect(button('Next').disabled).toBe(false);
+    click('Next');
+    expect(trace()).toBe('Step 4: h sends 5 directly to 20. The two paths agree.');
     expect(button('Next').disabled).toBe(true);
     expect(container.querySelectorAll('.composition-code li.is-active')).toHaveLength(3);
 
@@ -84,6 +91,47 @@ describe('CompositionLab interactions', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('moves a value only after Next, and stops when the learner goes back', () => {
+    renderLab();
+    const dots = (): number => container.querySelectorAll('.traveller').length;
+    expect(dots()).toBe(0);
+    click('Next');
+    expect(dots()).toBe(1);
+    expect(container.querySelectorAll('.composition-node-value.is-arriving')).toHaveLength(1);
+    click('Previous');
+    expect(dots()).toBe(0);
+    click('Next');
+    click('Next');
+    click('Next');
+    // h arrives at a value that is already there.
+    expect(container.querySelectorAll('.traveller.is-second')).toHaveLength(1);
+    expect(container.querySelectorAll('.is-arriving')).toHaveLength(0);
+    click('Reset');
+    expect(dots()).toBe(0);
+  });
+
+  it('moves a value in a lesson figure only while a path is selected', () => {
+    const figure = getLesson('M30.L2')?.sections.find((section) => section.figure)?.figure;
+    if (figure === undefined) throw new Error('missing figure');
+    expect(figureGraph(figure).pairs).toHaveLength(1);
+    renderLab(<DiagramFigure figure={figure} />);
+    const dots = (): number => container.querySelectorAll('.traveller').length;
+    const path = (index: number): void => {
+      act(() => {
+        container.querySelectorAll<HTMLButtonElement>('.diagram-path')[index]?.click();
+      });
+    };
+    expect(dots()).toBe(0);
+    path(0);
+    expect(dots()).toBe(3);
+    path(1);
+    expect(dots()).toBe(1);
+    path(1);
+    expect(dots()).toBe(0);
+    // The values stay in the page for a screen reader and for a browser with no motion.
+    expect(container.textContent).toContain('1020.00 EUR');
   });
 
   it('disables Play and shows the notice when motion is reduced', () => {
@@ -121,7 +169,7 @@ describe('CompositionLab interactions', () => {
     expect(lab?.getAttribute('role')).toBeNull();
     expect(document.body.style.overflow).not.toBe('hidden');
 
-    click('Restore default');
+    click('Restore size');
     expect(lab?.classList.contains('is-expanded')).toBe(false);
     expect(localStorage.getItem('ct.layout.v1')).toBeNull();
   });

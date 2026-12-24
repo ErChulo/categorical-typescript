@@ -99,7 +99,7 @@ function populatedProject(): WorkbenchProject {
 async function seedWorkbench(page: Page): Promise<void> {
   const raw = JSON.stringify(populatedProject());
   await page.goto('/en/dashboard');
-  await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Categorical TypeScript' })).toBeVisible();
   await page.evaluate(
     async ({
       dbName,

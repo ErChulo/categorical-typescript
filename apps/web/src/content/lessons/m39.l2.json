@@ -165,7 +165,37 @@
           "en": "Here the first is slow, and the second breaks the limit: 5 questions start at the same time.",
           "es": "Aquí la primera es lenta, y la segunda rompe el límite: 5 preguntas empiezan al mismo tiempo."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The 5 questions need 3, 1, 1, 2 and 1 seconds. How long does `Promise.all` with all of them wait?",
+          "es": "Las 5 preguntas necesitan 3, 1, 1, 2 y 1 segundos. ¿Cuánto espera `Promise.all` con todas?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "3 seconds",
+              "es": "3 segundos"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "All start together, so the longest question gives the time. But 5 open questions break the rule.",
+              "es": "Todas empiezan juntas, así que la pregunta más larga da el tiempo. Pero 5 preguntas abiertas rompen la regla."
+            }
+          },
+          {
+            "text": {
+              "en": "8 seconds",
+              "es": "8 segundos"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is the sum: the time of the loop that asks one by one.",
+              "es": "Esta es la suma: el tiempo del bucle que pregunta una por una."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -185,7 +215,91 @@
           "en": "If one question fails, the promise of its worker fails, and `Promise.all` gives this failure. The variable `failed` tells the other workers to take no new task.",
           "es": "Si una pregunta falla, falla la promesa de su trabajador, y `Promise.all` da este fallo. La variable `failed` dice a los otros trabajadores que no tomen una tarea nueva."
         }
-      ]
+      ],
+      "chart": {
+        "kind": "schedule",
+        "caption": {
+          "en": "Five questions for one office. Change the number of workers. A worker that becomes free takes the next question of the list.",
+          "es": "Cinco preguntas para una oficina. Cambia el número de trabajadores. Un trabajador que queda libre toma la pregunta siguiente de la lista."
+        },
+        "input": {
+          "en": "Workers",
+          "es": "Trabajadores"
+        },
+        "start": 2,
+        "permitted": 2,
+        "unit": {
+          "en": "Time in seconds.",
+          "es": "Tiempo en segundos."
+        },
+        "tasks": [
+          {
+            "name": {
+              "en": "1",
+              "es": "1"
+            },
+            "seconds": 3
+          },
+          {
+            "name": {
+              "en": "2",
+              "es": "2"
+            },
+            "seconds": 1
+          },
+          {
+            "name": {
+              "en": "3",
+              "es": "3"
+            },
+            "seconds": 1
+          },
+          {
+            "name": {
+              "en": "4",
+              "es": "4"
+            },
+            "seconds": 2
+          },
+          {
+            "name": {
+              "en": "5",
+              "es": "5"
+            },
+            "seconds": 1
+          }
+        ],
+        "check": {
+          "question": {
+            "en": "With 2 workers, the answer to question 2 comes before the answer to question 1. Where does the program write it?",
+            "es": "Con 2 trabajadores, la respuesta a la pregunta 2 llega antes que la respuesta a la pregunta 1. ¿Dónde la escribe el programa?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "In the first position",
+                "es": "En la primera posición"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Then the list has the order of arrival, and the rule asks for the order of the list.",
+                "es": "Entonces la lista tiene el orden de llegada, y la regla pide el orden de la lista."
+              }
+            },
+            {
+              "text": {
+                "en": "In the second position",
+                "es": "En la segunda posición"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The worker took the index before it asked, and it writes the answer at this index.",
+                "es": "El trabajador tomó el índice antes de preguntar, y escribe la respuesta en este índice."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -205,6 +319,11 @@
           "en": "A proof of the limit: each worker has at most one open question, because it waits for the answer before it takes the next task. There are at most `limit` workers. So there are at most `limit` open questions.",
           "es": "Una demostración del límite: cada trabajador tiene como máximo una pregunta abierta, porque espera la respuesta antes de tomar la tarea siguiente. Hay como máximo `limit` trabajadores. Por eso hay como máximo `limit` preguntas abiertas."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -228,8 +347,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/limit-simple.ts. The first has 1 open question, and the second has all of them.",
-          "es": "Guarda esto como src/limit-simple.ts. La primera tiene 1 pregunta abierta, y la segunda las tiene todas."
+          "en": "The first has 1 open question, and the second has all of them.",
+          "es": "La primera tiene 1 pregunta abierta, y la segunda las tiene todas."
         }
       },
       {
@@ -237,8 +356,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/limit.ts. `new Array<B>(n)` makes a list with `n` empty places. Each worker fills its places. `RangeError` is an exception for a number outside its limits.",
-          "es": "Guarda esto como src/limit.ts. `new Array<B>(n)` crea una lista con `n` lugares vacíos. Cada trabajador llena sus lugares. `RangeError` es una excepción para un número fuera de sus límites."
+          "en": "`new Array<B>(n)` makes a list with `n` empty places. Each worker fills its places. `RangeError` is an exception for a number outside its limits.",
+          "es": "`new Array<B>(n)` crea una lista con `n` lugares vacíos. Cada trabajador llena sus lugares. `RangeError` es una excepción para un número fuera de sus límites."
         }
       },
       {
@@ -246,8 +365,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/limit-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/limit-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -255,8 +374,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/limit.test.js. `new Promise((answer) => …)` makes a promise, and the test calls `answer` later. This is how the test controls the order.",
-          "es": "Guarda esto como test/limit.test.js. `new Promise((answer) => …)` crea una promesa, y la prueba llama a `answer` más tarde. Así la prueba controla el orden."
+          "en": "`new Promise((answer) => …)` makes a promise, and the test calls `answer` later. This is how the test controls the order.",
+          "es": "`new Promise((answer) => …)` crea una promesa, y la prueba llama a `answer` más tarde. Así la prueba controla el orden."
         }
       },
       {

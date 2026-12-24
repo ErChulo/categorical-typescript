@@ -59,15 +59,15 @@ test list. Do not edit the block by hand.
 
 | Measure | Value |
 | --- | ---: |
-| Rows | 99 |
-| Reviewed | 99 |
+| Rows | 114 |
+| Reviewed | 114 |
 | Blocked | 0 |
 | Not reviewed | 0 |
 
 | Kind | Rows |
 | --- | ---: |
 | Lessons | 87 |
-| Glossary terms | 8 |
+| Glossary terms | 23 |
 | Interface dictionaries | 2 |
 | Excel track | 1 |
 | Captions | 1 |
@@ -96,7 +96,7 @@ test list. Do not edit the block by hand.
 | Modules with lessons and an assessment | 43 (M01 to M43) |
 | Capstones with a brief and an assessment | 12 (6 required, 6 optional) |
 | Exact answers in each assessment | 10 (5 parts, 2 for each part) |
-| Chromium browser tests | 63 |
+| Chromium browser tests | 66 |
 
 - An agent wrote and reviewed each assessment. No human expert reviewed one.
 - One wrong answer costs a part of 20 points. 100 - 20 = 80 is below the limit of 90. So the rule is
@@ -132,7 +132,7 @@ answers or build a consistent false record. The course makes no claim against th
 
 ## Browser tests
 
-The Chromium browser suite has 63 tests: 28 smoke tests in `tests/e2e/smoke.spec.ts`, 2 tests in
+The Chromium browser suite has 66 tests: 31 smoke tests in `tests/e2e/smoke.spec.ts`, 2 tests in
 `tests/e2e/completion.spec.ts`, 25 tests in `tests/e2e/responsive.spec.ts`, 3 tests in
 `tests/e2e/workbench.spec.ts`, 2 tests in `tests/e2e/a11y.spec.ts` and 3 tests in
 `tests/e2e/text-fit.spec.ts`. `docs/TEST-PLAN.md` describes them. `docs/CROSS-BROWSER.md` records the

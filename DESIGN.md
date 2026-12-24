@@ -26,6 +26,7 @@ Light theme (`:root[data-theme='light']`)
 | `--accent-contrast` | `#ffffff` | text on blue |
 | `--header-bg` | `#3178c6` | top bar |
 | `--ok` / `--warn` / `--danger` | `#1f6b3d` / `#8a4b00` / `#c63131` | status |
+| `--money` | `#946200` | an amount of money in a figure or a chart |
 | `--code-bg` / `--code-border` | `#f7f7f7` / `#d8d8d8` | code block |
 | `--button-bg` / `--button-bg-hover` | `#3178c6` / `#235a97` | primary button in both themes |
 
@@ -40,6 +41,7 @@ Dark theme (`:root[data-theme='dark']`)
 | `--text` | `#f0f0f0` |
 | `--muted` | `#b8b8b8` |
 | `--accent` | `#719af4` |
+| `--money` | `#e3b341` |
 | `--header-bg` | `#235a97` |
 | `--code-bg` | `#262626` |
 
@@ -48,27 +50,40 @@ Type
 - Body: `'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif`.
 - Code: `'Cascadia Mono', 'Cascadia Code', Consolas, Menlo, Monaco, monospace`.
 - h1: `clamp(2rem, 3.4vw, 3rem)`, weight 300. h2: `1.6rem`, weight 400. h3: `1.15rem`, weight 600.
-- Body 1rem / 1.65. Measure `60ch` (`--measure`): fewer than 80 characters for each line,
+- Body 1rem / 1.65. Measure `60ch` (`--measure`): most lines have fewer than 80 characters,
   because `ch` is the width of a digit and most letters are narrower.
+
+- Below a heading there are four sizes: `--fs-xs` 0.75rem (labels), `--fs-sm` 0.875rem (notes,
+  metadata, code), `--fs-md` 0.95rem (controls, tables) and `--fs-lg` 1.1rem (lead, row titles).
+  Nothing on a page is smaller than `--fs-xs`, except an index in a formula.
 
 Space and shape
 
 - Rhythm: multiples of 0.25rem; section breaks use a 1px rule, not a box. Inside a lesson the
   gap between blocks is 1.75rem, and every section heading carries the same rule above it.
 - Radius `2px` (`--radius`). No shadow anywhere.
-- Container `75rem`; page padding `1.5rem`, `1rem` below 720px.
+- Container `60rem`, and `112rem` for a page with a lesson; page padding `1.5rem`, `1rem` below 720px.
 
 ## Layout
 
-- One blue header, 3.5rem tall, holds the mark, the wordmark, five nav links, the language
-  switch and the theme switch. Below 1000px the links move into a drawer that exists only
+- One blue header, 3.5rem tall, holds the mark, the wordmark, seven nav links, the language
+  switch and the theme switch. The theme switch shows the theme on the screen; the third choice,
+  "System", is in Settings. Below 1000px the links move into a drawer that exists only
   while open.
 - The chapter page is a two-column docs page: a 15rem lesson rail (the only lesson index) and
   a text column. The rail becomes a horizontal strip below 1000px.
+- Below 1000px one sticky line under the header names the section at the reading line and opens the
+  section list. Wide pages mark the same section in the rail.
+- On a touch screen each control is 2.75rem tall.
 - The curriculum starts with one line of links to its phases. Only the next module has a filled
   button; the others are ghost buttons.
-- The assessment page shows the questions first. The rubric, the assignment record and the course
-  checklist come after them.
+- The assessment page shows the questions first. The self-check criteria appear only with a result,
+  because they say what a good answer contains.
+- A submit has two steps. A blank field stops it: a danger-edge box lists each blank field as a
+  link. A complete form gets one question that names the attempt.
+- The sources page shows one closed row for each document. The first document is open. A link to a
+  record opens its document.
+- At 600px and below, each glossary row is one block. No table column can leave the screen.
 - Every other page is one column with a `page-head` rule under the title.
 - A footer line closes every page: application, curriculum and target TypeScript versions, in
   0.875rem muted mono. It is one line, never a panel.
@@ -86,16 +101,60 @@ Space and shape
   same rhythm as the worked example.
 - Code block: `--code-bg`, 1px `--code-border`, mono at 0.85rem, horizontal scroll inside
   the block.
-- Worked example: one row per command, a 1px rule between rows. The step number is a mono
-  numeral in its own 2.25rem gutter, set at 1.05rem and muted; the command follows at 0.95rem in
-  mono, with a small `Copy` control at the column's right edge. The explanation sits in a 21rem
-  annotation column at 0.9rem. The section heading carries the step count on its right, the way
-  the lesson header carries its toggle. The two columns stack below 900px. This is the page's
-  teaching engine, so it keeps the hairline rhythm and never becomes a card.
-- Lesson rail: it lists only written lessons. The lesson at the reading line carries
+- Worked example: one row per step, a 1px rule between rows. The first line has the muted step
+  number, the caption and a small `Copy` control, so the code has the full width. A command has its
+  explanation in a 21rem column at its right. A file has its explanation above the code. The two
+  columns stack below 900px. It keeps the hairline rhythm and never becomes a card.
+- Lesson rail: it lists only written lessons. The open lesson also lists its parts on a wide page. The lesson at the reading line carries
   `aria-current` and the 3px accent edge, in both layouts. One muted block at the foot states the
   progress and the planned lessons ("1 of 2 lessons complete" then "4 more lessons planned"),
   never two separate notes at different sizes.
+- Lesson figure: `DiagramFigure` draws a diagram document as plain SVG. Objects are white boxes with
+  a 1px edge and a 2px radius. Path 1 is a solid blue line and path 2 is a dashed
+  text-colour line, and a legend names both, so colour is never the only signal. With two equations,
+  a path in the legend selects its equation. A square that fails has no equation: it shows the two
+  values with `≠` in `--danger`. A muted line gives the unit of the numbers. The caption and one question are at the right, and below the
+  figure on a narrow page. A figure turns its columns into rows when it does not fit, and
+  then breaks its labels at 12px. It never becomes smaller than that.
+  When the column has room, a figure grows up to 1.5 times, but not above 420px high.
+- Pension chart: `PensionChart` draws a line of service, a step function or the pay of some months,
+  at the measured width, so its text never scales. A slider has the same axis as the drawing, and
+  its thumb stays below the point that it moves. The rule has the text colour, blue is the value that
+  the learner moves, and `--money` fills an amount. One line below gives the result.
+  A period with no salary has no box and says "no rate"; it never shows 0%.
+  A schedule shows tasks on one line of time. Its limit is not a time, so it has buttons and no
+  slider, and the blue line is the end of the last task.
+  Use one only when it shows a relation of the lesson: a limit in time, a step function, or a part of
+  a whole. A lesson has at most three figures and charts.
+- The two legend rows of a figure are buttons, and one muted line says so. Select a path, and the line
+  of the other path becomes faint and a dot moves along the arrows. The value of each box appears when
+  the dot arrives.
+- Composition lab: the same boxes, path styles and moving dot as a figure. `Next` and `Play` start the dot.
+  The order is input, prediction, `Next` as the main button, then the other controls. Each path has
+  its own line from the start: thin before its step and thick after it. The code uses the same
+  tokens as a code block.
+- Definition and law: one hairline row with the kind, the name, the formula on its own line and one
+  plain sentence. It is a `dl`, never a card.
+- Course path: the dashboard and a passed module show the eight phases as eight arrows, with a
+  square between two arrows. Each arrow has its head at the next square and its label below its centre. The sentence below gives the composite, such as `B ∘ A`, and what you
+  can do now. A gap stops the composite. It has no reward symbol.
+- Page name: the browser tab shows the heading of the page and then the course name. An address that
+  names nothing gets a heading that says what is missing, not a code.
+- Lesson recap: a completed lesson ends with "You can now", its objectives, and the lessons of the
+  module as arrows. When the learner marks the lesson, its arrow grows one time to the next square.
+- Formula: `.inline-math`, a serif face with real superscripts. Code stays in mono. A learner can
+  see which one is a law and which one is a program.
+  A formula of 20 characters or fewer never breaks across two lines.
+- Number: up to six digits have no separator, as in the code and in an answer. From a million, a
+  space separates each group of three digits.
+- Prerequisite: its id, its title and a link to its page. An id alone is not sufficient.
+- Home: the course name, the subtitle and the next lesson. Before the first lesson, one commuting
+  square shows the method of the course.
+- Rule: the quoted business rule has a full 1px hairline and `--bg-subtle`.
+- What each check shows: one hairline row for the compiler, one for the tests, one for the
+  proof, one for a limit. The lesson data gives the kind.
+- File caption: the file name and its part ("Test", "Simple solution") above each worked file, with "Save as". A line
+  of code never wraps in the worked example; the block scrolls.
 - Practice: each answer is a `<details>` whose summary is a disclosure, marked with the same
   CSS triangle as the lesson toggle. It is never a bare link.
 - Note: one muted line above the example rows, never a box.
@@ -112,7 +171,12 @@ Space and shape
 
 ## Motion
 
-None by default. Reduced motion is respected. No entrance animation.
+Only the learner starts motion. In a figure or a lab, a value can move along a path after the
+learner selects a control, and the motion shows one relation, such as a composition. One arrow takes
+600ms, and the dot waits 250ms at a box. Nothing moves when a page opens or scrolls: no entrance
+animation, no loop and no reward effect. The arrow of a lesson grows because the learner completed
+it, and it shows one relation: the lesson composes with the path. With reduced motion, the figure shows each step as a static
+state, and the learner can reach the same result.
 
 ## Voice
 
@@ -125,6 +189,8 @@ None by default. Reduced motion is respected. No entrance animation.
 ## Rules
 
 - Blue is a field, not a sprinkle: the top bar is the only fully blue surface.
+- In a figure or a chart, blue is path 1 or the value that the learner moves. `--money` is an amount
+  of money and nothing else. A unit or a legend always names it in words.
 - No kicker or eyebrow above a heading. Metadata sits after the heading, never above it.
 - No cards for page structure. Rules, lists and tables carry the hierarchy.
 - No coloured left border above 1px except the active lesson in the rail, which is the

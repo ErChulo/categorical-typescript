@@ -175,7 +175,37 @@
           "en": "With three levels, the sum is too small, and there is no error. A second loop repairs three levels but not four.",
           "es": "Con tres niveles, la suma es demasiado pequeña, y no hay ningún error. Un segundo bucle repara tres niveles, pero no cuatro."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "Company A pays 200 and owns B. B pays 300 and owns C. C pays 400. What does the simple solution give for A?",
+          "es": "La empresa A paga 200 y tiene la empresa B. B paga 300 y tiene la empresa C. C paga 400. ¿Qué da la solución simple para A?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "500",
+              "es": "500"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "It adds A and B. It does not open B, so it loses the 400 of C and shows no error.",
+              "es": "Suma A y B. No abre B, así que pierde los 400 de C y no muestra ningún error."
+            }
+          },
+          {
+            "text": {
+              "en": "900",
+              "es": "900"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is the correct sum of the group. The simple solution adds only two levels.",
+              "es": "Esta es la suma correcta del grupo. La solución simple suma solo dos niveles."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -195,7 +225,139 @@
           "en": "Utility types make a type from another type. `Pick<Company, 'name' | 'amount'>` has two fields. `Partial<…>` makes them optional. So `CompanyChange` is the type of a correction. If the type of `name` or `amount` changes in `Company`, it changes here too. A new field does not enter automatically. `Omit<Company, 'parts'>` has all the fields except `parts`.",
           "es": "Los tipos de utilidad crean un tipo a partir de otro. `Pick<Company, 'name' | 'amount'>` tiene dos campos. `Partial<…>` los hace opcionales. Así, `CompanyChange` es el tipo de una corrección. Si el tipo de `name` o de `amount` cambia en `Company`, cambia también aquí. Un campo nuevo no entra automáticamente. `Omit<Company, 'parts'>` tiene todos los campos menos `parts`."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each box has the contribution of one company. Each arrow takes the sum of a part up to its owner. B gives 300 + 400 = 700, and A gives 200 + 700 + 500 = 1400.",
+          "es": "Cada caja tiene la aportación de una empresa. Cada flecha sube la suma de una parte a su propietaria. B da 300 + 400 = 700, y A da 200 + 700 + 500 = 1400."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "company-tree",
+          "title": "The sum goes up the tree",
+          "objects": [
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            },
+            {
+              "id": "d",
+              "label": "D"
+            },
+            {
+              "id": "c",
+              "label": "C"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "g",
+              "label": "700",
+              "from": "b",
+              "to": "a"
+            },
+            {
+              "id": "h",
+              "label": "500",
+              "from": "d",
+              "to": "a"
+            },
+            {
+              "id": "f",
+              "label": "400",
+              "from": "c",
+              "to": "b"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "200",
+          "b": "300",
+          "d": "500",
+          "c": "400"
+        },
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
+        },
+        "money": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "check": {
+          "question": {
+            "en": "C changes its contribution from 400 to 450. Which results change?",
+            "es": "C cambia su aportación de 400 a 450. ¿Qué resultados cambian?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Only the result of C",
+                "es": "Solo el resultado de C"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Follow the arrows up from C. B uses the result of C, and A uses the result of B.",
+                "es": "Sigue las flechas hacia arriba desde C. B usa el resultado de C, y A usa el resultado de B."
+              }
+            },
+            {
+              "text": {
+                "en": "The results of C, B and A",
+                "es": "Los resultados de C, B y A"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "A change goes up one path of the tree. The result of D stays the same.",
+                "es": "Un cambio sube por un camino del árbol. El resultado de D queda igual."
+              }
+            },
+            {
+              "text": {
+                "en": "All four results",
+                "es": "Los cuatro resultados"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "D is not on the path from C to A, so its result stays 500.",
+                "es": "D no está en el camino de C a A, así que su resultado sigue en 500."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -215,6 +377,11 @@
           "en": "The proof is an induction on the tree. For a company with no parts, the result is its own amount. Now assume that the result is correct for each part. The function adds the amount of the company and these results, so it is correct for the company. This covers each finite tree.",
           "es": "La demostración es una inducción sobre el árbol. En una empresa sin partes, el resultado es su propio importe. Ahora supón que el resultado es correcto en cada parte. La función suma el importe de la empresa y estos resultados, así que es correcto en la empresa. Esto cubre cada árbol finito."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -238,8 +405,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/group-simple.ts. The type permits each number of levels, but the function reads two.",
-          "es": "Guarda esto como src/group-simple.ts. El tipo permite cualquier número de niveles, pero la función lee dos."
+          "en": "The type permits each number of levels, but the function reads two.",
+          "es": "El tipo permite cualquier número de niveles, pero la función lee dos."
         }
       },
       {
@@ -247,8 +414,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/group.ts. One fold gives the sum and the number of levels.",
-          "es": "Guarda esto como src/group.ts. Un plegado da la suma y el número de niveles."
+          "en": "One fold gives the sum and the number of levels.",
+          "es": "Un plegado da la suma y el número de niveles."
         }
       },
       {
@@ -256,8 +423,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/group-checks.ts. The three marked lines are expected errors.",
-          "es": "Guarda esto como src/group-checks.ts. Las tres líneas marcadas son errores esperados."
+          "en": "The three marked lines are expected errors.",
+          "es": "Las tres líneas marcadas son errores esperados."
         }
       },
       {
@@ -265,8 +432,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/group.test.js. The company C is in the group two times, so the sum has its amount two times.",
-          "es": "Guarda esto como test/group.test.js. La empresa C está dos veces en el grupo, así que la suma tiene su importe dos veces."
+          "en": "The company C is in the group two times, so the sum has its amount two times.",
+          "es": "La empresa C está dos veces en el grupo, así que la suma tiene su importe dos veces."
         }
       },
       {

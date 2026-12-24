@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { fold } from '../fold.ts';
 import { useI18n } from '../i18n/index.tsx';
 import {
   SOURCE_GROUPS,
@@ -19,12 +20,20 @@ import {
 export function SourcesPage() {
   const { t } = useI18n();
   const location = useLocation();
+  const [query, setQuery] = useState('');
+  const [marked, setMarked] = useState('');
 
   // A lesson links to one record. React Router changes the hash without a reload, so scroll here.
   useEffect(() => {
     const id = decodeURIComponent(location.hash.replace(/^#/, ''));
     if (id === '') return;
-    document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    setQuery('');
+    setMarked(id);
+    const record = document.getElementById(id);
+    const group = record?.closest('details');
+    if (group != null) group.open = true;
+    record?.scrollIntoView({ block: 'start' });
+    record?.focus({ preventScroll: true });
   }, [location.hash]);
 
   if (SOURCE_META === null) {
@@ -46,6 +55,15 @@ export function SourcesPage() {
       </div>
     );
   }
+
+  // Each word of the filter must be in the document or in one of its records.
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  const groups = SOURCE_GROUPS.filter((group) => {
+    const text = fold(
+      [group.title, group.publisher, ...group.sources.flatMap((s) => [s.id, s.section])].join(' '),
+    );
+    return words.every((word) => text.includes(word));
+  });
 
   return (
     <div className="stack">
@@ -71,23 +89,50 @@ export function SourcesPage() {
 
       <p className="small muted">{t('sources.offlineNote')}</p>
 
-      {SOURCE_GROUPS.map((group) => (
-        <section className="source-document" key={`${group.title}-${group.version}`}>
+      <div className="source-filter">
+        <label htmlFor="source-filter">{t('sources.filter')}</label>
+        <input
+          id="source-filter"
+          className="input"
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+        <p className="small muted" role="status">
+          {t('sources.filterCount', { count: groups.length, total: SOURCE_GROUPS.length })}
+        </p>
+      </div>
+
+      <div>
+      {groups.map((group) => (
+        <details
+          className="source-document"
+          key={`${group.title}-${group.version}`}
+          open={group === SOURCE_GROUPS[0] || groups.length <= 3}
+        >
+          <summary>
           <h2>
             {group.title} <span className="mono muted">{group.version}</span>
           </h2>
-          <p className="small muted">
+          <span className="source-count small muted">
             {group.publisher} ·{' '}
             {group.sources.length === 1
               ? t('sources.sectionCountOne')
               : t('sources.sectionCount', { count: group.sources.length })}
-          </p>
+          </span>
+          </summary>
 
           <ul className="source-list">
             {group.sources.map((source) => {
               const license = getLicense(source.license);
               return (
-                <li className="source-card" id={`source-${source.id}`} key={source.id}>
+                <li
+                  className="source-card"
+                  id={`source-${source.id}`}
+                  key={source.id}
+                  tabIndex={-1}
+                  aria-current={marked === `source-${source.id}` ? 'true' : undefined}
+                >
                   <div className="source-head">
                     <span className="mono">{source.id}</span>
                     <span className="tag">
@@ -146,11 +191,13 @@ export function SourcesPage() {
               );
             })}
           </ul>
-        </section>
+        </details>
       ))}
 
-      <section className="source-document">
-        <h2>{t('sources.licenseTitle')}</h2>
+      <details className="source-document">
+        <summary>
+          <h2>{t('sources.licenseTitle')}</h2>
+        </summary>
         <ul className="source-list">
           {SOURCE_LICENSES.map((license) => (
             <li className="source-card" key={license.id}>
@@ -170,7 +217,8 @@ export function SourcesPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </details>
+      </div>
 
       <p className="small muted">{t('sources.fiction')}</p>
     </div>

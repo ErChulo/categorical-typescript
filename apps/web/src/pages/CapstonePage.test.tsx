@@ -290,7 +290,7 @@ function factInputs(): HTMLInputElement[] {
 
 function partEvidenceInputs(): HTMLTextAreaElement[] {
   return Array.from(
-    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": Your answer"]'),
+    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": Your explanation (not graded)"]'),
   );
 }
 
@@ -331,17 +331,29 @@ function writePartEvidence(): void {
   }
 }
 
+/** Send the attempt: the submit asks once, and the second button uses the attempt. */
+async function sendAttempt(label: string): Promise<void> {
+  await act(async () => {
+    button(label).click();
+  });
+  const confirm = Array.from(container.querySelectorAll('button')).find((item) =>
+    item.textContent?.trim().startsWith('Yes, use attempt'),
+  );
+  if (confirm === undefined) throw new Error('missing the attempt question');
+  await act(async () => {
+    confirm.click();
+    confirm.click();
+  });
+}
+
 /** No numeric part score, running total or per-criterion credit is rendered before storage. */
 function expectNoPreSubmitCredit(form: Element | null | undefined): void {
   const text = form?.textContent ?? '';
   expect(text).not.toMatch(/This part scores|Esta parte suma/);
   expect(text).not.toMatch(/\b\d+\s*(?:of|de|\/)\s*(?:20|100)\b/i);
   expect(text).not.toMatch(/Score:\s*\d+|Puntuación:\s*\d+/i);
-  const criteria = Array.from(form?.querySelectorAll('.rubric-check') ?? []);
-  expect(criteria.length).toBeGreaterThan(0);
-  for (const criterion of criteria) {
-    expect(criterion.textContent ?? '').not.toMatch(/\b(?:points?|puntos?|credit|crédito)\b/i);
-  }
+  // The criteria say what a good answer contains, so they wait for the attempt.
+  expect(form?.querySelectorAll('.rubric-check') ?? []).toHaveLength(0);
 }
 
 async function renderCapstonePage(
@@ -605,17 +617,15 @@ describe('capstone attempt screen path', () => {
     setTextValue(notesInput(), 'First attempt notes.');
     const form = container.querySelector('ol.assessment-parts')?.parentElement;
     expectNoPreSubmitCredit(form);
-    await act(async () => {
-      button('Submit capstone attempt').click();
-    });
+    await sendAttempt('Submit capstone attempt');
 
     const stored = latest!.record.capstones['C01'];
     expect(stored?.passedAt ?? null).toBeNull();
     expect(stored?.attempts).toHaveLength(1);
     expect(stored?.attempts[0]).toMatchObject({ score: 0, passed: false });
     expect(container.textContent).toContain('Attempt 2 of 3');
-    expect(container.textContent).toContain('Variant 1: 0 of 100');
-    expect(container.textContent).toContain('Critical error');
+    expect(container.textContent).toContain('Attempt 1: 0 of 5 correct');
+    expect(container.textContent).toContain('Not passed: 0 of 5 answers are correct.');
   });
 
   it('keeps a passing attempt out when notes are blank, then records the attempt and pass once notes exist', async () => {
@@ -630,15 +640,13 @@ describe('capstone attempt screen path', () => {
       button('Submit capstone attempt').click();
     });
     const alert = container.querySelector('[role="alert"]');
-    expect(alert?.textContent).toContain('The attempt was not recorded.');
-    expect(alert?.textContent).toContain('Capstone C01 has no evidence.');
+    expect(alert?.textContent).toContain('Nothing was sent, and no attempt was used.');
+    expect(alert?.querySelector('a')?.textContent).toBe('Evidence and notes');
     expect(latest!.record.capstones['C01']).toBeUndefined();
     expect(findButton('Submit capstone attempt')).toBeDefined();
 
     setTextValue(notesInput(), 'Local tests pass; the evidence file is in the notes.');
-    await act(async () => {
-      button('Submit capstone attempt').click();
-    });
+    await sendAttempt('Submit capstone attempt');
 
     const stored = latest!.record.capstones['C01'];
     expect(stored?.passedAt).not.toBeNull();
@@ -657,9 +665,7 @@ describe('capstone attempt screen path', () => {
     answerAll(false);
     writePartEvidence();
     setTextValue(notesInput(), 'First attempt notes.');
-    await act(async () => {
-      button('Submit capstone attempt').click();
-    });
+    await sendAttempt('Submit capstone attempt');
     expect(latest!.record.capstones['C01']?.attempts).toHaveLength(1);
     expect(container.textContent).toContain('Attempt 2 of 3');
 
@@ -667,9 +673,7 @@ describe('capstone attempt screen path', () => {
     answerAll(true);
     writePartEvidence();
     setTextValue(notesInput(), 'Second attempt notes with local tests.');
-    await act(async () => {
-      button('Submit capstone attempt').click();
-    });
+    await sendAttempt('Submit capstone attempt');
     const stored = latest!.record.capstones['C01'];
     expect(
       stored?.attempts.map((attempt) => [attempt.variant, attempt.status]),
@@ -689,12 +693,7 @@ describe('capstone attempt screen path', () => {
     answerAll(false);
     writePartEvidence();
     setTextValue(notesInput(), 'Attempt notes.');
-    await act(async () => {
-      button('Submit capstone attempt').click();
-    });
-    await act(async () => {
-      button('Submit capstone attempt').click();
-    });
+    await sendAttempt('Submit capstone attempt');
     const stored = latest!.record.capstones['C01'];
     expect(stored?.attempts).toHaveLength(1);
     expect(stored?.attempts[0]?.variant).toBe(1);
@@ -710,17 +709,17 @@ describe('capstone attempt screen path', () => {
     expect(findButton('Submit capstone attempt')).toBeUndefined();
     expect(container.querySelectorAll('.fact-check-input')).toHaveLength(0);
     expect(container.querySelectorAll('.attempt-list li')).toHaveLength(3);
-    expect(container.textContent).toContain('0/100');
+    expect(container.textContent).toContain('0/5');
   });
 
   it('shows the reviewed form rule and evidence warning in Spanish', async () => {
     await renderCapstonePage({ lang: 'es' });
     expect(container.textContent).toContain('Evaluación del proyecto final');
     expect(container.textContent).toContain(
-      'Cada parte también necesita evidencia escrita que no esté vacía.',
+      'Cada parte también necesita tu explicación; el curso no califica ese texto.',
     );
     expect(container.textContent).toContain(
-      'Para aprobar, escribe evidencia en las cinco partes y en las notas de aquí.',
+      'Estas notas van con tu intento.',
     );
     expect(button('Enviar intento del proyecto final')).toBeDefined();
     answerAll(true);

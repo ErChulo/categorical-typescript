@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useI18n, type Lang } from '../i18n/index.tsx';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
+import { useShownTheme } from '../state/theme.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { VERSION } from '../version.ts';
 
@@ -9,15 +10,16 @@ const NAV = [
   { path: 'dashboard', key: 'nav.dashboard' },
   { path: 'curriculum', key: 'nav.curriculum' },
   { path: 'workbench', key: 'nav.workbench' },
-  { path: 'excel', key: 'nav.excel' },
   { path: 'glossary', key: 'nav.glossary' },
   { path: 'sources', key: 'nav.sources' },
+  { path: 'excel', key: 'nav.excel' },
   { path: 'settings', key: 'nav.settings' },
 ] as const;
 
 export function Layout({ children }: { children: ReactNode }) {
   const { t, lang } = useI18n();
   const { record, setTheme, warning } = useProgress();
+  const theme = useShownTheme(record.theme);
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -25,13 +27,20 @@ export function Layout({ children }: { children: ReactNode }) {
   const topbar = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = record.theme;
+    document.documentElement.dataset.theme = theme;
     document.documentElement.lang = lang;
-  }, [record.theme, lang]);
+  }, [theme, lang]);
 
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
+
+  // The browser tab and a screen reader name the page by its heading. Home has the course name.
+  useEffect(() => {
+    const course = t('app.title');
+    const heading = document.querySelector('#main h1')?.textContent?.trim() ?? course;
+    document.title = heading === course ? course : `${heading} — ${course}`;
+  });
 
   // The header can grow: pinned offsets follow its real height.
   useEffect(() => {
@@ -61,6 +70,11 @@ export function Layout({ children }: { children: ReactNode }) {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
+
+  /** These pages open from the curriculum, so its link stays marked. */
+  const inCurriculum = /^\/(en|es)\/(chapter|assessment|capstone)\//.test(location.pathname);
+  const isCurrent = (path: string, isActive: boolean): boolean =>
+    isActive || (path === 'curriculum' && inCurriculum);
 
   const switchLanguage = (next: Lang): void => {
     if (next === lang) return;
@@ -100,7 +114,7 @@ export function Layout({ children }: { children: ReactNode }) {
               key={item.path}
               to={`/${lang}/${item.path}`}
               className={({ isActive }) =>
-                isActive ? 'topbar-link topbar-link-active' : 'topbar-link'
+                isCurrent(item.path, isActive) ? 'topbar-link topbar-link-active' : 'topbar-link'
               }
             >
               {t(item.key)}
@@ -115,7 +129,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               type="button"
               className="segment"
-              aria-pressed={record.theme === 'dark'}
+              aria-pressed={theme === 'dark'}
               onClick={() => setTheme('dark')}
             >
               {t('nav.theme.dark')}
@@ -123,7 +137,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <button
               type="button"
               className="segment"
-              aria-pressed={record.theme === 'light'}
+              aria-pressed={theme === 'light'}
               onClick={() => setTheme('light')}
             >
               {t('nav.theme.light')}
@@ -149,7 +163,7 @@ export function Layout({ children }: { children: ReactNode }) {
                     <NavLink
                       to={`/${lang}/${item.path}`}
                       className={({ isActive }) =>
-                        isActive ? 'drawer-link drawer-link-active' : 'drawer-link'
+                        isCurrent(item.path, isActive) ? 'drawer-link drawer-link-active' : 'drawer-link'
                       }
                     >
                       {t(item.key)}

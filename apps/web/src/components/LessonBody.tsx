@@ -1,12 +1,16 @@
-import { Link } from 'react-router-dom';
-import { resolveSourceRefs, type LessonContent } from '@ct/course-core';
-import { SOURCE_SOURCES } from '../content/sources.ts';
+import { useMemo } from 'react';
+import type { LessonContent } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { ExerciseEditor } from '../highlight/ExerciseEditor.tsx';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { CompositionLab } from './CompositionLab.tsx';
 import { WorkedExample } from './WorkedExample.tsx';
-import { InlineText } from './InlineText.tsx';
+import { LessonTable, Statements } from './Statements.tsx';
+import { DiagramFigure, FigureCheck } from './DiagramFigure.tsx';
+import { PensionChart } from './PensionChart.tsx';
+import { InlineText, LessonLinks } from './InlineText.tsx';
+import { lessonLinks } from '../content/lessonLinks.ts';
+import { anchorOf, isRule } from './lessonForms.ts';
 
 /**
  * One lesson body, shared by the chapter and the preview. The caller owns the frame:
@@ -21,13 +25,14 @@ export function LessonBody({
   sectionLevel?: 2 | 3;
 }) {
   const { t, lang, pick } = useI18n();
+  const links = useMemo(() => lessonLinks(content, lang), [content, lang]);
   const SectionHeading = sectionLevel === 2 ? 'h2' : 'h3';
   const stepCount = content.example.steps.length;
   // The terminal note is true only for shell commands; code examples do not run in a terminal.
   const runsInTerminal = content.example.steps.every((step) => step.language === 'bash');
 
   return (
-    <>
+    <LessonLinks.Provider value={links}>
       <section className="lesson-section">
         <SectionHeading>{t('chapter.objectives')}</SectionHeading>
         <ul>
@@ -41,21 +46,50 @@ export function LessonBody({
 
       {content.sections.map((section, sectionIndex) => (
         <section className="lesson-section" key={sectionIndex}>
-          <SectionHeading>
-            <InlineText text={pick(section.heading)} />
+          <SectionHeading id={anchorOf(content.id, sectionIndex + 1)} tabIndex={-1}>
+            <InlineText text={pick(section.heading)} plain />
           </SectionHeading>
-          {section.paragraphs.map((paragraph, index) => (
-            <p key={index}>
-              <InlineText text={pick(paragraph)} />
-            </p>
-          ))}
+          {section.paragraphs.map((paragraph, index) => {
+            const kind = section.evidence?.[index];
+            if (kind !== undefined) {
+              return (
+                <div className="evidence" key={index}>
+                  <strong>{t(`evidence.${kind}` as const)}</strong>
+                  <p>
+                    <InlineText text={pick(paragraph)} />
+                  </p>
+                </div>
+              );
+            }
+            return (
+              <p key={index} className={isRule(paragraph) ? 'rule-text' : undefined}>
+                <InlineText text={pick(paragraph)} />
+              </p>
+            );
+          })}
+          {section.statements !== undefined && <Statements items={section.statements} />}
+          {section.table !== undefined && <LessonTable table={section.table} />}
+          {section.figure !== undefined && <DiagramFigure figure={section.figure} />}
+          {section.chart !== undefined && <PensionChart chart={section.chart} />}
+          {section.predict !== undefined && <FigureCheck check={section.predict} />}
         </section>
       ))}
 
-      {content.visual !== undefined && <CompositionLab visual={content.visual} />}
+      {content.visual !== undefined && (
+        <CompositionLab visual={content.visual} headingId={anchorOf(content.id, 'composition')} />
+      )}
 
       <WorkedExample
         heading={t('chapter.example')}
+        headingId={anchorOf(content.id, 'example')}
+        level={SectionHeading}
+        captions={{
+          command: runsInTerminal ? null : t('example.terminal'),
+          saveAs: t('example.saveAs'),
+          test: t('example.test'),
+          simple: t('example.simple'),
+          error: t('example.error'),
+        }}
         intro={pick(content.example.intro)}
         note={
           runsInTerminal
@@ -77,7 +111,9 @@ export function LessonBody({
       />
 
       <section className="lesson-section">
-        <SectionHeading>{t('chapter.practice')}</SectionHeading>
+        <SectionHeading id={anchorOf(content.id, 'practice')} tabIndex={-1}>
+          {t('chapter.practice')}
+        </SectionHeading>
         <ol className="practice">
           {content.practice.map((item, index) => (
             <li key={index}>
@@ -106,46 +142,13 @@ export function LessonBody({
         </ol>
       </section>
 
-      {content.exercise !== undefined && <ExerciseEditor exercise={content.exercise} />}
-
-      {content.provenance.sourceRefs.length > 0 && (
-        <section className="lesson-section lesson-sources">
-          <SectionHeading>{t('chapter.sources')}</SectionHeading>
-          <p className="small muted">{t('chapter.sourcesNote')}</p>
-          <ul className="source-ref-list">
-            {resolveSourceRefs(content.provenance.sourceRefs, SOURCE_SOURCES).map(
-              ({ sourceId, locator, supportedClaim, source }) => (
-                <li key={`${sourceId}|${locator}`}>
-                  <p>{supportedClaim}</p>
-                  {source === null ? (
-                    <p className="warn-text small">
-                      {t('chapter.sourceMissing', { id: sourceId })}
-                    </p>
-                  ) : (
-                    <>
-                      <p className="small muted">
-                        {source.publisher} · {source.title} · {source.section} ({source.version})
-                      </p>
-                      <p className="small">
-                        <Link to={`/${lang}/sources#source-${source.id}`}>
-                          {t('chapter.sourcePanel')}
-                        </Link>
-                        {' · '}
-                        <a href={source.url} target="_blank" rel="noreferrer noopener">
-                          {t('sources.officialLink')}
-                        </a>
-                      </p>
-                    </>
-                  )}
-                </li>
-              ),
-            )}
-          </ul>
-          <p className="small muted">
-            {t('chapter.sourcesAdaptation')}: {content.provenance.adaptationDescription}
-          </p>
-        </section>
+      {content.exercise !== undefined && (
+        <ExerciseEditor
+          exercise={content.exercise}
+          headingId={anchorOf(content.id, 'exercise')}
+          level={SectionHeading}
+        />
       )}
-    </>
+    </LessonLinks.Provider>
   );
 }

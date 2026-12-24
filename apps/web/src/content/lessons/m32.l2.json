@@ -170,7 +170,48 @@
           "en": "After a failure, this loop returns an account with a part of the payments. The rule does not permit this. You need a copy of the old account, and it is easy to forget it.",
           "es": "Después de un fallo, este bucle devuelve una cuenta con una parte de los pagos. La regla no lo permite. Necesitas una copia de la cuenta antigua, y es fácil olvidarla."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The account has 1000 cents, and the payments are `[200, 0, 300]`. Which account does the simple loop return?",
+          "es": "La cuenta tiene 1000 céntimos, y los pagos son `[200, 0, 300]`. ¿Qué cuenta devuelve el bucle simple?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "1000",
+              "es": "1000"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is what the rule wants. But the loop already added the first payment.",
+              "es": "Esto es lo que quiere la regla. Pero el bucle ya ha sumado el primer pago."
+            }
+          },
+          {
+            "text": {
+              "en": "1200",
+              "es": "1200"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The loop stops at 0 and keeps the first payment. The rule does not permit this.",
+              "es": "El bucle para en 0 y conserva el primer pago. La regla no lo permite."
+            }
+          },
+          {
+            "text": {
+              "en": "1500",
+              "es": "1500"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The loop stops at the wrong payment, so it does not read 300.",
+              "es": "El bucle para en el pago incorrecto, así que no lee 300."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -190,7 +231,163 @@
           "en": "Our rule needs both. The counter is outside the failure, and the account is inside: `{ read: number, account: Option<number> }`.",
           "es": "Nuestra regla necesita los dos. El contador está fuera del fallo, y la cuenta está dentro: `{ read: number, account: Option<number> }`."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The payments are 200 and then 0. The counter `read` goes on at the wrong payment, because it is outside the failure. The new account is inside, so it is lost.",
+          "es": "Los pagos son 200 y después 0. El contador `read` avanza en el pago incorrecto, porque está fuera del fallo. La cuenta nueva está dentro, así que se pierde."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "two-states",
+          "title": "One stays, one goes",
+          "objects": [
+            {
+              "id": "a",
+              "label": "read"
+            },
+            {
+              "id": "b",
+              "label": "read"
+            },
+            {
+              "id": "c",
+              "label": "read"
+            },
+            {
+              "id": "d",
+              "label": "account"
+            },
+            {
+              "id": "e",
+              "label": "account"
+            },
+            {
+              "id": "f",
+              "label": "account"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "i",
+              "label": "200",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "j",
+              "label": "0",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "k",
+              "label": "200",
+              "from": "d",
+              "to": "e"
+            },
+            {
+              "id": "l",
+              "label": "0",
+              "from": "e",
+              "to": "f"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "f",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "0",
+          "b": "1",
+          "c": "2",
+          "d": "1000",
+          "e": "1200",
+          "f": "none"
+        },
+        "unit": {
+          "en": "Account in cents (fictional).",
+          "es": "Cuenta en céntimos (ficticia)."
+        },
+        "money": [
+          "d",
+          "e"
+        ],
+        "check": {
+          "question": {
+            "en": "What does `settle(500, [300, 100, -5, 400])` give?",
+            "es": "¿Qué da `settle(500, [300, 100, -5, 400])`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "account 900, read 3",
+                "es": "cuenta 900, leídos 3"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the result of the simple loop, with a part of the payments.",
+                "es": "Este es el resultado del bucle simple, con una parte de los pagos."
+              }
+            },
+            {
+              "text": {
+                "en": "account 500, read 4",
+                "es": "cuenta 500, leídos 4"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The rule says stop, so nobody reads the payment of 400.",
+                "es": "La regla dice que pares, así que nadie lee el pago de 400."
+              }
+            },
+            {
+              "text": {
+                "en": "account 500, read 3",
+                "es": "cuenta 500, leídos 3"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The old account comes back, and the counter keeps the wrong payment also.",
+                "es": "Vuelve la cuenta antigua, y el contador incluye también el pago incorrecto."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -210,6 +407,11 @@
           "en": "The proof that the old account is safe reads `applyPayments`: it never writes to the account, and after a failure `account` is `none`. `settle` then gives back the old number. This is true for each list of payments.",
           "es": "La demostración de que la cuenta antigua está segura lee `applyPayments`: nunca escribe en la cuenta, y después de un fallo `account` es `none`. Entonces `settle` devuelve el número antiguo. Es verdad con cualquier lista de pagos."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -233,8 +435,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/settle-simple.ts. After a wrong payment, the account has a part of the payments.",
-          "es": "Guarda esto como src/settle-simple.ts. Después de un pago incorrecto, la cuenta tiene una parte de los pagos."
+          "en": "After a wrong payment, the account has a part of the payments.",
+          "es": "Después de un pago incorrecto, la cuenta tiene una parte de los pagos."
         }
       },
       {
@@ -242,8 +444,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/settle.ts. After a failure, the function reads no more payments.",
-          "es": "Guarda esto como src/settle.ts. Después de un fallo, la función no lee más pagos."
+          "en": "After a failure, the function reads no more payments.",
+          "es": "Después de un fallo, la función no lee más pagos."
         }
       },
       {
@@ -251,8 +453,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/settle-checks.ts. One line is an expected error. `keepOld` goes back to the old state after a failure.",
-          "es": "Guarda esto como src/settle-checks.ts. Una línea es un error esperado. `keepOld` vuelve al estado antiguo después de un fallo."
+          "en": "One line is an expected error. `keepOld` goes back to the old state after a failure.",
+          "es": "Una línea es un error esperado. `keepOld` vuelve al estado antiguo después de un fallo."
         }
       },
       {
@@ -260,8 +462,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/settle.test.js. The second test compares the two solutions after a failure.",
-          "es": "Guarda esto como test/settle.test.js. La segunda prueba compara las dos soluciones después de un fallo."
+          "en": "The second test compares the two solutions after a failure.",
+          "es": "La segunda prueba compara las dos soluciones después de un fallo."
         }
       },
       {
@@ -315,8 +517,8 @@
         "es": "Regla ficticia nueva: «La auditoría necesita también la suma en céntimos de todos los pagos correctos antes del fallo». ¿Dónde pones este número: dentro o fuera del fallo? Da el resultado con `[200, 0, 300]`."
       },
       "answer": {
-        "en": "Outside, next to `read`, because it must stay after a failure: `readonly checked: number`. Add the cents only for a correct payment. For `[200, 0, 300]` the result is `{ read: 2, checked: 200, account: none }`, and the account of the member stays 1 000.",
-        "es": "Fuera, junto a `read`, porque debe quedar después de un fallo: `readonly checked: number`. Suma los céntimos solo en un pago correcto. Con `[200, 0, 300]` el resultado es `{ read: 2, checked: 200, account: none }`, y la cuenta del miembro queda en 1 000."
+        "en": "Outside, next to `read`, because it must stay after a failure: `readonly checked: number`. Add the cents only for a correct payment. For `[200, 0, 300]` the result is `{ read: 2, checked: 200, account: none }`, and the account of the member stays 1000.",
+        "es": "Fuera, junto a `read`, porque debe quedar después de un fallo: `readonly checked: number`. Suma los céntimos solo en un pago correcto. Con `[200, 0, 300]` el resultado es `{ read: 2, checked: 200, account: none }`, y la cuenta del miembro queda en 1000."
       }
     }
   ]

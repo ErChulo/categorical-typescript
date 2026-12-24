@@ -166,7 +166,37 @@
           "en": "With four structures you write the same three laws four times. A person can also select numbers that hide a mistake. For the mean, the numbers 5, 5 and 5 give equal results.",
           "es": "Con cuatro estructuras escribes cuatro veces las mismas tres leyes. Una persona también puede elegir números que ocultan un error. Con la media, los números 5, 5 y 5 dan resultados iguales."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A new way to join passes the test with 1, 2 and 3. What do you know?",
+          "es": "Una forma nueva de unir pasa la prueba con 1, 2 y 3. ¿Qué sabes?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The groups never change the result.",
+              "es": "Los grupos no cambian nunca el resultado."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "One group of three numbers says nothing about the others.",
+              "es": "Un grupo de tres números no dice nada de los otros."
+            }
+          },
+          {
+            "text": {
+              "en": "The groups do not change the result for 1, 2 and 3.",
+              "es": "Los grupos no cambian el resultado con 1, 2 y 3."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "This is all. The test also says nothing about an office with no data.",
+              "es": "Eso es todo. La prueba tampoco dice nada de una oficina sin datos."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -186,7 +216,147 @@
           "en": "For numbers there are too many values, so the same function is only a sample there. For these laws you write a proof with equal steps. Example with the largest number: `max(max(a, b), c)` is the largest of the three numbers. `max(a, max(b, c))` is also the largest of the three. So they are equal.",
           "es": "Con los números hay demasiados valores, así que la misma función es ahí solo una muestra. Para estas leyes escribes una demostración con pasos iguales. Ejemplo con el número mayor: `max(max(a, b), c)` es el mayor de los tres números. `max(a, max(b, c))` es también el mayor de los tres. Por eso son iguales."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Three offices send 2, 4 and 8. Path 1 joins the first two offices first. Path 2 joins the last two first. Each step is `mean`, and the results are different.",
+          "es": "Tres oficinas envían 2, 4 y 8. El camino 1 une primero las dos primeras oficinas. El camino 2 une primero las dos últimas. Cada paso es `mean`, y los resultados son distintos."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "mean-depends-on-groups",
+          "title": "The mean depends on the groups",
+          "objects": [
+            {
+              "id": "a",
+              "label": "a, b, c"
+            },
+            {
+              "id": "b",
+              "label": "ab, c"
+            },
+            {
+              "id": "c",
+              "label": "a, bc"
+            },
+            {
+              "id": "d",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "mean(a, b)",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "mean",
+              "from": "b",
+              "to": "d"
+            },
+            {
+              "id": "h",
+              "label": "mean(b, c)",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "i",
+              "label": "mean",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "2, 4, 8",
+          "b": "3, 8",
+          "c": "2, 6",
+          "d": "?"
+        },
+        "differs": {
+          "left": [
+            "f",
+            "g"
+          ],
+          "right": [
+            "h",
+            "i"
+          ],
+          "leftValue": "5.5",
+          "rightValue": "4"
+        },
+        "check": {
+          "question": {
+            "en": "Which three numbers hide this mistake?",
+            "es": "¿Qué tres números ocultan este error?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1, 1, 9",
+                "es": "1, 1, 9"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Path 1 gives 5, and path 2 gives 3.",
+                "es": "El camino 1 da 5, y el camino 2 da 3."
+              }
+            },
+            {
+              "text": {
+                "en": "1, 9, 1",
+                "es": "1, 9, 1"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The two paths give 3. Path 1 is (a + b + 2c) / 4 and path 2 is (2a + b + c) / 4, so they agree when a = c.",
+                "es": "Los dos caminos dan 3. El camino 1 es (a + b + 2c) / 4 y el camino 2 es (2a + b + c) / 4, así que coinciden cuando a = c."
+              }
+            },
+            {
+              "text": {
+                "en": "1, 5, 9",
+                "es": "1, 5, 9"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Path 1 gives 6, and path 2 gives 4.",
+                "es": "El camino 1 da 6, y el camino 2 da 4."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -206,6 +376,11 @@
           "en": "A limit of the program: for decimal numbers, `(0.1 + 0.2) + 0.3` and `0.1 + (0.2 + 0.3)` are different in the computer. The proof for the sum is about whole numbers, and the program must stay under the largest safe integer. So use cents and not euros.",
           "es": "Un límite del programa: con números decimales, `(0.1 + 0.2) + 0.3` y `0.1 + (0.2 + 0.3)` son distintos en el ordenador. La demostración de la suma habla de números enteros, y el programa debe quedar por debajo del mayor entero seguro. Por eso usa céntimos y no euros."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "limits"
       ]
     }
   ],
@@ -229,8 +404,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/laws-simple.ts. One group of three numbers is one example.",
-          "es": "Guarda esto como src/laws-simple.ts. Un grupo de tres números es un ejemplo."
+          "en": "One group of three numbers is one example.",
+          "es": "Un grupo de tres números es un ejemplo."
         }
       },
       {
@@ -238,8 +413,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/laws.ts. `Object.is` compares two values, and it also finds that `NaN` is equal to `NaN`. The check goes over each group of three.",
-          "es": "Guarda esto como src/laws.ts. `Object.is` compara dos valores, y también encuentra que `NaN` es igual a `NaN`. La comprobación recorre cada grupo de tres."
+          "en": "`Object.is` compares two values, and it also finds that `NaN` is equal to `NaN`. The check goes over each group of three.",
+          "es": "`Object.is` compara dos valores, y también encuentra que `NaN` es igual a `NaN`. La comprobación recorre cada grupo de tres."
         }
       },
       {
@@ -247,8 +422,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/laws-checks.ts. One line is an expected error. The type of `wrongEmpty` is correct, but two laws fail.",
-          "es": "Guarda esto como src/laws-checks.ts. Una línea es un error esperado. El tipo de `wrongEmpty` es correcto, pero fallan dos leyes."
+          "en": "One line is an expected error. The type of `wrongEmpty` is correct, but two laws fail.",
+          "es": "Una línea es un error esperado. El tipo de `wrongEmpty` es correcto, pero fallan dos leyes."
         }
       },
       {
@@ -256,8 +431,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/laws.test.js. The last test shows why the course uses whole cents.",
-          "es": "Guarda esto como test/laws.test.js. La última prueba muestra por qué el curso usa céntimos enteros."
+          "en": "The last test shows why the course uses whole cents.",
+          "es": "La última prueba muestra por qué el curso usa céntimos enteros."
         }
       },
       {

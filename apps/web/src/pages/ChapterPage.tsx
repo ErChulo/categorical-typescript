@@ -1,64 +1,43 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type RefObject } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
-  CAPSTONES,
   COURSE_MODULES,
   PHASE_TITLES,
-  chapterResetScope,
   deriveModuleStatus,
   lessonProgress,
   missingPrerequisites,
-  modulesFor,
-  resolveSourceRefs,
   type LessonContent,
 } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { PrerequisiteLinks } from '../components/PrerequisiteLinks.tsx';
+import { LessonRecap } from '../components/LessonRecap.tsx';
+import { ChapterReset } from '../components/ChapterReset.tsx';
+import { NotFound } from '../components/NotFound.tsx';
+import { InlineText } from '../components/InlineText.tsx';
+import { lessonParts } from '../components/lessonForms.ts';
 import { LessonBody } from '../components/LessonBody.tsx';
+import { LessonSources } from '../components/LessonSources.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 
 export function ChapterPage() {
   const { moduleId } = useParams();
   const location = useLocation();
   const { t, lang, pick } = useI18n();
-  const { record, markLesson, resetChapter } = useProgress();
+  const { record, markLesson, unmarkLesson } = useProgress();
   const [keptOpen, setKeptOpen] = useState<ReadonlySet<string>>(new Set());
   const [toggled, setToggled] = useState<ReadonlyMap<string, boolean>>(new Map());
   const [activeLesson, setActiveLesson] = useState<string | null>(null);
-  const [confirmingReset, setConfirmingReset] = useState(false);
-  const [resetNotice, setResetNotice] = useState<{
-    readonly moduleId: string;
-    readonly text: string;
-    readonly error: boolean;
-  } | null>(null);
-  const resetBusy = useRef(false);
-  const resetTrigger = useRef<HTMLButtonElement>(null);
-  const resetConfirm = useRef<HTMLButtonElement>(null);
-  const resetNoticeRef = useRef<HTMLParagraphElement>(null);
-  const focusReturn = useRef(false);
+  const [activePart, setActivePart] = useState<string | null>(null);
+  const position = useRef<HTMLDetailsElement>(null);
+  const [justMarked, setJustMarked] = useState<{ lessonId: string; done: boolean } | null>(null);
+  const markFocus = useRef<HTMLElement>(null);
 
+  // The button that the learner used leaves the page, so the focus moves to the new state.
   useEffect(() => {
-    if (confirmingReset) {
-      resetConfirm.current?.focus();
-      focusReturn.current = true;
-      return;
-    }
-    if (!focusReturn.current) return;
-    focusReturn.current = false;
-    // A successful reset removes the trigger; the result notice takes focus instead.
-    if (resetTrigger.current !== null) resetTrigger.current.focus();
-    else resetNoticeRef.current?.focus();
-  }, [confirmingReset]);
-
-  useEffect(() => {
-    if (!confirmingReset) return;
-    const onKey = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') setConfirmingReset(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [confirmingReset]);
+    if (justMarked !== null) markFocus.current?.focus();
+  }, [justMarked]);
 
   useEffect(() => {
     const nodes = Array.from(
@@ -75,6 +54,16 @@ export function ChapterPage() {
         if (node.getBoundingClientRect().top <= line) at = node;
       }
       setActiveLesson(at?.dataset.lessonAnchor ?? null);
+      // The section at the reading line. Before the first one, the first one counts.
+      const parts =
+        at?.open === true
+          ? Array.from(at.querySelectorAll(`h3[id^="${at.dataset.lessonAnchor}-"]`))
+          : [];
+      let part = parts[0];
+      for (const heading of parts) {
+        if (heading.getBoundingClientRect().top <= line) part = heading;
+      }
+      setActivePart(part?.id ?? null);
     };
     const schedule = () => {
       if (frame === 0) frame = window.requestAnimationFrame(update);
@@ -113,15 +102,7 @@ export function ChapterPage() {
   const module = COURSE_MODULES.find((item) => item.id === moduleId);
 
   if (module === undefined) {
-    return (
-      <div className="stack">
-        <h1>404</h1>
-        <p>{lang === 'es' ? 'Ese módulo no existe.' : 'That module does not exist.'}</p>
-        <Link className="button" to={`/${lang}/curriculum`}>
-          {t('chapter.back')}
-        </Link>
-      </div>
-    );
+    return <NotFound what="module" />;
   }
 
   const state = deriveModuleStatus(record, module, COURSE_MODULES);
@@ -130,18 +111,8 @@ export function ChapterPage() {
   const done = new Set(record.modules[module.id]?.lessonsCompleted ?? []);
   const moduleAttempts = record.modules[module.id]?.attempts ?? [];
   const passedAssessment = moduleAttempts.some((attempt) => attempt.passed);
-  const resetScope = chapterResetScope(
-    modulesFor(record, COURSE_MODULES),
-    CAPSTONES,
-    module.id,
-  );
-  const resetDependents = [
-    ...resetScope.modules.filter((id) => id !== module.id),
-    ...resetScope.capstones,
-  ];
-  const hasResetProgress =
-    resetScope.modules.some((id) => record.modules[id] !== undefined) ||
-    resetScope.capstones.some((id) => record.capstones[id] !== undefined);
+  const assessmentNext =
+    state !== 'PASSED' && needed.length === 0 && lessons.done >= lessons.required;
   const written = module.lessons.filter((lesson) => lesson.authored);
   const unwritten = module.lessons.length - written.length;
   const contents = written
@@ -158,6 +129,23 @@ export function ChapterPage() {
       : null,
   ].filter((line): line is string => line !== null);
 
+  const partsOf = (content: LessonContent) =>
+    lessonParts(content).map(({ id, heading }) => ({
+      id,
+      text: typeof heading === 'string' ? t(heading) : pick(heading),
+    }));
+  // Before the first scroll event, the first lesson that is open is the position.
+  const shownLesson = contents.find((content) =>
+    activeLesson === null
+      ? (toggled.get(content.id) ?? !done.has(content.id))
+      : content.id === activeLesson && activePart !== null,
+  );
+  const shownParts = shownLesson === undefined ? [] : partsOf(shownLesson);
+  const partIndex = Math.max(
+    0,
+    shownParts.findIndex((part) => part.id === activePart),
+  );
+
   function keepOpen(lessonId: string) {
     setKeptOpen((previous) => new Set(previous).add(lessonId));
   }
@@ -169,23 +157,13 @@ export function ChapterPage() {
     if (target instanceof HTMLDetailsElement) target.open = true;
   }
 
-  function cancelReset(): void {
-    setConfirmingReset(false);
-  }
-
-  function confirmReset(): void {
-    if (resetBusy.current) return;
-    resetBusy.current = true;
-    queueMicrotask(() => {
-      resetBusy.current = false;
-    });
-    const result = resetChapter(module!.id);
-    setConfirmingReset(false);
-    setResetNotice(
-      result.ok
-        ? { moduleId: module!.id, text: t('chapter.resetDone', { module: module!.id }), error: false }
-        : { moduleId: module!.id, text: result.error, error: true },
-    );
+  /** The offline build keeps its route in the URL hash, so a section link must not change it. */
+  function jumpToPart(event: ReactMouseEvent, lessonId: string, anchor: string): void {
+    event.preventDefault();
+    jumpTo(lessonId);
+    const target = document.getElementById(anchor);
+    target?.scrollIntoView({ block: 'start' });
+    target?.focus({ preventScroll: true });
   }
 
   return (
@@ -205,7 +183,11 @@ export function ChapterPage() {
             <span>{pick(PHASE_TITLES[module.phase])}</span>
             <span>
               {t('curriculum.prerequisites')}:{' '}
-              {module.prerequisites.join(', ') || t('curriculum.none')}
+              {module.prerequisites.length === 0 ? (
+                t('curriculum.none')
+              ) : (
+                <PrerequisiteLinks ids={module.prerequisites} />
+              )}
             </span>
           </div>
         </header>
@@ -216,6 +198,8 @@ export function ChapterPage() {
             {written.map((lesson) => {
               const isDone = done.has(lesson.id);
               const isActive = activeLesson === lesson.id;
+              const content = isActive ? contents.find((item) => item.id === lesson.id) : undefined;
+              const parts = content === undefined ? [] : partsOf(content);
               return (
                 <li key={lesson.id}>
                   <a
@@ -230,6 +214,23 @@ export function ChapterPage() {
                       <span>{pick(lesson.title)}</span>
                       {isDone && <span className="tag tag-ok">{t('chapter.completed')}</span>}
                     </a>
+                  {parts.length > 0 && (
+                    <ul className="rail-parts">
+                      {parts.map((part) => (
+                        <li key={part.id}>
+                          <a
+                            href={`#${part.id}`}
+                            aria-current={part.id === activePart ? 'location' : undefined}
+                            onClick={(event) => {
+                              jumpToPart(event, lesson.id, part.id);
+                            }}
+                          >
+                            <InlineText text={part.text} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               );
             })}
@@ -244,6 +245,34 @@ export function ChapterPage() {
         </aside>
 
         <div className="chapter-body">
+          {shownLesson !== undefined && (
+            <details className="lesson-position" ref={position}>
+              <summary>
+                <span className="lesson-position-count">
+                  {t('chapter.position', { index: partIndex + 1, total: shownParts.length })}
+                </span>{' '}
+                <span className="lesson-position-title">
+                  <InlineText text={shownParts[partIndex]?.text ?? ''} />
+                </span>
+              </summary>
+              <ol>
+                {shownParts.map((part) => (
+                  <li key={part.id}>
+                    <a
+                      href={`#${part.id}`}
+                      aria-current={part.id === activePart ? 'location' : undefined}
+                      onClick={(event) => {
+                        if (position.current !== null) position.current.open = false;
+                        jumpToPart(event, shownLesson.id, part.id);
+                      }}
+                    >
+                      <InlineText text={part.text} />
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
           {contents.length > 0 && needed.length > 0 && (
             <p className="banner">{t('chapter.prereqAdvice', { module: needed.join(', ') })}</p>
           )}
@@ -293,17 +322,53 @@ export function ChapterPage() {
                   <div className="lesson-body">
                     <LessonBody content={content} />
 
+                    {isDone && (
+                      <LessonRecap
+                        content={content}
+                        lessons={contents}
+                        done={done}
+                        fresh={justMarked?.lessonId === content.id && justMarked.done}
+                        headingRef={
+                          justMarked?.lessonId === content.id && justMarked.done
+                            ? (markFocus as RefObject<HTMLHeadingElement>)
+                            : undefined
+                        }
+                      />
+                    )}
+
                     <div className="lesson-actions">
                       {isDone ? (
-                        <p className="done-line">✓ {t('chapter.completed')}</p>
+                        <>
+                          <p className="done-line">{t('chapter.completed')}</p>
+                          {record.modules[module.id]?.passedAt == null && (
+                            <button
+                              type="button"
+                              className="text-button"
+                              aria-label={`${t('chapter.incomplete')}: ${pick(content.title)}`}
+                              onClick={() => {
+                                keepOpen(content.id);
+                                unmarkLesson(module.id, content.id);
+                                setJustMarked({ lessonId: content.id, done: false });
+                              }}
+                            >
+                              {t('chapter.incomplete')}
+                            </button>
+                          )}
+                        </>
                       ) : (
                         <button
+                          ref={
+                            justMarked?.lessonId === content.id && !justMarked.done
+                              ? (markFocus as RefObject<HTMLButtonElement>)
+                              : undefined
+                          }
                           type="button"
                           className="button"
                           aria-label={`${t('chapter.complete')}: ${pick(content.title)}`}
                           onClick={() => {
                             keepOpen(content.id);
                             markLesson(module.id, content.id);
+                            setJustMarked({ lessonId: content.id, done: true });
                           }}
                         >
                           {t('chapter.complete')}
@@ -320,6 +385,8 @@ export function ChapterPage() {
                         </Link>
                       )}
                     </div>
+
+                    <LessonSources content={content} />
                   </div>
                 </details>
               );
@@ -336,80 +403,16 @@ export function ChapterPage() {
                   : t('assessment.entry.count', { count: moduleAttempts.length })}
                 {passedAssessment ? ` ${t('assessment.entry.passed')}` : ''}
               </p>
-              <Link className="button button-ghost" to={`/${lang}/assessment/${module.id}`}>
+              <Link
+                className={assessmentNext ? 'button' : 'button button-ghost'}
+                to={`/${lang}/assessment/${module.id}`}
+              >
                 {t('assessment.entry.action')}
               </Link>
             </section>
           )}
 
-          {state !== 'ROADMAP' && hasResetProgress && (
-            <section className="assessment-entry">
-              <h2>{t('chapter.resetTitle')}</h2>
-              <p className="muted">{t('chapter.resetBody', { module: module.id })}</p>
-              {confirmingReset ? (
-                <div className="row-gap">
-                  <p className="warn-text">{t('chapter.resetConfirm', { module: module.id })}</p>
-                  {resetDependents.length === 0 ? (
-                    <p className="small">{t('chapter.resetScopeNone')}</p>
-                  ) : (
-                    <div className="reset-scope">
-                      <p className="small">
-                        {resetDependents.length === 1
-                          ? t('chapter.resetScopeOne')
-                          : t('chapter.resetScope', { count: resetDependents.length })}
-                      </p>
-                      <details>
-                        <summary>
-                          {t('chapter.resetScopeShow', { count: resetDependents.length })}
-                        </summary>
-                        <ul className="reset-scope-list">
-                          {resetDependents.map((id) => (
-                            <li key={id} className="mono">
-                              {id}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    </div>
-                  )}
-                  <button
-                    ref={resetConfirm}
-                    type="button"
-                    className="button button-danger"
-                    onClick={confirmReset}
-                  >
-                    {t('chapter.resetYes')}
-                  </button>
-                  <button type="button" className="button button-ghost" onClick={cancelReset}>
-                    {t('chapter.resetNo')}
-                  </button>
-                </div>
-              ) : (
-                <button
-                  ref={resetTrigger}
-                  type="button"
-                  className="button button-ghost"
-                  onClick={() => {
-                    setResetNotice(null);
-                    setConfirmingReset(true);
-                  }}
-                >
-                  {t('chapter.resetAction')}
-                </button>
-              )}
-            </section>
-          )}
-
-          {resetNotice !== null && resetNotice.moduleId === module.id && (
-            <p
-              ref={resetNoticeRef}
-              tabIndex={-1}
-              className={resetNotice.error ? 'warn-text' : 'banner'}
-              role={resetNotice.error ? 'alert' : 'status'}
-            >
-              {resetNotice.text}
-            </p>
-          )}
+          <ChapterReset module={module} offer={state !== 'ROADMAP'} />
         </div>
       </div>
     </article>

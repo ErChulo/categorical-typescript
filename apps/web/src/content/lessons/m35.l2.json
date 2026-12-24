@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure claim-pullback"
     },
     "IC07": {
       "status": "present",
@@ -172,10 +173,40 @@
           "es": "La solución simple crea todos los pares y conserva los que tienen números iguales. Es la definición de una unión. Con 3 reclamaciones y 3 pólizas mira 9 pares."
         },
         {
-          "en": "It has two problems. In JavaScript `undefined === undefined` is true, so two records with no number match. In a database, a missing value matches nothing. And for 10 000 claims and 10 000 policies there are 100 000 000 pairs.",
-          "es": "Tiene dos problemas. En JavaScript `undefined === undefined` es verdadero, así que dos registros sin número coinciden. En una base de datos, un valor que falta no coincide con nada. Y con 10 000 reclamaciones y 10 000 pólizas hay 100 000 000 de pares."
+          "en": "It has two problems. In JavaScript `undefined === undefined` is true, so two records with no number match. In a database, a missing value matches nothing. And for 10000 claims and 10000 policies there are 100 000 000 pairs.",
+          "es": "Tiene dos problemas. En JavaScript `undefined === undefined` es verdadero, así que dos registros sin número coinciden. En una base de datos, un valor que falta no coincide con nada. Y con 10000 reclamaciones y 10000 pólizas hay 100 000 000 de pares."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "You correct the function: it leaves out each record whose number is `undefined`. But one form writes the empty text `''` when the number is missing. Do a claim and a policy from this form match?",
+          "es": "Corriges la función: deja fuera cada registro cuyo número es `undefined`. Pero un formulario escribe el texto vacío `''` cuando falta el número. ¿Coinciden una reclamación y una póliza de este formulario?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Yes",
+              "es": "Sí"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "`'' === ''` is `true`, and `''` is not `undefined`. Change `''` to `undefined` where the data comes in.",
+              "es": "`'' === ''` es `true`, y `''` no es `undefined`. Cambia `''` por `undefined` donde entran los datos."
+            }
+          },
+          {
+            "text": {
+              "en": "No",
+              "es": "No"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The correction finds only `undefined`. For the program, the empty text is a normal text.",
+              "es": "La corrección encuentra solo `undefined`. Para el programa, el texto vacío es un texto normal."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -184,8 +215,8 @@
       },
       "paragraphs": [
         {
-          "en": "Two functions go to the same set of numbers: `f` from claims and `g` from policies. The pullback has all the pairs `(a, b)` with `f(a) = g(b)`. It is a product with one condition, so it is also a limit.",
-          "es": "Dos funciones van al mismo conjunto de números: `f` desde las reclamaciones y `g` desde las pólizas. El producto fibrado tiene todos los pares `(a, b)` con `f(a) = g(b)`. Es un producto con una condición, así que también es un límite."
+          "en": "Two functions go to the same set of numbers: `f` from claims and `g` from policies. The pullback is a product with one condition, so it is also a limit.",
+          "es": "Dos funciones van al mismo conjunto de números: `f` desde las reclamaciones y `g` desde las pólizas. El producto fibrado es un producto con una condición, así que también es un límite."
         },
         {
           "en": "`pullback(as, bs, f, g)` receives two key functions that can give `undefined`, and leaves out these records. So a missing number is not a number. First it puts the records of `bs` in a table by key. Then it reads this table one time for each record of `as`.",
@@ -195,7 +226,151 @@
           "en": "The table changes the speed and not the meaning. The result is the same as the definition with all the pairs, after you remove the missing keys.",
           "es": "La tabla cambia la velocidad y no el significado. El resultado es el mismo que el de la definición con todos los pares, después de quitar las claves que faltan."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Pullback",
+            "es": "Producto fibrado"
+          },
+          "formula": "f(a) = g(b)",
+          "meaning": {
+            "en": "All the pairs `(a, b)` that have the same key.",
+            "es": "Todos los pares `(a, b)` que tienen la misma clave."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "The pair is permitted because claim C-1 and the policy of P-1 have the same number, A.",
+          "es": "El par está permitido porque la reclamación C-1 y la póliza de P-1 tienen el mismo número, A."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "claim-pullback",
+          "title": "The pullback of claims and policies",
+          "objects": [
+            {
+              "id": "p",
+              "label": "[Claim, Policy]"
+            },
+            {
+              "id": "b",
+              "label": "Policy"
+            },
+            {
+              "id": "a",
+              "label": "Claim"
+            },
+            {
+              "id": "k",
+              "label": "string"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "p2",
+              "label": "π2",
+              "from": "p",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "g",
+              "from": "b",
+              "to": "k"
+            },
+            {
+              "id": "p1",
+              "label": "π1",
+              "from": "p",
+              "to": "a"
+            },
+            {
+              "id": "f",
+              "label": "f",
+              "from": "a",
+              "to": "k"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "g ∘ π2 = f ∘ π1",
+              "left": [
+                "p2",
+                "g"
+              ],
+              "right": [
+                "p1",
+                "f"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "p",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "a",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "k",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "p": "C-1, P-1",
+          "b": "P-1",
+          "a": "C-1",
+          "k": "A"
+        },
+        "check": {
+          "question": {
+            "en": "Claim C-2 also has the number A. What occurs?",
+            "es": "La reclamación C-2 también tiene el número A. ¿Qué ocurre?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "It replaces C-1.",
+                "es": "Reemplaza a C-1."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The pullback keeps every pair that agrees.",
+                "es": "El pullback conserva cada par que coincide."
+              }
+            },
+            {
+              "text": {
+                "en": "There is a second pair with the same policy.",
+                "es": "Hay un segundo par con la misma póliza."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The pullback has all the pairs `(a, b)` with `f(a) = g(b)`.",
+                "es": "El pullback tiene todos los pares `(a, b)` con `f(a) = g(b)`."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -215,6 +390,11 @@
           "en": "The proof that a pair in the result has equal keys: the table puts `b` in the list of the key `g(b)`, and the function reads the list of the key `f(a)`. So each pair has `f(a) = g(b)`. In the other direction, each `b` with this key is in this list, so no pair is lost.",
           "es": "La demostración de que un par del resultado tiene claves iguales: la tabla pone `b` en la lista de la clave `g(b)`, y la función lee la lista de la clave `f(a)`. Por eso cada par tiene `f(a) = g(b)`. En la otra dirección, cada `b` con esta clave está en esta lista, así que ningún par se pierde."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -238,8 +418,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/join-simple.ts. This is the definition: all the pairs, and then a condition. It joins two missing numbers.",
-          "es": "Guarda esto como src/join-simple.ts. Esta es la definición: todos los pares, y después una condición. Une dos números que faltan."
+          "en": "This is the definition: all the pairs, and then a condition. It joins two missing numbers.",
+          "es": "Esta es la definición: todos los pares, y después una condición. Une dos números que faltan."
         }
       },
       {
@@ -247,8 +427,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/join.ts. `continue` goes to the next element of the loop. `x ?? []` gives the empty list when `x` is missing.",
-          "es": "Guarda esto como src/join.ts. `continue` pasa al elemento siguiente del bucle. `x ?? []` da la lista vacía cuando falta `x`."
+          "en": "`continue` goes to the next element of the loop. `x ?? []` gives the empty list when `x` is missing.",
+          "es": "`continue` pasa al elemento siguiente del bucle. `x ?? []` da la lista vacía cuando falta `x`."
         }
       },
       {
@@ -256,8 +436,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/join-checks.ts. The marked line is an expected error.",
-          "es": "Guarda esto como src/join-checks.ts. La línea marcada es un error esperado."
+          "en": "The marked line is an expected error.",
+          "es": "La línea marcada es un error esperado."
         }
       },
       {
@@ -265,8 +445,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/join.test.js. The second test shows the mistake of the simple join.",
-          "es": "Guarda esto como test/join.test.js. La segunda prueba muestra el error de la unión simple."
+          "en": "The second test shows the mistake of the simple join.",
+          "es": "La segunda prueba muestra el error de la unión simple."
         }
       },
       {

@@ -11,10 +11,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { EditorState } from '@codemirror/state';
 import { syntaxHighlighting } from '@codemirror/language';
-import { EditorView } from '@codemirror/view';
-import { checkExerciseAnswers, type ExerciseCheck, type LessonExercise } from '@ct/course-core';
+import { EditorView, keymap } from '@codemirror/view';
+import { history, historyKeymap } from '@codemirror/commands';
+import { checkExerciseAnswers, mismatchReason, type ExerciseCheck, type LessonExercise } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { useCode, useOptionalCode } from '../state/CodeContext.tsx';
+import { InlineText } from '../components/InlineText.tsx';
 import { CodeBlock } from './CodeBlock.tsx';
 import { grammarFor } from './grammar.ts';
 import { codeHighlight } from './theme.ts';
@@ -23,6 +25,7 @@ const SAVE_DELAY_MS = 600;
 
 const editorTheme = EditorView.theme({
   '&': { backgroundColor: 'transparent', fontSize: 'inherit' },
+  // The frame around the editor shows the focus ring.
   '&.cm-focused': { outline: 'none' },
   '.cm-content': { fontFamily: 'inherit', padding: '0' },
   '.cm-line': { padding: '0' },
@@ -30,28 +33,36 @@ const editorTheme = EditorView.theme({
   '.cm-gutters': { display: 'none' },
 });
 
-export function ExerciseEditor({ exercise }: { exercise: LessonExercise }) {
-  const code = useOptionalCode();
-  // The preview sits outside the draft store, so it shows the task without the editor.
-  if (code === null) return <ExercisePreview exercise={exercise} />;
-  if (!code.ready) return null;
-  return <LoadedEditor exercise={exercise} />;
+interface ExerciseProps {
+  readonly exercise: LessonExercise;
+  readonly headingId?: string | undefined;
+  readonly level?: 'h2' | 'h3';
 }
 
-function ExercisePreview({ exercise }: { exercise: LessonExercise }) {
+export function ExerciseEditor({ exercise, headingId, level = 'h3' }: ExerciseProps) {
+  const code = useOptionalCode();
+  // The preview sits outside the draft store, so it shows the task without the editor.
+  if (code === null) return <ExercisePreview exercise={exercise} headingId={headingId} level={level} />;
+  if (!code.ready) return null;
+  return <LoadedEditor exercise={exercise} headingId={headingId} />;
+}
+
+function ExercisePreview({ exercise, headingId, level: Heading = 'h3' }: ExerciseProps) {
   const { t, pick } = useI18n();
   return (
     <section className="lesson-section exercise">
       <div className="section-head">
-        <h3>{t('exercise.title')}</h3>
+        <Heading id={headingId} tabIndex={-1}>
+          {t('exercise.title')}
+        </Heading>
       </div>
-      <p>{pick(exercise.prompt)}</p>
+      <p><InlineText text={pick(exercise.prompt)} /></p>
       <CodeBlock text={exercise.starter} language={exercise.language} kind={exercise.kind} />
     </section>
   );
 }
 
-function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
+function LoadedEditor({ exercise, headingId }: ExerciseProps) {
   const { t, pick } = useI18n();
   const { draft, save, reset } = useCode();
   const host = useRef<HTMLDivElement>(null);
@@ -60,7 +71,10 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
   const latest = useRef(draft(exercise.id)?.text ?? exercise.starter);
   const [saved, setSaved] = useState(true);
   const [check, setCheck] = useState<ExerciseCheck | null>(null);
+  /** The text that "Clear my answer" removed, until the learner writes again. */
+  const [cleared, setCleared] = useState<string | null>(null);
   const grading = exercise.grading;
+  const labelId = `${exercise.id}-label`;
 
   useEffect(() => {
     const parent = host.current;
@@ -72,7 +86,10 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
       state: EditorState.create({
         doc: latest.current,
         extensions: [
+          history(),
+          keymap.of(historyKeymap),
           EditorView.lineWrapping,
+          EditorView.contentAttributes.of({ 'aria-labelledby': labelId }),
           syntaxHighlighting(codeHighlight),
           editorTheme,
           ...(grammar === null ? [] : [grammar]),
@@ -80,6 +97,8 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
             if (!update.docChanged) return;
             latest.current = update.state.doc.toString();
             setCheck(null);
+            // The undo offer ends when the learner writes something new.
+            setCleared(null);
             setSaved(false);
             clearTimeout(timer.current);
             timer.current = setTimeout(() => {
@@ -98,26 +117,29 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
       save(exercise.id, latest.current, exercise.language, exercise.kind);
       editor.destroy();
     };
-  }, [exercise.id, exercise.language, exercise.kind, save]);
+  }, [exercise.id, exercise.language, exercise.kind, labelId, save]);
 
-  const restore = (): void => {
+  const replaceText = (text: string): void => {
     const editor = view.current;
     if (editor === null) return;
     setCheck(null);
     editor.dispatch({
-      changes: { from: 0, to: editor.state.doc.length, insert: exercise.starter },
+      changes: { from: 0, to: editor.state.doc.length, insert: text },
     });
+    editor.focus();
   };
 
   return (
     <section className="lesson-section exercise">
       <div className="section-head">
-        <h3>{t('exercise.title')}</h3>
+        <h3 id={headingId} tabIndex={-1}>
+          {t('exercise.title')}
+        </h3>
         <span className="section-count mono" role="status">
           {saved ? t('exercise.saved') : t('exercise.saving')}
         </span>
       </div>
-      <p>{pick(exercise.prompt)}</p>
+      <p id={labelId}><InlineText text={pick(exercise.prompt)} /></p>
       <div className="exercise-editor" ref={host} data-language={exercise.language} />
       <div className="row-gap exercise-actions">
         {grading !== undefined && (
@@ -131,16 +153,32 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
             {t('exercise.check')}
           </button>
         )}
-        <button
-          type="button"
-          className="button button-ghost"
-          onClick={() => {
-            reset(exercise.id);
-            restore();
-          }}
-        >
-          {t('exercise.restart')}
-        </button>
+        {cleared === null ? (
+          <button
+            type="button"
+            className="button button-ghost"
+            onClick={() => {
+              const text = latest.current;
+              if (text === exercise.starter) return;
+              reset(exercise.id);
+              replaceText(exercise.starter);
+              setCleared(text);
+            }}
+          >
+            {t('exercise.restart')}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="button button-ghost"
+            onClick={() => {
+              replaceText(cleared);
+              setCleared(null);
+            }}
+          >
+            {t('exercise.undoClear')}
+          </button>
+        )}
       </div>
       {check !== null && (
         <div
@@ -156,8 +194,13 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
                 .filter((finding) => finding.code !== 'match')
                 .map((finding) => (
                   <li key={`line-${finding.line}`}>
-                    {finding.code === 'mismatch' &&
-                      t('exercise.check.mismatch', { line: finding.line, step: finding.step })}
+                    {finding.code === 'mismatch' && (
+                      <>
+                        {t('exercise.check.mismatch', { line: finding.line, step: finding.step })}
+                        {grading !== undefined &&
+                          ` ${t(`exercise.reason.${mismatchReason(grading, latest.current, finding)}` as const)}`}
+                      </>
+                    )}
                     {finding.code === 'unexpected' &&
                       t('exercise.check.unexpected', { line: finding.line })}
                     {finding.code === 'empty-command' &&

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import {
   COURSE_MODULES,
   completionState,
+  CAPSTONES,
+  capstoneMissingPrerequisites,
   courseProgress,
   nextModuleStep,
 } from '@ct/course-core';
@@ -9,7 +11,10 @@ import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
+import { CoursePath } from '../components/CoursePath.tsx';
 import { CapstoneList } from '../components/CapstoneList.tsx';
+import { DiagramFigure } from '../components/DiagramFigure.tsx';
+import { homeFigure } from '../content/homeFigure.ts';
 import { RunHistory } from '../components/RunHistory.tsx';
 
 export function DashboardPage() {
@@ -17,13 +22,21 @@ export function DashboardPage() {
   const { record } = useProgress();
   const progress = courseProgress(record, COURSE_MODULES);
   const next = nextModuleStep(record, COURSE_MODULES);
+  // The row opens by itself when the learner can work on a capstone.
+  const capstoneReady = CAPSTONES.some(
+    (capstone) =>
+      record.capstones[capstone.id]?.passedAt == null &&
+      capstoneMissingPrerequisites(record, capstone).length === 0,
+  );
+  const atStart = next?.module.id === 'M01' && next.state === 'AVAILABLE';
   const nextLesson = next?.module.lessons.find((lesson) => lesson.id === next.lessonId);
 
   return (
     <div className="stack">
       <header className="page-head">
-        <h1>{t('dash.title')}</h1>
-        <p className="lead">{t('dash.lead')}</p>
+        <h1>{t('app.title')}</h1>
+        <p className="lead">{t('dash.subtitle')}</p>
+        <p>{t('dash.lead')}</p>
       </header>
 
       {next === null && completionState(record, COURSE_MODULES).complete && (
@@ -38,9 +51,7 @@ export function DashboardPage() {
       {next !== null ? (
         <section>
           <h2>
-            {next.module.id === 'M01' && next.state === 'AVAILABLE'
-              ? t('dash.start')
-              : t('dash.continue')}
+            {atStart ? t('dash.start') : t('dash.continue')}
           </h2>
           <div className="row-gap">
             <h3 className="module-title" style={{ margin: 0 }}>
@@ -77,21 +88,31 @@ export function DashboardPage() {
         </section>
       )}
 
+      {atStart && (
+        <section className="home-idea">
+          <h2>{t('dash.idea')}</h2>
+          <DiagramFigure figure={homeFigure(lang)} />
+        </section>
+      )}
+
       <section>
         <h2>{t('dash.progress')}</h2>
         <p className="mono">
           {t('dash.progressValue', { passed: progress.passed, total: progress.total })}
         </p>
-        <div className="meter" role="img" aria-label={`${progress.passed} / ${progress.total}`}>
-          <div className="meter-fill" style={{ width: `${Math.round(progress.ratio * 100)}%` }} />
-        </div>
+        <CoursePath record={record} />
         <p className="muted small">{t('dash.notice.body')}</p>
       </section>
 
       <section>
-        <h2>{t('dash.capstones')}</h2>
-        <p className="muted">{t('dash.capstonesBody')}</p>
-        <CapstoneList />
+        <details className="phase home-capstones" open={capstoneReady}>
+          <summary>
+            <h2 className="phase-title">{t('dash.capstones')}</h2>
+            <span className="phase-outcome">{t('dash.capstonesLead')}</span>
+          </summary>
+          <p className="muted">{t('dash.capstonesBody')}</p>
+          <CapstoneList />
+        </details>
       </section>
 
       <PassingPolicy record={record} />

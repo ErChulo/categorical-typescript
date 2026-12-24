@@ -168,7 +168,48 @@
           "en": "It has no mark for the thousands, and it always uses a point for the decimals. Now you have three choices: write the marks yourself, use a part of JavaScript, or install a library.",
           "es": "No tiene marca para los miles, y usa siempre un punto para los decimales. Ahora tienes tres opciones: escribir tú las marcas, usar una parte de JavaScript o instalar una biblioteca."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "What does `simpleMoney(1234567)` give?",
+          "es": "¿Qué da `simpleMoney(1234567)`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`12345.67`",
+              "es": "`12345.67`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The decimals are correct. The mark for the thousands is missing.",
+              "es": "Los decimales son correctos. Falta la marca de los miles."
+            }
+          },
+          {
+            "text": {
+              "en": "`12,345.67`",
+              "es": "`12,345.67`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "`toFixed` never writes a mark for the thousands.",
+              "es": "`toFixed` no escribe nunca una marca para los miles."
+            }
+          },
+          {
+            "text": {
+              "en": "`1234567.00`",
+              "es": "`1234567.00`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The input is in cents, and the function divides by 100.",
+              "es": "La entrada está en céntimos, y la función divide entre 100."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -188,7 +229,143 @@
           "en": "For question 5, write the interface that your program needs: `ShowMoney = (cents: number) => string`. The rest of the program knows only this type. `withIntl` and `byHand` are two solutions for it. One contract, a list of examples, tests the two. If you later use a library, you write one more small function and test it with the same contract.",
           "es": "Para la pregunta 5, escribe la interfaz que necesita tu programa: `ShowMoney = (cents: number) => string`. El resto del programa conoce solo este tipo. `withIntl` y `byHand` son dos soluciones para él. Un contrato, una lista de ejemplos, prueba las dos. Si más tarde usas una biblioteca, escribes una pequeña función más y la pruebas con el mismo contrato."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The three solutions have the type `ShowMoney`, so the compiler accepts each one. Below each is the number of examples of the contract that it passes. `lineFor` knows only the type.",
+          "es": "Las tres soluciones tienen el tipo `ShowMoney`, así que el compilador acepta cada una. Debajo está el número de ejemplos del contrato que pasa. `lineFor` conoce solo el tipo."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "one-contract",
+          "title": "Three solutions for one type",
+          "objects": [
+            {
+              "id": "a",
+              "label": "withIntl"
+            },
+            {
+              "id": "b",
+              "label": "byHand"
+            },
+            {
+              "id": "c",
+              "label": "simpleMoney"
+            },
+            {
+              "id": "s",
+              "label": "ShowMoney"
+            },
+            {
+              "id": "l",
+              "label": "lineFor"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": ":",
+              "from": "a",
+              "to": "s"
+            },
+            {
+              "id": "g",
+              "label": ":",
+              "from": "b",
+              "to": "s"
+            },
+            {
+              "id": "h",
+              "label": ":",
+              "from": "c",
+              "to": "s"
+            },
+            {
+              "id": "i",
+              "label": "show",
+              "from": "s",
+              "to": "l"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "s",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "l",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "6 / 6",
+          "b": "6 / 6",
+          "c": "1 / 6"
+        },
+        "check": {
+          "question": {
+            "en": "Somebody gives `simpleMoney` to `lineFor`. What finds the mistake?",
+            "es": "Alguien da `simpleMoney` a `lineFor`. ¿Qué encuentra el error?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The compiler",
+                "es": "El compilador"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The type is correct. It says nothing about commas and points.",
+                "es": "El tipo es correcto. No dice nada sobre comas y puntos."
+              }
+            },
+            {
+              "text": {
+                "en": "The contract",
+                "es": "El contrato"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Five of its six examples fail. A type gives the form, and examples give the meaning.",
+                "es": "Fallan cinco de sus seis ejemplos. Un tipo da la forma, y los ejemplos dan el significado."
+              }
+            },
+            {
+              "text": {
+                "en": "`lineFor`",
+                "es": "`lineFor`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It writes the text that it receives. It does not look at it.",
+                "es": "Escribe el texto que recibe. No lo mira."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -201,13 +378,18 @@
           "es": "El compilador comprueba que cada solución tenga el tipo `ShowMoney`. El tipo no dice nada sobre comas y puntos."
         },
         {
-          "en": "The tests check the two solutions with the same examples: a small amount, thousands, millions and a negative amount. They also check 2 001 other amounts and compare the two solutions.",
-          "es": "Las pruebas comprueban las dos soluciones con los mismos ejemplos: un importe pequeño, miles, millones y un importe negativo. También comprueban otros 2 001 importes y comparan las dos soluciones."
+          "en": "The tests check the two solutions with the same examples: a small amount, thousands, millions and a negative amount. They also check 2001 other amounts and compare the two solutions.",
+          "es": "Las pruebas comprueban las dos soluciones con los mismos ejemplos: un importe pequeño, miles, millones y un importe negativo. También comprueban otros 2001 importes y comparan las dos soluciones."
         },
         {
           "en": "The equal results do not prove that the two are equal for each amount. In Spanish, the platform gives `1234,56` with no mark for a number of four digits, unless you ask for the mark with `useGrouping`. The contract found this difference.",
           "es": "Los resultados iguales no demuestran que las dos sean iguales con cualquier importe. En español, la plataforma da `1234,56` sin marca con un número de cuatro cifras, si no pides la marca con `useGrouping`. El contrato encontró esta diferencia."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "limits"
       ]
     }
   ],
@@ -231,8 +413,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/money-simple.ts. This version has no mark for the thousands.",
-          "es": "Guarda esto como src/money-simple.ts. Esta versión no tiene marca para los miles."
+          "en": "This version has no mark for the thousands.",
+          "es": "Esta versión no tiene marca para los miles."
         }
       },
       {
@@ -240,8 +422,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/money.ts. `padStart(3, '0')` adds zeros at the start up to 3 characters. The text between `/` and `/g` is a regular expression, a pattern for text. It finds each place inside the number where the count of digits up to the end is 3, 6, 9 and so on. It is difficult to read, and this is a reason to use the platform.",
-          "es": "Guarda esto como src/money.ts. `padStart(3, '0')` añade ceros al inicio hasta 3 caracteres. El texto entre `/` y `/g` es una expresión regular, un patrón para texto. Encuentra cada lugar dentro del número donde quedan 3, 6, 9… cifras hasta el final. Es difícil de leer, y es una razón para usar la plataforma."
+          "en": "`padStart(3, '0')` adds zeros at the start up to 3 characters. The text between `/` and `/g` is a regular expression, a pattern for text. It finds each place inside the number where the count of digits up to the end is 3, 6, 9 and so on. It is difficult to read, and this is a reason to use the platform.",
+          "es": "`padStart(3, '0')` añade ceros al inicio hasta 3 caracteres. El texto entre `/` y `/g` es una expresión regular, un patrón para texto. Encuentra cada lugar dentro del número donde quedan 3, 6, 9… cifras hasta el final. Es difícil de leer, y es una razón para usar la plataforma."
         }
       },
       {
@@ -249,8 +431,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/money-checks.ts. The two marked lines are expected errors. `lineFor` works with each solution.",
-          "es": "Guarda esto como src/money-checks.ts. Las dos líneas marcadas son errores esperados. `lineFor` trabaja con cualquier solución."
+          "en": "The two marked lines are expected errors. `lineFor` works with each solution.",
+          "es": "Las dos líneas marcadas son errores esperados. `lineFor` trabaja con cualquier solución."
         }
       },
       {
@@ -258,8 +440,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/money.test.js. The second test shows how many examples the simple solution breaks.",
-          "es": "Guarda esto como test/money.test.js. La segunda prueba muestra cuántos ejemplos rompe la solución simple."
+          "en": "The second test shows how many examples the simple solution breaks.",
+          "es": "La segunda prueba muestra cuántos ejemplos rompe la solución simple."
         }
       },
       {

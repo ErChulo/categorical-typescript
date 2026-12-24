@@ -8,6 +8,7 @@ import {
 } from 'react';
 import type { LessonVisual } from '@ct/course-core';
 import {
+  COMPOSITION_STEPS,
   initialState,
   nextStep,
   previousStep,
@@ -16,6 +17,9 @@ import {
   withInput,
   type CompositionState,
 } from '@ct/course-core';
+import { CodeLine } from '../highlight/CodeLine.tsx';
+import { PathSample, Traveller } from './DiagramFigure.tsx';
+import { TRAVEL_MS } from './figureLayout.ts';
 import { useI18n } from '../i18n/index.tsx';
 
 type CompositionVisual = Extract<LessonVisual, { kind: 'composition' }>;
@@ -27,6 +31,7 @@ const MIN_PANEL_PX = 288;
 const RESIZER_REM = 0.75;
 const STAGE_GAP_REM = 1.25;
 const TWO_COLUMN_PX = 900;
+const LAST_STEP = COMPOSITION_STEPS - 1;
 
 type LayoutPreference = { expanded: boolean; split: number };
 
@@ -84,18 +89,28 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-/** Steps through f, then g, then the composition. The model holds every number. */
-export function CompositionLab({ visual }: { visual: CompositionVisual }) {
+/** Steps through f, then g, then the direct path h. The model holds every number. */
+export function CompositionLab({
+  visual,
+  headingId,
+}: {
+  visual: CompositionVisual;
+  headingId?: string;
+}) {
   const { t, pick } = useI18n();
   const [state, setState] = useState<CompositionState>(() => initialState(visual.model));
+  const [guess, setGuess] = useState('');
   const [playing, setPlaying] = useState(false);
+  /** The step whose arrow shows a moving value. Only Next and Play start it. */
+  const [moving, setMoving] = useState<number | null>(null);
   const [layout, setLayout] = useState<LayoutPreference>(readLayout);
   const [focused, setFocused] = useState(false);
   const [twoColumn, setTwoColumn] = useState(false);
   const [stageWidth, setStageWidth] = useState(0);
   const reduced = usePrefersReducedMotion();
   const inputId = useId();
-  const titleId = useId();
+  const ownId = useId();
+  const titleId = headingId ?? ownId;
   const timer = useRef<number | undefined>(undefined);
   const focusButton = useRef<HTMLButtonElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -145,7 +160,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       if (event.key !== 'Tab' || sectionRef.current === null) return;
 
       const nodes = sectionRef.current.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        'summary, button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
       );
       const list = Array.from(nodes).filter((node) => node.getClientRects().length > 0);
       if (list.length === 0) {
@@ -186,12 +201,13 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
 
   useEffect(() => {
     if (!playing) return;
-    if (reduced || state.step === 2) {
+    if (reduced || state.step === LAST_STEP) {
       setPlaying(false);
       return;
     }
     timer.current = window.setTimeout(() => {
       setState((current) => nextStep(current));
+      setMoving(state.step + 1);
     }, 900);
     return () => {
       window.clearTimeout(timer.current);
@@ -262,6 +278,27 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
     updateLayout({ ...layoutRef.current, split: stored });
   };
 
+  // The drawing uses the same signs as the lesson figures: a box for each object with its value
+  // inside, path 1 as a solid line and path 2 as a dashed line.
+  const figureWidth = twoColumn ? usableWidth * displaySplit : stageWidth;
+  const narrow = figureWidth > 0 && figureWidth < 560;
+  const view = narrow
+    ? { width: 320, height: 190, xs: [46, 160, 274], y: 56, half: 38, tall: 26, low: 142 }
+    : { width: 640, height: 205, xs: [70, 320, 570], y: 62, half: 52, tall: 28, low: 162 };
+  const arrowClass = (active: boolean, path: 'first' | 'second'): string =>
+    `composition-arrow is-${path}${active ? ' is-active' : ''}`;
+  const direct = `M${view.xs[0]} ${view.y + view.tall + 3} C ${view.xs[0]} ${view.low}, ${view.xs[2]} ${view.low}, ${view.xs[2]} ${view.y + view.tall + 4}`;
+  // The path of the value for the step that the learner started: f, g, or h.
+  const legStart = view.xs[(moving ?? 1) - 1] ?? 0;
+  const legEnd = view.xs[moving ?? 1] ?? 0;
+  const leg =
+    moving === null || moving > LAST_STEP
+      ? null
+      : moving === LAST_STEP
+        ? direct
+        : `M${legStart + view.half + 3} ${view.y} L${legEnd - view.half - 4} ${view.y}`;
+  // `h` arrives at a value that is already there: the two paths agree.
+  const arrivesAt = moving === LAST_STEP ? null : moving;
   const values = visibleValues(state);
   const shown = (value: number | null): string =>
     value === null ? t('visual.pending') : String(value);
@@ -269,7 +306,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
   const codeLines = [
     { active: state.step >= 1, text: `const f = (x: number): number => ${visual.model.factor} * x;` },
     { active: state.step >= 2, text: `const g = (y: number): number => y + ${visual.model.offset};` },
-    { active: state.step >= 2, text: 'const h = (x: number): number => g(f(x));' },
+    { active: state.step >= LAST_STEP, text: 'const h = (x: number): number => g(f(x));' },
   ];
 
   const trace =
@@ -277,7 +314,9 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       ? t('visual.traceStart', { a: values.a })
       : state.step === 1
         ? t('visual.traceMiddle', { a: values.a, b: shown(values.b) })
-        : t('visual.traceEnd', { a: values.a, b: shown(values.b), c: shown(values.c) });
+        : state.step < LAST_STEP
+          ? t('visual.traceEnd', { a: values.a, b: shown(values.b), c: shown(values.c) })
+          : t('visual.traceDirect', { a: values.a, c: shown(values.c) });
 
   const toggleExpanded = (): void => {
     updateLayout({ ...layoutRef.current, expanded: !layoutRef.current.expanded });
@@ -289,7 +328,9 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
   };
 
   const changeInput = (next: number): void => {
+    setMoving(null);
     setPlaying(false);
+    setGuess('');
     setState(withInput(visual.model, next));
   };
 
@@ -302,39 +343,10 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       aria-modal={focused ? true : undefined}
     >
       <div className="section-head">
-        <h3 id={titleId}>{pick(visual.title)}</h3>
-        <span className="section-count mono">3</span>
+        <h3 id={titleId} tabIndex={-1}>{pick(visual.title)}</h3>
+        <span className="section-count mono">{t('chapter.exampleSteps', { count: COMPOSITION_STEPS })}</span>
       </div>
       <p>{pick(visual.caption)}</p>
-
-      <div className="composition-panel-controls" role="group" aria-label={t('layout.controls')}>
-        <button
-          type="button"
-          className="button button-ghost button-small"
-          aria-pressed={expanded}
-          onClick={toggleExpanded}
-        >
-          {expanded ? t('layout.collapse') : t('layout.expand')}
-        </button>
-        <button
-          ref={focusButton}
-          type="button"
-          className="button button-ghost button-small"
-          aria-pressed={focused}
-          onClick={() => {
-            setFocused((current) => !current);
-          }}
-        >
-          {focused ? t('layout.exitFocus') : t('layout.focus')}
-        </button>
-        <button
-          type="button"
-          className="button button-ghost button-small"
-          onClick={restoreLayout}
-        >
-          {t('layout.reset')}
-        </button>
-      </div>
 
       <div className="composition-controls">
         <label htmlFor={inputId}>{t('visual.input')}</label>
@@ -343,7 +355,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
           type="range"
           min={visual.model.min}
           max={visual.model.max}
-          step={1}
+          step={visual.model.stride ?? 1}
           value={state.input}
           onChange={(event) => {
             changeInput(Number(event.target.value));
@@ -352,50 +364,108 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
         <output htmlFor={inputId} className="composition-input-value mono">
           {state.input}
         </output>
-        <div className="composition-buttons">
+      </div>
+      <div className="composition-prediction">
+        <label htmlFor={`${inputId}-guess`}>{t('visual.predict', { a: values.a })}</label>
+        <input
+          id={`${inputId}-guess`}
+          className="input input-narrow"
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          value={guess}
+          disabled={values.c !== null}
+          onChange={(event) => {
+            setGuess(event.target.value);
+          }}
+        />
+        <span role="status">
+          {values.c !== null &&
+            guess.trim() !== '' &&
+            t(Number(guess) === values.c ? 'visual.predictRight' : 'visual.predictWrong', {
+              guess: guess.trim(),
+              c: values.c,
+            })}
+        </span>
+      </div>
+
+      <div className="composition-buttons">
+        <button
+          type="button"
+          className="button"
+          disabled={state.step === LAST_STEP}
+          onClick={() => {
+            setState((current) => nextStep(current));
+            setMoving(state.step + 1);
+          }}
+        >
+          {t('visual.next')}
+        </button>
+        <button
+          type="button"
+          className="button button-ghost"
+          disabled={state.step === 0}
+          onClick={() => {
+            setPlaying(false);
+            setMoving(null);
+            setState((current) => previousStep(current));
+          }}
+        >
+          {t('visual.previous')}
+        </button>
+        <button
+          type="button"
+          className="button button-ghost"
+          aria-pressed={playing}
+          disabled={reduced || state.step === LAST_STEP}
+          onClick={() => {
+            setPlaying((current) => !current);
+          }}
+        >
+          {playing ? t('visual.pause') : t('visual.play')}
+        </button>
+        <button
+          type="button"
+          className="button button-ghost"
+          onClick={() => {
+            setPlaying(false);
+            setMoving(null);
+            setState((current) => resetStep(current));
+          }}
+        >
+          {t('visual.reset')}
+        </button>
+        <details className="composition-size">
+          <summary>{t('layout.controls')}</summary>
+          <div className="composition-panel-controls">
           <button
             type="button"
-            className="button button-ghost"
-            disabled={state.step === 0}
+            className="button button-ghost button-small"
+            aria-pressed={expanded}
+            onClick={toggleExpanded}
+          >
+            {expanded ? t('layout.collapse') : t('layout.expand')}
+          </button>
+          <button
+            ref={focusButton}
+            type="button"
+            className="button button-ghost button-small"
+            aria-pressed={focused}
             onClick={() => {
-              setPlaying(false);
-              setState((current) => previousStep(current));
+              setFocused((current) => !current);
             }}
           >
-            {t('visual.previous')}
+            {focused ? t('layout.exitFocus') : t('layout.focus')}
           </button>
           <button
             type="button"
-            className="button button-ghost"
-            disabled={state.step === 2}
-            onClick={() => {
-              setState((current) => nextStep(current));
-            }}
+            className="button button-ghost button-small"
+            onClick={restoreLayout}
           >
-            {t('visual.next')}
+            {t('layout.reset')}
           </button>
-          <button
-            type="button"
-            className="button button-ghost"
-            aria-pressed={playing}
-            disabled={reduced || state.step === 2}
-            onClick={() => {
-              setPlaying((current) => !current);
-            }}
-          >
-            {playing ? t('visual.pause') : t('visual.play')}
-          </button>
-          <button
-            type="button"
-            className="button button-ghost"
-            onClick={() => {
-              setPlaying(false);
-              setState((current) => resetStep(current));
-            }}
-          >
-            {t('visual.reset')}
-          </button>
-        </div>
+          </div>
+        </details>
       </div>
       {reduced && <p className="small muted">{t('visual.noMotion')}</p>}
 
@@ -410,72 +480,107 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       >
         <div className="composition-figure">
       <svg
-        className="composition-diagram"
-        viewBox="0 0 640 205"
+        className={narrow ? 'composition-diagram is-narrow' : 'composition-diagram'}
+        viewBox={`0 0 ${view.width} ${view.height}`}
         role="img"
         aria-label={trace}
       >
         <defs>
-          <marker id="arrow-composition" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" className="composition-arrow-head" />
-          </marker>
+          {(['first', 'second'] as const).map((path) => (
+            <marker
+              key={path}
+              id={`arrow-composition-${path}`}
+              markerWidth="10"
+              markerHeight="9"
+              refX="9"
+              refY="4.5"
+              orient="auto"
+              markerUnits="userSpaceOnUse"
+            >
+              <path
+                d="M0,0 L10,4.5 L0,9 Z"
+                className={`composition-arrow-head is-${path}`}
+              />
+            </marker>
+          ))}
         </defs>
 
-        <line
-          className={state.step >= 1 ? 'composition-arrow is-active' : 'composition-arrow'}
-          x1="126"
-          y1="80"
-          x2="284"
-          y2="80"
-          markerEnd="url(#arrow-composition)"
-        />
-        <text className="composition-arrow-label" x="205" y="66" textAnchor="middle">
-          f
-        </text>
-
-        <line
-          className={state.step >= 2 ? 'composition-arrow is-active' : 'composition-arrow'}
-          x1="356"
-          y1="80"
-          x2="514"
-          y2="80"
-          markerEnd="url(#arrow-composition)"
-        />
-        <text className="composition-arrow-label" x="435" y="66" textAnchor="middle">
-          g
-        </text>
+        {(['f', 'g'] as const).map((name, index) => {
+          const active = state.step >= index + 1;
+          const from = (view.xs[index] ?? 0) + view.half + 3;
+          const to = (view.xs[index + 1] ?? 0) - view.half - 4;
+          return (
+            <g key={name}>
+              <line
+                className={arrowClass(active, 'first')}
+                x1={from}
+                y1={view.y}
+                x2={to}
+                y2={view.y}
+                markerEnd="url(#arrow-composition-first)"
+              />
+              <text className="composition-arrow-label" x={(from + to) / 2} y={view.y - 10} textAnchor="middle">
+                {name}
+              </text>
+            </g>
+          );
+        })}
 
         <path
-          className={state.step >= 2 ? 'composition-arrow is-active' : 'composition-arrow'}
-          d="M90 126 C 90 182, 550 182, 550 126"
+          className={arrowClass(state.step >= LAST_STEP, 'second')}
+          d={direct}
           fill="none"
-          markerEnd="url(#arrow-composition)"
+          markerEnd="url(#arrow-composition-second)"
         />
-        <text className="composition-arrow-label" x="320" y="196" textAnchor="middle">
+        <text className="composition-arrow-label" x={view.xs[1]} y={view.low + 6} textAnchor="middle">
           h = g ∘ f
         </text>
 
         {[
-          { x: 90, name: 'A', value: shown(values.a) },
-          { x: 320, name: 'B', value: shown(values.b) },
-          { x: 550, name: 'C', value: shown(values.c) },
+          { name: 'A', value: shown(values.a) },
+          { name: 'B', value: shown(values.b) },
+          { name: 'C', value: shown(values.c) },
         ].map((node, index) => (
           <g key={node.name} className="composition-node">
-            <circle
-              cx={node.x}
-              cy={80}
-              r="36"
-              className={state.step >= index ? 'composition-circle is-active' : 'composition-circle'}
+            <rect
+              x={(view.xs[index] ?? 0) - view.half}
+              y={view.y - view.tall}
+              width={view.half * 2}
+              height={view.tall * 2}
+              rx="2"
+              className={state.step >= index ? 'composition-box is-active' : 'composition-box'}
             />
-            <text className="composition-node-name" x={node.x} y="86" textAnchor="middle">
+            <text className="composition-node-name" x={view.xs[index]} y={view.y - 5} textAnchor="middle">
               {node.name}
             </text>
-            <text className="composition-node-value mono" x={node.x} y="28" textAnchor="middle">
+            <text
+              key={leg !== null && index === arrivesAt ? `moving-${moving}` : 'still'}
+              className={
+                leg !== null && index === arrivesAt ? 'composition-node-value is-arriving' : 'composition-node-value'
+              }
+              style={leg !== null && index === arrivesAt ? { animationDelay: `${TRAVEL_MS}ms` } : undefined}
+              x={view.xs[index]}
+              y={view.y + 16}
+              textAnchor="middle"
+            >
               {node.value}
             </text>
           </g>
         ))}
+        {leg !== null && <Traveller key={moving} path={leg} second={moving === LAST_STEP} />}
       </svg>
+
+      <ul className="diagram-paths composition-paths">
+        <li>
+          <PathSample role="first" /> {t('figure.path', { index: 1 })} <code>f</code> {t('figure.then')}{' '}
+          <code>g</code>
+          {values.c !== null && <strong> = {values.c}</strong>}
+        </li>
+        <li>
+          <PathSample role="second" /> {t('figure.path', { index: 2 })} <code>h</code>
+          {state.step >= LAST_STEP && <strong> = {values.c}</strong>}
+        </li>
+      </ul>
 
       <p className="composition-trace" aria-live="polite">
         {trace}
@@ -506,7 +611,7 @@ export function CompositionLab({ visual }: { visual: CompositionVisual }) {
       <ol className="composition-code">
         {codeLines.map((line) => (
           <li key={line.text} className={line.active ? 'is-active' : undefined}>
-            <code>{line.text}</code>
+            <CodeLine text={line.text} />
           </li>
         ))}
       </ol>

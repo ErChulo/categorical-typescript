@@ -32,7 +32,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure plan-b-pipeline"
     },
     "IC07": {
       "status": "present",
@@ -153,12 +154,12 @@
           "es": "Dos personas calculan la misma pensión con los mismos números, pero obtienen resultados distintos. Usaron un orden distinto."
         },
         {
-          "en": "The rule (fictional): \"Start with the monthly benefit in cents. Take off a fee of 500 cents. Plan B then adds a supplement of 1 000 cents, and plan A adds nothing. The yearly amount is 12 of these months.\"",
-          "es": "La regla (ficticia): «Empieza con la prestación mensual en céntimos. Resta una comisión de 500 céntimos. El plan B añade después un suplemento de 1 000 céntimos, y el plan A no añade nada. El importe anual son 12 de estos meses»."
+          "en": "The rule (fictional): \"Start with the monthly benefit in cents. Take off a fee of 500 cents. Plan B then adds a supplement of 1000 cents, and plan A adds nothing. The yearly amount is 12 of these months.\"",
+          "es": "La regla (ficticia): «Empieza con la prestación mensual en céntimos. Resta una comisión de 500 céntimos. El plan B añade después un suplemento de 1000 céntimos, y el plan A no añade nada. El importe anual son 12 de estos meses»."
         },
         {
-          "en": "The rule is a sequence of steps, and the order matters. For 2 000 cents, plan A gives (2 000 - 500) × 12 = 18 000 cents. If you multiply first and take off the fee last, you get 23 500 cents.",
-          "es": "La regla es una secuencia de pasos, y el orden importa. Con 2 000 céntimos, el plan A da (2 000 - 500) × 12 = 18 000 céntimos. Si multiplicas primero y restas la comisión al final, obtienes 23 500 céntimos."
+          "en": "The rule is a sequence of steps, and the order matters. For 2000 cents, plan A gives (2000 - 500) × 12 = 18000 cents. If you multiply first and take off the fee last, you get 23500 cents.",
+          "es": "La regla es una secuencia de pasos, y el orden importa. Con 2000 céntimos, el plan A da (2000 - 500) × 12 = 18000 céntimos. Si multiplicas primero y restas la comisión al final, obtienes 23500 céntimos."
         }
       ]
     },
@@ -176,7 +177,48 @@
           "en": "Each new plan adds a condition in the middle of the calculation. You cannot test the supplement alone, and you cannot use it in a different calculation.",
           "es": "Cada plan nuevo añade una condición en medio del cálculo. No puedes probar el suplemento por separado ni usarlo en otro cálculo."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A member of plan A has a monthly benefit of 400 cents. What does the simple function give for the year?",
+          "es": "Un miembro del plan A tiene una prestación mensual de 400 céntimos. ¿Qué da la función simple para el año?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "0",
+              "es": "0"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Nothing in the function stops at 0. The rule does not speak about this case.",
+              "es": "Nada en la función se detiene en 0. La regla no habla de este caso."
+            }
+          },
+          {
+            "text": {
+              "en": "-1200",
+              "es": "-1200"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "(400 - 500) × 12 = -1200. The member must now pay the office. Ask the owner of the rule what is correct.",
+              "es": "(400 - 500) × 12 = -1200. Ahora el miembro debe pagar a la oficina. Pregunta al responsable de la regla qué es correcto."
+            }
+          },
+          {
+            "text": {
+              "en": "An error",
+              "es": "Un error"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The type is `number`, and a negative number is also a number.",
+              "es": "El tipo es `number`, y un número negativo es también un número."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -189,14 +231,178 @@
           "es": "Ahora cada paso es una función de céntimos a céntimos. La lección 8.1 dio la notación: `g ∘ f` ejecuta `f` primero. En el código, `compose(after, before)` es `after ∘ before`, así que el segundo argumento se ejecuta primero."
         },
         {
-          "en": "\"Plan A adds nothing\" becomes the function `identity`, which returns its input. The identity laws are `f ∘ identity = f` and `identity ∘ f = f`. So plan A has a step in the same place as plan B, and that step changes no result. The pipeline needs no condition.",
-          "es": "«El plan A no añade nada» se convierte en la función `identity`, que devuelve su entrada. Las leyes de identidad son `f ∘ identity = f` e `identity ∘ f = f`. Así, el plan A tiene un paso en el mismo lugar que el plan B, y ese paso no cambia ningún resultado. La secuencia no necesita ninguna condición."
+          "en": "\"Plan A adds nothing\" becomes the function `identity`, which returns its input. The two identity laws say that this step changes nothing. So plan A has a step in the same place as plan B. The pipeline needs no condition.",
+          "es": "«El plan A no añade nada» se convierte en la función `identity`, que devuelve su entrada. Las dos leyes de identidad dicen que este paso no cambia nada. Así, el plan A tiene un paso en el mismo lugar que el plan B. La secuencia no necesita ninguna condición."
         },
         {
-          "en": "Associativity is `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. The order of the steps stays the same, and only the groups change. So you can give a name to any two adjacent steps, for example `monthlyNet`, and use that name in a second report.",
-          "es": "La asociatividad es `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. El orden de los pasos no cambia; solo cambian los grupos. Por eso puedes dar un nombre a dos pasos contiguos cualesquiera, por ejemplo `monthlyNet`, y usar ese nombre en un segundo informe."
+          "en": "With associativity you can give a name to any two adjacent steps, for example `monthlyNet`, and use that name in a second report.",
+          "es": "Con la asociatividad puedes dar un nombre a dos pasos contiguos cualesquiera, por ejemplo `monthlyNet`, y usar ese nombre en un segundo informe."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "Right identity",
+            "es": "Identidad derecha"
+          },
+          "formula": "f ∘ identity = f",
+          "meaning": {
+            "en": "Do nothing first, and the result is the result of `f`.",
+            "es": "No hagas nada primero, y el resultado es el de `f`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Left identity",
+            "es": "Identidad izquierda"
+          },
+          "formula": "identity ∘ f = f",
+          "meaning": {
+            "en": "Do nothing last, and the result is the result of `f`.",
+            "es": "No hagas nada al final, y el resultado es el de `f`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Associativity",
+            "es": "Asociatividad"
+          },
+          "formula": "r ∘ (q ∘ p) = (r ∘ q) ∘ p",
+          "meaning": {
+            "en": "The order of the steps stays the same. Only the groups change.",
+            "es": "El orden de los pasos no cambia. Solo cambian los grupos."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "Plan B with 2000 cents. All the objects are the same type, so the compiler accepts the steps in any order. Only the rule tells you the correct order.",
+          "es": "El plan B con 2000 céntimos. Todos los objetos son el mismo tipo, así que el compilador acepta los pasos en cualquier orden. Solo la regla te dice el orden correcto."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "plan-b-pipeline",
+          "title": "The pipeline of plan B",
+          "objects": [
+            {
+              "id": "a",
+              "label": "cents"
+            },
+            {
+              "id": "b",
+              "label": "cents"
+            },
+            {
+              "id": "c",
+              "label": "cents"
+            },
+            {
+              "id": "d",
+              "label": "cents"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "p",
+              "label": "takeFee",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "q",
+              "label": "addSupplement",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "r",
+              "label": "toYear",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 3,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "2000",
+          "b": "1500",
+          "c": "2500",
+          "d": "30000"
+        },
+        "check": {
+          "question": {
+            "en": "Plan A puts `identity` in the place of `addSupplement`. What is the last number?",
+            "es": "El plan A pone `identity` en el lugar de `addSupplement`. ¿Cuál es el último número?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "18000",
+                "es": "18000"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "1500 stays 1500, and 1500 × 12 is 18000.",
+                "es": "1500 sigue siendo 1500, y 1500 × 12 es 18000."
+              }
+            },
+            {
+              "text": {
+                "en": "24000",
+                "es": "24000"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That is 2000 × 12. The fee comes off first.",
+                "es": "Eso es 2000 × 12. Primero se resta la comisión."
+              }
+            },
+            {
+              "text": {
+                "en": "30000",
+                "es": "30000"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That is plan B. `identity` adds nothing.",
+                "es": "Ese es el plan B. `identity` no suma nada."
+              }
+            }
+          ]
+        },
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
+        }
+      }
     },
     {
       "heading": {
@@ -216,6 +422,11 @@
           "en": "The proof uses the definition of `compose`. For each `x`, both sides of associativity are `r(q(p(x)))`. For identity, both sides are `f(x)`. This is true for all steps, and the tests sample only some. So a new step needs tests of its amounts, but no new tests of the laws.",
           "es": "La demostración usa la definición de `compose`. Para cada `x`, los dos lados de la asociatividad son `r(q(p(x)))`. En la identidad, los dos lados son `f(x)`. Esto vale para todos los pasos, y las pruebas solo muestrean algunos. Por eso un paso nuevo necesita pruebas de sus importes, pero no pruebas nuevas de las leyes."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -239,8 +450,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/yearly-simple.ts. It has a condition in the middle of the calculation.",
-          "es": "Guarda esto como src/yearly-simple.ts. Tiene una condición en medio del cálculo."
+          "en": "It has a condition in the middle of the calculation.",
+          "es": "Tiene una condición en medio del cálculo."
         }
       },
       {
@@ -248,8 +459,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/yearly.ts. Plan A uses identity in the place of the supplement.",
-          "es": "Guarda esto como src/yearly.ts. El plan A usa identity en el lugar del suplemento."
+          "en": "Plan A uses identity in the place of the supplement.",
+          "es": "El plan A usa identity en el lugar del suplemento."
         }
       },
       {
@@ -257,8 +468,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/yearly-checks.ts. The marked line is an expected error. The last line shows a limit of the compiler.",
-          "es": "Guarda esto como src/yearly-checks.ts. La línea marcada es un error esperado. La última línea muestra un límite del compilador."
+          "en": "The marked line is an expected error. The last line shows a limit of the compiler.",
+          "es": "La línea marcada es un error esperado. La última línea muestra un límite del compilador."
         }
       },
       {
@@ -266,8 +477,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/yearly.test.js. The first two tests are about the rule. The next two are about the laws. The last one is about the order.",
-          "es": "Guarda esto como test/yearly.test.js. Las dos primeras pruebas son sobre la regla. Las dos siguientes son sobre las leyes. La última es sobre el orden."
+          "en": "The first two tests are about the rule. The next two are about the laws. The last one is about the order.",
+          "es": "Las dos primeras pruebas son sobre la regla. Las dos siguientes son sobre las leyes. La última es sobre el orden."
         }
       },
       {
@@ -299,8 +510,8 @@
         "es": "Da `yearly('B')(500)`. Escribe el valor después de cada paso."
       },
       "answer": {
-        "en": "After the fee: 0. After the supplement: 1 000. After the multiplication: 12 000 cents.",
-        "es": "Después de la comisión: 0. Después del suplemento: 1 000. Después de la multiplicación: 12 000 céntimos."
+        "en": "After the fee: 0. After the supplement: 1000. After the multiplication: 12000 cents.",
+        "es": "Después de la comisión: 0. Después del suplemento: 1000. Después de la multiplicación: 12000 céntimos."
       }
     },
     {
@@ -321,8 +532,8 @@
         "es": "Regla ficticia nueva: «El plan C no tiene comisión y añade el suplemento dos veces». Escribe su cálculo anual con las funciones de esta lección. Di qué pruebas añades y cuáles no necesitas."
       },
       "answer": {
-        "en": "`compose(toYear, compose(addSupplement, addSupplement))`. For 2 000 cents it gives (2 000 + 2 000) × 12 = 48 000. Add a test of one or two amounts for plan C. You do not need new law tests, because the proof is for all steps. Ask the owner of the rule if the result can be below zero in plan A, because a benefit below 500 cents gives a negative amount.",
-        "es": "`compose(toYear, compose(addSupplement, addSupplement))`. Con 2 000 céntimos da (2 000 + 2 000) × 12 = 48 000. Añade una prueba de uno o dos importes para el plan C. No necesitas pruebas nuevas de las leyes, porque la demostración vale para todos los pasos. Pregunta al dueño de la regla si el resultado puede ser menor que cero en el plan A, porque una prestación menor que 500 céntimos da un importe negativo."
+        "en": "`compose(toYear, compose(addSupplement, addSupplement))`. For 2000 cents it gives (2000 + 2000) × 12 = 48000. Add a test of one or two amounts for plan C. You do not need new law tests, because the proof is for all steps. Ask the owner of the rule if the result can be below zero in plan A, because a benefit below 500 cents gives a negative amount.",
+        "es": "`compose(toYear, compose(addSupplement, addSupplement))`. Con 2000 céntimos da (2000 + 2000) × 12 = 48000. Añade una prueba de uno o dos importes para el plan C. No necesitas pruebas nuevas de las leyes, porque la demostración vale para todos los pasos. Pregunta al dueño de la regla si el resultado puede ser menor que cero en el plan A, porque una prestación menor que 500 céntimos da un importe negativo."
       }
     }
   ]

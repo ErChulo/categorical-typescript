@@ -14,12 +14,14 @@ export interface CompositionModel {
   readonly initial: number;
   readonly factor: number;
   readonly offset: number;
+  /** The distance between two inputs, such as 10 dollars. The default is 1. */
+  readonly stride?: number | undefined;
 }
 
-/** Three states: the input, the middle value, and the result. */
-export const COMPOSITION_STEPS = 3;
+/** Four states: the input, the middle value, the result, and the same result along h. */
+export const COMPOSITION_STEPS = 4;
 
-export type CompositionStep = 0 | 1 | 2;
+export type CompositionStep = 0 | 1 | 2 | 3;
 
 export interface CompositionState {
   readonly step: CompositionStep;
@@ -28,9 +30,14 @@ export interface CompositionState {
   readonly output: number;
 }
 
-/** True when the model admits the input: an integer inside the closed range. */
+/** True when the model admits the input: an integer inside the closed range, on a stride. */
 export function isAdmissible(model: CompositionModel, input: number): boolean {
-  return Number.isInteger(input) && input >= model.min && input <= model.max;
+  return (
+    Number.isInteger(input) &&
+    input >= model.min &&
+    input <= model.max &&
+    (input - model.min) % (model.stride ?? 1) === 0
+  );
 }
 
 /** The value of f at x. The caller checks the input first. */

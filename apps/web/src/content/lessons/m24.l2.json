@@ -24,14 +24,15 @@
     },
     "IC04": {
       "status": "present",
-      "evidence": "sections.2 gives the definition"
+      "evidence": "sections.2 gives the definition; sections.3 gives a square that fails"
     },
     "IC05": {
       "status": "present",
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure naturality-square; sections.4.figure greatest-counterexample"
     },
     "IC07": {
       "status": "present",
@@ -51,7 +52,7 @@
     },
     "IC11": {
       "status": "present",
-      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
+      "evidence": "sections.4 separates what the compiler checks, what tests sample and what a proof shows"
     },
     "IC12": {
       "status": "present",
@@ -67,7 +68,7 @@
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 or sections.3 connects the other lessons"
+      "evidence": "sections.0 or sections.4 connects the other lessons"
     },
     "IC16": {
       "status": "present",
@@ -170,7 +171,48 @@
           "en": "The short way is `mapOption(raise, first(payments))`. It makes one calculation. A developer changes the order and says \"it is the same\". For the newest payment that is true. For other functions it is false, so you need a reason.",
           "es": "El camino corto es `mapOption(raise, first(payments))`. Hace un cálculo. Una persona cambia el orden y dice «es lo mismo». Con el pago más reciente es verdad. Con otras funciones es falso, así que necesitas una razón."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A stricter `raise` throws an error for a negative payment. One old payment in the list is negative, and the newest is correct. What do the two ways do?",
+          "es": "Un `raise` más estricto lanza un error con un pago negativo. Un pago antiguo de la lista es negativo, y el más nuevo es correcto. ¿Qué hacen las dos formas?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "The two give the same line.",
+              "es": "Las dos dan la misma línea."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The long way calculates each payment, so it finds the negative one and stops.",
+              "es": "La forma larga calcula cada pago, así que encuentra el negativo y para."
+            }
+          },
+          {
+            "text": {
+              "en": "The two stop with an error.",
+              "es": "Las dos paran con un error."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The short way never reads the old payment.",
+              "es": "La forma corta no lee nunca el pago antiguo."
+            }
+          },
+          {
+            "text": {
+              "en": "Only the short way gives a line.",
+              "es": "Solo la forma corta da una línea."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The two ways are equal only if `raise` always gives a value. An error is an effect, and the order of the steps can hide it.",
+              "es": "Las dos formas son iguales solo si `raise` da siempre un valor. Un error es un efecto, y el orden de los pasos puede ocultarlo."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -179,18 +221,307 @@
       },
       "paragraphs": [
         {
-          "en": "Draw a square. The top goes from the list of old payments to the list of new payments, with `mapArray(raise)`. The bottom goes from the old option to the new option, with `mapOption(raise)`. The two vertical sides are `first`. The square commutes when both paths give the same result.",
-          "es": "Dibuja un cuadrado. El lado superior va de la lista de pagos antiguos a la lista de pagos nuevos, con `mapArray(raise)`. El lado inferior va de la opción antigua a la opción nueva, con `mapOption(raise)`. Los dos lados verticales son `first`. El cuadrado conmuta cuando los dos caminos dan el mismo resultado."
+          "en": "Both ways start at the list of old payments and end at the new option. Put them in one figure and they make a square. The square commutes when both paths give the same result.",
+          "es": "Las dos maneras empiezan en la lista de pagos antiguos y terminan en la opción nueva. Ponlas en una figura y forman un cuadrado. El cuadrado conmuta cuando los dos caminos dan el mismo resultado."
         },
         {
-          "en": "The naturality condition is `mapOption(f) ∘ first = first ∘ mapArray(f)`, for each function `f`. A family of functions that obeys it is a natural transformation.",
-          "es": "La condición de naturalidad es `mapOption(f) ∘ first = first ∘ mapArray(f)`, para cada función `f`. Una familia de funciones que la cumple es una transformación natural."
+          "en": "The law below says this for each function `f`. A family of functions that obeys it is a natural transformation.",
+          "es": "La ley de abajo lo dice para cada función `f`. Una familia de funciones que la cumple es una transformación natural."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "Naturality",
+            "es": "Naturalidad"
+          },
+          "formula": "mapOption(f) ∘ first = first ∘ mapArray(f)",
+          "meaning": {
+            "en": "Select and then change, or change and then select: the result is the same.",
+            "es": "Elige y después cambia, o cambia y después elige: el resultado es el mismo."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 raises all the payments and then selects. Path 2 selects and then raises one payment. Both end at `some(10200)`.",
+          "es": "El camino 1 sube todos los pagos y después elige. El camino 2 elige y después sube un pago. Los dos terminan en `some(10200)`."
         },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "naturality-square",
+          "title": "The naturality square of first",
+          "objects": [
+            {
+              "id": "a",
+              "label": "number[]"
+            },
+            {
+              "id": "b",
+              "label": "number[]"
+            },
+            {
+              "id": "oa",
+              "label": "Option<number>"
+            },
+            {
+              "id": "ob",
+              "label": "Option<number>"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "t",
+              "label": "mapArray(raise)",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "r",
+              "label": "first",
+              "from": "b",
+              "to": "ob"
+            },
+            {
+              "id": "l",
+              "label": "first",
+              "from": "a",
+              "to": "oa"
+            },
+            {
+              "id": "u",
+              "label": "mapOption(raise)",
+              "from": "oa",
+              "to": "ob"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "first ∘ mapArray(raise) = mapOption(raise) ∘ first",
+              "left": [
+                "t",
+                "r"
+              ],
+              "right": [
+                "l",
+                "u"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "oa",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "ob",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "[10000, 9800]",
+          "b": "[10200, 9996]",
+          "oa": "some(10000)",
+          "ob": "some(10200)"
+        },
+        "check": {
+          "question": {
+            "en": "Why do the two paths agree for every list?",
+            "es": "¿Por qué coinciden los dos caminos con cualquier lista?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`first` uses the position and not the value.",
+                "es": "`first` usa la posición y no el valor."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "`mapArray` changes values and keeps positions, so the first payment stays first.",
+                "es": "`mapArray` cambia los valores y conserva las posiciones, así que el primer pago sigue siendo el primero."
+              }
+            },
+            {
+              "text": {
+                "en": "`raise` makes each payment larger.",
+                "es": "`raise` aumenta cada pago."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The paths also agree for `remaining`, which can make a payment smaller.",
+                "es": "Los caminos también coinciden con `remaining`, que puede reducir un pago."
+              }
+            }
+          ]
+        },
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
+        }
+      }
+    },
+    {
+      "heading": {
+        "en": "When the square fails",
+        "es": "Cuándo falla el cuadrado"
+      },
+      "paragraphs": [
         {
           "en": "Now take the greatest payment, `greatest : number[] → Option<number>`. With `raise` the two paths agree, because `raise` keeps the order of the amounts. With `remaining(paid) = 1000 - paid` they do not. For the list `[200, 900]`, map first and the result is 800. Take the greatest first and the result is 100. The function looks at the values, so the square is not certain.",
           "es": "Toma ahora el pago mayor, `greatest : number[] → Option<number>`. Con `raise` los dos caminos coinciden, porque `raise` conserva el orden de los importes. Con `remaining(paid) = 1000 - paid` no coinciden. Con la lista `[200, 900]`, si aplicas primero el map, el resultado es 800. Si tomas primero el mayor, el resultado es 100. La función mira los valores, así que el cuadrado no es seguro."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "This is the counterexample: `greatest` with `remaining`. Path 1 ends at 800 and path 2 ends at 100, so the square does not commute.",
+          "es": "Este es el contraejemplo: `greatest` con `remaining`. El camino 1 termina en 800 y el camino 2 termina en 100, así que el cuadrado no conmuta."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "greatest-counterexample",
+          "title": "The square of greatest with remaining",
+          "objects": [
+            {
+              "id": "a",
+              "label": "number[]"
+            },
+            {
+              "id": "b",
+              "label": "number[]"
+            },
+            {
+              "id": "oa",
+              "label": "Option<number>"
+            },
+            {
+              "id": "ob",
+              "label": "Option<number>"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "t",
+              "label": "mapArray(remaining)",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "r",
+              "label": "greatest",
+              "from": "b",
+              "to": "ob"
+            },
+            {
+              "id": "l",
+              "label": "greatest",
+              "from": "a",
+              "to": "oa"
+            },
+            {
+              "id": "u",
+              "label": "mapOption(remaining)",
+              "from": "oa",
+              "to": "ob"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "oa",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "ob",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "[200, 900]",
+          "b": "[800, 100]",
+          "oa": "some(900)",
+          "ob": "?"
+        },
+        "check": {
+          "question": {
+            "en": "What does `remaining` do that breaks the square?",
+            "es": "¿Qué hace `remaining` que rompe el cuadrado?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "It turns the order of the amounts around.",
+                "es": "Invierte el orden de los importes."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The greatest paid amount becomes the smallest remaining amount.",
+                "es": "El mayor importe pagado pasa a ser el menor importe restante."
+              }
+            },
+            {
+              "text": {
+                "en": "It removes a payment.",
+                "es": "Elimina un pago."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The two lists have the same length. Compare which element is the greatest in each.",
+                "es": "Las dos listas tienen la misma longitud. Compara qué elemento es el mayor en cada una."
+              }
+            }
+          ]
+        },
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
+        },
+        "differs": {
+          "left": [
+            "t",
+            "r"
+          ],
+          "right": [
+            "l",
+            "u"
+          ],
+          "leftValue": "some(800)",
+          "rightValue": "some(100)"
+        }
+      }
     },
     {
       "heading": {
@@ -214,6 +545,12 @@
           "en": "In a pure language, a function that works in the same way for each type obeys this condition without a separate proof. TypeScript does not give that guarantee. A generic function can use `typeof` or compare a value with 0. `firstNotZero` in the example has the type of `first`, and it breaks the square.",
           "es": "En un lenguaje puro, una función que trabaja igual para cada tipo cumple esta condición sin una demostración separada. TypeScript no da esa garantía. Una función genérica puede usar `typeof` o comparar un valor con 0. `firstNotZero` en el ejemplo tiene el tipo de `first` y rompe el cuadrado."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof",
+        "limits"
       ]
     }
   ],
@@ -237,8 +574,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/option.ts. It has the two functors and their maps.",
-          "es": "Guarda esto como src/option.ts. Tiene los dos funtores y sus map."
+          "en": "It has the two functors and their maps.",
+          "es": "Tiene los dos funtores y sus map."
         }
       },
       {
@@ -246,8 +583,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/letter-simple.ts. It raises each payment and uses one.",
-          "es": "Guarda esto como src/letter-simple.ts. Sube cada pago y usa uno."
+          "en": "It raises each payment and uses one.",
+          "es": "Sube cada pago y usa uno."
         }
       },
       {
@@ -255,8 +592,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/letter.ts. square gives the results of both paths, so a test can compare them.",
-          "es": "Guarda esto como src/letter.ts. square da los resultados de los dos caminos, para que una prueba pueda compararlos."
+          "en": "square gives the results of both paths, so a test can compare them.",
+          "es": "square da los resultados de los dos caminos, para que una prueba pueda compararlos."
         }
       },
       {
@@ -264,8 +601,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/letter-checks.ts. The last line is an expected error.",
-          "es": "Guarda esto como src/letter-checks.ts. La última línea es un error esperado."
+          "en": "The last line is an expected error.",
+          "es": "La última línea es un error esperado."
         }
       },
       {
@@ -273,8 +610,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/letter.test.js. The last two tests are counterexamples.",
-          "es": "Guarda esto como test/letter.test.js. Las dos últimas pruebas son contraejemplos."
+          "en": "The last two tests are counterexamples.",
+          "es": "Las dos últimas pruebas son contraejemplos."
         }
       },
       {

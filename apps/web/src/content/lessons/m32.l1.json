@@ -174,7 +174,48 @@
           "en": "With five steps there are five `if` statements and five joins of the record. If one join is missing, the audit record is not complete, and nobody sees it.",
           "es": "Con cinco pasos hay cinco `if` y cinco uniones del registro. Si falta una unión, el registro de auditoría no está completo, y nadie lo ve."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The table has no member `P-7`. How many lines does the record of this search have?",
+          "es": "La tabla no tiene al miembro `P-7`. ¿Cuántas líneas tiene el registro de esta búsqueda?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "0",
+              "es": "0"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The rule asks for a line also when the search fails.",
+              "es": "La regla pide una línea también cuando la búsqueda falla."
+            }
+          },
+          {
+            "text": {
+              "en": "1",
+              "es": "1"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The line for the employer is there. The search for the rate does not start.",
+              "es": "La línea del empleador está ahí. La búsqueda de la tasa no empieza."
+            }
+          },
+          {
+            "text": {
+              "en": "2",
+              "es": "2"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "There is no employer, so there is no second search.",
+              "es": "No hay empleador, así que no hay una segunda búsqueda."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -194,7 +235,147 @@
           "en": "`lift` takes a step with only the outer effect and puts its value in `some`. Use it for a step that writes a line and cannot fail.",
           "es": "`lift` toma un paso con solo el efecto exterior y pone su valor en `some`. Úsalo en un paso que escribe una línea y no puede fallar."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Two calls of `memberRate`. Each arrow is one search, and it writes one line in the record. A call that comes to `none` has no value, but its lines stay.",
+          "es": "Dos llamadas a `memberRate`. Cada flecha es una búsqueda, y escribe una línea en el registro. Una llamada que llega a `none` no tiene valor, pero sus líneas se quedan."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "searches",
+          "title": "Each arrow writes one line",
+          "objects": [
+            {
+              "id": "a",
+              "label": "P-1"
+            },
+            {
+              "id": "b",
+              "label": "E-1"
+            },
+            {
+              "id": "c",
+              "label": "5"
+            },
+            {
+              "id": "d",
+              "label": "P-2"
+            },
+            {
+              "id": "e",
+              "label": "E-9"
+            },
+            {
+              "id": "f",
+              "label": "none"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "i",
+              "label": "employer",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "j",
+              "label": "rate",
+              "from": "b",
+              "to": "c"
+            },
+            {
+              "id": "k",
+              "label": "employer",
+              "from": "d",
+              "to": "e"
+            },
+            {
+              "id": "l",
+              "label": "rate",
+              "from": "e",
+              "to": "f"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "f",
+                "x": 2,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "The office adds a rate for `E-9`. What changes in the result for `P-2`?",
+            "es": "La oficina añade una tasa para `E-9`. ¿Qué cambia en el resultado de `P-2`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Only the value",
+                "es": "Solo el valor"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The two searches occurred before also. Now the second one finds a rate.",
+                "es": "Las dos búsquedas ocurrían también antes. Ahora la segunda encuentra una tasa."
+              }
+            },
+            {
+              "text": {
+                "en": "Only the record",
+                "es": "Solo el registro"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The record had the two lines already.",
+                "es": "El registro ya tenía las dos líneas."
+              }
+            },
+            {
+              "text": {
+                "en": "The value and the record",
+                "es": "El valor y el registro"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A search writes its line before anybody knows if it finds a value.",
+                "es": "Una búsqueda escribe su línea antes de que alguien sepa si encuentra un valor."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -214,6 +395,11 @@
           "en": "A proof about a failure: if the first step gives `none` with the record `l`, the new `chain` calls `monad.of(none)`. For `Logged`, `of` has an empty record. The outer `chain` joins `l` and the empty record, and this is `l`. So the line of the failed search stays, and no line comes after it.",
           "es": "Una demostración sobre un fallo: si el primer paso da `none` con el registro `l`, el nuevo `chain` llama a `monad.of(none)`. En `Logged`, `of` tiene un registro vacío. El `chain` exterior une `l` y el registro vacío, y esto es `l`. Por eso la línea de la búsqueda fallida se queda, y ninguna línea llega después."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -237,8 +423,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/search-simple.ts. A `Map` gives the value for a key, or `undefined`. The data is synthetic.",
-          "es": "Guarda esto como src/search-simple.ts. Un `Map` da el valor de una clave, o `undefined`. Los datos son sintéticos."
+          "en": "A `Map` gives the value for a key, or `undefined`. The data is synthetic.",
+          "es": "Un `Map` da el valor de una clave, o `undefined`. Los datos son sintéticos."
         }
       },
       {
@@ -246,8 +432,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/search.ts. `Kinds` is the table of containers from lesson 21.2. `memberRate` has no `if`.",
-          "es": "Guarda esto como src/search.ts. `Kinds` es la tabla de contenedores de la lección 21.2. `memberRate` no tiene ningún `if`."
+          "en": "`Kinds` is the table of containers from lesson 21.2. `memberRate` has no `if`.",
+          "es": "`Kinds` es la tabla de contenedores de la lección 21.2. `memberRate` no tiene ningún `if`."
         }
       },
       {
@@ -255,8 +441,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/search-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/search-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -264,8 +450,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/search.test.js. The second test looks at the record after a failure.",
-          "es": "Guarda esto como test/search.test.js. La segunda prueba mira el registro después de un fallo."
+          "en": "The second test looks at the record after a failure.",
+          "es": "La segunda prueba mira el registro después de un fallo."
         }
       },
       {

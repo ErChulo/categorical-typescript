@@ -175,7 +175,37 @@
           "en": "Count the cases. An account and an employer can each be present or absent, so there are 2 × 2 = 4 cases. The rule permits two. A payment with no origin compiles, and the report shows `employer undefined`.",
           "es": "Cuenta los casos. La cuenta y el empleador pueden estar o faltar, así que hay 2 × 2 = 4 casos. La regla permite dos. Un pago sin origen compila, y el informe muestra `employer undefined`."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A third origin comes: a state fund. You add an optional field `fund?`. How many combinations of the three fields are there?",
+          "es": "Llega un tercer origen: un fondo del estado. Añades un campo opcional `fund?`. ¿Cuántas combinaciones de los tres campos hay?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "8",
+              "es": "8"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "2 × 2 × 2 = 8, and the rule permits only 3. Each new optional field makes the difference larger.",
+              "es": "2 × 2 × 2 = 8, y la regla permite solo 3. Cada campo opcional nuevo hace más grande la diferencia."
+            }
+          },
+          {
+            "text": {
+              "en": "6",
+              "es": "6"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The cases multiply, they do not add: each field is present or absent for each case of the others.",
+              "es": "Los casos se multiplican, no se suman: cada campo está o falta en cada caso de los otros."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -192,14 +222,148 @@
           "es": "Antes de estrechar una unión, puedes leer solo los campos que tienen todos sus miembros. Aquí es `amount`. Después de la comprobación `'account' in entry`, el compilador sabe que la entrada es un `Transfer`."
         },
         {
-          "en": "The two operations agree with the set law `(A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C)`. An approved entry is an approved transfer or an approved deduction. You write the approval one time.",
-          "es": "Las dos operaciones cumplen la ley de conjuntos `(A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C)`. Una entrada aprobada es una transferencia aprobada o una deducción aprobada. Escribes la aprobación una sola vez."
+          "en": "The two operations agree with a law of sets. An approved entry is an approved transfer or an approved deduction. You write the approval one time.",
+          "es": "Las dos operaciones cumplen una ley de conjuntos. Una entrada aprobada es una transferencia aprobada o una deducción aprobada. Escribes la aprobación una sola vez."
         },
         {
           "en": "A union is not always a sum. A sum, from module 11, keeps the side of each value. `number | number` is only `number`, and the side is lost. An object with an account and an employer is also in `Entry`. If a value must have one side only, add a tag.",
           "es": "Una unión no es siempre una suma. Una suma, del módulo 11, conserva el lado de cada valor. `number | number` es solo `number`, y el lado se pierde. Un objeto con cuenta y empleador también está en `Entry`. Si un valor debe tener un solo lado, añade una etiqueta."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "Distribution",
+            "es": "Distribución"
+          },
+          "formula": "(A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C)",
+          "meaning": {
+            "en": "\"A or B, and also C\" is the same as \"A and C, or B and C\".",
+            "es": "«A o B, y además C» es lo mismo que «A y C, o B y C»."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each arrow `⊆` goes from a set to a set that contains it. A union contains its parts, and an intersection is inside each of its parts.",
+          "es": "Cada flecha `⊆` va de un conjunto a un conjunto que lo contiene. Una unión contiene sus partes, y una intersección está dentro de cada una de sus partes."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "smaller-to-larger",
+          "title": "From the smaller set to the larger set",
+          "objects": [
+            {
+              "id": "t",
+              "label": "Transfer"
+            },
+            {
+              "id": "d",
+              "label": "Deduction"
+            },
+            {
+              "id": "e",
+              "label": "Entry"
+            },
+            {
+              "id": "x",
+              "label": "ApprovedEntry"
+            },
+            {
+              "id": "a",
+              "label": "Approval"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "⊆",
+              "from": "t",
+              "to": "e"
+            },
+            {
+              "id": "g",
+              "label": "⊆",
+              "from": "d",
+              "to": "e"
+            },
+            {
+              "id": "h",
+              "label": "⊆",
+              "from": "x",
+              "to": "e"
+            },
+            {
+              "id": "i",
+              "label": "⊆",
+              "from": "x",
+              "to": "a"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "t",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "d",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "e",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "x",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "a",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "`total` accepts a list of `Entry`. Can you give it a list of `Transfer`?",
+            "es": "`total` acepta una lista de `Entry`. ¿Puedes darle una lista de `Transfer`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "No: it needs the two types in the list.",
+                "es": "No: necesita los dos tipos en la lista."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "\"Or\" does not ask for the two. Each entry must be in one of the two sets.",
+                "es": "«O» no pide los dos. Cada entrada debe estar en uno de los dos conjuntos."
+              }
+            },
+            {
+              "text": {
+                "en": "Yes: follow the arrow.",
+                "es": "Sí: sigue la flecha."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Each `Transfer` is an `Entry`, so the function can read `amount` from each one.",
+                "es": "Cada `Transfer` es un `Entry`, así que la función puede leer `amount` en cada uno."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -219,6 +383,11 @@
           "en": "The proof of the set law has two directions. If `x` is in `(A ∪ B) ∩ C`, then `x` is in `C`, and it is in `A` or in `B`. In the first case it is in `A ∩ C`, and in the second it is in `B ∩ C`. The other direction reads the same steps backward. In the checks file, the compiler accepts the two assignments for our types.",
           "es": "La demostración de la ley de conjuntos tiene dos direcciones. Si `x` está en `(A ∪ B) ∩ C`, entonces `x` está en `C`, y está en `A` o en `B`. En el primer caso está en `A ∩ C`, y en el segundo está en `B ∩ C`. La otra dirección lee los mismos pasos al revés. En el archivo de comprobaciones, el compilador acepta las dos asignaciones con nuestros tipos."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -242,8 +411,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/entry-simple.ts. Each origin is optional, so an entry can have no origin.",
-          "es": "Guarda esto como src/entry-simple.ts. Cada origen es opcional, así que una entrada puede no tener origen."
+          "en": "Each origin is optional, so an entry can have no origin.",
+          "es": "Cada origen es opcional, así que una entrada puede no tener origen."
         }
       },
       {
@@ -251,8 +420,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/entry.ts. The types use the words \"or\" and \"also\" of the rule.",
-          "es": "Guarda esto como src/entry.ts. Los tipos usan las palabras «o» y «además» de la regla."
+          "en": "The types use the words \"or\" and \"also\" of the rule.",
+          "es": "Los tipos usan las palabras «o» y «además» de la regla."
         }
       },
       {
@@ -260,8 +429,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/entry-checks.ts. The three marked lines are expected errors. The last two functions check the set law.",
-          "es": "Guarda esto como src/entry-checks.ts. Las tres líneas marcadas son errores esperados. Las dos últimas funciones comprueban la ley de conjuntos."
+          "en": "The three marked lines are expected errors. The last two functions check the set law.",
+          "es": "Las tres líneas marcadas son errores esperados. Las dos últimas funciones comprueban la ley de conjuntos."
         }
       },
       {
@@ -269,8 +438,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/entry.test.js. The last test shows a limit of the union.",
-          "es": "Guarda esto como test/entry.test.js. La última prueba muestra un límite de la unión."
+          "en": "The last test shows a limit of the union.",
+          "es": "La última prueba muestra un límite de la unión."
         }
       },
       {

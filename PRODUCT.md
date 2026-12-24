@@ -74,7 +74,7 @@ offline.
 - All 12 capstones have a brief in both languages on their page, also offline, and an assessment. A
   pass means: answers checked, code not verified. C01 has a test file for download.
 - The workbench stores a requirement and annotations. No TypeScript laboratory, execution sandbox,
-  diagram editor or typed requirements model exists. TypeScript cannot run in the browser build
+  diagram editor or typed requirements model exists. 19 lessons have read-only figures. TypeScript cannot run in the browser build
   (OI-006, OI-035).
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
   (ADR 0006). The gated core mutations (attempts, lessons, module passes, runs, cycles, run

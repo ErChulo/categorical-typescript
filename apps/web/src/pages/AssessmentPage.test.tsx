@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act } from 'react';
+import { act, Fragment } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -8,6 +8,7 @@ import { I18nProvider } from '../i18n/index.tsx';
 import { STORAGE_KEY } from '../storage/progressStore.ts';
 import { pilotLearnerText } from '../content/testAttempts.ts';
 import { ProgressProvider, useProgress } from '../state/ProgressContext.tsx';
+import { CodeProvider } from '../state/CodeContext.tsx';
 import { AssessmentPage } from './AssessmentPage.tsx';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -55,7 +56,7 @@ function factInputs(): HTMLInputElement[] {
 
 function partEvidenceInputs(): HTMLTextAreaElement[] {
   return Array.from(
-    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": Your answer"]'),
+    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": Your explanation (not graded)"]'),
   );
 }
 
@@ -88,16 +89,19 @@ function fillPartEvidence(): void {
   }
 }
 
-async function renderAssessmentPage(lang: 'en' | 'es' = 'en'): Promise<void> {
+async function renderAssessmentPage(lang: 'en' | 'es' = 'en', drafts = false): Promise<void> {
+  const Store = drafts ? CodeProvider : Fragment;
   await act(async () => {
     root.render(
       <MemoryRouter initialEntries={[`/${lang}/assessment/M13`]}>
         <I18nProvider lang={lang}>
           <ProgressProvider initialLanguage={lang} initialTheme="light">
             <Probe />
-            <Routes>
-              <Route path="/:lang/assessment/:moduleId" element={<AssessmentPage />} />
-            </Routes>
+            <Store>
+              <Routes>
+                <Route path="/:lang/assessment/:moduleId" element={<AssessmentPage />} />
+              </Routes>
+            </Store>
           </ProgressProvider>
         </I18nProvider>
       </MemoryRouter>,
@@ -110,17 +114,29 @@ async function renderAssessmentPage(lang: 'en' | 'es' = 'en'): Promise<void> {
   );
 }
 
+/** Send the attempt: the submit asks once, and the second button uses the attempt. */
+async function sendAttempt(label: string): Promise<void> {
+  await act(async () => {
+    button(label).click();
+  });
+  const confirm = Array.from(container.querySelectorAll('button')).find((item) =>
+    item.textContent?.trim().startsWith('Yes, use attempt'),
+  );
+  if (confirm === undefined) throw new Error('missing the attempt question');
+  await act(async () => {
+    confirm.click();
+    confirm.click();
+  });
+}
+
 /** No numeric part score, running total or per-criterion credit is rendered before storage. */
 function expectNoPreSubmitCredit(form: Element | null | undefined): void {
   const text = form?.textContent ?? '';
   expect(text).not.toMatch(/This part scores|Esta parte suma/);
   expect(text).not.toMatch(/\b\d+\s*(?:of|de|\/)\s*(?:20|100)\b/i);
   expect(text).not.toMatch(/Score:\s*\d+|Puntuación:\s*\d+/i);
-  const criteria = Array.from(form?.querySelectorAll('.rubric-check') ?? []);
-  expect(criteria.length).toBeGreaterThan(0);
-  for (const criterion of criteria) {
-    expect(criterion.textContent ?? '').not.toMatch(/\b(?:points?|puntos?|credit|crédito)\b/i);
-  }
+  // The criteria say what a good answer contains, so they wait for the attempt.
+  expect(form?.querySelectorAll('.rubric-check') ?? []).toHaveLength(0);
 }
 
 beforeEach(() => {
@@ -156,15 +172,13 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(container.querySelector('.attempt-result')).toBeNull();
     expect(container.querySelector('.attempt-list')).toBeNull();
 
-    await act(async () => {
-      button('Submit attempt').click();
-    });
+    await sendAttempt('Submit attempt');
 
     expect(container.querySelector('.attempt-result')?.textContent).toContain(
-      'Score: 100 of 100.',
+      'Passed: 10 of 10 answers are correct.',
     );
     expect(container.querySelector('.attempt-list')?.textContent).toContain(
-      'Variant 1: 100 of 100',
+      'Attempt 1: 10 of 10 correct',
     );
     expect(latest!.record.modules['M13']?.attempts).toHaveLength(1);
     expect(latest!.record.modules['M13']?.attempts[0]).toMatchObject({
@@ -183,18 +197,133 @@ describe('AssessmentPage reviewed attempt form', () => {
     }
     fillPartEvidence();
 
-    await act(async () => {
-      button('Submit attempt').click();
-    });
-    expect(latest!.record.modules['M13']?.attempts).toHaveLength(1);
-    expect(container.textContent).toContain('Attempt 2 of 3');
-    await act(async () => {
-      button('Submit attempt').click();
-    });
-
+    await sendAttempt('Submit attempt');
     expect(latest!.record.modules['M13']?.attempts).toHaveLength(1);
     expect(latest!.record.modules['M13']?.attempts[0]?.variant).toBe(1);
     expect(container.textContent).toContain('Attempt 2 of 3');
+
+    // Each lesson has one link, with its wrong answers under it.
+    const links = () =>
+      Array.from(container.querySelectorAll('.failed-lesson > p > a')).map((item) =>
+        item.getAttribute('href'),
+      );
+    const lessons = ['/en/chapter/M13#lesson-M13.L1', '/en/chapter/M13#lesson-M13.L2'];
+    expect(links()).toEqual(lessons);
+    expect(container.querySelectorAll('.failed-checks > li')).toHaveLength(10);
+
+    // The answers are not stored, so a later visit names the five parts.
+    await act(async () => {
+      root.unmount();
+    });
+    root = createRoot(container);
+    await renderAssessmentPage();
+    expect(links()).toEqual(lessons);
+    expect(container.querySelectorAll('.failed-checks > li')).toHaveLength(5);
+  });
+
+  it('sends nothing while a field is blank, and names each blank field', async () => {
+    await renderAssessmentPage();
+    fillCorrectAnswers();
+    fillPartEvidence();
+    setTextValue(factInputs()[3]!, '  ');
+    setTextValue(partEvidenceInputs()[4]!, '');
+    await act(async () => {
+      button('Submit attempt').click();
+    });
+    const list = container.querySelector('.blank-list');
+    expect(Array.from(list?.querySelectorAll('a') ?? []).map((item) => item.textContent)).toEqual([
+      'Part 2, question 2',
+      'Part 5, your explanation',
+    ]);
+    expect(factInputs()[3]!.getAttribute('aria-invalid')).toBe('true');
+    expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
+
+    await act(async () => {
+      list!.querySelector('a')!.click();
+    });
+    expect(document.activeElement).toBe(factInputs()[3]);
+    setTextValue(factInputs()[3]!, 'a value');
+    setTextValue(partEvidenceInputs()[4]!, 'Work.');
+    expect(container.querySelector('.blank-list')).toBeNull();
+  });
+
+  it('asks before it uses an attempt, and the learner can go back', async () => {
+    await renderAssessmentPage();
+    fillCorrectAnswers();
+    fillPartEvidence();
+    await act(async () => {
+      button('Submit attempt').click();
+    });
+    expect(container.textContent).toContain('This uses attempt 1 of 3.');
+    expect(document.activeElement).toBe(button('Yes, use attempt 1'));
+    await act(async () => {
+      button('Go back to my answers').click();
+    });
+    expect(document.activeElement).toBe(button('Submit attempt'));
+    expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
+  });
+
+  it('keeps unsent answers after the page closes, and clears them after the attempt', async () => {
+    await renderAssessmentPage('en', true);
+    setTextValue(factInputs()[0]!, '4');
+    setTextValue(partEvidenceInputs()[0]!, 'Two choices for each argument.');
+    await waitFor(
+      () =>
+        container.querySelector('.exercise-actions [role="status"]')?.textContent === 'Saved'
+          ? true
+          : null,
+      'the saved draft',
+    );
+    await act(async () => {
+      root.unmount();
+    });
+    root = createRoot(container);
+    await renderAssessmentPage('en', true);
+    expect(factInputs()[0]!.value).toBe('4');
+    expect(partEvidenceInputs()[0]!.value).toBe('Two choices for each argument.');
+
+    for (const input of factInputs()) setTextValue(input, 'wrong');
+    fillPartEvidence();
+    await sendAttempt('Submit attempt');
+    await waitFor(
+      () => (container.textContent?.includes('Attempt 2 of 3') ? true : null),
+      'the second attempt',
+    );
+    expect(factInputs().every((input) => input.value === '')).toBe(true);
+    // The criteria appear with the result, next to the text that the learner sent.
+    expect(container.querySelectorAll('.attempt-result .rubric-check')).toHaveLength(20);
+    expect(container.querySelector('.self-check-text')?.textContent).toBe(
+      'Work and derivation for part 1.',
+    );
+  });
+
+  it('offers the chapter reset with its scope when no attempts are left', async () => {
+    let fakeNow = 1_000_000;
+    vi.spyOn(Date, 'now').mockImplementation(() => fakeNow);
+    await renderAssessmentPage();
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      await waitFor(
+        () => (container.textContent?.includes(`Attempt ${attempt} of 3`) ? true : null),
+        `attempt ${attempt}`,
+      );
+      for (const input of factInputs()) setTextValue(input, 'wrong');
+      fillPartEvidence();
+      await sendAttempt('Submit attempt');
+      fakeNow += 2_000;
+    }
+    expect(container.textContent).toContain('No attempts left. The limit is 3.');
+    await act(async () => {
+      button('Reset chapter').click();
+    });
+    expect(container.querySelector('.reset-scope')?.textContent).toContain('This also clears');
+    await act(async () => {
+      button('Yes, reset chapter').click();
+    });
+    expect(container.textContent).toContain('M13 was reset. A new cycle started.');
+    await waitFor(
+      () => (container.textContent?.includes('Attempt 1 of 3') ? true : null),
+      'the new cycle',
+    );
   });
 
   it('shows the Spanish reviewed rule and evidence warning without a pre-submit score', async () => {
@@ -202,9 +331,9 @@ describe('AssessmentPage reviewed attempt form', () => {
     fillCorrectAnswers();
     const form = container.querySelector('ol.assessment-parts')?.parentElement;
     expect(form?.textContent ?? '').toContain(
-      'Cada parte también necesita evidencia escrita que no esté vacía.',
+      'Cada parte también necesita tu explicación; el curso no califica ese texto.',
     );
-    expect(form?.textContent ?? '').toContain('Una respuesta vacía o incorrecta hace fallar el intento.');
+    expect(form?.textContent ?? '').toContain('Una respuesta incorrecta hace fallar el intento.');
     expectNoPreSubmitCredit(form);
     expect(findButton('Enviar intento')).toBeDefined();
     expect(container.querySelector('.attempt-result')).toBeNull();
@@ -228,9 +357,7 @@ describe('AssessmentPage reviewed attempt form', () => {
 
     for (const input of factInputs()) setTextValue(input, 'wrong');
     fillPartEvidence();
-    await act(async () => {
-      button('Submit attempt').click();
-    });
+    await sendAttempt('Submit attempt');
     const second = await waitFor(
       () => latest!.record.runAttempts.find((attempt) => attempt.attemptNumber === 2) ?? null,
       'the retry assignment',

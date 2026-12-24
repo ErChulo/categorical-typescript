@@ -3,6 +3,7 @@ import { CAPSTONES, capstoneMissingPrerequisites } from '@ct/course-core';
 import { getCapstoneAssessment } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { PrerequisiteText } from './PrerequisiteLinks.tsx';
 import { StatusBadge } from './StatusBadge.tsx';
 
 /**
@@ -33,7 +34,7 @@ export function CapstoneList() {
                 </p>
                 {locked && (
                   <p className="small muted">
-                    {t('capstone.lockedHint', { prerequisites: missing.join(', ') })}
+                    <PrerequisiteText text={t('capstone.lockedHint')} ids={missing} />
                   </p>
                 )}
               </div>

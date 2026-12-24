@@ -22,6 +22,7 @@ import {
   ensureCourseRun,
   lessonProgress,
   markLessonComplete,
+  markLessonIncomplete,
   markModulePassed,
   missingPrerequisites,
   nextModuleStep,
@@ -470,6 +471,23 @@ describe('progress rules', () => {
     ).toBe('PASSED');
   });
 
+  it('takes back a lesson mark, but not from a passed module', () => {
+    const marked = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
+    if (!marked.ok) throw new Error(marked.error);
+    const undone = markLessonIncomplete(marked.record, m01, 'M01.L1', NOW, baseContext);
+    if (!undone.ok) throw new Error(undone.error);
+    expect(undone.record.modules['M01']?.lessonsCompleted).toEqual([]);
+    expect(markLessonIncomplete(undone.record, m01, 'M01.L1', NOW, baseContext).ok).toBe(false);
+    const passed = {
+      ...marked.record,
+      modules: { M01: { lessonsCompleted: ['M01.L1'], passedAt: NOW, attempts: [] } },
+    };
+    expect(markLessonIncomplete(passed, m01, 'M01.L1', NOW, baseContext)).toEqual({
+      ok: false,
+      error: 'Module M01 is passed. Reset the chapter to start again.',
+    });
+  });
+
   it('does not record a lesson twice', () => {
     const first = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
     if (!first.ok) throw new Error('expected ok');
@@ -846,6 +864,16 @@ describe('progress schema', () => {
     };
     expect(validateImportedProgress(record, context)).toEqual({ ok: true, record });
     expect(deriveModuleStatus(record, m13, modules)).toBe('PASSED');
+  });
+
+  it('reads a version 7 file with its theme, and accepts the theme system only in version 8', () => {
+    const seven = { ...empty(), schemaVersion: 7, theme: 'light' };
+    expect(parseProgressText(JSON.stringify(seven))).toEqual({
+      ok: true,
+      record: { ...seven, schemaVersion: PROGRESS_SCHEMA_VERSION },
+    });
+    expect(parseProgressText(JSON.stringify({ ...seven, theme: 'system' })).ok).toBe(false);
+    expect(parseProgressText(JSON.stringify({ ...empty(), theme: 'system' })).ok).toBe(true);
   });
 
   it('keeps the old rule for a learner who reset M13 in the old revision', () => {

@@ -175,7 +175,48 @@
           "en": "For the documents, the simple solution uses `documents.every((complete) => complete)`. For an empty list, `every` gives `true`. The program pays a member without documents, and there is no error message.",
           "es": "Para los documentos, la solución simple usa `documents.every((complete) => complete)`. Con una lista vacía, `every` da `true`. El programa paga a un miembro sin documentos, y no hay ningún mensaje de error."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A loop finds the largest amount. It starts with 0 and keeps the larger number each time. The list has two corrections, -50 and -20 (fictional). What does it give?",
+          "es": "Un bucle busca el importe mayor. Empieza con 0 y guarda cada vez el número mayor. La lista tiene dos correcciones, -50 y -20 (ficticias). ¿Qué da?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "-20",
+              "es": "-20"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "This is the largest amount in the list, but 0 is larger, and the loop started with 0.",
+              "es": "Este es el importe mayor de la lista, pero 0 es mayor, y el bucle empezó con 0."
+            }
+          },
+          {
+            "text": {
+              "en": "0",
+              "es": "0"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "0 is not in the list. It is a safe start for a sum, but not for a maximum. Each operation has its own start value.",
+              "es": "0 no está en la lista. Es un comienzo seguro para una suma, pero no para un máximo. Cada operación tiene su propio valor inicial."
+            }
+          },
+          {
+            "text": {
+              "en": "-50",
+              "es": "-50"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "-50 is the smallest number here.",
+              "es": "-50 es aquí el número menor."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -184,8 +225,8 @@
       },
       "paragraphs": [
         {
-          "en": "A monoid is a set with an associative operation `•` and an identity element `e`. The identity laws are `e • x = x` and `x • e = x`. For addition of integers, `e` is 0. For \"and\" on truth values, `e` is `true`. The identity is the correct answer for an empty list, because it changes nothing.",
-          "es": "Un monoide es un conjunto con una operación asociativa `•` y un elemento identidad `e`. Las leyes de identidad son `e • x = x` y `x • e = x`. Para la suma de enteros, `e` es 0. Para «y» sobre valores de verdad, `e` es `true`. La identidad es la respuesta correcta para una lista vacía, porque no cambia nada."
+          "en": "The set of the numbers with addition has a value that changes nothing: 0. Call it the identity, `e`. For \"and\" on truth values, `e` is `true`. The identity is the correct answer for an empty list, because it changes nothing.",
+          "es": "Los números con la suma tienen un valor que no cambia nada: 0. Llámalo identidad, `e`. Para «y» sobre valores de verdad, `e` es `true`. La identidad es la respuesta correcta para una lista vacía, porque no cambia nada."
         },
         {
           "en": "The type `Monoid<T>` has two fields, `empty` and `combine`. The function `fold` starts with `empty` and combines each element. One tested loop now serves sums, subtotals and conditions.",
@@ -195,7 +236,195 @@
           "en": "The mathematics does not decide the business rule. \"All documents of an empty list are complete\" is true in logic. The rule says that this member is not ready. So `isReady` needs a second predicate: the list is not empty. The monoid makes the empty case visible, and the rule decides it.",
           "es": "Las matemáticas no deciden la regla de negocio. «Todos los documentos de una lista vacía están completos» es verdadero en lógica. La regla dice que este miembro no está listo. Por eso `isReady` necesita un segundo predicado: la lista no está vacía. El monoide hace visible el caso vacío, y la regla lo decide."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Monoid",
+            "es": "Monoide"
+          },
+          "meaning": {
+            "en": "A set with an associative operation `•` and an identity `e`.",
+            "es": "Un conjunto con una operación asociativa `•` y una identidad `e`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Left identity",
+            "es": "Identidad izquierda"
+          },
+          "formula": "e • x = x",
+          "meaning": {
+            "en": "Start with the identity, and `x` does not change.",
+            "es": "Empieza con la identidad, y `x` no cambia."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Right identity",
+            "es": "Identidad derecha"
+          },
+          "formula": "x • e = x",
+          "meaning": {
+            "en": "End with the identity, and `x` does not change.",
+            "es": "Termina con la identidad, y `x` no cambia."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "Path 1 joins the two parts and adds the complete list. Path 2 adds each part and then combines the two totals. The two paths give 400.",
+          "es": "El camino 1 une las dos partes y suma la lista completa. El camino 2 suma cada parte y después combina los dos totales. Los dos caminos dan 400."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "cut-the-list",
+          "title": "Cut the list, get the same total",
+          "objects": [
+            {
+              "id": "a",
+              "label": "T[], T[]"
+            },
+            {
+              "id": "b",
+              "label": "T[]"
+            },
+            {
+              "id": "c",
+              "label": "T, T"
+            },
+            {
+              "id": "d",
+              "label": "T"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "join",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "g",
+              "label": "fold",
+              "from": "b",
+              "to": "d"
+            },
+            {
+              "id": "h",
+              "label": "fold, fold",
+              "from": "a",
+              "to": "c"
+            },
+            {
+              "id": "i",
+              "label": "•",
+              "from": "c",
+              "to": "d"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "fold ∘ join = • ∘ (fold, fold)",
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [
+                "h",
+                "i"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "d",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "100 | 250 50",
+          "b": "100 250 50",
+          "c": "100, 300",
+          "d": "400"
+        },
+        "unit": {
+          "en": "Contributions in euros (fictional).",
+          "es": "Aportaciones en euros (ficticias)."
+        },
+        "money": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "check": {
+          "question": {
+            "en": "Now the second part is the empty list. Which law keeps the total at 400?",
+            "es": "Ahora la segunda parte es la lista vacía. ¿Qué ley mantiene el total en 400?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`x • e = x`",
+                "es": "`x • e = x`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The empty part gives `e`, and `400 • e` is 400. With a wrong `e`, each cut changes the total.",
+                "es": "La parte vacía da `e`, y `400 • e` es 400. Con un `e` incorrecto, cada corte cambia el total."
+              }
+            },
+            {
+              "text": {
+                "en": "`e • x = x`",
+                "es": "`e • x = x`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This law is for an empty first part.",
+                "es": "Esta ley es para una primera parte vacía."
+              }
+            },
+            {
+              "text": {
+                "en": "`x • y = y • x`",
+                "es": "`x • y = y • x`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "A monoid does not promise this law. Here the order did not change.",
+                "es": "Un monoide no promete esta ley. Aquí el orden no ha cambiado."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -215,6 +444,11 @@
           "en": "The right identity law, associativity and induction show that a long list can be cut at any place. `fold(first part) • fold(second part) = fold(complete list)`. With an empty second part, this is the law `x • e = x`. Each new element at the end of the second part follows from associativity.",
           "es": "La ley de identidad derecha, la asociatividad y la inducción muestran que una lista larga se puede cortar en cualquier lugar. `fold(primera parte) • fold(segunda parte) = fold(lista completa)`. Con una segunda parte vacía, es la ley `x • e = x`. Cada elemento nuevo al final de la segunda parte se sigue de la asociatividad."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -238,8 +472,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/fold-simple.ts. Both functions have a problem with an empty list.",
-          "es": "Guarda esto como src/fold-simple.ts. Las dos funciones tienen un problema con una lista vacía."
+          "en": "Both functions have a problem with an empty list.",
+          "es": "Las dos funciones tienen un problema con una lista vacía."
         }
       },
       {
@@ -247,8 +481,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/monoid.ts. isReady has the decision of the rule about the empty list.",
-          "es": "Guarda esto como src/monoid.ts. isReady tiene la decisión de la regla sobre la lista vacía."
+          "en": "isReady has the decision of the rule about the empty list.",
+          "es": "isReady tiene la decisión de la regla sobre la lista vacía."
         }
       },
       {
@@ -256,8 +490,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/monoid-checks.ts. The compiler rejects the wrong type and accepts the wrong law.",
-          "es": "Guarda esto como src/monoid-checks.ts. El compilador rechaza el tipo equivocado y acepta la ley equivocada."
+          "en": "The compiler rejects the wrong type and accepts the wrong law.",
+          "es": "El compilador rechaza el tipo equivocado y acepta la ley equivocada."
         }
       },
       {
@@ -265,8 +499,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/monoid.test.js. The fourth test shows that a test can find a wrong law.",
-          "es": "Guarda esto como test/monoid.test.js. La cuarta prueba muestra que una prueba puede encontrar una ley equivocada."
+          "en": "The fourth test shows that a test can find a wrong law.",
+          "es": "La cuarta prueba muestra que una prueba puede encontrar una ley equivocada."
         }
       },
       {

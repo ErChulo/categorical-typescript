@@ -28,6 +28,12 @@
  * element says `present` with evidence or `planned`. A verified lesson must present
  * all sixteen elements.
  *
+ * A section can also have a `figure`: a diagram document (ADR 0008) with a caption and one
+ * question, `statements` (definitions and laws, each with its formula on its own line) and a
+ * `table`. In place of a figure it can have a `chart` of one pension idea, or
+ * only a `predict` question. A section about evidence says the `evidence` kind of each paragraph. These fields are
+ * optional, so version 5 files without them stay valid.
+ *
  * Pure: no browser, no React, no file system, no clock.
  */
 
@@ -35,6 +41,7 @@ import { z } from 'zod';
 import { compileCommands } from './compiler.ts';
 import { CONCEPT_ID_PATTERN } from './concepts.ts';
 import type { CourseModule } from './curriculum.ts';
+import { diagramDocumentSchema, validateDiagram } from './diagram.ts';
 import { compareVersions } from './version.ts';
 
 export const LESSON_SCHEMA_VERSION = 5;
@@ -106,12 +113,248 @@ const localizedTextSchema = z
   })
   .strict();
 
+/** The diagram kinds that a lesson page can draw. */
+const FIGURE_KINDS = ['directed-graph', 'commutative-diagram', 'state-machine'] as const;
+
+/** One question about the figure. The page gives the feedback and stores nothing. */
+const figureCheckSchema = z
+  .object({
+    question: localizedTextSchema,
+    options: z
+      .array(
+        z
+          .object({ text: localizedTextSchema, correct: z.boolean(), feedback: localizedTextSchema })
+          .strict(),
+      )
+      .min(2)
+      .max(4),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.options.filter((option) => option.correct).length !== 1) {
+      ctx.addIssue({ code: 'custom', path: ['options'], message: 'Exactly one option must be correct.' });
+    }
+  });
+
+/**
+ * A figure is a diagram document and the words around it. The semantic checks of `diagram.ts` run
+ * here, so a square that says it commutes must state an equation between two parallel paths.
+ * `values` puts one sample value under an object.
+ */
+const figureSchema = z
+  .object({
+    caption: localizedTextSchema,
+    diagram: diagramDocumentSchema,
+    values: z.record(z.string(), nonBlank.max(40)).optional(),
+    /** What the numbers in the figure count, such as cents. */
+    unit: localizedTextSchema.optional(),
+    /** The objects whose value is an amount of money. The unit names the money in words. */
+    money: z.array(nonBlank).min(1).optional(),
+    /** A counterexample: two paths with the same ends that give two different values. */
+    differs: z
+      .object({
+        left: z.array(nonBlank).min(1),
+        right: z.array(nonBlank).min(1),
+        leftValue: nonBlank.max(40),
+        rightValue: nonBlank.max(40),
+      })
+      .strict()
+      .optional(),
+    check: figureCheckSchema,
+  })
+  .strict()
+  .superRefine(({ diagram, values, unit, money, differs }, ctx) => {
+    const fail = (path: string, message: string): void => {
+      ctx.addIssue({ code: 'custom', path: [path], message });
+    };
+    if (diagram.kind !== 'directed-graph' && diagram.kind !== 'commutative-diagram' && diagram.kind !== 'state-machine') {
+      fail('diagram', `A lesson figure must be one of: ${FIGURE_KINDS.join(', ')}.`);
+      return;
+    }
+    for (const issue of validateDiagram(diagram)) fail('diagram', `${issue.path}: ${issue.message}`);
+    const ids = (diagram.kind === 'state-machine' ? diagram.states : diagram.objects).map((item) => item.id);
+    const placed = diagram.layout?.nodes ?? [];
+    if ([...ids].sort().join() !== placed.map((node) => node.id).sort().join()) {
+      fail('diagram', 'The layout must place each object one time.');
+    }
+    if (placed.some(({ x, y }) => !Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x > 4 || y > 4)) {
+      fail('diagram', 'A layout position must be a whole column and row from 0 to 4.');
+    }
+    if (new Set(placed.map(({ x, y }) => `${x},${y}`)).size !== placed.length) {
+      fail('diagram', 'Two objects have the same position.');
+    }
+    for (const key of Object.keys(values ?? {})) {
+      if (!ids.includes(key)) fail('values', `Object ${key} is not in the diagram.`);
+    }
+    if (money !== undefined) {
+      if (unit === undefined) fail('money', 'An amount of money needs a unit in words.');
+      if (money.some((id) => values?.[id] === undefined)) fail('money', 'Each amount of money needs a value.');
+    }
+    if (differs !== undefined) {
+      const arrows = diagram.kind === 'state-machine' ? [] : diagram.arrows;
+      const ends = [differs.left, differs.right].map((path) => {
+        const steps = path.map((id) => arrows.find((arrow) => arrow.id === id));
+        const joined = steps.every((step, index) => step !== undefined && (index === 0 || steps[index - 1]?.to === step.from));
+        return joined ? `${steps[0]?.from} ${steps.at(-1)?.to}` : null;
+      });
+      if (ends[0] === null || ends[0] !== ends[1]) fail('differs', 'The two paths must run and have the same ends.');
+      if (differs.leftValue === differs.rightValue) fail('differs', 'A counterexample needs two different values.');
+      if (diagram.kind !== 'state-machine' && diagram.equations.length > 0) {
+        fail('differs', 'A counterexample states no equation.');
+      }
+    }
+  });
+
+/**
+ * A chart of one idea: a line of service, a step function of the years, the pay of some months, or
+ * tasks that wait for each other. The learner changes one value and reads the result. The page
+ * calculates each result from these numbers, so the drawing and the text below it cannot disagree.
+ */
+const chartWords = {
+  caption: localizedTextSchema,
+  /** The name of the value that the learner moves. */
+  input: localizedTextSchema,
+  start: z.number().min(0),
+  check: figureCheckSchema,
+};
+const wholeAmount = z.number().int().min(0).max(1_000_000_000);
+const limitFields = { from: z.number().min(0) };
+const chartSchema = z
+  .discriminatedUnion('kind', [
+    z
+      .object({
+        ...chartWords,
+        kind: z.literal('service-timeline'),
+        max: z.number().int().min(2).max(12),
+        bands: z.array(z.object({ ...limitFields, label: localizedTextSchema }).strict()).min(2).max(4),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        kind: z.literal('vesting-steps'),
+        max: z.number().int().min(2).max(12),
+        /** The name of the function that the chart draws. */
+        call: nonBlank.max(40),
+        bands: z.array(z.object({ ...limitFields, percent: z.number().min(0).max(100) }).strict()).min(2).max(4),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        kind: z.literal('cash-flow'),
+        unit: localizedTextSchema,
+        whole: localizedTextSchema,
+        part: localizedTextSchema,
+        /** The words for a period in which the whole is 0, so the rate has no value. */
+        none: localizedTextSchema,
+        periods: z.array(z.object({ whole: wholeAmount, part: wholeAmount }).strict()).min(2).max(8),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        /** Tasks that start in order, with a limit that the learner selects. */
+        kind: z.literal('schedule'),
+        unit: localizedTextSchema,
+        /** The largest limit that the rule permits. */
+        permitted: z.number().int().min(1).optional(),
+        tasks: z
+          .array(z.object({ name: localizedTextSchema, seconds: z.number().int().min(1).max(9) }).strict())
+          .min(2)
+          .max(6),
+      })
+      .strict(),
+  ])
+  .superRefine((chart, ctx) => {
+    const fail = (path: string, message: string): void => {
+      ctx.addIssue({ code: 'custom', path: [path], message });
+    };
+    if (chart.kind === 'cash-flow') {
+      if (!Number.isInteger(chart.start) || chart.start < 1 || chart.start > chart.periods.length) {
+        fail('start', 'The start must be the number of one period.');
+      }
+      if (chart.periods.some(({ whole, part }) => part > whole)) {
+        fail('periods', 'The part cannot be larger than the whole.');
+      }
+      if (chart.periods.every(({ whole }) => whole === 0)) fail('periods', 'One period must have an amount.');
+      return;
+    }
+    if (chart.kind === 'schedule') {
+      const count = chart.tasks.length;
+      if (!Number.isInteger(chart.start) || chart.start < 1 || chart.start > count) {
+        fail('start', 'The start must be a limit from 1 to the number of tasks.');
+      }
+      if ((chart.permitted ?? 1) > count) fail('permitted', 'The permitted limit is larger than the number of tasks.');
+      return;
+    }
+    if (chart.start > chart.max) fail('start', 'The start must be on the axis.');
+    const limits = chart.bands.map((band) => band.from);
+    if (limits[0] !== 0 || limits.some((from, index) => index > 0 && from <= limits[index - 1]!)) {
+      fail('bands', 'The bands must start at 0 and go up.');
+    }
+    if (limits.at(-1)! >= chart.max) fail('bands', 'Each band must start before the end of the axis.');
+  });
+
+/** A definition or a law. It has its own block, so a learner can find it without the prose. */
+const statementSchema = z
+  .object({
+    kind: z.enum(['definition', 'law']),
+    name: localizedTextSchema,
+    /** Mathematics or TypeScript, the same in both languages. A law must have one. */
+    formula: nonBlank.max(200).optional(),
+    meaning: localizedTextSchema,
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.kind === 'law' && value.formula === undefined) {
+      ctx.addIssue({ code: 'custom', path: ['formula'], message: 'A law needs a formula.' });
+    }
+  });
+
+/** A small table. The first column names the row. */
+const tableSchema = z
+  .object({
+    caption: localizedTextSchema,
+    columns: z.array(localizedTextSchema).min(2).max(6),
+    rows: z.array(z.array(localizedTextSchema)).min(2).max(12),
+  })
+  .strict()
+  .superRefine(({ columns, rows }, ctx) => {
+    rows.forEach((row, index) => {
+      if (row.length !== columns.length) {
+        ctx.addIssue({ code: 'custom', path: ['rows', index], message: 'Each row needs one cell for each column.' });
+      }
+    });
+  });
+
+export const EVIDENCE_KINDS = ['compiler', 'tests', 'proof', 'limits'] as const;
+
 const sectionSchema = z
   .object({
     heading: localizedTextSchema,
     paragraphs: z.array(localizedTextSchema).min(1),
+    /** Which check each paragraph is about, in the same order. */
+    evidence: z.array(z.enum(EVIDENCE_KINDS)).optional(),
+    statements: z.array(statementSchema).min(1).max(5).optional(),
+    table: tableSchema.optional(),
+    figure: figureSchema.optional(),
+    chart: chartSchema.optional(),
+    /** One question to answer before the next section. A figure and a chart have their own question. */
+    predict: figureCheckSchema.optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.figure !== undefined && value.chart !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['chart'], message: 'A section has one figure or one chart.' });
+    }
+    if (value.predict !== undefined && (value.figure !== undefined || value.chart !== undefined)) {
+      ctx.addIssue({ code: 'custom', path: ['predict'], message: 'The figure of this section has a question.' });
+    }
+    if (value.evidence !== undefined && value.evidence.length !== value.paragraphs.length) {
+      ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'Each paragraph needs one evidence kind.' });
+    }
+  });
 
 /** A block of code, a command or literal text, with the language it is written in. */
 const blockFields = {
@@ -431,11 +674,12 @@ const compositionVisualSchema = z
     caption: localizedTextSchema,
     model: z
       .object({
-        min: z.number().int().min(0).max(100),
-        max: z.number().int().min(1).max(100),
-        initial: z.number().int().min(0).max(100),
-        factor: z.number().int().min(1).max(10),
-        offset: z.number().int().min(-100).max(100),
+        min: z.number().int().min(0).max(1000),
+        max: z.number().int().min(1).max(1000),
+        initial: z.number().int().min(0).max(1000),
+        stride: z.number().int().min(1).max(100).optional(),
+        factor: z.number().int().min(1).max(12),
+        offset: z.number().int().min(-1000).max(1000),
       })
       .strict(),
   })
@@ -446,6 +690,10 @@ const compositionVisualSchema = z
     }
     if (value.model.initial < value.model.min || value.model.initial > value.model.max) {
       ctx.addIssue({ code: 'custom', path: ['model', 'initial'], message: 'initial must be inside the range.' });
+    }
+    const { min, max, initial, stride = 1 } = value.model;
+    if ((initial - min) % stride !== 0 || (max - min) % stride !== 0) {
+      ctx.addIssue({ code: 'custom', path: ['model', 'stride'], message: 'initial and max must be on a stride from min.' });
     }
   });
 
@@ -566,6 +814,8 @@ export type LocalizedContent = z.infer<typeof localizedTextSchema>;
 export type InstructionalElement = z.infer<typeof instructionalElementSchema>;
 export type InstructionalContract = z.infer<typeof instructionalContractSchema>;
 export type LessonSection = z.infer<typeof sectionSchema>;
+export type LessonFigure = z.infer<typeof figureSchema>;
+export type LessonChart = z.infer<typeof chartSchema>;
 export type LessonStep = z.infer<typeof stepSchema>;
 export type PracticeItem = z.infer<typeof practiceSchema>;
 export type LessonExercise = z.infer<typeof exerciseSchema>;

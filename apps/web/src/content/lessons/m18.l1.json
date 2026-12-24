@@ -31,7 +31,8 @@
       "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
-      "status": "planned"
+      "status": "present",
+      "evidence": "sections.2.figure variance-arrows"
     },
     "IC07": {
       "status": "present",
@@ -170,7 +171,48 @@
           "en": "The simple solution is one function for retired members with the two checks in it. It is correct. The office also has a list of active members, and that list needs the first check again. So you copy it.",
           "es": "La solución simple es una función para jubilados con las dos comprobaciones dentro. Es correcta. La oficina tiene también una lista de miembros activos, y esa lista necesita otra vez la primera comprobación. Entonces la copias."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The check of the number is now in two functions. The numbers change from `P-` to `Q-`, and somebody corrects only one function. What does the compiler show?",
+          "es": "La comprobación del número está ahora en dos funciones. Los números cambian de `P-` a `Q-`, y alguien corrige solo una función. ¿Qué muestra el compilador?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "An error in the old copy",
+              "es": "Un error en la copia antigua"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The old copy is a correct program. It only has an old rule.",
+              "es": "La copia antigua es un programa correcto. Solo tiene una regla antigua."
+            }
+          },
+          {
+            "text": {
+              "en": "Nothing",
+              "es": "Nada"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The two functions have correct types. Now one list accepts a number that the other list rejects.",
+              "es": "Las dos funciones tienen tipos correctos. Ahora una lista acepta un número que la otra lista rechaza."
+            }
+          },
+          {
+            "text": {
+              "en": "A warning about two equal functions",
+              "es": "Un aviso sobre dos funciones iguales"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The compiler does not look for copies.",
+              "es": "El compilador no busca copias."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -194,7 +236,210 @@
           "en": "`Store<A>` gives and receives values of `A`. It needs the two directions, so no arrow is left. This is invariance.",
           "es": "`Store<A>` da y recibe valores de `A`. Necesita las dos direcciones, así que no queda ninguna flecha. Esto es invarianza."
         }
-      ]
+      ],
+      "table": {
+        "caption": {
+          "en": "`Retired ≤ Member`: what occurs to the arrow",
+          "es": "`Retired ≤ Member`: qué le ocurre a la flecha"
+        },
+        "columns": [
+          {
+            "en": "Type",
+            "es": "Tipo"
+          },
+          {
+            "en": "Values of `A`",
+            "es": "Valores de `A`"
+          },
+          {
+            "en": "Arrow",
+            "es": "Flecha"
+          },
+          {
+            "en": "Name",
+            "es": "Nombre"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "`Source<A>`",
+              "es": "`Source<A>`"
+            },
+            {
+              "en": "go out",
+              "es": "salen"
+            },
+            {
+              "en": "`Source<Retired> ≤ Source<Member>`",
+              "es": "`Source<Retired> ≤ Source<Member>`"
+            },
+            {
+              "en": "covariant",
+              "es": "covariante"
+            }
+          ],
+          [
+            {
+              "en": "`Check<A>`",
+              "es": "`Check<A>`"
+            },
+            {
+              "en": "go in",
+              "es": "entran"
+            },
+            {
+              "en": "`Check<Member> ≤ Check<Retired>`",
+              "es": "`Check<Member> ≤ Check<Retired>`"
+            },
+            {
+              "en": "contravariant",
+              "es": "contravariante"
+            }
+          ],
+          [
+            {
+              "en": "`Store<A>`",
+              "es": "`Store<A>`"
+            },
+            {
+              "en": "go in and out",
+              "es": "entran y salen"
+            },
+            {
+              "en": "no arrow",
+              "es": "ninguna flecha"
+            },
+            {
+              "en": "invariant",
+              "es": "invariante"
+            }
+          ]
+        ]
+      },
+      "figure": {
+        "caption": {
+          "en": "An arrow `≤` says: you can use the first type in the place of the second. `Source` keeps the direction of the top arrow, and `Check` turns it.",
+          "es": "Una flecha `≤` dice: puedes usar el primer tipo en el lugar del segundo. `Source` conserva la dirección de la flecha de arriba, y `Check` la invierte."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "variance-arrows",
+          "title": "The direction of three arrows",
+          "objects": [
+            {
+              "id": "r",
+              "label": "Retired"
+            },
+            {
+              "id": "m",
+              "label": "Member"
+            },
+            {
+              "id": "sr",
+              "label": "Source<Retired>"
+            },
+            {
+              "id": "sm",
+              "label": "Source<Member>"
+            },
+            {
+              "id": "cr",
+              "label": "Check<Retired>"
+            },
+            {
+              "id": "cm",
+              "label": "Check<Member>"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "b",
+              "label": "≤",
+              "from": "r",
+              "to": "m"
+            },
+            {
+              "id": "s",
+              "label": "≤",
+              "from": "sr",
+              "to": "sm"
+            },
+            {
+              "id": "c",
+              "label": "≤",
+              "from": "cm",
+              "to": "cr"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "r",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "sr",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "sm",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "cr",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "cm",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "A function needs a `Check<Retired>`. Which check can you give it?",
+            "es": "Una función necesita un `Check<Retired>`. ¿Qué comprobación puedes darle?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "A `Check<Member>`, such as `numberCheck`.",
+                "es": "Un `Check<Member>`, como `numberCheck`."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "It reads only fields that each member has, and a retired member has them.",
+                "es": "Lee solo campos que tiene cada miembro, y un jubilado los tiene."
+              }
+            },
+            {
+              "text": {
+                "en": "Only a `Check<Retired>`.",
+                "es": "Solo un `Check<Retired>`."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Follow the lowest arrow: `Check<Member>` also fits.",
+                "es": "Sigue la flecha de abajo: `Check<Member>` también sirve."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -214,6 +459,11 @@
           "en": "The proof is short. Let `check` accept each `Member`, and let `r` be a `Retired`. Each `Retired` is a `Member`, so `check` accepts `r`. This is true for each `r`, so `check` is a `Check<Retired>`. The proof uses only `Retired ≤ Member`, so it is correct for each pair of types with this relation.",
           "es": "La demostración es corta. Sea `check` una comprobación que acepta cada `Member`, y sea `r` un `Retired`. Cada `Retired` es un `Member`, así que `check` acepta `r`. Es verdad para cada `r`, así que `check` es un `Check<Retired>`. La demostración usa solo `Retired ≤ Member`, así que es correcta con cada par de tipos que tenga esta relación."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -237,8 +487,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/check-simple.ts. The two checks are in one function for retired members.",
-          "es": "Guarda esto como src/check-simple.ts. Las dos comprobaciones están en una función para jubilados."
+          "en": "The two checks are in one function for retired members.",
+          "es": "Las dos comprobaciones están en una función para jubilados."
         }
       },
       {
@@ -246,8 +496,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/check.ts. `flatMap` calls a function for each element and joins the lists that it returns in one list. retiredReport uses the check for all members with no conversion.",
-          "es": "Guarda esto como src/check.ts. `flatMap` llama a una función con cada elemento y une en una sola lista las listas que devuelve. retiredReport usa la comprobación de todos los miembros sin conversión."
+          "en": "`flatMap` calls a function for each element and joins the lists that it returns in one list. retiredReport uses the check for all members with no conversion.",
+          "es": "`flatMap` llama a una función con cada elemento y une en una sola lista las listas que devuelve. retiredReport usa la comprobación de todos los miembros sin conversión."
         }
       },
       {
@@ -255,8 +505,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/check-checks.ts. The four marked lines are expected errors.",
-          "es": "Guarda esto como src/check-checks.ts. Las cuatro líneas marcadas son errores esperados."
+          "en": "The four marked lines are expected errors.",
+          "es": "Las cuatro líneas marcadas son errores esperados."
         }
       },
       {
@@ -264,8 +514,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/check.test.js. The last test uses the first check with other members.",
-          "es": "Guarda esto como test/check.test.js. La última prueba usa la primera comprobación con otros miembros."
+          "en": "The last test uses the first check with other members.",
+          "es": "La última prueba usa la primera comprobación con otros miembros."
         }
       },
       {
