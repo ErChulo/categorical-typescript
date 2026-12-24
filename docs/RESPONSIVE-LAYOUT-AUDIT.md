@@ -32,7 +32,8 @@ Firefox and WebKit through `playwright.cross-browser.config.ts`:
   dark, Spanish dark and Spanish light: 18 routes in each of four language/theme combinations per
   size. Every check waits for `#main`, fails when
   `document.documentElement.scrollWidth - window.innerWidth` is more than 1 CSS pixel, and checks
-  `html[lang]` and `html[data-theme]`. Preview routes stay light by design. Routes: dashboard,
+  `html[lang]` and `html[data-theme]`. Preview routes stayed light at that
+  time; they follow the stored theme since 2026-12-24. Routes: dashboard,
   curriculum, chapter M01, chapter M13, assessment M13, assessment M14, capstone C01, capstone
   D06, preview M08.L1, preview M09.L2, preview M13.L2, Excel index, Excel XL04, workbench,
   glossary, sources, settings and an unknown route (404). Below 1000 px the menu button is

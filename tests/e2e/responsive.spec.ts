@@ -77,7 +77,7 @@ async function waitForStoredRecord(page: Page): Promise<void> {
           const raw = localStorage.getItem('ct.progress.v1');
           if (raw === null) return false;
           const record = JSON.parse(raw) as { schemaVersion?: unknown; activeRunId?: unknown };
-          return record.schemaVersion === 7 && typeof record.activeRunId === 'string';
+          return record.schemaVersion === 8 && typeof record.activeRunId === 'string';
         } catch {
           return false;
         }
