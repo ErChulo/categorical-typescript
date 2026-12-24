@@ -33,7 +33,10 @@ export const MAX_CAPSTONE_PROJECT_LENGTH = 20_000;
 const MAX_DRAFTS = 200;
 const EXERCISE_ID = /^M\d{2}\.L[1-9]\d?\.E[1-9]\d?$/;
 const CAPSTONE_DRAFT_ID = /^([CD]\d{2})\.(PROJECT|NOTES)$/;
-const DRAFT_ID = /^(?:M\d{2}\.L[1-9]\d?\.E[1-9]\d?|[CD]\d{2}\.(?:PROJECT|NOTES))$/;
+/** The answers of one open attempt, before the learner sends them. */
+const ANSWERS_DRAFT_ID = /^[MCD]\d{2}\.ANSWERS$/;
+const DRAFT_ID =
+  /^(?:M\d{2}\.(?:L[1-9]\d?\.E[1-9]\d?|ANSWERS)|[CD]\d{2}\.(?:PROJECT|NOTES|ANSWERS))$/;
 
 const draftSchema = z
   .object({
@@ -68,6 +71,14 @@ const draftSchema = z
           message: `A capstone NOTES draft holds at most ${CAPSTONE_EVIDENCE_MAX} characters.`,
         });
       }
+      return;
+    }
+    if (ANSWERS_DRAFT_ID.test(value.id) && (value.language !== 'text' || value.kind !== 'output')) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['language'],
+        message: 'An ANSWERS draft uses text/output.',
+      });
       return;
     }
     if (EXERCISE_ID.test(value.id) && value.text.length > MAX_DRAFT_LENGTH) {

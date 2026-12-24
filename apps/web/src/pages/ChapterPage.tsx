@@ -1,19 +1,17 @@
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type RefObject } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
-  CAPSTONES,
   COURSE_MODULES,
   PHASE_TITLES,
-  chapterResetScope,
   deriveModuleStatus,
   lessonProgress,
   missingPrerequisites,
-  modulesFor,
   type LessonContent,
 } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { ChapterReset } from '../components/ChapterReset.tsx';
 import { InlineText } from '../components/InlineText.tsx';
 import { lessonParts } from '../components/lessonForms.ts';
 import { LessonBody } from '../components/LessonBody.tsx';
@@ -24,43 +22,17 @@ export function ChapterPage() {
   const { moduleId } = useParams();
   const location = useLocation();
   const { t, lang, pick } = useI18n();
-  const { record, markLesson, resetChapter } = useProgress();
+  const { record, markLesson, unmarkLesson } = useProgress();
   const [keptOpen, setKeptOpen] = useState<ReadonlySet<string>>(new Set());
   const [toggled, setToggled] = useState<ReadonlyMap<string, boolean>>(new Map());
   const [activeLesson, setActiveLesson] = useState<string | null>(null);
-  const [confirmingReset, setConfirmingReset] = useState(false);
-  const [resetNotice, setResetNotice] = useState<{
-    readonly moduleId: string;
-    readonly text: string;
-    readonly error: boolean;
-  } | null>(null);
-  const resetBusy = useRef(false);
-  const resetTrigger = useRef<HTMLButtonElement>(null);
-  const resetConfirm = useRef<HTMLButtonElement>(null);
-  const resetNoticeRef = useRef<HTMLParagraphElement>(null);
-  const focusReturn = useRef(false);
+  const [justMarked, setJustMarked] = useState<{ lessonId: string; done: boolean } | null>(null);
+  const markFocus = useRef<HTMLElement>(null);
 
+  // The button that the learner used leaves the page, so the focus moves to the new state.
   useEffect(() => {
-    if (confirmingReset) {
-      resetConfirm.current?.focus();
-      focusReturn.current = true;
-      return;
-    }
-    if (!focusReturn.current) return;
-    focusReturn.current = false;
-    // A successful reset removes the trigger; the result notice takes focus instead.
-    if (resetTrigger.current !== null) resetTrigger.current.focus();
-    else resetNoticeRef.current?.focus();
-  }, [confirmingReset]);
-
-  useEffect(() => {
-    if (!confirmingReset) return;
-    const onKey = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') setConfirmingReset(false);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [confirmingReset]);
+    if (justMarked !== null) markFocus.current?.focus();
+  }, [justMarked]);
 
   useEffect(() => {
     const nodes = Array.from(
@@ -132,18 +104,6 @@ export function ChapterPage() {
   const done = new Set(record.modules[module.id]?.lessonsCompleted ?? []);
   const moduleAttempts = record.modules[module.id]?.attempts ?? [];
   const passedAssessment = moduleAttempts.some((attempt) => attempt.passed);
-  const resetScope = chapterResetScope(
-    modulesFor(record, COURSE_MODULES),
-    CAPSTONES,
-    module.id,
-  );
-  const resetDependents = [
-    ...resetScope.modules.filter((id) => id !== module.id),
-    ...resetScope.capstones,
-  ];
-  const hasResetProgress =
-    resetScope.modules.some((id) => record.modules[id] !== undefined) ||
-    resetScope.capstones.some((id) => record.capstones[id] !== undefined);
   const written = module.lessons.filter((lesson) => lesson.authored);
   const unwritten = module.lessons.length - written.length;
   const contents = written
@@ -178,25 +138,6 @@ export function ChapterPage() {
     const target = document.getElementById(anchor);
     target?.scrollIntoView({ block: 'start' });
     target?.focus({ preventScroll: true });
-  }
-
-  function cancelReset(): void {
-    setConfirmingReset(false);
-  }
-
-  function confirmReset(): void {
-    if (resetBusy.current) return;
-    resetBusy.current = true;
-    queueMicrotask(() => {
-      resetBusy.current = false;
-    });
-    const result = resetChapter(module!.id);
-    setConfirmingReset(false);
-    setResetNotice(
-      result.ok
-        ? { moduleId: module!.id, text: t('chapter.resetDone', { module: module!.id }), error: false }
-        : { moduleId: module!.id, text: result.error, error: true },
-    );
   }
 
   return (
@@ -330,15 +271,47 @@ export function ChapterPage() {
 
                     <div className="lesson-actions">
                       {isDone ? (
-                        <p className="done-line">{t('chapter.completed')}</p>
+                        <>
+                          <p
+                            ref={
+                              justMarked?.lessonId === content.id && justMarked.done
+                                ? (markFocus as RefObject<HTMLParagraphElement>)
+                                : undefined
+                            }
+                            tabIndex={-1}
+                            className="done-line"
+                          >
+                            {t('chapter.completed')}
+                          </p>
+                          {record.modules[module.id]?.passedAt == null && (
+                            <button
+                              type="button"
+                              className="text-button"
+                              aria-label={`${t('chapter.incomplete')}: ${pick(content.title)}`}
+                              onClick={() => {
+                                keepOpen(content.id);
+                                unmarkLesson(module.id, content.id);
+                                setJustMarked({ lessonId: content.id, done: false });
+                              }}
+                            >
+                              {t('chapter.incomplete')}
+                            </button>
+                          )}
+                        </>
                       ) : (
                         <button
+                          ref={
+                            justMarked?.lessonId === content.id && !justMarked.done
+                              ? (markFocus as RefObject<HTMLButtonElement>)
+                              : undefined
+                          }
                           type="button"
                           className="button"
                           aria-label={`${t('chapter.complete')}: ${pick(content.title)}`}
                           onClick={() => {
                             keepOpen(content.id);
                             markLesson(module.id, content.id);
+                            setJustMarked({ lessonId: content.id, done: true });
                           }}
                         >
                           {t('chapter.complete')}
@@ -379,74 +352,7 @@ export function ChapterPage() {
             </section>
           )}
 
-          {state !== 'ROADMAP' && hasResetProgress && (
-            <section className="assessment-entry">
-              <h2>{t('chapter.resetTitle')}</h2>
-              <p className="muted">{t('chapter.resetBody', { module: module.id })}</p>
-              {confirmingReset ? (
-                <div className="row-gap">
-                  <p className="warn-text">{t('chapter.resetConfirm', { module: module.id })}</p>
-                  {resetDependents.length === 0 ? (
-                    <p className="small">{t('chapter.resetScopeNone')}</p>
-                  ) : (
-                    <div className="reset-scope">
-                      <p className="small">
-                        {resetDependents.length === 1
-                          ? t('chapter.resetScopeOne')
-                          : t('chapter.resetScope', { count: resetDependents.length })}
-                      </p>
-                      <details>
-                        <summary>
-                          {t('chapter.resetScopeShow', { count: resetDependents.length })}
-                        </summary>
-                        <ul className="reset-scope-list">
-                          {resetDependents.map((id) => (
-                            <li key={id} className="mono">
-                              {id}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    </div>
-                  )}
-                  <button
-                    ref={resetConfirm}
-                    type="button"
-                    className="button button-danger"
-                    onClick={confirmReset}
-                  >
-                    {t('chapter.resetYes')}
-                  </button>
-                  <button type="button" className="button button-ghost" onClick={cancelReset}>
-                    {t('chapter.resetNo')}
-                  </button>
-                </div>
-              ) : (
-                <button
-                  ref={resetTrigger}
-                  type="button"
-                  className="button button-ghost"
-                  onClick={() => {
-                    setResetNotice(null);
-                    setConfirmingReset(true);
-                  }}
-                >
-                  {t('chapter.resetAction')}
-                </button>
-              )}
-            </section>
-          )}
-
-          {resetNotice !== null && resetNotice.moduleId === module.id && (
-            <p
-              ref={resetNoticeRef}
-              tabIndex={-1}
-              className={resetNotice.error ? 'warn-text' : 'banner'}
-              role={resetNotice.error ? 'alert' : 'status'}
-            >
-              {resetNotice.text}
-            </p>
-          )}
+          <ChapterReset module={module} offer={state !== 'ROADMAP'} />
         </div>
       </div>
     </article>

@@ -76,6 +76,7 @@ export function LessonBody({
       <WorkedExample
         heading={t('chapter.example')}
         headingId={anchorOf(content.id, 'example')}
+        level={SectionHeading}
         captions={{
           command: runsInTerminal ? null : t('example.terminal'),
           saveAs: t('example.saveAs'),
@@ -136,7 +137,11 @@ export function LessonBody({
       </section>
 
       {content.exercise !== undefined && (
-        <ExerciseEditor exercise={content.exercise} headingId={anchorOf(content.id, 'exercise')} />
+        <ExerciseEditor
+          exercise={content.exercise}
+          headingId={anchorOf(content.id, 'exercise')}
+          level={SectionHeading}
+        />
       )}
     </>
   );

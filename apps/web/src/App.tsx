@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import {
   BrowserRouter,
   HashRouter,
+  Link,
   Navigate,
   Route,
   Routes,
@@ -12,7 +13,7 @@ import {
 import { I18nProvider, type Lang } from './i18n/index.tsx';
 import { ProgressProvider, useProgress } from './state/ProgressContext.tsx';
 import { CodeProvider } from './state/CodeContext.tsx';
-import { loadProgress } from './storage/progressStore.ts';
+import { loadProgress, readProgressMirror } from './storage/progressStore.ts';
 import { Layout } from './components/Layout.tsx';
 import { DashboardPage } from './pages/DashboardPage.tsx';
 import { CurriculumPage } from './pages/CurriculumPage.tsx';
@@ -73,9 +74,9 @@ function NotFound() {
     <div className="stack">
       <h1>404</h1>
       <p>{lang === 'es' ? 'Esa página no existe.' : 'That page does not exist.'}</p>
-      <a className="button" href={`#/${isLang(lang) ? lang : 'en'}/dashboard`}>
+      <Link className="button" to={`/${isLang(lang) ? lang : 'en'}/dashboard`}>
         {lang === 'es' ? 'Ir al panel' : 'Go to dashboard'}
-      </a>
+      </Link>
     </div>
   );
 }
@@ -98,7 +99,8 @@ function PreviewShell() {
 function PreviewFrame({ lang }: { lang: Lang }) {
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.dataset.theme = 'light';
+    // Read only: the preview never writes the record.
+    document.documentElement.dataset.theme = readProgressMirror()?.theme ?? 'light';
   }, [lang]);
 
   return (

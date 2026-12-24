@@ -2,17 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { EditorState } from '@codemirror/state';
 import { syntaxHighlighting } from '@codemirror/language';
-import { EditorView } from '@codemirror/view';
+import { history as editHistory, historyKeymap } from '@codemirror/commands';
+import { EditorView, keymap } from '@codemirror/view';
 import { javascript } from '@codemirror/lang-javascript';
 import {
   CAPSTONES,
   CAPSTONE_EVIDENCE_MAX,
   MAX_ATTEMPTS,
   MAX_CAPSTONE_PROJECT_LENGTH,
-  MAX_SCORE,
   capstoneMissingPrerequisites,
   nextVariant,
-  summarizeAttempts,
   type Capstone,
 } from '@ct/course-core';
 import { getCapstoneAssessment } from '../content/index.ts';
@@ -25,6 +24,8 @@ import {
   AttemptHistory,
   AttemptResultCard,
   ReviewedAttemptForm,
+  correctAnswers,
+  questionCount,
   type AttemptReview,
 } from '../components/ReviewedAttempt.tsx';
 
@@ -111,14 +112,15 @@ function CapstoneWorkspace({ capstone }: { capstone: Capstone }) {
 }
 
 function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
-  const { t, pick } = useI18n();
-  const { submitCapstone, submitCapstoneAttempt, capstoneAttempts } = useProgress();
+  const { t, lang, pick } = useI18n();
+  const { record, submitCapstone, submitCapstoneAttempt, capstoneAttempts } = useProgress();
   const { draft, save } = useCode();
   const assessment = getCapstoneAssessment(capstone.id);
   const reviewedAssessment = assessment?.status === 'reviewed' ? assessment : null;
   const reviewed = reviewedAssessment !== null;
   const projectId = `${capstone.id}.PROJECT`;
   const notesId = `${capstone.id}.NOTES`;
+  const notesFieldId = `${capstone.id}-notes`;
   const host = useRef<HTMLDivElement>(null);
   const codeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const notesTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -132,7 +134,8 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
   const [review, setReview] = useState<AttemptReview | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const history = capstoneAttempts(capstone.id);
-  const summary = summarizeAttempts(history);
+  const total = questionCount(reviewedAssessment?.parts ?? []);
+  const best = Math.max(0, ...history.map((attempt) => correctAnswers(attempt, total)));
   const variant = nextVariant(history);
   const last = history.at(-1);
 
@@ -155,6 +158,8 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
       state: EditorState.create({
         doc: latestCode.current,
         extensions: [
+          editHistory(),
+          keymap.of(historyKeymap),
           EditorView.lineWrapping,
           syntaxHighlighting(codeHighlight),
           editorTheme,
@@ -260,6 +265,7 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
         <label className="form-field">
           <span>{t('capstone.notesLabel')}</span>
           <textarea
+            id={notesFieldId}
             className="textarea"
             rows={6}
             maxLength={CAPSTONE_EVIDENCE_MAX}
@@ -304,17 +310,36 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
             <div>
               <dt>{t('assessment.bestLabel')}</dt>
               <dd className="mono">
-                {summary.bestScore}/{MAX_SCORE}
+                {history.length === 0 ? '—' : `${best}/${total}`}
               </dd>
             </div>
           </dl>
 
-          {last !== undefined && <AttemptResultCard attempt={last} headingLevel="h3" review={review} />}
+          {last !== undefined && (
+            <AttemptResultCard
+              attempt={last}
+              parts={reviewedAssessment.parts}
+              headingLevel="h3"
+              review={review}
+            />
+          )}
 
           {variant === null ? (
-            <p className="banner banner-warn" role="status">
-              {t('capstone.noAttempts', { max: MAX_ATTEMPTS })}
-            </p>
+            <div className="stack">
+              <p className="banner banner-warn" role="status">
+                {t('capstone.noAttempts', { max: MAX_ATTEMPTS })}
+              </p>
+              <p className="row-gap">
+                {['M13', 'M14'].map((id) => (
+                  <Link key={id} className="button button-ghost" to={`/${lang}/chapter/${id}`}>
+                    {t('capstone.openChapter', { module: id })}
+                  </Link>
+                ))}
+                <Link className="button button-ghost" to={`/${lang}/settings`}>
+                  {t('nav.settings')}
+                </Link>
+              </p>
+            </div>
           ) : (
             <ReviewedAttemptForm
               assessmentId={capstone.id}
@@ -323,10 +348,12 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
               title={t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}
               rule={t('capstone.assessmentRule')}
               submitLabel={t('capstone.submitAttempt')}
-              errorPrefix={t('capstone.attemptBlocked')}
-              errorClassName="banner banner-warn"
               headingLevel="h3"
-              actionWrapperClassName="row-gap exercise-actions"
+              draftId={`${capstone.id}.ANSWERS`}
+              draftKey={`${record.activeRunId}/${capstone.id}/${variant}`}
+              otherBlanks={
+                notes.trim() === '' ? [{ id: notesFieldId, label: t('capstone.notesLabel') }] : []
+              }
               onSubmit={(input, responses) => {
                 const outcome = submitCapstoneAttempt(
                   capstone.id,
@@ -340,7 +367,7 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
             />
           )}
 
-          <AttemptHistory history={history} headingLevel="h3" />
+          <AttemptHistory history={history} total={total} headingLevel="h3" />
         </section>
       )}
     </>

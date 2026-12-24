@@ -2160,20 +2160,6 @@ section.phase {
   overflow-x: auto;
 }
 
-.rubric-table {
-  font-size: var(--fs-sm);
-}
-
-.rubric-table th,
-.rubric-table td {
-  vertical-align: top;
-  min-width: 8rem;
-}
-
-.rubric-table th[scope='row'] {
-  min-width: 10rem;
-}
-
 .rubric-checks,
 .fact-checks {
   border: 0;
@@ -2215,15 +2201,14 @@ section.phase {
   margin-top: 0.25rem;
 }
 
-.reference-answer,
-.rubric-details {
+.reference-answer {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 0.65rem 0.8rem;
 }
 
 .reference-answer > summary,
-.rubric-details > summary {
+.self-check > summary {
   cursor: pointer;
   font-weight: 600;
 }
@@ -3227,4 +3212,53 @@ h3 + .evidence {
   .glossary-table tbody td:nth-child(4) {
     grid-area: 1 / 2;
   }
+}
+
+/* The fields that stop a submit. The list and the edge both name them. */
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.blank-list {
+  margin: 1rem 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+}
+.blank-list > p {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+.blank-list ul {
+  margin: 0;
+}
+.blank-list a {
+  display: inline-block;
+  padding: 0.2rem 0;
+}
+.exercise-actions > p {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+/* The learner's own text, quoted beside the criteria. */
+.self-check-text {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A quiet action that must not compete with the button beside it. */
+.text-button {
+  min-height: 2.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--fs-sm);
+  text-decoration: underline;
+  cursor: pointer;
 }

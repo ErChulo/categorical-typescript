@@ -147,13 +147,13 @@ export const es: Dictionary = {
   'capstone.submitBlocked': 'No se registró la aprobación.',
   'capstone.assessmentTitle': 'Evaluación del proyecto final',
   'capstone.assessmentLead':
-    'Hay cinco partes con dos preguntas cada una. Usa la rúbrica para revisar tu propio trabajo. No añade puntos.',
+    'Hay cinco partes con dos preguntas cada una. Este navegador guarda tus respuestas mientras escribes.',
   'capstone.noAttempts':
     'No quedan intentos. El límite es {max}. Para tener tres intentos nuevos, reinicia el capítulo M13 o M14, o reinicia el curso en Ajustes. Cada una de estas acciones también borra el módulo y los demás resultados de proyectos que dependen de él. El archivo los conserva.',
   'capstone.assessmentRule':
-    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta vacía o incorrecta hace fallar el intento. Cada parte también necesita evidencia escrita que no esté vacía. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234. El curso no califica el texto de la evidencia.',
+    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta incorrecta hace fallar el intento. Si un campo está vacío, no se envía nada y no se usa ningún intento. Cada parte también necesita tu explicación; el curso no califica ese texto. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234.',
   'capstone.passEvidenceRule':
-    'Para aprobar, escribe evidencia en las cinco partes y en las notas de aquí. Si las notas están vacías, el curso no registra el intento aprobado.',
+    'Estas notas van con tu intento. Si están vacías, no se envía nada y no se usa ningún intento.',
   'capstone.submitAttempt': 'Enviar intento del proyecto final',
   'capstone.attemptBlocked': 'No se registró el intento.',
   'capstone.tooLong':
@@ -370,16 +370,43 @@ export const es: Dictionary = {
   'workbench.predicates.previewNote':
     'Esto es solo una vista previa del borrador. El navegador no compila TypeScript.',
 
+  'assessment.rubricLead':
+    'Lee otra vez tu texto de cada parte. Marca cada línea que tu texto cumple.',
+  'assessment.blanks':
+    'No se envió nada y no se usó ningún intento. Hay {count} campos vacíos:',
+  'assessment.blanksOne':
+    'No se envió nada y no se usó ningún intento. Hay un campo vacío:',
+  'assessment.blankQuestion':
+    'Parte {part}, pregunta {question}',
+  'assessment.blankText':
+    'Parte {part}, tu explicación',
+  'assessment.confirm':
+    'Esto usa el intento {variant} de {max}. Después no puedes cambiar estas respuestas.',
+  'assessment.confirmYes':
+    'Sí, usar el intento {variant}',
+  'assessment.confirmNo':
+    'Volver a mis respuestas',
+  'assessment.draftTooLong':
+    'Estas respuestas son demasiado largas para guardarlas. Acorta una explicación.',
+  'capstone.openChapter':
+    'Abrir {module}',
+  'chapter.incomplete':
+    'Marcar como no completa',
+  'exercise.undoClear':
+    'Recuperar mi respuesta',
+  'preview.openModule':
+    'Abrir esta lección en su módulo',
   'assessment.title': 'Evaluación',
   'assessment.back': 'Volver al capítulo',
   'assessment.leadBank':
-    'Hay cinco partes con dos preguntas cada una. Usa la rúbrica para revisar tu propio trabajo. No añade puntos.',
+    'Hay cinco partes con dos preguntas cada una. Este navegador guarda tus respuestas mientras escribes.',
   'assessment.reviewedNotice':
     'Un agente escribió y revisó esta evaluación ({module}). Ninguna persona experta la revisó. El curso compara tus respuestas exactas, pero no califica tu texto. Las respuestas de referencia aparecen después de un aprobado o de tres intentos.',
   'assessment.factCheckLegend': 'Respuestas exactas',
   'assessment.factCheckRule':
-    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta vacía o incorrecta hace fallar el intento. Cada parte también necesita evidencia escrita que no esté vacía. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234. El curso no califica el texto de la evidencia.',
-  'assessment.rubricCheck': 'Autoevaluación (no puntúa)',
+    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta incorrecta hace fallar el intento. Si un campo está vacío, no se envía nada y no se usa ningún intento. Cada parte también necesita tu explicación; el curso no califica ese texto. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234.',
+  'assessment.rubricCheck':
+    'Autoevaluación: compara tus explicaciones (no puntúa)',
   'assessment.referenceTitle': 'Respuestas de referencia',
   'assessment.referenceLead':
     'Estas respuestas aparecen solo tras aprobar o agotar los tres intentos. Compara tu trabajo con ellas; no son un segundo calificador.',
@@ -389,36 +416,36 @@ export const es: Dictionary = {
   'assessment.nextModule': 'Ir a {module} →',
   'assessment.pendingPass':
     'El intento aprobó, pero el módulo aún no está aprobado. Completa todas las lecciones de este módulo y aprueba su requisito previo.',
-  'assessment.evidenceRule': 'Un intento con una parte sin evidencia no puede aprobarse.',
   'assessment.locked':
     'Aprueba primero {module}. Esta evaluación se abre después de ese aprobado. Puedes leer las lecciones de este módulo ahora.',
   'assessment.lessonsLabel': 'Lecciones completas',
   'assessment.variantLabel': 'Intento',
-  'assessment.bestLabel': 'Mejor puntuación',
+  'assessment.bestLabel':
+    'Mejor resultado',
   'assessment.lessonsFirst':
     'Completa también todas las lecciones de este módulo. El aprobado del módulo las necesita.',
   'assessment.lastAttempt': 'Último intento',
-  'assessment.score': 'Puntuación: {score} de {max}.',
-  'assessment.engineNote': 'Detalle (en inglés):',
+  'assessment.score':
+    '{correct} de {total} respuestas son correctas.',
   'assessment.noAttempts':
     'No quedan intentos. El límite es {max}. Estudia las respuestas de referencia y luego reinicia el capítulo para empezar un ciclo nuevo con tres intentos nuevos.',
   'assessment.formTitle': 'Intento {variant} de {max}',
   'assessment.evidence': 'Tu explicación (no puntúa)',
-  'assessment.rubricTitle': 'Rúbrica: revisa tu propio trabajo',
-  'assessment.rubricPart': 'Parte',
-  'assessment.rubricCriterion': 'Criterio',
-  'assessment.criticalNote':
-    'Cada respuesta exacta vacía o incorrecta es un error crítico.',
   'assessment.submit': 'Enviar intento',
   'assessment.history': 'Historial de intentos',
   'assessment.none': 'Aún no hay intentos.',
   'assessment.earlierPractice':
     'Intentos de práctica de una revisión anterior del curso: {count}. Quedan en tu exportación y no cuentan.',
-  'assessment.attemptLine': 'Variante {variant}: {score} de {max}',
-  'assessment.status.PASSED': 'Aprobado',
-  'assessment.status.BELOW_THRESHOLD': 'Bajo la nota de aprobado',
-  'assessment.status.CRITICAL_ERROR': 'Error crítico',
-  'assessment.status.MISSING_EVIDENCE': 'Falta evidencia',
+  'assessment.attemptLine':
+    'Intento {variant}: {correct} de {total} correctas',
+  'assessment.status.PASSED':
+    'Aprobado',
+  'assessment.status.BELOW_THRESHOLD':
+    'No aprobado',
+  'assessment.status.CRITICAL_ERROR':
+    'No aprobado',
+  'assessment.status.MISSING_EVIDENCE':
+    'No aprobado, falta una explicación',
   'assessment.entry.body':
     '¿Quieres empezar? Hay 10 preguntas en cinco partes, y necesitas 10 de 10 respuestas exactas. Tienes tres intentos. Después de tres intentos fallidos, puedes reiniciar el capítulo y probar otra vez.',
   'assessment.entry.none': 'Aún no hay intentos.',

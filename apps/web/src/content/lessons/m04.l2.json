@@ -478,56 +478,22 @@
   "exercise": {
     "id": "M04.L2.E1",
     "prompt": {
-      "en": "In pension-lab, start a Git repository on main. Set the fictional Git name and address from the example, and write the example .gitignore. Record the project with the message Start pension-lab. Create the test folder, write test/rate.test.js from the example, build the project and run the test. Stage the test file and commit it with the message Add the first test for rate. Show the log. Use the example commands or an accepted equivalent. One command per line.",
-      "es": "En pension-lab, inicia un repositorio Git en main. Fija el nombre y la dirección ficticios de Git del ejemplo y escribe el .gitignore del ejemplo. Registra el proyecto con el mensaje Start pension-lab. Crea la carpeta de pruebas, escribe test/rate.test.js del ejemplo, compila el proyecto y ejecuta la prueba. Prepara el archivo de prueba y regístralo con el mensaje Add the first test for rate. Muestra el historial. Usa los comandos del ejemplo o un equivalente aceptado. Un comando por línea."
+      "en": "You have the pension-lab project. Your Git name and address are set, and .gitignore is written. Part 1: start a Git repository on main, stage every file and commit with the message Start pension-lab. Now write test/rate.test.js from the example in your editor. That step is not a command, so do not write it here. Part 2: build the project, run the tests, stage the test file, commit it with the message Add the first test for rate, and show the log with one line for each commit. Write one command per line: three in part 1 and five in part 2.",
+      "es": "Tienes el proyecto pension-lab. Tu nombre y tu dirección de Git están fijados y .gitignore está escrito. Parte 1: inicia un repositorio Git en main, prepara todos los archivos y registra con el mensaje Start pension-lab. Ahora escribe test/rate.test.js del ejemplo en tu editor. Ese paso no es un comando, así que no lo escribas aquí. Parte 2: compila el proyecto, ejecuta las pruebas, prepara el archivo de prueba, regístralo con el mensaje Add the first test for rate y muestra el historial con una línea por cada registro. Escribe un comando por línea: tres en la parte 1 y cinco en la parte 2."
     },
     "starter": "# one command per line\n",
     "language": "bash",
     "kind": "command",
     "grading": {
       "steps": [
-        {
-          "accepts": ["git init -b main"]
-        },
-        {
-          "accepts": ["git config user.name \"Pension Lab\""]
-        },
-        {
-          "accepts": ["git config user.email \"learner@example.com\""]
-        },
-        {
-          "accepts": ["printf 'node_modules\\ndist\\n' > .gitignore"]
-        },
-        {
-          "accepts": [
-            "git add .gitignore package.json package-lock.json tsconfig.json src/crash.ts src/main.ts src/rate.ts",
-            "git add ."
-          ]
-        },
-        {
-          "accepts": ["git commit -m \"Start pension-lab\""]
-        },
-        {
-          "accepts": ["mkdir -p test"]
-        },
-        {
-          "accepts": ["printf \"import { test } from 'node:test';\\nimport assert from 'node:assert/strict';\\nimport { rate } from '../dist/rate.js';\\n\\ntest('doubles the value', () => {\\n  assert.equal(rate(21), 42);\\n});\\n\" > test/rate.test.js"]
-        },
-        {
-          "accepts": ["npx tsc"]
-        },
-        {
-          "accepts": ["node --test"]
-        },
-        {
-          "accepts": ["git add test/rate.test.js"]
-        },
-        {
-          "accepts": ["git commit -m \"Add the first test for rate\""]
-        },
-        {
-          "accepts": ["git log --oneline"]
-        }
+        { "accepts": ["git init -b main"] },
+        { "accepts": ["git add .gitignore package.json package-lock.json tsconfig.json src/crash.ts src/main.ts src/rate.ts", "git add ."] },
+        { "accepts": ["git commit -m \"Start pension-lab\""] },
+        { "accepts": ["npx tsc"] },
+        { "accepts": ["node --test"] },
+        { "accepts": ["git add test/rate.test.js"] },
+        { "accepts": ["git commit -m \"Add the first test for rate\""] },
+        { "accepts": ["git log --oneline"] }
       ]
     }
   },

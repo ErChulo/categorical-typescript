@@ -125,6 +125,7 @@ function StepCaption({ step, captions }: { step: WorkedStep; captions: ExampleCa
 export function WorkedExample({
   heading,
   headingId,
+  level: Heading = 'h3',
   captions,
   intro,
   note,
@@ -136,6 +137,8 @@ export function WorkedExample({
 }: {
   heading: string;
   headingId: string;
+  /** The preview has no lesson title at level 2, so its parts start there. */
+  level?: 'h2' | 'h3';
   captions: ExampleCaptions;
   intro: string;
   note?: string;
@@ -148,9 +151,9 @@ export function WorkedExample({
   return (
     <section className="lesson-section worked-example">
       <div className="section-head">
-        <h3 id={headingId} tabIndex={-1}>
+        <Heading id={headingId} tabIndex={-1}>
           {heading}
-        </h3>
+        </Heading>
         <span className="section-count mono">{countLabel}</span>
       </div>
       <p>

@@ -408,6 +408,38 @@ export function markLessonComplete(
   return validatedCandidate(candidate, context, { allowPendingPass: true });
 }
 
+/**
+ * Take back one lesson mark. A passed module keeps its marks, because the pass needs them; a
+ * chapter reset is the way to start such a module again.
+ */
+export function markLessonIncomplete(
+  record: ProgressRecord,
+  module: CourseModule,
+  lessonId: string,
+  now: string,
+  context: ProgressImportContext,
+): ProgressUpdate {
+  const own = moduleRecord(record, module.id);
+  if (!own.lessonsCompleted.includes(lessonId)) {
+    return { ok: false, error: `Lesson ${lessonId} is not marked complete.` };
+  }
+  if (own.passedAt !== null) {
+    return { ok: false, error: `Module ${module.id} is passed. Reset the chapter to start again.` };
+  }
+  const candidate: ProgressRecord = {
+    ...record,
+    modules: {
+      ...record.modules,
+      [module.id]: {
+        ...own,
+        lessonsCompleted: own.lessonsCompleted.filter((id) => id !== lessonId),
+      },
+    },
+    updatedAt: now,
+  };
+  return validatedCandidate(candidate, context, { allowPendingPass: true });
+}
+
 function sameAttempt(left: Attempt, right: Attempt): boolean {
   if (
     left.assessmentId !== right.assessmentId ||

@@ -298,7 +298,7 @@ describe('run history archived progress', () => {
     expect(chapterLink?.textContent).toBe('M13');
     expect(container.textContent).toContain('Evidencia: Aceptado según los criterios.');
     expect(container.textContent).toContain('1 intento');
-    expect(container.textContent).toContain('Variante 1: 100 de 100');
+    expect(container.textContent).toContain('Intento 1: 10 de 10 correctas');
     expect(container.textContent).toContain('Aprobado');
   });
 });

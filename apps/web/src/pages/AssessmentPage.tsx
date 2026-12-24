@@ -3,7 +3,6 @@ import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
   MAX_ATTEMPTS,
-  MAX_SCORE,
   VARIANTS,
   deriveModuleStatus,
   lessonProgress,
@@ -17,12 +16,15 @@ import {
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
+import { ChapterReset } from '../components/ChapterReset.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
 import { CoursePath } from '../components/CoursePath.tsx';
 import {
   AttemptHistory,
   AttemptResultCard,
   ReviewedAttemptForm,
+  correctAnswers,
+  questionCount,
   type AttemptReview,
 } from '../components/ReviewedAttempt.tsx';
 import { getAssessment, getBankItem } from '../content/index.ts';
@@ -194,6 +196,9 @@ export function AssessmentPage() {
     );
   }
 
+  const total = questionCount(assessment.parts);
+  const best = Math.max(0, ...history.map((attempt) => correctAnswers(attempt, total)));
+
   return (
     <div className="stack">
       <nav className="small">
@@ -231,7 +236,7 @@ export function AssessmentPage() {
         <div>
           <dt>{t('assessment.bestLabel')}</dt>
           <dd className="mono">
-            {summary.bestScore}/{MAX_SCORE}
+            {history.length === 0 ? '—' : `${best}/${total}`}
           </dd>
         </div>
       </dl>
@@ -243,6 +248,7 @@ export function AssessmentPage() {
       {last !== undefined && (
         <AttemptResultCard
           attempt={last}
+          parts={assessment.parts}
           review={review?.moduleId === module.id ? review : null}
         />
       )}
@@ -296,14 +302,18 @@ export function AssessmentPage() {
           lead={t('assessment.leadBank')}
           rule={t('assessment.factCheckRule')}
           submitLabel={t('assessment.submit')}
-          errorPrefix={t('assessment.engineNote')}
-          errorClassName="warn-text small"
+          draftId={`${module.id}.ANSWERS`}
+          draftKey={`${record.activeRunId}/${assignment.id}`}
           onSubmit={(input, responses) => {
             const outcome = submitAttempt(module.id, input, responses);
             if (outcome.ok) setReview({ moduleId: module.id, parts: assessment.parts, responses });
             return outcome;
           }}
         />
+      )}
+
+      {needed.length === 0 && state !== 'PASSED' && (
+        <ChapterReset module={module} offer={variant === null && !summary.passed} />
       )}
 
       {assignment !== null && assignment.submittedAt === null && (
@@ -314,35 +324,6 @@ export function AssessmentPage() {
           })}
         </p>
       )}
-
-      <details className="rubric-details">
-        <summary>{t('assessment.rubricTitle')}</summary>
-        <p className="small muted">{t('assessment.evidenceRule')}</p>
-        <div className="table-scroll">
-          <table className="table rubric-table">
-            <thead>
-              <tr>
-                <th scope="col">{t('assessment.rubricPart')}</th>
-                <th scope="col">{t('assessment.rubricCriterion')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {assessment.parts.flatMap((part) =>
-                part.rubric.map((criterion, index) => (
-                  <tr key={`${part.id}-${criterion.id}`}>
-                    {index === 0 && (
-                      <th scope="row" rowSpan={part.rubric.length}>
-                        {pick(part.title)}
-                      </th>
-                    )}
-                    <td>{pick(criterion.text)}</td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
-        </div>
-      </details>
 
       {referencesUnlocked && last !== undefined && (
         <section>
@@ -373,7 +354,7 @@ export function AssessmentPage() {
         </section>
       )}
 
-      <AttemptHistory history={history} />
+      <AttemptHistory history={history} total={total} />
       {earlierPractice > 0 && (
         <p className="small muted">{t('assessment.earlierPractice', { count: earlierPractice })}</p>
       )}

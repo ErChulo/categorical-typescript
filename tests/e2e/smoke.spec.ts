@@ -501,7 +501,16 @@ async function readStoredModule(page: Page, moduleId: string): Promise<ModulePro
   return stored.modules?.[moduleId] ?? null;
 }
 
-/** Fill the evidence, check every rubric box and fill the exact-answer inputs. */
+/** The submit asks once; the second button uses the attempt. */
+async function sendAttempt(
+  page: Page,
+  label: 'Submit attempt' | 'Submit capstone attempt',
+): Promise<void> {
+  await page.getByRole('button', { name: label }).click();
+  await page.getByRole('button', { name: /^Yes, use attempt/ }).click();
+}
+
+/** Fill the explanations and the exact-answer inputs. */
 async function fillAssessmentAttempt(
   page: Page,
   facts: readonly string[],
@@ -511,10 +520,6 @@ async function fillAssessmentAttempt(
   await expect(evidence).toHaveCount(5);
   for (let index = 0; index < await evidence.count(); index += 1) {
     await evidence.nth(index).fill(evidenceText);
-  }
-  const criteria = page.locator('.rubric-check input');
-  for (let index = 0; index < await criteria.count(); index += 1) {
-    await criteria.nth(index).check();
   }
   const factInputs = page.locator('.fact-check-input');
   expect(await factInputs.count()).toBe(facts.length);
@@ -531,10 +536,10 @@ interface ReviewedAssessmentScenario {
   evidenceText: string;
   goodFacts: readonly string[];
   wrongAnswerError: string;
-  blankAnswerError: string;
 }
 
-const CRITICAL_ERROR_FACTS = ['0', '', '', '', '', '', '', '', '', ''] as const;
+/** Ten wrong answers. The core tests cover the grade of a blank answer. */
+const CRITICAL_ERROR_FACTS = Array.from({ length: 10 }, () => 'no');
 
 const REVIEWED_ASSESSMENT_SCENARIOS: readonly ReviewedAssessmentScenario[] = [
   {
@@ -545,7 +550,6 @@ const REVIEWED_ASSESSMENT_SCENARIOS: readonly ReviewedAssessmentScenario[] = [
     evidenceText: 'The exponential object and the curried rule, in both directions.',
     goodFacts: ['4', '1', 'TS2322', '8', '81', '81', 'TS2345', '160', '100', '200'],
     wrongAnswerError: 'Part exp-counts, check exponential-count: wrong answer.',
-    blankAnswerError: 'Part exp-counts, check eval-value: no answer.',
   },
   {
     moduleId: 'M14',
@@ -555,7 +559,6 @@ const REVIEWED_ASSESSMENT_SCENARIOS: readonly ReviewedAssessmentScenario[] = [
     evidenceText: 'The three structures and the universal property, in both directions.',
     goodFacts: ['15,625', '15625', '100', 'TS2345', '64', '64', '0', 'undefined', 'basic', 'plus'],
     wrongAnswerError: 'Part ccc-counts, check first-count: wrong answer.',
-    blankAnswerError: 'Part ccc-counts, check second-count: no answer.',
   },
 ];
 
@@ -586,7 +589,7 @@ async function passReviewedModule(page: Page, scenario: ReviewedAssessmentScenar
   for (let index = 0; index < (await textareas.count()); index += 1) {
     await expect(textareas.nth(index)).toHaveValue(scenario.evidenceText);
   }
-  await page.getByRole('button', { name: 'Submit attempt' }).click();
+  await sendAttempt(page, 'Submit attempt');
   await expect
     .poll(async () => (await readStoredModule(page, scenario.moduleId))?.passedAt ?? null)
     .not.toBeNull();
@@ -604,7 +607,7 @@ test('the fresh M13 assessment hides reference answers until all three attempts 
     if (attempt > 0) await page.waitForTimeout(1100);
     await fillAssessmentAttempt(page, CRITICAL_ERROR_FACTS, 'Attempt with wrong exact answers.');
     await expect(page.getByText(/This part scores/)).toHaveCount(0);
-    await page.getByRole('button', { name: 'Submit attempt' }).click();
+    await sendAttempt(page, 'Submit attempt');
     if (attempt < 2) {
       await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
       await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
@@ -802,19 +805,23 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
       page.getByText(/The reference answers appear after a pass or three attempts\./),
     ).toBeVisible();
     await expect(page.locator('ol.assessment-parts > li')).toHaveCount(5);
-    await expect(page.locator('.rubric-check input')).toHaveCount(20);
+    // The criteria say what a good answer contains, so they wait for an attempt.
+    await expect(page.locator('.rubric-check input')).toHaveCount(0);
     await expect(page.locator('.fact-check-input')).toHaveCount(10);
     await expect(page.getByRole('group', { name: 'Exact answers' })).toHaveCount(5);
     await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
 
-    // Every rubric box checked adds no points: a wrong or blank exact answer gives 0 and a critical error.
     await fillAssessmentAttempt(page, CRITICAL_ERROR_FACTS, scenario.evidenceText);
     await expect(page.getByText(/This part scores/)).toHaveCount(0);
-    await page.getByRole('button', { name: 'Submit attempt' }).click();
-    await expect(page.locator('.attempt-result')).toContainText('Critical error');
-    await expect(page.locator('.attempt-result')).toContainText('Score: 0 of 100.');
-    await expect(page.locator('.attempt-result')).toContainText(scenario.wrongAnswerError);
-    await expect(page.locator('.attempt-result')).toContainText(scenario.blankAnswerError);
+    await sendAttempt(page, 'Submit attempt');
+    await expect(page.locator('.attempt-result')).toContainText(
+      'Not passed: 0 of 10 answers are correct.',
+    );
+    await expect(page.locator('.failed-checks > li')).toHaveCount(10);
+    await expect(page.locator('.rubric-check input')).toHaveCount(20);
+    expect((await readStoredModule(page, moduleId))?.attempts[0]?.criticalErrors).toContain(
+      scenario.wrongAnswerError,
+    );
     await expect(page.getByText(/The attempt passed, but the module is not passed yet/)).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
     await expect.poll(async () => {
@@ -832,8 +839,10 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
     await page.waitForTimeout(1100);
     await fillAssessmentAttempt(page, scenario.goodFacts, scenario.evidenceText);
     await expect(page.getByText(/This part scores/)).toHaveCount(0);
-    await page.getByRole('button', { name: 'Submit attempt' }).click();
-    await expect(page.locator('.attempt-result')).toContainText('Score: 100 of 100.');
+    await sendAttempt(page, 'Submit attempt');
+    await expect(page.locator('.attempt-result')).toContainText(
+      'Passed: 10 of 10 answers are correct.',
+    );
     await expect(page.getByText(/The attempt passed, but the module is not passed yet/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Reference answers' })).toBeVisible();
     await expect.poll(async () => {
@@ -1087,8 +1096,8 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   // Correct answers with blank notes cannot record the attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const notesBlocked = page.getByRole('alert');
-  await expect(notesBlocked).toContainText('The attempt was not recorded.');
-  await expect(notesBlocked).toContainText('Capstone C01 has no evidence.');
+  await expect(notesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(notesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1098,8 +1107,9 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer on the shipped C01 registry records a failed variant 1 attempt.
   await factInputs.nth(0).fill('999');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1135,7 +1145,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     'Local npx tsc --noEmit and core tests passed; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(evidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone C01 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1239,8 +1249,8 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   // Correct answers with blank notes cannot record the C02 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const c02NotesBlocked = page.getByRole('alert');
-  await expect(c02NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(c02NotesBlocked).toContainText('Capstone C02 has no evidence.');
+  await expect(c02NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(c02NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1250,8 +1260,9 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c02Inputs.nth(0).fill('9999');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1287,7 +1298,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     'Local npx tsc --noEmit and core tests passed for C02; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c02EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone C02 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1384,8 +1395,8 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   // Correct answers with blank notes cannot record the C03 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const c03NotesBlocked = page.getByRole('alert');
-  await expect(c03NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(c03NotesBlocked).toContainText('Capstone C03 has no evidence.');
+  await expect(c03NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(c03NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1395,8 +1406,9 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c03Inputs.nth(0).fill('999');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1432,7 +1444,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     'Local npx tsc --noEmit and core tests passed for C03; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c03EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone C03 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1529,8 +1541,8 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   // Correct answers with blank notes cannot record the C04 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const c04NotesBlocked = page.getByRole('alert');
-  await expect(c04NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(c04NotesBlocked).toContainText('Capstone C04 has no evidence.');
+  await expect(c04NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(c04NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1540,8 +1552,9 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c04Inputs.nth(0).fill('9999');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1577,7 +1590,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     'Local npx tsc --noEmit and core tests passed for C04; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c04EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone C04 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1674,8 +1687,8 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   // Correct answers with blank notes cannot record the C05 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const c05NotesBlocked = page.getByRole('alert');
-  await expect(c05NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(c05NotesBlocked).toContainText('Capstone C05 has no evidence.');
+  await expect(c05NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(c05NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1685,8 +1698,9 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c05Inputs.nth(0).fill('0');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1722,7 +1736,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     'Local npx tsc --noEmit and core tests passed for C05; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c05EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone C05 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1822,8 +1836,8 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
   // Correct answers with blank notes cannot record the C06 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const c06NotesBlocked = page.getByRole('alert');
-  await expect(c06NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(c06NotesBlocked).toContainText('Capstone C06 has no evidence.');
+  await expect(c06NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(c06NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -1833,8 +1847,9 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await c06Inputs.nth(0).fill('0');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -1870,7 +1885,7 @@ test('the reviewed C01 through C06 pilots are locked, open after their prerequis
     'Local npx tsc --noEmit, builds and tests passed for C06; this browser checks exact answers only.';
   await page.getByLabel('Evidence and notes').fill(c06EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone C06 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2096,8 +2111,8 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   // Correct answers with blank notes cannot record the D01 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const d01NotesBlocked = page.getByRole('alert');
-  await expect(d01NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(d01NotesBlocked).toContainText('Capstone D01 has no evidence.');
+  await expect(d01NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(d01NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2107,8 +2122,9 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d01Inputs.nth(0).fill('0');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2144,7 +2160,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     'Local npx tsc --noEmit and core tests passed for D01; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d01EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone D01 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2253,8 +2269,8 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   // Correct answers with blank notes cannot record the D02 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const d02NotesBlocked = page.getByRole('alert');
-  await expect(d02NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(d02NotesBlocked).toContainText('Capstone D02 has no evidence.');
+  await expect(d02NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(d02NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2264,8 +2280,9 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d02Inputs.nth(0).fill('0');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2301,7 +2318,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     'Local npx tsc --noEmit and core tests passed for D02; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d02EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone D02 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2410,8 +2427,8 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   // Correct answers with blank notes cannot record the D03 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const d03NotesBlocked = page.getByRole('alert');
-  await expect(d03NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(d03NotesBlocked).toContainText('Capstone D03 has no evidence.');
+  await expect(d03NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(d03NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2421,8 +2438,9 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d03Inputs.nth(0).fill('0');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2458,7 +2476,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     'Local npx tsc --noEmit and core tests passed for D03; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d03EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone D03 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2567,8 +2585,8 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   // Correct answers with blank notes cannot record the D04 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const d04NotesBlocked = page.getByRole('alert');
-  await expect(d04NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(d04NotesBlocked).toContainText('Capstone D04 has no evidence.');
+  await expect(d04NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(d04NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2578,8 +2596,9 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d04Inputs.nth(0).fill('0');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2615,7 +2634,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     'Local npx tsc --noEmit and core tests passed for D04; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d04EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone D04 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2724,8 +2743,8 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   // Correct answers with blank notes cannot record the D05 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const d05NotesBlocked = page.getByRole('alert');
-  await expect(d05NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(d05NotesBlocked).toContainText('Capstone D05 has no evidence.');
+  await expect(d05NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(d05NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2735,8 +2754,9 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
 
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d05Inputs.nth(0).fill('0');
+  await page.getByLabel('Evidence and notes').fill('Notes of the first attempt.');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2772,7 +2792,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     'Local npx tsc --noEmit and core tests passed for D05; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d05EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone D05 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2886,8 +2906,8 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   // Correct answers with blank notes cannot record the D06 attempt or a pass.
   await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
   const d06NotesBlocked = page.getByRole('alert');
-  await expect(d06NotesBlocked).toContainText('The attempt was not recorded.');
-  await expect(d06NotesBlocked).toContainText('Capstone D06 has no evidence.');
+  await expect(d06NotesBlocked).toContainText('Nothing was sent, and no attempt was used.');
+  await expect(d06NotesBlocked.getByRole('link')).toHaveText(['Evidence and notes']);
   await expect
     .poll(async () => {
       const stored = JSON.parse((await readStoredProgress(page)) ?? '{}') as Partial<ProgressRecord>;
@@ -2898,7 +2918,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
   // A wrong exact answer records a failed variant 1 attempt at 80 points; the other parts pass.
   await d06Inputs.nth(3).fill('0');
   await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Attempt 2 of 3')).toBeVisible();
   await expect
     .poll(async () => {
@@ -2934,7 +2954,7 @@ test('the reviewed optional D01, D02, D03, D04, D05 and D06 capstones fit a smal
     'Local npx tsc --noEmit and core tests passed for D06; this browser checks exact answers only.';
   await page.getByRole('textbox', { name: 'Evidence and notes' }).fill(d06EvidenceText);
   await page.waitForTimeout(1000);
-  await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+  await sendAttempt(page, 'Submit capstone attempt');
   await expect(page.getByText('Capstone D06 is passed: answers checked, code not verified.')).toBeVisible();
   await expect
     .poll(async () => {

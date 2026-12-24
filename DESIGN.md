@@ -71,8 +71,10 @@ Space and shape
   a text column. The rail becomes a horizontal strip below 1000px.
 - The curriculum starts with one line of links to its phases. Only the next module has a filled
   button; the others are ghost buttons.
-- The assessment page shows the questions first. The rubric, the assignment record and the course
-  checklist come after them.
+- The assessment page shows the questions first. The self-check criteria appear only with a result,
+  because they say what a good answer contains.
+- A submit has two steps. A blank field stops it: a danger-edge box lists each blank field as a
+  link. A complete form gets one question that names the attempt.
 - The sources page shows one closed row for each document. The first document is open. A link to a
   record opens its document.
 - At 600px and below, each glossary row is one block. No table column can leave the screen.

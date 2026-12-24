@@ -11,7 +11,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { EditorState } from '@codemirror/state';
 import { syntaxHighlighting } from '@codemirror/language';
-import { EditorView } from '@codemirror/view';
+import { EditorView, keymap } from '@codemirror/view';
+import { history, historyKeymap } from '@codemirror/commands';
 import { checkExerciseAnswers, mismatchReason, type ExerciseCheck, type LessonExercise } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { useCode, useOptionalCode } from '../state/CodeContext.tsx';
@@ -34,24 +35,25 @@ const editorTheme = EditorView.theme({
 interface ExerciseProps {
   readonly exercise: LessonExercise;
   readonly headingId?: string | undefined;
+  readonly level?: 'h2' | 'h3';
 }
 
-export function ExerciseEditor({ exercise, headingId }: ExerciseProps) {
+export function ExerciseEditor({ exercise, headingId, level = 'h3' }: ExerciseProps) {
   const code = useOptionalCode();
   // The preview sits outside the draft store, so it shows the task without the editor.
-  if (code === null) return <ExercisePreview exercise={exercise} headingId={headingId} />;
+  if (code === null) return <ExercisePreview exercise={exercise} headingId={headingId} level={level} />;
   if (!code.ready) return null;
   return <LoadedEditor exercise={exercise} headingId={headingId} />;
 }
 
-function ExercisePreview({ exercise, headingId }: ExerciseProps) {
+function ExercisePreview({ exercise, headingId, level: Heading = 'h3' }: ExerciseProps) {
   const { t, pick } = useI18n();
   return (
     <section className="lesson-section exercise">
       <div className="section-head">
-        <h3 id={headingId} tabIndex={-1}>
+        <Heading id={headingId} tabIndex={-1}>
           {t('exercise.title')}
-        </h3>
+        </Heading>
       </div>
       <p>{pick(exercise.prompt)}</p>
       <CodeBlock text={exercise.starter} language={exercise.language} kind={exercise.kind} />
@@ -68,7 +70,10 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
   const latest = useRef(draft(exercise.id)?.text ?? exercise.starter);
   const [saved, setSaved] = useState(true);
   const [check, setCheck] = useState<ExerciseCheck | null>(null);
+  /** The text that "Clear my answer" removed, until the learner writes again. */
+  const [cleared, setCleared] = useState<string | null>(null);
   const grading = exercise.grading;
+  const labelId = `${exercise.id}-label`;
 
   useEffect(() => {
     const parent = host.current;
@@ -80,7 +85,10 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
       state: EditorState.create({
         doc: latest.current,
         extensions: [
+          history(),
+          keymap.of(historyKeymap),
           EditorView.lineWrapping,
+          EditorView.contentAttributes.of({ 'aria-labelledby': labelId }),
           syntaxHighlighting(codeHighlight),
           editorTheme,
           ...(grammar === null ? [] : [grammar]),
@@ -88,6 +96,8 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
             if (!update.docChanged) return;
             latest.current = update.state.doc.toString();
             setCheck(null);
+            // The undo offer ends when the learner writes something new.
+            setCleared(null);
             setSaved(false);
             clearTimeout(timer.current);
             timer.current = setTimeout(() => {
@@ -106,15 +116,16 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
       save(exercise.id, latest.current, exercise.language, exercise.kind);
       editor.destroy();
     };
-  }, [exercise.id, exercise.language, exercise.kind, save]);
+  }, [exercise.id, exercise.language, exercise.kind, labelId, save]);
 
-  const restore = (): void => {
+  const replaceText = (text: string): void => {
     const editor = view.current;
     if (editor === null) return;
     setCheck(null);
     editor.dispatch({
-      changes: { from: 0, to: editor.state.doc.length, insert: exercise.starter },
+      changes: { from: 0, to: editor.state.doc.length, insert: text },
     });
+    editor.focus();
   };
 
   return (
@@ -127,7 +138,7 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
           {saved ? t('exercise.saved') : t('exercise.saving')}
         </span>
       </div>
-      <p>{pick(exercise.prompt)}</p>
+      <p id={labelId}>{pick(exercise.prompt)}</p>
       <div className="exercise-editor" ref={host} data-language={exercise.language} />
       <div className="row-gap exercise-actions">
         {grading !== undefined && (
@@ -141,16 +152,32 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
             {t('exercise.check')}
           </button>
         )}
-        <button
-          type="button"
-          className="button button-ghost"
-          onClick={() => {
-            reset(exercise.id);
-            restore();
-          }}
-        >
-          {t('exercise.restart')}
-        </button>
+        {cleared === null ? (
+          <button
+            type="button"
+            className="button button-ghost"
+            onClick={() => {
+              const text = latest.current;
+              if (text === exercise.starter) return;
+              reset(exercise.id);
+              replaceText(exercise.starter);
+              setCleared(text);
+            }}
+          >
+            {t('exercise.restart')}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="button button-ghost"
+            onClick={() => {
+              replaceText(cleared);
+              setCleared(null);
+            }}
+          >
+            {t('exercise.undoClear')}
+          </button>
+        )}
       </div>
       {check !== null && (
         <div

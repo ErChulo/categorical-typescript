@@ -112,8 +112,7 @@ async function expectRouteInside(
   const url = `/${lang}${route}`;
   await page.goto(url);
   await settle(page);
-  const expectedTheme = route.startsWith('/preview/') ? 'light' : theme;
-  await expect(page.locator('html'), `${label} theme`).toHaveAttribute('data-theme', expectedTheme);
+  await expect(page.locator('html'), `${label} theme`).toHaveAttribute('data-theme', theme);
   await expect(page.locator('html'), `${label} language`).toHaveAttribute('lang', lang);
   expect(await pageOverflow(page), `${label} page overflow`).toBeLessThanOrEqual(1);
 }
@@ -882,15 +881,12 @@ test('editor drafts, workbench entries and assessment answers survive viewport r
   await page.goto('/en/assessment/M13');
   await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
   const evidence = page.locator('.assessment-parts textarea').first();
-  const criterion = page.locator('.rubric-check input').first();
   const fact = page.locator('.fact-check-input').first();
   await evidence.fill('Evidence kept across resize.');
-  await criterion.check();
   await fact.fill('4');
   for (const size of sizes) {
     await page.setViewportSize(size);
     await expect(evidence).toHaveValue('Evidence kept across resize.');
-    await expect(criterion).toBeChecked();
     await expect(fact).toHaveValue('4');
     expect(await pageOverflow(page), `assessment overflow at ${size.width}`).toBeLessThanOrEqual(1);
   }

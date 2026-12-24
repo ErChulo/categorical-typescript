@@ -145,13 +145,13 @@ export const en = {
   'capstone.submitBlocked': 'The pass was not recorded.',
   'capstone.assessmentTitle': 'Capstone assessment',
   'capstone.assessmentLead':
-    'There are five parts with two questions each. Use the rubric to check your own work. It adds no points.',
+    'There are five parts with two questions each. This browser saves your answers while you write.',
   'capstone.noAttempts':
     'No attempts left. The limit is {max}. For three new attempts, reset chapter M13 or M14, or restart the course in Settings. Each of these actions also clears the module and the other capstone results that depend on it. The archive keeps them.',
   'capstone.assessmentRule':
-    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234. The course does not grade the evidence text.',
+    'To pass, give 10 of 10 exact answers. One wrong answer fails the attempt. If a field is blank, nothing is sent and no attempt is used. Each part also needs your explanation; the course does not grade that text. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234.',
   'capstone.passEvidenceRule':
-    'To pass, write evidence in all five parts and in the notes here. If the notes are blank, the course does not record the passing attempt.',
+    'These notes go with your attempt. If they are blank, nothing is sent and no attempt is used.',
   'capstone.submitAttempt': 'Submit capstone attempt',
   'capstone.attemptBlocked': 'The attempt was not recorded.',
   'capstone.tooLong':
@@ -368,16 +368,43 @@ export const en = {
   'workbench.predicates.previewNote':
     'This is only a preview of the draft. The browser does not compile TypeScript.',
 
+  'assessment.rubricLead':
+    'Read your text for each part again. Mark each line that your text meets.',
+  'assessment.blanks':
+    'Nothing was sent, and no attempt was used. {count} fields are blank:',
+  'assessment.blanksOne':
+    'Nothing was sent, and no attempt was used. One field is blank:',
+  'assessment.blankQuestion':
+    'Part {part}, question {question}',
+  'assessment.blankText':
+    'Part {part}, your explanation',
+  'assessment.confirm':
+    'This uses attempt {variant} of {max}. You cannot change these answers after that.',
+  'assessment.confirmYes':
+    'Yes, use attempt {variant}',
+  'assessment.confirmNo':
+    'Go back to my answers',
+  'assessment.draftTooLong':
+    'These answers are too long to save. Make an explanation shorter.',
+  'capstone.openChapter':
+    'Open {module}',
+  'chapter.incomplete':
+    'Mark as not complete',
+  'exercise.undoClear':
+    'Bring back my answer',
+  'preview.openModule':
+    'Open this lesson in its module',
   'assessment.title': 'Assessment',
   'assessment.back': 'Back to the chapter',
   'assessment.leadBank':
-    'There are five parts with two questions each. Use the rubric to check your own work. It adds no points.',
+    'There are five parts with two questions each. This browser saves your answers while you write.',
   'assessment.reviewedNotice':
     'An agent wrote and reviewed this assessment ({module}). No human expert reviewed it. The course compares your exact answers, but it does not grade your text. The reference answers appear after a pass or three attempts.',
   'assessment.factCheckLegend': 'Exact answers',
   'assessment.factCheckRule':
-    'To pass, give 10 of 10 exact answers. One blank or wrong answer fails the attempt. Each part also needs written evidence that is not blank. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234. The course does not grade the evidence text.',
-  'assessment.rubricCheck': 'Self-check (not scored)',
+    'To pass, give 10 of 10 exact answers. One wrong answer fails the attempt. If a field is blank, nothing is sent and no attempt is used. Each part also needs your explanation; the course does not grade that text. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234.',
+  'assessment.rubricCheck':
+    'Self-check: compare your explanations (not scored)',
   'assessment.referenceTitle': 'Reference answers',
   'assessment.referenceLead':
     'These answers appear only after a pass or three attempts. Compare your work with them; they are not a second grader.',
@@ -387,35 +414,36 @@ export const en = {
   'assessment.nextModule': 'Go to {module} →',
   'assessment.pendingPass':
     'The attempt passed, but the module is not passed yet. Complete every lesson of this module and pass its prerequisite.',
-  'assessment.evidenceRule': 'An attempt with a part that has no evidence cannot pass.',
   'assessment.locked':
     'Pass {module} first. This assessment opens after that pass. You can read the lessons of this module now.',
   'assessment.lessonsLabel': 'Lessons complete',
   'assessment.variantLabel': 'Attempt',
-  'assessment.bestLabel': 'Best score',
+  'assessment.bestLabel':
+    'Best result',
   'assessment.lessonsFirst':
     'Complete all the lessons of this module too. The module pass needs them.',
   'assessment.lastAttempt': 'Last attempt',
-  'assessment.score': 'Score: {score} of {max}.',
-  'assessment.engineNote': 'Detail (English):',
+  'assessment.score':
+    '{correct} of {total} answers are correct.',
   'assessment.noAttempts':
     'No attempts left. The limit is {max}. Study the reference answers, then reset the chapter to start a new cycle with three new attempts.',
   'assessment.formTitle': 'Attempt {variant} of {max}',
   'assessment.evidence': 'Your explanation (not graded)',
-  'assessment.rubricTitle': 'Rubric: check your own work',
-  'assessment.rubricPart': 'Part',
-  'assessment.rubricCriterion': 'Criterion',
-  'assessment.criticalNote': 'Each blank or wrong exact answer is a critical error.',
   'assessment.submit': 'Submit attempt',
   'assessment.history': 'Attempt history',
   'assessment.none': 'No attempts yet.',
   'assessment.earlierPractice':
     'Practice attempts from an older course revision: {count}. They stay in your export and do not count.',
-  'assessment.attemptLine': 'Variant {variant}: {score} of {max}',
-  'assessment.status.PASSED': 'Passed',
-  'assessment.status.BELOW_THRESHOLD': 'Below the pass mark',
-  'assessment.status.CRITICAL_ERROR': 'Critical error',
-  'assessment.status.MISSING_EVIDENCE': 'Missing evidence',
+  'assessment.attemptLine':
+    'Attempt {variant}: {correct} of {total} correct',
+  'assessment.status.PASSED':
+    'Passed',
+  'assessment.status.BELOW_THRESHOLD':
+    'Not passed',
+  'assessment.status.CRITICAL_ERROR':
+    'Not passed',
+  'assessment.status.MISSING_EVIDENCE':
+    'Not passed, explanation missing',
   'assessment.entry.body':
     'Do you want to start? There are 10 questions in five parts, and you need 10 of 10 exact answers. You have three attempts. After three failed attempts, you can reset the chapter and try again.',
   'assessment.entry.none': 'No attempts yet.',

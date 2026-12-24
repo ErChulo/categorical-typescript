@@ -83,6 +83,7 @@ test('a new learner follows the dashboard from M01 to course completion', async 
     await page.getByRole('link', { name: `${module.id} assessment →` }).click();
     await answerEverything(page, module.id);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
+    await page.getByRole('button', { name: /^Yes, use attempt/ }).click();
     await expect(page.getByText(`Module ${module.id} is passed.`)).toBeVisible();
     path.push(module.id);
   }
@@ -100,6 +101,7 @@ test('a new learner follows the dashboard from M01 to course completion', async 
     await page.getByLabel('Evidence and notes').fill('Ran npx tsc --noEmit and my tests.');
     await expect(page.getByRole('status').filter({ hasText: /^Saved$/ }).first()).toBeVisible();
     await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
+    await page.getByRole('button', { name: /^Yes, use attempt/ }).click();
     await expect(
       page.getByText(`Capstone ${id} is passed: answers checked, code not verified.`),
     ).toBeVisible();

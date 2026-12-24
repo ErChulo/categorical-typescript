@@ -22,6 +22,7 @@ import {
   ensureCourseRun,
   lessonProgress,
   markLessonComplete,
+  markLessonIncomplete,
   markModulePassed,
   missingPrerequisites,
   nextModuleStep,
@@ -468,6 +469,23 @@ describe('progress rules', () => {
         modules,
       ),
     ).toBe('PASSED');
+  });
+
+  it('takes back a lesson mark, but not from a passed module', () => {
+    const marked = markLessonComplete(empty(), m01, 'M01.L1', NOW, baseContext);
+    if (!marked.ok) throw new Error(marked.error);
+    const undone = markLessonIncomplete(marked.record, m01, 'M01.L1', NOW, baseContext);
+    if (!undone.ok) throw new Error(undone.error);
+    expect(undone.record.modules['M01']?.lessonsCompleted).toEqual([]);
+    expect(markLessonIncomplete(undone.record, m01, 'M01.L1', NOW, baseContext).ok).toBe(false);
+    const passed = {
+      ...marked.record,
+      modules: { M01: { lessonsCompleted: ['M01.L1'], passedAt: NOW, attempts: [] } },
+    };
+    expect(markLessonIncomplete(passed, m01, 'M01.L1', NOW, baseContext)).toEqual({
+      ok: false,
+      error: 'Module M01 is passed. Reset the chapter to start again.',
+    });
   });
 
   it('does not record a lesson twice', () => {

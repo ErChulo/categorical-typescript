@@ -21,6 +21,7 @@ import {
   ensureCourseRun,
   markCapstonePassed,
   markLessonComplete,
+  markLessonIncomplete,
   markModulePassed,
   openRunAttempt,
   missingPrerequisites,
@@ -65,6 +66,8 @@ interface ProgressApi {
   readonly warning: string | null;
   readonly notice: string | null;
   markLesson: (moduleId: string, lessonId: string) => void;
+  /** Take back one lesson mark. It does nothing after the module is passed. */
+  unmarkLesson: (moduleId: string, lessonId: string) => void;
   attempts: (moduleId: string) => readonly Attempt[];
   submitAttempt: (
     moduleId: string,
@@ -286,6 +289,21 @@ export function ProgressProvider({
     }
     recordRef.current = next;
     setRecord(next);
+  }, []);
+
+  const unmarkLesson = useCallback((moduleId: string, lessonId: string) => {
+    const module = COURSE_MODULES.find((item) => item.id === moduleId);
+    if (module === undefined) return;
+    const result = markLessonIncomplete(
+      recordRef.current,
+      module,
+      lessonId,
+      now(),
+      PROGRESS_VALIDATION_CONTEXT,
+    );
+    if (!result.ok) return;
+    recordRef.current = result.record;
+    setRecord(result.record);
   }, []);
 
   const attempts = useCallback(
@@ -591,6 +609,7 @@ export function ProgressProvider({
       warning: writeWarning ?? warning,
       notice,
       markLesson,
+      unmarkLesson,
       attempts,
       submitAttempt,
       submitCapstone,
@@ -612,6 +631,7 @@ export function ProgressProvider({
       writeWarning,
       notice,
       markLesson,
+      unmarkLesson,
       attempts,
       submitAttempt,
       submitCapstone,

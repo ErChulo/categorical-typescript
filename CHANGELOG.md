@@ -6,6 +6,17 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- A submit with a blank field sends nothing and uses no attempt. The page lists each blank field.
+  A complete submit asks one question before it uses an attempt.
+- The browser keeps your unsent assessment answers.
+- The self-check criteria appear after an attempt, with your own text. A result says how many of
+  the 10 answers are correct.
+- When no attempts are left, the assessment page offers the chapter reset and its scope.
+- You can mark a lesson as not complete before the module is passed. You can bring back an exercise
+  answer that you cleared, and the editors have undo.
+- The exercise of lesson 4.2 has two short parts. It no longer checks the text of a file as a
+  command.
+- The lesson preview uses your theme and links to the module.
 - A definition or a law has its own block with a name, a formula and one sentence. A rule with
   cases is a table. Each check says in the data if it is the compiler, the tests, the proof or a
   limit.
