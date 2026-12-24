@@ -171,7 +171,37 @@
           "en": "The two loops must agree about what is wrong and about the order. If you use `map` in place of a loop, you get a list with holes, `(number | undefined)[]`, and not one answer.",
           "es": "Los dos bucles deben concordar sobre qué es incorrecto y sobre el orden. Si usas `map` en lugar de un bucle, recibes una lista con huecos, `(number | undefined)[]`, y no una sola respuesta."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The office sends `['x', '700', '-1']`. What does the first loop, `simpleBatch`, give?",
+          "es": "La oficina envía `['x', '700', '-1']`. ¿Qué da el primer bucle, `simpleBatch`?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "`undefined`",
+              "es": "`undefined`"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The text `x` is wrong, so the loop stops there. It does not look at the other texts.",
+              "es": "El texto `x` es incorrecto, así que el bucle se detiene ahí. No mira los otros textos."
+            }
+          },
+          {
+            "text": {
+              "en": "`[700]`",
+              "es": "`[700]`"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The rule says: if one is wrong, pay nothing. A list with only the correct amounts breaks the rule.",
+              "es": "La regla dice: si uno es incorrecto, no pagues nada. Una lista con solo los importes correctos rompe la regla."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -191,7 +221,102 @@
           "en": "The table `Kinds<A>` is the technique of lesson 21.2. It has one row for \"a value or nothing\" and one row for \"a value or a list of errors\". So one `traverse` serves the payment program and the office.",
           "es": "La tabla `Kinds<A>` es la técnica de la lección 21.2. Tiene una fila para «un valor o nada» y una fila para «un valor o una lista de errores». Por eso un solo `traverse` sirve al programa de pagos y a la oficina."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The same function `f` checks each text. `map` leaves one answer for each text. `traverse` puts the list inside, so there is one answer for the full list.",
+          "es": "La misma función `f` comprueba cada texto. `map` deja una respuesta para cada texto. `traverse` pone la lista dentro, así que hay una sola respuesta para la lista completa."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "layers",
+          "title": "Two ways to use the same function",
+          "objects": [
+            {
+              "id": "a",
+              "label": "string[]"
+            },
+            {
+              "id": "b",
+              "label": "F<number>[]"
+            },
+            {
+              "id": "c",
+              "label": "F<number[]>"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "g",
+              "label": "map(f)",
+              "from": "a",
+              "to": "b"
+            },
+            {
+              "id": "h",
+              "label": "traverse(f)",
+              "from": "a",
+              "to": "c"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "'x', '700'",
+          "b": "undefined, 700",
+          "c": "undefined"
+        },
+        "check": {
+          "question": {
+            "en": "The list has 200 texts. How many answers does the payment program receive from `traverse`?",
+            "es": "La lista tiene 200 textos. ¿Cuántas respuestas recibe de `traverse` el programa de pagos?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1",
+                "es": "1"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "It is the full list or nothing, and this is what the rule asks for.",
+                "es": "Es la lista completa o nada, y eso es lo que pide la regla."
+              }
+            },
+            {
+              "text": {
+                "en": "200",
+                "es": "200"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is the result of `map`. Then the program must look at each answer before it can pay.",
+                "es": "Este es el resultado de `map`. Entonces el programa debe mirar cada respuesta antes de poder pagar."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

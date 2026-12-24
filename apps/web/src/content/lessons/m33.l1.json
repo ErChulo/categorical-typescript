@@ -242,6 +242,36 @@
             }
           ]
         ]
+      },
+      "predict": {
+        "question": {
+          "en": "A member is not 60, has 30 years of service and has a debt. Do the two meanings give the same answer?",
+          "es": "Un miembro no tiene 60 años, tiene 30 años de servicio y tiene una deuda. ¿Dan los dos significados la misma respuesta?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Yes: the member cannot retire.",
+              "es": "Sí: el miembro no puede jubilarse."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "In the two meanings, this member needs to have no debt. The table shows the only two cases that are different.",
+              "es": "En los dos significados, este miembro necesita no tener deudas. La tabla muestra los dos únicos casos distintos."
+            }
+          },
+          {
+            "text": {
+              "en": "No: the answers are different.",
+              "es": "No: las respuestas son distintas."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Look at the table. In the two rows, the member is 60.",
+              "es": "Mira la tabla. En las dos filas, el miembro tiene 60 años."
+            }
+          }
+        ]
       }
     },
     {
@@ -262,7 +292,208 @@
           "en": "`differences(a, b)` looks at each combination of the facts, and gives those for which the two meanings give different answers. This list is your question to the office.",
           "es": "`differences(a, b)` mira cada combinación de los hechos y da aquellas en las que los dos significados dan respuestas distintas. Esta lista es tu pregunta a la oficina."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "`a` is \"60 years\", `b` is \"30 years of service\" and `c` is \"no debt\". This member is 60, has less service and has a debt. Each arrow goes from a part to its group. The tree that ends at `any` gives `true`, and the tree that ends at `all` gives `false`.",
+          "es": "`a` es «60 años», `b` es «30 años de servicio» y `c` es «sin deudas». Este miembro tiene 60 años, menos servicio y una deuda. Cada flecha va de una parte a su grupo. El árbol que termina en `any` da `true`, y el árbol que termina en `all` da `false`."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "two-readings",
+          "title": "Two trees for one sentence",
+          "objects": [
+            {
+              "id": "r1",
+              "label": "any"
+            },
+            {
+              "id": "a1",
+              "label": "a"
+            },
+            {
+              "id": "g1",
+              "label": "all"
+            },
+            {
+              "id": "b1",
+              "label": "b"
+            },
+            {
+              "id": "c1",
+              "label": "c"
+            },
+            {
+              "id": "r2",
+              "label": "all"
+            },
+            {
+              "id": "c2",
+              "label": "c"
+            },
+            {
+              "id": "g2",
+              "label": "any"
+            },
+            {
+              "id": "a2",
+              "label": "a"
+            },
+            {
+              "id": "b2",
+              "label": "b"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "p1",
+              "label": "∈",
+              "from": "a1",
+              "to": "r1"
+            },
+            {
+              "id": "p2",
+              "label": "∈",
+              "from": "g1",
+              "to": "r1"
+            },
+            {
+              "id": "p3",
+              "label": "∈",
+              "from": "b1",
+              "to": "g1"
+            },
+            {
+              "id": "p4",
+              "label": "∈",
+              "from": "c1",
+              "to": "g1"
+            },
+            {
+              "id": "q1",
+              "label": "∈",
+              "from": "c2",
+              "to": "r2"
+            },
+            {
+              "id": "q2",
+              "label": "∈",
+              "from": "g2",
+              "to": "r2"
+            },
+            {
+              "id": "q3",
+              "label": "∈",
+              "from": "a2",
+              "to": "g2"
+            },
+            {
+              "id": "q4",
+              "label": "∈",
+              "from": "b2",
+              "to": "g2"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "r1",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "a1",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "g1",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "b1",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "c1",
+                "x": 1,
+                "y": 2
+              },
+              {
+                "id": "r2",
+                "x": 2,
+                "y": 0
+              },
+              {
+                "id": "c2",
+                "x": 2,
+                "y": 1
+              },
+              {
+                "id": "g2",
+                "x": 3,
+                "y": 1
+              },
+              {
+                "id": "a2",
+                "x": 2,
+                "y": 2
+              },
+              {
+                "id": "b2",
+                "x": 3,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "r1": "true",
+          "g1": "false",
+          "r2": "false",
+          "g2": "true",
+          "a1": "true",
+          "a2": "true",
+          "b1": "false",
+          "b2": "false",
+          "c1": "false",
+          "c2": "false"
+        },
+        "check": {
+          "question": {
+            "en": "One fact of this member changes. Which change makes the two trees agree?",
+            "es": "Cambia un hecho de este miembro. ¿Qué cambio hace que los dos árboles coincidan?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`c`: the member pays the debt.",
+                "es": "`c`: el miembro paga la deuda."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Then `c` is `true`, and the two trees give `true`.",
+                "es": "Entonces `c` es `true`, y los dos árboles dan `true`."
+              }
+            },
+            {
+              "text": {
+                "en": "`b`: the member gets 30 years of service.",
+                "es": "`b`: el miembro llega a 30 años de servicio."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "In the tree that ends at `all`, `c` is still `false`, so the result stays `false`.",
+                "es": "En el árbol que termina en `all`, `c` sigue siendo `false`, así que el resultado queda en `false`."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

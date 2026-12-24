@@ -206,9 +206,9 @@ const figureSchema = z
   });
 
 /**
- * A chart of one pension idea: a line of service, a step function of the years, or the pay of some
- * months. The learner moves one point and reads the result. The page calculates each result from
- * these numbers, so the drawing and the text below it cannot disagree.
+ * A chart of one idea: a line of service, a step function of the years, the pay of some months, or
+ * tasks that wait for each other. The learner changes one value and reads the result. The page
+ * calculates each result from these numbers, so the drawing and the text below it cannot disagree.
  */
 const chartWords = {
   caption: localizedTextSchema,
@@ -251,6 +251,20 @@ const chartSchema = z
         periods: z.array(z.object({ whole: wholeAmount, part: wholeAmount }).strict()).min(2).max(8),
       })
       .strict(),
+    z
+      .object({
+        ...chartWords,
+        /** Tasks that start in order, with a limit that the learner selects. */
+        kind: z.literal('schedule'),
+        unit: localizedTextSchema,
+        /** The largest limit that the rule permits. */
+        permitted: z.number().int().min(1).optional(),
+        tasks: z
+          .array(z.object({ name: localizedTextSchema, seconds: z.number().int().min(1).max(9) }).strict())
+          .min(2)
+          .max(6),
+      })
+      .strict(),
   ])
   .superRefine((chart, ctx) => {
     const fail = (path: string, message: string): void => {
@@ -264,6 +278,14 @@ const chartSchema = z
         fail('periods', 'The part cannot be larger than the whole.');
       }
       if (chart.periods.every(({ whole }) => whole === 0)) fail('periods', 'One period must have an amount.');
+      return;
+    }
+    if (chart.kind === 'schedule') {
+      const count = chart.tasks.length;
+      if (!Number.isInteger(chart.start) || chart.start < 1 || chart.start > count) {
+        fail('start', 'The start must be a limit from 1 to the number of tasks.');
+      }
+      if ((chart.permitted ?? 1) > count) fail('permitted', 'The permitted limit is larger than the number of tasks.');
       return;
     }
     if (chart.start > chart.max) fail('start', 'The start must be on the axis.');

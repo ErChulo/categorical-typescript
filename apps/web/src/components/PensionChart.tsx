@@ -1,12 +1,14 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import type { LessonChart } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
-import { axisOf, bandAt, position, rateOf, writeNumber, writePercent } from './chartLayout.ts';
+import { axisOf, bandAt, position, rateOf, type SliderChart, writeNumber, writePercent } from './chartLayout.ts';
 import { FigureCheck } from './DiagramFigure.tsx';
 import { InlineText } from './InlineText.tsx';
+import { ScheduleChart } from './ScheduleChart.tsx';
+import { useWidth } from './useWidth.ts';
 
-type Chart<K extends LessonChart['kind']> = Extract<LessonChart, { kind: K }>;
-interface DrawingProps<K extends LessonChart['kind']> {
+type Chart<K extends SliderChart['kind']> = Extract<SliderChart, { kind: K }>;
+interface DrawingProps<K extends SliderChart['kind']> {
   chart: Chart<K>;
   value: number;
   width: number;
@@ -15,29 +17,20 @@ interface DrawingProps<K extends LessonChart['kind']> {
 /** Half of the slider thumb. The slider is this much wider than its axis at each end. */
 const THUMB = 8;
 
+export function PensionChart({ chart }: { chart: LessonChart }) {
+  return chart.kind === 'schedule' ? <ScheduleChart chart={chart} /> : <SliderFigure chart={chart} />;
+}
+
 /**
  * Draws one pension idea. The learner moves a slider that has the same axis as the drawing, so
  * the thumb is always below the point that it moves. The drawing uses the measured width, and its
  * text never becomes smaller.
  */
-export function PensionChart({ chart }: { chart: LessonChart }) {
+function SliderFigure({ chart }: { chart: SliderChart }) {
   const { t, lang, pick } = useI18n();
   const id = useId();
-  const host = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(560);
+  const [host, width] = useWidth();
   const [value, setValue] = useState(chart.start);
-
-  useEffect(() => {
-    const node = host.current;
-    if (node === null || typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(() => {
-      if (node.clientWidth > 0) setWidth(node.clientWidth);
-    });
-    observer.observe(node);
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
 
   const number = (amount: number): string => writeNumber(amount, lang);
   const cash = chart.kind === 'cash-flow';

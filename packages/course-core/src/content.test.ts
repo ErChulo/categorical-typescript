@@ -702,6 +702,7 @@ describe('section charts', () => {
       { whole: 0, part: 0 },
     ],
   };
+  const schedule = { ...words, kind: 'schedule', unit: text, tasks: [1, 3].map((seconds) => ({ name: text, seconds })) };
   const accepts = (chart: unknown, extra = {}) => {
     const raw = base();
     Object.assign((raw.sections as Record<string, unknown>[])[0]!, { chart }, extra);
@@ -714,7 +715,7 @@ describe('section charts', () => {
   });
 
   it('accepts each kind of chart', () => {
-    expect([timeline, steps, cash].map((chart) => accepts(chart))).toEqual([true, true, true]);
+    expect([timeline, steps, cash, schedule].map((chart) => accepts(chart))).toEqual([true, true, true, true]);
   });
 
   it.each<[string, unknown]>([
@@ -725,6 +726,8 @@ describe('section charts', () => {
     ['a start with no period', { ...cash, start: 3 }],
     ['a part larger than its whole', { ...cash, periods: [cash.periods[0], { whole: 0, part: 1 }] }],
     ['periods with no amount', { ...cash, periods: [cash.periods[1], cash.periods[1]] }],
+    ['a limit larger than the number of tasks', { ...schedule, start: 3 }],
+    ['a permitted limit larger than the number of tasks', { ...schedule, permitted: 3 }],
     ['an unknown kind', { ...cash, kind: 'pie' }],
   ])('refuses %s', (_, chart) => {
     expect(accepts(chart)).toBe(false);

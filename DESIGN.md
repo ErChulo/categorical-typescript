@@ -121,6 +121,8 @@ Space and shape
   its thumb stays below the point that it moves. The rule has the text colour, blue is the value that
   the learner moves, and `--money` fills an amount. One line below gives the result.
   A period with no salary has no box and says "no rate"; it never shows 0%.
+  A schedule shows tasks on one line of time. Its limit is not a time, so it has buttons and no
+  slider, and the blue line is the end of the last task.
   Use one only when it shows a relation of the lesson: a limit in time, a step function, or a part of
   a whole. A lesson has at most three figures and charts.
 - The two legend rows of a figure are buttons. Select a path, and the line of the other path becomes faint.

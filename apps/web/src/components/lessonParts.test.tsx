@@ -5,7 +5,7 @@ import { COURSE_MODULES, type LessonContent } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
 import { composedPhases, type PhaseStep } from './CoursePath.tsx';
 import { situationFirst } from './Brief.tsx';
-import { axisOf, bandAt, position, rateOf, writeNumber, writePercent } from './chartLayout.ts';
+import { axisOf, bandAt, position, rateOf, scheduleOf, type SliderChart, writeNumber, writePercent } from './chartLayout.ts';
 import { breakLabel, figureGraph, fitFigure, layoutFigure } from './figureLayout.ts';
 import { InlineText, isFormula } from './InlineText.tsx';
 import { fileCaption, isRule } from './lessonForms.ts';
@@ -18,7 +18,7 @@ const figures = sections.flatMap((section) => section.figure ?? []);
 
 describe('lesson figures', () => {
   it('draws each figure inside its frame, in both directions, and no boxes touch', () => {
-    expect(figures).toHaveLength(34);
+    expect(figures).toHaveLength(38);
     for (const figure of figures) {
       const graph = figureGraph(figure);
       for (const [turned, compact] of [
@@ -95,14 +95,23 @@ describe('pension charts', () => {
   });
 
   it('keeps the ends of each axis inside a phone and a wide column', () => {
-    expect(charts).toHaveLength(3);
-    for (const chart of charts) {
+    const sliders = charts.filter((chart): chart is SliderChart => chart.kind !== 'schedule');
+    expect(sliders).toHaveLength(3);
+    for (const chart of sliders) {
       for (const width of [288, 576]) {
         const axis = axisOf(chart, width);
         expect(position(axis.min, axis)).toBeGreaterThanOrEqual(8);
         expect(position(axis.max, axis)).toBeLessThanOrEqual(width - 8);
       }
     }
+  });
+
+  it('gives each free worker the next task', () => {
+    const ends = (seconds: readonly number[]) =>
+      seconds.map((_, index) => Math.max(...scheduleOf(seconds, index + 1).map((run) => run.to)));
+    expect(ends([1, 3])).toEqual([4, 3]);
+    // One worker: 3 + 1 + 1 + 2 + 1 = 8. Two workers: 3 + 1 and 1 + 1 + 2, so 4. More: the longest, 3.
+    expect(ends([3, 1, 1, 2, 1])).toEqual([8, 4, 3, 3, 3]);
   });
 
   it('writes numbers as the lesson text does', () => {

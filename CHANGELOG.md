@@ -9,8 +9,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 - Module 07 has three pension charts: a line of service, the vesting percentage for each year, and
   six months of salary and contribution. You move a point and read the result. Each chart has one
   question. All data is fictional.
-- Each lesson of modules 19, 20 and 21 has a figure and a question that you answer before you read
-  on. No answer is stored.
+- Module 39 has two charts of time. You select how many questions are open at the same time, and
+  read when the last answer comes.
+- Each lesson of modules 19, 20, 21, 28, 33 and 39 has a figure and a question that you
+  answer before you read on. No answer is stored.
 - Amounts of money have their own colour in the charts and in the new figures.
 
 ### Changed

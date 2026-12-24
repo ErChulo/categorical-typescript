@@ -2,6 +2,8 @@ import type { LessonChart } from '@ct/course-core';
 
 /** The arithmetic of a pension chart. It has no React and no browser code, so a test can read it. */
 
+/** The charts with one axis that the drawing and a slider share. */
+export type SliderChart = Exclude<LessonChart, { kind: 'schedule' }>;
 type BandChart = Extract<LessonChart, { bands: readonly unknown[] }>;
 export type Period = Extract<LessonChart, { kind: 'cash-flow' }>['periods'][number];
 
@@ -17,7 +19,7 @@ export interface Axis {
  * The axis that the drawing and the slider share. Years start after the labels of the percentages.
  * A period is in the middle of its column.
  */
-export function axisOf(chart: LessonChart, width: number): Axis {
+export function axisOf(chart: SliderChart, width: number): Axis {
   if (chart.kind !== 'cash-flow') return { min: 0, max: chart.max, from: 56, to: width - 20 };
   const column = width / chart.periods.length;
   return { min: 1, max: chart.periods.length, from: column / 2, to: width - column / 2 };
@@ -46,4 +48,22 @@ export function writeNumber(value: number, lang: 'en' | 'es'): string {
 
 export function writePercent(value: number, lang: 'en' | 'es'): string {
   return `${writeNumber(value, lang)}${lang === 'es' ? '\u00a0%' : '%'}`;
+}
+
+export interface Run {
+  readonly from: number;
+  readonly to: number;
+}
+
+/**
+ * The start and the end of each task when at most `limit` tasks run at the same time. A free worker
+ * takes the next task of the list, as `mapLimit` in lesson 39.2 does.
+ */
+export function scheduleOf(seconds: readonly number[], limit: number): readonly Run[] {
+  const free = Array.from({ length: limit }, () => 0);
+  return seconds.map((time) => {
+    const from = Math.min(...free);
+    free[free.indexOf(from)] = from + time;
+    return { from, to: from + time };
+  });
 }

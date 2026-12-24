@@ -171,7 +171,37 @@
           "en": "The table does not say where the word is. If the office changes \"5 years\" to \"10 years\", the table stays the same and nobody sees the problem.",
           "es": "La tabla no dice dónde está la palabra. Si la oficina cambia «5 years» por «10 years», la tabla queda igual y nadie ve el problema."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The office replaces the word `pension` with `payment` in the rule. What occurs with the row `pension` of the table?",
+          "es": "La oficina cambia la palabra `pension` por `payment` en la regla. ¿Qué ocurre con la fila `pension` de la tabla?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "It stays, and nothing shows a problem.",
+              "es": "Se queda, y nada muestra un problema."
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The key of the row is a text that somebody typed. It has no connection to the sentence.",
+              "es": "La clave de la fila es un texto que alguien escribió. No tiene ninguna conexión con la frase."
+            }
+          },
+          {
+            "text": {
+              "en": "The compiler shows an error.",
+              "es": "El compilador muestra un error."
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The compiler checks types, and each text is a correct key of this table.",
+              "es": "El compilador comprueba tipos, y cualquier texto es una clave correcta de esta tabla."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -191,7 +221,132 @@
           "en": "The roles come from a glossary: `meanings`. Each role has a definition and the name of the code. `unused(notes)` gives the roles that no annotation uses. They can be a forgotten part of the rule.",
           "es": "Los papeles vienen de un glosario: `meanings`. Cada papel tiene una definición y el nombre del código. `unused(notes)` da los papeles que ninguna anotación usa. Pueden ser una parte olvidada de la regla."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Below each word is its start position, and below each role is the name of the code. Each arrow is one annotation. One word has no arrow yet.",
+          "es": "Debajo de cada palabra está su posición de inicio, y debajo de cada papel, el nombre del código. Cada flecha es una anotación. Una palabra no tiene flecha todavía."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "annotations",
+          "title": "Words, roles and code",
+          "objects": [
+            {
+              "id": "m",
+              "label": "member"
+            },
+            {
+              "id": "p",
+              "label": "person"
+            },
+            {
+              "id": "y",
+              "label": "5 years of service"
+            },
+            {
+              "id": "c",
+              "label": "condition"
+            },
+            {
+              "id": "n",
+              "label": "pension"
+            },
+            {
+              "id": "r",
+              "label": "result"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "role",
+              "from": "m",
+              "to": "p"
+            },
+            {
+              "id": "g",
+              "label": "role",
+              "from": "y",
+              "to": "c"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "m",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "p",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "y",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "n",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "r",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "m": "2",
+          "p": "Member",
+          "y": "14",
+          "c": "hasVested",
+          "n": "47",
+          "r": "pensionOf"
+        },
+        "check": {
+          "question": {
+            "en": "Which function shows that `result` has no annotation?",
+            "es": "¿Qué función muestra que `result` no tiene anotación?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`unused(notes)`",
+                "es": "`unused(notes)`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "It gives the roles that no annotation uses. Here it gives `result`.",
+                "es": "Da los papeles que ninguna anotación usa. Aquí da `result`."
+              }
+            },
+            {
+              "text": {
+                "en": "`stale(ruleText, notes)`",
+                "es": "`stale(ruleText, notes)`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "It compares the quotes of the annotations that exist. It cannot see an annotation that is not there.",
+                "es": "Compara las citas de las anotaciones que existen. No puede ver una anotación que falta."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

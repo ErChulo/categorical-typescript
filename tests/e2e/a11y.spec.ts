@@ -15,6 +15,7 @@ const ROUTES = [
   '/chapter/M01',
   '/chapter/M07',
   '/chapter/M21',
+  '/chapter/M39',
   '/preview/M14.L2',
   '/workbench',
   '/settings',

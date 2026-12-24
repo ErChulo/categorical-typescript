@@ -177,7 +177,37 @@
           "en": "The simple solution waits for the salary, then asks for the years, and then waits again. It is easy to read. But the second question does not need the first answer. If each office needs 1 second, the member waits 2 seconds.",
           "es": "La solución simple espera el salario, después pregunta por los años y después espera otra vez. Es fácil de leer. Pero la segunda pregunta no necesita la primera respuesta. Si cada oficina necesita 1 segundo, el miembro espera 2 segundos."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The salary office needs 1 second, and the years office needs 3 seconds. How long does the simple solution wait?",
+          "es": "La oficina de salarios necesita 1 segundo, y la oficina de años necesita 3 segundos. ¿Cuánto espera la solución simple?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "3 seconds",
+              "es": "3 segundos"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The second question starts only after the first answer. The two times add.",
+              "es": "La segunda pregunta empieza solo después de la primera respuesta. Los dos tiempos se suman."
+            }
+          },
+          {
+            "text": {
+              "en": "4 seconds",
+              "es": "4 segundos"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "1 + 3 = 4. The next section makes this shorter.",
+              "es": "1 + 3 = 4. La sección siguiente lo acorta."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -197,7 +227,69 @@
           "en": "To cancel, give each step a signal. `const controller = new AbortController()` makes a pair: `controller.signal` for the steps, and `controller.abort()` for the member. A step calls `signal.throwIfAborted()` before it starts new work. Cancellation is an agreement: a step that does not look at the signal does not stop.",
           "es": "Para cancelar, da a cada paso una señal. `const controller = new AbortController()` crea un par: `controller.signal` para los pasos, y `controller.abort()` para el miembro. Un paso llama a `signal.throwIfAborted()` antes de empezar un trabajo nuevo. La cancelación es un acuerdo: un paso que no mira la señal no para."
         }
-      ]
+      ],
+      "chart": {
+        "kind": "schedule",
+        "caption": {
+          "en": "Each bar is one question from its start to its answer. Select 1 for `await` in order. Select 2 for `Promise.all`: the time is then the longest bar, and not the sum.",
+          "es": "Cada barra es una pregunta, desde su inicio hasta su respuesta. Elige 1 para `await` en orden. Elige 2 para `Promise.all`: el tiempo es entonces la barra más larga, y no la suma."
+        },
+        "input": {
+          "en": "Open questions",
+          "es": "Preguntas abiertas"
+        },
+        "start": 1,
+        "unit": {
+          "en": "Time in seconds.",
+          "es": "Tiempo en segundos."
+        },
+        "tasks": [
+          {
+            "name": {
+              "en": "salary",
+              "es": "salario"
+            },
+            "seconds": 1
+          },
+          {
+            "name": {
+              "en": "years",
+              "es": "años"
+            },
+            "seconds": 3
+          }
+        ],
+        "check": {
+          "question": {
+            "en": "A new rule: the question about the years needs the salary. How many questions can be open at the same time?",
+            "es": "Una regla nueva: la pregunta sobre los años necesita el salario. ¿Cuántas preguntas pueden estar abiertas al mismo tiempo?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1",
+                "es": "1"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "The second question needs the first answer, so use `await` in order.",
+                "es": "La segunda pregunta necesita la primera respuesta, así que usa `await` en orden."
+              }
+            },
+            {
+              "text": {
+                "en": "2",
+                "es": "2"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "`Promise.all` starts the two questions before an answer exists.",
+                "es": "`Promise.all` empieza las dos preguntas antes de que exista una respuesta."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

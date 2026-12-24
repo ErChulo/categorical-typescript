@@ -63,4 +63,20 @@ describe('PensionChart', () => {
     });
     for (const [value, text] of readings) expect(readAt(value)).toBe(text);
   });
+
+  it('shows the time for each number of workers, and says when the rule does not permit it', () => {
+    act(() => {
+      root.render(
+        <I18nProvider lang="en">
+          <PensionChart chart={chartOf('M39.L2', 'schedule')} />
+        </I18nProvider>,
+      );
+    });
+    const status = () => container.querySelector('.chart-reading [role="status"]')?.textContent;
+    expect(status()).toBe('The last answer comes after 4 s.');
+    act(() => {
+      container.querySelectorAll<HTMLButtonElement>('.chart-choice')[2]!.click();
+    });
+    expect(status()).toBe('The last answer comes after 3 s. The rule permits only 2 at the same time.');
+  });
 });
