@@ -196,6 +196,86 @@
           "es": "`Store<A>` da y recibe valores de `A`. Necesita las dos direcciones, así que no queda ninguna flecha. Esto es invarianza."
         }
       ],
+      "table": {
+        "caption": {
+          "en": "`Retired ≤ Member`: what occurs to the arrow",
+          "es": "`Retired ≤ Member`: qué le ocurre a la flecha"
+        },
+        "columns": [
+          {
+            "en": "Type",
+            "es": "Tipo"
+          },
+          {
+            "en": "Values of `A`",
+            "es": "Valores de `A`"
+          },
+          {
+            "en": "Arrow",
+            "es": "Flecha"
+          },
+          {
+            "en": "Name",
+            "es": "Nombre"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "`Source<A>`",
+              "es": "`Source<A>`"
+            },
+            {
+              "en": "go out",
+              "es": "salen"
+            },
+            {
+              "en": "`Source<Retired> ≤ Source<Member>`",
+              "es": "`Source<Retired> ≤ Source<Member>`"
+            },
+            {
+              "en": "covariant",
+              "es": "covariante"
+            }
+          ],
+          [
+            {
+              "en": "`Check<A>`",
+              "es": "`Check<A>`"
+            },
+            {
+              "en": "go in",
+              "es": "entran"
+            },
+            {
+              "en": "`Check<Member> ≤ Check<Retired>`",
+              "es": "`Check<Member> ≤ Check<Retired>`"
+            },
+            {
+              "en": "contravariant",
+              "es": "contravariante"
+            }
+          ],
+          [
+            {
+              "en": "`Store<A>`",
+              "es": "`Store<A>`"
+            },
+            {
+              "en": "go in and out",
+              "es": "entran y salen"
+            },
+            {
+              "en": "no arrow",
+              "es": "ninguna flecha"
+            },
+            {
+              "en": "invariant",
+              "es": "invariante"
+            }
+          ]
+        ]
+      },
       "figure": {
         "caption": {
           "en": "An arrow `≤` says: you can use the first type in the place of the second. `Source` keeps the direction of the top arrow, and `Check` turns it.",
@@ -338,6 +418,11 @@
           "en": "The proof is short. Let `check` accept each `Member`, and let `r` be a `Retired`. Each `Retired` is a `Member`, so `check` accepts `r`. This is true for each `r`, so `check` is a `Check<Retired>`. The proof uses only `Retired ≤ Member`, so it is correct for each pair of types with this relation.",
           "es": "La demostración es corta. Sea `check` una comprobación que acepta cada `Member`, y sea `r` un `Retired`. Cada `Retired` es un `Member`, así que `check` acepta `r`. Es verdad para cada `r`, así que `check` es un `Check<Retired>`. La demostración usa solo `Retired ≤ Member`, así que es correcta con cada par de tipos que tenga esta relación."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -361,8 +446,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/check-simple.ts. The two checks are in one function for retired members.",
-          "es": "Guarda esto como src/check-simple.ts. Las dos comprobaciones están en una función para jubilados."
+          "en": "The two checks are in one function for retired members.",
+          "es": "Las dos comprobaciones están en una función para jubilados."
         }
       },
       {
@@ -370,8 +455,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/check.ts. `flatMap` calls a function for each element and joins the lists that it returns in one list. retiredReport uses the check for all members with no conversion.",
-          "es": "Guarda esto como src/check.ts. `flatMap` llama a una función con cada elemento y une en una sola lista las listas que devuelve. retiredReport usa la comprobación de todos los miembros sin conversión."
+          "en": "`flatMap` calls a function for each element and joins the lists that it returns in one list. retiredReport uses the check for all members with no conversion.",
+          "es": "`flatMap` llama a una función con cada elemento y une en una sola lista las listas que devuelve. retiredReport usa la comprobación de todos los miembros sin conversión."
         }
       },
       {
@@ -379,8 +464,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/check-checks.ts. The four marked lines are expected errors.",
-          "es": "Guarda esto como src/check-checks.ts. Las cuatro líneas marcadas son errores esperados."
+          "en": "The four marked lines are expected errors.",
+          "es": "Las cuatro líneas marcadas son errores esperados."
         }
       },
       {
@@ -388,8 +473,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/check.test.js. The last test uses the first check with other members.",
-          "es": "Guarda esto como test/check.test.js. La última prueba usa la primera comprobación con otros miembros."
+          "en": "The last test uses the first check with other members.",
+          "es": "La última prueba usa la primera comprobación con otros miembros."
         }
       },
       {

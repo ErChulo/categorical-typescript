@@ -178,16 +178,42 @@
       },
       "paragraphs": [
         {
-          "en": "Write the rule as two arrows: `bandOf : number → Band` and `percentOf : Band → Percent`. The type before the arrow is the domain. The type after the arrow is the codomain. A category has objects and arrows between them. Here the objects are types and the arrows are functions.",
-          "es": "Escribe la regla como dos flechas: `bandOf : number → Band` y `percentOf : Band → Percent`. El tipo antes de la flecha es el dominio. El tipo después de la flecha es el codominio. Una categoría tiene objetos y flechas entre ellos. Aquí los objetos son tipos y las flechas son funciones."
+          "en": "Write the rule as two arrows: `bandOf : number → Band` and `percentOf : Band → Percent`. A category has objects and arrows between them. Here the objects are types and the arrows are functions.",
+          "es": "Escribe la regla como dos flechas: `bandOf : number → Band` y `percentOf : Band → Percent`. Una categoría tiene objetos y flechas entre ellos. Aquí los objetos son tipos y las flechas son funciones."
         },
         {
-          "en": "Two arrows compose when the codomain of the first is the domain of the second. `vestedPercent(years) = percentOf(bandOf(years))` is their composite, `percentOf ∘ bandOf`. Read it from right to left: first the band, then the percentage.",
-          "es": "Dos flechas se componen cuando el codominio de la primera es el dominio de la segunda. `vestedPercent(years) = percentOf(bandOf(years))` es su compuesta, `percentOf ∘ bandOf`. Léela de derecha a izquierda: primero la banda, después el porcentaje."
+          "en": "`vestedPercent(years) = percentOf(bandOf(years))` is their composite, `percentOf ∘ bandOf`. Read it from right to left: first the band, then the percentage.",
+          "es": "`vestedPercent(years) = percentOf(bandOf(years))` es su compuesta, `percentOf ∘ bandOf`. Léela de derecha a izquierda: primero la banda, después el porcentaje."
         },
         {
           "en": "The limits are now in one place, and the letter uses `bandOf`. `Band` is a finite set, so `percentOf` can be a table. A table with one row for each input is a function.",
           "es": "Los límites están ahora en un solo lugar, y la carta usa `bandOf`. `Band` es un conjunto finito, así que `percentOf` puede ser una tabla. Una tabla con una fila para cada entrada es una función."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Domain and codomain",
+            "es": "Dominio y codominio"
+          },
+          "formula": "f : A → B",
+          "meaning": {
+            "en": "The type before the arrow, `A`, is the domain. The type after it, `B`, is the codomain.",
+            "es": "El tipo antes de la flecha, `A`, es el dominio. El tipo después, `B`, es el codominio."
+          }
+        },
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Composition",
+            "es": "Composición"
+          },
+          "formula": "(g ∘ f)(x) = g(f(x))",
+          "meaning": {
+            "en": "First `f`, then `g`. The codomain of `f` must be the domain of `g`.",
+            "es": "Primero `f`, después `g`. El codominio de `f` debe ser el dominio de `g`."
+          }
         }
       ],
       "figure": {
@@ -322,6 +348,11 @@
           "en": "A proof by three cases covers every valid number of years. If `years < 3`, the band is `none` and the table gives 0. If `3 ≤ years < 5`, the band is `partial` and the table gives 50. If `years ≥ 5`, the band is `full` and the table gives 100. These are the three lines of the rule.",
           "es": "Una demostración por tres casos cubre todo número válido de años. Si `years < 3`, la banda es `none` y la tabla da 0. Si `3 ≤ years < 5`, la banda es `partial` y la tabla da 50. Si `years ≥ 5`, la banda es `full` y la tabla da 100. Son las tres frases de la regla."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -345,8 +376,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/vesting-simple.ts. The limits and the percentages are in one expression.",
-          "es": "Guarda esto como src/vesting-simple.ts. Los límites y los porcentajes están en una expresión."
+          "en": "The limits and the percentages are in one expression.",
+          "es": "Los límites y los porcentajes están en una expresión."
         }
       },
       {
@@ -354,8 +385,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/vesting.ts. vestedPercent is the composite of percentOf after bandOf.",
-          "es": "Guarda esto como src/vesting.ts. vestedPercent es la compuesta de percentOf después de bandOf."
+          "en": "vestedPercent is the composite of percentOf after bandOf.",
+          "es": "vestedPercent es la compuesta de percentOf después de bandOf."
         }
       },
       {
@@ -363,8 +394,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/vesting-checks.ts. The first call is an expected error. The second call shows a limit of the type number.",
-          "es": "Guarda esto como src/vesting-checks.ts. La primera llamada es un error esperado. La segunda muestra un límite del tipo number."
+          "en": "The first call is an expected error. The second call shows a limit of the type number.",
+          "es": "La primera llamada es un error esperado. La segunda muestra un límite del tipo number."
         }
       },
       {
@@ -372,8 +403,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/vesting.test.js. The first test uses the limits of the rule.",
-          "es": "Guarda esto como test/vesting.test.js. La primera prueba usa los límites de la regla."
+          "en": "The first test uses the limits of the rule.",
+          "es": "La primera prueba usa los límites de la regla."
         }
       },
       {

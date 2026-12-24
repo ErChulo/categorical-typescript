@@ -56,10 +56,15 @@ in the folder, so a new file is picked up without a code change.
 | `sections` | section[] | At least 1 item. |
 | `section.heading` | text | Required. |
 | `section.paragraphs` | text[] | At least 1 item. |
+| `section.evidence` | list | Optional. `compiler`, `tests`, `proof` or `limits` for each paragraph, in the same order. |
+| `section.statements` | list | Optional, 1 to 5. A `definition` or a `law`: `kind`, `name`, `formula`, `meaning`. A law must have a formula. The formula is the same in both languages. |
+| `section.table` | object | Optional. `caption`, 2 to 6 `columns` and 2 to 12 `rows`. Each row has one cell for each column, and the first cell names the row. |
 | `section.figure` | object | Optional. A diagram, its caption and one question. |
 | `section.figure.caption` | text | Required. |
 | `section.figure.diagram` | document | A `directed-graph`, `commutative-diagram` or `state-machine` of ADR 0008. It must pass `validateDiagram`. `layout.nodes` gives each object its own column `x` and row `y`, whole numbers from 0 to 4. |
 | `section.figure.values` | record | Optional. One sample value, up to 40 characters, for an object id. |
+| `section.figure.unit` | text | Optional. What the numbers count, such as cents. |
+| `section.figure.differs` | object | Optional. A counterexample: `left` and `right` are two paths with the same ends, and `leftValue` and `rightValue` are the two different results. The diagram then states no equation. |
 | `section.figure.check` | object | `question` and 2 to 4 `options`. Each option has `text`, `correct` and `feedback`; exactly one is correct. The page stores no answer. |
 | `example.intro` | text | Required. |
 | `example.steps` | step[] | At least 1 item. |

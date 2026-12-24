@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { LessonFigure } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
-import { figureGraph, layoutFigure, plainLabel, type PathRole } from './figureLayout.ts';
-import { InlineText } from './InlineText.tsx';
+import { figureGraph, fitFigure, LINE, type PathRole } from './figureLayout.ts';
+import { Formula, InlineText } from './InlineText.tsx';
 
 /**
  * Draws one lesson figure from its diagram document. The document gives the objects, the arrows
@@ -14,8 +14,9 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
   const id = useId().replaceAll(':', '');
   const host = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(Number.POSITIVE_INFINITY);
-  const [followed, setFollowed] = useState<PathRole | null>(null);
-  const graph = figureGraph(figure);
+  const [followed, setFollowed] = useState<'first' | 'second' | null>(null);
+  const [active, setActive] = useState(0);
+  const graph = figureGraph(figure, active);
 
   useEffect(() => {
     const node = host.current;
@@ -29,26 +30,23 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
     };
   }, []);
 
-  const wide = layoutFigure(graph, false);
-  const turned = layoutFigure(graph, true);
-  const picture = wide.width > width && turned.width < wide.width ? turned : wide;
+  const { picture, compact } = fitFigure(graph, width);
   const nameOf = (nodeId: string): string =>
     graph.nodes.find((node) => node.id === nodeId)?.label ?? nodeId;
-  const paths = graph.paths;
 
   return (
     <figure className="diagram-figure">
       <div className="diagram-canvas" ref={host} data-follow={followed ?? undefined}>
         {/* The list below gives the same facts in words, so the drawing itself is hidden. */}
         <svg
-          className="diagram"
+          className={compact ? 'diagram is-compact' : 'diagram'}
           viewBox={`0 0 ${picture.width} ${picture.height}`}
           width={picture.width}
           height={picture.height}
           aria-hidden="true"
         >
           <defs>
-            {(['plain', 'first', 'second'] as const).map((role) => (
+            {(['plain', 'first', 'second', 'shared'] as const).map((role) => (
               <marker
                 key={role}
                 id={`${id}-${role}`}
@@ -81,31 +79,31 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
                 height={node.height}
                 rx="2"
               />
-              <text
+              <Lines
                 className="diagram-label"
+                lines={node.labelLines}
                 x={node.x}
-                y={node.value === undefined ? node.y + 5 : node.y - 4}
-                textAnchor="middle"
-              >
-                {plainLabel(node.label)}
-              </text>
-              {node.value !== undefined && (
-                <text className="diagram-value" x={node.x} y={node.y + 14} textAnchor="middle">
-                  {node.value}
-                </text>
-              )}
+                y={node.y - ((node.labelLines.length + node.valueLines.length - 1) * LINE) / 2 + 4.5}
+                anchor="middle"
+              />
+              <Lines
+                className="diagram-value"
+                lines={node.valueLines}
+                x={node.x}
+                y={node.y + ((node.labelLines.length - node.valueLines.length + 1) * LINE) / 2 + 4.5}
+                anchor="middle"
+              />
             </g>
           ))}
           {picture.arrows.map((arrow) => (
-            <text
+            <Lines
               key={arrow.id}
               className={`diagram-arrow-label is-${arrow.role}`}
+              lines={arrow.labelLines}
               x={arrow.labelX}
               y={arrow.labelY}
-              textAnchor={arrow.anchor}
-            >
-              {plainLabel(arrow.label)}
-            </text>
+              anchor={arrow.anchor}
+            />
           ))}
         </svg>
         <div className="sr-only">
@@ -129,45 +127,56 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
               ))}
           </ul>
         </div>
-        {graph.equations.length > 0 && (
-          <div className="diagram-equations">
-            {graph.equations.map((statement) => (
-              <p key={statement}>
-                <InlineText text={`\`${statement}\``} />
+        {figure.unit !== undefined && <p className="diagram-unit">{pick(figure.unit)}</p>}
+        {graph.pairs.map((pair, index) => (
+          <div className="diagram-equations" key={index}>
+            {pair.statement !== null && (
+              <p>
+                <Formula text={pair.statement} />
               </p>
-            ))}
-            {paths !== null && (
-              <ul className="diagram-paths">
-                {[paths.first, paths.second].map((labels, index) => {
-                  const role = index === 0 ? 'first' : 'second';
-                  return (
-                    <li key={role}>
-                      <button
-                        type="button"
-                        className="diagram-path"
-                        aria-pressed={followed === role}
-                        onClick={() => {
-                          setFollowed(followed === role ? null : role);
-                        }}
-                      >
-                        <PathSample role={role} />
-                        <span>
-                          {t('figure.path', { index: index + 1 })}{' '}
-                          {labels.map((label, at) => (
-                            <span key={at}>
-                              {at > 0 && ` ${t('figure.then')} `}
-                              <InlineText text={`\`${label}\``} />
-                            </span>
-                          ))}
+            )}
+            <ul className="diagram-paths">
+              {(['first', 'second'] as const).map((role) => (
+                <li key={role}>
+                  <button
+                    type="button"
+                    className="diagram-path"
+                    aria-pressed={active === index && followed === role}
+                    onClick={() => {
+                      setFollowed(active === index && followed === role ? null : role);
+                      setActive(index);
+                    }}
+                  >
+                    <PathSample role={role} />
+                    <span>
+                      {t('figure.path', { index: role === 'first' ? 1 : 2 })}{' '}
+                      {pair[role].map((label, at) => (
+                        <span key={at}>
+                          {at > 0 && ` ${t('figure.then')} `}
+                          <InlineText text={`\`${label}\``} />
                         </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+                      ))}
+                      {pair.values !== null && (
+                        <>
+                          {' = '}
+                          <code>{pair.values[role]}</code>
+                        </>
+                      )}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            {pair.values !== null && (
+              <p className="diagram-differs">
+                <code>
+                  {pair.values.first} ≠ {pair.values.second}
+                </code>{' '}
+                {t('figure.differs')}
+              </p>
             )}
           </div>
-        )}
+        ))}
       </div>
       <figcaption>
         <p>
@@ -179,7 +188,32 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
   );
 }
 
-function PathSample({ role }: { role: PathRole }) {
+function Lines({
+  lines,
+  x,
+  y,
+  anchor,
+  className,
+}: {
+  lines: readonly string[];
+  x: number;
+  y: number;
+  anchor: 'start' | 'middle' | 'end';
+  className: string;
+}) {
+  if (lines.length === 0) return null;
+  return (
+    <text className={className} y={y} textAnchor={anchor}>
+      {lines.map((line, index) => (
+        <tspan key={index} x={x} dy={index === 0 ? 0 : LINE}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
+export function PathSample({ role }: { role: PathRole }) {
   return (
     <svg className="diagram-sample" width="28" height="8" aria-hidden="true">
       <path d="M1,4 L27,4" className={`diagram-arrow is-${role}`} />

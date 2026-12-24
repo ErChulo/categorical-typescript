@@ -31,20 +31,27 @@ const editorTheme = EditorView.theme({
   '.cm-gutters': { display: 'none' },
 });
 
-export function ExerciseEditor({ exercise }: { exercise: LessonExercise }) {
-  const code = useOptionalCode();
-  // The preview sits outside the draft store, so it shows the task without the editor.
-  if (code === null) return <ExercisePreview exercise={exercise} />;
-  if (!code.ready) return null;
-  return <LoadedEditor exercise={exercise} />;
+interface ExerciseProps {
+  readonly exercise: LessonExercise;
+  readonly headingId?: string | undefined;
 }
 
-function ExercisePreview({ exercise }: { exercise: LessonExercise }) {
+export function ExerciseEditor({ exercise, headingId }: ExerciseProps) {
+  const code = useOptionalCode();
+  // The preview sits outside the draft store, so it shows the task without the editor.
+  if (code === null) return <ExercisePreview exercise={exercise} headingId={headingId} />;
+  if (!code.ready) return null;
+  return <LoadedEditor exercise={exercise} headingId={headingId} />;
+}
+
+function ExercisePreview({ exercise, headingId }: ExerciseProps) {
   const { t, pick } = useI18n();
   return (
     <section className="lesson-section exercise">
       <div className="section-head">
-        <h3>{t('exercise.title')}</h3>
+        <h3 id={headingId} tabIndex={-1}>
+          {t('exercise.title')}
+        </h3>
       </div>
       <p>{pick(exercise.prompt)}</p>
       <CodeBlock text={exercise.starter} language={exercise.language} kind={exercise.kind} />
@@ -52,7 +59,7 @@ function ExercisePreview({ exercise }: { exercise: LessonExercise }) {
   );
 }
 
-function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
+function LoadedEditor({ exercise, headingId }: ExerciseProps) {
   const { t, pick } = useI18n();
   const { draft, save, reset } = useCode();
   const host = useRef<HTMLDivElement>(null);
@@ -113,7 +120,9 @@ function LoadedEditor({ exercise }: { exercise: LessonExercise }) {
   return (
     <section className="lesson-section exercise">
       <div className="section-head">
-        <h3>{t('exercise.title')}</h3>
+        <h3 id={headingId} tabIndex={-1}>
+          {t('exercise.title')}
+        </h3>
         <span className="section-count mono" role="status">
           {saved ? t('exercise.saved') : t('exercise.saving')}
         </span>

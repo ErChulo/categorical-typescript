@@ -190,6 +190,20 @@
           "en": "An unfold and then a fold is a frequent form. For example, build the plan and add its payments. The result must be the original debt, and this is a good test.",
           "es": "Un despliegue y después un plegado es una forma frecuente. Por ejemplo, construye el plan y suma sus pagos. El resultado debe ser la deuda original, y esta es una buena prueba."
         }
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Coalgebra",
+            "es": "Coálgebra"
+          },
+          "formula": "step : S → (A × S) + 1",
+          "meaning": {
+            "en": "One step gives a value and the next state, or it stops. In the code, `undefined` is the stop.",
+            "es": "Un paso da un valor y el estado siguiente, o para. En el código, `undefined` es la parada."
+          }
+        }
       ]
     },
     {
@@ -210,6 +224,11 @@
           "en": "The proof that it ends: the debt is a whole number from 0. `paymentPlan` accepts only an amount from 1, so each payment is 1 or more while the debt is more than 0. Each step makes the debt smaller, and it never goes under 0. A whole number cannot become smaller without end, so the debt becomes 0 and the step stops.",
           "es": "La demostración de que termina: la deuda es un número entero desde 0. `paymentPlan` acepta solo un importe desde 1, así que cada pago es 1 o más mientras la deuda es mayor que 0. Cada paso hace menor la deuda, y nunca baja de 0. Un número entero no puede disminuir sin fin, así que la deuda llega a 0 y el paso para."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -233,8 +252,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/debt-simple.ts. Do not call it with an amount of 0. It does not end.",
-          "es": "Guarda esto como src/debt-simple.ts. No la llames con un importe de 0. No termina."
+          "en": "Do not call it with an amount of 0. It does not end.",
+          "es": "No la llames con un importe de 0. No termina."
         }
       },
       {
@@ -242,8 +261,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/debt.ts. `monthly` is the rule for one month. `paymentPlan` checks the numbers first.",
-          "es": "Guarda esto como src/debt.ts. `monthly` es la regla de un mes. `paymentPlan` comprueba primero los números."
+          "en": "`monthly` is the rule for one month. `paymentPlan` checks the numbers first.",
+          "es": "`monthly` es la regla de un mes. `paymentPlan` comprueba primero los números."
         }
       },
       {
@@ -251,8 +270,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/debt-checks.ts. One line is an expected error.",
-          "es": "Guarda esto como src/debt-checks.ts. Una línea es un error esperado."
+          "en": "One line is an expected error.",
+          "es": "Una línea es un error esperado."
         }
       },
       {
@@ -260,8 +279,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/debt.test.js. The third test joins an unfold and a fold.",
-          "es": "Guarda esto como test/debt.test.js. La tercera prueba une un despliegue y un plegado."
+          "en": "The third test joins an unfold and a fold.",
+          "es": "La tercera prueba une un despliegue y un plegado."
         }
       },
       {

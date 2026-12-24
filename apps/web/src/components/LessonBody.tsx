@@ -6,9 +6,10 @@ import { ExerciseEditor } from '../highlight/ExerciseEditor.tsx';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { CompositionLab } from './CompositionLab.tsx';
 import { WorkedExample } from './WorkedExample.tsx';
+import { LessonTable, Statements } from './Statements.tsx';
 import { DiagramFigure } from './DiagramFigure.tsx';
 import { InlineText } from './InlineText.tsx';
-import { anchorOf, evidenceKind, isEvidenceSection, isRule } from './lessonForms.ts';
+import { anchorOf, isRule } from './lessonForms.ts';
 
 /**
  * One lesson body, shared by the chapter and the preview. The caller owns the frame:
@@ -47,8 +48,8 @@ export function LessonBody({
             <InlineText text={pick(section.heading)} />
           </SectionHeading>
           {section.paragraphs.map((paragraph, index) => {
-            const kind = isEvidenceSection(section) ? evidenceKind(paragraph) : null;
-            if (kind !== null) {
+            const kind = section.evidence?.[index];
+            if (kind !== undefined) {
               return (
                 <div className="evidence" key={index}>
                   <strong>{t(`evidence.${kind}` as const)}</strong>
@@ -64,17 +65,22 @@ export function LessonBody({
               </p>
             );
           })}
+          {section.statements !== undefined && <Statements items={section.statements} />}
+          {section.table !== undefined && <LessonTable table={section.table} />}
           {section.figure !== undefined && <DiagramFigure figure={section.figure} />}
         </section>
       ))}
 
-      {content.visual !== undefined && <CompositionLab visual={content.visual} />}
+      {content.visual !== undefined && (
+        <CompositionLab visual={content.visual} headingId={anchorOf(content.id, 'composition')} />
+      )}
 
       <WorkedExample
         heading={t('chapter.example')}
         headingId={anchorOf(content.id, 'example')}
         captions={{
           command: runsInTerminal ? null : t('example.terminal'),
+          saveAs: t('example.saveAs'),
           test: t('example.test'),
           simple: t('example.simple'),
           error: t('example.error'),
@@ -131,7 +137,9 @@ export function LessonBody({
         </ol>
       </section>
 
-      {content.exercise !== undefined && <ExerciseEditor exercise={content.exercise} />}
+      {content.exercise !== undefined && (
+        <ExerciseEditor exercise={content.exercise} headingId={anchorOf(content.id, 'exercise')} />
+      )}
 
       {content.provenance.sourceRefs.length > 0 && (
         <section className="lesson-section lesson-sources">

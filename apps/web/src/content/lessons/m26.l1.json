@@ -182,12 +182,50 @@
           "es": "`flatMap(result, f)` tiene dos casos. Si `result` es un error, devuelve ese error y no llama a `f`. Si es un valor, devuelve `f(value)`. El resultado tiene un solo nivel. La función `ok` pone un valor en un `Result` sin ninguna comprobación."
         },
         {
-          "en": "A monad on types is a type constructor with `ok` and `flatMap` that obey three laws. Left identity: `flatMap(ok(x), f) = f(x)`. Right identity: `flatMap(r, ok) = r`. Associativity: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Here the type constructor is `Result` with one fixed error type.",
-          "es": "Una mónada sobre tipos es un constructor de tipos con `ok` y `flatMap` que cumplen tres leyes. Identidad izquierda: `flatMap(ok(x), f) = f(x)`. Identidad derecha: `flatMap(r, ok) = r`. Asociatividad: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Aquí el constructor de tipos es `Result` con un tipo de error fijo."
+          "en": "A monad on types is a type constructor with `ok` and `flatMap` that obey the three laws below. Here the type constructor is `Result` with one fixed error type.",
+          "es": "Una mónada sobre tipos es un constructor de tipos con `ok` y `flatMap` que cumplen las tres leyes de abajo. Aquí el constructor de tipos es `Result` con un tipo de error fijo."
         },
         {
           "en": "The laws let you move code without a change of the result. You can name the first two steps without a law: `readYears` joins them, and the second rule uses it. Associativity also lets you name the last two steps as one function.",
           "es": "Las leyes permiten mover código sin cambiar el resultado. Puedes dar nombre a los dos primeros pasos sin ninguna ley: `readYears` los une, y la segunda regla la usa. La asociatividad permite además dar nombre a los dos últimos pasos como una sola función."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "Left identity",
+            "es": "Identidad izquierda"
+          },
+          "formula": "flatMap(ok(x), f) = f(x)",
+          "meaning": {
+            "en": "`ok` and then a step is only the step.",
+            "es": "`ok` y después un paso es solo el paso."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Right identity",
+            "es": "Identidad derecha"
+          },
+          "formula": "flatMap(r, ok) = r",
+          "meaning": {
+            "en": "A step that only repacks the value changes nothing.",
+            "es": "Un paso que solo vuelve a empaquetar el valor no cambia nada."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Associativity",
+            "es": "Asociatividad"
+          },
+          "formula": "flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))",
+          "meaning": {
+            "en": "You can join the first two steps first, or the last two first.",
+            "es": "Puedes unir primero los dos primeros pasos o primero los dos últimos."
+          }
         }
       ],
       "figure": {
@@ -371,6 +409,10 @@
               }
             }
           ]
+        },
+        "unit": {
+          "en": "The last step gives cents.",
+          "es": "El último paso da céntimos."
         }
       }
     },
@@ -392,6 +434,11 @@
           "en": "The proof of each law uses the two cases of `Result`. For associativity, if `r` is an error, both sides are that error. If `r` is `ok(x)`, both sides are `flatMap(f(x), g)`. The other two laws follow from the definition in one step.",
           "es": "La demostración de cada ley usa los dos casos de `Result`. En la asociatividad, si `r` es un error, los dos lados son ese error. Si `r` es `ok(x)`, los dos lados son `flatMap(f(x), g)`. Las otras dos leyes se siguen de la definición en un paso."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -415,8 +462,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/pension-simple.ts. It is a good solution for one rule.",
-          "es": "Guarda esto como src/pension-simple.ts. Es una buena solución para una regla."
+          "en": "It is a good solution for one rule.",
+          "es": "Es una buena solución para una regla."
         }
       },
       {
@@ -424,8 +471,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/result.ts. The new functions are ok, error and flatMap.",
-          "es": "Guarda esto como src/result.ts. Las funciones nuevas son ok, error y flatMap."
+          "en": "The new functions are ok, error and flatMap.",
+          "es": "Las funciones nuevas son ok, error y flatMap."
         }
       },
       {
@@ -433,8 +480,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/pension.ts. Each check is a function that you can test and use again.",
-          "es": "Guarda esto como src/pension.ts. Cada comprobación es una función que puedes probar y usar otra vez."
+          "en": "Each check is a function that you can test and use again.",
+          "es": "Cada comprobación es una función que puedes probar y usar otra vez."
         }
       },
       {
@@ -442,8 +489,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/pension-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/pension-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -451,8 +498,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/pension.test.js. The third test compares 60 texts with the simple solution.",
-          "es": "Guarda esto como test/pension.test.js. La tercera prueba compara 60 textos con la solución simple."
+          "en": "The third test compares 60 texts with the simple solution.",
+          "es": "La tercera prueba compara 60 textos con la solución simple."
         }
       },
       {

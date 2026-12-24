@@ -184,8 +184,8 @@
       },
       "paragraphs": [
         {
-          "en": "The members for whom two functions agree are the equalizer of the two functions. It is one example of a limit. A limit is the best answer to a group of conditions: each other answer goes through it in exactly one way.",
-          "es": "Los miembros en los que dos funciones coinciden son el ecualizador de las dos funciones. Es un ejemplo de límite. Un límite es la mejor respuesta a un grupo de condiciones: cualquier otra respuesta pasa por él de una única forma."
+          "en": "The equalizer is one example of a limit. A limit is the best answer to a group of conditions: each other answer goes through it in exactly one way.",
+          "es": "El ecualizador es un ejemplo de límite. Un límite es la mejor respuesta a un grupo de condiciones: cualquier otra respuesta pasa por él de una única forma."
         },
         {
           "en": "In code, `Agreed` is a branded type (lesson 21.2), and in this program only `compare` makes it. Let another function give only members for whom the two programs agree. Then `compare` accepts each result of this function, and gives it the type `Agreed`.",
@@ -194,6 +194,20 @@
         {
           "en": "Products (module 10) are also limits. Reverse all the arrows, and a limit becomes a colimit. A sum is a colimit: `Agreed` or `Different`. To leave a sum you need one function for each case. `cases(f, g)` joins them in one function.",
           "es": "Los productos (módulo 10) también son límites. Invierte todas las flechas, y un límite pasa a ser un colímite. Una suma es un colímite: `Agreed` o `Different`. Para salir de una suma necesitas una función para cada caso. `cases(f, g)` las une en una sola función."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Equalizer",
+            "es": "Ecualizador"
+          },
+          "formula": "oldProgram(m) = newProgram(m)",
+          "meaning": {
+            "en": "All the members `m` for whom the two functions agree.",
+            "es": "Todos los miembros `m` en los que las dos funciones coinciden."
+          }
         }
       ],
       "figure": {
@@ -308,6 +322,10 @@
               }
             }
           ]
+        },
+        "unit": {
+          "en": "Salary and pension in cents.",
+          "es": "Salario y pensión en céntimos."
         }
       }
     },
@@ -329,6 +347,11 @@
           "en": "The proof that no member is lost: `compare` gives exactly one of two cases for each member, because the two numbers are equal or are not equal. `map` keeps the number of elements. So there is one line in the report for each member.",
           "es": "La demostración de que ningún miembro se pierde: `compare` da exactamente uno de los dos casos con cada miembro, porque los dos números son iguales o no lo son. `map` conserva el número de elementos. Por eso el informe tiene una línea para cada miembro."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -352,8 +375,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/agree-simple.ts. The two programs do not round in the same way.",
-          "es": "Guarda esto como src/agree-simple.ts. Los dos programas no redondean de la misma forma."
+          "en": "The two programs do not round in the same way.",
+          "es": "Los dos programas no redondean de la misma forma."
         }
       },
       {
@@ -361,8 +384,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/agree.ts. `Extract` takes the case with the tag `different` from the union.",
-          "es": "Guarda esto como src/agree.ts. `Extract` toma de la unión el caso con la etiqueta `different`."
+          "en": "`Extract` takes the case with the tag `different` from the union.",
+          "es": "`Extract` toma de la unión el caso con la etiqueta `different`."
         }
       },
       {
@@ -370,8 +393,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/agree-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/agree-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -379,8 +402,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/agree.test.js. P-2 has the only salary for which the programs are different.",
-          "es": "Guarda esto como test/agree.test.js. P-2 tiene el único salario en el que los programas son distintos."
+          "en": "P-2 has the only salary for which the programs are different.",
+          "es": "P-2 tiene el único salario en el que los programas son distintos."
         }
       },
       {

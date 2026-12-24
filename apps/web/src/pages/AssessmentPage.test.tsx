@@ -55,7 +55,7 @@ function factInputs(): HTMLInputElement[] {
 
 function partEvidenceInputs(): HTMLTextAreaElement[] {
   return Array.from(
-    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": Your answer"]'),
+    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": Your explanation (not graded)"]'),
   );
 }
 

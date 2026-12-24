@@ -187,8 +187,34 @@
           "es": "Para componer rutas distintas, dales una sola forma: `Over<S, A>` convierte una función sobre la parte en una función sobre el todo. Una lista, un prisma y un campo dan cada uno un `Over`. Entonces una ruta es composición normal de funciones: `list(inTransfer(inCents(change)))`."
         },
         {
-          "en": "An `Over` has the two laws of a functor. The identity changes nothing. Two changes one after the other are equal to one composed change.",
-          "es": "Un `Over` tiene las dos leyes de un funtor. La identidad no cambia nada. Dos cambios, uno después de otro, son iguales a un cambio compuesto."
+          "en": "An `Over` has the two laws of a functor, from lesson 23.1.",
+          "es": "Un `Over` tiene las dos leyes de un funtor, de la lección 23.1."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "Identity",
+            "es": "Identidad"
+          },
+          "formula": "over(id) = id",
+          "meaning": {
+            "en": "The change that does nothing changes nothing.",
+            "es": "El cambio que no hace nada no cambia nada."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Composition",
+            "es": "Composición"
+          },
+          "formula": "over(g ∘ f) = over(g) ∘ over(f)",
+          "meaning": {
+            "en": "One composed change is equal to two changes, one after the other.",
+            "es": "Un cambio compuesto es igual a dos cambios, uno después de otro."
+          }
         }
       ]
     },
@@ -210,6 +236,11 @@
           "en": "The proof of the second law for the prism has two cases. If the value is not a transfer, both sides give the value back. If it is a transfer `t`, the first change builds a transfer again, so the second change also finds it. The two sides are `build(g(f(t)))`.",
           "es": "La demostración de la segunda ley en el prisma tiene dos casos. Si el valor no es una transferencia, los dos lados devuelven el valor. Si es una transferencia `t`, el primer cambio construye otra vez una transferencia, así que el segundo cambio también la encuentra. Los dos lados son `build(g(f(t)))`."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -233,8 +264,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/prism-simple.ts. The list, the condition and the change are together.",
-          "es": "Guarda esto como src/prism-simple.ts. La lista, la condición y el cambio están juntos."
+          "en": "The list, the condition and the change are together.",
+          "es": "La lista, la condición y el cambio están juntos."
         }
       },
       {
@@ -242,8 +273,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/prism.ts. `transferCents` is a path with a name. A new change needs one line.",
-          "es": "Guarda esto como src/prism.ts. `transferCents` es una ruta con nombre. Un cambio nuevo necesita una línea."
+          "en": "`transferCents` is a path with a name. A new change needs one line.",
+          "es": "`transferCents` es una ruta con nombre. Un cambio nuevo necesita una línea."
         }
       },
       {
@@ -251,8 +282,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/prism-checks.ts. Two lines are expected errors. `overSmall` is a bad path.",
-          "es": "Guarda esto como src/prism-checks.ts. Dos líneas son errores esperados. `overSmall` es una ruta mala."
+          "en": "Two lines are expected errors. `overSmall` is a bad path.",
+          "es": "Dos líneas son errores esperados. `overSmall` es una ruta mala."
         }
       },
       {
@@ -260,8 +291,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/prism.test.js. The last test shows two different results.",
-          "es": "Guarda esto como test/prism.test.js. La última prueba muestra dos resultados distintos."
+          "en": "The last test shows two different results.",
+          "es": "La última prueba muestra dos resultados distintos."
         }
       },
       {

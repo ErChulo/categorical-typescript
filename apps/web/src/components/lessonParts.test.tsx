@@ -5,9 +5,9 @@ import { COURSE_MODULES, type LessonContent } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
 import { composedPhases, type PhaseStep } from './CoursePath.tsx';
 import { situationFirst } from './Brief.tsx';
-import { figureGraph, layoutFigure } from './figureLayout.ts';
+import { breakLabel, figureGraph, fitFigure, layoutFigure } from './figureLayout.ts';
 import { InlineText, isFormula } from './InlineText.tsx';
-import { evidenceKind, fileCaption, isEvidenceSection, isRule } from './lessonForms.ts';
+import { fileCaption, isRule } from './lessonForms.ts';
 
 const sections = COURSE_MODULES.flatMap((module) => module.lessons)
   .map((lesson) => getLesson(lesson.id))
@@ -17,11 +17,16 @@ const figures = sections.flatMap((section) => section.figure ?? []);
 
 describe('lesson figures', () => {
   it('draws each figure inside its frame, in both directions, and no boxes touch', () => {
-    expect(figures).toHaveLength(20);
+    expect(figures).toHaveLength(28);
     for (const figure of figures) {
       const graph = figureGraph(figure);
-      for (const turned of [false, true]) {
-        const { nodes, arrows, width, height } = layoutFigure(graph, turned);
+      for (const [turned, compact] of [
+        [false, false],
+        [true, false],
+        [false, true],
+        [true, true],
+      ] as const) {
+        const { nodes, arrows, width, height } = layoutFigure(graph, turned, compact);
         expect(arrows).toHaveLength(graph.arrows.length);
         for (const node of nodes) {
           expect(node.x - node.width / 2).toBeGreaterThanOrEqual(0);
@@ -41,19 +46,38 @@ describe('lesson figures', () => {
     }
   });
 
-  it('says that a square commutes only with one stated equation', () => {
-    const byId = (id: string) => figureGraph(figures.find((item) => item.diagram.id === id)!);
-    expect(byId('naturality-square').paths).toEqual({
-      first: ['map(raise)', 'first'],
-      second: ['first', 'map(raise)'],
-    });
-    expect(byId('greatest-counterexample').equations).toEqual([]);
-    expect(byId('greatest-counterexample').arrows.every((arrow) => arrow.role === 'plain')).toBe(true);
+  it('shows one pair of paths for each equation, and two values for a counterexample', () => {
+    const byId = (id: string, active = 0) =>
+      figureGraph(figures.find((item) => item.diagram.id === id)!, active);
+    expect(byId('naturality-square').pairs).toEqual([
+      {
+        statement: 'first ∘ mapArray(raise) = mapOption(raise) ∘ first',
+        first: ['mapArray(raise)', 'first'],
+        second: ['first', 'mapOption(raise)'],
+        values: null,
+      },
+    ]);
+    const failing = byId('greatest-counterexample');
+    expect(failing.pairs[0]?.statement).toBeNull();
+    expect(failing.pairs[0]?.values).toEqual({ first: 'some(800)', second: 'some(100)' });
+    const roles = (active: number) =>
+      Object.fromEntries(byId('product-property', active).arrows.map((arrow) => [arrow.id, arrow.role]));
+    expect(roles(0)).toEqual({ h: 'first', p1: 'first', q: 'second', p2: 'plain', r: 'plain' });
+    expect(roles(1)).toEqual({ h: 'first', p2: 'first', r: 'second', p1: 'plain', q: 'plain' });
+    expect(byId('agreement-equalizer').arrows.find((arrow) => arrow.id === 'i')?.role).toBe('shared');
+  });
+
+  it('fits a phone without text under 12px', () => {
+    expect(breakLabel('Option<number>')).toEqual(['Option', '<number>']);
+    for (const figure of figures) {
+      const { picture } = fitFigure(figureGraph(figure), 342);
+      expect(picture.width, figure.diagram.id).toBeLessThanOrEqual(342);
+    }
   });
 });
 
 describe('formulas and code', () => {
-  it.each(['B^A', 'id_A', 'g ∘ f', 'A × 1 ≅ A', '|B|^|A|'])('%s is a formula', (text) => {
+  it.each(['B^A', 'id_A', 'math:map(id) = id', 'g ∘ f', 'A × 1 ≅ A', '|B|^|A|'])('%s is a formula', (text) => {
     expect(isFormula(text)).toBe(true);
   });
   it.each(['a => b', 'type A = B | C', 'process_id', 'some(10200)', 'const x = 2'])('%s is code', (text) => {
@@ -72,8 +96,10 @@ describe('fixed lesson forms', () => {
   it('finds the rule and the three checks in the lessons', () => {
     const paragraphs = sections.flatMap((section) => section.paragraphs);
     expect(paragraphs.filter(isRule).length).toBeGreaterThan(50);
-    const kinds = sections.filter(isEvidenceSection).flatMap((s) => s.paragraphs.map(evidenceKind));
-    for (const kind of ['compiler', 'tests', 'proof']) expect(kinds).toContain(kind);
+    for (const section of sections.filter((s) => s.heading.en === 'What each check shows')) {
+      expect(section.evidence, section.paragraphs[0]?.en).toBeDefined();
+      for (const kind of ['compiler', 'tests'] as const) expect(section.evidence).toContain(kind);
+    }
   });
   it('reads the file name and its part from the first line', () => {
     expect(fileCaption('// src/a-simple.ts\ncode')).toEqual({ name: 'src/a-simple.ts', role: 'simple' });

@@ -12,23 +12,23 @@
   "instructionalContract": {
     "IC01": {
       "status": "present",
-      "evidence": "sections.0 presents a payment that cannot happen and an acknowledgement that carries no data"
+      "evidence": "sections.0 states a fictional pension rule in prose"
     },
     "IC02": {
       "status": "present",
-      "evidence": "prerequisites.modules: M11; prerequisites.lessons: M11.L2"
+      "evidence": "prerequisites"
     },
     "IC03": {
       "status": "present",
-      "evidence": "sections.0 to sections.3"
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
     },
     "IC04": {
       "status": "present",
-      "evidence": "sections.1 and sections.2 define the initial and terminal objects and their universal properties; sections.3 gives the counts and identities"
+      "evidence": "sections.2 gives the definition"
     },
     "IC05": {
       "status": "present",
-      "evidence": "sections.0 to sections.3 explain object, morphism, initial, terminal, the empty and constant functions, cardinality, never, undefined, Unit, type parameters, the ambient declaration and the symbols 0, 1, ∅, {⋆}, |A|, →, ≅, × and +"
+      "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
       "status": "present",
@@ -40,19 +40,19 @@
     },
     "IC08": {
       "status": "present",
-      "evidence": "sections.1 and sections.2 explain the never parameter, the Unit alias, the undefined value and the strictNullChecks check; example.steps[6] and example.notes.5 explain the ambient declaration, and example.steps[7] and example.notes.1 explain the directives"
+      "evidence": "sections and example.steps explain the syntax"
     },
     "IC09": {
       "status": "present",
-      "evidence": "example.steps and sections.3"
+      "evidence": "example.steps"
     },
     "IC10": {
       "status": "present",
-      "evidence": "example.steps[7] and practice M12.L1.P1 to M12.L1.P3 state the string for never, the null value for Unit and the weekly schedule; sections.1 to sections.3 state the limits"
+      "evidence": "the files show an expected compiler error or a failing counterexample"
     },
     "IC11": {
       "status": "present",
-      "evidence": "sections.1 to sections.3 state that the compiler checks assignability, not uniqueness; that any and non-total functions are outside the model; and that six tests do not prove a universal property"
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
     },
     "IC12": {
       "status": "present",
@@ -60,15 +60,15 @@
     },
     "IC13": {
       "status": "present",
-      "evidence": "practice M12.L1.P1 to M12.L1.P3"
+      "evidence": "practice"
     },
     "IC14": {
       "status": "present",
-      "evidence": "example.steps records tsc --noEmit, tsc and six passing tests"
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.0 connects M11.L2; sections.2 connects M12.L2"
+      "evidence": "sections.0 or sections.3 connects the other lessons"
     },
     "IC16": {
       "status": "present",
@@ -152,71 +152,171 @@
   "sections": [
     {
       "heading": {
-        "en": "Two boundaries of a type",
-        "es": "Dos fronteras de un tipo"
+        "en": "An answer with no information",
+        "es": "Una respuesta sin información"
       },
       "paragraphs": [
         {
-          "en": "Two functions of a payment program look strange. `noPayment()` can never return a payment. `acknowledge()` returns the same answer for each payment. The first has no result, and the second has only one.",
-          "es": "Dos funciones de un programa de pagos parecen extrañas. `noPayment()` nunca puede devolver un pago. `acknowledge()` devuelve la misma respuesta para cada pago. La primera no tiene resultado, y la segunda tiene solo uno."
+          "en": "The rule (fictional): \"The office acknowledges each payment. The acknowledgement is always the same. It does not say which payment it was.\"",
+          "es": "La regla (ficticia): «La oficina confirma cada pago. La confirmación es siempre la misma. No dice qué pago era.»"
         },
         {
-          "en": "They show the two boundaries of a type: the type with no values and the type with one value. You used the first in lesson 11.2, as `never` in the `default` branch. Mathematics names them by their arrows. An initial object has exactly one map out to each object. A terminal object has exactly one map in from each object.",
-          "es": "Muestran las dos fronteras de un tipo: el tipo sin valores y el tipo con un valor. Usaste el primero en la lección 11.2, como `never` en la rama `default`. Las matemáticas los nombran por sus flechas. Un objeto inicial tiene exactamente un mapa de salida hacia cada objeto. Un objeto terminal tiene exactamente un mapa de entrada desde cada objeto."
-        },
-        {
-          "en": "The model is `Set`: the objects are sets, and the maps are total functions. A total function gives a result for each input, so a function that throws or never stops is outside the model. The compiler option `strictNullChecks` is on, and `any` is not used. The pension values are fictional.",
-          "es": "El modelo es `Set`: los objetos son conjuntos, y los mapas son funciones totales. Una función total da un resultado para cada entrada, así que una función que lanza un error o nunca termina está fuera del modelo. La opción del compilador `strictNullChecks` está activada, y no se usa `any`. Los valores de pensión son ficticios."
+          "en": "How many values does the type of this answer need? This lesson looks at the two smallest types: the type with one value and the type with no value. You used the second in lesson 11.2, as `never` in the `default` branch.",
+          "es": "¿Cuántos valores necesita el tipo de esta respuesta? Esta lección mira los dos tipos más pequeños: el tipo con un valor y el tipo sin valores. Usaste el segundo en la lección 11.2, como `never` en la rama `default`."
         }
       ]
     },
     {
       "heading": {
-        "en": "Initial: exactly one map out",
-        "es": "Inicial: exactamente un mapa de salida"
+        "en": "Return `true`",
+        "es": "Devolver `true`"
       },
       "paragraphs": [
         {
-          "en": "An object `0` is initial if there is exactly one arrow `0 → A` for each object `A`. In `Set` it is the empty set `∅`.",
-          "es": "Un objeto `0` es inicial si existe exactamente una flecha `0 → A` para cada objeto `A`. En `Set` es el conjunto vacío `∅`."
+          "en": "The simple function returns `true` for each payment. Its type is `boolean`.",
+          "es": "La función simple devuelve `true` para cada pago. Su tipo es `boolean`."
         },
         {
-          "en": "Why exactly one? A function must select an output for each input. `∅` has no inputs, so there is nothing to select. The function exists, and no second function can be different from it. It is the empty function.",
-          "es": "¿Por qué exactamente una? Una función debe elegir una salida para cada entrada. `∅` no tiene entradas, así que no hay nada que elegir. La función existe, y ninguna segunda función puede ser distinta de ella. Es la función vacía."
-        },
-        {
-          "en": "TypeScript writes the empty type as `never`. The function `absurd<T>(_value: never): T` can promise any result type `T`, because nobody can call it with a value. Its body throws only as a guard for an impossible call.",
-          "es": "TypeScript escribe el tipo vacío como `never`. La función `absurd<T>(_value: never): T` puede prometer cualquier tipo de resultado `T`, porque nadie puede llamarla con un valor. Su cuerpo lanza un error solo como guarda para una llamada imposible."
-        },
-        {
-          "en": "Two facts help you when you read types. `never` is assignable to each type, and only `never` is assignable to `never`. And `never` disappears from a union: `A | never` is `A`.",
-          "es": "Dos hechos te ayudan al leer tipos. `never` es asignable a cada tipo, y solo `never` es asignable a `never`. Y `never` desaparece de una unión: `A | never` es `A`."
+          "en": "But `boolean` has two values. The caller must write a branch for `false`, and that branch never runs. The type has one value too many: it says that there is news when there is none.",
+          "es": "Pero `boolean` tiene dos valores. Quien llama debe escribir una rama para `false`, y esa rama nunca se ejecuta. El tipo tiene un valor de más: dice que hay una noticia cuando no hay ninguna."
         }
       ]
     },
     {
       "heading": {
-        "en": "Terminal: exactly one map in",
-        "es": "Terminal: exactamente un mapa de entrada"
+        "en": "The initial and the terminal object",
+        "es": "El objeto inicial y el objeto terminal"
       },
       "paragraphs": [
         {
-          "en": "An object `1` is terminal if there is exactly one arrow `A → 1` for each object `A`. In `Set` it is any set with one value, `{⋆}`. Each input goes to `⋆`, because there is no other output. So there is one function.",
-          "es": "Un objeto `1` es terminal si existe exactamente una flecha `A → 1` para cada objeto `A`. En `Set` es cualquier conjunto con un valor, `{⋆}`. Cada entrada va a `⋆`, porque no hay otra salida. Así que hay una sola función."
+          "en": "The model is `Set`: the objects are sets, and the arrows are total functions. A total function gives a result for each input. So a function that throws or never stops is outside the model, and the type `any` is outside it too.",
+          "es": "El modelo es `Set`: los objetos son conjuntos, y las flechas son funciones totales. Una función total da un resultado para cada entrada. Así que una función que lanza un error o nunca termina está fuera del modelo, y el tipo `any` también."
         },
         {
-          "en": "In this course the type is `Unit = undefined`. `toUnit<A>(_value: A): Unit` returns `undefined` for each input. The result has no information about the input, and that is its purpose: `acknowledge` says that a payment was seen, not which payment.",
-          "es": "En este curso el tipo es `Unit = undefined`. `toUnit<A>(_value: A): Unit` devuelve `undefined` para cada entrada. El resultado no tiene información sobre la entrada, y ese es su propósito: `acknowledge` dice que se vio un pago, no qué pago."
+          "en": "In TypeScript, `0` is `never`. The function `absurd(value: never)` can promise a result of any type, because no caller has a value for it. The type `1` is `Unit = undefined`, and `toUnit` gives `undefined` for each input. The type `null` also has one value, so it is an equally good `1`.",
+          "es": "En TypeScript, `0` es `never`. La función `absurd(value: never)` puede prometer un resultado de cualquier tipo, porque nadie tiene un valor para ella. El tipo `1` es `Unit = undefined`, y `toUnit` da `undefined` para cada entrada. El tipo `null` también tiene un valor, así que es un `1` igual de bueno."
         },
         {
-          "en": "`0` and `1` work with types as they work with numbers: `A × 1 ≅ A` and `A + 0 ≅ A`. The sign `≅` means isomorphic: there is a map in each direction, and each round trip returns the value that you started with.",
-          "es": "`0` y `1` funcionan con los tipos como con los números: `A × 1 ≅ A` y `A + 0 ≅ A`. El signo `≅` significa isomorfo: hay un mapa en cada dirección, y cada ida y vuelta devuelve el valor con el que empezaste."
-        },
-        {
-          "en": "Any two initial objects are isomorphic, in one way only. The same is true for terminal objects. So `null` is an equally good one-value type. `void` is different: it tells the caller not to use the result. Lesson 12.2 compares these types.",
-          "es": "Dos objetos iniciales cualesquiera son isomorfos, de una sola manera. Lo mismo es verdad para los objetos terminales. Así que `null` es un tipo de un valor igual de bueno. `void` es distinto: le dice a quien llama que no use el resultado. La lección 12.2 compara estos tipos."
+          "en": "The sign `≅` means that you can go to the other type and come back with the same value. Lesson 14.2 studies it.",
+          "es": "El signo `≅` significa que puedes ir al otro tipo y volver con el mismo valor. La lección 14.2 lo estudia."
         }
       ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Initial object",
+            "es": "Objeto inicial"
+          },
+          "formula": "0 → A",
+          "meaning": {
+            "en": "There is exactly one arrow from `0` to each object `A`. In `Set`, `0` is the empty set `∅`.",
+            "es": "Existe exactamente una flecha de `0` a cada objeto `A`. En `Set`, `0` es el conjunto vacío `∅`."
+          }
+        },
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Terminal object",
+            "es": "Objeto terminal"
+          },
+          "formula": "A → 1",
+          "meaning": {
+            "en": "There is exactly one arrow from each object `A` to `1`. In `Set`, `1` is each set with one value, `{⋆}`.",
+            "es": "Existe exactamente una flecha de cada objeto `A` a `1`. En `Set`, `1` es cada conjunto con un valor, `{⋆}`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "The two types in arithmetic",
+            "es": "Los dos tipos en la aritmética"
+          },
+          "formula": "A + 0 ≅ A,  A × 1 ≅ A",
+          "meaning": {
+            "en": "A case that cannot occur adds no value. A part with one value adds no information.",
+            "es": "Un caso que no puede ocurrir no añade ningún valor. Una parte con un valor no añade información."
+          }
+        }
+      ],
+      "table": {
+        "caption": {
+          "en": "How many functions there are",
+          "es": "Cuántas funciones hay"
+        },
+        "columns": [
+          {
+            "en": "Functions",
+            "es": "Funciones"
+          },
+          {
+            "en": "Number",
+            "es": "Número"
+          },
+          {
+            "en": "Why",
+            "es": "Por qué"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "`0 → A`",
+              "es": "`0 → A`"
+            },
+            {
+              "en": "1",
+              "es": "1"
+            },
+            {
+              "en": "There is no input, so there is no choice.",
+              "es": "No hay entrada, así que no hay elección."
+            }
+          ],
+          [
+            {
+              "en": "`A → 1`",
+              "es": "`A → 1`"
+            },
+            {
+              "en": "1",
+              "es": "1"
+            },
+            {
+              "en": "Each input goes to `⋆`.",
+              "es": "Cada entrada va a `⋆`."
+            }
+          ],
+          [
+            {
+              "en": "`1 → A`",
+              "es": "`1 → A`"
+            },
+            {
+              "en": "`|A|`",
+              "es": "`|A|`"
+            },
+            {
+              "en": "One function for each value of `A`.",
+              "es": "Una función para cada valor de `A`."
+            }
+          ],
+          [
+            {
+              "en": "`A → 0`",
+              "es": "`A → 0`"
+            },
+            {
+              "en": "0",
+              "es": "0"
+            },
+            {
+              "en": "An input would have no output. (If `A` is empty, the number is 1.)",
+              "es": "Una entrada no tendría salida. (Si `A` está vacío, el número es 1.)"
+            }
+          ]
+        ]
+      },
       "figure": {
         "caption": {
           "en": "Put any type in the place of `A`. One arrow comes from `0`, and one arrow goes to `1`. The two paths from `0` to `1` must be equal, because only one such arrow exists.",
@@ -339,29 +439,39 @@
     },
     {
       "heading": {
-        "en": "Counts, limits and the compiler",
-        "es": "Conteos, límites y el compilador"
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
       },
       "paragraphs": [
         {
-          "en": "Count the functions, and you can see the two properties. `|0 → A| = 1` and `|A → 1| = 1`, for each `A`. The other directions are different: `|1 → A| = |A|`, and `|A → 0| = 0` when `A` has a value. The type `Schedule = 'monthly' | 'annual'` has two values, so it is neither initial nor terminal.",
-          "es": "Cuenta las funciones y puedes ver las dos propiedades. `|0 → A| = 1` y `|A → 1| = 1`, para cada `A`. Las otras direcciones son distintas: `|1 → A| = |A|`, y `|A → 0| = 0` cuando `A` tiene un valor. El tipo `Schedule = 'monthly' | 'annual'` tiene dos valores, así que no es inicial ni terminal."
+          "en": "The compiler lets you use a `never` as a `string` or a `number`. It rejects a text in the place of `never`, and `null` in the place of `Unit`.",
+          "es": "El compilador te deja usar un `never` como un `string` o un `number`. Rechaza un texto en el lugar de `never`, y `null` en el lugar de `Unit`."
         },
         {
-          "en": "The six tests show that `toUnit` returns `undefined` for three inputs, that `acknowledge` returns `undefined`, and that `absurd` and `noPayment` throw when a test forces them to run. They do not show that a function is unique. The proof uses the definitions: the domain of `absurd` has no values, and the codomain of `toUnit` has one.",
-          "es": "Las seis pruebas muestran que `toUnit` devuelve `undefined` para tres entradas, que `acknowledge` devuelve `undefined`, y que `absurd` y `noPayment` lanzan un error cuando una prueba los fuerza a ejecutarse. No muestran que una función sea única. La demostración usa las definiciones: el dominio de `absurd` no tiene valores, y el codominio de `toUnit` tiene uno."
+          "en": "The tests give three different inputs to `toUnit`, and the result is always the same. They force `absurd` and `noPayment` to run, and each one throws.",
+          "es": "Las pruebas dan tres entradas distintas a `toUnit`, y el resultado es siempre el mismo. Fuerzan la ejecución de `absurd` y `noPayment`, y cada una lanza un error."
         },
         {
-          "en": "The compiler checks which type is assignable to which. It does not check that a function is total or unique. The type `any` breaks the counts, because each type is assignable to it and it is assignable to each type except `never`.",
-          "es": "El compilador comprueba qué tipo es asignable a cuál. No comprueba que una función sea total ni única. El tipo `any` rompe los conteos, porque cada tipo es asignable a él y él es asignable a cada tipo excepto `never`."
+          "en": "Two functions are different only if one input gives two different results. From `0` there is no input. Into `1` there is no second result. So in the two cases there is one function.",
+          "es": "Dos funciones son distintas solo si una entrada da dos resultados distintos. Desde `0` no hay entrada. Hacia `1` no hay un segundo resultado. Así que en los dos casos hay una sola función."
+        },
+        {
+          "en": "No test and no compiler check shows that a function is the only one. The compiler checks only which type goes in the place of which.",
+          "es": "Ninguna prueba y ninguna comprobación del compilador muestra que una función es la única. El compilador comprueba solo qué tipo va en el lugar de cuál."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof",
+        "limits"
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Open pension-lab from lesson 11.2. Add src/units.ts, add one import and the compile-only checks to src/type-checks.ts, and add test/units.test.js. Check the compile-only file, compile, then run six tests. The pension values are fictional.",
-      "es": "Abre pension-lab de la lección 11.2. Agrega src/units.ts, añade una importación y las comprobaciones de solo compilación a src/type-checks.ts, y agrega test/units.test.js. Comprueba el archivo de solo compilación, compila y ejecuta seis pruebas. Los valores de pensión son ficticios."
+      "en": "Continue in pension-lab. Compare `boolean` with a type of one value, and use the type with no value.",
+      "es": "Continúa en pension-lab. Compara `boolean` con un tipo de un valor, y usa el tipo sin valores."
     },
     "steps": [
       {
@@ -369,116 +479,44 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 11.2.",
-          "es": "Entra en el proyecto de la lección 11.2."
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
         }
       },
       {
-        "text": "export type Unit = undefined;\n\nexport type Schedule = 'monthly' | 'annual';",
+        "text": "// src/units-simple.ts\nexport function acknowledgeTrue(_payment: number): boolean {\n  return true;\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of src/units.ts. Unit has one value; Schedule has two values.",
-          "es": "Guarda esto como el inicio de src/units.ts. Unit tiene un valor; Schedule tiene dos valores."
+          "en": "The type permits `false`, but the function never returns it.",
+          "es": "El tipo permite `false`, pero la función nunca lo devuelve."
         }
       },
       {
-        "text": "\n\nexport function absurd<T>(_value: never): T {\n  throw new Error('unreachable');\n}",
+        "text": "// src/units.ts\nexport type Unit = undefined;\n\nexport function toUnit<A>(_value: A): Unit {\n  return undefined;\n}\n\nexport function acknowledge(payment: number): Unit {\n  return toUnit(payment);\n}\n\nexport function absurd<T>(_value: never): T {\n  throw new Error('unreachable');\n}\n\nexport function noPayment(): never {\n  throw new Error('no payment');\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this part. The input has no values; the throw is a guard for an impossible call.",
-          "es": "Agrega esta parte. La entrada no tiene valores; el lanzamiento es una guarda para una llamada imposible."
+          "en": "One arrow into `1` for each type, and one arrow out of `0`. The caller selects `A` and `T`.",
+          "es": "Una flecha hacia `1` para cada tipo, y una flecha desde `0`. Quien llama elige `A` y `T`."
         }
       },
       {
-        "text": "\n\nexport function toUnit<A>(_value: A): Unit {\n  return undefined;\n}",
+        "text": "// src/units-checks.ts\nimport type { Unit } from './units.js';\n\n// This line promises the compiler a value that no program can make.\ndeclare const empty: never;\n\nexport const asText: string = empty;\nexport const asNumber: number = empty;\n\n// @ts-expect-error no text has the type never.\nexport const notEmpty: never = 'x';\n\n// @ts-expect-error null is a different type with one value.\nexport const notUnit: Unit = null;\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this part. The function returns the same value for every input.",
-          "es": "Agrega esta parte. La función devuelve el mismo valor para cada entrada."
+          "en": "The compiler reads this file. No program runs it.",
+          "es": "El compilador lee este archivo. Ningún programa lo ejecuta."
         }
       },
       {
-        "text": "\n\nexport function noPayment(): never {\n  throw new Error('no payment');\n}\n\nexport function acknowledge(): Unit {\n  return undefined;\n}\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. noPayment cannot return; acknowledge returns Unit.",
-          "es": "Agrega esta última parte. noPayment no puede retornar; acknowledge devuelve Unit."
-        }
-      },
-      {
-        "text": "\nimport {\n  absurd,\n  toUnit,\n  type Unit,\n  type Schedule,\n} from './units.js';\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Add this import after the existing ./sums.js import in src/type-checks.ts. The file is checked but not run.",
-          "es": "Añade esta importación después de la importación existente de ./sums.js en src/type-checks.ts. El archivo se comprueba, pero no se ejecuta."
-        }
-      },
-      {
-        "text": "\ndeclare const empty: never;\n\nconst asString: string = empty;\nconst asNumber: number = empty;\nconst unit: Unit = undefined;\nconst monthlySchedule: Schedule = 'monthly';",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. never is assignable to string and number; the five declarations compile.",
-          "es": "Agrega esta parte. never es asignable a string y number; las cinco declaraciones compilan."
-        }
-      },
-      {
-        "text": "\n\n// @ts-expect-error no value has type never.\nconst neverValue: never = 'x';\n\n// @ts-expect-error null is not undefined.\nconst notUnit: Unit = null;\n\n// @ts-expect-error 'weekly' is not a Schedule.\nconst weeklySchedule: Schedule = 'weekly';",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The three directives are expected errors.",
-          "es": "Agrega esta parte. Las tres directivas son errores esperados."
-        }
-      },
-      {
-        "text": "\n\nconst emptyString = absurd<string>(empty);\nconst emptyNumber = absurd<number>(empty);\nconst ignoredNumber = toUnit(1200);\nconst ignoredText = toUnit('monthly');\n\nexport const unitChecks = [\n  asString,\n  asNumber,\n  unit,\n  monthlySchedule,\n  neverValue,\n  notUnit,\n  weeklySchedule,\n  emptyString,\n  emptyNumber,\n  ignoredNumber,\n  ignoredText,\n];\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The export uses every value; absurd and toUnit are type-checked only.",
-          "es": "Agrega esta última parte. La exportación usa cada valor; absurd y toUnit solo se comprueban en tipos."
-        }
-      },
-      {
-        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { absurd, acknowledge, noPayment, toUnit } from '../dist/units.js';\n\ntest('toUnit returns the one unit value for a number', () => {\n  assert.equal(toUnit(1200), undefined);\n});\n\ntest('toUnit returns the one unit value for a string', () => {\n  assert.equal(toUnit('monthly'), undefined);\n});",
+        "text": "// test/units.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { absurd, acknowledge, noPayment, toUnit } from '../dist/units.js';\nimport { acknowledgeTrue } from '../dist/units-simple.js';\n\ntest('the simple answer is always true', () => {\n  assert.equal(acknowledgeTrue(1200), true);\n  assert.equal(acknowledgeTrue(0), true);\n});\n\ntest('toUnit gives one result for each input', () => {\n  assert.equal(toUnit(1200), undefined);\n  assert.equal(toUnit('monthly'), undefined);\n  assert.equal(toUnit({ amount: 1200 }), undefined);\n});\n\ntest('acknowledge gives the one value', () => {\n  assert.equal(acknowledge(1200), undefined);\n});\n\ntest('absurd throws if a test forces it', () => {\n  assert.throws(() => absurd(), /unreachable/);\n});\n\ntest('noPayment does not return', () => {\n  assert.throws(() => noPayment(), /no payment/);\n});\n",
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of test/units.test.js. The test imports the emitted file.",
-          "es": "Guarda esto como el inicio de test/units.test.js. La prueba importa el archivo emitido."
-        }
-      },
-      {
-        "text": "\n\ntest('toUnit ignores the shape of its input', () => {\n  assert.equal(toUnit({ kind: 'monthly', amount: 1200 }), undefined);\n});\n\ntest('absurd throws when it is forced to run', () => {\n  assert.throws(() => absurd(), /unreachable/);\n});",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The object has no effect; the empty function throws when it is forced.",
-          "es": "Agrega esta parte. El objeto no tiene efecto; la función vacía lanza un error cuando se fuerza."
-        }
-      },
-      {
-        "text": "\n\ntest('noPayment throws instead of returning', () => {\n  assert.throws(() => noPayment(), /no payment/);\n});\n\ntest('acknowledge returns the one unit value', () => {\n  assert.equal(acknowledge(), undefined);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. noPayment cannot return; acknowledge returns the one value.",
-          "es": "Agrega esta última parte. noPayment no puede retornar; acknowledge devuelve el único valor."
-        }
-      },
-      {
-        "text": "npx tsc --noEmit",
-        "language": "bash",
-        "kind": "command",
-        "comment": {
-          "en": "Checks the three TypeScript files and writes nothing. The three // @ts-expect-error lines are expected errors; a clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los dos archivos y no escribe nada. Las tres líneas // @ts-expect-error son errores esperados; una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "JavaScript has no types, so a test can call `absurd` with nothing.",
+          "es": "JavaScript no tiene tipos, así que una prueba puede llamar a `absurd` sin nada."
         }
       },
       {
@@ -486,8 +524,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes dist/sums.js, dist/units.js and dist/type-checks.js. A clean run prints nothing and exits with code 0.",
-          "es": "Escribe dist/units.js y dist/type-checks.js. Una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
         }
       },
       {
@@ -495,37 +533,12 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reports six passing tests and exits with code 0.",
-          "es": "Informa seis pruebas aprobadas y termina con el código 0."
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
         }
       }
     ],
-    "notes": [
-      {
-        "en": "The four code steps from Unit to acknowledge make src/units.ts. The import step and the three compile-check steps extend src/type-checks.ts. The three test steps make test/units.test.js. Keep each file in order.",
-        "es": "Los cuatro pasos de código desde Unit hasta acknowledge forman src/units.ts. El paso de importación y los tres pasos de comprobación amplían src/type-checks.ts. Los tres pasos de prueba forman test/units.test.js. Mantén cada archivo en orden."
-      },
-      {
-        "en": "The three // @ts-expect-error lines are expected compile failures: a string for never, null for Unit, and 'weekly' for Schedule. tsc fails if one of these errors disappears. Without the directives, the codes are TS2322, TS2322 and TS2322.",
-        "es": "Las tres líneas // @ts-expect-error son fallos de compilación esperados: una cadena para never, null para Unit y 'weekly' para Schedule. tsc falla si uno de estos errores desaparece. Sin las directivas, los códigos son TS2322, TS2322 y TS2322."
-      },
-      {
-        "en": "The test imports dist/units.js. Run npx tsc after each change to src/units.ts, or the test checks an old build. The six tests are evidence for their inputs, not a proof of the universal property.",
-        "es": "La prueba importa dist/units.js. Ejecuta npx tsc después de cada cambio en src/units.ts, o la prueba comprueba una compilación antigua. Las seis pruebas son evidencia para sus entradas, no una prueba de la propiedad universal."
-      },
-      {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Six tests pass. The browser page has no TypeScript compiler.",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Seis pruebas pasan. La página del navegador no tiene compilador de TypeScript."
-      },
-      {
-        "en": "The pension values are fictional. never is a compile-time-only type; Unit is an alias for undefined, and undefined is also a runtime value. The test calls absurd() and noPayment() only to force their bodies; a valid never input cannot be built.",
-        "es": "Los valores de pensión son ficticios. never es un tipo solo de compilación; Unit es un alias de undefined, y undefined también es un valor en ejecución. La prueba llama a absurd() y noPayment() solo para forzar sus cuerpos; no se puede construir una entrada válida de tipo never."
-      },
-      {
-        "en": "The line `declare const empty: never;` is an ambient declaration: it tells the compiler that a value of type `never` exists for this check, and it emits no JavaScript. The `<T>` and `<A>` are type parameters: the caller chooses the type, and the function must work for every choice.",
-        "es": "La línea `declare const empty: never;` es una declaración ambiental: dice al compilador que existe un valor de tipo `never` para esta comprobación, y no emite JavaScript. `<T>` y `<A>` son parámetros de tipo: quien llama elige el tipo, y la función debe funcionar para cada elección."
-      }
-    ]
+    "notes": []
   },
   "practice": [
     {

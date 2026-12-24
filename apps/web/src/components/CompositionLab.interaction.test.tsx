@@ -125,7 +125,7 @@ describe('CompositionLab interactions', () => {
     expect(lab?.getAttribute('role')).toBeNull();
     expect(document.body.style.overflow).not.toBe('hidden');
 
-    click('Restore default');
+    click('Restore size');
     expect(lab?.classList.contains('is-expanded')).toBe(false);
     expect(localStorage.getItem('ct.layout.v1')).toBeNull();
   });

@@ -16,7 +16,7 @@ import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { InlineText } from '../components/InlineText.tsx';
-import { anchorOf, sectionAnchors } from '../components/lessonForms.ts';
+import { lessonParts } from '../components/lessonForms.ts';
 import { LessonBody } from '../components/LessonBody.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 
@@ -231,14 +231,10 @@ export function ChapterPage() {
               const parts =
                 content === undefined
                   ? []
-                  : [
-                      ...sectionAnchors(content).map((item) => ({
-                        id: item.id,
-                        text: pick(item.heading),
-                      })),
-                      { id: anchorOf(lesson.id, 'example'), text: t('chapter.example') },
-                      { id: anchorOf(lesson.id, 'practice'), text: t('chapter.practice') },
-                    ];
+                  : lessonParts(content).map(({ id, heading }) => ({
+                      id,
+                      text: typeof heading === 'string' ? t(heading) : pick(heading),
+                    }));
               return (
                 <li key={lesson.id}>
                   <a

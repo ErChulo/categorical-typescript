@@ -480,6 +480,7 @@ test('the composition panel resizes by pointer and keyboard and keeps the layout
 
   const diagramWidth = () => page.locator('.composition-diagram').evaluate((element) => element.getBoundingClientRect().width);
   const normalWidth = await diagramWidth();
+  await page.getByText('Panel size', { exact: true }).click();
   await page.getByRole('button', { name: 'Expand panel' }).click();
   await expect(lab).toHaveClass(/is-expanded/);
   await expect(page.locator('.composition-diagram')).toBeVisible();
@@ -493,6 +494,7 @@ test('the composition panel resizes by pointer and keyboard and keeps the layout
   await page.reload();
   await expect(lab).toHaveClass(/is-expanded/);
   expect(await diagramWidth()).toBeGreaterThan(normalWidth + 1);
+  await page.getByText('Panel size', { exact: true }).click();
   await page.getByRole('button', { name: 'Collapse panel' }).click();
   await expect(lab).not.toHaveClass(/is-expanded/);
 
@@ -531,7 +533,7 @@ test('the composition panel resizes by pointer and keyboard and keeps the layout
   await expect(lab).toHaveClass(/is-two-column/);
   await expect(handle).toHaveAttribute('aria-valuenow', String(afterArrow));
 
-  await page.getByRole('button', { name: 'Restore default' }).click();
+  await page.getByRole('button', { name: 'Restore size' }).click();
   await expect(lab).not.toHaveClass(/is-expanded/);
   await expect(handle).toHaveAttribute('aria-valuenow', '62');
   expect(await page.evaluate(() => localStorage.getItem('ct.layout.v1'))).toBeNull();
@@ -546,7 +548,8 @@ test.describe('composition panel on touch screens', () => {
       collapse: 'Collapse panel',
       focus: 'Focus mode',
       exit: 'Exit focus mode',
-      restore: 'Restore default',
+      restore: 'Restore size',
+      size: 'Panel size',
       step1: 'Step 1: the value 5 waits at A.',
       step2: 'Step 2: f sends 5 to 10.',
       step3: 'g sends 10 to 20. The composition gives 20.',
@@ -558,7 +561,8 @@ test.describe('composition panel on touch screens', () => {
       collapse: 'Contraer panel',
       focus: 'Modo enfoque',
       exit: 'Salir del enfoque',
-      restore: 'Restaurar',
+      restore: 'Restaurar tamaño',
+      size: 'Tamaño del panel',
       step1: 'Paso 1: el valor 5 espera en A.',
       step2: 'Paso 2: f lleva 5 a 10.',
       step3: 'g lleva 10 a 20. La composición da 20.',
@@ -586,6 +590,7 @@ test.describe('composition panel on touch screens', () => {
         expect(await page.evaluate(() => window.matchMedia('(pointer: coarse)').matches)).toBe(true);
         expect(await pageOverflow(page)).toBeLessThanOrEqual(1);
 
+        await page.getByText(labels.size, { exact: true }).tap();
         const targets = await page.evaluate(() => {
           const nodes = Array.from(document.querySelectorAll('.composition-lab .button'));
           const range = document.querySelector('.composition-controls input[type="range"]');
@@ -710,7 +715,8 @@ test('composition values, diagram and playback survive resizing', async ({ page 
   expect(narrow.trace).toBe(before.trace);
   expect(narrow.nodes).toEqual(before.nodes);
   expect(narrow.activeLines).toBe(before.activeLines);
-  expect(narrow.viewBox).toBe('0 0 640 205');
+  // The narrow drawing has its own size, so its text stays at 13px.
+  expect(narrow.viewBox).toBe('0 0 320 190');
   expect(narrow.overflow).toBeLessThanOrEqual(1);
   if (narrow.figure === null || narrow.side === null) throw new Error('stacked panels are missing');
   expect(narrow.side.y).toBeGreaterThanOrEqual(narrow.figure.y + narrow.figure.height - 1);
@@ -908,7 +914,7 @@ test.describe('reduced motion', () => {
     await expect(lab).toContainText('Motion is off. Use Previous and Next to see each step.');
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeDisabled();
     const durations = await page.evaluate(() => {
-      const circle = document.querySelector('.composition-circle');
+      const circle = document.querySelector('.composition-box');
       const arrow = document.querySelector('.composition-arrow');
       return {
         circle: circle === null ? '0s' : getComputedStyle(circle).transitionDuration,

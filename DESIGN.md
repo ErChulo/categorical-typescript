@@ -93,30 +93,34 @@ Space and shape
   same rhythm as the worked example.
 - Code block: `--code-bg`, 1px `--code-border`, mono at 0.85rem, horizontal scroll inside
   the block.
-- Worked example: one row per command, a 1px rule between rows. The step number is a mono
-  numeral in its own 2.25rem gutter, set at 1.05rem and muted; the command follows at 0.95rem in
-  mono, with a small `Copy` control at the column's right edge. The explanation sits in a 21rem
-  annotation column at 0.9rem. The section heading carries the step count on its right, the way
-  the lesson header carries its toggle. The two columns stack below 900px. This is the page's
-  teaching engine, so it keeps the hairline rhythm and never becomes a card.
-- Lesson rail: it lists only written lessons. The open lesson also lists its sections on a wide page. The lesson at the reading line carries
+- Worked example: one row per step, a 1px rule between rows. The first line has the muted step
+  number, the caption and a small `Copy` control, so the code has the full width. A command has its
+  explanation in a 21rem column at its right. A file has its explanation above the code. The two
+  columns stack below 900px. It keeps the hairline rhythm and never becomes a card.
+- Lesson rail: it lists only written lessons. The open lesson also lists its parts on a wide page. The lesson at the reading line carries
   `aria-current` and the 3px accent edge, in both layouts. One muted block at the foot states the
   progress and the planned lessons ("1 of 2 lessons complete" then "4 more lessons planned"),
   never two separate notes at different sizes.
 - Lesson figure: `DiagramFigure` draws a diagram document as plain SVG. Objects are white boxes with
-  a 1px edge and a 2px radius. With one equation, path 1 is a solid blue line and path 2 is a dashed
-  text-colour line, and a legend names both, so colour is never the only signal. A square that fails
-  has no equation and grey arrows. The caption and one question are at the right, and below the
-  figure on a narrow page. A figure turns its columns into rows when it does not fit.
-- The two legend rows of a figure are buttons. Select a path, and the other path becomes faint.
+  a 1px edge and a 2px radius. Path 1 is a solid blue line and path 2 is a dashed
+  text-colour line, and a legend names both, so colour is never the only signal. With two equations,
+  a path in the legend selects its equation. A square that fails has no equation: it shows the two
+  values with `≠` in `--danger`. A muted line gives the unit of the numbers. The caption and one question are at the right, and below the
+  figure on a narrow page. A figure turns its columns into rows when it does not fit, and
+  then breaks its labels at 12px. It never becomes smaller than that.
+- The two legend rows of a figure are buttons. Select a path, and the line of the other path becomes faint.
+- Composition lab: the same boxes and the same two path styles as a figure.
+- Definition and law: one hairline row with the kind, the name, the formula on its own line and one
+  plain sentence. It is a `dl`, never a card.
 - Course path: the dashboard and a passed module show the eight phases as eight arrows, with a
   square between two arrows. The sentence below gives the composite, such as `B ∘ A`, and what you
   can do now. A gap stops the composite. It has no motion and no reward symbol.
 - Formula: `.inline-math`, a serif face with real superscripts. Code stays in mono. A learner can
   see which one is a law and which one is a program.
 - Rule: the quoted business rule has a full 1px hairline and `--bg-subtle`.
-- What each check shows: one hairline row for the compiler, one for the tests, one for the proof.
-- File caption: the file name and its part ("Test", "Simple solution") above each worked file. A line
+- What each check shows: one hairline row for the compiler, one for the tests, one for the
+  proof, one for a limit. The lesson data gives the kind.
+- File caption: the file name and its part ("Test", "Simple solution") above each worked file, with "Save as". A line
   of code never wraps in the worked example; the block scrolls.
 - Practice: each answer is a `<details>` whose summary is a disclosure, marked with the same
   CSS triangle as the lesson toggle. It is never a bare link.

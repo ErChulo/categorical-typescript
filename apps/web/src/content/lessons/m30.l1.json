@@ -178,8 +178,8 @@
       },
       "paragraphs": [
         {
-          "en": "A report can be joined when it is a homomorphism. This means that the empty list gives the empty report, and `report([...a, ...b])` is `combine(report(a), report(b))`.",
-          "es": "Un informe se puede unir cuando es un homomorfismo. Esto significa que la lista vacía da el informe vacío, y `report([...a, ...b])` es `combine(report(a), report(b))`."
+          "en": "A report can be joined when it is a homomorphism. The two laws below say what this means.",
+          "es": "Un informe se puede unir cuando es un homomorfismo. Las dos leyes de abajo dicen qué significa esto."
         },
         {
           "en": "Such a report has all its information in one small function: the report of one payment. `extend(monoid, one)` builds the homomorphism from this function. `restrict(report)` goes back: it gives the report of a list with one item.",
@@ -188,6 +188,32 @@
         {
           "en": "The two translations are inverse. So there are exactly as many homomorphisms `List<A> → M` as normal functions `A → M`. This is an adjunction. On one side is the functor that makes the list monoid from a type. On the other side is the functor that forgets the operation of a monoid.",
           "es": "Las dos traducciones son inversas. Por eso hay exactamente tantos homomorfismos `List<A> → M` como funciones normales `A → M`. Es una adjunción. A un lado está el funtor que crea el monoide de listas a partir de un tipo. Al otro lado está el funtor que olvida la operación de un monoide."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "The empty list",
+            "es": "La lista vacía"
+          },
+          "formula": "report([]) = empty",
+          "meaning": {
+            "en": "No payments give the empty report.",
+            "es": "Ningún pago da el informe vacío."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "The join",
+            "es": "La unión"
+          },
+          "formula": "report([...a, ...b]) = combine(report(a), report(b))",
+          "meaning": {
+            "en": "Join the lists and report, or report and join: the result is the same.",
+            "es": "Une las listas e informa, o informa y une: el resultado es el mismo."
+          }
         }
       ],
       "figure": {
@@ -318,6 +344,10 @@
               }
             }
           ]
+        },
+        "unit": {
+          "en": "A report is (number of payments, sum in cents).",
+          "es": "Un informe es (número de pagos, suma en céntimos)."
         }
       }
     },
@@ -339,6 +369,11 @@
           "en": "The proof has two directions. First, `extend(one)([a])` is `combine(empty, one(a))`, which is `one(a)`. Second, let `h` be a homomorphism. A list `[a, b, c]` is the join of `[a]`, `[b]` and `[c]`, so `h` gives the combination of `h([a])`, `h([b])` and `h([c])`. This is `extend(restrict(h))`. The empty list gives the empty value in both.",
           "es": "La demostración tiene dos direcciones. Primero, `extend(one)([a])` es `combine(empty, one(a))`, que es `one(a)`. Segundo, sea `h` un homomorfismo. Una lista `[a, b, c]` es la unión de `[a]`, `[b]` y `[c]`, así que `h` da la combinación de `h([a])`, `h([b])` y `h([c])`. Esto es `extend(restrict(h))`. La lista vacía da el valor vacío en los dos."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -362,8 +397,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/office-report-simple.ts. The mean of the means is wrong for offices of different sizes.",
-          "es": "Guarda esto como src/office-report-simple.ts. La media de las medias es incorrecta con oficinas de tamaños distintos."
+          "en": "The mean of the means is wrong for offices of different sizes.",
+          "es": "La media de las medias es incorrecta con oficinas de tamaños distintos."
         }
       },
       {
@@ -371,8 +406,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/office-report.ts. The report keeps the count and the sum. The mean comes last.",
-          "es": "Guarda esto como src/office-report.ts. El informe conserva el número y la suma. La media llega al final."
+          "en": "The report keeps the count and the sum. The mean comes last.",
+          "es": "El informe conserva el número y la suma. La media llega al final."
         }
       },
       {
@@ -380,8 +415,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/office-report-checks.ts. Two lines are expected errors. The type of `hidden` is correct but says little.",
-          "es": "Guarda esto como src/office-report-checks.ts. Dos líneas son errores esperados. El tipo de `hidden` es correcto, pero dice poco."
+          "en": "Two lines are expected errors. The type of `hidden` is correct but says little.",
+          "es": "Dos líneas son errores esperados. El tipo de `hidden` es correcto, pero dice poco."
         }
       },
       {
@@ -389,8 +424,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/office-report.test.js. `flat` joins the lists of the offices in one list.",
-          "es": "Guarda esto como test/office-report.test.js. `flat` une las listas de las oficinas en una sola lista."
+          "en": "`flat` joins the lists of the offices in one list.",
+          "es": "`flat` une las listas de las oficinas en una sola lista."
         }
       },
       {

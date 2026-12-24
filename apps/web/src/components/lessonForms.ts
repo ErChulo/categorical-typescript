@@ -1,8 +1,8 @@
 import type { LessonContent, LessonSection } from '@ct/course-core';
 
 /**
- * The lessons use some fixed forms. These functions find them in the English text, so the page can
- * give each form its own look in both languages. A paragraph without a known form stays plain.
+ * The quoted rule and the file name have a fixed form in the English text. These functions find
+ * them, so the page can give each one its own look in both languages.
  */
 
 type Paragraph = LessonSection['paragraphs'][number];
@@ -10,19 +10,6 @@ type Paragraph = LessonSection['paragraphs'][number];
 /** The quoted business rule: "The rule (fictional): …". */
 export const isRule = (paragraph: Paragraph): boolean =>
   paragraph.en.startsWith('The rule (fictional): "') && paragraph.en.endsWith('"');
-
-export const isEvidenceSection = (section: LessonSection): boolean =>
-  section.heading.en === 'What each check shows';
-
-export type EvidenceKind = 'compiler' | 'tests' | 'proof';
-
-/** Which check a paragraph of "What each check shows" is about. */
-export function evidenceKind(paragraph: Paragraph): EvidenceKind | null {
-  if (/^The compiler\b/.test(paragraph.en)) return 'compiler';
-  if (/^(?:The|A)(?: \w+)? tests?\b/.test(paragraph.en)) return 'tests';
-  if (/^(?:The|A)(?: \w+)? proof\b|^Induction\b/.test(paragraph.en)) return 'proof';
-  return null;
-}
 
 export type FileRole = 'test' | 'simple' | 'error' | 'file';
 
@@ -40,13 +27,26 @@ export function fileCaption(text: string): { readonly name: string; readonly rol
   return { name, role };
 }
 
-/** The anchors of one lesson, in page order. The rail and the lesson body share them. */
+/** The rail and the lesson body share these anchors. */
 export const anchorOf = (lessonId: string, part: string | number): string => `${lessonId}-${part}`;
 
-export const sectionAnchors = (
-  content: LessonContent,
-): readonly { readonly id: string; readonly heading: Paragraph }[] =>
-  content.sections.map((section, index) => ({
+/** Every part of a lesson that has a heading, in page order. A string is a message of the page. */
+export type LessonPart = {
+  readonly id: string;
+  readonly heading: Paragraph | 'chapter.example' | 'chapter.practice' | 'exercise.title';
+};
+
+export const lessonParts = (content: LessonContent): readonly LessonPart[] => [
+  ...content.sections.map((section, index) => ({
     id: anchorOf(content.id, index + 1),
     heading: section.heading,
-  }));
+  })),
+  ...(content.visual === undefined
+    ? []
+    : [{ id: anchorOf(content.id, 'composition'), heading: content.visual.title }]),
+  { id: anchorOf(content.id, 'example'), heading: 'chapter.example' as const },
+  { id: anchorOf(content.id, 'practice'), heading: 'chapter.practice' as const },
+  ...(content.exercise === undefined
+    ? []
+    : [{ id: anchorOf(content.id, 'exercise'), heading: 'exercise.title' as const }]),
+];

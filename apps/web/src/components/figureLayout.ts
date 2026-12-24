@@ -5,8 +5,11 @@ import type { LessonFigure } from '@ct/course-core';
  * document decides what the picture means; nothing here can add an arrow or an equality.
  */
 
-/** `first` and `second` are the two sides of the one equation; `plain` is every other arrow. */
-export type PathRole = 'plain' | 'first' | 'second';
+/**
+ * `first` and `second` are the two sides of the active pair of paths, `shared` is on both sides,
+ * and `plain` is every other arrow.
+ */
+export type PathRole = 'plain' | 'first' | 'second' | 'shared';
 
 interface GraphNode {
   readonly id: string;
@@ -27,12 +30,21 @@ interface GraphArrow {
 export interface FigureGraph {
   readonly nodes: readonly GraphNode[];
   readonly arrows: readonly GraphArrow[];
-  readonly equations: readonly string[];
-  /** The arrow labels of each side, in the order the paths run. Null without exactly one equation. */
-  readonly paths: { readonly first: readonly string[]; readonly second: readonly string[] } | null;
+  /** One pair for each equation, or one pair without a statement for a counterexample. */
+  readonly pairs: readonly PathPair[];
+}
+
+/** Two paths with the same ends. The arrow labels are in the order that the path runs. */
+export interface PathPair {
+  readonly statement: string | null;
+  readonly first: readonly string[];
+  readonly second: readonly string[];
+  readonly values: { readonly first: string; readonly second: string } | null;
 }
 
 export interface PlacedNode extends GraphNode {
+  readonly labelLines: readonly string[];
+  readonly valueLines: readonly string[];
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -41,6 +53,7 @@ export interface PlacedNode extends GraphNode {
 
 export interface PlacedArrow extends GraphArrow {
   readonly path: string;
+  readonly labelLines: readonly string[];
   readonly labelX: number;
   readonly labelY: number;
   readonly anchor: 'start' | 'middle' | 'end';
@@ -53,17 +66,35 @@ export interface FigureLayout {
   readonly arrows: readonly PlacedArrow[];
 }
 
-const CHAR = 8.1;
-const LABEL_CHAR = 7.6;
-const VALUE_CHAR = 7.5;
+/** Width of one character of a box label, an arrow label and a value. */
+const FULL = { char: 8.1, label: 7.6, value: 7.5 };
+/** On a narrow screen the text is 12px, and a long name takes more than one line. */
+const COMPACT = { char: 7.3, label: 7.3, value: 7.3 };
+export const LINE = 15;
+const COMPACT_LINE_LENGTH = 9;
 const MARGIN = 10;
 const ROW_GAP = 64;
+
+/** Break a name after a space or a comma, or before a bracket or `×`, when it is too long. */
+export function breakLabel(text: string): readonly string[] {
+  const lines: string[] = [];
+  for (const part of text.split(/(?<=[ ,])|(?=[(<[])/)) {
+    const last = lines.at(-1);
+    if (last !== undefined && (last + part).trimEnd().length <= COMPACT_LINE_LENGTH) {
+      lines[lines.length - 1] = last + part;
+    } else lines.push(part);
+  }
+  return lines.map((line) => line.trim()).filter((line) => line !== '');
+}
+
+const longest = (lines: readonly string[]): number => Math.max(0, ...lines.map((line) => line.length));
 
 /** SVG text has no markup, so `B^A` becomes `Bᴬ`, and `id_A` becomes `id`: its box names the A. */
 export const plainLabel = (label: string): string => label.replaceAll('^A', 'ᴬ').replaceAll(/\bid_[A-Z]\b/g, 'id');
 
-export function figureGraph(figure: LessonFigure): FigureGraph {
-  const { diagram, values = {} } = figure;
+/** `active` is the pair of paths that the figure shows in colour. */
+export function figureGraph(figure: LessonFigure, active = 0): FigureGraph {
+  const { diagram, values = {}, differs } = figure;
   const at = new Map((diagram.layout?.nodes ?? []).map((node) => [node.id, node]));
   const place = (item: { readonly id: string; readonly label: string }): GraphNode => ({
     id: item.id,
@@ -84,28 +115,32 @@ export function figureGraph(figure: LessonFigure): FigureGraph {
         to: item.to,
         role: 'plain',
       })),
-      equations: [],
-      paths: null,
+      pairs: [],
     };
   }
   if (diagram.kind !== 'directed-graph' && diagram.kind !== 'commutative-diagram') {
-    return { nodes: [], arrows: [], equations: [], paths: null };
+    return { nodes: [], arrows: [], pairs: [] };
   }
 
-  const only = diagram.equations.length === 1 ? diagram.equations[0] : undefined;
+  const sides: readonly { readonly left: readonly string[]; readonly right: readonly string[] }[] =
+    differs === undefined ? diagram.equations : [differs];
+  const shown = sides[active];
   const labelOf = new Map(diagram.arrows.map((arrow) => [arrow.id, arrow.label]));
   const roleOf = (id: string): PathRole => {
-    if (only === undefined) return 'plain';
-    const left = only.left.includes(id);
-    const right = only.right.includes(id);
-    return left === right ? 'plain' : left ? 'first' : 'second';
+    const left = shown?.left.includes(id) ?? false;
+    const right = shown?.right.includes(id) ?? false;
+    return left && right ? 'shared' : left ? 'first' : right ? 'second' : 'plain';
   };
   const names = (ids: readonly string[]): string[] => ids.map((id) => labelOf.get(id) ?? id);
   return {
     nodes: diagram.objects.map(place),
     arrows: diagram.arrows.map((arrow) => ({ ...arrow, role: roleOf(arrow.id) })),
-    equations: diagram.equations.map((equation) => equation.statement),
-    paths: only === undefined ? null : { first: names(only.left), second: names(only.right) },
+    pairs: sides.map((side, index) => ({
+      statement: diagram.equations[index]?.statement ?? null,
+      first: names(side.left),
+      second: names(side.right),
+      values: differs === undefined ? null : { first: differs.leftValue, second: differs.rightValue },
+    })),
   };
 }
 
@@ -127,18 +162,24 @@ function edgeOf(node: PlacedNode, target: Point, gap: number): Point {
 
 const round = (value: number): number => Math.round(value * 10) / 10;
 
-export function layoutFigure(graph: FigureGraph, turned: boolean): FigureLayout {
-  const cells = graph.nodes.map((node) => ({
-    node,
-    column: turned ? node.row : node.column,
-    row: turned ? node.column : node.row,
-    width: Math.max(
-      44,
-      plainLabel(node.label).length * CHAR + 16,
-      (node.value?.length ?? 0) * VALUE_CHAR + 16,
-    ),
-    height: node.value === undefined ? 36 : 50,
-  }));
+export function layoutFigure(graph: FigureGraph, turned: boolean, compact = false): FigureLayout {
+  const size = compact ? COMPACT : FULL;
+  const linesOf = (text: string): readonly string[] => (compact ? breakLabel(text) : [text]);
+  const arrowLines = (arrow: GraphArrow): readonly string[] => linesOf(plainLabel(arrow.label));
+  const arrowText = (arrow: GraphArrow): number => longest(arrowLines(arrow)) * size.label;
+  const cells = graph.nodes.map((node) => {
+    const labelLines = linesOf(plainLabel(node.label));
+    const valueLines = node.value === undefined ? [] : linesOf(node.value);
+    return {
+      node,
+      labelLines,
+      valueLines,
+      column: turned ? node.row : node.column,
+      row: turned ? node.column : node.row,
+      width: Math.max(44, longest(labelLines) * size.char + 16, longest(valueLines) * size.value + 16),
+      height: 20 + (labelLines.length + valueLines.length) * LINE,
+    };
+  });
   const cellOf = new Map(cells.map((cell) => [cell.node.id, cell]));
   const columns = Math.max(0, ...cells.map((cell) => cell.column)) + 1;
   const rows = Math.max(0, ...cells.map((cell) => cell.row)) + 1;
@@ -156,7 +197,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean): FigureLayout 
         const from = cellOf.get(arrow.from);
         const to = cellOf.get(arrow.to);
         if (from === undefined || to === undefined) return 0;
-        const text = plainLabel(arrow.label).length * LABEL_CHAR;
+        const text = arrowText(arrow);
         const first = Math.min(from.column, to.column);
         const last = Math.max(from.column, to.column);
         if (first === last) {
@@ -185,8 +226,13 @@ export function layoutFigure(graph: FigureGraph, turned: boolean): FigureLayout 
   });
   const curved = bent && [...pairs.values()].some((count) => count > 1);
   const looped = graph.arrows.some((arrow) => arrow.from === arrow.to);
+  // Labels above the first row need room when they have more than one line.
+  const above = Math.max(
+    0,
+    ...graph.arrows.map((arrow) => (arrowLines(arrow).length - 1) * LINE),
+  );
   const rowY: number[] = [];
-  let y = MARGIN + (looped ? 44 : curved ? 26 : bent ? 14 : 0);
+  let y = MARGIN + (looped ? 44 : curved ? 26 : bent ? 14 : 0) + (bent || looped ? above : 0);
   for (let row = 0; row < rows; row += 1) {
     rowY.push(y + (rowHeight[row] ?? 0) / 2);
     y += (rowHeight[row] ?? 0) + ROW_GAP;
@@ -194,6 +240,8 @@ export function layoutFigure(graph: FigureGraph, turned: boolean): FigureLayout 
 
   const nodes: PlacedNode[] = cells.map((cell) => ({
     ...cell.node,
+    labelLines: cell.labelLines,
+    valueLines: cell.valueLines,
     x: columnX[cell.column] ?? 0,
     y: rowY[cell.row] ?? 0,
     width: cell.width,
@@ -211,6 +259,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean): FigureLayout 
   const nodeOf = new Map(nodes.map((node) => [node.id, node]));
   const seen = new Map<string, number>();
   let bottom = y - ROW_GAP + MARGIN;
+  const centre = ((columnX[0] ?? 0) + (columnX.at(-1) ?? 0)) / 2;
 
   const arrows = graph.arrows.flatMap((arrow): PlacedArrow[] => {
     const from = nodeOf.get(arrow.from);
@@ -224,6 +273,7 @@ export function layoutFigure(graph: FigureGraph, turned: boolean): FigureLayout 
       return [
         {
           ...arrow,
+          labelLines: arrowLines(arrow),
           path: `M${round(from.x - 14)},${round(top)} C${round(from.x - 26)},${round(top - 34)} ${round(from.x + 26)},${round(top - 34)} ${round(from.x + 14)},${round(top)}`,
           labelX: from.x,
           labelY: round(top - 30),
@@ -263,10 +313,12 @@ export function layoutFigure(graph: FigureGraph, turned: boolean): FigureLayout 
       x: bend === 0 ? (start.x + end.x) / 2 : (start.x + 2 * control.x + end.x) / 4,
       y: bend === 0 ? (start.y + end.y) / 2 : (start.y + 2 * control.y + end.y) / 4,
     };
+    const labelLines = arrowLines(arrow);
+    const more = (labelLines.length - 1) * LINE;
     if (sameRow) {
-      const labelY = apex.y + (bend > 0 ? 18 : -8);
-      bottom = Math.max(bottom, labelY + MARGIN);
-      return [{ ...arrow, path, labelX: round(apex.x), labelY: round(labelY), anchor: 'middle' }];
+      const labelY = apex.y + (bend > 0 ? 18 : -8 - more);
+      bottom = Math.max(bottom, labelY + more + MARGIN);
+      return [{ ...arrow, path, labelLines, labelX: round(apex.x), labelY: round(labelY), anchor: 'middle' }];
     }
     if (sameColumn) {
       const left = bend < 0 || (bend === 0 && labelsLeft);
@@ -274,26 +326,39 @@ export function layoutFigure(graph: FigureGraph, turned: boolean): FigureLayout 
         {
           ...arrow,
           path,
+          labelLines,
           labelX: round(apex.x + (left ? -8 : 8)),
-          labelY: round(apex.y + 4),
+          labelY: round(apex.y + 4 - more / 2),
           anchor: left ? 'end' : 'start',
         },
       ];
     }
-    return [{ ...arrow, path, labelX: round(apex.x), labelY: round(apex.y + 4), anchor: 'middle' }];
+    // The label of a diagonal is beside its line, on the outer side of the picture.
+    const outer = middle.x < centre ? -1 : 1;
+    const slope = Math.abs((to.x - from.x) / (to.y - from.y));
+    return [
+      {
+        ...arrow,
+        path,
+        labelLines,
+        labelX: round(apex.x + outer * (8 + Math.min(14, 6 * slope))),
+        labelY: round(apex.y + 4 - more / 2),
+        anchor: outer < 0 ? 'end' : 'start',
+      },
+    ];
   });
 
   const right = Math.max(
     x,
     ...arrows.map((arrow) => {
-      const text = plainLabel(arrow.label).length * LABEL_CHAR;
+      const text = longest(arrow.labelLines) * size.label;
       return arrow.labelX + (arrow.anchor === 'start' ? text : arrow.anchor === 'middle' ? text / 2 : 0);
     }),
   );
   const left = Math.min(
     0,
     ...arrows.map((arrow) => {
-      const text = plainLabel(arrow.label).length * LABEL_CHAR;
+      const text = longest(arrow.labelLines) * size.label;
       return arrow.labelX - (arrow.anchor === 'end' ? text : arrow.anchor === 'middle' ? text / 2 : 0) - 4;
     }),
   );
@@ -313,4 +378,16 @@ function shift(layout: FigureLayout, by: number): FigureLayout {
       path: arrow.path.replaceAll(/([MLQC ])(-?[\d.]+),/g, (_, mark: string, at: string) => `${mark}${round(Number(at) + by)},`),
     })),
   };
+}
+
+/** The picture that fits the width: straight, turned, or with 12px text on more lines. */
+export function fitFigure(
+  graph: FigureGraph,
+  width: number,
+): { readonly picture: FigureLayout; readonly compact: boolean } {
+  const options = [false, true].flatMap((compact) =>
+    [false, true].map((turned) => ({ picture: layoutFigure(graph, turned, compact), compact })),
+  );
+  const narrowest = options.reduce((best, item) => (item.picture.width < best.picture.width ? item : best));
+  return options.find((item) => item.picture.width <= width) ?? narrowest;
 }

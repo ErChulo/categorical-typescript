@@ -653,6 +653,22 @@ describe('section figures', () => {
     expect(withFigure(() => {})).toBe(true);
   });
 
+  const differs = (rightValue: string) => (value: ReturnType<typeof figure>) =>
+    Object.assign(value, {
+      differs: {
+        left: value.diagram.equations[0]!.left,
+        right: value.diagram.equations[0]!.right,
+        leftValue: '1',
+        rightValue,
+      },
+      diagram: { ...value.diagram, kind: 'directed-graph', equations: [] },
+    });
+
+  it('accepts a counterexample with two paths and two values', () => {
+    expect(withFigure(differs('2'))).toBe(true);
+    expect(withFigure(differs('1'))).toBe(false);
+  });
+
   it.each<[string, (value: ReturnType<typeof figure>) => void]>([
     ['an equation between paths that do not meet', (v) => (v.diagram.equations[0]!.right = ['g'])],
     ['an object with no position', (v) => v.diagram.layout.nodes.pop()],
@@ -663,5 +679,34 @@ describe('section figures', () => {
     ['no correct option', (v) => (v.check.options[0]!.correct = false)],
   ])('refuses %s', (_, change) => {
     expect(withFigure(change)).toBe(false);
+  });
+});
+
+describe('statements, tables and evidence', () => {
+  const text = { en: 'One', es: 'Uno' };
+  const withSection = (extra: Record<string, unknown>) => {
+    const raw = base();
+    Object.assign((raw.sections as Record<string, unknown>[])[0]!, extra);
+    return parseLessonContent(raw).ok;
+  };
+  const law = { kind: 'law', name: text, formula: 'f ∘ id = f', meaning: text };
+
+  it('accepts a law with a formula and a definition without one', () => {
+    const { formula: _, ...definition } = { ...law, kind: 'definition' };
+    expect(withSection({ statements: [law, definition] })).toBe(true);
+    expect(withSection({ statements: [{ ...definition, kind: 'law' }] })).toBe(false);
+  });
+
+  it('accepts a table only with complete rows', () => {
+    const table = (rows: unknown[][]) => ({ table: { caption: text, columns: [text, text], rows } });
+    expect(withSection(table([[text, text], [text, text]]))).toBe(true);
+    expect(withSection(table([[text, text], [text]]))).toBe(false);
+  });
+
+  it('needs one evidence kind for each paragraph', () => {
+    const paragraphs = [text, text];
+    expect(withSection({ paragraphs, evidence: ['compiler', 'limits'] })).toBe(true);
+    expect(withSection({ paragraphs, evidence: ['compiler'] })).toBe(false);
+    expect(withSection({ paragraphs, evidence: ['compiler', 'opinion'] })).toBe(false);
   });
 });

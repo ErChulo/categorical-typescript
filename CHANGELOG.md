@@ -6,8 +6,18 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
-- Lessons 11.2, 12.1, 13.1 and 14.2 are much shorter, with the same facts. Internal codes are no
-  longer in the lesson text.
+- A definition or a law has its own block with a name, a formula and one sentence. A rule with
+  cases is a table. Each check says in the data if it is the compiler, the tests, the proof or a
+  limit.
+- A figure with two equations shows the paths of each one. A counterexample shows its two paths and
+  its two values. Figures say the unit of their numbers.
+- The composition lab uses the signs of the figures, has a field for your prediction, and has one
+  menu for the panel size.
+- In a worked example, the explanation is above each file, and the caption says where to save it.
+- The rail also lists the exercise and the composition lab.
+- Lessons 9.1 to 14.2 have the form of the newer lessons: one fictional rule, a simple solution,
+  its limit, the concept, and what each check shows. Their files are complete, and a test compiles
+  and runs them. Internal codes are no longer in the lesson text.
 - The worked example names each file and its part, and a code line does not wrap.
 - After an attempt, the page goes to the result. The result lists the questions to read again with
   your answers. The form no longer asks for a number of hints.
@@ -22,14 +32,14 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 - Sources: each document is one row that you open. The page was 123,000 px tall, and is now
   12,000 px.
 - Glossary: on a phone each term is one block, and the module link stays on the screen.
-- All pages use four text sizes below the headings, and no text is smaller than 12 px.
+- All pages use four text sizes below the headings. Text in a figure has 12 px or more.
 
 ### Added
 
 - The dashboard and a passed module show your course as a path of eight arrows. Finished phases
   compose, for example `B ∘ A`. A pass also names the assessments that it opens.
 - In a figure, select a path in the legend to see it alone.
-- 20 figures in 19 lessons, each with a caption and one question with feedback. The schema checks
+- 28 figures in 27 lessons, each with a caption and one question with feedback. The schema checks
   each figure, and the page draws it from the data.
 - 15 glossary terms, Spanish term names, and a link from each term to its module.
 - One sentence for each phase that says what you can do after it.

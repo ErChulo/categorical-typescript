@@ -180,8 +180,8 @@
       },
       "paragraphs": [
         {
-          "en": "In the table, each sentence is one row with an id, a condition and a result. Each row has its full condition, so the order of the rows has no meaning.",
-          "es": "En la tabla, cada frase es una fila con un nombre, una condición y un resultado. Cada fila tiene su condición completa, así que el orden de las filas no tiene significado."
+          "en": "In the table, each sentence is one row with an id, a condition and a result. Each row has its full condition, so the order of the rows has no meaning. The table below is the rule.",
+          "es": "En la tabla, cada frase es una fila con un nombre, una condición y un resultado. Cada fila tiene su condición completa, así que el orden de las filas no tiene significado. La tabla de abajo es la regla."
         },
         {
           "en": "A good table has two properties. Complete: each case has one or more rows. Without conflict: no case has two rows. Together: each case has exactly one row, so the table is a total function (module 7).",
@@ -191,7 +191,65 @@
           "en": "`problems(table, cases)` gives the cases with no row or with two rows. Ask the office about these cases before you write the program.",
           "es": "`problems(table, cases)` da los casos sin fila o con dos filas. Pregunta a la oficina sobre estos casos antes de escribir el programa."
         }
-      ]
+      ],
+      "table": {
+        "caption": {
+          "en": "The rule as four rows (fictional)",
+          "es": "La regla como cuatro filas (ficticia)"
+        },
+        "columns": [
+          {
+            "en": "Days late",
+            "es": "Días de retraso"
+          },
+          {
+            "en": "Result",
+            "es": "Resultado"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "0",
+              "es": "0"
+            },
+            {
+              "en": "no fee",
+              "es": "sin comisión"
+            }
+          ],
+          [
+            {
+              "en": "1 to 30",
+              "es": "1 a 30"
+            },
+            {
+              "en": "5 euros",
+              "es": "5 euros"
+            }
+          ],
+          [
+            {
+              "en": "31 to 90",
+              "es": "31 a 90"
+            },
+            {
+              "en": "20 euros",
+              "es": "20 euros"
+            }
+          ],
+          [
+            {
+              "en": "more than 90",
+              "es": "más de 90"
+            },
+            {
+              "en": "a person looks at the case",
+              "es": "una persona mira el caso"
+            }
+          ]
+        ]
+      }
     },
     {
       "heading": {
@@ -211,6 +269,11 @@
           "en": "The proof for all the days uses the limits. A whole number from 0 is 0, or from 1 to 30, or from 31 to 90, or more than 90. These four groups have no common number and no gap. The conditions of the rows are exactly these four groups.",
           "es": "La demostración para todos los días usa los límites. Un número entero desde 0 es 0, o de 1 a 30, o de 31 a 90, o mayor que 90. Estos cuatro grupos no tienen ningún número común ni ningún hueco. Las condiciones de las filas son exactamente estos cuatro grupos."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -234,8 +297,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/late-fee-simple.ts. The order of the lines is part of the meaning. The amounts are cents.",
-          "es": "Guarda esto como src/late-fee-simple.ts. El orden de las líneas es parte del significado. Los importes son céntimos."
+          "en": "The order of the lines is part of the meaning. The amounts are cents.",
+          "es": "El orden de las líneas es parte del significado. Los importes son céntimos."
         }
       },
       {
@@ -243,8 +306,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/late-fee.ts. `decide` gives a result only for exactly one row. `row?.result` gives `undefined` when there is no row.",
-          "es": "Guarda esto como src/late-fee.ts. `decide` da un resultado solo con exactamente una fila. `row?.result` da `undefined` cuando no hay ninguna fila."
+          "en": "`decide` gives a result only for exactly one row. `row?.result` gives `undefined` when there is no row.",
+          "es": "`decide` da un resultado solo con exactamente una fila. `row?.result` da `undefined` cuando no hay ninguna fila."
         }
       },
       {
@@ -252,8 +315,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/late-fee-checks.ts. Two lines are expected errors. The compiler does not see the two mistakes in `badTable`.",
-          "es": "Guarda esto como src/late-fee-checks.ts. Dos líneas son errores esperados. El compilador no ve los dos errores de `badTable`."
+          "en": "Two lines are expected errors. The compiler does not see the two mistakes in `badTable`.",
+          "es": "Dos líneas son errores esperados. El compilador no ve los dos errores de `badTable`."
         }
       },
       {
@@ -261,8 +324,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/late-fee.test.js. The last test finds the two mistakes.",
-          "es": "Guarda esto como test/late-fee.test.js. La última prueba encuentra los dos errores."
+          "en": "The last test finds the two mistakes.",
+          "es": "La última prueba encuentra los dos errores."
         }
       },
       {

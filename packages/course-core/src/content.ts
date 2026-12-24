@@ -29,7 +29,9 @@
  * all sixteen elements.
  *
  * A section can also have a `figure`: a diagram document (ADR 0008) with a caption and one
- * question. The field is optional, so version 5 files without it stay valid.
+ * question, `statements` (definitions and laws, each with its formula on its own line) and a
+ * `table`. A section about evidence says the `evidence` kind of each paragraph. These fields are
+ * optional, so version 5 files without them stay valid.
  *
  * Pure: no browser, no React, no file system, no clock.
  */
@@ -143,10 +145,22 @@ const figureSchema = z
     caption: localizedTextSchema,
     diagram: diagramDocumentSchema,
     values: z.record(z.string(), nonBlank.max(40)).optional(),
+    /** What the numbers in the figure count, such as cents. */
+    unit: localizedTextSchema.optional(),
+    /** A counterexample: two paths with the same ends that give two different values. */
+    differs: z
+      .object({
+        left: z.array(nonBlank).min(1),
+        right: z.array(nonBlank).min(1),
+        leftValue: nonBlank.max(40),
+        rightValue: nonBlank.max(40),
+      })
+      .strict()
+      .optional(),
     check: figureCheckSchema,
   })
   .strict()
-  .superRefine(({ diagram, values }, ctx) => {
+  .superRefine(({ diagram, values, differs }, ctx) => {
     const fail = (path: string, message: string): void => {
       ctx.addIssue({ code: 'custom', path: [path], message });
     };
@@ -169,15 +183,71 @@ const figureSchema = z
     for (const key of Object.keys(values ?? {})) {
       if (!ids.includes(key)) fail('values', `Object ${key} is not in the diagram.`);
     }
+    if (differs !== undefined) {
+      const arrows = diagram.kind === 'state-machine' ? [] : diagram.arrows;
+      const ends = [differs.left, differs.right].map((path) => {
+        const steps = path.map((id) => arrows.find((arrow) => arrow.id === id));
+        const joined = steps.every((step, index) => step !== undefined && (index === 0 || steps[index - 1]?.to === step.from));
+        return joined ? `${steps[0]?.from} ${steps.at(-1)?.to}` : null;
+      });
+      if (ends[0] === null || ends[0] !== ends[1]) fail('differs', 'The two paths must run and have the same ends.');
+      if (differs.leftValue === differs.rightValue) fail('differs', 'A counterexample needs two different values.');
+      if (diagram.kind !== 'state-machine' && diagram.equations.length > 0) {
+        fail('differs', 'A counterexample states no equation.');
+      }
+    }
   });
+
+/** A definition or a law. It has its own block, so a learner can find it without the prose. */
+const statementSchema = z
+  .object({
+    kind: z.enum(['definition', 'law']),
+    name: localizedTextSchema,
+    /** Mathematics or TypeScript, the same in both languages. A law must have one. */
+    formula: nonBlank.max(200).optional(),
+    meaning: localizedTextSchema,
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.kind === 'law' && value.formula === undefined) {
+      ctx.addIssue({ code: 'custom', path: ['formula'], message: 'A law needs a formula.' });
+    }
+  });
+
+/** A small table. The first column names the row. */
+const tableSchema = z
+  .object({
+    caption: localizedTextSchema,
+    columns: z.array(localizedTextSchema).min(2).max(6),
+    rows: z.array(z.array(localizedTextSchema)).min(2).max(12),
+  })
+  .strict()
+  .superRefine(({ columns, rows }, ctx) => {
+    rows.forEach((row, index) => {
+      if (row.length !== columns.length) {
+        ctx.addIssue({ code: 'custom', path: ['rows', index], message: 'Each row needs one cell for each column.' });
+      }
+    });
+  });
+
+export const EVIDENCE_KINDS = ['compiler', 'tests', 'proof', 'limits'] as const;
 
 const sectionSchema = z
   .object({
     heading: localizedTextSchema,
     paragraphs: z.array(localizedTextSchema).min(1),
+    /** Which check each paragraph is about, in the same order. */
+    evidence: z.array(z.enum(EVIDENCE_KINDS)).optional(),
+    statements: z.array(statementSchema).min(1).max(5).optional(),
+    table: tableSchema.optional(),
     figure: figureSchema.optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.evidence !== undefined && value.evidence.length !== value.paragraphs.length) {
+      ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'Each paragraph needs one evidence kind.' });
+    }
+  });
 
 /** A block of code, a command or literal text, with the language it is written in. */
 const blockFields = {

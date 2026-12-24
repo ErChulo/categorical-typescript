@@ -177,8 +177,8 @@
       },
       "paragraphs": [
         {
-          "en": "A functor (module 23) puts a function of one value into a container. An applicative also does this for a function of two values. It has two operations. `of(a)` puts a value in the container. `map2(f)` changes `f: (a, b) => c` into a function on two containers.",
-          "es": "Un funtor (módulo 23) lleva una función de un valor a un contenedor. Un aplicativo lo hace también con una función de dos valores. Tiene dos operaciones. `of(a)` pone un valor en el contenedor. `map2(f)` convierte `f: (a, b) => c` en una función sobre dos contenedores."
+          "en": "A functor (module 23) puts a function of one value into a container. An applicative also does this for a function of two values. `of(a)` puts a value in the container. `map2(f)` changes `f: (a, b) => c` into a function on two containers.",
+          "es": "Un funtor (módulo 23) lleva una función de un valor a un contenedor. Un aplicativo lo hace también con una función de dos valores. `of(a)` pone un valor en el contenedor. `map2(f)` convierte `f: (a, b) => c` en una función sobre dos contenedores."
         },
         {
           "en": "For `Option`, `map2` gives a value only when the two values are present. The calculation `f` knows nothing about missing values, so you can test it alone.",
@@ -188,7 +188,166 @@
           "en": "Two operations are sufficient for more values. `map3` first makes a pair of two containers and then joins the third. The same is possible for a list: there `map2` gives all the combinations.",
           "es": "Dos operaciones son suficientes para más valores. `map3` crea primero un par de dos contenedores y después une el tercero. Lo mismo es posible con una lista: ahí `map2` da todas las combinaciones."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Applicative",
+            "es": "Aplicativo"
+          },
+          "meaning": {
+            "en": "A functor with two more operations, `of` and `map2`, that obey laws. One law is below.",
+            "es": "Un funtor con dos operaciones más, `of` y `map2`, que cumplen leyes. Una ley está abajo."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Identity",
+            "es": "Identidad"
+          },
+          "formula": "map2(first)(x, of(u)) = x",
+          "meaning": {
+            "en": "Here `first` keeps the first value. A constant that is always present changes nothing.",
+            "es": "Aquí `first` conserva el primer valor. Una constante que siempre está presente no cambia nada."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "A salary of 30 000 euros and 10 years. Put both values in a container and use `map2`, or calculate first and then use `of`: the result is the same.",
+          "es": "Un salario de 30 000 euros y 10 años. Pon los dos valores en un contenedor y usa `map2`, o calcula primero y después usa `of`: el resultado es el mismo."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "applicative-square",
+          "title": "Join containers, or calculate first",
+          "objects": [
+            {
+              "id": "p",
+              "label": "A × B"
+            },
+            {
+              "id": "o",
+              "label": "Option<A> × Option<B>"
+            },
+            {
+              "id": "c",
+              "label": "C"
+            },
+            {
+              "id": "r",
+              "label": "Option<C>"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "w",
+              "label": "of × of",
+              "from": "p",
+              "to": "o"
+            },
+            {
+              "id": "m",
+              "label": "map2(f)",
+              "from": "o",
+              "to": "r"
+            },
+            {
+              "id": "f",
+              "label": "f",
+              "from": "p",
+              "to": "c"
+            },
+            {
+              "id": "k",
+              "label": "of",
+              "from": "c",
+              "to": "r"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "map2(f) ∘ (of × of) = of ∘ f",
+              "left": [
+                "w",
+                "m"
+              ],
+              "right": [
+                "f",
+                "k"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "p",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "o",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "r",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "p": "(3000000, 10)",
+          "o": "some(3000000), some(10)",
+          "c": "600000",
+          "r": "some(600000)"
+        },
+        "unit": {
+          "en": "Salary and pension in cents.",
+          "es": "Salario y pensión en céntimos."
+        },
+        "check": {
+          "question": {
+            "en": "The years are `none`. What does `map2(f)` give?",
+            "es": "Los años son `none`. ¿Qué da `map2(f)`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`some(0)`",
+                "es": "`some(0)`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Zero is an amount. The rule says that there is no result.",
+                "es": "Cero es un importe. La regla dice que no hay resultado."
+              }
+            },
+            {
+              "text": {
+                "en": "`none`",
+                "es": "`none`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Right. `f` needs two values, so `map2` does not call it.",
+                "es": "Correcto. `f` necesita dos valores, así que `map2` no la llama."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -208,6 +367,11 @@
           "en": "A proof of this law has two cases. If `x` is `none`, `map2` gives `none`, which is `x`. If `x` is `some(a)`, both values are present, and the function gives `a`, so the result is `some(a)`. There is no other case, so the law is true for each `x`.",
           "es": "La demostración de esta ley tiene dos casos. Si `x` es `none`, `map2` da `none`, que es `x`. Si `x` es `some(a)`, los dos valores están presentes, y la función da `a`, así que el resultado es `some(a)`. No hay otro caso, así que la ley es verdad para cada `x`."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -231,8 +395,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/both-simple.ts. The check and the calculation are together.",
-          "es": "Guarda esto como src/both-simple.ts. La comprobación y el cálculo están juntos."
+          "en": "The check and the calculation are together.",
+          "es": "La comprobación y el cálculo están juntos."
         }
       },
       {
@@ -240,8 +404,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/both.ts. `map2` receives a function and gives a function on two containers.",
-          "es": "Guarda esto como src/both.ts. `map2` recibe una función y da una función sobre dos contenedores."
+          "en": "`map2` receives a function and gives a function on two containers.",
+          "es": "`map2` recibe una función y da una función sobre dos contenedores."
         }
       },
       {
@@ -249,8 +413,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/both-checks.ts. Two lines are expected errors. `lazy` compiles, and a test must find it.",
-          "es": "Guarda esto como src/both-checks.ts. Dos líneas son errores esperados. `lazy` compila, y una prueba debe encontrarlo."
+          "en": "Two lines are expected errors. `lazy` compiles, and a test must find it.",
+          "es": "Dos líneas son errores esperados. `lazy` compila, y una prueba debe encontrarlo."
         }
       },
       {
@@ -258,8 +422,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/both.test.js. The third test finds the wrong function `lazy`.",
-          "es": "Guarda esto como test/both.test.js. La tercera prueba encuentra la función incorrecta `lazy`."
+          "en": "The third test finds the wrong function `lazy`.",
+          "es": "La tercera prueba encuentra la función incorrecta `lazy`."
         }
       },
       {

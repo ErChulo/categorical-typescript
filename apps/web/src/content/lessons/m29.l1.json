@@ -182,12 +182,38 @@
           "es": "Toma el tipo de una fórmula y pon una variable de tipo `R` en el lugar de cada fórmula interior. El resultado es `Level<R>`: un solo nivel. `mapLevel` cambia las partes y conserva el nivel. Por eso `Level` es un funtor (módulo 23)."
         },
         {
-          "en": "An algebra is a function `Level<R> → R`. It receives one level whose parts are already results, and gives the result of this level. It has no recursion.",
-          "es": "Un álgebra es una función `Level<R> → R`. Recibe un nivel cuyas partes son ya resultados, y da el resultado de ese nivel. No tiene recursión."
+          "en": "An algebra receives one level whose parts are already results, and gives the result of this level. It has no recursion.",
+          "es": "Un álgebra recibe un nivel cuyas partes son ya resultados, y da el resultado de ese nivel. No tiene recursión."
         },
         {
           "en": "A formula contains levels in levels: `interface Formula { level: Level<Formula> }`. This is the fixed point of `Level`. The function `cata` contains the only recursion: first the results of the parts, and then the algebra. The payment and the text are two algebras for the same `cata`.",
           "es": "Una fórmula contiene niveles dentro de niveles: `interface Formula { level: Level<Formula> }`. Es el punto fijo de `Level`. La función `cata` contiene la única recursión: primero los resultados de las partes, y después el álgebra. El pago y el texto son dos álgebras del mismo `cata`."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Algebra",
+            "es": "Álgebra"
+          },
+          "formula": "algebra : Level<R> → R",
+          "meaning": {
+            "en": "The result of one level, when the results of its parts are known.",
+            "es": "El resultado de un nivel, cuando se conocen los resultados de sus partes."
+          }
+        },
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Catamorphism",
+            "es": "Catamorfismo"
+          },
+          "formula": "cata(algebra)(formula) = algebra(mapLevel(formula.level, cata(algebra)))",
+          "meaning": {
+            "en": "First the results of the parts, and then the algebra.",
+            "es": "Primero los resultados de las partes, y después el álgebra."
+          }
         }
       ],
       "figure": {
@@ -339,6 +365,11 @@
           "en": "The proof that `cata(pay)` is equal to `simplePay` is an induction on the formula. For an amount or the salary, the two functions read the same value. For a sum or a percentage, assume that the two agree on the parts. Then they do the same operation on equal numbers.",
           "es": "La demostración de que `cata(pay)` es igual a `simplePay` es una inducción sobre la fórmula. En un importe o en el salario, las dos funciones leen el mismo valor. En una suma o un porcentaje, supón que las dos coinciden en las partes. Entonces hacen la misma operación con números iguales."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -362,8 +393,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/formula-simple.ts. The function calls itself for each inner formula.",
-          "es": "Guarda esto como src/formula-simple.ts. La función se llama a sí misma en cada fórmula interior."
+          "en": "The function calls itself for each inner formula.",
+          "es": "La función se llama a sí misma en cada fórmula interior."
         }
       },
       {
@@ -371,8 +402,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/formula.ts. Only `cata` is recursive. The last lines make formulas.",
-          "es": "Guarda esto como src/formula.ts. Solo `cata` es recursiva. Las últimas líneas crean fórmulas."
+          "en": "Only `cata` is recursive. The last lines make formulas.",
+          "es": "Solo `cata` es recursiva. Las últimas líneas crean fórmulas."
         }
       },
       {
@@ -380,8 +411,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/formula-checks.ts. The two marked lines are expected errors.",
-          "es": "Guarda esto como src/formula-checks.ts. Las dos líneas marcadas son errores esperados."
+          "en": "The two marked lines are expected errors.",
+          "es": "Las dos líneas marcadas son errores esperados."
         }
       },
       {
@@ -389,8 +420,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/formula.test.js. The same formula gives a number and a text.",
-          "es": "Guarda esto como test/formula.test.js. La misma fórmula da un número y un texto."
+          "en": "The same formula gives a number and a text.",
+          "es": "La misma fórmula da un número y un texto."
         }
       },
       {

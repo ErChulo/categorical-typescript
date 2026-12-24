@@ -184,8 +184,8 @@
       },
       "paragraphs": [
         {
-          "en": "A monoid is a set with an associative operation `•` and an identity element `e`. The identity laws are `e • x = x` and `x • e = x`. For addition of integers, `e` is 0. For \"and\" on truth values, `e` is `true`. The identity is the correct answer for an empty list, because it changes nothing.",
-          "es": "Un monoide es un conjunto con una operación asociativa `•` y un elemento identidad `e`. Las leyes de identidad son `e • x = x` y `x • e = x`. Para la suma de enteros, `e` es 0. Para «y» sobre valores de verdad, `e` es `true`. La identidad es la respuesta correcta para una lista vacía, porque no cambia nada."
+          "en": "The set of the numbers with addition has a value that changes nothing: 0. Call it the identity, `e`. For \"and\" on truth values, `e` is `true`. The identity is the correct answer for an empty list, because it changes nothing.",
+          "es": "Los números con la suma tienen un valor que no cambia nada: 0. Llámalo identidad, `e`. Para «y» sobre valores de verdad, `e` es `true`. La identidad es la respuesta correcta para una lista vacía, porque no cambia nada."
         },
         {
           "en": "The type `Monoid<T>` has two fields, `empty` and `combine`. The function `fold` starts with `empty` and combines each element. One tested loop now serves sums, subtotals and conditions.",
@@ -194,6 +194,43 @@
         {
           "en": "The mathematics does not decide the business rule. \"All documents of an empty list are complete\" is true in logic. The rule says that this member is not ready. So `isReady` needs a second predicate: the list is not empty. The monoid makes the empty case visible, and the rule decides it.",
           "es": "Las matemáticas no deciden la regla de negocio. «Todos los documentos de una lista vacía están completos» es verdadero en lógica. La regla dice que este miembro no está listo. Por eso `isReady` necesita un segundo predicado: la lista no está vacía. El monoide hace visible el caso vacío, y la regla lo decide."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Monoid",
+            "es": "Monoide"
+          },
+          "meaning": {
+            "en": "A set with an associative operation `•` and an identity `e`.",
+            "es": "Un conjunto con una operación asociativa `•` y una identidad `e`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Left identity",
+            "es": "Identidad izquierda"
+          },
+          "formula": "e • x = x",
+          "meaning": {
+            "en": "Start with the identity, and `x` does not change.",
+            "es": "Empieza con la identidad, y `x` no cambia."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Right identity",
+            "es": "Identidad derecha"
+          },
+          "formula": "x • e = x",
+          "meaning": {
+            "en": "End with the identity, and `x` does not change.",
+            "es": "Termina con la identidad, y `x` no cambia."
+          }
         }
       ]
     },
@@ -215,6 +252,11 @@
           "en": "The right identity law, associativity and induction show that a long list can be cut at any place. `fold(first part) • fold(second part) = fold(complete list)`. With an empty second part, this is the law `x • e = x`. Each new element at the end of the second part follows from associativity.",
           "es": "La ley de identidad derecha, la asociatividad y la inducción muestran que una lista larga se puede cortar en cualquier lugar. `fold(primera parte) • fold(segunda parte) = fold(lista completa)`. Con una segunda parte vacía, es la ley `x • e = x`. Cada elemento nuevo al final de la segunda parte se sigue de la asociatividad."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -238,8 +280,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/fold-simple.ts. Both functions have a problem with an empty list.",
-          "es": "Guarda esto como src/fold-simple.ts. Las dos funciones tienen un problema con una lista vacía."
+          "en": "Both functions have a problem with an empty list.",
+          "es": "Las dos funciones tienen un problema con una lista vacía."
         }
       },
       {
@@ -247,8 +289,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/monoid.ts. isReady has the decision of the rule about the empty list.",
-          "es": "Guarda esto como src/monoid.ts. isReady tiene la decisión de la regla sobre la lista vacía."
+          "en": "isReady has the decision of the rule about the empty list.",
+          "es": "isReady tiene la decisión de la regla sobre la lista vacía."
         }
       },
       {
@@ -256,8 +298,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/monoid-checks.ts. The compiler rejects the wrong type and accepts the wrong law.",
-          "es": "Guarda esto como src/monoid-checks.ts. El compilador rechaza el tipo equivocado y acepta la ley equivocada."
+          "en": "The compiler rejects the wrong type and accepts the wrong law.",
+          "es": "El compilador rechaza el tipo equivocado y acepta la ley equivocada."
         }
       },
       {
@@ -265,8 +307,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/monoid.test.js. The fourth test shows that a test can find a wrong law.",
-          "es": "Guarda esto como test/monoid.test.js. La cuarta prueba muestra que una prueba puede encontrar una ley equivocada."
+          "en": "The fourth test shows that a test can find a wrong law.",
+          "es": "La cuarta prueba muestra que una prueba puede encontrar una ley equivocada."
         }
       },
       {

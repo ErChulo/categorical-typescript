@@ -184,8 +184,22 @@
           "es": "Las dos maneras empiezan en la lista de pagos antiguos y terminan en la opción nueva. Ponlas en una figura y forman un cuadrado. El cuadrado conmuta cuando los dos caminos dan el mismo resultado."
         },
         {
-          "en": "The naturality condition is `mapOption(f) ∘ first = first ∘ mapArray(f)`, for each function `f`. A family of functions that obeys it is a natural transformation.",
-          "es": "La condición de naturalidad es `mapOption(f) ∘ first = first ∘ mapArray(f)`, para cada función `f`. Una familia de funciones que la cumple es una transformación natural."
+          "en": "The law below says this for each function `f`. A family of functions that obeys it is a natural transformation.",
+          "es": "La ley de abajo lo dice para cada función `f`. Una familia de funciones que la cumple es una transformación natural."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "law",
+          "name": {
+            "en": "Naturality",
+            "es": "Naturalidad"
+          },
+          "formula": "mapOption(f) ∘ first = first ∘ mapArray(f)",
+          "meaning": {
+            "en": "Select and then change, or change and then select: the result is the same.",
+            "es": "Elige y después cambia, o cambia y después elige: el resultado es el mismo."
+          }
         }
       ],
       "figure": {
@@ -219,7 +233,7 @@
           "arrows": [
             {
               "id": "t",
-              "label": "map(raise)",
+              "label": "mapArray(raise)",
               "from": "a",
               "to": "b"
             },
@@ -237,7 +251,7 @@
             },
             {
               "id": "u",
-              "label": "map(raise)",
+              "label": "mapOption(raise)",
               "from": "oa",
               "to": "ob"
             }
@@ -316,6 +330,10 @@
               }
             }
           ]
+        },
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
         }
       }
     },
@@ -332,8 +350,8 @@
       ],
       "figure": {
         "caption": {
-          "en": "This is the counterexample: `greatest` with `remaining`. The top path ends at 800 and the lower path ends at 100. So the figure states no equation.",
-          "es": "Este es el contraejemplo: `greatest` con `remaining`. El camino de arriba termina en 800 y el de abajo termina en 100. Por eso la figura no declara ninguna ecuación."
+          "en": "This is the counterexample: `greatest` with `remaining`. Path 1 ends at 800 and path 2 ends at 100, so the square does not commute.",
+          "es": "Este es el contraejemplo: `greatest` con `remaining`. El camino 1 termina en 800 y el camino 2 termina en 100, así que el cuadrado no conmuta."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -361,7 +379,7 @@
           "arrows": [
             {
               "id": "t",
-              "label": "map(remaining)",
+              "label": "mapArray(remaining)",
               "from": "a",
               "to": "b"
             },
@@ -379,7 +397,7 @@
             },
             {
               "id": "u",
-              "label": "map(remaining)",
+              "label": "mapOption(remaining)",
               "from": "oa",
               "to": "ob"
             }
@@ -414,7 +432,7 @@
           "a": "[200, 900]",
           "b": "[800, 100]",
           "oa": "some(900)",
-          "ob": "800 ≠ 100"
+          "ob": "?"
         },
         "check": {
           "question": {
@@ -445,6 +463,22 @@
               }
             }
           ]
+        },
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
+        },
+        "differs": {
+          "left": [
+            "t",
+            "r"
+          ],
+          "right": [
+            "l",
+            "u"
+          ],
+          "leftValue": "some(800)",
+          "rightValue": "some(100)"
         }
       }
     },
@@ -470,6 +504,12 @@
           "en": "In a pure language, a function that works in the same way for each type obeys this condition without a separate proof. TypeScript does not give that guarantee. A generic function can use `typeof` or compare a value with 0. `firstNotZero` in the example has the type of `first`, and it breaks the square.",
           "es": "En un lenguaje puro, una función que trabaja igual para cada tipo cumple esta condición sin una demostración separada. TypeScript no da esa garantía. Una función genérica puede usar `typeof` o comparar un valor con 0. `firstNotZero` en el ejemplo tiene el tipo de `first` y rompe el cuadrado."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof",
+        "limits"
       ]
     }
   ],
@@ -493,8 +533,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/option.ts. It has the two functors and their maps.",
-          "es": "Guarda esto como src/option.ts. Tiene los dos funtores y sus map."
+          "en": "It has the two functors and their maps.",
+          "es": "Tiene los dos funtores y sus map."
         }
       },
       {
@@ -502,8 +542,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/letter-simple.ts. It raises each payment and uses one.",
-          "es": "Guarda esto como src/letter-simple.ts. Sube cada pago y usa uno."
+          "en": "It raises each payment and uses one.",
+          "es": "Sube cada pago y usa uno."
         }
       },
       {
@@ -511,8 +551,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/letter.ts. square gives the results of both paths, so a test can compare them.",
-          "es": "Guarda esto como src/letter.ts. square da los resultados de los dos caminos, para que una prueba pueda compararlos."
+          "en": "square gives the results of both paths, so a test can compare them.",
+          "es": "square da los resultados de los dos caminos, para que una prueba pueda compararlos."
         }
       },
       {
@@ -520,8 +560,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/letter-checks.ts. The last line is an expected error.",
-          "es": "Guarda esto como src/letter-checks.ts. La última línea es un error esperado."
+          "en": "The last line is an expected error.",
+          "es": "La última línea es un error esperado."
         }
       },
       {
@@ -529,8 +569,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/letter.test.js. The last two tests are counterexamples.",
-          "es": "Guarda esto como test/letter.test.js. Las dos últimas pruebas son contraejemplos."
+          "en": "The last two tests are counterexamples.",
+          "es": "Las dos últimas pruebas son contraejemplos."
         }
       },
       {

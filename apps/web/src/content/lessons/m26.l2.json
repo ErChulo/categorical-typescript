@@ -183,14 +183,169 @@
           "es": "Da a cada comprobación la forma `A → Result<E, B>`. Es una función normal en TypeScript. En la categoría de Kleisli de `Result`, es una flecha de `A` a `B`. El posible error forma parte de la flecha."
         },
         {
-          "en": "`andThen(f, g)` composes two such arrows: it runs `f`, and it gives the value to `g` if there is one. Its definition is `(a) => flatMap(f(a), g)`. The identity arrow is `ok`: it accepts each value and changes nothing.",
-          "es": "`andThen(f, g)` compone dos flechas de este tipo: ejecuta `f` y da el valor a `g` si existe. Su definición es `(a) => flatMap(f(a), g)`. La flecha identidad es `ok`: acepta cada valor y no cambia nada."
+          "en": "`andThen(f, g)` composes two such arrows: it runs `f`, and it gives the value to `g` if there is one. The identity arrow is `ok`: it accepts each value and changes nothing.",
+          "es": "`andThen(f, g)` compone dos flechas de este tipo: ejecuta `f` y da el valor a `g` si existe. La flecha identidad es `ok`: acepta cada valor y no cambia nada."
         },
         {
-          "en": "A category needs associative composition and identities. So the grouping of the checks is free, and `ok` is the rule without a condition. Now plan A is `andThen(andThen(parseCents, atLeast(1000)), atMost(500000))`, and plan B is `andThen(planA, multipleOf(100))`. The code of plan B says what the rule says: plan A and one more check.",
-          "es": "Una categoría necesita una composición asociativa e identidades. Por eso la agrupación de las comprobaciones es libre, y `ok` es la regla sin condición. Ahora el plan A es `andThen(andThen(parseCents, atLeast(1000)), atMost(500000))`, y el plan B es `andThen(planA, multipleOf(100))`. El código del plan B dice lo mismo que la regla: el plan A y una comprobación más."
+          "en": "The laws below make this a category. So the grouping of the checks is free, and `ok` is the rule without a condition. Now plan A is `andThen(andThen(parseCents, atLeast(1000)), atMost(500000))`, and plan B is `andThen(planA, multipleOf(100))`. The code of plan B says what the rule says: plan A and one more check.",
+          "es": "Las leyes de abajo hacen de esto una categoría. Por eso la agrupación de las comprobaciones es libre, y `ok` es la regla sin condición. Ahora el plan A es `andThen(andThen(parseCents, atLeast(1000)), atMost(500000))`, y el plan B es `andThen(planA, multipleOf(100))`. El código del plan B dice lo mismo que la regla: el plan A y una comprobación más."
         }
-      ]
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Kleisli composition",
+            "es": "Composición de Kleisli"
+          },
+          "formula": "andThen(f, g) = (a) => flatMap(f(a), g)",
+          "meaning": {
+            "en": "Run `f`. If it gives a value, give this value to `g`.",
+            "es": "Ejecuta `f`. Si da un valor, da ese valor a `g`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Identity",
+            "es": "Identidad"
+          },
+          "formula": "andThen(ok, f) = f = andThen(f, ok)",
+          "meaning": {
+            "en": "The rule without a condition changes nothing.",
+            "es": "La regla sin condición no cambia nada."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Associativity",
+            "es": "Asociatividad"
+          },
+          "formula": "andThen(andThen(f, g), h) = andThen(f, andThen(g, h))",
+          "meaning": {
+            "en": "The grouping of the checks is free. Their order is not.",
+            "es": "La agrupación de las comprobaciones es libre. Su orden no lo es."
+          }
+        }
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each arrow can also stop with an error. The dashed arrow is one rule made from two: it reads the text and tests the limit.",
+          "es": "Cada flecha puede además parar con un error. La flecha discontinua es una regla hecha con dos: lee el texto y comprueba el límite."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "commutative-diagram",
+          "id": "kleisli-triangle",
+          "title": "Two checks as one arrow",
+          "objects": [
+            {
+              "id": "s",
+              "label": "string"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            },
+            {
+              "id": "m",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "p",
+              "label": "parseCents",
+              "from": "s",
+              "to": "n"
+            },
+            {
+              "id": "l",
+              "label": "atLeast(1000)",
+              "from": "n",
+              "to": "m"
+            },
+            {
+              "id": "c",
+              "label": "andThen(parseCents, atLeast(1000))",
+              "from": "s",
+              "to": "m"
+            }
+          ],
+          "equations": [
+            {
+              "id": "e1",
+              "statement": "(a) => flatMap(parseCents(a), atLeast(1000)) = andThen(parseCents, atLeast(1000))",
+              "left": [
+                "p",
+                "l"
+              ],
+              "right": [
+                "c"
+              ]
+            }
+          ],
+          "layout": {
+            "nodes": [
+              {
+                "id": "s",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "m",
+                "x": 2,
+                "y": 0
+              }
+            ]
+          }
+        },
+        "values": {
+          "s": "\"2500\"",
+          "n": "2500",
+          "m": "2500"
+        },
+        "unit": {
+          "en": "Amounts in cents.",
+          "es": "Importes en céntimos."
+        },
+        "check": {
+          "question": {
+            "en": "The text is \"abc\". Which check gives the error?",
+            "es": "El texto es \"abc\". ¿Qué comprobación da el error?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`parseCents`",
+                "es": "`parseCents`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Right. After an error there is no number, so `atLeast(1000)` does not run.",
+                "es": "Correcto. Después de un error no hay número, así que `atLeast(1000)` no se ejecuta."
+              }
+            },
+            {
+              "text": {
+                "en": "`atLeast(1000)`",
+                "es": "`atLeast(1000)`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This check needs a number. The text gives none.",
+                "es": "Esta comprobación necesita un número. El texto no da ninguno."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -210,6 +365,11 @@
           "en": "The proof uses the monad laws of lesson 26.1. `andThen(ok, f)` takes `a` to `flatMap(ok(a), f)`, and this is `f(a)` by left identity. `andThen(f, ok)` takes `a` to `flatMap(f(a), ok)`, and this is `f(a)` by right identity. Associativity follows in the same way. The laws hold for each rule of this shape, so a new plan needs tests for its checks and its order, and not for `andThen`.",
           "es": "La demostración usa las leyes de la mónada de la lección 26.1. `andThen(ok, f)` lleva `a` a `flatMap(ok(a), f)`, que es `f(a)` por la identidad izquierda. `andThen(f, ok)` lleva `a` a `flatMap(f(a), ok)`, que es `f(a)` por la identidad derecha. La asociatividad se sigue de la misma forma. Las leyes valen para cada regla de esta forma, así que un plan nuevo necesita pruebas para sus comprobaciones y su orden, y no para `andThen`."
         }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof"
       ]
     }
   ],
@@ -233,8 +393,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/result.ts. The new functions are ok, error and flatMap.",
-          "es": "Guarda esto como src/result.ts. Las funciones nuevas son ok, error y flatMap."
+          "en": "The new functions are ok, error and flatMap.",
+          "es": "Las funciones nuevas son ok, error y flatMap."
         }
       },
       {
@@ -242,8 +402,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/transfer-simple.ts. Plan A needs a copy without the last check.",
-          "es": "Guarda esto como src/transfer-simple.ts. El plan A necesita una copia sin la última comprobación."
+          "en": "Plan A needs a copy without the last check.",
+          "es": "El plan A necesita una copia sin la última comprobación."
         }
       },
       {
@@ -251,8 +411,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/transfer.ts. planA and planB are rules made from the same parts.",
-          "es": "Guarda esto como src/transfer.ts. planA y planB son reglas hechas con las mismas partes."
+          "en": "planA and planB are rules made from the same parts.",
+          "es": "planA y planB son reglas hechas con las mismas partes."
         }
       },
       {
@@ -260,8 +420,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as src/transfer-checks.ts. The last line is an expected error.",
-          "es": "Guarda esto como src/transfer-checks.ts. La última línea es un error esperado."
+          "en": "The last line is an expected error.",
+          "es": "La última línea es un error esperado."
         }
       },
       {
@@ -269,8 +429,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as test/transfer.test.js. The last test shows that the grouping is free and the order is not.",
-          "es": "Guarda esto como test/transfer.test.js. La última prueba muestra que la agrupación es libre y el orden no."
+          "en": "The last test shows that the grouping is free and the order is not.",
+          "es": "La última prueba muestra que la agrupación es libre y el orden no."
         }
       },
       {

@@ -12,23 +12,23 @@
   "instructionalContract": {
     "IC01": {
       "status": "present",
-      "evidence": "sections.0 presents the pension record need and the cost of two separate numbers"
+      "evidence": "sections.0 states a fictional pension rule in prose"
     },
     "IC02": {
       "status": "present",
-      "evidence": "prerequisites.modules: M09; prerequisites.lessons: M09.L2"
+      "evidence": "prerequisites"
     },
     "IC03": {
       "status": "present",
-      "evidence": "sections.0 to sections.3"
+      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
     },
     "IC04": {
       "status": "present",
-      "evidence": "sections.1 defines the binary product, its projections and its universal property; sections.2 gives the record and tuple representation"
+      "evidence": "sections.2 gives the definition"
     },
     "IC05": {
       "status": "present",
-      "evidence": "sections.1 and sections.2 explain ×, π1, π2, pair, projection, tuple and structural typing"
+      "evidence": "sections.2 explains each symbol and new term"
     },
     "IC06": {
       "status": "present",
@@ -40,19 +40,19 @@
     },
     "IC08": {
       "status": "present",
-      "evidence": "sections.2 explains object types, tuple types, index access and destructuring; sections.1 explains the projection equations"
+      "evidence": "sections and example.steps explain the syntax"
     },
     "IC09": {
       "status": "present",
-      "evidence": "example.steps and sections.3"
+      "evidence": "example.steps"
     },
     "IC10": {
       "status": "present",
-      "evidence": "sections.2 and sections.3 state the extra-field limit and why number[] is not a fixed binary product; practice M10.L1.P2"
+      "evidence": "the files show an expected compiler error or a failing counterexample"
     },
     "IC11": {
       "status": "present",
-      "evidence": "sections.3 states structural typing, extra fields, finite tests and the empty scope of a type check"
+      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
     },
     "IC12": {
       "status": "present",
@@ -60,15 +60,15 @@
     },
     "IC13": {
       "status": "present",
-      "evidence": "practice M10.L1.P1 to M10.L1.P3"
+      "evidence": "practice"
     },
     "IC14": {
       "status": "present",
-      "evidence": "example.steps records tsc and five passing tests"
+      "evidence": "example.steps gives the compile and test commands and the number of tests"
     },
     "IC15": {
       "status": "present",
-      "evidence": "sections.3 connects M09.L2 to M10.L2 and M11"
+      "evidence": "sections.0 or sections.3 connects the other lessons"
     },
     "IC16": {
       "status": "present",
@@ -139,17 +139,33 @@
   "sections": [
     {
       "heading": {
-        "en": "Two values that belong together",
-        "es": "Dos valores que van juntos"
+        "en": "Two numbers that travel together",
+        "es": "Dos números que viajan juntos"
       },
       "paragraphs": [
         {
-          "en": "A pension record carries age and contribution years. Two separate number parameters are easy to call in the wrong order, and a function that returns two numbers gives no names to its results. A record gives each value a name and carries both in one value. Lesson 9.2 already used a Member record for predicates. This lesson explains why that record is a product and how its parts are recovered.",
-          "es": "Un registro de pensión lleva la edad y los años de cotización. Dos parámetros numéricos separados son fáciles de pasar en el orden equivocado, y una función que devuelve dos números no da nombres a sus resultados. Un registro da un nombre a cada valor y lleva los dos en un solo valor. La lección 9.2 ya usó un registro Member para predicados. Esta lección explica por qué ese registro es un producto y cómo se recuperan sus partes."
+          "en": "The rule (fictional): \"The office reads the age and the contribution years of a member. Each step of the program gets the two values.\"",
+          "es": "La regla (ficticia): «La oficina lee la edad y los años de cotización de un miembro. Cada paso del programa recibe los dos valores.»"
         },
         {
-          "en": "The product is a construction, not a storage detail. The important facts are the two ways out of the product and the one way into it. Those facts stay true when the fields are named, when they are positions in a tuple, or when another language represents the same combination.",
-          "es": "El producto es una construcción, no un detalle de almacenamiento. Lo importante son las dos formas de salir del producto y la única forma de entrar en él. Esos hechos siguen siendo verdaderos cuando los campos tienen nombres, cuando son posiciones de una tupla o cuando otro lenguaje representa la misma combinación."
+          "en": "The retirement rule of lesson 9.1 needs the two numbers: 65 or more for the age, and 30 or more for the years. The program must carry them as one thing.",
+          "es": "La regla de jubilación de la lección 9.1 necesita los dos números: 65 o más para la edad, y 30 o más para los años. El programa debe llevarlos como una sola cosa."
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Pass two separate numbers",
+        "es": "Pasar dos números separados"
+      },
+      "paragraphs": [
+        {
+          "en": "The simple function has two parameters: `canRetire(age, years)`. The two have the type `number`.",
+          "es": "La función simple tiene dos parámetros: `canRetire(age, years)`. Los dos tienen el tipo `number`."
+        },
+        {
+          "en": "The call `canRetire(35, 66)` compiles, although the values are in the wrong order. The result is `false` for a member who can retire. A function also returns only one value, so it cannot give the two numbers back.",
+          "es": "La llamada `canRetire(35, 66)` compila, aunque los valores están en el orden incorrecto. El resultado es `false` para un miembro que puede jubilarse. Además, una función devuelve un solo valor, así que no puede devolver los dos números."
         }
       ]
     },
@@ -160,22 +176,60 @@
       },
       "paragraphs": [
         {
-          "en": "Mathematics writes the product of two types or sets as A × B. A product comes with two projections: π1: A × B → A and π2: A × B → B. For every a: A and b: B, the pair (a, b) is a value of A × B. The projections recover the parts: π1(a, b) = a and π2(a, b) = b.",
-          "es": "Las matemáticas escriben el producto de dos tipos o conjuntos como A × B. Un producto viene con dos proyecciones: π1: A × B → A y π2: A × B → B. Para cada a: A y b: B, el par (a, b) es un valor de A × B. Las proyecciones recuperan las partes: π1(a, b) = a y π2(a, b) = b."
+          "en": "A product keeps one value of `A` and one value of `B` in one value. It has one way in and two ways out. In the drawing, `h` is the way in, and `π1` and `π2` are the ways out.",
+          "es": "Un producto guarda un valor de `A` y un valor de `B` en un solo valor. Tiene un camino de entrada y dos de salida. En el dibujo, `h` es el camino de entrada, y `π1` y `π2` son los de salida."
         },
         {
-          "en": "The product also has a universal property. For any type C and functions q: C → A and r: C → B, there is exactly one function h: C → A × B with π1 ∘ h = q and π2 ∘ h = r. The function h sends c to the pair (q(c), r(c)). The symbol ∘ means composition: the output of h is the input of each projection.",
-          "es": "El producto también tiene una propiedad universal. Para cualquier tipo C y funciones q: C → A y r: C → B, hay exactamente una función h: C → A × B con π1 ∘ h = q y π2 ∘ h = r. La función h envía c al par (q(c), r(c)). El símbolo ∘ significa composición: la salida de h es la entrada de cada proyección."
+          "en": "A record is a product with names: `member.age` and `member.contributionYears` are its projections. A tuple `[number, number]` is a product with positions: `pair[0]` and `pair[1]`. Names prevent the wrong order.",
+          "es": "Un registro es un producto con nombres: `member.age` y `member.contributionYears` son sus proyecciones. Una tupla `[number, number]` es un producto con posiciones: `pair[0]` y `pair[1]`. Los nombres impiden el orden incorrecto."
         },
         {
-          "en": "Any two products of A and B are isomorphic, and the isomorphism that preserves both projections is unique. For finite types, the number of values is |A × B| = |A| × |B|. The notation |T| means the number of values of type T. A product is therefore a combination, not a choice: every part is present.",
-          "es": "Dos productos cualesquiera de A y B son isomorfos, y el isomorfismo que conserva las dos proyecciones es único. Para tipos finitos, el número de valores es |A × B| = |A| × |B|. La notación |T| significa el número de valores del tipo T. Un producto es por tanto una combinación, no una elección: cada parte está presente."
+          "en": "An array `number[]` can have any length, so it is not a product of two types.",
+          "es": "Un arreglo `number[]` puede tener cualquier longitud, así que no es un producto de dos tipos."
+        }
+      ],
+      "statements": [
+        {
+          "kind": "definition",
+          "name": {
+            "en": "Product",
+            "es": "Producto"
+          },
+          "formula": "A × B",
+          "meaning": {
+            "en": "The type of the pairs `(a, b)`, with `π1(a, b) = a` and `π2(a, b) = b`.",
+            "es": "El tipo de los pares `(a, b)`, con `π1(a, b) = a` y `π2(a, b) = b`."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Universal property",
+            "es": "Propiedad universal"
+          },
+          "formula": "π1 ∘ h = q,  π2 ∘ h = r",
+          "meaning": {
+            "en": "For each `q : C → A` and each `r : C → B`, exactly one `h : C → A × B` obeys the two equations.",
+            "es": "Para cada `q : C → A` y cada `r : C → B`, exactamente un `h : C → A × B` cumple las dos ecuaciones."
+          }
+        },
+        {
+          "kind": "law",
+          "name": {
+            "en": "Number of values",
+            "es": "Número de valores"
+          },
+          "formula": "|A × B| = |A| × |B|",
+          "meaning": {
+            "en": "For finite types, multiply the two numbers. Each value of `A` can go with each value of `B`.",
+            "es": "Con tipos finitos, multiplica los dos números. Cada valor de `A` puede ir con cada valor de `B`."
+          }
         }
       ],
       "figure": {
         "caption": {
-          "en": "Example: `C` is an application form, `q` reads the age and `r` reads the years. `h` makes the pair. Then each projection gives back what `q` or `r` gave.",
-          "es": "Ejemplo: `C` es un formulario de solicitud, `q` lee la edad y `r` lee los años. `h` forma el par. Después, cada proyección devuelve lo que dio `q` o `r`."
+          "en": "Example: `C` is an application form, `q` reads the age and `r` reads the years. There is exactly one `h`: it makes the pair. Then each projection gives back what `q` or `r` gave.",
+          "es": "Ejemplo: `C` es un formulario de solicitud, `q` lee la edad y `r` lee los años. Existe exactamente un `h`: forma el par. Después cada proyección devuelve lo que dio `q` o `r`."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -331,49 +385,39 @@
     },
     {
       "heading": {
-        "en": "Records and tuples in TypeScript",
-        "es": "Registros y tuplas en TypeScript"
+        "en": "What each check shows",
+        "es": "Qué muestra cada comprobación"
       },
       "paragraphs": [
         {
-          "en": "An object type gives each property a type. type Member = { age: number; contributionYears: number } is a product of two number types. member.age and member.contributionYears are its projections. The object literal { age: 66, contributionYears: 35 } is a pair. The property names make the two projections easy to read.",
-          "es": "Un tipo de objeto da un tipo a cada propiedad. type Member = { age: number; contributionYears: number } es un producto de dos tipos number. member.age y member.contributionYears son sus proyecciones. El literal de objeto { age: 66, contributionYears: 35 } es un par. Los nombres de las propiedades hacen que las dos proyecciones sean fáciles de leer."
+          "en": "The compiler rejects `pair[2]`, because a pair has two positions. It also rejects a new record that has an extra field.",
+          "es": "El compilador rechaza `pair[2]`, porque un par tiene dos posiciones. También rechaza un registro nuevo que tiene un campo de más."
         },
         {
-          "en": "A tuple type writes positions instead of names. type Pair = [number, number] is a product of two number types. pair[0] and pair[1] are its projections. const [age, years] = pair uses the same positions. The compiler rejects pair[2] because the tuple knows its length and the type at each position.",
-          "es": "Un tipo tupla escribe posiciones en lugar de nombres. type Pair = [number, number] es un producto de dos tipos number. pair[0] y pair[1] son sus proyecciones. const [age, years] = pair usa las mismas posiciones. El compilador rechaza pair[2] porque la tupla conoce su longitud y el tipo de cada posición."
+          "en": "The tests make a record and a tuple and read the two parts. One test shows the call with the two numbers in the wrong order.",
+          "es": "Las pruebas forman un registro y una tupla y leen las dos partes. Una prueba muestra la llamada con los dos números en el orden incorrecto."
         },
         {
-          "en": "A number[] is an array of any length. Its length is a runtime fact, not part of the element type, so number[] is not a fixed binary product. The tuple [number, number] is a fixed product; [number, number, number] is a different product. A variable with an extra field can still be assigned to Member when the required fields match, because the extra field is not part of the structural check. A fresh object literal with an extra field is rejected when it is passed directly, because of the excess-property check.",
-          "es": "Un number[] es un arreglo de cualquier longitud. Su longitud es un hecho de ejecución, no parte del tipo de los elementos, así que number[] no es un producto binario fijo. La tupla [number, number] es un producto fijo; [number, number, number] es otro producto. Una variable con un campo extra aún se puede asignar a Member cuando coinciden los campos requeridos, porque el campo extra no forma parte de la comprobación estructural. Un literal de objeto nuevo con un campo extra se rechaza al pasarlo directamente por la comprobación de propiedades en exceso."
+          "en": "Why exactly one `h`? The two equations fix the first part of `h(c)` as `q(c)` and the second part as `r(c)`. A pair has no other part, so no choice is left.",
+          "es": "¿Por qué exactamente un `h`? Las dos ecuaciones fijan la primera parte de `h(c)` como `q(c)` y la segunda como `r(c)`. Un par no tiene otra parte, así que no queda ninguna elección."
+        },
+        {
+          "en": "A variable with an extra `name` field is also a `Member` for the compiler. If you build the member again from its two projections, the name is lost. The law is about the two parts, not about the full object.",
+          "es": "Una variable con un campo `name` de más también es un `Member` para el compilador. Si formas de nuevo el miembro con sus dos proyecciones, el nombre se pierde. La ley trata de las dos partes, no del objeto completo."
         }
-      ]
-    },
-    {
-      "heading": {
-        "en": "The pension record and its laws",
-        "es": "El registro de pensión y sus leyes"
-      },
-      "paragraphs": [
-        {
-          "en": "The pension rule from 9.1 takes age and contribution years. makeMember(age, years) builds the record. ageOf and yearsOf project it. canRetireMember calls canRetire from 9.1, so the fictional rule still has one owner. The product law is ageOf(makeMember(a, b)) === a and yearsOf(makeMember(a, b)) === b.",
-          "es": "La regla de pensión de 9.1 recibe la edad y los años de cotización. makeMember(age, years) construye el registro. ageOf y yearsOf lo proyectan. canRetireMember llama a canRetire de 9.1, así que la regla ficticia sigue teniendo un solo dueño. La ley del producto es ageOf(makeMember(a, b)) === a y yearsOf(makeMember(a, b)) === b."
-        },
-        {
-          "en": "The function makeMember(ageOf(m), yearsOf(m)) rebuilds the two observed fields, but it does not keep an extra name field. The product law is about the two projections, not about object identity. TypeScript structural typing checks the required shape; it does not enforce one unique object for each pair of values.",
-          "es": "La función makeMember(ageOf(m), yearsOf(m)) reconstruye los dos campos observados, pero no conserva un campo adicional llamado name. La ley del producto trata de las dos proyecciones, no de la identidad del objeto. El tipado estructural de TypeScript comprueba la forma requerida; no impone un objeto único para cada par de valores."
-        },
-        {
-          "en": "A finite test set checks these inputs; it does not prove the pension rule. Lesson 9.2 supplied predicates, quantifiers and guards. This lesson supplies products. Lesson 10.2 adds optional and readonly records, and module 11 adds sums: a value can be one of several alternatives instead of a combination of fields.",
-          "es": "Un conjunto finito de pruebas comprueba estas entradas; no demuestra la regla de pensión. La lección 9.2 aportó predicados, cuantificadores y guardas. Esta lección aporta productos. La lección 10.2 añade registros opcionales y de solo lectura, y la 11 añade sumas: un valor puede ser una de varias alternativas en lugar de una combinación de campos."
-        }
+      ],
+      "evidence": [
+        "compiler",
+        "tests",
+        "proof",
+        "limits"
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Open pension-lab from lesson 9.2. Add src/products.ts and test/products.test.js. Compile, then run five tests. The rule and the records are fictional.",
-      "es": "Abre pension-lab de la lección 9.2. Agrega src/products.ts y test/products.test.js. Compila y ejecuta cinco pruebas. La regla y los registros son ficticios."
+      "en": "Continue in pension-lab. Compare two loose numbers with a record and a tuple.",
+      "es": "Continúa en pension-lab. Compara dos números sueltos con un registro y una tupla."
     },
     "steps": [
       {
@@ -381,125 +425,44 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 9.2.",
-          "es": "Entra en el proyecto de la lección 9.2."
+          "en": "Enters the project folder.",
+          "es": "Entra en la carpeta del proyecto."
         }
       },
       {
-        "text": "import { canRetire } from './logic.js';\n\n",
+        "text": "// src/products-simple.ts\nexport function canRetireNumbers(age: number, years: number): boolean {\n  return age >= 65 && years >= 30;\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of src/products.ts.",
-          "es": "Guarda esto como el inicio de src/products.ts."
+          "en": "The compiler cannot see a call with the two numbers in the wrong order.",
+          "es": "El compilador no puede ver una llamada con los dos números en el orden incorrecto."
         }
       },
       {
-        "text": "export type Member = {\n  age: number;\n  contributionYears: number;\n};\n\nexport type Pair = [number, number];\n",
+        "text": "// src/products.ts\nexport type Member = { age: number; contributionYears: number };\nexport type Pair = [number, number];\n\nexport function makeMember(age: number, contributionYears: number): Member {\n  return { age, contributionYears };\n}\n\nexport const ageOf = (member: Member): number => member.age;\nexport const yearsOf = (member: Member): number => member.contributionYears;\n\nexport const first = (pair: Pair): number => pair[0];\nexport const second = (pair: Pair): number => pair[1];\n\nexport function canRetireMember(member: Member): boolean {\n  return ageOf(member) >= 65 && yearsOf(member) >= 30;\n}\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this part. Member and Pair are two products.",
-          "es": "Agrega esta parte. Member y Pair son dos productos."
+          "en": "Two products. Each one has one way in and two projections.",
+          "es": "Dos productos. Cada uno tiene un camino de entrada y dos proyecciones."
         }
       },
       {
-        "text": "export function makeMember(age: number, contributionYears: number): Member {\n  return { age, contributionYears };\n}\n\nexport function ageOf(member: Member): number {\n  return member.age;\n}\n\nexport function yearsOf(member: Member): number {\n  return member.contributionYears;\n}\n",
+        "text": "// src/products-checks.ts\nimport { ageOf, type Pair } from './products.js';\n\nconst pair: Pair = [66, 35];\n\n// @ts-expect-error a pair has no third position.\nexport const third = pair[2];\n\n// @ts-expect-error a new record has no extra field.\nexport const extra = ageOf({ age: 66, contributionYears: 35, name: 'Ada' });\n\n// The compiler accepts a variable that has an extra field.\nconst named = { age: 66, contributionYears: 35, name: 'Ada' };\nexport const namedAge = ageOf(named);\n",
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Append this part. makeMember pairs the values; ageOf and yearsOf project them.",
-          "es": "Agrega esta parte. makeMember empareja los valores; ageOf y yearsOf los proyectan."
+          "en": "Two errors, and one extra field that the compiler accepts.",
+          "es": "Dos errores, y un campo de más que el compilador acepta."
         }
       },
       {
-        "text": "export function makePair(first: number, second: number): Pair {\n  return [first, second];\n}\n\nexport function first(pair: Pair): number {\n  return pair[0];\n}\n\nexport function second(pair: Pair): number {\n  return pair[1];\n}\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The tuple uses positions instead of property names.",
-          "es": "Agrega esta parte. La tupla usa posiciones en lugar de nombres de propiedad."
-        }
-      },
-      {
-        "text": "export function canRetireMember(member: Member): boolean {\n  return canRetire(member.age, member.contributionYears);\n}\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The rule still has one owner.",
-          "es": "Agrega esta parte. La regla sigue teniendo un solo dueño."
-        }
-      },
-      {
-        "text": "export function isMember(value: unknown): value is Member {\n  if (typeof value !== 'object' || value === null) return false;\n  const candidate = value as { age?: unknown; contributionYears?: unknown };\n  return typeof candidate.age === 'number' && typeof candidate.contributionYears === 'number';\n}\nconst named = { age: 66, contributionYears: 35, name: 'Ada' };\nexport const namedAge = ageOf(named);\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The predicate checks the two required fields; namedAge shows the variable with an extra field.",
-          "es": "Agrega esta última parte. El predicado comprueba los dos campos requeridos; namedAge muestra la variable con un campo extra."
-        }
-      },
-      {
-        "text": "export function rejectExtraField(): void {\n  // @ts-expect-error A fresh literal has an excess property.\n  ageOf({ age: 66, contributionYears: 35, name: 'Ada' });\n}\n",
-        "language": "typescript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The expected error is checked when tsc runs.",
-          "es": "Agrega esta última parte. El error esperado se comprueba al ejecutar tsc."
-        }
-      },
-      {
-        "text": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  ageOf,\n  canRetireMember,\n  first,\n  isMember,\n  makeMember,\n  makePair,\n  second,\n  yearsOf,\n} from '../dist/products.js';\n",
+        "text": "// test/products.test.js\nimport test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {\n  ageOf, canRetireMember, first, makeMember, second, yearsOf,\n} from '../dist/products.js';\nimport { canRetireNumbers } from '../dist/products-simple.js';\n\ntest('two loose numbers can change places', () => {\n  assert.equal(canRetireNumbers(66, 35), true);\n  assert.equal(canRetireNumbers(35, 66), false);\n});\n\ntest('the projections of a record give the two parts', () => {\n  const member = makeMember(66, 35);\n  assert.equal(ageOf(member), 66);\n  assert.equal(yearsOf(member), 35);\n});\n\ntest('the projections of a tuple give the two parts', () => {\n  assert.equal(first([66, 35]), 66);\n  assert.equal(second([66, 35]), 35);\n});\n\ntest('the rule reads one member', () => {\n  assert.equal(canRetireMember(makeMember(66, 35)), true);\n  assert.equal(canRetireMember(makeMember(64, 35)), false);\n});\n\ntest('the projections ignore an extra field', () => {\n  const named = { age: 66, contributionYears: 35, name: 'Ada' };\n  assert.equal(ageOf(named), 66);\n  assert.deepEqual(makeMember(ageOf(named), yearsOf(named)), makeMember(66, 35));\n});\n",
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Save this as the start of test/products.test.js.",
-          "es": "Guarda esto como el inicio de test/products.test.js."
-        }
-      },
-      {
-        "text": "test('a record is a product with two projections', () => {\n  const member = makeMember(66, 35);\n  assert.equal(ageOf(member), 66);\n  assert.equal(yearsOf(member), 35);\n  assert.deepEqual(member, { age: 66, contributionYears: 35 });\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The projections recover the two fields.",
-          "es": "Agrega esta parte. Las proyecciones recuperan los dos campos."
-        }
-      },
-      {
-        "text": "test('a tuple is a product with two positions', () => {\n  const pair = makePair(3, 4);\n  assert.equal(first(pair), 3);\n  assert.equal(second(pair), 4);\n  assert.deepEqual(pair, [3, 4]);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The tuple projections use 0 and 1.",
-          "es": "Agrega esta parte. Las proyecciones de la tupla usan 0 y 1."
-        }
-      },
-      {
-        "text": "test('a product keeps the pension rule in one place', () => {\n  assert.equal(canRetireMember(makeMember(66, 35)), true);\n  assert.equal(canRetireMember(makeMember(64, 35)), false);\n  assert.equal(canRetireMember(makeMember(66, 29)), false);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. The product carries the inputs to the rule.",
-          "es": "Agrega esta parte. El producto lleva las entradas a la regla."
-        }
-      },
-      {
-        "text": "test('projections ignore an extra field', () => {\n  const withName = { age: 66, contributionYears: 35, name: 'Ada' };\n  assert.equal(ageOf(withName), 66);\n  assert.equal(yearsOf(withName), 35);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this part. Structural typing allows the extra field; the projections ignore it.",
-          "es": "Agrega esta parte. El tipado estructural permite el campo extra; las proyecciones lo ignoran."
-        }
-      },
-      {
-        "text": "test('a type predicate accepts only a full member', () => {\n  assert.equal(isMember({ age: 66, contributionYears: 35 }), true);\n  assert.equal(isMember({ age: 66 }), false);\n  assert.equal(isMember(null), false);\n});\n",
-        "language": "javascript",
-        "kind": "code",
-        "comment": {
-          "en": "Append this last part. The predicate checks both required fields.",
-          "es": "Agrega esta última parte. El predicado comprueba los dos campos requeridos."
+          "en": "The first test shows the limit of two loose numbers.",
+          "es": "La primera prueba muestra el límite de dos números sueltos."
         }
       },
       {
@@ -507,8 +470,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes dist/products.js. A clean run prints nothing and exits with code 0.",
-          "es": "Escribe dist/products.js. Una ejecución limpia no imprime nada y termina con el código 0."
+          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
         }
       },
       {
@@ -516,66 +479,45 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reports five passing tests and exits with code 0.",
-          "es": "Informa cinco pruebas aprobadas y termina con el código 0."
+          "en": "Runs the tests. 5 tests pass.",
+          "es": "Ejecuta las pruebas. Pasan 5 pruebas."
         }
       }
     ],
-    "notes": [
-      {
-        "en": "The seven code steps from the import to rejectExtraField make one file. Save them as src/products.ts in order. The // @ts-expect-error line is an expected compile failure: tsc fails if the error disappears.",
-        "es": "Los siete pasos de código desde el import hasta rejectExtraField forman un solo archivo. Guárdalos como src/products.ts en orden. La línea // @ts-expect-error es un fallo de compilación esperado: tsc falla si el error desaparece."
-      },
-      {
-        "en": "The six test steps make one file. Save them as test/products.test.js in order.",
-        "es": "Los seis pasos de prueba forman un solo archivo. Guárdalos como test/products.test.js en orden."
-      },
-      {
-        "en": "The test imports dist/products.js. Run npx tsc after each change to src/products.ts, or the test checks an old build.",
-        "es": "La prueba importa dist/products.js. Ejecuta npx tsc después de cada cambio en src/products.ts, o la prueba comprueba una compilación antigua."
-      },
-      {
-        "en": "The recorded run used TypeScript 7.0.2 and Node.js 24.22.1. Five tests pass. The browser page has no TypeScript compiler.",
-        "es": "La ejecución registrada usó TypeScript 7.0.2 y Node.js 24.22.1. Cinco pruebas pasan. La página del navegador no tiene compilador de TypeScript."
-      },
-      {
-        "en": "The pension rule and records are fictional teaching conventions. Extra fields are allowed by structural typing, so the product law concerns the observed fields, not object identity.",
-        "es": "La regla de pensión y los registros son convenciones ficticias de enseñanza. El tipado estructural permite campos extra, así que la ley del producto trata de los campos observados, no de la identidad del objeto."
-      }
-    ]
+    "notes": []
   },
   "practice": [
     {
       "id": "M10.L1.P1",
       "question": {
-        "en": "For type Point = { x: number; y: number }, name the two projections and state the two equations that recover a pair.",
-        "es": "Para type Point = { x: number; y: number }, nombra las dos proyecciones y escribe las dos ecuaciones que recuperan un par."
+        "en": "For `type Point = { x: number; y: number }`, name the two projections and state the two equations that recover a pair.",
+        "es": "Para `type Point = { x: number; y: number }`, nombra las dos proyecciones y escribe las dos ecuaciones que recuperan un par."
       },
       "answer": {
-        "en": "The projections are p.x and p.y. For makePoint(a, b) = { x: a, y: b }, makePoint(a, b).x = a and makePoint(a, b).y = b.",
-        "es": "Las proyecciones son p.x y p.y. Para makePoint(a, b) = { x: a, y: b }, makePoint(a, b).x = a y makePoint(a, b).y = b."
+        "en": "The projections are `p.x` and `p.y`. For `makePoint(a, b) = { x: a, y: b }`, `makePoint(a, b).x = a` and `makePoint(a, b).y = b`.",
+        "es": "Las proyecciones son `p.x` y `p.y`. Para `makePoint(a, b) = { x: a, y: b }`, `makePoint(a, b).x = a` y `makePoint(a, b).y = b`."
       }
     },
     {
       "id": "M10.L1.P2",
       "question": {
-        "en": "Is number[] a fixed binary product? Explain with a tuple and an array of different lengths.",
-        "es": "¿number[] es un producto binario fijo? Explica con una tupla y un arreglo de longitudes distintas."
+        "en": "Is `number[]` a fixed binary product? Explain with a tuple and an array of different lengths.",
+        "es": "¿`number[]` es un producto binario fijo? Explica con una tupla y un arreglo de longitudes distintas."
       },
       "answer": {
-        "en": "No. number[] can hold any length, so its length is not part of the element type. [number, number] is a fixed binary product; [number, number, number] is a different product. Use a tuple when the number of positions is part of the contract.",
-        "es": "No. number[] puede tener cualquier longitud, así que su longitud no forma parte del tipo de los elementos. [number, number] es un producto binario fijo; [number, number, number] es otro producto. Usa una tupla cuando el número de posiciones forma parte del contrato."
+        "en": "No. `number[]` can hold any length, so its length is not part of the element type. `[number, number]` is a fixed binary product; `[number, number, number]` is a different product. Use a tuple when the number of positions is part of the contract.",
+        "es": "No. `number[]` puede tener cualquier longitud, así que su longitud no forma parte del tipo de los elementos. `[number, number]` es un producto binario fijo; `[number, number, number]` es otro producto. Usa una tupla cuando el número de posiciones forma parte del contrato."
       }
     },
     {
       "id": "M10.L1.P3",
       "question": {
-        "en": "What do ageOf(makeMember(66, 35)), yearsOf(makeMember(66, 35)) and canRetireMember(makeMember(66, 35)) return? What does the extra-field test show about structural typing?",
-        "es": "¿Qué devuelven ageOf(makeMember(66, 35)), yearsOf(makeMember(66, 35)) y canRetireMember(makeMember(66, 35))? ¿Qué muestra la prueba del campo extra sobre el tipado estructural?"
+        "en": "What do `ageOf(makeMember(66, 35))`, `yearsOf(makeMember(66, 35))` and `canRetireMember(makeMember(66, 35))` return? What does the extra-field test show about structural typing?",
+        "es": "¿Qué devuelven `ageOf(makeMember(66, 35))`, `yearsOf(makeMember(66, 35))` y `canRetireMember(makeMember(66, 35))`? ¿Qué muestra la prueba del campo extra sobre el tipado estructural?"
       },
       "answer": {
-        "en": "66, 35 and true. The first two are projections; the third calls the fictional rule. The extra-field test shows that TypeScript checks the required shape, not exact object identity, and the projections ignore fields they do not read.",
-        "es": "66, 35 y true. Las dos primeras son proyecciones; la tercera llama a la regla ficticia. La prueba del campo extra muestra que TypeScript comprueba la forma requerida, no la identidad exacta del objeto, y las proyecciones ignoran los campos que no leen."
+        "en": "`66, 35` and `true`. The first two are projections; the third calls the fictional rule. The extra-field test shows that TypeScript checks the required shape, not exact object identity, and the projections ignore fields they do not read.",
+        "es": "`66, 35` y `true`. Las dos primeras son proyecciones; la tercera llama a la regla ficticia. La prueba del campo extra muestra que TypeScript comprueba la forma requerida, no la identidad exacta del objeto, y las proyecciones ignoran los campos que no leen."
       }
     }
   ]
