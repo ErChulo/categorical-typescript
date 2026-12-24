@@ -30,7 +30,8 @@
  *
  * A section can also have a `figure`: a diagram document (ADR 0008) with a caption and one
  * question, `statements` (definitions and laws, each with its formula on its own line) and a
- * `table`. In place of a figure it can have a `chart` of one pension idea. A section about evidence says the `evidence` kind of each paragraph. These fields are
+ * `table`. In place of a figure it can have a `chart` of one pension idea, or
+ * only a `predict` question. A section about evidence says the `evidence` kind of each paragraph. These fields are
  * optional, so version 5 files without them stay valid.
  *
  * Pure: no browser, no React, no file system, no clock.
@@ -147,6 +148,8 @@ const figureSchema = z
     values: z.record(z.string(), nonBlank.max(40)).optional(),
     /** What the numbers in the figure count, such as cents. */
     unit: localizedTextSchema.optional(),
+    /** The objects whose value is an amount of money. The unit names the money in words. */
+    money: z.array(nonBlank).min(1).optional(),
     /** A counterexample: two paths with the same ends that give two different values. */
     differs: z
       .object({
@@ -160,7 +163,7 @@ const figureSchema = z
     check: figureCheckSchema,
   })
   .strict()
-  .superRefine(({ diagram, values, differs }, ctx) => {
+  .superRefine(({ diagram, values, unit, money, differs }, ctx) => {
     const fail = (path: string, message: string): void => {
       ctx.addIssue({ code: 'custom', path: [path], message });
     };
@@ -182,6 +185,10 @@ const figureSchema = z
     }
     for (const key of Object.keys(values ?? {})) {
       if (!ids.includes(key)) fail('values', `Object ${key} is not in the diagram.`);
+    }
+    if (money !== undefined) {
+      if (unit === undefined) fail('money', 'An amount of money needs a unit in words.');
+      if (money.some((id) => values?.[id] === undefined)) fail('money', 'Each amount of money needs a value.');
     }
     if (differs !== undefined) {
       const arrows = diagram.kind === 'state-machine' ? [] : diagram.arrows;
@@ -311,11 +318,16 @@ const sectionSchema = z
     table: tableSchema.optional(),
     figure: figureSchema.optional(),
     chart: chartSchema.optional(),
+    /** One question to answer before the next section. A figure and a chart have their own question. */
+    predict: figureCheckSchema.optional(),
   })
   .strict()
   .superRefine((value, ctx) => {
     if (value.figure !== undefined && value.chart !== undefined) {
       ctx.addIssue({ code: 'custom', path: ['chart'], message: 'A section has one figure or one chart.' });
+    }
+    if (value.predict !== undefined && (value.figure !== undefined || value.chart !== undefined)) {
+      ctx.addIssue({ code: 'custom', path: ['predict'], message: 'The figure of this section has a question.' });
     }
     if (value.evidence !== undefined && value.evidence.length !== value.paragraphs.length) {
       ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'Each paragraph needs one evidence kind.' });

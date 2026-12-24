@@ -4,6 +4,8 @@ import { useI18n } from '../i18n/index.tsx';
 import { figureGraph, fitFigure, LINE, type PathRole } from './figureLayout.ts';
 import { Formula, InlineText } from './InlineText.tsx';
 
+const MAX_SCALE = 1.25;
+
 /**
  * Draws one lesson figure from its diagram document. The document gives the objects, the arrows
  * and the equation; `figureLayout.ts` calculates the picture. When the column is too narrow, the
@@ -31,6 +33,8 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
   }, []);
 
   const { picture, compact } = fitFigure(graph, width);
+  // A small picture grows a little when the column has room. Its text never becomes smaller.
+  const scale = Number.isFinite(width) ? Math.max(1, Math.min(MAX_SCALE, width / picture.width)) : 1;
   const nameOf = (nodeId: string): string =>
     graph.nodes.find((node) => node.id === nodeId)?.label ?? nodeId;
 
@@ -41,8 +45,8 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
         <svg
           className={compact ? 'diagram is-compact' : 'diagram'}
           viewBox={`0 0 ${picture.width} ${picture.height}`}
-          width={picture.width}
-          height={picture.height}
+          width={picture.width * scale}
+          height={picture.height * scale}
           aria-hidden="true"
         >
           <defs>
@@ -87,7 +91,7 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
                 anchor="middle"
               />
               <Lines
-                className="diagram-value"
+                className={figure.money?.includes(node.id) ? 'diagram-value is-money' : 'diagram-value'}
                 lines={node.valueLines}
                 x={node.x}
                 y={node.y + ((node.labelLines.length - node.valueLines.length + 1) * LINE) / 2 + 4.5}

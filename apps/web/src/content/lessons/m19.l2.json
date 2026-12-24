@@ -172,7 +172,48 @@
           "en": "You write the names of the fields in the type of the member, the type of the texts, the type of the errors and the code. If you add a field and forget its check, the compiler can help only in some of these places.",
           "es": "Escribes los nombres de los campos en el tipo del miembro, el tipo de los textos, el tipo de los errores y el código. Si añades un campo y olvidas su comprobación, el compilador puede ayudar solo en algunos de estos lugares."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "A form has an empty name, the salary `12.5` and the birth year `2010`. Which fields have an error?",
+          "es": "Un formulario tiene el nombre vacío, el salario `12.5` y el año de nacimiento `2010`. ¿Qué campos tienen un error?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "Only the name",
+              "es": "Solo el nombre"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The function does not stop at the first error. It also checks the salary, and `12.5` is not a whole number.",
+              "es": "La función no se detiene en el primer error. También comprueba el salario, y `12.5` no es un número entero."
+            }
+          },
+          {
+            "text": {
+              "en": "The name and the salary",
+              "es": "El nombre y el salario"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The year 2010 is correct, because the rule includes the limit.",
+              "es": "El año 2010 es correcto, porque la regla incluye el límite."
+            }
+          },
+          {
+            "text": {
+              "en": "All three",
+              "es": "Los tres"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "The rule says \"from 1900 to 2010\", so 2010 is permitted.",
+              "es": "La regla dice «de 1900 a 2010», así que 2010 está permitido."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -192,7 +233,138 @@
           "en": "With `as` you can change or remove keys. `[K in keyof T as Exclude<K, 'salary'>]` makes a type with no salary, because `Exclude` gives `never` for this key. This is useful for a list that must not show the salary.",
           "es": "Con `as` puedes cambiar o quitar claves. `[K in keyof T as Exclude<K, 'salary'>]` crea un tipo sin salario, porque `Exclude` da `never` en esta clave. Es útil en una lista que no debe mostrar el salario."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Each key has one parser. After its step, the key is in `value` or in `errors`. Here the year 2011 is after the limit, so the form gives errors and no member.",
+          "es": "Cada clave tiene una función. Después de su paso, la clave está en `value` o en `errors`. Aquí el año 2011 pasa el límite, así que el formulario da errores y ningún miembro."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "parser-table",
+          "title": "One parser for each key",
+          "objects": [
+            {
+              "id": "a",
+              "label": "text"
+            },
+            {
+              "id": "x",
+              "label": "value"
+            },
+            {
+              "id": "b",
+              "label": "text"
+            },
+            {
+              "id": "y",
+              "label": "value"
+            },
+            {
+              "id": "c",
+              "label": "text"
+            },
+            {
+              "id": "z",
+              "label": "errors"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "name",
+              "from": "a",
+              "to": "x"
+            },
+            {
+              "id": "g",
+              "label": "salary",
+              "from": "b",
+              "to": "y"
+            },
+            {
+              "id": "h",
+              "label": "birthYear",
+              "from": "c",
+              "to": "z"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "x",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "y",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "z",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "values": {
+          "a": "'Ana'",
+          "x": "'Ana'",
+          "b": "'300000'",
+          "y": "300000",
+          "c": "'2011'",
+          "z": "'wrong text'"
+        },
+        "check": {
+          "question": {
+            "en": "You add the field `city` to `NewMember` and forget its parser. What occurs?",
+            "es": "Añades el campo `city` a `NewMember` y olvidas su función. ¿Qué ocurre?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The table does not compile.",
+                "es": "La tabla no compila."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "`Parsers<T>` has one field for each key of `T`, and the field `city` is missing.",
+                "es": "`Parsers<T>` tiene un campo para cada clave de `T`, y falta el campo `city`."
+              }
+            },
+            {
+              "text": {
+                "en": "The form accepts each text as a city.",
+                "es": "El formulario acepta cualquier texto como ciudad."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The program does not get that far. The type of the table needs a parser for each key.",
+                "es": "El programa no llega hasta ahí. El tipo de la tabla necesita una función para cada clave."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

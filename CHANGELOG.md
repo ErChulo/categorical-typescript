@@ -9,6 +9,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 - Module 07 has three pension charts: a line of service, the vesting percentage for each year, and
   six months of salary and contribution. You move a point and read the result. Each chart has one
   question. All data is fictional.
+- Each lesson of modules 19, 20 and 21 has a figure and a question that you answer before you read
+  on. No answer is stored.
+- Amounts of money have their own colour in the charts and in the new figures.
 
 ### Changed
 

@@ -175,7 +175,37 @@
           "en": "With ten fields you write the archive line ten times. One function with `field: string` and `value: unknown` is short, but it accepts a text as a salary.",
           "es": "Con diez campos escribes la línea del archivo diez veces. Una función con `field: string` y `value: unknown` es corta, pero acepta un texto como salario."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The salary of `member` is 300 000. You run `correctSalary(member, 320000)`. What is the salary of `member` after this call?",
+          "es": "El salario de `member` es 300 000. Ejecutas `correctSalary(member, 320000)`. ¿Cuál es el salario de `member` después de esta llamada?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "300 000",
+              "es": "300 000"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "The function makes a new record with the new salary. The original record keeps the old value.",
+              "es": "La función crea un registro nuevo con el salario nuevo. El registro original conserva el valor antiguo."
+            }
+          },
+          {
+            "text": {
+              "en": "320 000",
+              "es": "320 000"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Only the new record has this salary. The spread copies the fields and does not write to `member`.",
+              "es": "Solo el registro nuevo tiene este salario. La copia con `...` no escribe en `member`."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -195,7 +225,106 @@
           "en": "Now join them with a type variable: `field: K` and `value: Member[K]`. If `K` is `'salary'`, the value must be a number. The type of the second argument depends on the first.",
           "es": "Ahora únelos con una variable de tipo: `field: K` y `value: Member[K]`. Si `K` es `'salary'`, el valor debe ser un número. El tipo del segundo argumento depende del primero."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "The type `Member[K]` is an arrow from a key to a type. Choose the key first. Then the type of the value has only one possible answer.",
+          "es": "El tipo `Member[K]` es una flecha de una clave a un tipo. Elige primero la clave. Entonces el tipo del valor tiene una sola respuesta posible."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "indexed-access",
+          "title": "From a key to the type of its field",
+          "objects": [
+            {
+              "id": "c",
+              "label": "'city'"
+            },
+            {
+              "id": "s",
+              "label": "string"
+            },
+            {
+              "id": "w",
+              "label": "'salary'"
+            },
+            {
+              "id": "n",
+              "label": "number"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "Member[K]",
+              "from": "c",
+              "to": "s"
+            },
+            {
+              "id": "g",
+              "label": "Member[K]",
+              "from": "w",
+              "to": "n"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "c",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "s",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "w",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "n",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "`K` is the full union `'city' | 'salary'`. Which type does `Member[K]` have?",
+            "es": "`K` es la unión completa `'city' | 'salary'`. ¿Qué tipo tiene `Member[K]`?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "`string | number`",
+                "es": "`string | number`"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Both arrows start now, so the value can come from either end. A number as a city compiles.",
+                "es": "Ahora salen las dos flechas, así que el valor puede venir de cualquiera de los dos finales. Un número como ciudad compila."
+              }
+            },
+            {
+              "text": {
+                "en": "`string` for the city and `number` for the salary",
+                "es": "`string` para la ciudad y `number` para el salario"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "That is true when `K` is one key. The union does not say which key you have.",
+                "es": "Eso es verdad cuando `K` es una sola clave. La unión no dice qué clave tienes."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

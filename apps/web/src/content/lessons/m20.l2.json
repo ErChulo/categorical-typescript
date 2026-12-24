@@ -172,7 +172,37 @@
           "en": "A third plan adds two columns, and a third period adds one column for each plan. A name with a spelling mistake is a normal text, so the compiler does not find it.",
           "es": "Un tercer plan añade dos columnas, y un tercer periodo añade una columna para cada plan. Un nombre con un error de escritura es un texto normal, así que el compilador no lo encuentra."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "You add a third plan and also a third period to the four columns. How many columns are necessary?",
+          "es": "Añades un tercer plan y también un tercer periodo a las cuatro columnas. ¿Cuántas columnas son necesarias?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "8",
+              "es": "8"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "One column is missing: the new period of the new plan.",
+              "es": "Falta una columna: el periodo nuevo del plan nuevo."
+            }
+          },
+          {
+            "text": {
+              "en": "9",
+              "es": "9"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "Each of the 3 plans has 3 periods: 3 × 3 = 9.",
+              "es": "Cada uno de los 3 planes tiene 3 periodos: 3 × 3 = 9."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -192,7 +222,119 @@
           "en": "This return is correct only when no plan has a low line in its name. For `basic_old_year`, the part before the first low line is `basic`, and `old` is lost. Then the names are not a faithful copy of the pairs.",
           "es": "Esta vuelta es correcta solo cuando ningún plan tiene un guion bajo en su nombre. Con `basic_old_year`, la parte anterior al primer guion bajo es `basic`, y `old` se pierde. Entonces los nombres no son una copia fiel de los pares."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "Suppose that a plan has the name `basic_old`. Path 1 writes the column name and then takes the plan from it. Path 2 takes the plan directly from the pair.",
+          "es": "Supón que un plan se llama `basic_old`. El camino 1 escribe el nombre de la columna y después toma de él el plan. El camino 2 toma el plan directamente del par."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "lost-plan",
+          "title": "A name that does not give its plan back",
+          "objects": [
+            {
+              "id": "p",
+              "label": "Plan × Period"
+            },
+            {
+              "id": "c",
+              "label": "Column"
+            },
+            {
+              "id": "q",
+              "label": "Plan"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "write",
+              "from": "p",
+              "to": "c"
+            },
+            {
+              "id": "g",
+              "label": "PlanOf",
+              "from": "c",
+              "to": "q"
+            },
+            {
+              "id": "h",
+              "label": "first",
+              "from": "p",
+              "to": "q"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "p",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "c",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "q",
+                "x": 1,
+                "y": 1
+              }
+            ]
+          }
+        },
+        "values": {
+          "p": "basic_old, year",
+          "c": "basic_old_year",
+          "q": "?"
+        },
+        "differs": {
+          "left": [
+            "f",
+            "g"
+          ],
+          "right": [
+            "h"
+          ],
+          "leftValue": "basic",
+          "rightValue": "basic_old"
+        },
+        "check": {
+          "question": {
+            "en": "Which rule makes the two paths agree for each plan?",
+            "es": "¿Qué regla hace que los dos caminos coincidan para cada plan?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "No plan has a low line in its name.",
+                "es": "Ningún plan tiene un guion bajo en su nombre."
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Then the first low line is always the end of the plan.",
+                "es": "Entonces el primer guion bajo es siempre el final del plan."
+              }
+            },
+            {
+              "text": {
+                "en": "Each period has a different name.",
+                "es": "Cada periodo tiene un nombre distinto."
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The periods are already different here. The path loses `old`, and this is a part of the plan.",
+                "es": "Aquí los periodos ya son distintos. El camino pierde `old`, y eso es una parte del plan."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

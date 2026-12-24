@@ -171,7 +171,37 @@
           "en": "Later each calculation is long, and you want a separate function with a test of its own. Each function then needs the type of one event. You can write a name for each type by hand, or you can ask the union for it.",
           "es": "Más tarde cada cálculo es largo, y quieres una función separada con su propia prueba. Entonces cada función necesita el tipo de un evento. Puedes escribir a mano un nombre para cada tipo, o puedes pedirlo a la unión."
         }
-      ]
+      ],
+      "predict": {
+        "question": {
+          "en": "The state has 1 active member and salaries of 300 000. A raise event of 10 000 arrives. What is the new state?",
+          "es": "El estado tiene 1 miembro activo y salarios de 300 000. Llega un evento de aumento de 10 000. ¿Cuál es el estado nuevo?"
+        },
+        "options": [
+          {
+            "text": {
+              "en": "1 active member and 310 000",
+              "es": "1 miembro activo y 310 000"
+            },
+            "correct": true,
+            "feedback": {
+              "en": "A raise changes the sum. The number of members stays the same.",
+              "es": "Un aumento cambia la suma. El número de miembros queda igual."
+            }
+          },
+          {
+            "text": {
+              "en": "2 active members and 310 000",
+              "es": "2 miembros activos y 310 000"
+            },
+            "correct": false,
+            "feedback": {
+              "en": "Only a join event adds a member. A raise is for a member who is already active.",
+              "es": "Solo un evento de alta añade un miembro. Un aumento es para un miembro que ya está activo."
+            }
+          }
+        ]
+      }
     },
     {
       "heading": {
@@ -195,7 +225,130 @@
           "en": "`infer` gives a name to a part of the type. `H extends (state: State, event: infer E) => State ? E : never` gives the type of the event that a function receives.",
           "es": "`infer` da un nombre a una parte del tipo. `H extends (state: State, event: infer E) => State ? E : never` da el tipo del evento que recibe una función."
         }
-      ]
+      ],
+      "figure": {
+        "caption": {
+          "en": "`EventOf<OfficeEvent, 'raise'>` asks each event the same question: is your `kind` `'raise'`? Each answer is a type, and the compiler joins the three answers.",
+          "es": "`EventOf<OfficeEvent, 'raise'>` hace a cada evento la misma pregunta: ¿es tu `kind` `'raise'`? Cada respuesta es un tipo, y el compilador une las tres respuestas."
+        },
+        "diagram": {
+          "schemaVersion": 1,
+          "kind": "directed-graph",
+          "id": "distribution",
+          "title": "One question for each member of the union",
+          "objects": [
+            {
+              "id": "a",
+              "label": "kind: 'join'"
+            },
+            {
+              "id": "x",
+              "label": "never"
+            },
+            {
+              "id": "b",
+              "label": "kind: 'raise'"
+            },
+            {
+              "id": "y",
+              "label": "kind: 'raise'"
+            },
+            {
+              "id": "c",
+              "label": "kind: 'leave'"
+            },
+            {
+              "id": "z",
+              "label": "never"
+            }
+          ],
+          "arrows": [
+            {
+              "id": "f",
+              "label": "false",
+              "from": "a",
+              "to": "x"
+            },
+            {
+              "id": "g",
+              "label": "true",
+              "from": "b",
+              "to": "y"
+            },
+            {
+              "id": "h",
+              "label": "false",
+              "from": "c",
+              "to": "z"
+            }
+          ],
+          "equations": [],
+          "layout": {
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "x",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "b",
+                "x": 0,
+                "y": 1
+              },
+              {
+                "id": "y",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "c",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "z",
+                "x": 1,
+                "y": 2
+              }
+            ]
+          }
+        },
+        "check": {
+          "question": {
+            "en": "Which type is the union of the three answers?",
+            "es": "¿Qué tipo es la unión de las tres respuestas?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "The raise event",
+                "es": "El evento de aumento"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "`never` is the empty set, so it adds nothing to a union.",
+                "es": "`never` es el conjunto vacío, así que no añade nada a una unión."
+              }
+            },
+            {
+              "text": {
+                "en": "`never`",
+                "es": "`never`"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Two answers are `never`, but a union keeps each member of its parts. The raise event is left.",
+                "es": "Dos respuestas son `never`, pero una unión conserva cada miembro de sus partes. Queda el evento de aumento."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {

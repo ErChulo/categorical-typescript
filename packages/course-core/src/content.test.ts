@@ -675,6 +675,8 @@ describe('section figures', () => {
     ['two objects in one position', (v) => (v.diagram.layout.nodes[1]!.x = 0)],
     ['a position between two cells', (v) => (v.diagram.layout.nodes[1]!.x = 0.5)],
     ['a value for an unknown object', (v) => (v.values = { z: '1' })],
+    ['money without a unit', (v) => Object.assign(v, { money: ['a'] })],
+    ['money without a value', (v) => Object.assign(v, { money: ['b'], unit: { en: 'Cents.', es: 'Céntimos.' } })],
     ['two correct options', (v) => (v.check.options[1]!.correct = true)],
     ['no correct option', (v) => (v.check.options[0]!.correct = false)],
   ])('refuses %s', (_, change) => {
@@ -705,6 +707,11 @@ describe('section charts', () => {
     Object.assign((raw.sections as Record<string, unknown>[])[0]!, { chart }, extra);
     return parseLessonContent(raw).ok;
   };
+
+  it('accepts a question alone, but not beside a chart that has one', () => {
+    expect(accepts(undefined, { predict: words.check })).toBe(true);
+    expect(accepts(timeline, { predict: words.check })).toBe(false);
+  });
 
   it('accepts each kind of chart', () => {
     expect([timeline, steps, cash].map((chart) => accepts(chart))).toEqual([true, true, true]);

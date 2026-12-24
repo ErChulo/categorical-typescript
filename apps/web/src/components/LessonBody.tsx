@@ -6,7 +6,7 @@ import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { CompositionLab } from './CompositionLab.tsx';
 import { WorkedExample } from './WorkedExample.tsx';
 import { LessonTable, Statements } from './Statements.tsx';
-import { DiagramFigure } from './DiagramFigure.tsx';
+import { DiagramFigure, FigureCheck } from './DiagramFigure.tsx';
 import { PensionChart } from './PensionChart.tsx';
 import { InlineText, LessonLinks } from './InlineText.tsx';
 import { lessonLinks } from '../content/lessonLinks.ts';
@@ -71,6 +71,7 @@ export function LessonBody({
           {section.table !== undefined && <LessonTable table={section.table} />}
           {section.figure !== undefined && <DiagramFigure figure={section.figure} />}
           {section.chart !== undefined && <PensionChart chart={section.chart} />}
+          {section.predict !== undefined && <FigureCheck check={section.predict} />}
         </section>
       ))}
 

@@ -26,6 +26,7 @@ Light theme (`:root[data-theme='light']`)
 | `--accent-contrast` | `#ffffff` | text on blue |
 | `--header-bg` | `#3178c6` | top bar |
 | `--ok` / `--warn` / `--danger` | `#1f6b3d` / `#8a4b00` / `#c63131` | status |
+| `--money` | `#946200` | an amount of money in a figure or a chart |
 | `--code-bg` / `--code-border` | `#f7f7f7` / `#d8d8d8` | code block |
 | `--button-bg` / `--button-bg-hover` | `#3178c6` / `#235a97` | primary button in both themes |
 
@@ -40,6 +41,7 @@ Dark theme (`:root[data-theme='dark']`)
 | `--text` | `#f0f0f0` |
 | `--muted` | `#b8b8b8` |
 | `--accent` | `#719af4` |
+| `--money` | `#e3b341` |
 | `--header-bg` | `#235a97` |
 | `--code-bg` | `#262626` |
 
@@ -113,10 +115,11 @@ Space and shape
   values with `≠` in `--danger`. A muted line gives the unit of the numbers. The caption and one question are at the right, and below the
   figure on a narrow page. A figure turns its columns into rows when it does not fit, and
   then breaks its labels at 12px. It never becomes smaller than that.
+  When the column has room, a figure grows up to 1.25 times.
 - Pension chart: `PensionChart` draws a line of service, a step function or the pay of some months,
   at the measured width, so its text never scales. A slider has the same axis as the drawing, and
-  its thumb stays below the point that it moves. The rule has the text colour, and blue is only the
-  value that the learner moves or the filled part of an amount. One line below gives the result.
+  its thumb stays below the point that it moves. The rule has the text colour, blue is the value that
+  the learner moves, and `--money` fills an amount. One line below gives the result.
   A period with no salary has no box and says "no rate"; it never shows 0%.
   Use one only when it shows a relation of the lesson: a limit in time, a step function, or a part of
   a whole. A lesson has at most three figures and charts.
@@ -166,6 +169,8 @@ figure shows each step as a static state, and the learner can reach the same res
 ## Rules
 
 - Blue is a field, not a sprinkle: the top bar is the only fully blue surface.
+- In a figure or a chart, blue is path 1 or the value that the learner moves. `--money` is an amount
+  of money and nothing else. A unit or a legend always names it in words.
 - No kicker or eyebrow above a heading. Metadata sits after the heading, never above it.
 - No cards for page structure. Rules, lists and tables carry the hierarchy.
 - No coloured left border above 1px except the active lesson in the rail, which is the
