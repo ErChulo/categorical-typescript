@@ -376,7 +376,9 @@ export function WorkbenchPage() {
       <section className="workbench-stage">
         <h2>{t('workbench.stage.tests')}</h2>
         <WorkbenchCases project={project} onChange={setProject} />
-        <WorkbenchRun project={project} />
+        <div className="workbench-run">
+          <WorkbenchRun project={project} />
+        </div>
       </section>
 
       <section>

@@ -215,6 +215,12 @@ test('the offline single file matches the hosted build layout across routes, siz
         if (route === '/workbench') {
           // The page saves a short time after it opens. Read it when the status is final.
           await expect(page.getByText(/^(Saved in this browser\.|Guardado en este navegador\.)$/)).toBeVisible();
+          // Only the hosted build has the compiler (ADR 0030). This is the one permitted difference, so
+          // the test checks the panel of each build and compares the rest of the page.
+          const panel = page.locator('.workbench-run');
+          await expect(panel.getByRole('button')).toHaveCount(build === 'hosted' ? 1 : 0);
+          await expect(panel).toContainText(build === 'hosted' ? '14 MB' : 'tsc');
+          await panel.evaluate((element) => element.replaceChildren('COMPILER_PANEL'));
         }
         await expect(page.locator('html'), `${build} ${route} theme`).toHaveAttribute(
           'data-theme',
