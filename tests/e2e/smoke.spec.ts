@@ -763,7 +763,10 @@ test('the Excel track opens and leaves the core progress unchanged', async ({ pa
 
   await page.goto('/en/excel');
   await expect(page.getByRole('heading', { level: 1, name: 'Excel Casting' })).toBeVisible();
-  await expect(page.locator('.module-list > li')).toHaveCount(15);
+  // One written module, and the fourteen planned ones in a closed row.
+  await expect(page.locator('.module-list > li')).toHaveCount(1);
+  await page.getByText('14 more modules are planned').click();
+  await expect(page.locator('.self-check li')).toHaveCount(14);
   await page.getByRole('link', { name: 'Open this module' }).click();
   await expect(page).toHaveURL(/\/en\/excel\/XL04$/);
   await expect(page.locator('.excel-code')).toContainText('=LET(fnDouble');
@@ -3301,7 +3304,7 @@ test('the lesson preview uses a wide screen and stays inside a phone', async ({ 
 
   const wide = await page.evaluate(() => {
     const body = document.querySelector('.lesson-body');
-    const prose = document.querySelector('.lesson-body > .lesson-section');
+    const prose = document.querySelector('.lesson-body > .lesson-section > :is(p, ul)');
     return {
       viewport: window.innerWidth,
       scroll: document.documentElement.scrollWidth,

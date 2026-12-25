@@ -49,8 +49,12 @@ export function CurriculumPage() {
         <ul>
           {PHASES.map((phase) => (
             <li key={phase}>
-              <a href={`#phase-${phase}`} onClick={(event) => goTo(event, `phase-${phase}`)}>
-                {/* A phone shows only the letters, in one row. A screen reader gets the full name. */}
+              <a
+                href={`#phase-${phase}`}
+                aria-label={pick(PHASE_TITLES[phase])}
+                onClick={(event) => goTo(event, `phase-${phase}`)}
+              >
+                {/* A phone shows only the letters, in one row. The label keeps the full name. */}
                 {pick(PHASE_TITLES[phase])
                   .split(/\b([A-H])\b/)
                   .map((part, index) =>

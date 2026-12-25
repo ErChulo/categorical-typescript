@@ -84,7 +84,7 @@ test('a new learner follows the dashboard from M01 to course completion', async 
     await answerEverything(page, module.id);
     await page.getByRole('button', { name: 'Submit attempt' }).click();
     await page.getByRole('button', { name: /^Yes, use attempt/ }).click();
-    await expect(page.getByText(`Module ${module.id} is passed.`)).toBeVisible();
+    await expect(page.getByRole('heading', { name: `You passed ${module.id}` })).toBeVisible();
     path.push(module.id);
   }
   expect(path[0]).toBe('M01.L1');

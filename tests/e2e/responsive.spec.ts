@@ -267,10 +267,10 @@ test('the wide workspace exceeds 1200 px and prose stays between 60 and 75 chara
         }
         paragraphs.push(rect.width / chFor(element));
       }
-      // The code and a figure use the wide column. The paragraph limit above still covers their text.
+      // A section has the full width for its rule, its code and its figure. Its text blocks do not.
       const lessonColumns = Array.from(
         document.querySelectorAll(
-          '.lesson-body > .lesson-section:not(.composition-lab, .worked-example, :has(> .diagram-figure))',
+          '.lesson-body > .lesson-section:not(.composition-lab, .worked-example) > :is(p, ul, ol, dl, .figure-check, .evidence)',
         ),
       )
         .filter((element) => element.getBoundingClientRect().width > 0)
