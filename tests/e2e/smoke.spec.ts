@@ -114,7 +114,7 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   // The page is opened by URL because the topbar nav moves into the drawer below 1000 px.
   await page.goto('/en/sources');
   await expect(page.getByRole('heading', { level: 1, name: 'Sources' })).toBeVisible();
-  await expect(page.locator('li.source-card')).toHaveCount(205); // 195 sources and 10 licences
+  await expect(page.locator('li.source-card')).toHaveCount(217); // 205 sources and 12 licences
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeVisible();
 
   // Only the first document is open. A link to a record opens the document that holds it.
@@ -146,10 +146,10 @@ test('module 01 shows both written lessons', async ({ page }) => {
   await expect(page.locator('details[data-lesson-anchor="M01.L2"]')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 3, name: 'Exercise' })).toBeVisible();
 
-  // Lesson 1.1 lists its nine references, and one links to the record in the Sources panel.
+  // Lesson 1.1 lists its 14 references (nine GNU, five PowerShell), and one links to the record in the Sources panel.
   const firstLesson = page.locator('details[data-lesson-anchor="M01.L1"]');
-  await expect(firstLesson.locator('.source-ref-list > li')).toHaveCount(9);
-  await firstLesson.getByText('Sources (9)').click();
+  await expect(firstLesson.locator('.source-ref-list > li')).toHaveCount(14);
+  await firstLesson.getByText('Sources (14)').click();
   await firstLesson.getByRole('link', { name: 'Open in the Sources panel' }).first().click();
   await expect(page).toHaveURL(/\/en\/sources#source-SRC-BASH-PROMPT$/);
   await expect(page.locator('#source-SRC-BASH-PROMPT')).toBeFocused();
