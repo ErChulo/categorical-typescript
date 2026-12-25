@@ -51,7 +51,7 @@ describe('PensionChart', () => {
       'M07.L2',
       'cash-flow',
       'en',
-      [[3, '0 ÷ 0 → no rate'], [4, '0 ÷ 100\u00a0000 → 0%'], [6, '12\u00a0000 ÷ 120\u00a0000 → 10%']],
+      [[3, '0 ÷ 0 → no rate'], [4, '0 ÷ 100000 → 0%'], [6, '12000 ÷ 120000 → 10%']],
     ],
   ])('%s %s in %s gives the result for each position', (lessonId, kind, lang, readings) => {
     act(() => {

@@ -94,7 +94,7 @@ export function Layout({ children }: { children: ReactNode }) {
           type="button"
           className="menu-button"
           aria-expanded={open}
-          aria-controls="sidebar"
+          aria-controls={open ? 'sidebar' : undefined}
           onClick={() => setOpen((value) => !value)}
         >
           <span aria-hidden="true">{open ? '×' : '≡'}</span>

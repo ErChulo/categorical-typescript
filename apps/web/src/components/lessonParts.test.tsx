@@ -142,7 +142,8 @@ describe('pension charts', () => {
   });
 
   it('writes numbers as the lesson text does', () => {
-    expect(writeNumber(100000, 'en')).toBe('100\u00a0000');
+    expect(writeNumber(100000, 'en')).toBe('100000');
+    expect(writeNumber(49995000, 'es')).toBe('49\u00a0995\u00a0000');
     expect([writeNumber(2.5, 'en'), writeNumber(2.5, 'es')]).toEqual(['2.5', '2,5']);
     expect([writePercent(50, 'en'), writePercent(50, 'es')]).toEqual(['50%', '50\u00a0%']);
   });

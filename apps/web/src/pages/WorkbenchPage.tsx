@@ -15,19 +15,12 @@ import {
   type WorkbenchProject,
 } from '@ct/course-core';
 import { WorkbenchPredicates } from '../components/WorkbenchPredicates.tsx';
+import { WORKBENCH_EXAMPLE } from '../content/workbenchExample.ts';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { clearWorkbench, loadWorkbench, saveWorkbench } from '../storage/workbenchStore.ts';
 
-const STAGES = [
-  { key: 'requirement', state: 'now' },
-  { key: 'annotation', state: 'now' },
-  { key: 'logic', state: 'now' },
-  { key: 'model', state: 'soon' },
-  { key: 'types', state: 'soon' },
-  { key: 'code', state: 'soon' },
-  { key: 'tests', state: 'soon' },
-] as const;
+const UNBUILT = ['model', 'types', 'code', 'tests'] as const;
 
 const ROLE_KEY: Record<AnnotationRole, MessageKey> = {
   entity: 'workbench.role.entity',
@@ -120,6 +113,24 @@ export function WorkbenchPage() {
   const staleById = new Map(stale.map((item) => [item.id, item.missing] as const));
   const stamp = (): string => new Date().toISOString();
 
+  const empty =
+    project.requirement.en.trim() === '' &&
+    project.requirement.es.trim() === '' &&
+    project.annotations.length === 0;
+
+  /** One fictional requirement with its annotations, so the first visit is not a blank page. */
+  function fillExample(): void {
+    if (project === null) return;
+    let next = setTitle(project, WORKBENCH_EXAMPLE.title[lang], stamp());
+    next = setRequirement(next, 'en', WORKBENCH_EXAMPLE.requirement.en, stamp());
+    next = setRequirement(next, 'es', WORKBENCH_EXAMPLE.requirement.es, stamp());
+    for (const { role: kind, term: words } of WORKBENCH_EXAMPLE.annotations) {
+      const result = addAnnotation(next, { term: words[lang], role: kind }, nextAnnotationId(next), stamp());
+      if (result.ok) next = result.project;
+    }
+    setProject(next);
+  }
+
   function add(): void {
     if (project === null) return;
     const result = addAnnotation(
@@ -165,6 +176,13 @@ export function WorkbenchPage() {
       <section>
         <h2>{t('workbench.stage.requirement')}</h2>
         <p className="small muted">{t('workbench.fiction')}</p>
+        {empty && (
+          <p>
+            <button type="button" className="button button-ghost" onClick={fillExample}>
+              {t('workbench.example')}
+            </button>
+          </p>
+        )}
 
         <label className="form-field">
           <span>{t('workbench.projectTitle')}</span>
@@ -318,22 +336,14 @@ export function WorkbenchPage() {
         <WorkbenchPredicates project={project} onChange={setProject} />
       </section>
 
-      <section>
-        <h2>{lang === 'es' ? 'Recorrido' : 'Pipeline'}</h2>
-        <ol className="pipeline">
-          {STAGES.map((stage, index) => (
-            <li key={stage.key}>
-              <span className="step-index mono">{String(index + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{t(`workbench.stage.${stage.key}` as MessageKey)}</h3>
-                <p className="small muted">
-                  {t(stage.state === 'now' ? 'workbench.stage.now' : 'workbench.stage.soon')}
-                </p>
-              </div>
-            </li>
+      <details className="self-check">
+        <summary>{t('workbench.unbuilt', { count: UNBUILT.length })}</summary>
+        <ul>
+          {UNBUILT.map((stage) => (
+            <li key={stage}>{t(`workbench.stage.${stage}` as const)}</li>
           ))}
-        </ol>
-      </section>
+        </ul>
+      </details>
     </div>
   );
 }

@@ -64,9 +64,15 @@ describe('PassingPolicy', () => {
     expect(html).toContain('To do');
     expect(html).toContain('43 modules still open.');
     expect(html).toContain('6 required capstones still open.');
-    expect(html).toContain('Excel extension');
     expect(html).not.toContain('C01');
     expect(html).not.toContain('M01');
+  });
+
+  it('does not call an item met when nobody did the work', () => {
+    const html = render(EMPTY, 'en');
+    expect(html).not.toContain('>Met<');
+    expect(html).not.toContain('Verification evidence');
+    expect(html).not.toContain('No module with a failed attempt');
   });
 
   it('shows every item met on a complete record', () => {
@@ -82,7 +88,6 @@ describe('PassingPolicy', () => {
     expect(html).toContain('Cómo aprobar');
     expect(html).toContain('Da 10 de 10 respuestas exactas');
     expect(html).toContain('Pendiente');
-    expect(html).toContain('Extensión de Excel');
     expect(html).toContain('Lista de finalización del curso');
     expect(html).toContain('El curso no da ningún certificado.');
     expect(html).not.toContain('Antes del certificado');

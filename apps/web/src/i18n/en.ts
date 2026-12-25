@@ -261,9 +261,8 @@ export const en = {
   'chapter.nextLesson': 'Next lesson',
   'chapter.copy': 'Copy',
   'chapter.copied': 'Copied',
-  'chapter.planned': '{count} more lessons planned',
-  'chapter.plannedOne': '1 more lesson planned',
   'chapter.complete': 'Mark lesson complete',
+  'chapter.takeAssessment': 'Take the {module} assessment',
   'chapter.completed': 'Lesson complete',
   'chapter.back': 'Back to curriculum',
   'chapter.position': 'Section {index} of {total}:',
@@ -325,6 +324,8 @@ export const en = {
   'workbench.blocked':
     'The stored draft failed its check, so this page did not load it and will not overwrite it.',
   'workbench.startNew': 'Start a new draft',
+  'workbench.example': 'Fill in an example',
+  'workbench.unbuilt': '{count} more stages are not built',
   'workbench.stage.requirement': 'Original requirement',
   'workbench.stage.annotation': 'Semantic annotation',
   'workbench.stage.logic': 'Predicates',
@@ -332,8 +333,6 @@ export const en = {
   'workbench.stage.types': 'Type declarations',
   'workbench.stage.code': 'Functions',
   'workbench.stage.tests': 'Independent tests',
-  'workbench.stage.now': 'In this build',
-  'workbench.stage.soon': 'Not built',
   'workbench.role.entity': 'Entity',
   'workbench.role.attribute': 'Attribute',
   'workbench.role.value': 'Value',
@@ -438,7 +437,7 @@ export const en = {
     'These answers appear only after a pass or three attempts. Compare your work with them; they are not a second grader.',
   'assessment.referenceAnswer': 'Reference answer:',
   'assessment.modulePassed':
-    'Module {module} is passed.',
+    'You passed {module}',
   'assessment.nextModule': 'Go to {module} →',
   'assessment.pendingPass':
     'The attempt passed, but the module is not passed yet. Complete every lesson of this module and pass its prerequisite.',
@@ -451,6 +450,8 @@ export const en = {
   'assessment.lessonsFirst':
     'Complete all the lessons of this module too. The module pass needs them.',
   'assessment.lastAttempt': 'Last attempt',
+  'assessment.carried':
+    'Your right answers and your explanations are still here. Write new answers in the blank fields.',
   'assessment.score':
     '{correct} of {total} answers are correct.',
   'assessment.noAttempts':
@@ -518,7 +519,7 @@ export const en = {
   'excel.items': '{count} practice items planned',
   'excel.itemsNote': 'The counts are targets for the full track. No practice items exist in this revision.',
   'excel.open': 'Open this module',
-  'excel.planned': 'Planned',
+  'excel.plannedList': '{count} more modules are planned',
   'excel.targetBlocked':
     'Excel, Office Scripts and VBA do not run in this repository. Every artifact here is candidate text until it runs in a declared target.',
   'excel.coreIsolation':

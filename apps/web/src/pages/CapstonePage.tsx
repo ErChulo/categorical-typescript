@@ -349,6 +349,7 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
               headingLevel="h3"
               draftId={`${capstone.id}.ANSWERS`}
               draftKey={`${record.activeRunId}/${capstone.id}/${variant}`}
+              previousAt={last?.at}
               otherBlanks={
                 notes.trim() === '' ? [{ id: notesFieldId, label: t('capstone.notesLabel') }] : []
               }

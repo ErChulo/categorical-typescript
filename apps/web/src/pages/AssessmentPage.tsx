@@ -190,6 +190,32 @@ export function AssessmentPage() {
   }
 
   const total = questionCount(assessment.parts);
+  // A pass in this visit: the path of the course grows one time.
+  const justPassed = review?.moduleId === module.id;
+  const passedNext = state === 'PASSED' && (
+    <>
+        <CoursePath record={record} grown={justPassed ? module.phase : undefined} />
+        {opened.length > 0 && (
+          <p>
+            {t('assessment.opened')}{' '}
+            {opened.map((item, index) => (
+              <span key={item.id}>
+                {index > 0 && ', '}
+                <Link to={`/${lang}/assessment/${item.id}`}>
+                  {item.id} {pick(item.title)}
+                </Link>
+              </span>
+            ))}
+            .
+          </p>
+        )}
+        {nextModule !== undefined && (
+          <Link className="button" to={`/${lang}/chapter/${nextModule.id}`}>
+            {t('assessment.nextModule', { module: nextModule.id })}
+          </Link>
+        )}
+    </>
+  );
   const best = Math.max(0, ...history.map((attempt) => correctAnswers(attempt, total)));
 
   return (
@@ -246,36 +272,15 @@ export function AssessmentPage() {
             getBankItem(assessment.parts.find((part) => part.id === partId)?.bankItemIds[0])
               ?.lessonId
           }
-        />
+          title={
+            state === 'PASSED' ? t('assessment.modulePassed', { module: module.id }) : undefined
+          }
+        >
+          {passedNext}
+        </AttemptResultCard>
       )}
 
-      {state === 'PASSED' ? (
-        <div className="stack">
-          <p className="banner" role="status">
-            {t('assessment.modulePassed', { module: module.id })}
-          </p>
-          <CoursePath record={record} />
-          {opened.length > 0 && (
-            <p>
-              {t('assessment.opened')}{' '}
-              {opened.map((item, index) => (
-                <span key={item.id}>
-                  {index > 0 && ', '}
-                  <Link to={`/${lang}/assessment/${item.id}`}>
-                    {item.id} {pick(item.title)}
-                  </Link>
-                </span>
-              ))}
-              .
-            </p>
-          )}
-          {nextModule !== undefined && (
-            <Link className="button" to={`/${lang}/chapter/${nextModule.id}`}>
-              {t('assessment.nextModule', { module: nextModule.id })}
-            </Link>
-          )}
-        </div>
-      ) : needed.length > 0 ? null : summary.passed ? (
+      {state === 'PASSED' || needed.length > 0 ? null : summary.passed ? (
         <p className="banner" role="status">
           {t('assessment.pendingPass')}
         </p>
@@ -300,6 +305,7 @@ export function AssessmentPage() {
           submitLabel={t('assessment.submit')}
           draftId={`${module.id}.ANSWERS`}
           draftKey={`${record.activeRunId}/${assignment.id}`}
+          previousAt={last?.at}
           onSubmit={(input, responses) => {
             const outcome = submitAttempt(module.id, input, responses);
             if (outcome.ok) setReview({ moduleId: module.id, parts: assessment.parts, responses });

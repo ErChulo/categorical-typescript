@@ -13,13 +13,27 @@ const MARK = 'math:';
 export const isFormula = (text: string): boolean =>
   text.startsWith(MARK) || (MATH_SIGN.test(text) && !CODE_SIGN.test(text));
 
+/** The fallback of the formula font has a very small arrow, so the arrow uses the text font. */
+const arrows = (text: string): ReactNode =>
+  text.includes('→')
+    ? text.split(/(→)/).map((part, index) =>
+        part === '→' ? (
+          <span className="math-arrow" key={index}>
+            →
+          </span>
+        ) : (
+          part
+        ),
+      )
+    : text;
+
 /**
  * Show `B^A` with a raised A and `id_A` with a lowered A. The hidden sign stays in the text, so a
  * screen reader and a copy still get `B^A`.
  */
 function formula(text: string): ReactNode[] {
   return text.split(/(\^\|[^|]+\||\^\([^)]+\)|\^\w+|(?<=\bid)_[A-Z]\b)/).map((part, index) => {
-    if (index % 2 === 0) return part;
+    if (index % 2 === 0) return arrows(part);
     const Mark = part.startsWith('^') ? 'sup' : 'sub';
     return (
       <Mark key={index}>

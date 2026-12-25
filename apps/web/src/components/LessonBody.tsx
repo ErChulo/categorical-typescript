@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { LessonContent } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
 import { ExerciseEditor } from '../highlight/ExerciseEditor.tsx';
@@ -26,6 +26,14 @@ export function LessonBody({
 }) {
   const { t, lang, pick } = useI18n();
   const links = useMemo(() => lessonLinks(content, lang), [content, lang]);
+  const years = content.sections.flatMap(({ chart }) =>
+    chart?.kind === 'service-timeline' || chart?.kind === 'vesting-steps' ? [chart] : [],
+  );
+  const [served, setServed] = useState(years[0]?.start ?? 0);
+  // Two charts of the same years show the same member, so one slider moves the two.
+  const sameMember =
+    years.length > 1 &&
+    years.every((chart) => chart.max === years[0]?.max && chart.input.en === years[0]?.input.en);
   const SectionHeading = sectionLevel === 2 ? 'h2' : 'h3';
   const stepCount = content.example.steps.length;
   // The terminal note is true only for shell commands; code examples do not run in a terminal.
@@ -70,7 +78,12 @@ export function LessonBody({
           {section.statements !== undefined && <Statements items={section.statements} />}
           {section.table !== undefined && <LessonTable table={section.table} />}
           {section.figure !== undefined && <DiagramFigure figure={section.figure} />}
-          {section.chart !== undefined && <PensionChart chart={section.chart} />}
+          {section.chart !== undefined && (
+            <PensionChart
+              chart={section.chart}
+              shared={sameMember ? { value: served, onChange: setServed } : undefined}
+            />
+          )}
           {section.predict !== undefined && <FigureCheck check={section.predict} />}
         </section>
       ))}

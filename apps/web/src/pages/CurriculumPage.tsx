@@ -47,7 +47,16 @@ export function CurriculumPage() {
           {PHASES.map((phase) => (
             <li key={phase}>
               <a href={`#phase-${phase}`} onClick={(event) => goTo(event, `phase-${phase}`)}>
-                {pick(PHASE_TITLES[phase])}
+                {/* A phone shows only the letters, in one row. A screen reader gets the full name. */}
+                {pick(PHASE_TITLES[phase])
+                  .split(/\b([A-H])\b/)
+                  .map((part, index) =>
+                    index === 1 ? part : (
+                      <span className="phase-nav-name" key={index}>
+                        {part}
+                      </span>
+                    ),
+                  )}
               </a>
             </li>
           ))}

@@ -19,7 +19,7 @@ import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useOptionalCode } from '../state/CodeContext.tsx';
-import { readAttemptDraft, writeAttemptDraft, type AttemptDraft } from './attemptDraft.ts';
+import { afterAttempt, readAttemptDraft, writeAttemptDraft, type AttemptDraft } from './attemptDraft.ts';
 import { InlineText } from './InlineText.tsx';
 
 type HeadingLevel = 'h2' | 'h3';
@@ -80,6 +80,8 @@ export interface ReviewedAttemptFormProps {
   /** The draft store id, such as `M13.ANSWERS`, and the attempt that the draft belongs to. */
   readonly draftId: string;
   readonly draftKey: string;
+  /** The time of the attempt before this one. Its right answers and explanations stay in the form. */
+  readonly previousAt?: string | undefined;
   /** Fields outside this form that also must not be blank. */
   readonly otherBlanks?: readonly BlankField[];
   readonly onSubmit: (
@@ -101,6 +103,8 @@ export function AttemptResultCard({
   headingLevel = 'h2',
   review = null,
   lessonOf,
+  title,
+  children,
 }: {
   attempt: Attempt;
   parts: readonly ReviewedAttemptPart[];
@@ -109,6 +113,10 @@ export function AttemptResultCard({
   review?: AttemptReview | null;
   /** The lesson that teaches a part, so that a failed attempt can send the learner to it. */
   lessonOf?: (partId: string) => string | undefined;
+  /** The one heading of the result. Without it the card says "Last attempt". */
+  title?: string | undefined;
+  /** What comes after the score, such as the next module after a pass. */
+  children?: ReactNode;
 }) {
   const { t, pick, lang } = useI18n();
   const card = useRef<HTMLElement>(null);
@@ -142,7 +150,7 @@ export function AttemptResultCard({
       tabIndex={-1}
       className={`attempt-result attempt-${attempt.status.toLowerCase()}`}
     >
-      <Heading level={headingLevel}>{t('assessment.lastAttempt')}</Heading>
+      <Heading level={headingLevel}>{title ?? t('assessment.lastAttempt')}</Heading>
       <p>
         <strong>{t(STATUS_KEY[attempt.status])}:</strong>{' '}
         {t('assessment.score', { correct: correctAnswers(attempt, total), total })}
@@ -189,6 +197,7 @@ export function AttemptResultCard({
           })}
         </>
       )}
+      {children}
       <SelfCheck key={attempt.at} attempt={attempt} parts={parts} />
     </section>
   );
@@ -295,6 +304,7 @@ function LoadedAttemptForm({
   headingLevel = 'h2',
   draftId,
   draftKey,
+  previousAt,
   otherBlanks = [],
   onSubmit,
 }: ReviewedAttemptFormProps) {
@@ -302,7 +312,10 @@ function LoadedAttemptForm({
   const code = useOptionalCode();
   const saveDraft = code?.save;
   const [stored] = useState(() =>
-    readAttemptDraft(code?.draft(draftId)?.text, draftKey, parts.length),
+    readAttemptDraft(code?.draft(draftId)?.text,
+      previousAt === undefined ? [draftKey] : [draftKey, afterAttempt(previousAt)],
+      parts.length,
+    ),
   );
   const [evidence, setEvidence] = useState<readonly string[]>(
     () => stored?.evidence ?? parts.map(() => ''),
@@ -313,6 +326,7 @@ function LoadedAttemptForm({
   const [saveState, setSaveState] = useState<'none' | 'saving' | 'saved' | 'toolong'>(
     stored === null ? 'none' : 'saved',
   );
+  const [carried] = useState(() => stored !== null && stored.key !== draftKey);
   const [showBlanks, setShowBlanks] = useState(false);
   /** Counts the stopped submits, so each one moves the focus to the list. */
   const [blankStops, setBlankStops] = useState(0);
@@ -444,19 +458,36 @@ function LoadedAttemptForm({
     lastSubmit.current = at;
     clearTimeout(timer.current);
     unsaved.current = null;
-    code?.reset(draftId);
     setSaveState('none');
     setError(null);
     setShowBlanks(false);
-    setEvidence(parts.map(() => ''));
-    setFactAnswers({});
+    // After a failed attempt only the wrong answers become blank. The learner corrects those, and
+    // does not write the other answers and the explanations again.
+    const wrong = new Set(
+      gradeFactChecks(parts, factAnswers)
+        .filter((result) => !result.correct)
+        .map((result) => result.checkId),
+    );
+    const kept = {
+      answers: Object.fromEntries(Object.entries(factAnswers).filter(([id]) => !wrong.has(id))),
+      evidence,
+    };
+    const text =
+      wrong.size === 0 || variant === MAX_ATTEMPTS
+        ? null
+        : writeAttemptDraft({ key: afterAttempt(input.at), ...kept });
+    if (text === null) code?.reset(draftId);
+    else saveDraft?.(draftId, text, 'text', 'output');
+    setEvidence(kept.evidence);
+    setFactAnswers(kept.answers);
   }
 
   return (
     <section>
       <Heading level={headingLevel}>{title}</Heading>
-      {lead !== undefined && <p className="muted">{lead}</p>}
-      <p className="small muted">{rule}</p>
+      {lead !== undefined && <p>{lead}</p>}
+      <p>{rule}</p>
+      {carried && <p className="banner">{t('assessment.carried')}</p>}
       <ol className="assessment-parts">
         {parts.map((part, index) => {
           const partTitle = pick(part.title);

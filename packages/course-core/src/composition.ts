@@ -14,7 +14,7 @@ export interface CompositionModel {
   readonly initial: number;
   readonly factor: number;
   readonly offset: number;
-  /** The distance between two inputs, such as 10 dollars. The default is 1. */
+  /** The distance between two inputs, such as 10 euros. The default is 1. */
   readonly stride?: number | undefined;
 }
 

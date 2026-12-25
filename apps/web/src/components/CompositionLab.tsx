@@ -542,6 +542,11 @@ export function CompositionLab({
           { name: 'C', value: shown(values.c) },
         ].map((node, index) => (
           <g key={node.name} className="composition-node">
+            {visual.names?.[index] !== undefined && (
+              <text className="composition-node-role" x={view.xs[index]} y={view.y - view.tall - 8} textAnchor="middle">
+                {pick(visual.names[index])}
+              </text>
+            )}
             <rect
               x={(view.xs[index] ?? 0) - view.half}
               y={view.y - view.tall}
@@ -556,7 +561,13 @@ export function CompositionLab({
             <text
               key={leg !== null && index === arrivesAt ? `moving-${moving}` : 'still'}
               className={
-                leg !== null && index === arrivesAt ? 'composition-node-value is-arriving' : 'composition-node-value'
+                [
+                  'composition-node-value',
+                  leg !== null && index === arrivesAt && 'is-arriving',
+                  visual.unit !== undefined && node.value !== t('visual.pending') && 'is-money',
+                ]
+                  .filter(Boolean)
+                  .join(' ')
               }
               style={leg !== null && index === arrivesAt ? { animationDelay: `${TRAVEL_MS}ms` } : undefined}
               x={view.xs[index]}
@@ -570,6 +581,7 @@ export function CompositionLab({
         {leg !== null && <Traveller key={moving} path={leg} second={moving === LAST_STEP} />}
       </svg>
 
+      {visual.unit !== undefined && <p className="diagram-unit">{pick(visual.unit)}</p>}
       <ul className="diagram-paths composition-paths">
         <li>
           <PathSample role="first" /> {t('figure.path', { index: 1 })} <code>f</code> {t('figure.then')}{' '}

@@ -682,6 +682,10 @@ const compositionVisualSchema = z
         offset: z.number().int().min(-1000).max(1000),
       })
       .strict(),
+    /** What each value is, in the order A, B, C. */
+    names: z.tuple([localizedTextSchema, localizedTextSchema, localizedTextSchema]).optional(),
+    /** The unit of the three values. A visual with a unit shows its values as money. */
+    unit: localizedTextSchema.optional(),
   })
   .strict()
   .superRefine((value, ctx) => {

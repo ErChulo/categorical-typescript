@@ -72,9 +72,16 @@ export function PathArrows({ arrows }: { arrows: readonly PathArrow[] }) {
 
 /**
  * The course as the thing that it teaches: each phase is one arrow, and a finished phase composes
- * with the phases before it. It has no motion and stores nothing.
+ * with the phases before it. Only a pass that the learner just made moves it. It stores nothing.
  */
-export function CoursePath({ record }: { record: ProgressRecord }) {
+export function CoursePath({
+  record,
+  grown,
+}: {
+  record: ProgressRecord;
+  /** The phase that became longer a moment ago, after a pass. */
+  grown?: PhaseId | undefined;
+}) {
   const { t, pick } = useI18n();
   const steps = phaseSteps(record);
   const composed = composedPhases(steps);
@@ -91,6 +98,7 @@ export function CoursePath({ record }: { record: ProgressRecord }) {
           spoken: t('path.phase', { title: pick(PHASE_TITLES[phase]), passed, total }),
           count: `${passed}/${total}`,
           part: total === 0 ? 0 : passed / total,
+          fresh: phase === grown,
         }))}
       />
       <p>

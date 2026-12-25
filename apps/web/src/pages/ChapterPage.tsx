@@ -6,6 +6,7 @@ import {
   deriveModuleStatus,
   lessonProgress,
   missingPrerequisites,
+  nextModuleStep,
   type LessonContent,
 } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
@@ -114,20 +115,16 @@ export function ChapterPage() {
   const assessmentNext =
     state !== 'PASSED' && needed.length === 0 && lessons.done >= lessons.required;
   const written = module.lessons.filter((lesson) => lesson.authored);
-  const unwritten = module.lessons.length - written.length;
   const contents = written
     .map((lesson) => getLesson(lesson.id))
     .filter((lesson): lesson is LessonContent => lesson !== undefined);
-  const railFoot = [
+  const railFoot =
     lessons.required === 1
       ? t('chapter.progressOne', { done: lessons.done })
       : lessons.required > 0
         ? t('chapter.progress', { done: lessons.done, total: lessons.required })
-        : null,
-    unwritten > 0
-      ? t(unwritten === 1 ? 'chapter.plannedOne' : 'chapter.planned', { count: unwritten })
-      : null,
-  ].filter((line): line is string => line !== null);
+        : null;
+  const nextModule = state === 'PASSED' ? nextModuleStep(record, COURSE_MODULES)?.module : undefined;
 
   const partsOf = (content: LessonContent) =>
     lessonParts(content).map(({ id, heading }) => ({
@@ -235,13 +232,7 @@ export function ChapterPage() {
               );
             })}
           </ul>
-          {railFoot.length > 0 && (
-            <p className="rail-progress">
-              {railFoot.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </p>
-          )}
+          {railFoot !== null && <p className="rail-progress">{railFoot}</p>}
         </aside>
 
         <div className="chapter-body">
@@ -379,6 +370,17 @@ export function ChapterPage() {
                         <a className="button button-ghost lesson-next" href={`#lesson-${next.id}`}>
                           {t('chapter.nextLesson')}: {next.id} →
                         </a>
+                      ) : state === 'PASSED' && nextModule !== undefined ? (
+                        <Link className="button" to={`/${lang}/chapter/${nextModule.id}`}>
+                          {t('assessment.nextModule', { module: nextModule.id })}
+                        </Link>
+                      ) : state !== 'PASSED' && needed.length === 0 ? (
+                        <Link
+                          className={assessmentNext ? 'button' : 'button button-ghost'}
+                          to={`/${lang}/assessment/${module.id}`}
+                        >
+                          {t('chapter.takeAssessment', { module: module.id })}
+                        </Link>
                       ) : (
                         <Link className="button button-ghost" to={`/${lang}/curriculum`}>
                           {t('chapter.back')}

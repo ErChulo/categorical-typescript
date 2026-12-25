@@ -17,8 +17,24 @@ interface DrawingProps<K extends SliderChart['kind']> {
 /** Half of the slider thumb. The slider is this much wider than its axis at each end. */
 const THUMB = 8;
 
-export function PensionChart({ chart }: { chart: LessonChart }) {
-  return chart.kind === 'schedule' ? <ScheduleChart chart={chart} /> : <SliderFigure chart={chart} />;
+/** The value that two charts of one lesson share, such as the years of the same member. */
+export interface SharedValue {
+  readonly value: number;
+  readonly onChange: (value: number) => void;
+}
+
+export function PensionChart({
+  chart,
+  shared,
+}: {
+  chart: LessonChart;
+  shared?: SharedValue | undefined;
+}) {
+  return chart.kind === 'schedule' ? (
+    <ScheduleChart chart={chart} />
+  ) : (
+    <SliderFigure chart={chart} shared={shared} />
+  );
 }
 
 /**
@@ -26,11 +42,13 @@ export function PensionChart({ chart }: { chart: LessonChart }) {
  * the thumb is always below the point that it moves. The drawing uses the measured width, and its
  * text never becomes smaller.
  */
-function SliderFigure({ chart }: { chart: SliderChart }) {
+function SliderFigure({ chart, shared }: { chart: SliderChart; shared?: SharedValue | undefined }) {
   const { t, lang, pick } = useI18n();
   const id = useId();
   const [host, width] = useWidth();
-  const [value, setValue] = useState(chart.start);
+  const [own, setOwn] = useState(chart.start);
+  const value = shared?.value ?? own;
+  const setValue = shared?.onChange ?? setOwn;
 
   const number = (amount: number): string => writeNumber(amount, lang);
   const cash = chart.kind === 'cash-flow';

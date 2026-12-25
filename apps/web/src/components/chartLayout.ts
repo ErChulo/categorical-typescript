@@ -42,7 +42,8 @@ export function rateOf({ whole, part }: Period): number | null {
 /** A number as the lesson text writes it: a fixed space between thousands, a comma in Spanish. */
 export function writeNumber(value: number, lang: 'en' | 'es'): string {
   const [whole = '', decimals] = String(Math.round(value * 10) / 10).split('.');
-  const grouped = whole.replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+  // Up to six digits stay plain. A space appears only from one million.
+  const grouped = whole.length > 6 ? whole.replace(/\B(?=(\d{3})+$)/g, '\u00a0') : whole;
   return decimals === undefined ? grouped : `${grouped}${lang === 'es' ? ',' : '.'}${decimals}`;
 }
 

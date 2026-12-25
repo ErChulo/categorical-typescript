@@ -3,6 +3,7 @@ import { act, Fragment } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { COURSE_MODULES } from '@ct/course-core';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { I18nProvider } from '../i18n/index.tsx';
 import { STORAGE_KEY } from '../storage/progressStore.ts';
@@ -17,6 +18,10 @@ const M13_ASSESSMENT = PROGRESS_VALIDATION_CONTEXT.assessments.find(
   (item) => item.moduleId === 'M13',
 );
 if (M13_ASSESSMENT === undefined) throw new Error('the reviewed M13 assessment must exist');
+
+const M13_LESSONS = COURSE_MODULES.find((item) => item.id === 'M13')!
+  .lessons.filter((lesson) => lesson.authored)
+  .map((lesson) => lesson.id);
 
 let container: HTMLDivElement;
 let root: Root;
@@ -295,6 +300,40 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(container.querySelector('.self-check-text')?.textContent).toBe(
       'Work and derivation for part 1.',
     );
+  });
+
+  it('keeps the right answers and the explanations after a failed attempt', async () => {
+    await renderAssessmentPage('en', true);
+    // A module is passed only when its lessons are complete too.
+    act(() => {
+      for (const lesson of M13_LESSONS) latest!.markLesson('M13', lesson);
+    });
+    fillCorrectAnswers();
+    const right = factInputs().map((input) => input.value);
+    setTextValue(factInputs()[3]!, 'wrong');
+    fillPartEvidence();
+    await sendAttempt('Submit attempt');
+    await waitFor(
+      () => (container.textContent?.includes('Attempt 2 of 3') ? true : null),
+      'the second attempt',
+    );
+    expect(factInputs().map((input) => input.value)).toEqual(
+      right.map((value, index) => (index === 3 ? '' : value)),
+    );
+    expect(partEvidenceInputs()[4]!.value).toBe('Work and derivation for part 5.');
+    expect(container.textContent).toContain('Your right answers and your explanations are still here.');
+
+    setTextValue(factInputs()[3]!, right[3]!);
+    // The page refuses two attempts in one second.
+    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 5_000);
+    await sendAttempt('Submit attempt');
+    const heading = await waitFor(
+      () => container.querySelector('.attempt-passed h2'),
+      'the passed result',
+    );
+    expect(heading.textContent).toBe('You passed M13');
+    expect(container.querySelectorAll('.course-path')).toHaveLength(1);
+    expect(container.querySelectorAll('.is-fresh')).toHaveLength(1);
   });
 
   it('offers the chapter reset with its scope when no attempts are left', async () => {

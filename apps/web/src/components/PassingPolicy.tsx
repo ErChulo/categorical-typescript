@@ -21,6 +21,10 @@ export function PassingPolicy({ record }: { record: ProgressRecord }) {
   const policy = passingPolicy();
   const check = eligibility(record);
   const required = requiredCapstones().length;
+  // "Met" must not praise work that nobody did. These items show only when there is work to do.
+  const rows = check.items.filter(
+    (item) => item.id === 'assessments' || item.id === 'capstones' || !item.met,
+  );
 
   const count = (id: EligibilityItemId, total: number): string => {
     const item = check.items.find((entry) => entry.id === id);
@@ -57,7 +61,7 @@ export function PassingPolicy({ record }: { record: ProgressRecord }) {
       </p>
 
       <ul className="policy-check">
-        {check.items.map((item) => (
+        {rows.map((item) => (
           <li key={item.id}>
             <span className={`tag ${item.met ? 'tag-ok' : 'tag-warn'}`}>
               {item.met ? t('policy.met') : t('policy.outstanding')}

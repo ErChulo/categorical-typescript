@@ -12,6 +12,8 @@ export function ExcelPage() {
     (total, module) => total + module.practiceTarget,
     0,
   );
+  const open = EXCEL_MODULES.filter((module) => module.status === 'draft');
+  const planned = EXCEL_MODULES.filter((module) => module.status !== 'draft');
 
   return (
     <div className="stack">
@@ -34,7 +36,7 @@ export function ExcelPage() {
       <section>
         <h2>{t('excel.modules')}</h2>
         <ul className="module-list">
-          {EXCEL_MODULES.map((module) => (
+          {open.map((module) => (
             <li key={module.id}>
               <div className="module-row">
                 <div>
@@ -50,19 +52,25 @@ export function ExcelPage() {
                   </p>
                 </div>
                 <div className="module-actions">
-                  {module.status === 'draft' ? (
-                    <Link className="button button-small" to={`/${lang}/excel/${module.id}`}>
-                      {t('excel.open')}
-                    </Link>
-                  ) : (
-                    <span className="tag">{t('excel.planned')}</span>
-                  )}
+                  <Link className="button button-small" to={`/${lang}/excel/${module.id}`}>
+                    {t('excel.open')}
+                  </Link>
                 </div>
               </div>
             </li>
           ))}
         </ul>
-        <p className="small muted">{t('excel.itemsNote')}</p>
+        <details className="self-check">
+          <summary>{t('excel.plannedList', { count: planned.length })}</summary>
+          <ul>
+            {planned.map((module) => (
+              <li key={module.id}>
+                <span className="mono">{module.id}</span> {pick(module.title)}
+              </li>
+            ))}
+          </ul>
+          <p className="small muted">{t('excel.itemsNote')}</p>
+        </details>
       </section>
 
       <p className="small muted">{t('excel.targetBlocked')}</p>

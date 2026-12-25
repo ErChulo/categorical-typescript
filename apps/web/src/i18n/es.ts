@@ -263,9 +263,8 @@ export const es: Dictionary = {
   'chapter.nextLesson': 'Siguiente lección',
   'chapter.copy': 'Copiar',
   'chapter.copied': 'Copiado',
-  'chapter.planned': '{count} lecciones más previstas',
-  'chapter.plannedOne': '1 lección más prevista',
   'chapter.complete': 'Marcar lección como completa',
+  'chapter.takeAssessment': 'Hacer la evaluación de {module}',
   'chapter.completed': 'Lección completa',
   'chapter.back': 'Volver al plan de estudios',
   'chapter.position': 'Sección {index} de {total}:',
@@ -327,6 +326,8 @@ export const es: Dictionary = {
   'workbench.blocked':
     'El borrador guardado no pasó su revisión, así que esta página no lo cargó ni lo sobrescribirá.',
   'workbench.startNew': 'Empezar un borrador nuevo',
+  'workbench.example': 'Rellenar con un ejemplo',
+  'workbench.unbuilt': 'Hay {count} etapas más que no están construidas',
   'workbench.stage.requirement': 'Requisito original',
   'workbench.stage.annotation': 'Anotación semántica',
   'workbench.stage.logic': 'Predicados',
@@ -334,8 +335,6 @@ export const es: Dictionary = {
   'workbench.stage.types': 'Declaraciones de tipo',
   'workbench.stage.code': 'Funciones',
   'workbench.stage.tests': 'Pruebas independientes',
-  'workbench.stage.now': 'En esta compilación',
-  'workbench.stage.soon': 'No construida',
   'workbench.role.entity': 'Entidad',
   'workbench.role.attribute': 'Atributo',
   'workbench.role.value': 'Valor',
@@ -440,7 +439,7 @@ export const es: Dictionary = {
     'Estas respuestas aparecen solo tras aprobar o agotar los tres intentos. Compara tu trabajo con ellas; no son un segundo calificador.',
   'assessment.referenceAnswer': 'Respuesta de referencia:',
   'assessment.modulePassed':
-    'El módulo {module} está aprobado.',
+    'Aprobaste {module}',
   'assessment.nextModule': 'Ir a {module} →',
   'assessment.pendingPass':
     'El intento aprobó, pero el módulo aún no está aprobado. Completa todas las lecciones de este módulo y aprueba su requisito previo.',
@@ -453,6 +452,8 @@ export const es: Dictionary = {
   'assessment.lessonsFirst':
     'Completa también todas las lecciones de este módulo. El aprobado del módulo las necesita.',
   'assessment.lastAttempt': 'Último intento',
+  'assessment.carried':
+    'Tus respuestas correctas y tus explicaciones siguen aquí. Escribe respuestas nuevas en los campos en blanco.',
   'assessment.score':
     '{correct} de {total} respuestas son correctas.',
   'assessment.noAttempts':
@@ -522,7 +523,7 @@ export const es: Dictionary = {
   'excel.items': '{count} ejercicios de práctica previstos',
   'excel.itemsNote': 'Los recuentos son objetivos de la vía completa. No hay ejercicios en esta revisión.',
   'excel.open': 'Abrir este módulo',
-  'excel.planned': 'Previsto',
+  'excel.plannedList': 'Hay {count} módulos más previstos',
   'excel.targetBlocked':
     'Excel, Office Scripts y VBA no se ejecutan en este repositorio. Cada artefacto es texto candidato hasta que se ejecute en un destino declarado.',
   'excel.coreIsolation':

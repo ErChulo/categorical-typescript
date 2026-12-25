@@ -983,15 +983,9 @@ details[open] > .lesson-summary .lesson-toggle::before {
   container-type: inline-size;
 }
 
-/* Reading stays at a comfortable line length; the interactive lab may use the full width. */
-.lesson-body > .lesson-section {
+/* Each section rule has the full width, so the rules make one edge. Text keeps a comfortable line. */
+.lesson-body > .lesson-section > :is(ul, ol, .figure-check) {
   max-width: var(--prose);
-}
-
-.lesson-body > .lesson-section.composition-lab,
-.lesson-body > .lesson-section.worked-example,
-.lesson-body > .lesson-section:has(> .diagram-figure) {
-  max-width: none;
 }
 
 .lesson-body > .lesson-actions {
@@ -1514,20 +1508,33 @@ section.phase {
   list-style: none;
 }
 
-/* On a phone the closed phases below are the same list. */
-@media (max-width: 40rem) {
-  .phase-nav {
-    display: none;
-  }
-}
-
 .phase-nav li {
   margin: 0;
 }
 
 .phase-nav a {
+  position: relative;
   display: inline-block;
   padding: 0.25rem 0;
+}
+
+/* On a phone the letters make one short row. */
+@media (max-width: 40rem) {
+  .phase-nav ul {
+    gap: 0;
+  }
+  .phase-nav a {
+    min-width: 2.25rem;
+    padding: 0.4rem 0.6rem 0.4rem 0;
+  }
+  .phase-nav-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .module-list,
@@ -2046,6 +2053,11 @@ section.phase {
   flex: 1 1 14rem;
 }
 
+/* The same margin as a field, so the button stands on the line of the inputs. */
+.form-row > .button {
+  margin-bottom: 0.9rem;
+}
+
 .input,
 .select,
 .textarea {
@@ -2216,7 +2228,9 @@ section.phase {
   margin-top: 0;
 }
 
+/* The position keeps a hidden absolute label of a formula inside the scroll area. */
 .table-scroll {
+  position: relative;
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
@@ -2716,10 +2730,17 @@ section.phase {
   font-size: 15px;
 }
 .composition-node-value {
-  fill: var(--accent-strong);
+  font-weight: 600;
 }
-.composition-diagram.is-narrow :is(.composition-node-name, .composition-node-value, .composition-arrow-label) {
-  font-size: 13px;
+.composition-node-value.is-money {
+  fill: var(--money);
+}
+.composition-node-role {
+  fill: var(--muted);
+  font-size: 14px;
+}
+.composition-diagram.is-narrow text {
+  font-size: 14px;
 }
 /* Each path has its own line from the start, as in the legend. A step makes its line thick. */
 .composition-arrow {
@@ -2900,6 +2921,10 @@ section.phase {
   overflow-wrap: anywhere;
 }
 
+.math-arrow {
+  font-family: var(--font-body);
+}
+
 .inline-math.is-short {
   white-space: nowrap;
 }
@@ -3012,6 +3037,7 @@ h3 + .evidence {
 }
 .diagram {
   display: block;
+  margin-inline: auto;
   max-width: 100%;
   height: auto;
 }
@@ -3421,10 +3447,11 @@ h3 + .evidence {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-/* Only the line steps back. The label stays easy to read. */
-.diagram-canvas[data-follow='first'] :is(.diagram-arrow, .diagram-head).is-second,
-.diagram-canvas[data-follow='second'] :is(.diagram-arrow, .diagram-head).is-first {
-  opacity: 0.3;
+/* Only the line steps back, and it stays visible. The labels and the key do not change. */
+.diagram-canvas[data-follow='first'] .diagram .diagram-arrow.is-second,
+.diagram-canvas[data-follow='second'] .diagram .diagram-arrow.is-first {
+  stroke: var(--control-edge);
+  stroke-width: 1.25;
 }
 .diagram-canvas[data-follow='second'] .diagram-arrow.is-shared {
   stroke: var(--text);
@@ -3544,6 +3571,7 @@ h3 + .evidence {
 }
 .exercise-actions > p {
   flex: 1 0 100%;
+  max-width: none;
   margin: 0;
 }
 

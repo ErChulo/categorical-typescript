@@ -11,8 +11,8 @@ export function homeFigure(lang: Lang): LessonFigure {
   const label = LABELS[lang];
   return {
     caption: {
-      en: 'Path 1 writes a rule as a program and runs it on an example. Path 2 calculates the same example by hand. When the two answers agree for each example, the square commutes.',
-      es: 'El camino 1 escribe una regla como programa y lo ejecuta con un ejemplo. El camino 2 calcula el mismo ejemplo a mano. Cuando las dos respuestas coinciden en cada ejemplo, el cuadrado conmuta.',
+      en: 'Path 1 writes a rule as a program and runs it on an example. Path 2 calculates the same example by hand. When the two answers are equal for each example, the two paths agree: the square commutes.',
+      es: 'El camino 1 escribe una regla como programa y lo ejecuta con un ejemplo. El camino 2 calcula el mismo ejemplo a mano. Cuando las dos respuestas son iguales en cada ejemplo, los dos caminos coinciden: el cuadrado conmuta.',
     },
     diagram: {
       schemaVersion: 1,

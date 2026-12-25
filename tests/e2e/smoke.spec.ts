@@ -864,7 +864,7 @@ for (const scenario of REVIEWED_ASSESSMENT_SCENARIOS) {
 
     await page.goto(`/en/assessment/${moduleId}`);
     await expect(
-      page.getByText(`Module ${moduleId} is passed.`),
+      page.getByRole('heading', { name: `You passed ${moduleId}` }),
     ).toBeVisible();
     await expect(page.locator('.reference-answer')).toHaveCount(5);
     await expect(page.locator('.attempt-list')).toContainText('10 of 10 correct');
