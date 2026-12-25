@@ -5,7 +5,9 @@
 > `docs/CURRENT-STATE.md` gives the current state. No certificate is planned (section U).
 
 Baseline: **SPEC-v1**, the owner kickoff document `categorical-typescript-master-kickoff.md`
-(43,745 characters, 15 sections). The verbatim copy belongs at `docs/spec/` (see OI-001).
+(43,745 characters, 15 sections). The first agent session read it and did not save it, so the original is
+lost (OI-001, closed 2026-12-25). This register and ADR 0027 are the baseline. A section number such as
+"§4" points to the lost document and cannot be checked.
 
 Each requirement below has a stable ID, a spec section, a check and a status. Status values:
 `MET` (observed in this tree, with evidence), `PARTIAL`, `NOT STARTED`, `BLOCKED`.

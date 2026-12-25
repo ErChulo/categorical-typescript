@@ -1,7 +1,7 @@
 # Acceptance gates
 
 Status: baseline gates G01 to G20 from SPEC-v1 §13, plus G21 to G34 from the owner amendments. The
-verbatim SPEC-v1 copy is still missing (OI-001), so G01 to G20 are not restated here. They stay in
+original SPEC-v1 is lost (OI-001, closed), so G01 to G20 are not restated here. They stay in
 force and are tracked in `docs/REQUIREMENTS.md`. The responsive refinement of G18 and G30 is
 tracked as RL01 to RL16. The counts of source records, lessons, inventory items and concepts are
 in `docs/CURRENT-STATE.md`. A row names a count only when the criterion sets the number, such as
@@ -282,7 +282,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 
 ## G18 (refinement) — Responsive layout and adaptive workspace (AMD-010-R1)
 
-The verbatim G18 text is still missing (OI-001). These rows are the added checks the refinement
+The original G18 text is lost (OI-001). These rows are the added checks the refinement
 requires under G18 and G30. A row is `PASS` only with a run or an inspectable artifact.
 
 | ID | Criterion | Evidence in this tree | Status |

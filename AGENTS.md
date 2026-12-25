@@ -4,9 +4,8 @@ This file is tool-neutral. It applies to any agent or person who changes this re
 
 ## Source of truth
 
-The owner specification is the baseline for all work. It is referenced in
-`docs/REQUIREMENTS.md` as SPEC-v1. Every requirement ID in that file points to a section of the
-specification. Do not weaken a requirement. Do not remove a requirement. Material deviations need
+`docs/REQUIREMENTS.md` and ADR 0027 are the baseline for all work. The original specification (SPEC-v1)
+is lost: the first agent session did not save it (OI-001). Do not ask the owner for it. Do not weaken a requirement. Do not remove a requirement. Material deviations need
 owner approval and an ADR.
 
 ## Before you edit

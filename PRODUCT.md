@@ -43,7 +43,7 @@ offline.
 - Every written lesson is open. Prerequisites gate the pass of a module or a capstone. A module
   cannot pass without a graded attempt.
 - The course is self-study. No instructor sets the pace and no group reports exist.
-- The owner specification is SPEC-v1. Owner amendments AMD-001 to AMD-014 take precedence over
+- The original specification, SPEC-v1, is lost; `docs/REQUIREMENTS.md` is the baseline. Owner amendments AMD-001 to AMD-014 take precedence over
   it where they conflict.
 
 ## Capabilities and Constraints

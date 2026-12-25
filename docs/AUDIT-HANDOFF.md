@@ -36,7 +36,8 @@ Report the exit code of each command. A command that you did not run is NOT VERI
 
 - Agents wrote and reviewed the lessons, the assessments, the Spanish text and this file. No human
   expert reviewed them.
-- The owner specification is not in the repository (OI-001). Nobody can compare the requirements with it.
+- The first agent session did not save the original specification (OI-001). Nobody can compare the
+  requirements with it.
 - A source record shows that a page was stored. It does not show that the page is the best source.
 - The client has the answers. A person who controls the browser can make a false record.
 - The Excel formulas never ran in Excel (OI-036).

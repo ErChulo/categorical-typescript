@@ -1,11 +1,10 @@
 # Open items
 
 Ordered by what blocks the most work. An item is closed only with evidence. Each item below needs a
-file, a device, a licence or a decision that only the owner can give.
+device, Microsoft Excel or a decision of the owner.
 
 | ID | Item | Why it matters | Blocked by |
 |---|---|---|---|
-| OI-001 | The verbatim owner specification is not in `docs/spec/` | Gate G20 needs a copy; the requirement IDs cite it | The owner must add the file. No other person has it |
 | OI-010 | No person used a screen reader on the course | Gate G18, RL13. The automatic contrast and DOM checks pass (`docs/A11Y-AUDIT.md`), but they do not replace NVDA, VoiceOver or TalkBack | A person with a device and a screen reader |
 | OI-031 | The browser tests did not run on real devices | G24.04, G24.10, G25.07. The suite has 72 Chromium tests. The runs in Firefox and WebKit are of 2026-12-19 (`docs/CROSS-BROWSER.md`), so they are older than the workbench stages of ADR 0030 | Real phones and tablets, and a machine with Firefox and WebKit |
 | OI-038 | Some responsive checks need a person or a device | RL04, RL11, RL13: virtual keyboard, safe areas, 200% zoom, contrast of parts that are not text. `docs/RESPONSIVE-LAYOUT-AUDIT.md` has the automatic checks | The same devices as OI-010 and OI-031 |
@@ -16,6 +15,7 @@ file, a device, a licence or a decision that only the owner can give.
 
 | ID | Item | Closed | Evidence |
 |---|---|---|---|
+| OI-001 | The original specification (SPEC-v1) is not in the repository | Closed 2026-12-25 by the owner: accepted as lost | The first agent session (2026-12-10) read the document and wrote `docs/REQUIREMENTS.md`, but did not save it. It is in no commit of any branch. The baseline is now `docs/REQUIREMENTS.md` with ADR 0027. Limit: nobody can compare the register with the original words |
 | OI-006 | No TypeScript compiler in the browser | Closed 2026-12-25 | ADR 0030. The workbench loads TypeScript 7.1.2 on request; `compilerSession.test.mjs` and `tests/e2e/compiler.spec.ts`. The lessons and assessments still run no TypeScript |
 | OI-007 | No execution sandbox and no threat model | Closed 2026-12-25 | ADR 0030 has the threat model; `tests/e2e/compiler.spec.ts` tries 11 ways out, a loop with no end and long output, in Chromium |
 | OI-008 | No visual model in the workbench | Closed 2026-12-25 | The model stage: objects, arrows and equations with a drawing from the IR of ADR 0008; `workbenchModel.test.ts` and the browser test |
