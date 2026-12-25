@@ -1,0 +1,81 @@
+const m=5,e="M29.L2",p="M29",t={en:"Build a payment plan from a debt",es:"Crea un plan de pagos a partir de una deuda"},n=["C-RECURSION-SCHEMES"],a={IC01:{status:"present",evidence:"sections.0 states a fictional pension rule in prose"},IC02:{status:"present",evidence:"prerequisites"},IC03:{status:"present",evidence:"sections.1 shows the simple solution before the abstraction in sections.2"},IC04:{status:"present",evidence:"sections.2 gives the definition"},IC05:{status:"present",evidence:"sections.2 explains each symbol and new term"},IC06:{status:"planned"},IC07:{status:"present",evidence:"example.steps TypeScript"},IC08:{status:"present",evidence:"sections and example.steps explain the syntax"},IC09:{status:"present",evidence:"example.steps"},IC10:{status:"present",evidence:"the files show an expected compiler error or a failing counterexample"},IC11:{status:"present",evidence:"sections.3 separates what the compiler checks, what tests sample and what a proof shows"},IC12:{status:"present",evidence:"example.steps"},IC13:{status:"present",evidence:"practice"},IC14:{status:"present",evidence:"example.steps gives the compile and test commands and the number of tests"},IC15:{status:"present",evidence:"sections.0 or sections.3 connects the other lessons"},IC16:{status:"present",evidence:"provenance.sourceRefs"}},s={modules:["M28"],lessons:["M29.L1"]},o={minimum:"7.0.2",features:["generics","interfaces"],compilerOptions:["strict"],runtime:{node:">=22.11.0",browser:"ES2022"},compatibility:"compatible",deprecations:[]},r={status:"pending",classification:["EX-003","EX-004"],origin:"mathematical-or-domain-adaptation",domain:"pensions",sourceRefs:[{sourceId:"SRC-CTFP-COALGEBRAS",locator:"24.6 Coalgebras",supportedClaim:"A terminal coalgebra is usually read in programming as a recipe that generates data, which can be infinite."},{sourceId:"SRC-CTFP-CATAMORPHISMS",locator:"24.4 Catamorphisms",supportedClaim:"The catamorphism changes an algebra into a function on the fixed point of the functor."}],adaptationDescription:"Coalgebras and catamorphisms come from chapter 24 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",reviewStatus:"draft"},d=[{en:"Write one step that gives a value and a new state.",es:"Escribir un paso que dé un valor y un estado nuevo."},{en:"Build a list from this step.",es:"Construir una lista a partir de este paso."},{en:"Show that the building ends.",es:"Mostrar que la construcción termina."}],l=[{heading:{en:"When does the debt end?",es:"¿Cuándo termina la deuda?"},paragraphs:[{en:"You have one number, the debt, and you need a full list of payments. This time the list grows out of the value.",es:"Tienes un número, la deuda, y necesitas una lista completa de pagos. Esta vez la lista nace del valor."},{en:'The rule (fictional): "A member received too much money and must give it back. The member pays the same amount each month. In the last month the member pays only the rest. Show the plan of all the payments."',es:"La regla (ficticia): «Un miembro recibió demasiado dinero y debe devolverlo. El miembro paga el mismo importe cada mes. En el último mes paga solo el resto. Muestra el plan de todos los pagos»."},{en:"The debt and the monthly amount are whole cents of more than 0. A debt of 0 has an empty plan.",es:"La deuda y el importe mensual son céntimos enteros mayores que 0. Una deuda de 0 tiene un plan vacío."}]},{heading:{en:"Subtract in a loop",es:"Resta en un bucle"},paragraphs:[{en:"The simple solution is a `while` loop: take the smaller of the amount and the rest, add it to the list, and subtract it. It is correct and easy to read.",es:"La solución simple es un bucle `while`: toma el menor entre el importe y el resto, añádelo a la lista y réstalo. Es correcta y fácil de leer."},{en:"If the monthly amount is 0, the loop never ends. The rule of one month, the change of the debt and the condition to stop are mixed in the loop.",es:"Si el importe mensual es 0, el bucle no termina nunca. La regla de un mes, el cambio de la deuda y la condición de parada están mezclados en el bucle."}],predict:{question:{en:"Somebody types the monthly amount as -5 by mistake. The debt is 1000. What does the loop do?",es:"Alguien escribe por error -5 como importe mensual. La deuda es 1000. ¿Qué hace el bucle?"},options:[{text:{en:"It stops immediately.",es:"Para de inmediato."},correct:!1,feedback:{en:"It stops only when the rest is 0 or less, and the rest is 1000.",es:"Para solo cuando el resto es 0 o menos, y el resto es 1000."}},{text:{en:"The debt grows, and the loop never ends.",es:"La deuda crece, y el bucle no termina nunca."},correct:!0,feedback:{en:"The smaller of -5 and 1000 is -5. To subtract -5 is to add 5, so the rest is 1005, then 1010, and so on.",es:"El menor de -5 y 1000 es -5. Restar -5 es sumar 5, así que el resto es 1005, después 1010, etcétera."}},{text:{en:"It gives an empty plan.",es:"Da un plan vacío."},correct:!1,feedback:{en:"The rest is more than 0, so the loop starts.",es:"El resto es mayor que 0, así que el bucle empieza."}}]}},{heading:{en:"Coalgebra and unfold",es:"Coálgebra y despliegue"},paragraphs:[{en:"A fold takes a list and gives one value. An unfold goes in the other direction: it takes one value and builds a list. An algebra puts parts together. A coalgebra takes a state apart: `Step<S, A>` gives a value `A` and the next state `S`, or `undefined` to stop.",es:"Un plegado toma una lista y da un valor. Un despliegue va en la otra dirección: toma un valor y construye una lista. Un álgebra junta partes. Una coálgebra separa un estado: `Step<S, A>` da un valor `A` y el estado siguiente `S`, o `undefined` para parar."},{en:"Here the state is the debt. The step is `monthly(amount)`: it gives the payment and the rest. The function `unfold` calls the step until it gives `undefined`.",es:"Aquí el estado es la deuda. El paso es `monthly(amount)`: da el pago y el resto. La función `unfold` llama al paso hasta que da `undefined`."},{en:"An unfold and then a fold is a frequent form. For example, build the plan and add its payments. The result must be the original debt, and this is a good test.",es:"Un despliegue y después un plegado es una forma frecuente. Por ejemplo, construye el plan y suma sus pagos. El resultado debe ser la deuda original, y esta es una buena prueba."}],statements:[{kind:"definition",name:{en:"Coalgebra",es:"Coálgebra"},formula:"step : S → (A × S) + 1",meaning:{en:"One step gives a value and the next state, or it stops. In the code, `undefined` is the stop.",es:"Un paso da un valor y el estado siguiente, o para. En el código, `undefined` es la parada."}}],chart:{kind:"staircase",caption:{en:"Each step of the stairs is a state: the debt that is left. Each drop is one payment, and the plan is the list of the drops. At 0 the step function gives `undefined`, and the stairs end.",es:"Cada peldaño es un estado: la deuda que queda. Cada caída es un pago, y el plan es la lista de las caídas. En 0 la función del paso da `undefined`, y la escalera termina."},input:{en:"Payment each month",es:"Pago de cada mes"},start:400,unit:{en:"Debt in cents (fictional).",es:"Deuda en céntimos (ficticia)."},total:1e3,choices:[200,250,400,500],check:{question:{en:"The member wants to see the debt that is left next to each payment. What do you change?",es:"El miembro quiere ver la deuda que queda junto a cada pago. ¿Qué cambias?"},options:[{text:{en:"The value that the step gives",es:"El valor que da el paso"},correct:!0,feedback:{en:"The step knows the payment and the rest, so it can give the two in one value. The states stay the same.",es:"El paso conoce el pago y el resto, así que puede dar los dos en un solo valor. Los estados no cambian."}},{text:{en:"The function `unfold`",es:"La función `unfold`"},correct:!1,feedback:{en:"`unfold` only repeats the step. It does not know what a value contains.",es:"`unfold` solo repite el paso. No sabe qué contiene un valor."}},{text:{en:"The condition to stop",es:"La condición de parada"},correct:!1,feedback:{en:"The plan ends at the same place, so the condition is the same.",es:"El plan termina en el mismo lugar, así que la condición es la misma."}}]}}},{heading:{en:"What each check shows",es:"Qué muestra cada comprobación"},paragraphs:[{en:"The compiler checks the types of the value and of the state. It does not check that the list ends. A step that always gives a value compiles, and `unfold` then never returns.",es:"El compilador comprueba los tipos del valor y del estado. No comprueba que la lista termine. Un paso que siempre da un valor compila, y entonces `unfold` no vuelve nunca."},{en:"The tests sample a debt with a rest, an exact debt, a debt of 0 and wrong amounts.",es:"Las pruebas muestrean una deuda con resto, una deuda exacta, una deuda de 0 e importes incorrectos."},{en:"The proof that it ends: the debt is a whole number from 0. `paymentPlan` accepts only an amount from 1, so each payment is 1 or more while the debt is more than 0. Each step makes the debt smaller, and it never goes under 0. A whole number cannot become smaller without end, so the debt becomes 0 and the step stops.",es:"La demostración de que termina: la deuda es un número entero desde 0. `paymentPlan` acepta solo un importe desde 1, así que cada pago es 1 o más mientras la deuda es mayor que 0. Cada paso hace menor la deuda, y nunca baja de 0. Un número entero no puede disminuir sin fin, así que la deuda llega a 0 y el paso para."}],evidence:["compiler","tests","proof"]}],i={intro:{en:"Continue in pension-lab. Compare a while loop with a step and an unfold.",es:"Continúa en pension-lab. Compara un bucle while con un paso y un despliegue."},steps:[{text:"cd pension-lab",language:"bash",kind:"command",comment:{en:"Enters the project folder.",es:"Entra en la carpeta del proyecto."}},{text:`// src/debt-simple.ts
+export function simplePlan(debt: number, amount: number): readonly number[] {
+  const plan: number[] = [];
+  let rest = debt;
+  while (rest > 0) {
+    const payment = Math.min(amount, rest);
+    plan.push(payment);
+    rest -= payment;
+  }
+  return plan;
+}
+`,language:"typescript",kind:"code",comment:{en:"Do not call it with an amount of 0. It does not end.",es:"No la llames con un importe de 0. No termina."}},{text:`// src/debt.ts
+export type Step<S, A> = (state: S) => { readonly value: A; readonly next: S } | undefined;
+
+export function unfold<S, A>(step: Step<S, A>, start: S): readonly A[] {
+  const values: A[] = [];
+  let current = step(start);
+  while (current !== undefined) {
+    values.push(current.value);
+    current = step(current.next);
+  }
+  return values;
+}
+
+export const monthly =
+  (amount: number): Step<number, number> =>
+  (debt) => {
+    if (debt <= 0) return undefined;
+    const payment = Math.min(amount, debt);
+    return { value: payment, next: debt - payment };
+  };
+
+export function paymentPlan(debt: number, amount: number): readonly number[] | undefined {
+  const correct =
+    Number.isSafeInteger(debt) && debt >= 0 && Number.isSafeInteger(amount) && amount >= 1;
+  return correct ? unfold(monthly(amount), debt) : undefined;
+}
+`,language:"typescript",kind:"code",comment:{en:"`monthly` is the rule for one month. `paymentPlan` checks the numbers first.",es:"`monthly` es la regla de un mes. `paymentPlan` comprueba primero los números."}},{text:`// src/debt-checks.ts
+import { unfold, type Step } from './debt.js';
+
+// @ts-expect-error a step must also give the next state.
+export const noNext: Step<number, number> = (debt) => (debt > 0 ? { value: 1 } : undefined);
+
+// The value can have a different type from the state.
+export const labels = (debt: number): readonly string[] =>
+  unfold((rest) => (rest > 0 ? { value: \`rest \${rest}\`, next: rest - 100 } : undefined), debt);
+`,language:"typescript",kind:"code",comment:{en:"One line is an expected error.",es:"Una línea es un error esperado."}},{text:`// test/debt.test.js
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { simplePlan } from '../dist/debt-simple.js';
+import { monthly, paymentPlan } from '../dist/debt.js';
+import { labels } from '../dist/debt-checks.js';
+
+test('one month gives a payment and the rest', () => {
+  assert.deepEqual(monthly(400)(1000), { value: 400, next: 600 });
+  assert.deepEqual(monthly(400)(200), { value: 200, next: 0 });
+  assert.equal(monthly(400)(0), undefined);
+});
+
+test('the plan agrees with the loop', () => {
+  assert.deepEqual(paymentPlan(1000, 400), [400, 400, 200]);
+  for (const [debt, amount] of [[1000, 400], [800, 400], [0, 400], [5, 1]]) {
+    assert.deepEqual(paymentPlan(debt, amount), simplePlan(debt, amount));
+  }
+});
+
+test('the payments add to the debt', () => {
+  for (const debt of [0, 1, 999, 1000]) {
+    assert.equal(paymentPlan(debt, 7).reduce((sum, payment) => sum + payment, 0), debt);
+  }
+});
+
+test('wrong numbers give no plan', () => {
+  for (const amount of [0, -5, 1.5]) assert.equal(paymentPlan(1000, amount), undefined);
+});
+
+test('a step can give texts', () => {
+  assert.deepEqual(labels(250), ['rest 250', 'rest 150', 'rest 50']);
+});
+`,language:"javascript",kind:"code",comment:{en:"The third test joins an unfold and a fold.",es:"La tercera prueba une un despliegue y un plegado."}},{text:"npx tsc",language:"bash",kind:"command",comment:{en:"Checks the types and writes dist. A clean run prints nothing and exits with code 0.",es:"Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."}},{text:"node --test test/debt.test.js",language:"bash",kind:"command",comment:{en:"Runs the tests. 5 tests pass.",es:"Ejecuta las pruebas. Pasan 5 pruebas."}}],notes:[]},u=[{id:"M29.L2.P1",question:{en:"Give the plan for a debt of 1250 and a monthly amount of 500. How many times does `unfold` call the step?",es:"Da el plan de una deuda de 1250 y un importe mensual de 500. ¿Cuántas veces llama `unfold` al paso?"},answer:{en:"The plan is `[500, 500, 250]`. There are 4 calls: three calls give a payment, and the last call gives `undefined`.",es:"El plan es `[500, 500, 250]`. Hay 4 llamadas: tres dan un pago, y la última da `undefined`."}},{id:"M29.L2.P2",question:{en:"A step for the state `n` gives `{ value: n, next: n + 1 }` and never `undefined`. Does it compile? What does `unfold` do?",es:"Un paso para el estado `n` da `{ value: n, next: n + 1 }` y nunca `undefined`. ¿Compila? ¿Qué hace `unfold`?"},answer:{en:"It compiles, and `unfold` does not end: it adds values until the program has no memory. The state becomes larger, so the argument of the proof does not apply.",es:"Compila, y `unfold` no termina: añade valores hasta que el programa no tiene memoria. El estado crece, así que el argumento de la demostración no se aplica."}},{id:"M29.L2.P3",question:{en:'New fictional rule: "The plan also shows the rest after each payment." What do you change?',es:"Regla ficticia nueva: «El plan muestra también el resto después de cada pago». ¿Qué cambias?"},answer:{en:"Change the value of the step: `{ value: { payment, rest: debt - payment }, next: debt - payment }`, with the type `Step<number, { payment: number; rest: number }>`. Change also the return type of `paymentPlan` to `readonly { payment: number; rest: number }[] | undefined`. For 1000 and 400 the rests are 600, 200 and 0. The first three tests must change, because each value is now a record. `unfold` does not change.",es:"Cambia el valor del paso: `{ value: { payment, rest: debt - payment }, next: debt - payment }`, con el tipo `Step<number, { payment: number; rest: number }>`. Cambia también el tipo de retorno de `paymentPlan` a `readonly { payment: number; rest: number }[] | undefined`. Con 1000 y 400 los restos son 600, 200 y 0. Las tres primeras pruebas deben cambiar, porque cada valor es ahora un registro. `unfold` no cambia."}}],c={schemaVersion:5,id:e,moduleId:"M29",title:t,concepts:n,instructionalContract:a,prerequisites:s,version:o,provenance:r,objectives:d,sections:l,example:i,practice:u};export{n as concepts,c as default,i as example,e as id,a as instructionalContract,p as moduleId,d as objectives,u as practice,s as prerequisites,r as provenance,m as schemaVersion,l as sections,t as title,o as version};
+//# sourceMappingURL=m29.l2-CZIuDPPE.js.map

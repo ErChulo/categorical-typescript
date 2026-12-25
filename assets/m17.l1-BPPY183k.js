@@ -1,0 +1,82 @@
+const d=5,e="M17.L1",p="M17",t={en:"One algorithm for many types",es:"Un algoritmo para muchos tipos"},a=["C-GENERICS"],s={IC01:{status:"present",evidence:"sections.0 states a fictional pension rule in prose"},IC02:{status:"present",evidence:"prerequisites"},IC03:{status:"present",evidence:"sections.1 shows the simple solution before the abstraction in sections.2"},IC04:{status:"present",evidence:"sections.2 gives the definition"},IC05:{status:"present",evidence:"sections.2 explains each symbol and new term"},IC06:{status:"planned"},IC07:{status:"present",evidence:"example.steps TypeScript"},IC08:{status:"present",evidence:"sections and example.steps explain the syntax"},IC09:{status:"present",evidence:"example.steps"},IC10:{status:"present",evidence:"the files show an expected compiler error or a failing counterexample"},IC11:{status:"present",evidence:"sections.3 separates what the compiler checks, what tests sample and what a proof shows"},IC12:{status:"present",evidence:"example.steps"},IC13:{status:"present",evidence:"practice"},IC14:{status:"present",evidence:"example.steps gives the compile and test commands and the number of tests"},IC15:{status:"present",evidence:"sections.0 or sections.3 connects the other lessons"},IC16:{status:"present",evidence:"provenance.sourceRefs"}},n={modules:["M16"],lessons:[]},i={minimum:"7.0.2",features:["generics","interfaces","strict-null-checks","union-types"],compilerOptions:["strict"],runtime:{node:">=22.11.0",browser:"ES2022"},compatibility:"compatible",deprecations:[]},o={status:"pending",classification:["EX-003","EX-004"],origin:"mathematical-or-domain-adaptation",domain:"pensions",sourceRefs:[{sourceId:"SRC-TS-GENERICS",locator:"Hello World of Generics",supportedClaim:"A type variable captures the type of the argument, so the return type can use it."},{sourceId:"SRC-CTFP-POLYMORPHIC",locator:"10.1 Polymorphic Functions",supportedClaim:"A function that works for any type, with no limitations, is an example of parametric polymorphism."}],adaptationDescription:"The type variable comes from the TypeScript handbook and the term parametric polymorphism from chapter 10 of Category Theory for Programmers. The rule, the data and the code are fictional and agent-written for this course.",reviewStatus:"draft"},r=[{en:"Find the part of two functions that is the same for all types.",es:"Encontrar la parte de dos funciones que es igual para todos los tipos."},{en:"Write a function with a type variable.",es:"Escribir una función con una variable de tipo."},{en:"Explain what `any` loses and what a type variable keeps.",es:"Explicar qué pierde `any` y qué conserva una variable de tipo."}],l=[{heading:{en:"Find the first one",es:"Encuentra el primero"},paragraphs:[{en:"You will see two tasks for two different lists. Do them in your head, and you will notice that you do the same thing.",es:"Vas a ver dos tareas para dos listas distintas. Hazlas mentalmente y notarás que haces lo mismo."},{en:'The rule (fictional): "The office opens the first claim that is still open. The office also calls the first member who is 65 years old or older. If there is none, the office does nothing."',es:"La regla (ficticia): «La oficina abre la primera reclamación que sigue abierta. La oficina también llama al primer miembro que tiene 65 años o más. Si no hay ninguno, la oficina no hace nada»."},{en:"The two sentences have the same shape. There is a list, a predicate and the first element for which the predicate is true. Only the type of the elements and the predicate change.",es:"Las dos frases tienen la misma forma. Hay una lista, un predicado y el primer elemento para el que el predicado es verdadero. Solo cambian el tipo de los elementos y el predicado."}]},{heading:{en:"Write it two times",es:"Escríbelo dos veces"},paragraphs:[{en:"The simple solution writes two functions, `firstOpenClaim` and `firstToCall`. Each one has the same loop. With two rules this is easy to read, and it is a good first version.",es:"La solución simple escribe dos funciones, `firstOpenClaim` y `firstToCall`. Cada una tiene el mismo bucle. Con dos reglas es fácil de leer, y es una buena primera versión."},{en:"With ten rules there are ten loops to test. One function with the type `any` removes the copies, but it loses information. Its result is `any`, so the compiler accepts a field that does not exist.",es:"Con diez reglas hay diez bucles que probar. Una función con el tipo `any` elimina las copias, pero pierde información. Su resultado es `any`, así que el compilador acepta un campo que no existe."}],predict:{question:{en:"The list of claims is empty. What does `firstOpenClaim` give?",es:"La lista de reclamaciones está vacía. ¿Qué da `firstOpenClaim`?"},options:[{text:{en:"`undefined`",es:"`undefined`"},correct:!0,feedback:{en:'The loop does not run, and the last line gives `undefined`. This is "the office does nothing".',es:"El bucle no se ejecuta, y la última línea da `undefined`. Esto es «la oficina no hace nada»."}},{text:{en:"An error when the program runs",es:"Un error cuando el programa se ejecuta"},correct:!1,feedback:{en:"A loop over an empty list is correct. It does no steps.",es:"Un bucle sobre una lista vacía es correcto. No da ningún paso."}}]}},{heading:{en:"A type variable",es:"Una variable de tipo"},paragraphs:[{en:"Write `firstWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined`. The letter `T` is a type variable. It stands for one type, and the call chooses that type. A list of claims gives `T = Claim`, so the predicate receives a claim and the result is a claim or `undefined`.",es:"Escribe `firstWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined`. La letra `T` es una variable de tipo. Representa un tipo, y la llamada elige ese tipo. Una lista de reclamaciones da `T = Claim`, así que el predicado recibe una reclamación y el resultado es una reclamación o `undefined`."},{en:"The body does not know what `T` is. It cannot read a field of an item. It can only give the item to `test`, compare its position and return it. This is the reason that one body is correct for each type.",es:"El cuerpo no sabe qué es `T`. No puede leer un campo de un elemento. Solo puede dar el elemento a `test`, usar su posición y devolverlo. Por eso un solo cuerpo es correcto para cada tipo."},{en:"The rule in prose is now one line for each sentence: `firstWhere(claims, (claim) => claim.open)` and `firstWhere(members, (member) => member.age >= 65)`. The JavaScript method `find` does the same work. We write our own version to see its type.",es:"La regla en prosa es ahora una línea por frase: `firstWhere(claims, (claim) => claim.open)` y `firstWhere(members, (member) => member.age >= 65)`. El método `find` de JavaScript hace el mismo trabajo. Escribimos una versión propia para ver su tipo."}],figure:{caption:{en:"The first row is the function that you write. The call replaces `T` in the full row, so the list and the result always have the same `T`. The last row shows the ages.",es:"La primera fila es la función que escribes. La llamada sustituye `T` en toda la fila, así que la lista y el resultado tienen siempre el mismo `T`. La última fila muestra las edades."},diagram:{schemaVersion:1,kind:"directed-graph",id:"one-body-each-type",title:"One body, and a type for each call",objects:[{id:"t",label:"T[]"},{id:"u",label:"T | undefined"},{id:"c",label:"Claim[]"},{id:"d",label:"Claim | undefined"},{id:"m",label:"Member[]"},{id:"n",label:"Member | undefined"}],arrows:[{id:"f",label:"firstWhere",from:"t",to:"u"},{id:"g",label:"open",from:"c",to:"d"},{id:"h",label:"age >= 65",from:"m",to:"n"}],equations:[],layout:{nodes:[{id:"t",x:0,y:0},{id:"u",x:1,y:0},{id:"c",x:0,y:1},{id:"d",x:1,y:1},{id:"m",x:0,y:2},{id:"n",x:1,y:2}]}},values:{c:"c1, c2, c3",d:"c2",m:"64, 65",n:"65"},check:{question:{en:"You call `firstWhere` with a `string[]`. Which type does the result have?",es:"Llamas a `firstWhere` con un `string[]`. ¿Qué tipo tiene el resultado?"},options:[{text:{en:"`T | undefined`",es:"`T | undefined`"},correct:!1,feedback:{en:"`T` is only a name in the declaration. The call puts a type in its place.",es:"`T` es solo un nombre en la declaración. La llamada pone un tipo en su lugar."}},{text:{en:"`string | undefined`",es:"`string | undefined`"},correct:!0,feedback:{en:"The call gives `T = string` for the full row.",es:"La llamada da `T = string` en toda la fila."}}]}}},{heading:{en:"What each check shows",es:"Qué muestra cada comprobación"},paragraphs:[{en:"The compiler checks that the list, the predicate and the result use the same `T`. It rejects a field that a claim does not have, such as `opened`, with TS2551. It makes you treat `undefined`. It does not check that you return the first element: a function that returns the last one has the same type.",es:"El compilador comprueba que la lista, el predicado y el resultado usen el mismo `T`. Rechaza un campo que una reclamación no tiene, como `opened`, con TS2551. Te obliga a tratar `undefined`. No comprueba que devuelvas el primer elemento: una función que devuelve el último tiene el mismo tipo."},{en:"The tests sample two element types, a list with two matches, a list without a match and an empty list.",es:"Las pruebas muestrean dos tipos de elemento, una lista con dos coincidencias, una lista sin coincidencias y una lista vacía."},{en:"A proof uses the loop. When the loop returns item `k`, the test was false for each item before `k`. So the result is the first match, for each list, each `T` and each predicate that gives the same answer for the same item.",es:"Una demostración usa el bucle. Cuando el bucle devuelve el elemento `k`, el predicado fue falso para cada elemento anterior a `k`. Por tanto, el resultado es la primera coincidencia, para cada lista, cada `T` y cada predicado que da la misma respuesta al mismo elemento."}],evidence:["compiler","tests","proof"]}],c={intro:{en:"Continue in pension-lab. Save the two copies, then the generic function that replaces them.",es:"Continúa en pension-lab. Guarda las dos copias y luego la función genérica que las sustituye."},steps:[{text:"cd pension-lab",language:"bash",kind:"command",comment:{en:"Enters the project folder.",es:"Entra en la carpeta del proyecto."}},{text:`// src/office.ts
+export interface Claim {
+  readonly id: string;
+  readonly open: boolean;
+}
+
+export interface Member {
+  readonly name: string;
+  readonly age: number;
+}
+`,language:"typescript",kind:"code",comment:{en:"It has the two kinds of record of the rule.",es:"Tiene los dos tipos de registro de la regla."}},{text:`// src/first-simple.ts
+import type { Claim, Member } from './office.js';
+
+export function firstOpenClaim(claims: readonly Claim[]): Claim | undefined {
+  for (const claim of claims) {
+    if (claim.open) return claim;
+  }
+  return undefined;
+}
+
+export function firstToCall(members: readonly Member[]): Member | undefined {
+  for (const member of members) {
+    if (member.age >= 65) return member;
+  }
+  return undefined;
+}
+`,language:"typescript",kind:"code",comment:{en:"The two loops are the same.",es:"Los dos bucles son iguales."}},{text:`// src/first.ts
+export function firstWhere<T>(
+  items: readonly T[],
+  test: (item: T) => boolean,
+): T | undefined {
+  for (const item of items) {
+    if (test(item)) return item;
+  }
+  return undefined;
+}
+`,language:"typescript",kind:"code",comment:{en:"T is the type variable.",es:"T es la variable de tipo."}},{text:`// src/first-checks.ts
+import type { Claim } from './office.js';
+import { firstWhere } from './first.js';
+
+const claims: readonly Claim[] = [{ id: 'c1', open: true }];
+
+// @ts-expect-error a claim has no field opened.
+export const wrongField = firstWhere(claims, (claim) => claim.opened);
+
+// @ts-expect-error the result can be undefined.
+export const tooSoon: string = firstWhere(claims, (claim) => claim.open).id;
+`,language:"typescript",kind:"code",comment:{en:"The two marked lines are expected errors.",es:"Las dos líneas marcadas son errores esperados."}},{text:`// test/first.test.js
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { firstOpenClaim, firstToCall } from '../dist/first-simple.js';
+import { firstWhere } from '../dist/first.js';
+
+const claims = [
+  { id: 'c1', open: false },
+  { id: 'c2', open: true },
+  { id: 'c3', open: true },
+];
+const members = [
+  { name: 'Member A', age: 64 },
+  { name: 'Member B', age: 65 },
+];
+
+test('the generic function finds the first open claim', () => {
+  assert.equal(firstWhere(claims, (claim) => claim.open)?.id, 'c2');
+});
+
+test('the same function works for members', () => {
+  assert.equal(firstWhere(members, (member) => member.age >= 65)?.name, 'Member B');
+});
+
+test('no match gives undefined', () => {
+  assert.equal(firstWhere(members, (member) => member.age >= 70), undefined);
+  assert.equal(firstWhere([], () => true), undefined);
+});
+
+test('it agrees with the two copies', () => {
+  assert.equal(firstWhere(claims, (claim) => claim.open), firstOpenClaim(claims));
+  assert.equal(firstWhere(members, (member) => member.age >= 65), firstToCall(members));
+});
+`,language:"javascript",kind:"code",comment:{en:"The last test compares the generic function with the two copies.",es:"La última prueba compara la función genérica con las dos copias."}},{text:"npx tsc",language:"bash",kind:"command",comment:{en:"Checks the types and writes dist. A clean run prints nothing and exits with code 0.",es:"Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."}},{text:"node --test test/first.test.js",language:"bash",kind:"command",comment:{en:"Runs the tests. 4 tests pass.",es:"Ejecuta las pruebas. Pasan 4 pruebas."}}],notes:[]},m=[{id:"M17.L1.P1",question:{en:"Which type does the compiler use for `T` in `firstWhere([3, 8, 5], (n) => n > 4)`? Give the result.",es:"¿Qué tipo usa el compilador para `T` en `firstWhere([3, 8, 5], (n) => n > 4)`? Da el resultado."},answer:{en:"`T` is `number`, so the result type is `number | undefined`. The result is 8. It is the first value greater than 4.",es:"`T` es `number`, así que el tipo del resultado es `number | undefined`. El resultado es 8. Es el primer valor mayor que 4."}},{id:"M17.L1.P2",question:{en:"Replace `T` by `any` in `firstWhere`. Which expected error of `first-checks.ts` disappears, and why is that bad?",es:"Sustituye `T` por `any` en `firstWhere`. ¿Qué error esperado de `first-checks.ts` desaparece y por qué es malo?"},answer:{en:"Both errors disappear. The predicate receives `any`, so `claim.opened` compiles. The result `any | undefined` is `any`, so `.id` compiles for a missing claim. The compiler accepts two real defects.",es:"Desaparecen los dos errores. El predicado recibe `any`, así que `claim.opened` compila. El resultado `any | undefined` es `any`, así que `.id` compila aunque falte la reclamación. El compilador acepta dos defectos reales."}},{id:"M17.L1.P3",question:{en:'New fictional rule: "The office counts the open claims and counts the members who are 65 years old or older." Write the generic function type and the two calls. Say which wrong function has the same type.',es:"Regla ficticia nueva: «La oficina cuenta las reclamaciones abiertas y cuenta los miembros de 65 años o más». Escribe el tipo de la función genérica y las dos llamadas. Di qué función equivocada tiene el mismo tipo."},answer:{en:"`countWhere<T>(items: readonly T[], test: (item: T) => boolean): number`. The calls are `countWhere(claims, (claim) => claim.open)` and `countWhere(members, (member) => member.age >= 65)`. A function that always returns 0 has the same type, so a test must check a list with at least one match.",es:"`countWhere<T>(items: readonly T[], test: (item: T) => boolean): number`. Las llamadas son `countWhere(claims, (claim) => claim.open)` y `countWhere(members, (member) => member.age >= 65)`. Una función que siempre devuelve 0 tiene el mismo tipo, así que una prueba debe comprobar una lista con al menos una coincidencia."}}],u={schemaVersion:5,id:e,moduleId:"M17",title:t,concepts:a,instructionalContract:s,prerequisites:n,version:i,provenance:o,objectives:r,sections:l,example:c,practice:m};export{a as concepts,u as default,c as example,e as id,s as instructionalContract,p as moduleId,r as objectives,m as practice,n as prerequisites,o as provenance,d as schemaVersion,l as sections,t as title,i as version};
+//# sourceMappingURL=m17.l1-BPPY183k.js.map

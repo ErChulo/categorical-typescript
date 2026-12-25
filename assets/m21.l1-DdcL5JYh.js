@@ -1,0 +1,83 @@
+const u=5,e="M21.L1",l="M21",n={en:"Add the companies of a group",es:"Suma las empresas de un grupo"},a=["C-RECURSIVE-UTILITY"],t={IC01:{status:"present",evidence:"sections.0 states a fictional pension rule in prose"},IC02:{status:"present",evidence:"prerequisites"},IC03:{status:"present",evidence:"sections.1 shows the simple solution before the abstraction in sections.2"},IC04:{status:"present",evidence:"sections.2 gives the definition"},IC05:{status:"present",evidence:"sections.2 explains each symbol and new term"},IC06:{status:"planned"},IC07:{status:"present",evidence:"example.steps TypeScript"},IC08:{status:"present",evidence:"sections and example.steps explain the syntax"},IC09:{status:"present",evidence:"example.steps"},IC10:{status:"present",evidence:"the files show an expected compiler error or a failing counterexample"},IC11:{status:"present",evidence:"sections.3 separates what the compiler checks, what tests sample and what a proof shows"},IC12:{status:"present",evidence:"example.steps"},IC13:{status:"present",evidence:"practice"},IC14:{status:"present",evidence:"example.steps gives the compile and test commands and the number of tests"},IC15:{status:"present",evidence:"sections.0 or sections.3 connects the other lessons"},IC16:{status:"present",evidence:"provenance.sourceRefs"}},s={modules:["M20"],lessons:[]},o={minimum:"7.0.2",features:["annotations","generics","interfaces","utility-types"],compilerOptions:["strict"],runtime:{node:">=22.11.0",browser:"ES2022"},compatibility:"compatible",deprecations:[]},r={status:"pending",classification:["EX-003","EX-004"],origin:"mathematical-or-domain-adaptation",domain:"pensions",sourceRefs:[{sourceId:"SRC-TS-RECURSIVE-ALIASES",locator:"(More) Recursive Type Aliases",supportedClaim:"The compiler rejects an alias that is only a reference to itself, because there is no type to put in its place."},{sourceId:"SRC-TS-UTILITY-TYPES",locator:"Partial<Type>",supportedClaim:"Partial gives a type with all the subsets of the properties of a type."},{sourceId:"SRC-TS-UTILITY-PICK",locator:"Pick<Type, Keys>",supportedClaim:"Pick gives a type with the selected properties of a type."}],adaptationDescription:"Recursive aliases and the utility types come from the TypeScript documentation. The rule, the data and the code are fictional and agent-written for this course.",reviewStatus:"draft"},i=[{en:"Write a type that contains itself in a list.",es:"Escribir un tipo que se contiene a sí mismo en una lista."},{en:"Calculate a value for a tree with one function for each company.",es:"Calcular un valor de un árbol con una función para cada empresa."},{en:"Make the type of a change from the type of a record.",es:"Crear el tipo de un cambio a partir del tipo de un registro."}],p=[{heading:{en:"A company inside a company",es:"Una empresa dentro de otra"},paragraphs:[{en:"Open one company, and you find two more. Open these, and you find others. How do you add them all?",es:"Abres una empresa y encuentras dos más. Abres estas y encuentras otras. ¿Cómo las sumas todas?"},{en:'The rule (fictional): "A company pays a contribution to the pension fund. A company can own other companies, and these can own more companies. The contribution of a group is the sum of all its companies. The office can correct the name or the contribution of a company."',es:"La regla (ficticia): «Una empresa paga una contribución al fondo de pensiones. Una empresa puede tener otras empresas, y estas pueden tener más empresas. La contribución de un grupo es la suma de todas sus empresas. La oficina puede corregir el nombre o la contribución de una empresa»."},{en:"The rule gives no maximum for the number of levels.",es:"La regla no da un máximo para el número de niveles."}]},{heading:{en:"Add two levels",es:"Suma dos niveles"},paragraphs:[{en:"The simple solution adds the company and the companies that it owns. One line with `reduce` is sufficient, and it is correct for groups with two levels.",es:"La solución simple suma la empresa y las empresas que tiene. Una línea con `reduce` es suficiente, y es correcta con grupos de dos niveles."},{en:"With three levels, the sum is too small, and there is no error. A second loop repairs three levels but not four.",es:"Con tres niveles, la suma es demasiado pequeña, y no hay ningún error. Un segundo bucle repara tres niveles, pero no cuatro."}],predict:{question:{en:"Company A pays 200 and owns B. B pays 300 and owns C. C pays 400. What does the simple solution give for A?",es:"La empresa A paga 200 y tiene la empresa B. B paga 300 y tiene la empresa C. C paga 400. ¿Qué da la solución simple para A?"},options:[{text:{en:"500",es:"500"},correct:!0,feedback:{en:"It adds A and B. It does not open B, so it loses the 400 of C and shows no error.",es:"Suma A y B. No abre B, así que pierde los 400 de C y no muestra ningún error."}},{text:{en:"900",es:"900"},correct:!1,feedback:{en:"This is the correct sum of the group. The simple solution adds only two levels.",es:"Esta es la suma correcta del grupo. La solución simple suma solo dos niveles."}}]}},{heading:{en:"Recursive types and utility types",es:"Tipos recursivos y tipos de utilidad"},paragraphs:[{en:"`Company` has a field `parts: readonly Company[]`. The type contains itself inside a field, and the compiler permits this. The list can be empty, and an empty list ends the tree. `type Loop = Loop` is an error: it has no field and no list, so it does not describe a value.",es:"`Company` tiene un campo `parts: readonly Company[]`. El tipo se contiene a sí mismo dentro de un campo, y el compilador lo permite. La lista puede estar vacía, y una lista vacía termina el árbol. `type Loop = Loop` es un error: no tiene ningún campo ni lista, así que no describe ningún valor."},{en:"The function has the form of the type. `foldCompany` first calculates the result of each part. Then it gives the company and the list of results to your function. For a sum, the result is a number. For the number of levels, the same fold works with a different function.",es:"La función tiene la forma del tipo. `foldCompany` calcula primero el resultado de cada parte. Después da a tu función la empresa y la lista de resultados. En una suma, el resultado es un número. Para el número de niveles, el mismo plegado trabaja con una función distinta."},{en:"Utility types make a type from another type. `Pick<Company, 'name' | 'amount'>` has two fields. `Partial<…>` makes them optional. So `CompanyChange` is the type of a correction. If the type of `name` or `amount` changes in `Company`, it changes here too. A new field does not enter automatically. `Omit<Company, 'parts'>` has all the fields except `parts`.",es:"Los tipos de utilidad crean un tipo a partir de otro. `Pick<Company, 'name' | 'amount'>` tiene dos campos. `Partial<…>` los hace opcionales. Así, `CompanyChange` es el tipo de una corrección. Si el tipo de `name` o de `amount` cambia en `Company`, cambia también aquí. Un campo nuevo no entra automáticamente. `Omit<Company, 'parts'>` tiene todos los campos menos `parts`."}],chart:{kind:"nested-sets",caption:{en:"Each box is a company, and its parts are the boxes in it. The number is the contribution of the company alone. The result of a box is its number and the results of the boxes in it: B gives 300 + 400 = 700.",es:"Cada caja es una empresa, y sus partes son las cajas de dentro. El número es la aportación de la empresa sola. El resultado de una caja es su número más los resultados de las cajas de dentro: B da 300 + 400 = 700."},input:{en:"Company",es:"Empresa"},start:2,unit:{en:"Amounts in cents (fictional).",es:"Importes en céntimos (ficticios)."},sets:[{label:"A",own:200},{label:"B",inside:"A",own:300},{label:"C",inside:"B",own:400},{label:"D",inside:"A",own:500}],check:{question:{en:"C changes its contribution from 400 to 450. Which results change?",es:"C cambia su aportación de 400 a 450. ¿Qué resultados cambian?"},options:[{text:{en:"Only the result of C",es:"Solo el resultado de C"},correct:!1,feedback:{en:"Look at the boxes around C. B uses the result of C, and A uses the result of B.",es:"Mira las cajas alrededor de C. B usa el resultado de C, y A usa el resultado de B."}},{text:{en:"The results of C, B and A",es:"Los resultados de C, B y A"},correct:!0,feedback:{en:"A change goes out through each box around it. The result of D stays the same.",es:"Un cambio sale por cada caja que lo rodea. El resultado de D queda igual."}},{text:{en:"All four results",es:"Los cuatro resultados"},correct:!1,feedback:{en:"C is not inside D, so the result of D stays 500.",es:"C no está dentro de D, así que el resultado de D sigue en 500."}}]}}},{heading:{en:"What each check shows",es:"Qué muestra cada comprobación"},paragraphs:[{en:"The compiler checks each level of the tree and the fields of a change. It also accepts `{ amount: undefined }` as a change, because `?` permits `undefined` in this project. With `{ ...company, ...change }`, this `undefined` replaces the amount. The function `edit` keeps the old value in this case.",es:"El compilador comprueba cada nivel del árbol y los campos de un cambio. También acepta `{ amount: undefined }` como cambio, porque `?` permite `undefined` en este proyecto. Con `{ ...company, ...change }`, este `undefined` reemplaza el importe. La función `edit` conserva el valor antiguo en este caso."},{en:"The tests sample one, two and three levels, and a change with `undefined`.",es:"Las pruebas muestrean uno, dos y tres niveles, y un cambio con `undefined`."},{en:"The proof is an induction on the tree. For a company with no parts, the result is its own amount. Now assume that the result is correct for each part. The function adds the amount of the company and these results, so it is correct for the company. This covers each finite tree.",es:"La demostración es una inducción sobre el árbol. En una empresa sin partes, el resultado es su propio importe. Ahora supón que el resultado es correcto en cada parte. La función suma el importe de la empresa y estos resultados, así que es correcto en la empresa. Esto cubre cada árbol finito."}],evidence:["compiler","tests","proof"]}],c={intro:{en:"Continue in pension-lab. Compare a sum for two levels with one fold for all the levels.",es:"Continúa en pension-lab. Compara una suma de dos niveles con un plegado de todos los niveles."},steps:[{text:"cd pension-lab",language:"bash",kind:"command",comment:{en:"Enters the project folder.",es:"Entra en la carpeta del proyecto."}},{text:`// src/group-simple.ts
+export interface Company {
+  readonly name: string;
+  readonly amount: number;
+  readonly parts: readonly Company[];
+}
+
+export function twoLevelSum(company: Company): number {
+  return company.parts.reduce((sum, part) => sum + part.amount, company.amount);
+}
+`,language:"typescript",kind:"code",comment:{en:"The type permits each number of levels, but the function reads two.",es:"El tipo permite cualquier número de niveles, pero la función lee dos."}},{text:`// src/group.ts
+import type { Company } from './group-simple.js';
+
+export function foldCompany<R>(
+  company: Company,
+  join: (company: Company, results: readonly R[]) => R,
+): R {
+  return join(
+    company,
+    company.parts.map((part) => foldCompany(part, join)),
+  );
+}
+
+export const groupSum = (company: Company): number =>
+  foldCompany<number>(company, (own, sums) => sums.reduce((a, b) => a + b, own.amount));
+
+export const levels = (company: Company): number =>
+  foldCompany<number>(company, (_own, depths) => 1 + Math.max(0, ...depths));
+
+export type CompanyChange = Partial<Pick<Company, 'name' | 'amount'>>;
+
+export function edit(company: Company, change: CompanyChange): Company {
+  return {
+    ...company,
+    name: change.name ?? company.name,
+    amount: change.amount ?? company.amount,
+  };
+}
+`,language:"typescript",kind:"code",comment:{en:"One fold gives the sum and the number of levels.",es:"Un plegado da la suma y el número de niveles."}},{text:`// src/group-checks.ts
+import type { Company } from './group-simple.js';
+import type { CompanyChange } from './group.js';
+
+// @ts-expect-error the inner company has no parts field.
+export const inner: Company = { name: 'A', amount: 1, parts: [{ name: 'B', amount: 2 }] };
+
+// @ts-expect-error a change must not replace the parts.
+export const wrongChange: CompanyChange = { parts: [] };
+
+// @ts-expect-error an alias cannot be only itself.
+type Loop = Loop;
+
+// This change compiles.
+export const lostAmount: CompanyChange = { amount: undefined };
+`,language:"typescript",kind:"code",comment:{en:"The three marked lines are expected errors.",es:"Las tres líneas marcadas son errores esperados."}},{text:`// test/group.test.js
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { twoLevelSum } from '../dist/group-simple.js';
+import { edit, groupSum, levels } from '../dist/group.js';
+import { lostAmount } from '../dist/group-checks.js';
+
+const one = { name: 'C', amount: 400, parts: [] };
+const two = { name: 'B', amount: 300, parts: [one] };
+const three = { name: 'A', amount: 200, parts: [two, one] };
+
+test('the two sums agree for one and two levels', () => {
+  for (const company of [one, two]) assert.equal(groupSum(company), twoLevelSum(company));
+});
+
+test('the simple sum loses the third level', () => {
+  assert.equal(twoLevelSum(three), 900);
+  assert.equal(groupSum(three), 1300);
+});
+
+test('the same fold counts the levels', () => {
+  assert.deepEqual([one, two, three].map(levels), [1, 2, 3]);
+});
+
+test('a change keeps the fields that it does not have', () => {
+  assert.deepEqual(edit(two, { amount: 350 }), { name: 'B', amount: 350, parts: [one] });
+  assert.equal(edit(two, lostAmount).amount, 300);
+});
+`,language:"javascript",kind:"code",comment:{en:"The company C is in the group two times, so the sum has its amount two times.",es:"La empresa C está dos veces en el grupo, así que la suma tiene su importe dos veces."}},{text:"npx tsc",language:"bash",kind:"command",comment:{en:"Checks the types and writes dist. A clean run prints nothing and exits with code 0.",es:"Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."}},{text:"node --test test/group.test.js",language:"bash",kind:"command",comment:{en:"Runs the tests. 4 tests pass.",es:"Ejecuta las pruebas. Pasan 4 pruebas."}}],notes:[]},m=[{id:"M21.L1.P1",question:{en:"Write the fields of `Omit<Company, 'parts'>` and of `CompanyChange`. What is the difference?",es:"Escribe los campos de `Omit<Company, 'parts'>` y de `CompanyChange`. ¿Cuál es la diferencia?"},answer:{en:"The two types have `name` and `amount`. In `Omit<Company, 'parts'>` the two fields are necessary. In `CompanyChange` they are optional, because of `Partial`.",es:"Los dos tipos tienen `name` y `amount`. En `Omit<Company, 'parts'>` los dos campos son necesarios. En `CompanyChange` son opcionales, por `Partial`."}},{id:"M21.L1.P2",question:{en:"Use `foldCompany` to count the companies of a group. What result does your function give for `three`?",es:"Usa `foldCompany` para contar las empresas de un grupo. ¿Qué resultado da tu función con `three`?"},answer:{en:"Write `foldCompany<number>(company, (_own, counts) => counts.reduce((a, b) => a + b, 1))`. For `three` it gives 4: A, B, and C two times.",es:"Escribe `foldCompany<number>(company, (_own, counts) => counts.reduce((a, b) => a + b, 1))`. Con `three` da 4: A, B, y C dos veces."}},{id:"M21.L1.P3",question:{en:'New fictional rule: "A company that is closed pays 0, but its parts continue to pay." Write the change in the type and in `groupSum`. Which test do you write?',es:"Regla ficticia nueva: «Una empresa cerrada paga 0, pero sus partes siguen pagando». Escribe el cambio en el tipo y en `groupSum`. ¿Qué prueba escribes?"},answer:{en:"Add `readonly closed: boolean` to `Company`. In the function of `groupSum`, start the sum with `own.closed ? 0 : own.amount`. Test a closed company that has an open part: with amounts 200 and 300, the sum is 300. `foldCompany` does not change.",es:"Añade `readonly closed: boolean` a `Company`. En la función de `groupSum`, empieza la suma con `own.closed ? 0 : own.amount`. Prueba una empresa cerrada que tiene una parte abierta: con importes 200 y 300, la suma es 300. `foldCompany` no cambia."}}],d={schemaVersion:5,id:e,moduleId:"M21",title:n,concepts:a,instructionalContract:t,prerequisites:s,version:o,provenance:r,objectives:i,sections:p,example:c,practice:m};export{a as concepts,d as default,c as example,e as id,t as instructionalContract,l as moduleId,i as objectives,m as practice,s as prerequisites,r as provenance,u as schemaVersion,p as sections,n as title,o as version};
+//# sourceMappingURL=m21.l1-DdcL5JYh.js.map
