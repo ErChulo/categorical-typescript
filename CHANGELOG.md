@@ -6,6 +6,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- After a failed attempt, your right answers and your explanations stay in the form. Only the wrong
+  answers become blank.
+- The last lesson of a module sends you to the assessment. After a pass, it sends you to the next
+  module.
+- An empty workbench can fill in one fictional example.
+- In lesson 7.1, one slider moves the line of service and the vesting steps together.
 - The browser tab names each page. A wrong address gets a heading in words in place of "404".
 - A failed assessment groups the wrong answers by lesson and links each lesson. After a reload, the
   page still names the parts and the lessons.
@@ -27,6 +33,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- A pass has one heading, "You passed M01". The path of the course grows below it one time.
+- The completion checklist does not say "Met" about work that nobody did.
+- The composition panel names its three values, gives the unit and shows money in the money colour.
+- On a phone, the curriculum starts with one row of phase letters.
+- The Excel page lists the module that you can open. The planned modules are in one closed row.
+- When you select a path in a figure, the other path stays easy to see.
 - Lesson 8.1 and its composition panel use one fictional pension rule: 12 monthly amounts, then a
   yearly supplement. The formulas and the laws have their own form.
 - The home page gives the course name and its subtitle. Before your first lesson, it shows the idea of

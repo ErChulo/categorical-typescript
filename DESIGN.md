@@ -75,12 +75,15 @@ Space and shape
 - Below 1000px one sticky line under the header names the section at the reading line and opens the
   section list. Wide pages mark the same section in the rail.
 - On a touch screen each control is 2.75rem tall.
-- The curriculum starts with one line of links to its phases. Only the next module has a filled
+- The curriculum starts with one line of links to its phases. A phone shows their letters only. Only the next module has a filled
   button; the others are ghost buttons.
 - The assessment page shows the questions first. The self-check criteria appear only with a result,
   because they say what a good answer contains.
 - A submit has two steps. A blank field stops it: a danger-edge box lists each blank field as a
   link. A complete form gets one question that names the attempt.
+- After a failed attempt, the right answers and the explanations stay. Only the wrong answers are blank.
+- A result has one heading. After a pass, the card holds the path and the next module.
+- A checklist never says "Met" about work that nobody did.
 - The sources page shows one closed row for each document. The first document is open. A link to a
   record opens its document.
 - At 600px and below, each glossary row is one block. No table column can leave the screen.
@@ -97,7 +100,7 @@ Space and shape
 - Lesson: `<details>` with a hairline summary row. The title is the heading, set at 1.85rem; the
   id and position sit in one quiet line under it; a triangle toggle sits at the right. Completion
   is stated in the rail and at the end of the lesson, not in the header. Completed lessons start
-  closed. Every section heading carries a 1px rule above it, so the prose column keeps the
+  closed. Every section heading carries a 1px rule above it with the full column width, so the prose column keeps the
   same rhythm as the worked example.
 - Code block: `--code-bg`, 1px `--code-border`, mono at 0.85rem, horizontal scroll inside
   the block.
@@ -106,9 +109,8 @@ Space and shape
   explanation in a 21rem column at its right. A file has its explanation above the code. The two
   columns stack below 900px. It keeps the hairline rhythm and never becomes a card.
 - Lesson rail: it lists only written lessons. The open lesson also lists its parts on a wide page. The lesson at the reading line carries
-  `aria-current` and the 3px accent edge, in both layouts. One muted block at the foot states the
-  progress and the planned lessons ("1 of 2 lessons complete" then "4 more lessons planned"),
-  never two separate notes at different sizes.
+  `aria-current` and the 3px accent edge, in both layouts. One muted line at the foot states the
+  progress ("1 of 2 lessons complete").
 - Lesson figure: `DiagramFigure` draws a diagram document as plain SVG. Objects are white boxes with
   a 1px edge and a 2px radius. Path 1 is a solid blue line and path 2 is a dashed
   text-colour line, and a legend names both, so colour is never the only signal. With two equations,
@@ -124,12 +126,14 @@ Space and shape
   A period with no salary has no box and says "no rate"; it never shows 0%.
   A schedule shows tasks on one line of time. Its limit is not a time, so it has buttons and no
   slider, and the blue line is the end of the last task.
+  Two charts of the same years in one lesson share one value.
   Use one only when it shows a relation of the lesson: a limit in time, a step function, or a part of
   a whole. A lesson has at most three figures and charts.
 - The two legend rows of a figure are buttons, and one muted line says so. Select a path, and the line
-  of the other path becomes faint and a dot moves along the arrows. The value of each box appears when
+  of the other path becomes thin and grey, but stays above 3:1, and a dot moves along the arrows. The value of each box appears when
   the dot arrives.
-- Composition lab: the same boxes, path styles and moving dot as a figure. `Next` and `Play` start the dot.
+- Composition lab: the same boxes, path styles, unit line and money colour as a figure, with the name
+  of each value above its box. `Next` and `Play` start the dot.
   The order is input, prediction, `Next` as the main button, then the other controls. Each path has
   its own line from the start: thin before its step and thick after it. The code uses the same
   tokens as a code block.
