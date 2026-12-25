@@ -1,7 +1,7 @@
 # ADR 0010 — Code generation stops where the model stops
 
 Date: 2026-12-10
-Status: Accepted
+Status: Accepted. The browser check of §4 exists since ADR 0030
 
 ## Context
 

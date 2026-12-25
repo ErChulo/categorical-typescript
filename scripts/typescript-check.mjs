@@ -11,10 +11,8 @@
  * them before an upgrade.
  *
  * The command also reports whether the installed package ships a browser
- * compiler entry or a WebAssembly build. That is the evidence OI-035 needs: with
- * neither, no TypeScript compiler can run in the page, whatever the bundle size.
- * The probe reads local files only and exits 0, because its absence is a known
- * limit, not a broken check.
+ * compiler entry or a WebAssembly build. The workbench needs one of them (ADR 0030),
+ * so read this line before an upgrade. The probe reads local files only.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -128,8 +126,8 @@ function probeInstalledCompiler() {
     );
     console.log(
       probe.canRunInBrowser
-        ? 'OI-035:        this package can load code for a browser compiler. Reopen the item with this output.'
-        : 'OI-035:        nothing found, but the probe is incomplete. Do not read this as "no browser compiler".',
+        ? 'ADR 0030:      the workbench can load this compiler.'
+        : 'ADR 0030:      nothing found, but the probe is incomplete. Do not read this as "no browser compiler".',
     );
     return;
   }
@@ -137,7 +135,7 @@ function probeInstalledCompiler() {
   console.log(`WebAssembly:   ${probe.wasm.length === 0 ? 'none' : probe.wasm.join(', ')}`);
   console.log(
     probe.canRunInBrowser
-      ? 'OI-035:        this package can load code for a browser compiler. Reopen the item with this output.'
-      : 'OI-035:        no browser compiler entry and no WebAssembly build. The TypeScript compiler cannot run in the page.',
+      ? 'ADR 0030:      the workbench can load this compiler.'
+      : 'ADR 0030:      no browser compiler entry. The workbench cannot check types with this release.',
   );
 }

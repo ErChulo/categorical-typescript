@@ -149,6 +149,11 @@ describe('workbench project', () => {
       requirement: { en: '', es: '' },
       annotations: [],
       predicates: [],
+      objects: [],
+      arrows: [],
+      equations: [],
+      cases: [],
+      code: null,
       updatedAt: NOW,
     });
   });

@@ -190,6 +190,9 @@ The schema rejects a contradiction, so a draft cannot look verified:
 - `blocked` requires `reviewStatus: "blocked"`.
 - `verified` requires `reviewStatus: "verified"` and at least one source reference.
 - `EX-001` requires the origin `official-example` or `official-test`.
+- A lesson has each class that applies. A module about JavaScript at run time (M05) or about the method
+  of requirements (M33 to M37) teaches with a pension rule, so it has `EX-003` and `EX-004` and the domain
+  `pensions`. `EX-002` is only for tools. This is the policy for OI-022, 2026-12-25.
 - `EX-004` requires a domain from the seven approved domains. A domain on any other class fails.
 
 A `pending` item is not published evidence. Draft and blocked items cannot count toward a mastery
@@ -244,8 +247,8 @@ production build too, so a broken course never shows a blank page.
 
 - Prose quality, reading level and translation accuracy. These are editorial reviews.
 - That a command in a worked example is safe or correct on the learner's machine.
-- That a lesson's code runs in the browser. The page has no TypeScript compiler (OI-035); the
-  authored examples were compiled on the Node side during review.
+- That a lesson's code runs in the browser. A lesson page has no
+  compiler; `lessonCode.test.mjs` compiles and runs the examples in Node.
 - That an example's expected failure stays a failure without the `// @ts-expect-error` directive.
   The directive makes `tsc` fail if the expected error disappears, but no separate negative fixture
   runner exists.

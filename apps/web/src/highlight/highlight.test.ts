@@ -90,6 +90,14 @@ describe('grammar selection', () => {
     expect(sample.some((token) => token.classes.includes('tok-keyword'))).toBe(false);
   });
 
+  it('highlights a bash command that is alone on its line, and no other lone word', () => {
+    const command = classesOf(tokens('mkdir a', 'bash', 'command'), 'mkdir');
+    expect(command).toHaveLength(1);
+    expect(classesOf(tokens('cd ~\npwd', 'bash', 'command'), 'pwd')).toEqual(command);
+    expect(classesOf(tokens('cat <<END\npwd\nEND', 'bash', 'command'), 'pwd')).not.toEqual(command);
+    expect(classesOf(tokens('./tool', 'bash', 'command'), './tool')).toEqual([]);
+  });
+
   it('highlights a JSON key and a JSON number', () => {
     const sample = tokens('{"count": 1, "ok": true}', 'json', 'configuration');
     expect(sample.some((token) => token.classes.includes('tok-property'))).toBe(true);

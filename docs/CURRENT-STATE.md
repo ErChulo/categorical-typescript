@@ -16,24 +16,24 @@ test list. Do not edit the block by hand.
 | Curriculum modules | 43 |
 | Modules with no content | 0 |
 | Authored lessons | 87 |
-| Source references in lessons | 253 |
+| Source references in lessons | 264 |
 
 ## Source records
 
 | Measure | Value |
 | --- | ---: |
-| Source records | 195 |
-| Licences | 10 |
-| Snapshot files | 135 |
-| Source snapshots | 124 |
-| Licence evidence files | 10 |
+| Source records | 205 |
+| Licences | 12 |
+| Snapshot files | 147 |
+| Source snapshots | 134 |
+| Licence evidence files | 12 |
 | GitHub API licence records | 1 |
 
 | Publisher | Source records |
 | --- | ---: |
 | Free Software Foundation (GNU manuals) | 16 |
 | npm, Inc. | 13 |
-| Microsoft (TypeScript) | 50 |
+| Microsoft (TypeScript) | 60 |
 | OpenJS Foundation (Node.js) | 11 |
 | Git project (manual pages) | 5 |
 | Wikimedia Foundation | 43 |
@@ -86,7 +86,7 @@ test list. Do not edit the block by hand.
 | --- | ---: |
 | Lessons classified `EX-002` | 9 |
 | Lessons classified `EX-003` or `EX-004` | 78 |
-| References in lesson 1.1 | 9 |
+| References in lesson 1.1 | 14 |
 <!-- counts:end -->
 
 ## Assessments
@@ -96,7 +96,7 @@ test list. Do not edit the block by hand.
 | Modules with lessons and an assessment | 43 (M01 to M43) |
 | Capstones with a brief and an assessment | 12 (6 required, 6 optional) |
 | Exact answers in each assessment | 10 (5 parts, 2 for each part) |
-| Chromium browser tests | 67 |
+| Chromium browser tests | 72 |
 
 - An agent wrote and reviewed each assessment. No human expert reviewed one.
 - One wrong answer costs a part of 20 points. 100 - 20 = 80 is below the limit of 90. So the rule is
@@ -132,9 +132,9 @@ answers or build a consistent false record. The course makes no claim against th
 
 ## Browser tests
 
-The Chromium browser suite has 67 tests: 32 smoke tests in `tests/e2e/smoke.spec.ts`, 2 tests in
+The Chromium browser suite has 72 tests: 32 smoke tests in `tests/e2e/smoke.spec.ts`, 2 tests in
 `tests/e2e/completion.spec.ts`, 25 tests in `tests/e2e/responsive.spec.ts`, 3 tests in
-`tests/e2e/workbench.spec.ts`, 2 tests in `tests/e2e/a11y.spec.ts` and 3 tests in
+`tests/e2e/workbench.spec.ts`, 5 tests in `tests/e2e/compiler.spec.ts`, 2 tests in `tests/e2e/a11y.spec.ts` and 3 tests in
 `tests/e2e/text-fit.spec.ts`. `docs/TEST-PLAN.md` describes them. `docs/CROSS-BROWSER.md` records the
 Firefox and WebKit runs of 2026-12-19. Those runs are older than release 1.0. The offline comparison
 in `tests/offline/offline-layout.spec.ts` is separate and is not in the count.
@@ -148,7 +148,7 @@ in `tests/offline/offline-layout.spec.ts` is separate and is not in the count.
 | Source records, publishers, licences, snapshots, page counts | `sources/manifest.json` and `sources/snapshots/` |
 | Inventory rows, kinds and review states | `docs/editorial-inventory.json` |
 | Reviewed and planned concepts | `apps/web/src/content/concepts.json` |
-| Chromium browser tests | `tests/e2e/a11y.spec.ts`, `tests/e2e/completion.spec.ts`, `tests/e2e/responsive.spec.ts`, `tests/e2e/smoke.spec.ts`, `tests/e2e/text-fit.spec.ts` and `tests/e2e/workbench.spec.ts` |
+| Chromium browser tests | `tests/e2e/a11y.spec.ts`, `tests/e2e/compiler.spec.ts`, `tests/e2e/completion.spec.ts`, `tests/e2e/responsive.spec.ts`, `tests/e2e/smoke.spec.ts`, `tests/e2e/text-fit.spec.ts` and `tests/e2e/workbench.spec.ts` |
 
 ## Limits
 

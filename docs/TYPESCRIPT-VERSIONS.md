@@ -2,8 +2,8 @@
 
 Status: phase 1 of AMD-001 is in the tree. The manifest, the check command, the upgrade command,
 the build-time agreement check, the version panel and the feature inventory exist. The CI monitor has
-also run green on demand (G21.11). The embedded compiler (G21.04) and the Playground export
-(G21.15) do not exist.
+also run green on demand (G21.11). The workbench has the embedded compiler (G21.04, ADR 0030). The
+Playground export (G21.15) does not exist.
 
 ## One manifest
 
@@ -27,7 +27,7 @@ imports it; the scripts read it; the build refuses to run when it disagrees with
 | `freshnessDays` | A check older than this needs a new one. |
 
 The manifest is data, not a claim. `npm run verify:version` fails the build when the installed
-compiler, the three exact pins, the application version or the ECMAScript target disagree with it.
+compiler, the WebAssembly compiler, an exact pin, the application version or the ECMAScript target disagree with it.
 
 ## Freshness and status
 
@@ -61,14 +61,14 @@ counts as `VERIFICATION_REQUIRED`. The panel never shows an unverified value as 
 ```bash
 npm run typescript:check              # compare the pin with the npm registry, report only
 npm run typescript:check -- --write   # record latestKnownVersion and verifiedAt in version.json
-npm run typescript:upgrade -- 7.0.2 --dry-run   # print the plan, change nothing
-npm run typescript:upgrade -- 7.0.2             # mechanical upgrade and checks
+npm run typescript:upgrade -- 7.1.2 --dry-run   # print the plan, change nothing
+npm run typescript:upgrade -- 7.1.2             # mechanical upgrade and checks
 npm run verify:version                # build-time agreement check
 ```
 
 `typescript:check` exits non-zero when the lookup fails. A failure is never reported as currency.
 
-`typescript:upgrade` verifies the release exists on the registry, moves the three exact pins,
+`typescript:upgrade` verifies the release exists on the registry, moves the exact pins, the WebAssembly pin and the inventory version,
 refreshes the lockfile, runs `verify:version`, `typecheck`, `test`, `validate:content` and `build`,
 updates the manifest and writes `docs/version-reports/typescript-<version>.md`. It stops on the
 first failed check and leaves the manifest alone. The report says which manual steps were not
@@ -90,28 +90,15 @@ planned.
 
 ## Current state
 
-- Target and installed compiler: TypeScript 7.0.2.
-- Latest stable seen on the npm registry: 7.0.2, checked 2026-12-10T15:38:54Z.
-- Panel status: **Up to date**.
-- The upgrade ran on 2026-12-10 with `npm run typescript:upgrade -- 7.0.2`. Every mechanical check
-  passed; the report is `docs/version-reports/typescript-7.0.2.md`.
-- The 7.0 announcement (2026-07-08) was read. It makes the 5.x deprecations hard errors and turns
-  `strict`, `module: esnext`, `types: []` and `rootDir: ./` into defaults. `tsconfig.base.json`
-  sets `strict`, `module`, `moduleResolution`, `target` and `types` explicitly, so the tree
-  compiled with no diagnostic and no source change.
-- `npm run typescript:check` also reports whether the installed package ships a browser compiler
-  entry or a WebAssembly build. On 2026-12-11 it reported no browser entry and no `.wasm` file for
-  7.0.2, which is the evidence for OI-035. ADR 0014 uses that output as the only trigger to reopen
-  the item.
-- No lesson contains TypeScript syntax yet, so no lesson text needed a version change.
-- TypeScript 7.1 is at release candidate (2026-12-04). It is not stable, so the registry still
-  reports 7.0.2 as the latest stable release.
+- Target, installed and WebAssembly compiler: TypeScript 7.1.2.
+- Latest stable on the npm registry: 7.1.2, checked 2026-12-25.
+- The upgrade from 7.0.2 ran on 2026-12-25. `docs/version-reports/typescript-7.1.2.md` has the checks,
+  and `docs/version-reports/source-update-7.1.2.md` has the comparison of the sources.
+- `tsconfig.base.json` sets `strict`, `module`, `moduleResolution`, `target` and `types`, so a changed
+  default does not change this tree.
+- `npm run typescript:check` reports `exports ./wasm`: the workbench can load this release.
 
 ## Not built
 
-- The embedded compiler in the browser, so the three-way comparison of installed, embedded and
-  curriculum versions (G21.04) is two-way today. ADR 0014 records why: TypeScript checks stay on
-  the Node side with the pinned compiler, and a browser compiler enters only when the
-  `typescript:check` probe finds one.
 - Playground export (G21.15).
 - A tested rollback procedure (G21.16).

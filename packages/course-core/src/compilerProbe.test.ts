@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { probeCompilerPackage } from './compilerProbe.js';
 
-/** The shape of the pinned package: native binary, unstable API, no browser build. */
+/** The shape of 7.0.2: native binary, unstable API, no browser build. */
 const pinned = {
   version: '7.0.2',
   browser: undefined,
@@ -14,7 +14,7 @@ const pinned = {
 };
 
 describe('browser compiler probe', () => {
-  it('reports no browser compiler for the pinned package shape', () => {
+  it('reports no browser compiler for the 7.0.2 package shape', () => {
     expect(probeCompilerPackage(pinned)).toEqual({
       version: '7.0.2',
       browserEntry: null,
@@ -41,6 +41,16 @@ describe('browser compiler probe', () => {
       exports: { ...pinned.exports, './browser': './dist/browser/index.js' },
     });
     expect(probe.browserEntry).toBe('exports ./browser');
+    expect(probe.canRunInBrowser).toBe(true);
+  });
+
+  it('reports the ./wasm export of 7.1', () => {
+    const probe = probeCompilerPackage({
+      ...pinned,
+      version: '7.1.2',
+      exports: { ...pinned.exports, './wasm': './dist/wasm/index.js' },
+    });
+    expect(probe.browserEntry).toBe('exports ./wasm');
     expect(probe.canRunInBrowser).toBe(true);
   });
 

@@ -14,8 +14,8 @@
 | [0010](0010-code-generation-limits.md) | Code generation stops where the model stops | Accepted |
 | [0011](0011-syntax-highlighting-engine.md) | CodeMirror 6 for display and editing, local grammars only | Accepted |
 | [0012](0012-lesson-schema-v3.md) | Lesson schema v3: an explicit language and kind on every block | Accepted |
-| [0013](0013-progress-reassessment.md) | A rewritten lesson asks for reassessment, it does not silently keep a pass | Accepted |
-| [0014](0014-typescript-checks-on-the-node-side.md) | TypeScript checks stay on the Node side; the `typescript:check` probe decides when to look again | Accepted |
+| [0013](0013-progress-reassessment.md) | A rewritten lesson asks for reassessment, it does not silently keep a pass | Superseded by 0027 |
+| [0014](0014-typescript-checks-on-the-node-side.md) | TypeScript checks stay on the Node side; the `typescript:check` probe decides when to look again | Superseded in part by 0030 |
 | [0015](0015-capstone-pilot-checks-only-gate.md) | Capstone pilot uses a checks-only five-part gate; the browser does not compile or run project source | Accepted |
 | [0016](0016-c02-capstone-pilot.md) | C02 capstone uses the same checks-only pilot gate | Accepted |
 | [0017](0017-c03-capstone-pilot.md) | C03 capstone uses the same checks-only pilot gate | Accepted |
@@ -31,6 +31,7 @@
 | [0027](0027-owner-release-v1.md) | Owner decisions for v1.0 and v1.1; overrides older documents on conflict | Accepted |
 | [0028](0028-system-theme.md) | The theme can follow the device; progress schema 8 | Accepted |
 | [0029](0029-load-by-page.md) | Each page loads its own files; one HTML file for each address | Accepted |
+| [0030](0030-compiler-and-sandbox-in-the-page.md) | The workbench checks and runs TypeScript in the page | Accepted |
 
 New decisions go in this folder as `NNNN-short-name.md`. A material deviation from the owner
 specification needs owner approval and a line in the decision.

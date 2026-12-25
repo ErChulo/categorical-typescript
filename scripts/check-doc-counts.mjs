@@ -10,8 +10,7 @@
  * here until the block is written again. The block is the only home for those numbers.
  *
  * A few counts stay in a document sentence because the number is the point of the sentence: the
- * size of the curriculum in the product scope, and the modules without content in OI-049. Those
- * stay in a short claim list. A claim names one file, one sentence pattern and one fact. A missing
+ * size of the curriculum in the product scope. Those stay in a short claim list. A claim names one file, one sentence pattern and one fact. A missing
  * sentence is a failure, so a rewrite must update the claim list instead of dropping the guard.
  * For a non-browser count, the check cannot see a new hand-copied number in a document sentence;
  * when such a count must stay inline, add it here.
@@ -68,16 +67,6 @@ const CONTENT_CLAIMS = [
     label: 'authored draft lessons',
     pattern: /(\d+) draft lessons across modules/,
     fact: 'lessons',
-  },
-  {
-    file: 'docs/OPEN-ITEMS.md',
-    label: 'modules with no content',
-    pattern: /(\d+) of (\d+) modules have no content/, group: 1, fact: 'emptyModules',
-  },
-  {
-    file: 'docs/OPEN-ITEMS.md',
-    label: 'modules in the curriculum',
-    pattern: /(\d+) of (\d+) modules have no content/, group: 2, fact: 'modules',
   },
 ];
 

@@ -43,10 +43,18 @@ check(
   `Installed TypeScript is ${installed}, but version.json records compilerVersion ${manifest.compilerVersion}. Run npm ci or update version.json.`,
 );
 
+const embedded = readJson('node_modules/@typescript/typescript-wasip1-wasm/package.json').version;
+check(
+  embedded === manifest.compilerVersion,
+  `The WebAssembly compiler is ${embedded}, but version.json records compilerVersion ${manifest.compilerVersion}.`,
+);
+
 const pins = [
   ['package.json', rootPackage.devDependencies?.typescript],
   ['packages/course-core/package.json', corePackage.devDependencies?.typescript],
   ['apps/web/package.json', webPackage.devDependencies?.typescript],
+  // The compiler that runs in the page (ADR 0030) is the same release as the installed one.
+  ['apps/web/package.json (WebAssembly)', webPackage.devDependencies?.['@typescript/typescript-wasip1-wasm']],
 ];
 
 for (const [file, pin] of pins) {

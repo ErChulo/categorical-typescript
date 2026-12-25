@@ -5,7 +5,7 @@
  *
  * The check compiles the draft and the accepted answers with `compileCommands` and compares the
  * words line by line. It does not run the text: the page has no shell, and learner code never
- * goes through `eval`. A TypeScript exercise waits for a browser TypeScript compiler (OI-035).
+ * goes through `eval`. TypeScript runs in the workbench only (ADR 0030).
  */
 
 import { useEffect, useRef, useState } from 'react';

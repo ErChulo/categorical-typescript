@@ -91,8 +91,8 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
 - To pass an assessment, give 10 of 10 exact answers and written evidence in each part. The course
   does not grade the text.
 - Course completion = all written modules + C01 to C06. The course gives no certificate.
-- A capstone pass means: answers checked, code not verified. The browser does not compile or run
-  TypeScript (OI-006, OI-035). Run `npx tsc --noEmit` and your tests in your terminal. C01 has a test
+- A capstone pass means: answers checked, code not verified. The page does not compile or run
+  a capstone. Only the workbench does that for its own project (ADR 0030). Run `npx tsc --noEmit` and your tests in your terminal. C01 has a test
   file for download.
 - Agents wrote the lessons, the assessments and the briefs. A second agent reviewed them. No
   human expert reviewed them. No person certified the Spanish text.

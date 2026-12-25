@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EMPTY_MODEL,
   WORKBENCH_SCHEMA_VERSION,
   createWorkbenchProject,
   setRequirement,
@@ -67,7 +68,7 @@ describe('workbench storage', () => {
     expect(idb.entries(WORKBENCH_STORE).get(WORKBENCH_KEY)).toBe('{"schemaVersion":1}');
   });
 
-  it('migrates a stored version 1 project with an empty predicate list', async () => {
+  it('migrates a stored version 1 project with no predicate and an empty model', async () => {
     const idb = fakeIndexedDb();
     const legacy = {
       schemaVersion: 1,
@@ -86,6 +87,7 @@ describe('workbench storage', () => {
       ...legacy,
       schemaVersion: WORKBENCH_SCHEMA_VERSION,
       predicates: [],
+      ...EMPTY_MODEL,
     });
   });
 

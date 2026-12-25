@@ -181,23 +181,31 @@ This makes the offline single-file build work without a server.
 
 ## Not built yet
 
-TypeScript laboratory, diagram editor, the four later workbench stages (model, types, code and
-tests), the prompt engine and the execution sandbox. C01 through C06 and optional D01, D02, D03,
+A TypeScript laboratory for lessons. C01 through C06 and optional D01, D02, D03,
 D04, D05 and D06 are reviewed checks-only capstone pilots with bilingual briefs in `docs/capstones/` and
 twelve five-part assessments in the registry. The progress schema, shared gate and reviewed-attempt screen path store capstone
-attempt history and passes, and the browser does not compile or run learner TypeScript source
-(ADR 0014, OI-006, OI-035). The workbench stores a requirement, its annotations and typed predicates in the
-`workbench` store (schema 2 migrates schema 1). One shared validator (`validateWorkbenchProject`)
+attempt history and passes, and no assessment compiles or runs learner TypeScript source
+(ADR 0014). The workbench stores a requirement, its annotations and typed predicates in the
+`workbench` store (schema 3 migrates schemas 1 and 2). One shared validator (`validateWorkbenchProject`)
 owns every project rule. Every mutator, `parseWorkbenchText`, `projectProblems` and the predicate
 preview generator calls it, so an accepted edit always reloads; update mutators pass their target
 predicate id so the validator also rejects a missing target. The predicate stage checks typed inputs
 and one-level AND/OR conditions, supports `contains` on strings, evaluates one sample case and
-shows an uncompiled TypeScript preview in the page. A Node test fixture compiles the generated
-guards with the pinned TypeScript 7.0.2 compiler and runs the emitted JavaScript for every type,
+shows a TypeScript preview. A Node test fixture compiles the generated
+guards with the pinned TypeScript 7.1.2 compiler and runs the emitted JavaScript for every type,
 operator and combinator. The validator refuses to remove an annotation that a predicate reads.
 Nested groups, whole-condition negation and linked value annotations are not built. The populated
 predicate stage has three Chromium tests in `tests/e2e/workbench.spec.ts` at 1440, 390 and 320 px
 widths, covering long identifiers at all three widths and touch taps, 44 px control dimensions
-and alert wrapping at 390 and 320 px. The grading rules in
+and alert wrapping at 390 and 320 px. The later stages:
+
+```text
+workbenchModel.ts --> workbenchCode.ts --> compiler.worker.ts --> sandbox.ts
+ objects, arrows,      types, skeleton,     pinned compiler       iframe + Worker,
+ equations, cases      composites, tests    (14 MB, on request)   3 s, no network
+```
+
+The first two are pure and in the core. The last two are in `apps/web/src/lab` (ADR 0030). The offline
+build has neither. The grading rules in
 `packages/course-core/src/grading.ts` are used by the assessment screen (see `docs/GRADING.md`).
 See `docs/OPEN-ITEMS.md`.

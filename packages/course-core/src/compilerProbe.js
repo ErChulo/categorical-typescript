@@ -2,15 +2,15 @@
 /**
  * Browser compiler probe. Pure: the facts of an installed package come in, a verdict goes out.
  *
- * OI-035 is open because TypeScript 7.0.2 publishes no browser compiler. The condition can
- * change with a release, so `npm run typescript:check` reads the installed package and asks
- * this module what a browser could load:
+ * TypeScript 7.0.2 published no browser compiler, and 7.1 did (OI-035, ADR 0030). A later release can
+ * remove it again, so `npm run typescript:check` reads the installed package and asks this module
+ * what a browser could load:
  * - a `browser` field in `package.json`;
- * - an `exports` entry for `./browser`, or an export with a `browser` condition;
+ * - an `exports` entry for `./browser` or `./wasm`, or an export with a `browser` condition;
  * - a known browser entry file, such as `lib/typescript.js` from older releases;
  * - any `.wasm` file in the package.
  *
- * A package with any of these is evidence to reopen OI-035. This module reads no file and
+ * This module reads no file and
  * holds no clock; the caller passes the facts. Plain JavaScript with JSDoc so the maintenance
  * script and the tests load the same file, and Node needs no type-stripping flag.
  */
@@ -51,7 +51,7 @@ const isObject = (value) =>
 function browserExport(exportsField) {
   if (!isObject(exportsField)) return null;
   for (const [key, value] of Object.entries(exportsField)) {
-    if (key === './browser') return `exports ${key}`;
+    if (key === './browser' || key === './wasm') return `exports ${key}`;
     if (isObject(value) && 'browser' in value) return `exports ${key} browser condition`;
   }
   return null;

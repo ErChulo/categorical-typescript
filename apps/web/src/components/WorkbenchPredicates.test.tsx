@@ -154,7 +154,7 @@ describe('WorkbenchPredicates', () => {
     expect(preview).toContain('readonly serviceMonths: number;');
     expect(preview).toContain('export function vests(input: VestsInput): boolean');
     expect(preview).toContain('return input.serviceMonths >= 60;');
-    expect(container.textContent).toContain('browser does not compile TypeScript');
+    expect(container.textContent).toContain('The last stage can check it with the TypeScript compiler');
 
     const caseInput = control<HTMLInputElement>(
       'credited service (serviceMonths)',
@@ -220,7 +220,7 @@ describe('WorkbenchPredicates', () => {
     render(setRequirement(stale, 'es', 'Un participante cumple cuando el servicio llega a 60 meses.', NOW), 'es');
 
     expect(container.textContent).toContain('Añadir predicado');
-    expect(container.textContent).toContain('Las etapas posteriores');
+    expect(container.textContent).toContain('Convierte un término anotado como predicado');
     setSelect(control<HTMLSelectElement>('Término de predicado o regla'), 'AN-01');
     click('Añadir predicado');
     expect(container.textContent).toContain('Añade una entrada antes de añadir una condición.');

@@ -235,7 +235,8 @@ Run 48644803703 (2026-12-10) passed both steps.
 - Both M09 lessons are written. The narrowing and quantifier records support the preview in 9.1
   and the full treatment in 9.2. The M10 records support the product definition, the Object Types
   rules and the JSON omission and parsing claims; the pension records and tests are fictional.
-- The PowerShell equivalents named in lessons 1.1 and 1.2 have no source record yet (OI-025).
+- The PowerShell equivalents in lessons 1.1 and 1.2 cite the PowerShell 7.6 documentation. No test runs
+  them, because the checks have no PowerShell.
 - Every lesson has a separate-agent editorial review. No human editor or translator
   reviewed any lesson. `reviewStatus` stays `draft`.
 - The panel and the lesson list show the record and the short excerpt, not the snapshot bytes. The

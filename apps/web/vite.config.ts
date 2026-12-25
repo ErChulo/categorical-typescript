@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { CAPSTONES, COURSE_MODULES, EXCEL_MODULES } from '@ct/course-core';
+import { COMPILER_FILE, compilerFile } from './compiler-file.mjs';
 
 /**
  * GitHub Pages has no rewrite rule, so a direct link gave the status 404. A static host sends
@@ -32,6 +33,18 @@ function routeFiles(): Plugin {
   };
 }
 
+/** The offline file has no worker, so it gets the file that says so. */
+function noCompiler(): Plugin {
+  return {
+    name: 'no-compiler',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (!source.endsWith('/startCompiler.ts')) return null;
+      return this.resolve(source.replace('.ts', '.offline.ts'), importer, { skipSelf: true });
+    },
+  };
+}
+
 /**
  * Two builds from one source:
  *   default  - hosted static files in dist/ (site root; GitHub Pages overrides with --base)
@@ -40,7 +53,9 @@ function routeFiles(): Plugin {
 export default defineConfig(({ mode }) => {
   const offline = mode === 'offline';
   return {
-    plugins: [react(), ...(offline ? [viteSingleFile()] : [routeFiles()])],
+    plugins: [react(), ...(offline ? [noCompiler(), viteSingleFile()] : [routeFiles(), compilerFile()])],
+    define: { __COMPILER_FILE__: JSON.stringify(COMPILER_FILE) },
+    worker: { format: 'es' },
     base: offline ? './' : '/',
     build: {
       outDir: offline ? 'dist-offline' : 'dist',

@@ -6,6 +6,17 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- The workbench has its four last stages: model, types, functions and tests. You add objects, arrows and
+  equations, and the page draws them and writes the types. You add test cases with expected results.
+- On the hosted page, the workbench can load the TypeScript 7.1.2 compiler (14 MB, only on request),
+  check your program and run it in a closed sandbox for 3 seconds at most (ADR 0030). The offline file
+  does not have the compiler.
+- The workbench exports and imports its project, and it writes a prompt that you can copy to another tool.
+  The course sends it nowhere.
+- Lessons 1.1 and 1.2 cite the PowerShell documentation for their PowerShell commands.
+- `docs/EXERCISE-INVENTORY.md` lists each exercise with its class and sources. `docs/AUDIT-HANDOFF.md`
+  tells an auditor where to start.
+
 - Nine drawings have the shape of their idea in place of boxes and arrows: companies in companies
   (21.1), types in types (6.2 and 11.1), an intersection (16.1), a debt as stairs (29.2), rules as a
   grid of cases (9.1 and 33.1), a moving window (27.1) and two growth curves (43.2).
@@ -42,6 +53,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- TypeScript 7.0.2 becomes 7.1.2. `docs/version-reports/source-update-7.1.2.md` has the comparison.
+- Workbench projects have schema 3. Projects of versions 1 and 2 still load.
+- A bash command that is alone on its line, such as `pwd`, now has its colour.
 - Each page loads its own files, and the lessons of one module load when you open it. On a slow
   connection (1.6 Mbit/s), the home page appears after about 4 seconds in place of 7 (ADR 0029).
 - On GitHub Pages, a direct link to a page of the course has the status 200.

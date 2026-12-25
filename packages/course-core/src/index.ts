@@ -24,3 +24,4 @@ export * from './sources.ts';
 export * from './validation.ts';
 export * from './version.ts';
 export * from './workbench.ts';
+export * from './workbenchModel.ts';

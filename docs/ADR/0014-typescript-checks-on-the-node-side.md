@@ -1,7 +1,7 @@
 # ADR 0014 — TypeScript checks stay on the Node side
 
 Date: 2026-12-11
-Status: Accepted
+Status: Superseded in part by ADR 0030 (the workbench checks and runs TypeScript in the page)
 Owner decision: OI-035, 2026-12-11
 
 ## Context

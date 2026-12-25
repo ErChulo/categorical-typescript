@@ -68,7 +68,7 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 67 Chromium tests. `npm run check:counts` lists the same tests with
+`npm run test:e2e` runs 72 Chromium tests. `npm run check:counts` lists the same tests with
 `playwright test --list --reporter=json` and fails when a documented Chromium total or per-spec
 count disagrees with the real test list; it needs no browser binary. `tests/e2e/responsive.spec.ts`
 holds 25 tests: the 15-size viewport matrix (18 routes in each of four language/theme combinations
@@ -99,6 +99,10 @@ check every visible `.button`, `.input` and `.select` control in the predicate s
 `Result: true`, then choose a second predicate term, enter the existing 48-character predicate
 name, tap Add predicate and check that the duplicate-name alert stays inside the viewport.
 
+`tests/e2e/compiler.spec.ts` holds five tests with the real compiler: a rule from words to tests that
+pass, a type error with its part and line, 11 attacks on the sandbox, a loop with no end with long
+output, and an edit that stays after a reload.
+
 The composition panel controls and resize logic also have four jsdom tests in
 `CompositionLab.interaction.test.tsx`: steps, reset, Play, reduced motion, expand and restore,
 focus dialog with Escape, keyboard resize and the 288 px display clamp. The browser panel tests render the real
@@ -110,7 +114,7 @@ build with `vite preview` while opening `dist-offline/index.html` from `file:`. 
 compares 14 routes at four viewports in English light and at 1920 and 390 px in Spanish dark:
 heading text, normalized main text, no page overflow, and header/main/block geometry within 2 px.
 The second test checks offline navigation from the drawer, theme persistence across reload and an
-editor draft across reload. It is not part of the 62-test Chromium count.
+editor draft across reload. It is not part of the Chromium count.
 
 `tests/e2e/completion.spec.ts` holds two tests from fresh progress with no seed: every written lesson
 opens in both languages, and a new learner follows the dashboard from M01 to course completion through
@@ -122,7 +126,7 @@ the M13 and M14 assessments with wrong, blank and correct answers, practice sets
 drafts, failed attempts, passes and reload, course restart, chapter reset and run history dates. The
 tests that use the M13 form start as a learner from revision 2026.1, so they also run the migration.
 
-CI runs the 67 Chromium tests in the `browser` job of `.github/workflows/ci.yml` on every push to `main`
+CI runs the 72 Chromium tests in the `browser` job of `.github/workflows/ci.yml` on every push to `main`
 and every pull request. `docs/CROSS-BROWSER.md` holds the runs of 2026-12-19 in Firefox and WebKit.
 Those two browsers were not run for release 1.0.
 

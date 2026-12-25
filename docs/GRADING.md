@@ -83,7 +83,7 @@ roadmap modules do not count. There is no certificate.
 ## Limits
 
 - The engine does not grade the text of the learner.
-- The browser does not compile or run TypeScript (OI-006, OI-035).
+- No grade uses a compiler or a program run. Only the workbench has them, and it gives no grade (ADR 0030).
 - The client contains the answers. Validation refuses a record that is not consistent. It cannot stop
   a person who controls the browser.
 - Agents wrote and reviewed the assessments. No human expert reviewed them.

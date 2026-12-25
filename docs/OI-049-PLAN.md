@@ -1,6 +1,6 @@
 # OI-049 module block plan
 
-Status: plan, 2026-12-12; M09 to M13 sections added 2026-12-13; M14 section added 2026-12-14. This file chooses the next
+Status: done; all 43 modules are written (2026-12-24). This is a record of the plan of 2026-12-12; M09 to M13 sections added 2026-12-13; M14 section added 2026-12-14. This file chooses the next
 modules and the work each one needs before its first lesson. It is not lesson content and it does
 not claim a review.
 

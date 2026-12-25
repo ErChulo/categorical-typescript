@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ANNOTATION_ROLES,
   MAX_NOTE_LENGTH,
@@ -7,6 +7,7 @@ import {
   MAX_TITLE_LENGTH,
   addAnnotation,
   createWorkbenchProject,
+  parseWorkbenchText,
   removeAnnotation,
   setRequirement,
   setTitle,
@@ -14,13 +15,20 @@ import {
   type AnnotationRole,
   type WorkbenchProject,
 } from '@ct/course-core';
+import { WorkbenchModel } from '../components/WorkbenchModel.tsx';
 import { WorkbenchPredicates } from '../components/WorkbenchPredicates.tsx';
+import {
+  WorkbenchCases,
+  WorkbenchFunctions,
+  WorkbenchPrompt,
+  WorkbenchRun,
+  WorkbenchTypes,
+} from '../components/WorkbenchProgram.tsx';
 import { WORKBENCH_EXAMPLE } from '../content/workbenchExample.ts';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
+import { downloadText } from '../storage/exportFile.ts';
 import { clearWorkbench, loadWorkbench, saveWorkbench } from '../storage/workbenchStore.ts';
-
-const UNBUILT = ['model', 'types', 'code', 'tests'] as const;
 
 const ROLE_KEY: Record<AnnotationRole, MessageKey> = {
   entity: 'workbench.role.entity',
@@ -51,6 +59,10 @@ export function WorkbenchPage() {
   const [note, setNote] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [annotationError, setAnnotationError] = useState<string | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
+  /** The project that the last import replaced, so one press brings it back. */
+  const [replaced, setReplaced] = useState<WorkbenchProject | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -129,6 +141,16 @@ export function WorkbenchPage() {
       if (result.ok) next = result.project;
     }
     setProject(next);
+  }
+
+  async function importFile(file: File | undefined): Promise<void> {
+    if (file === undefined || project === null) return;
+    const result = parseWorkbenchText(await file.text());
+    if (fileInput.current !== null) fileInput.current.value = '';
+    setImportError(result.ok ? null : result.error);
+    if (!result.ok) return;
+    setReplaced(project);
+    setProject(result.project);
   }
 
   function add(): void {
@@ -336,14 +358,78 @@ export function WorkbenchPage() {
         <WorkbenchPredicates project={project} onChange={setProject} />
       </section>
 
-      <details className="self-check">
-        <summary>{t('workbench.unbuilt', { count: UNBUILT.length })}</summary>
-        <ul>
-          {UNBUILT.map((stage) => (
-            <li key={stage}>{t(`workbench.stage.${stage}` as const)}</li>
-          ))}
-        </ul>
-      </details>
+      <section className="workbench-stage">
+        <h2>{t('workbench.stage.model')}</h2>
+        <WorkbenchModel project={project} onChange={setProject} />
+      </section>
+
+      <section>
+        <h2>{t('workbench.stage.types')}</h2>
+        <WorkbenchTypes project={project} />
+      </section>
+
+      <section>
+        <h2>{t('workbench.stage.code')}</h2>
+        <WorkbenchFunctions project={project} onChange={setProject} />
+      </section>
+
+      <section className="workbench-stage">
+        <h2>{t('workbench.stage.tests')}</h2>
+        <WorkbenchCases project={project} onChange={setProject} />
+        <WorkbenchRun project={project} />
+      </section>
+
+      <section>
+        <h2>{t('workbench.file.title')}</h2>
+        <WorkbenchPrompt project={project} />
+        <p className="small muted">{t('workbench.file.lead')}</p>
+        <div className="row-gap">
+          <button
+            type="button"
+            className="button"
+            onClick={() =>
+              downloadText(
+                `workbench-${project.updatedAt.slice(0, 10)}.json`,
+                `${JSON.stringify(project, null, 2)}\n`,
+                'application/json',
+              )
+            }
+          >
+            {t('workbench.file.export')}
+          </button>
+          <button type="button" className="button" onClick={() => fileInput.current?.click()}>
+            {t('workbench.file.import')}
+          </button>
+          <input
+            ref={fileInput}
+            type="file"
+            accept="application/json,.json"
+            className="sr-only"
+            tabIndex={-1}
+            aria-label={t('workbench.file.import')}
+            onChange={(event) => {
+              void importFile(event.target.files?.[0]);
+            }}
+          />
+          {replaced !== null && (
+            <button
+              type="button"
+              className="button button-ghost"
+              onClick={() => {
+                setProject(replaced);
+                setReplaced(null);
+              }}
+            >
+              {t('workbench.file.undo')}
+            </button>
+          )}
+        </div>
+        {importError !== null && (
+          <p className="small warn-text" role="alert">
+            {importError}
+          </p>
+        )}
+      </section>
     </div>
   );
 }

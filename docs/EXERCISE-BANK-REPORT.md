@@ -1,6 +1,6 @@
 # Exercise bank report
 
-Generated: 2026-12-24. Source: `apps/web/src/content/exercise-bank.json` and
+Generated: 2026-12-25. Source: `apps/web/src/content/exercise-bank.json` and
 `packages/course-core/src/exerciseBank.ts`. This report counts verified items toward targets. It does not
 count targets, examples, hints or variants as items.
 

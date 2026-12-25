@@ -322,9 +322,9 @@ export const es: Dictionary = {
   'workbench.lead':
     'Usa esta página para trabajar con una regla tuya. Pega una regla de negocio, marca sus términos y convierte los términos de predicado en condiciones tipadas. El curso no califica esta página.',
   'workbench.status':
-    'Ahora puedes usar tres etapas: el requisito, las anotaciones y los predicados. Las etapas de modelo, tipos, código y pruebas no están construidas.',
+    'Esta página tiene siete etapas: requisito, anotaciones, predicados, modelo, tipos, funciones y pruebas. Puedes parar después de cada una.',
   'workbench.draftNotice':
-    'Tu borrador se guarda solo en este navegador, incluidos sus predicados. La exportación aún no está construida.',
+    'Tu borrador se guarda solo en este navegador. Expórtalo al final de esta página.',
   'workbench.projectTitle': 'Título del proyecto',
   'workbench.requirement.en': 'Requisito (inglés)',
   'workbench.requirement.es': 'Requisito (español)',
@@ -345,7 +345,6 @@ export const es: Dictionary = {
     'El borrador guardado no pasó su revisión, así que esta página no lo cargó ni lo sobrescribirá.',
   'workbench.startNew': 'Empezar un borrador nuevo',
   'workbench.example': 'Rellenar con un ejemplo',
-  'workbench.unbuilt': 'Hay {count} etapas más que no están construidas',
   'workbench.stage.requirement': 'Requisito original',
   'workbench.stage.annotation': 'Anotación semántica',
   'workbench.stage.logic': 'Predicados',
@@ -353,13 +352,88 @@ export const es: Dictionary = {
   'workbench.stage.types': 'Declaraciones de tipo',
   'workbench.stage.code': 'Funciones',
   'workbench.stage.tests': 'Pruebas independientes',
+  'workbench.model.lead':
+    'Un objeto es un tipo. Una flecha es una función de un tipo a otro. El dibujo sigue tus listas.',
+  'workbench.model.figure': 'Diagrama con {objects} objetos y {arrows} flechas',
+  'workbench.model.objects': 'Objetos',
+  'workbench.model.arrows': 'Flechas',
+  'workbench.model.equations': 'Ecuaciones',
+  'workbench.model.typeName': 'Nombre del tipo, por ejemplo Member',
+  'workbench.model.shape': 'Forma',
+  'workbench.model.fields': 'Campos (nombre: tipo, con comas)',
+  'workbench.model.term': 'Término anotado (opcional)',
+  'workbench.model.noTerm': 'Sin término',
+  'workbench.model.addObject': 'Añadir objeto',
+  'workbench.model.needObject': 'Añade un objeto antes de añadir una flecha.',
+  'workbench.model.arrowName': 'Nombre de la función, por ejemplo yearlyPay',
+  'workbench.model.from': 'Desde',
+  'workbench.model.to': 'Hasta',
+  'workbench.model.pick': 'Elige',
+  'workbench.model.addArrow': 'Añadir flecha',
+  'workbench.model.equationNote':
+    'Una ecuación dice que dos caminos con los mismos extremos dan el mismo resultado. Tú la declaras. El compilador no la demuestra.',
+  'workbench.model.left': 'Primer camino',
+  'workbench.model.right': 'Segundo camino',
+  'workbench.model.addEquation': 'Añadir ecuación',
+  'workbench.model.noPartner': 'Ningún otro camino tiene el mismo inicio y el mismo final.',
+  'workbench.types.lead':
+    'El modelo y los predicados dan estos tipos. Cambia el modelo para cambiarlos.',
+  'workbench.types.empty':
+    'Añade un objeto o un predicado completo. Su tipo aparece entonces aquí.',
+  'workbench.code.lead':
+    'Escribe el cuerpo de cada función. Hasta entonces, cada una lanza un error. Los tipos de arriba están disponibles.',
+  'workbench.code.reset': 'Volver a las funciones generadas',
+  'workbench.tests.lead':
+    'Lee el resultado esperado en el requisito, no en las condiciones. Un caso que difiere muestra un error en uno de los dos.',
+  'workbench.tests.needPredicate':
+    'Añade primero un predicado. Cada caso de prueba da sus entradas y el resultado esperado.',
+  'workbench.tests.expected': 'Resultado esperado',
+  'workbench.tests.add': 'Añadir caso',
+  'workbench.tests.agrees': 'Coincide con las condiciones',
+  'workbench.tests.differs': 'Difiere de las condiciones',
+  'workbench.tests.incomplete': 'Incompleto',
+  'workbench.run.lead':
+    'El compilador de TypeScript de este curso puede ejecutarse en esta página. La primera carga descarga 14 MB y usa cerca de 1 GB de memoria, así que usa una computadora. El programa se ejecuta en un marco cerrado sin acceso a la red, durante {seconds} segundos como máximo.',
+  'workbench.run.unavailable':
+    'Esta página no puede cargar el compilador. El archivo sin conexión no lo contiene y algunos navegadores no pueden ejecutarlo. Copia los tipos, las funciones y las pruebas en tu propio proyecto y ejecuta tsc.',
+  'workbench.run.load': 'Cargar el compilador (14 MB)',
+  'workbench.run.loading': 'Cargando el compilador…',
+  'workbench.run.check': 'Revisar tipos',
+  'workbench.run.run': 'Revisar tipos y ejecutar pruebas',
+  'workbench.run.failed':
+    'El compilador no funcionó. Esto no es un error de tu programa:',
+  'workbench.run.noErrors': 'El compilador no encontró ningún error de tipo.',
+  'workbench.run.errors': 'Errores de tipo: {count}',
+  'workbench.run.place': '{part}, línea {line}:',
+  'workbench.run.timeout':
+    'El programa no terminó en {seconds} segundos. La página lo detuvo.',
+  'workbench.run.threw': 'El programa se detuvo con un error.',
+  'workbench.run.noTests':
+    'El programa se ejecutó. No tiene ningún caso de prueba completo.',
+  'workbench.run.testsFailed': 'Casos de prueba que fallaron: {count}',
+  'workbench.run.testsPassed': 'Todos los casos de prueba pasaron.',
+  'workbench.run.limits':
+    'Los tipos concuerdan o una muestra pasa. Esto no demuestra la regla para todas las entradas.',
+  'workbench.prompt.title': 'Instrucción para una herramienta externa',
+  'workbench.prompt.lead':
+    'Este texto tiene tu requisito, tus tipos, tus funciones y tus pruebas. El curso no lo envía a ningún lugar. Antes de pegarlo en una herramienta, asegúrate de que no tiene datos reales. Después pega la respuesta en las funciones y ejecuta las pruebas.',
+  'workbench.prompt.copy': 'Copiar la instrucción',
+  'workbench.prompt.copied': 'Copiada.',
+  'workbench.prompt.notCopied':
+    'El navegador rechazó la copia. Selecciona el texto y cópialo.',
+  'workbench.file.title': 'Instrucción y archivo del proyecto',
+  'workbench.file.lead':
+    'El archivo del proyecto tiene las siete etapas. Una importación reemplaza el proyecto de esta página.',
+  'workbench.file.export': 'Exportar proyecto',
+  'workbench.file.import': 'Importar proyecto',
+  'workbench.file.undo': 'Recuperar el proyecto reemplazado',
   'workbench.role.entity': 'Entidad',
   'workbench.role.attribute': 'Atributo',
   'workbench.role.value': 'Valor',
   'workbench.role.predicate': 'Predicado',
   'workbench.role.rule': 'Regla',
   'workbench.predicates.lead':
-    'Convierte un término anotado como predicado o regla en una condición tipada. Esta etapa admite un nivel de Y/O sobre comparaciones; no están construidos los grupos anidados, la negación de una condición completa ni la vinculación a anotaciones de valor. Las etapas posteriores de modelo, tipos, código y pruebas no están construidas.',
+    'Convierte un término anotado como predicado o regla en una condición tipada. Esta etapa admite un nivel de Y/O sobre comparaciones; no están construidos los grupos anidados, la negación de una condición completa ni la vinculación a anotaciones de valor.',
   'workbench.predicates.needPredicate':
     'Anota primero un término con el rol Predicado o Regla.',
   'workbench.predicates.needAttribute':
@@ -413,7 +487,7 @@ export const es: Dictionary = {
   'workbench.predicates.staleAnnotation':
     'Anotación obsoleta: revisa los predicados que la leen.',
   'workbench.predicates.previewNote':
-    'Esto es solo una vista previa del borrador. El navegador no compila TypeScript.',
+    'Esto es una vista previa del borrador. La última etapa puede revisarla con el compilador de TypeScript.',
 
   'assessment.rubricLead':
     'Lee otra vez tu texto de cada parte. Marca cada línea que tu texto cumple.',

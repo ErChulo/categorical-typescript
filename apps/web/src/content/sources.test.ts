@@ -7,9 +7,9 @@ describe('sources panel data', () => {
     expect(SOURCE_META).not.toBeNull();
   });
 
-  it('holds the 195 source records that the manifest lists', () => {
-    expect(SOURCE_SOURCES).toHaveLength(195);
-    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(195);
+  it('holds the 205 source records that the manifest lists', () => {
+    expect(SOURCE_SOURCES).toHaveLength(205);
+    expect(new Set(SOURCE_SOURCES.map((source) => source.id)).size).toBe(205);
   });
 
   it('resolves every licence id', () => {
@@ -128,7 +128,17 @@ describe('sources panel data', () => {
       ['TypeScript', 'Wikipedia, retrieved 2026-12-20'],
       ['Publishing', 'TypeScript 7.0.2 documentation'],
       ['Performance measurement APIs', 'Node.js v26.15.1 documentation'],
+      ['PowerShell documentation: New-Item', 'PowerShell 7.6'],
+      ['PowerShell documentation: Set-Location', 'PowerShell 7.6'],
+      ['PowerShell documentation: Get-ChildItem', 'PowerShell 7.6'],
+      ['PowerShell documentation: Copy-Item', 'PowerShell 7.6'],
+      ['PowerShell documentation: Move-Item', 'PowerShell 7.6'],
+      ['PowerShell documentation: Remove-Item', 'PowerShell 7.6'],
+      ['PowerShell documentation: Get-Content', 'PowerShell 7.6'],
+      ['PowerShell documentation: about_Automatic_Variables', 'PowerShell 7.6'],
+      ['PowerShell documentation: about_Prompts', 'PowerShell 7.6'],
+      ['TypeScript 7.1.2 conformance test: satisfies and property names', 'TypeScript 7.1.2'],
     ]);
-    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(195);
+    expect(SOURCE_GROUPS.reduce((total, group) => total + group.sources.length, 0)).toBe(205);
   });
 });

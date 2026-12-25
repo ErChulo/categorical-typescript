@@ -364,6 +364,11 @@ function projectForDefinition(definition: PredicateDefinition): WorkbenchProject
       { id: 'AN-2', term: 'input value', role: 'attribute', note: '' },
     ],
     predicates: [definition],
+    objects: [],
+    arrows: [],
+    equations: [],
+    cases: [],
+    code: null,
     updatedAt: NOW,
   };
 }

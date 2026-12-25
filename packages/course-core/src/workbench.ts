@@ -1,9 +1,9 @@
 /**
  * Requirements workbench model, pure.
  *
- * The workbench turns a rule written in prose into annotated terms, typed predicates and,
- * later, into a model, types and code (SPEC §6). This module holds the first three stages
- * and their traceability rules:
+ * The workbench turns a rule written in prose into annotated terms, typed predicates and
+ * then into a model, types, code and tests (SPEC §6). This module holds the project and the
+ * rules of the first three stages; `workbenchModel.ts` holds the parts of the other stages:
  * - an annotation is stale when its term is no longer in the requirement text;
  * - a predicate reads inputs from attribute annotations and is named by a predicate or rule
  *   annotation;
@@ -13,8 +13,9 @@
  *   not evaluable.
  *
  * The generated TypeScript is a preview of the guard that the stored predicate describes.
- * The browser does not compile it (ADR 0014); a test-only fixture compiles and runs it with
- * the pinned TypeScript compiler. One finite sample case is evidence for that case only.
+ * A test-only fixture compiles and runs it with the pinned TypeScript compiler. The page can
+ * compile it too, when the learner loads the compiler (ADR 0030). One finite sample case is evidence for that
+ * case only.
  *
  * Every project rule lives in one validator, `validateWorkbenchProject`. Every mutator,
  * `parseWorkbenchText`, `projectProblems` and the preview generator call it, so an accepted
@@ -24,7 +25,18 @@
  * No clock, no storage, no React. The caller passes the time as an ISO string.
  */
 
-export const WORKBENCH_SCHEMA_VERSION = 2;
+import {
+  EMPTY_MODEL,
+  MODEL_KEYS,
+  readModelParts,
+  type ModelArrow,
+  type ModelEquation,
+  type ModelObject,
+  type ModelParts,
+  type PredicateCase,
+} from './workbenchModel.ts';
+
+export const WORKBENCH_SCHEMA_VERSION = 3;
 
 /** Caps keep one stored project small and the file portable. */
 export const MAX_TITLE_LENGTH = 120;
@@ -97,7 +109,7 @@ export interface PredicateDefinition {
   readonly combinator: PredicateCombinator;
 }
 
-export interface WorkbenchProject {
+export interface WorkbenchProject extends Readonly<ModelParts> {
   readonly schemaVersion: number;
   readonly id: string;
   readonly title: string;
@@ -301,6 +313,7 @@ export function createWorkbenchProject(id: string, now: string): WorkbenchProjec
     requirement: { en: '', es: '' },
     annotations: [],
     predicates: [],
+    ...EMPTY_MODEL,
     updatedAt: now,
   };
 }
@@ -428,6 +441,7 @@ export function removePredicate(
   return commitProject(project, {
     ...project,
     predicates: project.predicates.filter((predicate) => predicate.id !== predicateId),
+    cases: project.cases.filter((item) => item.predicateId !== predicateId),
     updatedAt: now,
   });
 }
@@ -469,7 +483,7 @@ export function addPredicateInput(
   );
 }
 
-/** Remove one input and every condition that reads it. */
+/** Remove one input, every condition that reads it, and its value in each case. */
 export function removePredicateInput(
   project: WorkbenchProject,
   predicateId: string,
@@ -486,6 +500,14 @@ export function removePredicateInput(
             conditions: predicate.conditions.filter((condition) => condition.inputId !== inputId),
           }
         : predicate,
+    ),
+    cases: project.cases.map((item) =>
+      item.predicateId === predicateId
+        ? {
+            ...item,
+            values: Object.fromEntries(Object.entries(item.values).filter(([key]) => key !== inputId)),
+          }
+        : item,
     ),
     updatedAt: now,
   });
@@ -563,6 +585,60 @@ export function setPredicateCombinator(
   });
 }
 
+/** The parts of stages 4 to 7 that hold a list. */
+interface ModelLists {
+  readonly objects: ModelObject;
+  readonly arrows: ModelArrow;
+  readonly equations: ModelEquation;
+  readonly cases: PredicateCase;
+}
+
+/** Add one object, arrow, equation or case. The validator refuses a reference to nothing. */
+export function addModelItem<K extends keyof ModelLists>(
+  project: WorkbenchProject,
+  key: K,
+  item: ModelLists[K],
+  now: string,
+): WorkbenchUpdate {
+  return checkedUpdate({ ...project, [key]: [...project[key], item], updatedAt: now });
+}
+
+/** Remove one item and each item that needs it: object, then its arrows, then their equations. */
+export function removeModelItem(
+  project: WorkbenchProject,
+  key: keyof ModelLists,
+  id: string,
+  now: string,
+): WorkbenchProject {
+  const objects = key === 'objects' ? project.objects.filter((item) => item.id !== id) : project.objects;
+  const kept = new Set(objects.map((item) => item.id));
+  const arrows = project.arrows.filter(
+    (item) => (key !== 'arrows' || item.id !== id) && kept.has(item.from) && kept.has(item.to),
+  );
+  const keptArrows = new Set(arrows.map((item) => item.id));
+  return commitProject(project, {
+    ...project,
+    objects,
+    arrows,
+    equations: project.equations.filter(
+      (item) =>
+        (key !== 'equations' || item.id !== id) &&
+        [...item.left, ...item.right].every((step) => keptArrows.has(step)),
+    ),
+    cases: key === 'cases' ? project.cases.filter((item) => item.id !== id) : project.cases,
+    updatedAt: now,
+  });
+}
+
+/** Store the function text of the learner. Null returns to the generated skeleton. */
+export function setCode(
+  project: WorkbenchProject,
+  code: string | null,
+  now: string,
+): WorkbenchUpdate {
+  return checkedUpdate({ ...project, code, updatedAt: now });
+}
+
 /**
  * Evaluate the predicate for one finite sample case. Values are raw text keyed by input id,
  * with the same literal syntax the stored conditions use. An empty field is missing; whitespace
@@ -610,7 +686,7 @@ export function evaluatePredicate(
  * Returns null while the predicate is incomplete or the project candidate fails the shared
  * validator. The passed project supplies the real annotations and sibling predicates; the
  * candidate replaces a predicate with the same id or appends the predicate.
- * The output is a deterministic preview; no compiler runs in the page (ADR 0014).
+ * The output is a deterministic preview. Only the code stage compiles it (ADR 0030).
  */
 export function predicateTypeScript(
   predicate: PredicateDefinition,
@@ -749,13 +825,13 @@ export function validateWorkbenchProject(
   }
 
   const version = raw['schemaVersion'];
-  if (version !== 1 && version !== WORKBENCH_SCHEMA_VERSION) {
+  if (version !== 1 && version !== 2 && version !== WORKBENCH_SCHEMA_VERSION) {
     return validationError({
       path: 'schemaVersion',
       message:
         typeof version === 'number'
           ? `Unsupported schema version ${version}; expected ${WORKBENCH_SCHEMA_VERSION}.`
-          : 'schemaVersion must be 1 or 2.',
+          : 'schemaVersion must be 1, 2 or 3.',
     });
   }
 
@@ -770,6 +846,7 @@ export function validateWorkbenchProject(
           'annotations',
           'predicates',
           'updatedAt',
+          ...(version === 2 ? [] : MODEL_KEYS),
         ] as const);
   const topIssue = keyIssue(raw, topKeys, '');
   if (topIssue !== null) return validationError(topIssue);
@@ -1177,6 +1254,19 @@ export function validateWorkbenchProject(
     });
   }
 
+  const model = readModelParts(
+    version === WORKBENCH_SCHEMA_VERSION
+      ? Object.fromEntries(MODEL_KEYS.map((key) => [key, raw[key]]))
+      : EMPTY_MODEL,
+    {
+      annotations: annotationById,
+      predicates,
+      isIdentifier: isTypeScriptIdentifier,
+      isLiteral: (type, value) => parseScalar(type, value).ok,
+    },
+  );
+  if (!model.ok) return validationError(model.issue);
+
   const updatedAt = raw['updatedAt'];
   if (typeof updatedAt !== 'string' || updatedAt.length < 1 || updatedAt.length > 40) {
     return validationError({ path: 'updatedAt', message: 'the date is not ISO.' });
@@ -1201,6 +1291,7 @@ export function validateWorkbenchProject(
       requirement: { en: requirementEn, es: requirementEs },
       annotations,
       predicates,
+      ...model.parts,
       updatedAt,
     },
   };
@@ -1237,7 +1328,7 @@ export function projectProblems(source: unknown): readonly WorkbenchIssue[] {
 /**
  * Parse a stored or imported project. Strict, like the progress file: a typo fails with the
  * field path rather than dropping text. Version 1 projects migrate by gaining an empty
- * predicate list. A dangling annotation, input or condition reference is rejected, and ids
+ * predicate list, and versions 1 and 2 by gaining an empty model. A dangling annotation, input or condition reference is rejected, and ids
  * stay unique inside each list.
  */
 export function parseWorkbenchText(text: string): ParseWorkbenchResult {

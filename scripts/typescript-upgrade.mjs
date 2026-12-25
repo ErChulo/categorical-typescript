@@ -5,7 +5,7 @@
  *   npm run typescript:upgrade -- 5.10.0 --dry-run   print the plan, change nothing
  *   npm run typescript:upgrade -- 5.10.0            perform the mechanical steps
  *
- * The script does the mechanical part: verify the release, move the three exact
+ * The script does the mechanical part: verify the release, move the exact
  * pins, refresh the lockfile, run the checks and update the manifest. It never
  * claims that the release notes, the lessons or the bilingual content were
  * reviewed. Those steps stay manual and the report says so.
@@ -69,8 +69,16 @@ for (const file of pinFiles) {
     console.error(`Upgrade stopped: no typescript pin found in ${file}.`);
     process.exit(1);
   }
-  writeFileSync(new URL(file, root), next);
+  // The compiler that runs in the page has the same version (ADR 0030).
+  writeFileSync(
+    new URL(file, root),
+    next.replace(/"@typescript\/typescript-wasip1-wasm":\s*"[^"]+"/, `"@typescript/typescript-wasip1-wasm": "${target}"`),
+  );
 }
+
+// The feature inventory names the version too, and verify:version compares it.
+const inventory = readJson(manifest.featuresFile);
+writeJson(manifest.featuresFile, { ...inventory, typescript: target });
 
 console.log('3. Refreshing the lockfile.');
 execFileSync('npm', ['install'], { cwd: rootPath, stdio: 'inherit' });

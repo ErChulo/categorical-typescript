@@ -17,7 +17,21 @@ import { shell } from '@codemirror/legacy-modes/mode/shell';
 import type { BlockKind, BlockLanguage } from '@ct/course-core';
 import { jsonc } from './jsonc.ts';
 
-const bash = (): Extension => StreamLanguage.define(shell);
+/**
+ * The shell mode knows a fixed list of commands, so a command such as `pwd` that is alone on its line
+ * gets no token. A lone lower-case word outside a string or here-document is a command (OI-034).
+ */
+const shellWithLoneCommand: typeof shell = {
+  ...shell,
+  token(stream, state) {
+    const style = shell.token(stream, state);
+    const word = stream.current();
+    const open = (state as { readonly tokens: readonly unknown[] }).tokens.length > 0;
+    return !style && !open && /^[a-z][\w-]*$/.test(word) && word === stream.string.trim() ? 'builtin' : style;
+  },
+};
+
+const bash = (): Extension => StreamLanguage.define(shellWithLoneCommand);
 const powershell = (): Extension => StreamLanguage.define(powerShell);
 
 /** A grammar for a block, or `null` when the block is plain text. */

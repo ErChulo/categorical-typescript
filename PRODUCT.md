@@ -59,12 +59,13 @@ offline.
   not a certified actuarial system and must not claim to be.
 - No backend, no LLM, no API key, no provider SDK, no telemetry, no runtime CDN.
 - Lesson bodies are versioned JSON in a strict schema, checked at build time and at app start.
-- TypeScript is pinned to 7.0.2. A version manifest, feature inventory, bilingual version panel,
+- TypeScript is pinned to 7.1.2. A version manifest, feature inventory, bilingual version panel,
   version consistency check and documented upgrade procedure exist (AMD-001, gate G21). The
-  browser compiler and per-exercise version overrides are not built (OI-006, OI-035).
+  workbench loads the pinned compiler in the page (ADR 0030). Version overrides for one exercise are not
+  built.
 - Content must be source-grounded (G22) and each exercise classified (G23). The provenance
-  pipeline exists with versioned source records, local snapshots and lesson references. Later
-  unpublished content stays on hold (OI-014) until each claim has a source record.
+  pipeline exists with versioned source records, local snapshots and lesson references. A new
+  claim needs a source record first.
 - Authored content: 87 draft lessons across modules 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42 and 43.
   Each of these modules has one assessment. Agents wrote all of it. A second agent
   reviewed it. No human review or Spanish certification is claimed.
@@ -73,9 +74,9 @@ offline.
 - Course completion = all written modules + C01 to C06, and it is reachable. No certificate exists.
 - All 12 capstones have a brief in both languages on their page, also offline, and an assessment. A
   pass means: answers checked, code not verified. C01 has a test file for download.
-- The workbench stores a requirement and annotations. No TypeScript laboratory, execution sandbox,
-  diagram editor or typed requirements model exists. 19 lessons have read-only figures. TypeScript cannot run in the browser build
-  (OI-006, OI-035).
+- The workbench has seven stages: requirement, annotations, predicates, model, types, functions and
+  tests. The hosted page can load the TypeScript compiler, check the program and run it in a sandbox
+  (ADR 0030). The offline file cannot. Lessons, assessments and capstones run no TypeScript in the page.
 - Progress storage is IndexedDB, with a `localStorage` fallback and memory as the last resort
   (ADR 0006). The gated core mutations (attempts, lessons, module passes, runs, cycles, run
   attempts, archives and capstone attempts and passes), import, export/import round trips,

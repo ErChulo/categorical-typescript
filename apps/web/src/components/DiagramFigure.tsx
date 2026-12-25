@@ -240,7 +240,7 @@ export function Traveller({ path, delay = 0, second }: { path: string; delay?: n
   );
 }
 
-function Lines({
+export function Lines({
   lines,
   x,
   y,

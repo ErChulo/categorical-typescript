@@ -320,9 +320,9 @@ export const en = {
   'workbench.lead':
     'Use this page to work on a rule of your own. Paste a business rule, mark its terms, and turn the predicate terms into typed conditions. The course does not grade this page.',
   'workbench.status':
-    'You can use three stages now: the requirement, the annotations and the predicates. The model, type, code and test stages are not built.',
+    'This page has seven stages: requirement, annotations, predicates, model, types, functions and tests. You can stop after each one.',
   'workbench.draftNotice':
-    'Your draft is stored in this browser only, including its predicates. Export is not built yet.',
+    'Your draft is stored in this browser only. Export it at the end of this page.',
   'workbench.projectTitle': 'Project title',
   'workbench.requirement.en': 'Requirement (English)',
   'workbench.requirement.es': 'Requirement (Spanish)',
@@ -343,7 +343,6 @@ export const en = {
     'The stored draft failed its check, so this page did not load it and will not overwrite it.',
   'workbench.startNew': 'Start a new draft',
   'workbench.example': 'Fill in an example',
-  'workbench.unbuilt': '{count} more stages are not built',
   'workbench.stage.requirement': 'Original requirement',
   'workbench.stage.annotation': 'Semantic annotation',
   'workbench.stage.logic': 'Predicates',
@@ -351,13 +350,86 @@ export const en = {
   'workbench.stage.types': 'Type declarations',
   'workbench.stage.code': 'Functions',
   'workbench.stage.tests': 'Independent tests',
+  'workbench.model.lead':
+    'An object is a type. An arrow is a function from one type to another. The drawing follows your lists.',
+  'workbench.model.figure': 'Diagram with {objects} objects and {arrows} arrows',
+  'workbench.model.objects': 'Objects',
+  'workbench.model.arrows': 'Arrows',
+  'workbench.model.equations': 'Equations',
+  'workbench.model.typeName': 'Type name, for example Member',
+  'workbench.model.shape': 'Shape',
+  'workbench.model.fields': 'Fields (name: type, with commas)',
+  'workbench.model.term': 'Annotated term (optional)',
+  'workbench.model.noTerm': 'No term',
+  'workbench.model.addObject': 'Add object',
+  'workbench.model.needObject': 'Add an object before you add an arrow.',
+  'workbench.model.arrowName': 'Function name, for example yearlyPay',
+  'workbench.model.from': 'From',
+  'workbench.model.to': 'To',
+  'workbench.model.pick': 'Choose',
+  'workbench.model.addArrow': 'Add arrow',
+  'workbench.model.equationNote':
+    'An equation says that two paths with the same ends give the same result. You state it. The compiler does not prove it.',
+  'workbench.model.left': 'First path',
+  'workbench.model.right': 'Second path',
+  'workbench.model.addEquation': 'Add equation',
+  'workbench.model.noPartner': 'No other path has the same start and end.',
+  'workbench.types.lead':
+    'The model and the predicates give these types. Change the model to change them.',
+  'workbench.types.empty':
+    'Add an object or a complete predicate. Its type then appears here.',
+  'workbench.code.lead':
+    'Write the body of each function. Until then, each one throws an error. The types above are available.',
+  'workbench.code.reset': 'Go back to the generated functions',
+  'workbench.tests.lead':
+    'Read the expected result from the requirement, not from the conditions. A case that differs shows an error in one of them.',
+  'workbench.tests.needPredicate':
+    'Add a predicate first. Each test case gives its inputs and the expected result.',
+  'workbench.tests.expected': 'Expected result',
+  'workbench.tests.add': 'Add case',
+  'workbench.tests.agrees': 'Agrees with the conditions',
+  'workbench.tests.differs': 'Differs from the conditions',
+  'workbench.tests.incomplete': 'Incomplete',
+  'workbench.run.lead':
+    'The TypeScript compiler of this course can run in this page. The first load gets 14 MB and uses about 1 GB of memory, so use a computer. The program runs in a closed frame without network access, for {seconds} seconds at most.',
+  'workbench.run.unavailable':
+    'This page cannot load the compiler. The offline file does not contain it, and some browsers cannot run it. Copy the types, the functions and the tests into your own project and run tsc.',
+  'workbench.run.load': 'Load the compiler (14 MB)',
+  'workbench.run.loading': 'Loading the compiler…',
+  'workbench.run.check': 'Check types',
+  'workbench.run.run': 'Check types and run tests',
+  'workbench.run.failed':
+    'The compiler did not work. This is not an error in your program:',
+  'workbench.run.noErrors': 'The compiler found no type error.',
+  'workbench.run.errors': 'Type errors: {count}',
+  'workbench.run.place': '{part}, line {line}:',
+  'workbench.run.timeout':
+    'The program did not end in {seconds} seconds. The page stopped it.',
+  'workbench.run.threw': 'The program stopped with an error.',
+  'workbench.run.noTests': 'The program ran. It has no complete test case.',
+  'workbench.run.testsFailed': 'Test cases that failed: {count}',
+  'workbench.run.testsPassed': 'All test cases passed.',
+  'workbench.run.limits':
+    'The types agree or a sample passes. This is not a proof of the rule for all inputs.',
+  'workbench.prompt.title': 'Prompt for an external tool',
+  'workbench.prompt.lead':
+    'This text has your requirement, types, functions and tests. The course sends it nowhere. Before you paste it into a tool, make sure that it has no real data. Then paste the answer into the functions and run the tests.',
+  'workbench.prompt.copy': 'Copy the prompt',
+  'workbench.prompt.copied': 'Copied.',
+  'workbench.prompt.notCopied': 'The browser refused the copy. Select the text and copy it.',
+  'workbench.file.title': 'Prompt and project file',
+  'workbench.file.lead':
+    'The project file has all seven stages. An import replaces the project on this page.',
+  'workbench.file.export': 'Export project',
+  'workbench.file.import': 'Import project',
+  'workbench.file.undo': 'Bring back the replaced project',
   'workbench.role.entity': 'Entity',
   'workbench.role.attribute': 'Attribute',
   'workbench.role.value': 'Value',
   'workbench.role.predicate': 'Predicate',
   'workbench.role.rule': 'Rule',
   'workbench.predicates.lead':
-    'Turn a term annotated as a predicate or rule into a typed condition. This stage supports one level of AND/OR over comparisons; nested groups, whole-condition negation and links to value annotations are not built. The later model, type, code and test stages are not built.',
+    'Turn a term annotated as a predicate or rule into a typed condition. This stage supports one level of AND/OR over comparisons; nested groups, whole-condition negation and links to value annotations are not built.',
   'workbench.predicates.needPredicate':
     'Annotate a term with the Predicate or Rule role first.',
   'workbench.predicates.needAttribute':
@@ -411,7 +483,7 @@ export const en = {
   'workbench.predicates.staleAnnotation':
     'Stale annotation: review the predicates that read it.',
   'workbench.predicates.previewNote':
-    'This is only a preview of the draft. The browser does not compile TypeScript.',
+    'This is a preview of the draft. The last stage can check it with the TypeScript compiler.',
 
   'assessment.rubricLead':
     'Read your text for each part again. Mark each line that your text meets.',

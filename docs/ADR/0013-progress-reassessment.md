@@ -1,7 +1,7 @@
 # ADR 0013 — A rewritten lesson asks for reassessment, it does not silently keep a pass
 
 Date: 2026-12-10
-Status: Accepted
+Status: Superseded by ADR 0027 (an earlier pass stays valid after a rewrite)
 Owner decision: D02 of AMD-004 Phase 0
 
 ## Context
