@@ -193,6 +193,11 @@ The schema rejects a contradiction, so a draft cannot look verified:
 - A lesson has each class that applies. A module about JavaScript at run time (M05) or about the method
   of requirements (M33 to M37) teaches with a pension rule, so it has `EX-003` and `EX-004` and the domain
   `pensions`. `EX-002` is only for tools. This is the policy for OI-022, 2026-12-25.
+- A bank item of the group `mechanics` gets its class from its sources. An official TypeScript source gives
+  `EX-001`, and a tool source (Bash, Coreutils, Git, npm, Node.js) gives `EX-002`. The origin is then
+  `documented-rule-adaptation`: the item adapts a documented rule and is not a copy of an official example.
+  A theory source adds `EX-003`. An item with none of the first two has only `EX-003`. The Node.js pages
+  about the event loop and performance hooks describe run-time behaviour, so they do not give `EX-002`.
 - `EX-004` requires a domain from the seven approved domains. A domain on any other class fails.
 
 A `pending` item is not published evidence. Draft and blocked items cannot count toward a mastery

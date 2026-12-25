@@ -16,6 +16,7 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 - Lessons 1.1 and 1.2 cite the PowerShell documentation for their PowerShell commands.
 - `docs/EXERCISE-INVENTORY.md` lists each exercise with its class and sources. `docs/AUDIT-HANDOFF.md`
   tells an auditor where to start.
+- 68 bank exercises about TypeScript or tools have the class `EX-001` or `EX-002` in place of `EX-003`.
 
 - Nine drawings have the shape of their idea in place of boxes and arrows: companies in companies
   (21.1), types in types (6.2 and 11.1), an intersection (16.1), a debt as stairs (29.2), rules as a

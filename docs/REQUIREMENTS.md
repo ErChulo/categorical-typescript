@@ -159,7 +159,7 @@ Source: `docs/amendments/AMD-003.md`.
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
 | R-K01 | Every exercise records EX-001 to EX-004, all classes that apply, plus a provenance record | §3, G23.01 | PARTIAL: `docs/EXERCISE-INVENTORY.md` gives each exercise a class and sources; a practice question has the record of its lesson |
-| R-K02 | Pure TypeScript mechanics exercises derive from official examples, documentation or compiler tests, with exact locators | EX-001, G23.02 | NOT STARTED |
+| R-K02 | Pure TypeScript mechanics exercises derive from official examples, documentation or compiler tests, with exact locators | EX-001, G23.02 | PARTIAL: 54 bank items cite the official documentation; 33 mechanics items cite no official TypeScript or tool source |
 | R-K03 | Environment exercises cite the official Node, npm, Bash or PowerShell documentation; commands validated in the declared environment; simulation labelled | EX-002, G23.03 | PARTIAL: lessons 1.1 and 1.2 cite the GNU Bash and Coreutils sections; PowerShell is named without a citation, and no automated command test exists |
 | R-K04 | Category theory and functional programming may be original; the mathematics is verified and no finite test is claimed to prove a law | EX-003, G23.04 | PARTIAL: lesson 10.1 states the product definition and universal property from the cited category-theory text and separates the law from finite tests; no verified exercise or law fixture exists |
 | R-K05 | Domain exercises may be original, labelled original, with no fabricated origin citation | EX-004, G23.05 | NOT STARTED |

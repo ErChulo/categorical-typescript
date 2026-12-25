@@ -118,7 +118,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | Subgate | Criterion | Evidence in this tree | Status |
 |---|---|---|---|
 | G23.01 | Every exercise has a classification and a provenance record | `docs/EXERCISE-INVENTORY.md` lists each practice question and each bank item with its class, domain, TypeScript version and sources; `npm run check:bank` stops when it is stale. A practice question has the record of its lesson | PASS |
-| G23.02 | Pure mechanics exercises have verified official-source derivation | No EX-001 exercise is published yet | NOT VERIFIED |
+| G23.02 | Pure mechanics exercises have verified official-source derivation | 54 bank items have `EX-001` with the origin `documented-rule-adaptation` and a reference to the TypeScript documentation. No person has compared each item with its source | NOT VERIFIED |
 | G23.03 | Environment exercises cite the official documentation | The authored lessons cite the specific sections; `docs/CURRENT-STATE.md` gives the reference count. The PowerShell equivalents are named but not yet cited, and no lesson command was run in a declared environment by an automated test | PARTIAL |
 | G23.04 | Category theory exercises have verified mathematical foundations | No such exercise is published yet | NOT VERIFIED |
 | G23.05 | Original application exercises are allowed and correctly identified | No domain exercise is published yet | NOT VERIFIED |

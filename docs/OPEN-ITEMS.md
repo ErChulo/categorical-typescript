@@ -25,7 +25,7 @@ device, Microsoft Excel or a decision of the owner.
 | OI-025 | The PowerShell commands of module 01 had no source | Closed 2026-12-25 | 9 records of the PowerShell 7.6 documentation, cited in lessons 1.1 and 1.2. No test runs the commands |
 | OI-034 | A lone bash word had no colour | Closed 2026-12-25 | A rule in `grammar.ts` and a test in `highlight.test.ts` |
 | OI-012 | No audit handoff | Closed 2026-12-25 | `docs/AUDIT-HANDOFF.md` |
-| OI-021 | No inventory of the exercises | Closed 2026-12-25 | `docs/EXERCISE-INVENTORY.md`, generated: 263 practice questions and 217 bank items. Limit: each bank item has the class `EX-003`, also the items about TypeScript mechanics, because `EX-001` needs an official example as origin. The target of 1,025 bank items is not met |
+| OI-021 | No inventory of the exercises | Closed 2026-12-25 | `docs/EXERCISE-INVENTORY.md`, generated: 263 practice questions and 217 bank items. The 101 mechanics items got their classes from their sources: 54 have `EX-001`, 16 have `EX-002`, and 33 have only `EX-003` because they cite no official TypeScript or tool source (2 items have `EX-001` and `EX-002`). The target of 1,025 bank items is not met |
 | OI-022 | Two groups of modules did not fit one class | Closed 2026-12-25 | A written policy in `docs/CONTENT-SCHEMA.md`: a lesson has each class that applies. The lessons already did this |
 | OI-003 | Modules 02 to 43 had no content | Closed 2026-12-25 | All 43 modules have lessons and an assessment (`npm run check:counts`) |
 | OI-004 | The chapter template was in few lessons | Closed 2026-12-25 | All 87 lessons follow the schema and have a reviewed row in `docs/editorial-inventory.json`. The reviewers are agents |

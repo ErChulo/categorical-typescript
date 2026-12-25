@@ -227,6 +227,23 @@ describe('exercise bank file', () => {
       [...ASSESSMENTS.keys()].sort(),
     );
   });
+
+  it('gives each mechanics item the class of its sources', () => {
+    const parsed = parseExerciseBank(bankJson);
+    if (!parsed.ok) throw new Error('the bank must parse');
+    // These two Node.js pages describe run-time behaviour, not a tool.
+    const runtime = ['SRC-NODE-EVENT-LOOP', 'SRC-NODE-PERF-HOOKS'];
+    for (const item of parsed.items.filter((entry) => entry.group === 'mechanics')) {
+      const { classification, origin, sourceRefs } = item.provenance;
+      const typescript = sourceRefs.some((ref) => ref.startsWith('SRC-TS-'));
+      const tool = sourceRefs.some(
+        (ref) => /^SRC-(BASH|COREUTILS|GIT|NODE|NPM)-/.test(ref) && !runtime.includes(ref),
+      );
+      expect(classification.includes('EX-001'), item.id).toBe(typescript);
+      expect(classification.includes('EX-002'), item.id).toBe(tool);
+      expect(origin === 'documented-rule-adaptation', item.id).toBe(typescript || tool);
+    }
+  });
 });
 
 interface ReviewedAssessmentCase {
