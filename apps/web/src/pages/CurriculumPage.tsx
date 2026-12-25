@@ -12,10 +12,11 @@ import {
   type PhaseId,
   type ProgressState,
 } from '@ct/course-core';
-import { moduleReuse } from '../content/index.ts';
+import { moduleReuse } from '../content/search.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
+import { CourseSearch } from '../components/CourseSearch.tsx';
 import { CapstoneList } from '../components/CapstoneList.tsx';
 
 const PHASES: readonly PhaseId[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
@@ -41,6 +42,8 @@ export function CurriculumPage() {
         <h1>{t('curriculum.title')}</h1>
         <p className="lead">{t('curriculum.lead')}</p>
       </header>
+
+      <CourseSearch />
 
       <nav className="phase-nav" aria-label={t('curriculum.phases')}>
         <ul>

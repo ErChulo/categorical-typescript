@@ -57,7 +57,7 @@ export function GlossaryPage() {
             <th scope="col" role="columnheader">{lang === 'es' ? 'Término' : 'Term'}</th>
             <th scope="col" role="columnheader">{t('glossary.notation')}</th>
             <th scope="col" role="columnheader">{lang === 'es' ? 'Significado' : 'Meaning'}</th>
-            <th scope="col" role="columnheader">{lang === 'es' ? 'Módulo' : 'Module'}</th>
+            <th scope="col" role="columnheader">{lang === 'es' ? 'Lección' : 'Lesson'}</th>
           </tr>
         </thead>
         <tbody role="rowgroup">
@@ -71,11 +71,18 @@ export function GlossaryPage() {
             >
               <th scope="row" role="rowheader">{pick(item.term)}</th>
               <td role="cell">
-                <InlineText text={`\`${item.notation}\``} />
+                {item.notation !== '' && <InlineText text={`\`${item.notation}\``} />}
               </td>
-              <td role="cell">{lang === 'es' ? item.es : item.en}</td>
+              <td role="cell">
+                {item.pension === true && <span className="muted">{t('glossary.pension')} </span>}
+                {lang === 'es' ? item.es : item.en}
+              </td>
               <td className="mono small" role="cell">
-                <Link to={`/${lang}/chapter/${item.module}`}>{item.module}</Link>
+                <Link
+                  to={`/${lang}/chapter/${item.module}${item.lesson === undefined ? '' : `#lesson-${item.lesson}`}`}
+                >
+                  {item.lesson ?? item.module}
+                </Link>
               </td>
             </tr>
           ))}

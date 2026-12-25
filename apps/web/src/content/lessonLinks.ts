@@ -1,6 +1,6 @@
 /**
  * The links of one lesson text: each lesson or module that the text names, and the first use of
- * each glossary term from an earlier module. The lesson files hold plain text only.
+ * each glossary term from an earlier module, and each pension word in the lesson that starts it. The lesson files hold plain text only.
  */
 
 import { COURSE_MODULES, type Language, type LessonContent } from '@ct/course-core';
@@ -49,7 +49,10 @@ export function lessonLinks(
   lang: Language,
 ): (text: string) => readonly TextLink[] {
   const terms = TERMS.filter(
-    (term) => term.find !== undefined && term.module < content.moduleId,
+    (term) =>
+      term.find !== undefined &&
+      // A pension word is common. Only the first lesson that uses it has the link.
+      (term.pension === true ? term.lesson === content.id : term.module < content.moduleId),
   );
   const used = new Set<string>();
   const firstUse = new Map<string, TextLink[]>();

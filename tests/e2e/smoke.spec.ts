@@ -125,6 +125,19 @@ test('the dashboard loads in English and gives the main routes', async ({ page }
   await expect(page.locator(`#${last}`)).toBeInViewport();
 });
 
+test('the search finds a section and opens it in its lesson', async ({ page }) => {
+  await page.goto('/es/curriculum');
+  const field = page.getByRole('searchbox', { name: 'Buscar una lección, una sección o un término' });
+  await field.fill('PASIVO');
+  await expect(page.getByText('2 resultados')).toBeVisible();
+  await page.getByRole('link', { name: 'Un segundo cálculo: el pasivo' }).click();
+  await expect(page).toHaveURL(/\/es\/chapter\/M08#M08\.L1-3$/);
+  await expect(page.getByRole('heading', { name: 'Un segundo cálculo: el pasivo' })).toBeFocused();
+  // The last lesson names the assessment of its module when the module is open.
+  await page.goto('/es/chapter/M01');
+  await expect(page.getByRole('link', { name: 'Hacer la evaluación de M01' })).toBeVisible();
+});
+
 test('module 01 shows both written lessons', async ({ page }) => {
   await page.goto(CHAPTER);
 

@@ -68,7 +68,7 @@ tests.
 
 ## Browser tests, present
 
-`npm run test:e2e` runs 66 Chromium tests. `npm run check:counts` lists the same tests with
+`npm run test:e2e` runs 67 Chromium tests. `npm run check:counts` lists the same tests with
 `playwright test --list --reporter=json` and fails when a documented Chromium total or per-spec
 count disagrees with the real test list; it needs no browser binary. `tests/e2e/responsive.spec.ts`
 holds 25 tests: the 15-size viewport matrix (18 routes in each of four language/theme combinations
@@ -116,13 +116,13 @@ editor draft across reload. It is not part of the 62-test Chromium count.
 opens in both languages, and a new learner follows the dashboard from M01 to course completion through
 all module assessments and C01 to C06.
 
-`tests/e2e/smoke.spec.ts` holds thirty-one tests: the dashboard and its routes, module 01, exercise
+`tests/e2e/smoke.spec.ts` holds thirty-two tests: the dashboard and its routes, the course search, module 01, exercise
 checks, language switch, export and import, forged records refused, open previews with no stored write,
 the M13 and M14 assessments with wrong, blank and correct answers, practice sets, the 12 capstones with
 drafts, failed attempts, passes and reload, course restart, chapter reset and run history dates. The
 tests that use the M13 form start as a learner from revision 2026.1, so they also run the migration.
 
-CI runs the 66 Chromium tests in the `browser` job of `.github/workflows/ci.yml` on every push to `main`
+CI runs the 67 Chromium tests in the `browser` job of `.github/workflows/ci.yml` on every push to `main`
 and every pull request. `docs/CROSS-BROWSER.md` holds the runs of 2026-12-19 in Firefox and WebKit.
 Those two browsers were not run for release 1.0.
 

@@ -85,10 +85,12 @@ export function ChapterPage() {
   // A dashboard or shared link names a lesson in the hash; open and show it after render.
   useEffect(() => {
     const id = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (!id.startsWith('lesson-')) return;
-    const target = document.getElementById(id);
-    if (!(target instanceof HTMLDetailsElement)) return;
-    const lessonId = id.slice('lesson-'.length);
+    // `#lesson-M08.L1` names a lesson, and `#M08.L1-3` names one section of it.
+    const section = id.startsWith('lesson-') ? null : document.getElementById(id);
+    const target =
+      section === null ? document.getElementById(id) : section.closest('details[data-lesson-anchor]');
+    if (!(target instanceof HTMLDetailsElement) || target.dataset.lessonAnchor === undefined) return;
+    const lessonId = target.dataset.lessonAnchor;
     setKeptOpen((previous) => {
       if (previous.has(lessonId)) return previous;
       const next = new Set(previous);
@@ -97,7 +99,8 @@ export function ChapterPage() {
     });
     setActiveLesson(lessonId);
     target.open = true;
-    target.scrollIntoView({ block: 'start' });
+    (section ?? target).scrollIntoView({ block: 'start' });
+    section?.focus({ preventScroll: true });
   }, [location.hash, moduleId]);
 
   const module = COURSE_MODULES.find((item) => item.id === moduleId);

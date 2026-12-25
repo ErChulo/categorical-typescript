@@ -8,6 +8,10 @@ export interface Term {
   readonly es: string;
   readonly notation: string;
   readonly module: string;
+  /** The lesson that uses the word first in its module. The glossary links to it. */
+  readonly lesson?: string;
+  /** A word of the fictional pension office. Its meaning is a convention of this course. */
+  readonly pension?: true;
 }
 
 export const TERMS: readonly Term[] = [
@@ -17,6 +21,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un tipo es un conjunto de valores. Un valor pertenece al tipo o no pertenece.',
     notation: 'x : T',
     module: 'M06',
+    lesson: 'M06.L1',
   },
   {
     term: { en: 'Morphism', es: 'Morfismo' },
@@ -32,6 +37,7 @@ export const TERMS: readonly Term[] = [
     es: 'Una composición ejecuta f primero y luego g. En g ∘ f, el resultado es una flecha del origen de f al destino de g.',
     notation: 'g ∘ f : A → C',
     module: 'M08',
+    lesson: 'M08.L1',
   },
   {
     term: { en: 'Identity', es: 'Identidad' },
@@ -39,6 +45,7 @@ export const TERMS: readonly Term[] = [
     es: 'La identidad es la flecha que no cambia ningún valor. Componla con cualquier flecha por cualquier lado y recuperas esa flecha.',
     notation: 'id_A : A → A',
     module: 'M08',
+    lesson: 'M08.L1',
   },
   {
     term: { en: 'Product', es: 'Producto' },
@@ -46,6 +53,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un producto es un tipo de pares: A × B contiene un valor de A y un valor de B. La primera proyección π₁ devuelve el valor de A; π₂ devuelve el de B. Un registro es la forma habitual en TypeScript.',
     notation: 'A × B, π₁, π₂',
     module: 'M10',
+    lesson: 'M10.L1',
   },
   {
     term: { en: 'Coproduct', es: 'Coproducto' },
@@ -54,6 +62,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un coproducto es un tipo cuyos valores son uno u otro caso. Una unión discriminada es la forma habitual en TypeScript; la etiqueta mantiene separados los dos casos.',
     notation: 'A + B, ι₁, ι₂',
     module: 'M11',
+    lesson: 'M11.L2',
   },
   {
     term: { en: 'Functor', es: 'Funtor' },
@@ -62,6 +71,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un funtor es una correspondencia que lleva cada tipo a un tipo y cada función a una función, y conserva la identidad y la composición.',
     notation: 'F<A> → F<B>',
     module: 'M23',
+    lesson: 'M23.L1',
   },
   {
     term: { en: 'Monoid', es: 'Monoide' },
@@ -70,6 +80,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un monoide es una forma de combinar valores que es asociativa y tiene un valor neutro. Combinar cualquier valor con el neutro devuelve ese valor.',
     notation: '(M, ⊕, e)',
     module: 'M22',
+    lesson: 'M22.L2',
   },
   {
     term: { en: 'Predicate', es: 'Predicado' },
@@ -78,6 +89,7 @@ export const TERMS: readonly Term[] = [
     es: 'Una función que responde verdadero o falso para cada valor. Elige los valores de los que trata una regla.',
     notation: 'p : A → boolean',
     module: 'M09',
+    lesson: 'M09.L2',
   },
   {
     term: { en: 'Initial object', es: 'Objeto inicial' },
@@ -94,6 +106,7 @@ export const TERMS: readonly Term[] = [
     es: 'Cada objeto tiene exactamente una flecha hacia él. En este curso es un tipo con un valor.',
     notation: 'A → 1',
     module: 'M12',
+    lesson: 'M12.L1',
   },
   {
     term: { en: 'Exponential object', es: 'Objeto exponencial' },
@@ -102,6 +115,7 @@ export const TERMS: readonly Term[] = [
     es: 'El tipo de todas las funciones de A a B, con una flecha que aplica una función a su argumento.',
     notation: 'B^A',
     module: 'M13',
+    lesson: 'M13.L1',
   },
   {
     term: { en: 'Isomorphism', es: 'Isomorfismo' },
@@ -110,6 +124,7 @@ export const TERMS: readonly Term[] = [
     es: 'Dos flechas en direcciones opuestas. Cada ida y vuelta devuelve el valor con el que empezaste, así que no se pierde información.',
     notation: 'A ≅ B',
     module: 'M14',
+    lesson: 'M14.L2',
   },
   {
     term: { en: 'Universal property', es: 'Propiedad universal' },
@@ -125,6 +140,7 @@ export const TERMS: readonly Term[] = [
     es: 'Lo que ocurre con la dirección de ≤ cuando pones tipos en un tipo genérico: se conserva, se invierte o no queda ninguna.',
     notation: 'F<A> ≤ F<B>',
     module: 'M18',
+    lesson: 'M18.L1',
   },
   {
     term: { en: 'Natural transformation', es: 'Transformación natural' },
@@ -133,6 +149,7 @@ export const TERMS: readonly Term[] = [
     es: 'Una familia de funciones de F<A> a G<A>, una para cada tipo A. Puedes aplicar map antes o después, y el resultado es el mismo.',
     notation: 'F<A> → G<A>',
     module: 'M24',
+    lesson: 'M24.L1',
   },
   {
     term: { en: 'Commutative diagram', es: 'Diagrama conmutativo' },
@@ -149,6 +166,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un constructor de tipos con ok y flatMap que cumplen tres leyes. Une pasos que dan, cada uno, un resultado en la misma estructura.',
     notation: 'A → M<B>',
     module: 'M26',
+    lesson: 'M26.L1',
   },
   {
     term: { en: 'Algebra', es: 'Álgebra' },
@@ -156,6 +174,7 @@ export const TERMS: readonly Term[] = [
     es: 'Una función que recibe un nivel cuyas partes ya son resultados, y da el resultado de ese nivel.',
     notation: 'F<R> → R',
     module: 'M29',
+    lesson: 'M29.L1',
   },
   {
     term: { en: 'Homomorphism', es: 'Homomorfismo' },
@@ -164,6 +183,7 @@ export const TERMS: readonly Term[] = [
     es: 'Una función entre dos monoides. Combina primero o aplica primero la función: el resultado es el mismo.',
     notation: 'h(a ⊕ b) = h(a) ⊕ h(b)',
     module: 'M30',
+    lesson: 'M30.L1',
   },
   {
     term: { en: 'Equalizer', es: 'Ecualizador' },
@@ -172,6 +192,7 @@ export const TERMS: readonly Term[] = [
     es: 'La parte de un tipo para la que dos funciones dan el mismo resultado.',
     notation: 'f ∘ e = g ∘ e',
     module: 'M35',
+    lesson: 'M35.L1',
   },
   {
     term: { en: 'Pullback', es: 'Pullback' },
@@ -180,6 +201,7 @@ export const TERMS: readonly Term[] = [
     es: 'Todos los pares cuyas dos partes dan la misma clave. Una unión de dos tablas es un ejemplo.',
     notation: 'f(a) = g(b)',
     module: 'M35',
+    lesson: 'M35.L2',
   },
   {
     term: { en: 'State machine', es: 'Máquina de estados' },
@@ -188,6 +210,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un conjunto de estados, un conjunto de eventos y las transiciones que la regla permite.',
     notation: '(state, event) → state',
     module: 'M36',
+    lesson: 'M36.L2',
   },
   {
     term: { en: 'Semigroup', es: 'Semigrupo' },
@@ -196,6 +219,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un conjunto con una operación asociativa. No necesita un valor neutro.',
     notation: '(S, •)',
     module: 'M22',
+    lesson: 'M22.L1',
   },
   {
     term: { en: 'Applicative', es: 'Aplicativo' },
@@ -204,6 +228,7 @@ export const TERMS: readonly Term[] = [
     es: 'Un funtor con dos operaciones más, of y map2, que cumplen leyes. Aplica una función de dos valores a dos contenedores.',
     notation: 'map2(f) : (F<A>, F<B>) → F<C>',
     module: 'M25',
+    lesson: 'M25.L1',
   },
   {
     term: { en: 'Comonad', es: 'Comónada' },
@@ -212,6 +237,7 @@ export const TERMS: readonly Term[] = [
     es: 'Una mónada con las flechas en la otra dirección. El contexto está en la entrada: extract lee el valor de la posición actual.',
     notation: 'W<A> → B',
     module: 'M27',
+    lesson: 'M27.L1',
   },
   {
     term: { en: 'Lens', es: 'Lente' },
@@ -220,6 +246,147 @@ export const TERMS: readonly Term[] = [
     es: 'Dos funciones, get y set, para una parte de un valor. Una buena lente cumple tres leyes.',
     notation: 'math:get(set(s, a)) = a',
     module: 'M31',
+    lesson: 'M31.L1',
+  },
+  {
+    term: { en: 'Member', es: 'Miembro' },
+    find: { en: 'members?', es: 'miembros?' },
+    en: 'A person in a pension plan. The office gives each member one status: active, deferred or retired.',
+    es: 'Una persona en un plan de pensiones. La oficina da a cada miembro un estado: activo, diferido o jubilado.',
+    notation: '\'active\' | \'deferred\' | \'retired\'',
+    module: 'M06',
+    lesson: 'M06.L1',
+    pension: true,
+  },
+  {
+    term: { en: 'Plan', es: 'Plan' },
+    find: { en: 'plans?', es: 'plan(?:es)?' },
+    en: 'A set of rules for the pensions of its members. Each plan has its own amounts and its own balance.',
+    es: 'Un conjunto de reglas para las pensiones de sus miembros. Cada plan tiene sus importes y su saldo.',
+    notation: '',
+    module: 'M05',
+    lesson: 'M05.L2',
+    pension: true,
+  },
+  {
+    term: { en: 'Accrual', es: 'Acumulación' },
+    find: { en: 'accruals?', es: 'acumulaci(?:ón|ones)' },
+    en: 'The amount that one month of service adds to the balance. A plan fixes it one time.',
+    es: 'El importe que un mes de servicio añade al saldo. Un plan lo fija una vez.',
+    notation: '',
+    module: 'M05',
+    lesson: 'M05.L2',
+    pension: true,
+  },
+  {
+    term: { en: 'Balance', es: 'Saldo' },
+    find: { en: 'balances?', es: 'saldos?' },
+    en: 'The sum of all the accruals to this month.',
+    es: 'La suma de todas las acumulaciones hasta este mes.',
+    notation: '',
+    module: 'M05',
+    lesson: 'M05.L2',
+    pension: true,
+  },
+  {
+    term: { en: 'Contribution', es: 'Aportación' },
+    find: { en: 'contributions?', es: 'aportaci(?:ón|ones)' },
+    en: 'An amount that goes into the plan. It can have a part from the employee and a part from the employer.',
+    es: 'Un importe que entra en el plan. Puede tener una parte del empleado y una parte de la empresa.',
+    notation: '',
+    module: 'M05',
+    lesson: 'M05.L1',
+    pension: true,
+  },
+  {
+    term: { en: 'Contribution rate', es: 'Tasa de aportación' },
+    find: { en: 'contribution rates?', es: 'tasas? de aportación' },
+    en: 'The contribution divided by the salary, in percent. With a salary of 0 there is no rate.',
+    es: 'La aportación dividida entre el salario, en porcentaje. Con un salario de 0 no hay tasa.',
+    notation: '',
+    module: 'M07',
+    lesson: 'M07.L2',
+    pension: true,
+  },
+  {
+    term: { en: 'Service', es: 'Servicio' },
+    find: { en: 'service', es: 'servicio' },
+    en: 'The time that a member works while the plan counts it, in months or in years.',
+    es: 'El tiempo que un miembro trabaja mientras el plan lo cuenta, en meses o en años.',
+    notation: '',
+    module: 'M05',
+    lesson: 'M05.L2',
+    pension: true,
+  },
+  {
+    term: { en: 'Benefit', es: 'Prestación' },
+    find: { en: 'benefits?', es: 'prestaci(?:ón|ones)' },
+    en: 'An amount that a plan pays to a member.',
+    es: 'Un importe que un plan paga a un miembro.',
+    notation: '',
+    module: 'M07',
+    lesson: 'M07.L1',
+    pension: true,
+  },
+  {
+    term: { en: 'Vesting', es: 'Consolidación' },
+    find: { en: 'vest(?:ing|ed)', es: 'consolida(?:ción|d[ao]s?)' },
+    en: 'The part of the benefit that a member keeps after the member leaves. It depends on the years of service.',
+    es: 'La parte de la prestación que un miembro conserva después de irse. Depende de los años de servicio.',
+    notation: '',
+    module: 'M07',
+    lesson: 'M07.L1',
+    pension: true,
+  },
+  {
+    term: { en: 'Pension', es: 'Pensión' },
+    find: { en: 'pensions?', es: 'pensi(?:ón|ones)' },
+    en: 'A benefit that a retired member gets each month. In lesson 8.1, a yearly pension is 12 monthly amounts and a supplement.',
+    es: 'Una prestación que un miembro jubilado recibe cada mes. En la lección 8.1, una pensión anual son 12 importes mensuales y un suplemento.',
+    notation: '',
+    module: 'M08',
+    lesson: 'M08.L1',
+    pension: true,
+  },
+  {
+    term: { en: 'Supplement', es: 'Suplemento' },
+    find: { en: 'supplements?', es: 'suplementos?' },
+    en: 'A fixed amount that a plan adds to a pension.',
+    es: 'Un importe fijo que un plan suma a una pensión.',
+    notation: '',
+    module: 'M08',
+    lesson: 'M08.L1',
+    pension: true,
+  },
+  {
+    term: { en: 'Liability', es: 'Pasivo' },
+    find: { en: 'liabilit(?:y|ies)', es: 'pasivos?' },
+    en: 'The amount that a plan must pay in the future. The course multiplies the yearly benefit by an illustrative number of years. It ignores interest, timing and mortality.',
+    es: 'El importe que un plan debe pagar en el futuro. El curso multiplica la prestación anual por un número ilustrativo de años. Ignora interés, calendario y mortalidad.',
+    notation: '',
+    module: 'M08',
+    lesson: 'M08.L1',
+    pension: true,
+  },
+  {
+    term: { en: 'Claim', es: 'Reclamación' },
+    find: { en: 'claims?', es: 'reclamaci(?:ón|ones)' },
+    en: 'A request for a payment that a person sends to the office. A claim is open until the office decides.',
+    es: 'Una petición de pago que una persona envía a la oficina. Una reclamación está abierta hasta que la oficina decide.',
+    notation: '',
+    module: 'M17',
+    lesson: 'M17.L1',
+    pension: true,
+  },
+  {
+    term: { en: 'Policy', es: 'Póliza' },
+    find: { en: 'polic(?:y|ies)', es: 'pólizas?' },
+    en: 'The contract that a claim refers to. In this course the two records join by their number.',
+    es: 'El contrato al que se refiere una reclamación. En este curso los dos registros se unen por su número.',
+    notation: 'claim.number === policy.number',
+    module: 'M35',
+    lesson: 'M35.L2',
+    pension: true,
   },
 ];
 

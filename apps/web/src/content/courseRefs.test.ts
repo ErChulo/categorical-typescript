@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_MODULES } from '@ct/course-core';
-import { LESSONS, moduleReuse } from './index.ts';
+import { LESSONS } from './index.ts';
+import { moduleReuse } from './search.ts';
 import { courseRefs } from './courseRefs.ts';
 
 const read = (text: string) =>

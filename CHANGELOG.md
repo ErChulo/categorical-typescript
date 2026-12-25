@@ -6,6 +6,9 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- The curriculum has a search field. It finds a lesson, a section or a term, and it works offline.
+- The glossary has 14 words of the fictional pension office, such as vesting and liability. The first
+  lesson that uses a word links to it, and each term links to its lesson.
 - After a failed attempt, your right answers and your explanations stay in the form. Only the wrong
   answers become blank.
 - The last lesson of a module sends you to the assessment. After a pass, it sends you to the next

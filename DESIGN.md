@@ -77,6 +77,8 @@ Space and shape
 - On a touch screen each control is 2.75rem tall.
 - The curriculum starts with one line of links to its phases. A phone shows their letters only. Only the next module has a filled
   button; the others are ghost buttons.
+- One search field is above the phases of the curriculum. Its results are plain rows: the text, its kind
+  and its lesson. It has no overlay and no shortcut key.
 - The assessment page shows the questions first. The self-check criteria appear only with a result,
   because they say what a good answer contains.
 - A submit has two steps. A blank field stops it: a danger-edge box lists each blank field as a
