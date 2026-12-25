@@ -157,7 +157,70 @@
           "en": "The result for a month depends on this month and on its neighbor. One balance alone is not sufficient.",
           "es": "El resultado de un mes depende de ese mes y de su vecino. Un solo saldo no es suficiente."
         }
-      ]
+      ],
+      "chart": {
+        "kind": "window",
+        "caption": {
+          "en": "The window covers one month and the month before it. Move the window, and the result for this month appears below it.",
+          "es": "La ventana cubre un mes y el mes anterior. Mueve la ventana, y el resultado de ese mes aparece debajo."
+        },
+        "input": {
+          "en": "Month",
+          "es": "Mes"
+        },
+        "start": 2,
+        "unit": {
+          "en": "Balances in cents (fictional).",
+          "es": "Saldos en céntimos (ficticios)."
+        },
+        "values": [
+          8000,
+          9000,
+          9000,
+          7500
+        ],
+        "check": {
+          "question": {
+            "en": "Somebody corrects the balance of month 2. Which results can change?",
+            "es": "Alguien corrige el saldo del mes 2. ¿Qué resultados pueden cambiar?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "Only the result of month 2",
+                "es": "Solo el resultado del mes 2"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "Move the window to month 3. It also covers month 2.",
+                "es": "Mueve la ventana al mes 3. También cubre el mes 2."
+              }
+            },
+            {
+              "text": {
+                "en": "The results of months 2 and 3",
+                "es": "Los resultados de los meses 2 y 3"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Two windows cover the balance of month 2.",
+                "es": "Dos ventanas cubren el saldo del mes 2."
+              }
+            },
+            {
+              "text": {
+                "en": "All the results from month 2",
+                "es": "Todos los resultados desde el mes 2"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "The window of month 4 covers months 3 and 4, so its result stays the same.",
+                "es": "La ventana del mes 4 cubre los meses 3 y 4, así que su resultado queda igual."
+              }
+            }
+          ]
+        }
+      }
     },
     {
       "heading": {
@@ -360,8 +423,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Right: 12000 − 12500 = −500. The rule read a neighbor.",
-                "es": "Correcto: 12000 − 12500 = −500. La regla leyó un vecino."
+                "en": "12000 − 12500 = −500. The rule read a neighbor.",
+                "es": "12000 − 12500 = −500. La regla leyó un vecino."
               }
             },
             {
@@ -376,6 +439,13 @@
               }
             }
           ]
+        },
+        "after": {
+          "values": {
+            "w": "10000, 12500, [12000]",
+            "v": "0, 2500, [-500]",
+            "n": "-500"
+          }
         }
       }
     },

@@ -6,6 +6,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Added
 
+- Nine drawings have the shape of their idea in place of boxes and arrows: companies in companies
+  (21.1), types in types (6.2 and 11.1), an intersection (16.1), a debt as stairs (29.2), rules as a
+  grid of cases (9.1 and 33.1), a moving window (27.1) and two growth curves (43.2).
+- Sixteen figures change when you give the correct answer: new values, new words on an arrow, or two
+  different results. One action shows the first drawing again. Five more figures of modules 11 to 14
+  now have sample values.
 - The curriculum has a search field. It finds a lesson, a section or a term, and it works offline.
 - The glossary has 14 words of the fictional pension office, such as vesting and liability. The first
   lesson that uses a word links to it, and each term links to its lesson.

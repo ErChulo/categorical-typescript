@@ -244,86 +244,50 @@
           "es": "`void` no es uno de estos conjuntos. Es el tipo de retorno de una función que no devuelve ningún valor. `any` tampoco es un conjunto. Es una orden para detener la comprobación."
         }
       ],
-      "figure": {
+      "chart": {
+        "kind": "nested-sets",
         "caption": {
-          "en": "Four values start in `unknown`. Each check removes one of them, and the compiler gives the rest a smaller type. The short form `{ age }` is an object with that field.",
-          "es": "Cuatro valores empiezan en `unknown`. Cada comprobación quita uno, y el compilador da al resto un tipo más pequeño. La forma corta `{ age }` es un objeto con ese campo."
+          "en": "Four values start in `unknown`. Each check goes one box in: it leaves one value outside, and the compiler gives the rest a smaller type. The short form `{ age }` is an object with that field.",
+          "es": "Cuatro valores empiezan en `unknown`. Cada comprobación entra una caja: deja un valor fuera, y el compilador da al resto un tipo más pequeño. La forma corta `{ age }` es un objeto con ese campo."
         },
-        "diagram": {
-          "schemaVersion": 1,
-          "kind": "directed-graph",
-          "id": "smaller-sets",
-          "title": "Each check makes the set smaller",
-          "objects": [
-            {
-              "id": "a",
-              "label": "unknown"
-            },
-            {
-              "id": "b",
-              "label": "object | null"
-            },
-            {
-              "id": "c",
-              "label": "object"
-            },
-            {
-              "id": "d",
-              "label": "{ age }"
+        "input": {
+          "en": "Type",
+          "es": "Tipo"
+        },
+        "start": 4,
+        "sets": [
+          {
+            "label": "unknown",
+            "own": {
+              "en": "40",
+              "es": "40"
             }
-          ],
-          "arrows": [
-            {
-              "id": "f",
-              "label": "typeof",
-              "from": "a",
-              "to": "b"
-            },
-            {
-              "id": "g",
-              "label": "!== null",
-              "from": "b",
-              "to": "c"
-            },
-            {
-              "id": "h",
-              "label": "'age' in",
-              "from": "c",
-              "to": "d"
+          },
+          {
+            "label": "object | null",
+            "inside": "unknown",
+            "own": {
+              "en": "null",
+              "es": "null"
             }
-          ],
-          "equations": [],
-          "layout": {
-            "nodes": [
-              {
-                "id": "a",
-                "x": 0,
-                "y": 0
-              },
-              {
-                "id": "b",
-                "x": 0,
-                "y": 1
-              },
-              {
-                "id": "c",
-                "x": 0,
-                "y": 2
-              },
-              {
-                "id": "d",
-                "x": 0,
-                "y": 3
-              }
-            ]
+          },
+          {
+            "label": "object",
+            "inside": "object | null",
+            "own": {
+              "en": "{}",
+              "es": "{}"
+            }
+          },
+          {
+            "label": "{ age }",
+            "inside": "object",
+            "own": {
+              "en": "{ age: '40' }",
+              "es": "{ age: '40' }"
+            }
           }
-        },
-        "values": {
-          "a": "40, null, {}, {age}",
-          "b": "null, {}, {age}",
-          "c": "{}, {age}",
-          "d": "{age}"
-        },
+        ],
         "check": {
           "question": {
             "en": "After the three checks, which type does `value.age` have?",

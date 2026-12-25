@@ -147,7 +147,7 @@ for (const lang of ['en', 'es'] as const) {
       for (const route of ROUTES) {
         const url = `/${lang}${route}`;
         await page.goto(url);
-        await expect(page.locator('#main'), `${url} at ${width} px`).toBeVisible();
+        await expect(page.locator('#main h1').first(), `${url} at ${width} px`).toBeVisible();
         // The records of a closed source group must fit too.
         await page.evaluate(() => {
           for (const group of document.querySelectorAll<HTMLDetailsElement>('details.source-document')) {
@@ -167,7 +167,7 @@ test('M13 assignment, practice set and run history details fit at 320 px', async
   for (const lang of ['en', 'es'] as const) {
     const url = `/${lang}/assessment/M13`;
     await page.goto(url);
-    await expect(page.locator('#main')).toBeVisible();
+    await expect(page.locator('#main h1').first()).toBeVisible();
     const practiceButton = page.getByRole('button', {
       name: /Draw (another )?practice set|Sortear (otra )?serie de práctica/,
     });
@@ -178,7 +178,7 @@ test('M13 assignment, practice set and run history details fit at 320 px', async
     await expectTextFits(page, `${url} with practice set`);
 
     await page.goto(`/${lang}/dashboard`);
-    await expect(page.locator('#main')).toBeVisible();
+    await expect(page.locator('#main h1').first()).toBeVisible();
     await expectTextFits(page, `/${lang}/dashboard run history`);
   }
 });

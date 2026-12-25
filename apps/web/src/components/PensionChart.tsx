@@ -5,6 +5,7 @@ import { axisOf, bandAt, position, rateOf, type SliderChart, writeNumber, writeP
 import { FigureCheck } from './DiagramFigure.tsx';
 import { InlineText } from './InlineText.tsx';
 import { ScheduleChart } from './ScheduleChart.tsx';
+import { ShapeChart } from './ShapeChart.tsx';
 import { useWidth } from './useWidth.ts';
 
 type Chart<K extends SliderChart['kind']> = Extract<SliderChart, { kind: K }>;
@@ -30,11 +31,16 @@ export function PensionChart({
   chart: LessonChart;
   shared?: SharedValue | undefined;
 }) {
-  return chart.kind === 'schedule' ? (
-    <ScheduleChart chart={chart} />
-  ) : (
-    <SliderFigure chart={chart} shared={shared} />
-  );
+  switch (chart.kind) {
+    case 'schedule':
+      return <ScheduleChart chart={chart} />;
+    case 'service-timeline':
+    case 'vesting-steps':
+    case 'cash-flow':
+      return <SliderFigure chart={chart} shared={shared} />;
+    default:
+      return <ShapeChart chart={chart} />;
+  }
 }
 
 /**

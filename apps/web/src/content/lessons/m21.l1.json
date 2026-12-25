@@ -226,95 +226,41 @@
           "es": "Los tipos de utilidad crean un tipo a partir de otro. `Pick<Company, 'name' | 'amount'>` tiene dos campos. `Partial<…>` los hace opcionales. Así, `CompanyChange` es el tipo de una corrección. Si el tipo de `name` o de `amount` cambia en `Company`, cambia también aquí. Un campo nuevo no entra automáticamente. `Omit<Company, 'parts'>` tiene todos los campos menos `parts`."
         }
       ],
-      "figure": {
+      "chart": {
+        "kind": "nested-sets",
         "caption": {
-          "en": "Each box has the contribution of one company. Each arrow takes the sum of a part up to its owner. B gives 300 + 400 = 700, and A gives 200 + 700 + 500 = 1400.",
-          "es": "Cada caja tiene la aportación de una empresa. Cada flecha sube la suma de una parte a su propietaria. B da 300 + 400 = 700, y A da 200 + 700 + 500 = 1400."
+          "en": "Each box is a company, and its parts are the boxes in it. The number is the contribution of the company alone. The result of a box is its number and the results of the boxes in it: B gives 300 + 400 = 700.",
+          "es": "Cada caja es una empresa, y sus partes son las cajas de dentro. El número es la aportación de la empresa sola. El resultado de una caja es su número más los resultados de las cajas de dentro: B da 300 + 400 = 700."
         },
-        "diagram": {
-          "schemaVersion": 1,
-          "kind": "directed-graph",
-          "id": "company-tree",
-          "title": "The sum goes up the tree",
-          "objects": [
-            {
-              "id": "a",
-              "label": "A"
-            },
-            {
-              "id": "b",
-              "label": "B"
-            },
-            {
-              "id": "d",
-              "label": "D"
-            },
-            {
-              "id": "c",
-              "label": "C"
-            }
-          ],
-          "arrows": [
-            {
-              "id": "g",
-              "label": "700",
-              "from": "b",
-              "to": "a"
-            },
-            {
-              "id": "h",
-              "label": "500",
-              "from": "d",
-              "to": "a"
-            },
-            {
-              "id": "f",
-              "label": "400",
-              "from": "c",
-              "to": "b"
-            }
-          ],
-          "equations": [],
-          "layout": {
-            "nodes": [
-              {
-                "id": "a",
-                "x": 0,
-                "y": 0
-              },
-              {
-                "id": "b",
-                "x": 0,
-                "y": 1
-              },
-              {
-                "id": "d",
-                "x": 1,
-                "y": 1
-              },
-              {
-                "id": "c",
-                "x": 0,
-                "y": 2
-              }
-            ]
-          }
+        "input": {
+          "en": "Company",
+          "es": "Empresa"
         },
-        "values": {
-          "a": "200",
-          "b": "300",
-          "d": "500",
-          "c": "400"
-        },
+        "start": 2,
         "unit": {
-          "en": "Amounts in cents.",
-          "es": "Importes en céntimos."
+          "en": "Amounts in cents (fictional).",
+          "es": "Importes en céntimos (ficticios)."
         },
-        "money": [
-          "a",
-          "b",
-          "c",
-          "d"
+        "sets": [
+          {
+            "label": "A",
+            "own": 200
+          },
+          {
+            "label": "B",
+            "inside": "A",
+            "own": 300
+          },
+          {
+            "label": "C",
+            "inside": "B",
+            "own": 400
+          },
+          {
+            "label": "D",
+            "inside": "A",
+            "own": 500
+          }
         ],
         "check": {
           "question": {
@@ -329,8 +275,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "Follow the arrows up from C. B uses the result of C, and A uses the result of B.",
-                "es": "Sigue las flechas hacia arriba desde C. B usa el resultado de C, y A usa el resultado de B."
+                "en": "Look at the boxes around C. B uses the result of C, and A uses the result of B.",
+                "es": "Mira las cajas alrededor de C. B usa el resultado de C, y A usa el resultado de B."
               }
             },
             {
@@ -340,8 +286,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "A change goes up one path of the tree. The result of D stays the same.",
-                "es": "Un cambio sube por un camino del árbol. El resultado de D queda igual."
+                "en": "A change goes out through each box around it. The result of D stays the same.",
+                "es": "Un cambio sale por cada caja que lo rodea. El resultado de D queda igual."
               }
             },
             {
@@ -351,8 +297,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "D is not on the path from C to A, so its result stays 500.",
-                "es": "D no está en el camino de C a A, así que su resultado sigue en 500."
+                "en": "C is not inside D, so the result of D stays 500.",
+                "es": "C no está dentro de D, así que el resultado de D sigue en 500."
               }
             }
           ]

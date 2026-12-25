@@ -79,7 +79,8 @@ async function withPreviewMirror<T>(page: Page, run: () => Promise<T>): Promise<
 async function openRoute(page: Page, lang: Lang, route: string, theme: Theme): Promise<void> {
   const open = async (): Promise<void> => {
     await page.goto(`/${lang}${route}`, { waitUntil: 'domcontentloaded' });
-    await page.locator('#main').waitFor({ state: 'visible', timeout: 15_000 });
+    // The heading comes with the file of the page, so an audit never reads the empty shell.
+    await page.locator(route === '/preview/M14.L2' ? '#main .lesson-body' : '#main h1').first().waitFor({ state: 'visible', timeout: 15_000 });
     await page.waitForFunction(() => document.fonts.status === 'loaded').catch(() => undefined);
     await page.waitForTimeout(40);
     if (route !== '/preview/M14.L2') {
@@ -554,7 +555,7 @@ test('pages have valid landmarks, names, headings, ids and skip links; mobile co
   await page.setViewportSize({ width: 390, height: 844 });
   for (const route of ['/dashboard', '/settings', '/assessment/M13', '/workbench', '/chapter/M01'] as const) {
     await page.goto(`/en${route}`, { waitUntil: 'domcontentloaded' });
-    await page.locator('#main').waitFor({ state: 'visible' });
+    await page.locator('#main h1').waitFor({ state: 'visible' });
     await page.waitForTimeout(40);
     for (const finding of await mobileTargetFindings(page)) {
       aggregate.add(

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { LessonFigure } from '@ct/course-core';
 import { useI18n } from '../i18n/index.tsx';
-import { figureGraph, fitFigure, LINE, pathOf, type PathRole, scaleOf, TRAVEL_MS, travelOf } from './figureLayout.ts';
+import { answeredFigure, figureGraph, fitFigure, LINE, pathOf, type PathRole, scaleOf, TRAVEL_MS, travelOf } from './figureLayout.ts';
 import { Formula, InlineText } from './InlineText.tsx';
 
 /**
@@ -9,14 +9,20 @@ import { Formula, InlineText } from './InlineText.tsx';
  * and the equation; `figureLayout.ts` calculates the picture. When the column is too narrow, the
  * figure turns: its columns become rows.
  */
-export function DiagramFigure({ figure }: { figure: LessonFigure }) {
+export function DiagramFigure({ figure: source }: { figure: LessonFigure }) {
   const { t, pick } = useI18n();
   const id = useId().replaceAll(':', '');
   const host = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(Number.POSITIVE_INFINITY);
   const [followed, setFollowed] = useState<'first' | 'second' | null>(null);
   const [active, setActive] = useState(0);
+  const [answered, setAnswered] = useState(false);
+  const figure = answered ? answeredFigure(source) : source;
   const graph = figureGraph(figure, active);
+  const show = (next: boolean): void => {
+    setAnswered(next);
+    setFollowed(null);
+  };
 
   useEffect(() => {
     const node = host.current;
@@ -34,7 +40,9 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
   const scale = scaleOf(picture, width);
   // The learner selected a path: its value moves along the arrows, one time.
   const travel = followed === null ? null : travelOf(picture.arrows, pathOf(figure, active, followed));
-  const runKey = `${active}-${followed ?? ''}`;
+  const runKey = `${active}-${followed ?? ''}-${answered}`;
+  // The answer brings a new value, so this value comes in one time.
+  const isNew = (nodeId: string): boolean => answered && source.after?.values?.[nodeId] !== undefined;
   const nameOf = (nodeId: string): string =>
     graph.nodes.find((node) => node.id === nodeId)?.label ?? nodeId;
 
@@ -93,7 +101,7 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
               <Lines
                 key={runKey}
                 className={figure.money?.includes(node.id) ? 'diagram-value is-money' : 'diagram-value'}
-                arrival={travel?.arrival.get(node.id)}
+                arrival={travel?.arrival.get(node.id) ?? (followed === null && isNew(node.id) ? 0 : undefined)}
                 lines={node.valueLines}
                 x={node.x}
                 y={node.y + ((node.labelLines.length - node.valueLines.length + 1) * LINE) / 2 + 4.5}
@@ -178,11 +186,11 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
               ))}
             </ul>
             {pair.values !== null && (
-              <p className="diagram-differs">
+              <p className={pair.values.first === pair.values.second ? 'diagram-agrees' : 'diagram-differs'}>
                 <code>
-                  {pair.values.first} ≠ {pair.values.second}
+                  {pair.values.first} {pair.values.first === pair.values.second ? '=' : '≠'} {pair.values.second}
                 </code>{' '}
-                {t('figure.differs')}
+                {t(pair.values.first === pair.values.second ? 'figure.agrees' : 'figure.differs')}
               </p>
             )}
           </div>
@@ -192,7 +200,26 @@ export function DiagramFigure({ figure }: { figure: LessonFigure }) {
         <p>
           <InlineText text={pick(figure.caption)} />
         </p>
-        <FigureCheck check={figure.check} />
+        <FigureCheck
+          check={source.check}
+          onChoose={(correct) => {
+            show(correct && source.after !== undefined);
+          }}
+        />
+        {answered && (
+          <p className="diagram-unit">
+            {t('figure.answered')}{' '}
+            <button
+              type="button"
+              className="diagram-reset"
+              onClick={() => {
+                show(false);
+              }}
+            >
+              {t('figure.first')}
+            </button>
+          </p>
+        )}
       </figcaption>
     </figure>
   );
@@ -255,7 +282,13 @@ export function PathSample({ role }: { role: PathRole }) {
 }
 
 /** One question about the figure. It gives feedback at once, has no grade and stores nothing. */
-export function FigureCheck({ check }: { check: LessonFigure['check'] }) {
+export function FigureCheck({
+  check,
+  onChoose,
+}: {
+  check: LessonFigure['check'];
+  onChoose?: (correct: boolean) => void;
+}) {
   const { t, pick } = useI18n();
   const questionId = useId();
   const [chosen, setChosen] = useState<number | null>(null);
@@ -275,6 +308,7 @@ export function FigureCheck({ check }: { check: LessonFigure['check'] }) {
             aria-pressed={chosen === index}
             onClick={() => {
               setChosen(index);
+              onChoose?.(item.correct);
             }}
           >
             <InlineText text={pick(item.text)} />

@@ -62,6 +62,8 @@ function buildUrl(build: Build, lang: 'en' | 'es', route: string): string {
 async function settle(page: Page): Promise<void> {
   await expect(page.locator('#main')).toBeVisible();
   await expect(page.locator('#main .loading')).toHaveCount(0);
+  // The status of a draft changes a short time after the page opens.
+  await expect(page.locator('#main').getByText(/^(Saving…|Guardando…)$/)).toHaveCount(0);
   await page.evaluate(
     () =>
       new Promise<void>((resolve) => {

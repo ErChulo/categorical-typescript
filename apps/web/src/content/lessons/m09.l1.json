@@ -404,6 +404,119 @@
             }
           ]
         ]
+      },
+      "chart": {
+        "kind": "truth-grid",
+        "caption": {
+          "en": "Each cell is one kind of member. Select a rule to see the members for which it says yes. `!(p && q)` and `!p || !q` give the same cells: this is the first law.",
+          "es": "Cada celda es una clase de miembro. Selecciona una regla para ver los miembros a los que dice que sí. `!(p && q)` y `!p || !q` dan las mismas celdas: esta es la primera ley."
+        },
+        "input": {
+          "en": "Rule",
+          "es": "Regla"
+        },
+        "start": 1,
+        "facts": [
+          {
+            "id": "p",
+            "label": {
+              "en": "Age 65 or more",
+              "es": "65 años o más"
+            }
+          },
+          {
+            "id": "q",
+            "label": {
+              "en": "30 or more years",
+              "es": "30 o más años de cotización"
+            }
+          }
+        ],
+        "rules": [
+          {
+            "label": "p && q",
+            "rule": {
+              "all": [
+                "p",
+                "q"
+              ]
+            }
+          },
+          {
+            "label": "p || q",
+            "rule": {
+              "any": [
+                "p",
+                "q"
+              ]
+            }
+          },
+          {
+            "label": "!(p && q)",
+            "rule": {
+              "not": {
+                "all": [
+                  "p",
+                  "q"
+                ]
+              }
+            }
+          },
+          {
+            "label": "!p || !q",
+            "rule": {
+              "any": [
+                {
+                  "not": "p"
+                },
+                {
+                  "not": "q"
+                }
+              ]
+            }
+          }
+        ],
+        "check": {
+          "question": {
+            "en": "A program uses `!p && !q` for the members who cannot retire. How many of the four cells does it find?",
+            "es": "Un programa usa `!p && !q` para los miembros que no pueden jubilarse. ¿Cuántas de las cuatro celdas encuentra?"
+          },
+          "options": [
+            {
+              "text": {
+                "en": "1",
+                "es": "1"
+              },
+              "correct": true,
+              "feedback": {
+                "en": "Only the cell with two times \"no\". The program loses two cells, so it uses the wrong opposite.",
+                "es": "Solo la celda con dos veces «no». El programa pierde dos celdas, así que usa un opuesto incorrecto."
+              }
+            },
+            {
+              "text": {
+                "en": "2",
+                "es": "2"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "In each of the two cells with one \"yes\", one part of `!p && !q` is false.",
+                "es": "En cada una de las dos celdas con un «sí», una parte de `!p && !q` es falsa."
+              }
+            },
+            {
+              "text": {
+                "en": "3",
+                "es": "3"
+              },
+              "correct": false,
+              "feedback": {
+                "en": "This is `!p || !q`, the correct opposite. With `&&` the two parts must be true.",
+                "es": "Eso es `!p || !q`, el opuesto correcto. Con `&&` las dos partes deben ser verdaderas."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -574,6 +687,18 @@
               }
             }
           ]
+        },
+        "after": {
+          "values": {
+            "b": "true",
+            "d": "false"
+          },
+          "labels": {
+            "b": "p || q",
+            "f": "||",
+            "i": "&&"
+          },
+          "statement": "¬(p ∨ q) = ¬p ∧ ¬q"
         }
       }
     }

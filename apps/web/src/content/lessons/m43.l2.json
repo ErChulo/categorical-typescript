@@ -238,106 +238,33 @@
           "es": "Un paquete es una carpeta con un `package.json`. `exports` nombra las puertas públicas. `types` nombra el archivo con los tipos, y `files` nombra lo que entra en el paquete. Los demás archivos quedan privados, así que puedes cambiarlos más tarde. Una versión tiene tres números. Aumenta el primero cuando un cambio puede romper otros programas, el segundo con una función nueva y el tercero con una corrección. Aquí escribimos estos campos como un valor de TypeScript, para que el compilador y una prueba puedan comprobarlos."
         }
       ],
-      "figure": {
+      "chart": {
+        "kind": "growth",
         "caption": {
-          "en": "`n` is the length of a list of different numbers. `simple` is the number of steps of `simpleDoubles`, and `Set` is the number of steps of `doubles`. The list becomes 10 times longer, but the work does not always become 10 times larger.",
-          "es": "`n` es la longitud de una lista de números distintos. `simple` es el número de pasos de `simpleDoubles`, y `Set` es el número de pasos de `doubles`. La lista pasa a ser 10 veces más larga, pero el trabajo no siempre es 10 veces mayor."
+          "en": "The line at the bottom is the length `n` of a list of different numbers, and the height is the number of steps. The two programs have the same scale. The line of `doubles` is almost on the ground.",
+          "es": "La línea de abajo es la longitud `n` de una lista de números distintos, y la altura es el número de pasos. Los dos programas tienen la misma escala. La línea de `doubles` está casi en el suelo."
         },
-        "diagram": {
-          "schemaVersion": 1,
-          "kind": "directed-graph",
-          "id": "growth",
-          "title": "The list grows, and the work grows",
-          "objects": [
-            {
-              "id": "a",
-              "label": "n"
-            },
-            {
-              "id": "b",
-              "label": "n"
-            },
-            {
-              "id": "c",
-              "label": "simple"
-            },
-            {
-              "id": "d",
-              "label": "simple"
-            },
-            {
-              "id": "e",
-              "label": "Set"
-            },
-            {
-              "id": "f",
-              "label": "Set"
-            }
-          ],
-          "arrows": [
-            {
-              "id": "i",
-              "label": "× 10",
-              "from": "a",
-              "to": "b"
-            },
-            {
-              "id": "j",
-              "label": "≈ × 100",
-              "from": "c",
-              "to": "d"
-            },
-            {
-              "id": "k",
-              "label": "× 10",
-              "from": "e",
-              "to": "f"
-            }
-          ],
-          "equations": [],
-          "layout": {
-            "nodes": [
-              {
-                "id": "a",
-                "x": 0,
-                "y": 0
-              },
-              {
-                "id": "b",
-                "x": 1,
-                "y": 0
-              },
-              {
-                "id": "c",
-                "x": 0,
-                "y": 1
-              },
-              {
-                "id": "d",
-                "x": 1,
-                "y": 1
-              },
-              {
-                "id": "e",
-                "x": 0,
-                "y": 2
-              },
-              {
-                "id": "f",
-                "x": 1,
-                "y": 2
-              }
-            ]
+        "input": {
+          "en": "n",
+          "es": "n"
+        },
+        "start": 1000,
+        "choices": [
+          1000,
+          2000,
+          5000,
+          10000
+        ],
+        "curves": [
+          {
+            "label": "simpleDoubles",
+            "steps": "pairs"
+          },
+          {
+            "label": "doubles",
+            "steps": "each"
           }
-        },
-        "values": {
-          "a": "1000",
-          "b": "10000",
-          "c": "499500",
-          "d": "49 995 000",
-          "e": "1000",
-          "f": "10000"
-        },
+        ],
         "check": {
           "question": {
             "en": "The list becomes 2 times longer. How much larger is the work of `simpleDoubles`?",

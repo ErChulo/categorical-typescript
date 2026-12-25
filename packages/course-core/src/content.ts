@@ -141,29 +141,48 @@ const figureCheckSchema = z
  * here, so a square that says it commutes must state an equation between two parallel paths.
  * `values` puts one sample value under an object.
  */
+const twoResults = z
+  .object({
+    left: z.array(nonBlank).min(1),
+    right: z.array(nonBlank).min(1),
+    leftValue: nonBlank.max(40),
+    rightValue: nonBlank.max(40),
+  })
+  .strict();
+const sampleValues = z.record(z.string(), nonBlank.max(40));
+
 const figureSchema = z
   .object({
     caption: localizedTextSchema,
     diagram: diagramDocumentSchema,
-    values: z.record(z.string(), nonBlank.max(40)).optional(),
+    values: sampleValues.optional(),
+    /** Values that belong to one equation only, by the id of the equation. */
+    equationValues: z.record(z.string(), sampleValues).optional(),
     /** What the numbers in the figure count, such as cents. */
     unit: localizedTextSchema.optional(),
     /** The objects whose value is an amount of money. The unit names the money in words. */
     money: z.array(nonBlank).min(1).optional(),
     /** A counterexample: two paths with the same ends that give two different values. */
-    differs: z
+    differs: twoResults.optional(),
+    check: figureCheckSchema,
+    /** What the drawing changes to when the learner gives the correct answer. */
+    after: z
       .object({
-        left: z.array(nonBlank).min(1),
-        right: z.array(nonBlank).min(1),
-        leftValue: nonBlank.max(40),
-        rightValue: nonBlank.max(40),
+        values: sampleValues.optional(),
+        /** New words for an object or an arrow, by its id. */
+        labels: z.record(z.string(), nonBlank.max(40)).optional(),
+        unit: localizedTextSchema.optional(),
+        /** The equation in the new words. */
+        statement: nonBlank.max(120).optional(),
+        /** The results of the two paths, equal or different. They replace the equation. */
+        results: twoResults.optional(),
       })
       .strict()
+      .refine((value) => Object.keys(value).length > 0, 'The answer must change the drawing.')
       .optional(),
-    check: figureCheckSchema,
   })
   .strict()
-  .superRefine(({ diagram, values, unit, money, differs }, ctx) => {
+  .superRefine(({ diagram, values, equationValues, unit, money, differs, after }, ctx) => {
     const fail = (path: string, message: string): void => {
       ctx.addIssue({ code: 'custom', path: [path], message });
     };
@@ -183,25 +202,37 @@ const figureSchema = z
     if (new Set(placed.map(({ x, y }) => `${x},${y}`)).size !== placed.length) {
       fail('diagram', 'Two objects have the same position.');
     }
-    for (const key of Object.keys(values ?? {})) {
+    for (const key of [values, after?.values, ...Object.values(equationValues ?? {})].flatMap((set) => Object.keys(set ?? {}))) {
       if (!ids.includes(key)) fail('values', `Object ${key} is not in the diagram.`);
+    }
+    const arrows = diagram.kind === 'state-machine' ? [] : diagram.arrows;
+    const equations = diagram.kind === 'state-machine' ? [] : diagram.equations;
+    for (const key of Object.keys(equationValues ?? {})) {
+      if (!equations.some((equation) => equation.id === key)) fail('equationValues', `Equation ${key} is not in the diagram.`);
+    }
+    for (const key of Object.keys(after?.labels ?? {})) {
+      if (![...ids, ...arrows.map((arrow) => arrow.id)].includes(key)) fail('after', `Nothing in the diagram has the id ${key}.`);
+    }
+    if (after?.statement !== undefined && (equations.length !== 1 || after.results !== undefined)) {
+      fail('after', 'New words for the equation need exactly one equation that stays.');
     }
     if (money !== undefined) {
       if (unit === undefined) fail('money', 'An amount of money needs a unit in words.');
       if (money.some((id) => values?.[id] === undefined)) fail('money', 'Each amount of money needs a value.');
     }
-    if (differs !== undefined) {
-      const arrows = diagram.kind === 'state-machine' ? [] : diagram.arrows;
-      const ends = [differs.left, differs.right].map((path) => {
+    const checkPaths = (field: string, paths: z.infer<typeof twoResults>): void => {
+      const ends = [paths.left, paths.right].map((path) => {
         const steps = path.map((id) => arrows.find((arrow) => arrow.id === id));
         const joined = steps.every((step, index) => step !== undefined && (index === 0 || steps[index - 1]?.to === step.from));
         return joined ? `${steps[0]?.from} ${steps.at(-1)?.to}` : null;
       });
-      if (ends[0] === null || ends[0] !== ends[1]) fail('differs', 'The two paths must run and have the same ends.');
+      if (ends[0] === null || ends[0] !== ends[1]) fail(field, 'The two paths must run and have the same ends.');
+    };
+    if (after?.results !== undefined) checkPaths('after', after.results);
+    if (differs !== undefined) {
+      checkPaths('differs', differs);
       if (differs.leftValue === differs.rightValue) fail('differs', 'A counterexample needs two different values.');
-      if (diagram.kind !== 'state-machine' && diagram.equations.length > 0) {
-        fail('differs', 'A counterexample states no equation.');
-      }
+      if (equations.length > 0) fail('differs', 'A counterexample states no equation.');
     }
   });
 
@@ -218,6 +249,23 @@ const chartWords = {
   check: figureCheckSchema,
 };
 const wholeAmount = z.number().int().min(0).max(1_000_000_000);
+
+/** A rule about some facts: the id of one fact, or a group of rules. */
+export type TruthRule =
+  | string
+  | { readonly not: TruthRule }
+  | { readonly all: readonly TruthRule[] }
+  | { readonly any: readonly TruthRule[] };
+const truthRuleSchema: z.ZodType<TruthRule> = z.lazy(() =>
+  z.union([
+    nonBlank,
+    z.object({ not: truthRuleSchema }).strict(),
+    z.object({ all: z.array(truthRuleSchema).min(2) }).strict(),
+    z.object({ any: z.array(truthRuleSchema).min(2) }).strict(),
+  ]),
+);
+const factsOf = (rule: TruthRule): readonly string[] =>
+  typeof rule === 'string' ? [rule] : 'not' in rule ? factsOf(rule.not) : ('all' in rule ? rule.all : rule.any).flatMap(factsOf);
 const limitFields = { from: z.number().min(0) };
 const chartSchema = z
   .discriminatedUnion('kind', [
@@ -265,6 +313,76 @@ const chartSchema = z
           .max(6),
       })
       .strict(),
+    z
+      .object({
+        ...chartWords,
+        /** Boxes in boxes. A set names the set that it is inside, and the first set is the largest. */
+        kind: z.literal('nested-sets'),
+        unit: localizedTextSchema.optional(),
+        sets: z
+          .array(
+            z
+              .object({
+                label: nonBlank.max(24),
+                inside: nonBlank.max(24).optional(),
+                /** An amount to add, or some values that are in no smaller set. */
+                own: z.union([wholeAmount, localizedTextSchema]),
+              })
+              .strict(),
+          )
+          .min(2)
+          .max(6),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        /** Two sets, their union, a third set that crosses it, and the intersection, in this order. */
+        kind: z.literal('overlap'),
+        sets: z.array(z.object({ label: nonBlank.max(24), meaning: localizedTextSchema }).strict()).length(5),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        /** An amount goes down by one payment at a time. The learner selects the payment. */
+        kind: z.literal('staircase'),
+        unit: localizedTextSchema,
+        total: wholeAmount.min(1),
+        choices: z.array(wholeAmount.min(1)).min(2).max(5),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        /** Each combination of two or three facts, with the answer of the rule that the learner selects. */
+        kind: z.literal('truth-grid'),
+        facts: z.array(z.object({ id: nonBlank.max(8), label: localizedTextSchema }).strict()).min(2).max(3),
+        rules: z.array(z.object({ label: nonBlank.max(32), rule: truthRuleSchema }).strict()).min(2).max(4),
+        /** The facts that are true for one member. The grid marks this case. */
+        member: z.array(nonBlank).optional(),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        /** Each result is the change from the value before it. The first result is 0. */
+        kind: z.literal('window'),
+        unit: localizedTextSchema,
+        values: z.array(wholeAmount).min(3).max(5),
+      })
+      .strict(),
+    z
+      .object({
+        ...chartWords,
+        /** The steps of two programs for a list of n different items. */
+        kind: z.literal('growth'),
+        choices: z.array(z.number().int().min(1).max(10_000)).min(2).max(5),
+        curves: z
+          .array(z.object({ label: nonBlank.max(24), steps: z.enum(['each', 'pairs']) }).strict())
+          .length(2),
+      })
+      .strict(),
   ])
   .superRefine((chart, ctx) => {
     const fail = (path: string, message: string): void => {
@@ -286,6 +404,37 @@ const chartSchema = z
         fail('start', 'The start must be a limit from 1 to the number of tasks.');
       }
       if ((chart.permitted ?? 1) > count) fail('permitted', 'The permitted limit is larger than the number of tasks.');
+      return;
+    }
+    if (chart.kind === 'staircase' || chart.kind === 'growth') {
+      if (!chart.choices.includes(chart.start)) fail('start', 'The start must be one of the choices.');
+      if (chart.choices.some((choice, index) => index > 0 && choice <= chart.choices[index - 1]!)) {
+        fail('choices', 'The choices must go up.');
+      }
+      if (chart.kind === 'staircase' && chart.total / chart.choices[0]! > 6) fail('choices', 'A staircase has at most 6 steps.');
+      return;
+    }
+    if (chart.kind === 'nested-sets' || chart.kind === 'overlap' || chart.kind === 'truth-grid' || chart.kind === 'window') {
+      const count = chart.kind === 'truth-grid' ? chart.rules.length : chart.kind === 'window' ? chart.values.length : chart.sets.length;
+      if (!Number.isInteger(chart.start) || chart.start < 1 || chart.start > count) {
+        fail('start', 'The start must be the number of one item.');
+      }
+      if (chart.kind === 'nested-sets') {
+        chart.sets.forEach((set, index) => {
+          const outer = chart.sets.findIndex((item) => item.label === set.inside);
+          if (index === 0 ? set.inside !== undefined : outer < 0 || outer >= index) {
+            fail('sets', `${set.label} must be inside a set that comes before it.`);
+          }
+        });
+        if (new Set(chart.sets.map((set) => typeof set.own)).size > 1) fail('sets', 'All the sets have amounts, or none.');
+        if (new Set(chart.sets.map((set) => set.label)).size < count) fail('sets', 'Each set needs its own label.');
+      }
+      if (chart.kind === 'truth-grid') {
+        const known = chart.facts.map((fact) => fact.id);
+        for (const id of [...chart.rules.flatMap(({ rule }) => factsOf(rule)), ...(chart.member ?? [])]) {
+          if (!known.includes(id)) fail('rules', `There is no fact with the id ${id}.`);
+        }
+      }
       return;
     }
     if (chart.start > chart.max) fail('start', 'The start must be on the axis.');

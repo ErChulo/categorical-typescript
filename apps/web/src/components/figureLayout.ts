@@ -96,7 +96,12 @@ export const plainLabel = (label: string): string => label.replaceAll('^A', 'ᴬ
 
 /** `active` is the pair of paths that the figure shows in colour. */
 export function figureGraph(figure: LessonFigure, active = 0): FigureGraph {
-  const { diagram, values = {}, differs } = figure;
+  const { diagram, differs } = figure;
+  const equation = 'equations' in diagram ? diagram.equations[active]?.id : undefined;
+  const values: Readonly<Record<string, string>> = {
+    ...figure.values,
+    ...(equation === undefined ? {} : figure.equationValues?.[equation]),
+  };
   const at = new Map((diagram.layout?.nodes ?? []).map((node) => [node.id, node]));
   const place = (item: { readonly id: string; readonly label: string }): GraphNode => ({
     id: item.id,
@@ -143,6 +148,35 @@ export function figureGraph(figure: LessonFigure, active = 0): FigureGraph {
       second: names(side.right),
       values: differs === undefined ? null : { first: differs.leftValue, second: differs.rightValue },
     })),
+  };
+}
+
+/** The figure when the learner knows the answer: the same picture with new values or new words. */
+export function answeredFigure(figure: LessonFigure): LessonFigure {
+  const { after, diagram } = figure;
+  if (after === undefined) return figure;
+  const rename = <T extends { readonly id: string; readonly label: string }>(items: readonly T[]): T[] =>
+    items.map((item) => ({ ...item, label: after.labels?.[item.id] ?? item.label }));
+  const renamed =
+    diagram.kind === 'state-machine'
+      ? { ...diagram, states: rename(diagram.states) }
+      : diagram.kind === 'directed-graph' || diagram.kind === 'commutative-diagram'
+        ? {
+            ...diagram,
+            objects: rename(diagram.objects),
+            arrows: rename(diagram.arrows),
+            equations:
+              after.results !== undefined
+                ? []
+                : diagram.equations.map((item) => ({ ...item, statement: after.statement ?? item.statement })),
+          }
+        : diagram;
+  return {
+    ...figure,
+    diagram: renamed,
+    values: { ...figure.values, ...after.values },
+    ...(after.unit === undefined ? {} : { unit: after.unit }),
+    ...(after.results === undefined ? {} : { differs: after.results }),
   };
 }
 

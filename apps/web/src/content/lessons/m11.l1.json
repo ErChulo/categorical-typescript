@@ -322,70 +322,42 @@
           ]
         ]
       },
-      "figure": {
+      "chart": {
+        "kind": "nested-sets",
         "caption": {
-          "en": "The arrow `⊂` means \"is a part of\". The number is how many texts each type contains. A value can go along the arrows with no check. In the other direction, the program must compare the text, as `isPensionState` does.",
-          "es": "La flecha `⊂` significa «es una parte de». El número es cuántos textos contiene cada tipo. Un valor puede ir con las flechas sin comprobación. En la otra dirección, el programa debe comparar el texto, como hace `isPensionState`."
+          "en": "Each box is a type, and it contains all the texts in it. A value can go out to a larger box with no check. To go in, the program must compare the text, as `isPensionState` does.",
+          "es": "Cada caja es un tipo, y contiene todos los textos que hay dentro. Un valor puede salir a una caja más grande sin comprobación. Para entrar, el programa debe comparar el texto, como hace `isPensionState`."
         },
-        "diagram": {
-          "schemaVersion": 1,
-          "kind": "directed-graph",
-          "id": "three-sizes",
-          "title": "Three types, from small to large",
-          "objects": [
-            {
-              "id": "a",
-              "label": "'active'"
-            },
-            {
-              "id": "b",
-              "label": "PensionState"
-            },
-            {
-              "id": "c",
-              "label": "string"
+        "input": {
+          "en": "Type",
+          "es": "Tipo"
+        },
+        "start": 3,
+        "sets": [
+          {
+            "label": "string",
+            "own": {
+              "en": "each other text",
+              "es": "cualquier otro texto"
             }
-          ],
-          "arrows": [
-            {
-              "id": "f",
-              "label": "⊂",
-              "from": "a",
-              "to": "b"
-            },
-            {
-              "id": "g",
-              "label": "⊂",
-              "from": "b",
-              "to": "c"
+          },
+          {
+            "label": "PensionState",
+            "inside": "string",
+            "own": {
+              "en": "'retired'",
+              "es": "'retired'"
             }
-          ],
-          "equations": [],
-          "layout": {
-            "nodes": [
-              {
-                "id": "a",
-                "x": 0,
-                "y": 0
-              },
-              {
-                "id": "b",
-                "x": 0,
-                "y": 1
-              },
-              {
-                "id": "c",
-                "x": 0,
-                "y": 2
-              }
-            ]
+          },
+          {
+            "label": "'active'",
+            "inside": "PensionState",
+            "own": {
+              "en": "'active'",
+              "es": "'active'"
+            }
           }
-        },
-        "values": {
-          "a": "1",
-          "b": "2",
-          "c": "∞"
-        },
+        ],
         "check": {
           "question": {
             "en": "A function needs a `PensionState`. The table has four ways to write a record. For how many of them can you pass `kind` to the function?",
@@ -421,8 +393,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "In the first record, `kind` has the type `string`. The arrow does not go back.",
-                "es": "En el primer registro, `kind` tiene el tipo `string`. La flecha no va hacia atrás."
+                "en": "In the first record, `kind` has the type `string`. The box `string` is larger than the box `PensionState`.",
+                "es": "En el primer registro, `kind` tiene el tipo `string`. La caja `string` es más grande que la caja `PensionState`."
               }
             }
           ]

@@ -3137,6 +3137,20 @@ h3 + .evidence {
   color: var(--danger);
   font-weight: 600;
 }
+.diagram-agrees {
+  margin: 0.35rem 0 0;
+  color: var(--ok);
+  font-weight: 600;
+}
+.diagram-reset {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
 .diagram-equations {
   margin-top: 0.75rem;
 }
@@ -3510,6 +3524,137 @@ h3 + .evidence {
       animation: arrive 200ms ease-out backwards;
     }
   }
+}
+/* Shapes: nested boxes, a truth grid, a staircase, a window and two curves. Blue is the selection. */
+.nest {
+  padding: 0.4rem 0.6rem 0.6rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.nest.is-outer {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.nest.is-now {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.nest-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.nest-head > span:first-child {
+  font-weight: 600;
+}
+.nest-head .is-money {
+  color: var(--money);
+  font-weight: 600;
+}
+.nest-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  align-items: start;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+.truth-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+  font-size: 13.5px;
+}
+.truth-grid :is(th, td) {
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+.truth-grid th {
+  background: none;
+  color: var(--text);
+  font-weight: 400;
+}
+.truth-grid tbody th {
+  text-align: left;
+}
+.truth-grid tbody td {
+  height: 3.25rem;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.truth-grid td.is-yes {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  font-weight: 600;
+}
+.truth-grid td.is-member {
+  outline: 3px solid var(--text);
+}
+.truth-grid td > span {
+  color: var(--danger);
+  font-weight: 600;
+}
+.overlap-set {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.overlap-now {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.chart .overlap-name {
+  font-family: var(--font-mono);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+.chart .overlap-name.is-filled {
+  stroke: var(--accent-soft);
+}
+.stair-left {
+  fill: var(--accent-soft);
+}
+.stair-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.stair-pay {
+  stroke: var(--money);
+  stroke-width: 4;
+}
+.chart .is-pay {
+  fill: var(--money);
+  font-weight: 600;
+}
+.window-cell {
+  fill: var(--bg);
+  stroke: var(--muted);
+}
+.window-now {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.growth-pairs,
+.growth-each {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.growth-each {
+  stroke-dasharray: 6 4;
 }
 @keyframes travel {
   from {

@@ -131,9 +131,15 @@ Space and shape
   Two charts of the same years in one lesson share one value.
   Use one only when it shows a relation of the lesson: a limit in time, a step function, or a part of
   a whole. A lesson has at most three figures and charts.
+- The answer changes the picture. After the correct answer, a figure can show the new values, the new
+  words on an arrow and the two results. One action below the feedback brings the first drawing back.
 - The two legend rows of a figure are buttons, and one muted line says so. Select a path, and the line
   of the other path becomes thin and grey, but stays above 3:1, and a dot moves along the arrows. The value of each box appears when
   the dot arrives.
+- Shapes: when an idea has its own form, draw this form and not boxes with arrows. `ShapeChart` has
+  nested boxes, an overlap, a staircase, a grid of cases, a window and two curves on one scale. Buttons
+  select one item, blue marks it, and one line gives the result. The page calculates the picture and
+  the line from the same numbers. Use arrows when the idea is a function or a law with two paths.
 - Composition lab: the same boxes, path styles, unit line and money colour as a figure, with the name
   of each value above its box. `Next` and `Play` start the dot.
   The order is input, prediction, `Next` as the main button, then the other controls. Each path has

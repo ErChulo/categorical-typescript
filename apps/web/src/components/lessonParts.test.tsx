@@ -1,12 +1,29 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { COURSE_MODULES, type LessonContent } from '@ct/course-core';
+import { COURSE_MODULES, type LessonChart, type LessonContent } from '@ct/course-core';
 import { getLesson } from '../content/index.ts';
 import { composedPhases, type PhaseStep } from './CoursePath.tsx';
 import { situationFirst } from './Brief.tsx';
-import { axisOf, bandAt, position, rateOf, scheduleOf, type SliderChart, writeNumber, writePercent } from './chartLayout.ts';
-import { breakLabel, figureGraph, fitFigure, layoutFigure, pathOf, PAUSE_MS, TRAVEL_MS, travelOf } from './figureLayout.ts';
+import {
+  axisOf,
+  bandAt,
+  casesOf,
+  changeAt,
+  type ChartOf,
+  holds,
+  outerSets,
+  paymentsOf,
+  position,
+  rateOf,
+  scheduleOf,
+  type SliderChart,
+  stepsOf,
+  sumOf,
+  writeNumber,
+  writePercent,
+} from './chartLayout.ts';
+import { answeredFigure, breakLabel, figureGraph, fitFigure, layoutFigure, pathOf, PAUSE_MS, TRAVEL_MS, travelOf } from './figureLayout.ts';
 import { InlineText, isFormula } from './InlineText.tsx';
 import { fileCaption, isRule } from './lessonForms.ts';
 
@@ -14,11 +31,13 @@ const sections = COURSE_MODULES.flatMap((module) => module.lessons)
   .map((lesson) => getLesson(lesson.id))
   .filter((lesson): lesson is LessonContent => lesson !== undefined)
   .flatMap((lesson) => lesson.sections);
-const figures = sections.flatMap((section) => section.figure ?? []);
+const drawn = sections.flatMap((section) => section.figure ?? []);
+// The drawing after the correct answer has the same rules as the first one.
+const figures = drawn.flatMap((figure) => (figure.after === undefined ? [figure] : [figure, answeredFigure(figure)]));
 
 describe('lesson figures', () => {
   it('draws each figure inside its frame, in both directions, and no boxes touch', () => {
-    expect(figures).toHaveLength(85);
+    expect(drawn).toHaveLength(78);
     for (const figure of figures) {
       const graph = figureGraph(figure);
       for (const [turned, compact] of [
@@ -66,6 +85,20 @@ describe('lesson figures', () => {
     expect(roles(0)).toEqual({ h: 'first', p1: 'first', q: 'second', p2: 'plain', r: 'plain' });
     expect(roles(1)).toEqual({ h: 'first', p2: 'first', r: 'second', p1: 'plain', q: 'plain' });
     expect(byId('agreement-equalizer').arrows.find((arrow) => arrow.id === 'i')?.role).toBe('shared');
+  });
+
+  it('changes the values when the answer is correct, and keeps the paths', () => {
+    const answered = (id: string, active = 0) =>
+      figureGraph(answeredFigure(drawn.find((item) => item.diagram.id === id)!), active);
+    // 100 × 13 × 8 = 10400, and the arrow by hand still gives 100 × 96 = 9600.
+    const changed = drawn.find((item) => item.after?.labels?.['f'] === '× 13')!;
+    expect(answered(changed.diagram.id).pairs).toEqual([
+      { statement: null, first: ['× 13', '× 8'], second: ['× 96'], values: { first: '10400', second: '9600' } },
+    ]);
+    // The value of the coproduct belongs to the case, so each equation has its own values.
+    const property = drawn.find((item) => item.diagram.id === 'coproduct-property')!;
+    const at = (active: number) => figureGraph(property, active).nodes.find((node) => node.id === 'd')?.value;
+    expect([at(0), at(1)]).toEqual(['1200 each month for 12 months', '14400 in 2026']);
   });
 
   it('moves a value along each arrow of a path in order, and each arrow starts where the last one ended', () => {
@@ -121,8 +154,43 @@ describe('pension charts', () => {
     expect(cash.periods.map(rateOf)).toEqual([5, 5, null, 0, 10, 10]);
   });
 
+  it('gives each shape the numbers of its lesson', () => {
+    expect(charts).toHaveLength(14);
+    const find = <K extends LessonChart['kind']>(kind: K) =>
+      charts.filter((chart): chart is ChartOf<K> => chart.kind === kind);
+
+    // Lesson 21.1: B is 300 + 400, and A is 200 + 700 + 500. A change of C goes into B and A.
+    const group = find('nested-sets').find((chart) => typeof chart.sets[0]?.own === 'number')!;
+    expect(group.sets.map((_, index) => sumOf(group.sets, index))).toEqual([1400, 700, 400, 500]);
+    expect(outerSets(group.sets, 2).map((index) => group.sets[index]?.label)).toEqual(['B', 'A']);
+
+    // Lesson 29.2: each plan pays the debt exactly.
+    const [stairs] = find('staircase');
+    expect(paymentsOf(1000, 400)).toEqual([400, 400, 200]);
+    for (const choice of stairs!.choices) {
+      expect(paymentsOf(stairs!.total, choice).reduce((sum, payment) => sum + payment, 0)).toBe(stairs!.total);
+    }
+
+    // Lesson 33.1: the two readings differ in 2 of 8 cases. Lesson 9.1: the last two rules agree.
+    const readings = find('truth-grid').find((chart) => chart.facts.length === 3)!;
+    const answers = (chart: ChartOf<'truth-grid'>, rule: number): boolean[] =>
+      casesOf(chart.facts.map((fact) => fact.id)).map((facts) => holds(chart.rules[rule]!.rule, facts));
+    const apart = answers(readings, 0).filter((yes, index) => yes !== answers(readings, 1)[index]);
+    expect(apart).toHaveLength(2);
+    const laws = find('truth-grid').find((chart) => chart.facts.length === 2)!;
+    expect(answers(laws, 0)).toEqual([true, false, false, false]);
+    expect(answers(laws, 1)).toEqual([true, true, true, false]);
+    expect(answers(laws, 3)).toEqual(answers(laws, 2));
+
+    expect([8000, 9000, 9000, 7500].map((_, index, all) => changeAt(all, index))).toEqual([0, 1000, 0, -1500]);
+    // Lesson 43.2: 1000 different numbers make 1000 × 999 / 2 pairs.
+    expect([stepsOf('pairs', 1000), stepsOf('pairs', 10_000), stepsOf('each', 1000)]).toEqual([499_500, 49_995_000, 1000]);
+  });
+
   it('keeps the ends of each axis inside a phone and a wide column', () => {
-    const sliders = charts.filter((chart): chart is SliderChart => chart.kind !== 'schedule');
+    const sliders = charts.filter((chart): chart is SliderChart =>
+      ['service-timeline', 'vesting-steps', 'cash-flow'].includes(chart.kind),
+    );
     expect(sliders).toHaveLength(3);
     for (const chart of sliders) {
       for (const width of [288, 576]) {

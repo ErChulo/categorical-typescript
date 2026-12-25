@@ -36,11 +36,23 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [location.pathname]);
 
   // The browser tab and a screen reader name the page by its heading. Home has the course name.
+  // A page can load after this shell, so the title follows the heading when it comes.
   useEffect(() => {
     const course = t('app.title');
-    const heading = document.querySelector('#main h1')?.textContent?.trim() ?? course;
-    document.title = heading === course ? course : `${heading} — ${course}`;
-  });
+    const main = document.querySelector('#main');
+    if (main === null) return;
+    const name = (): void => {
+      const heading = main.querySelector('h1')?.textContent?.trim() ?? course;
+      const title = heading === course ? course : `${heading} — ${course}`;
+      if (document.title !== title) document.title = title;
+    };
+    name();
+    const observer = new MutationObserver(name);
+    observer.observe(main, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+    };
+  }, [t]);
 
   // The header can grow: pinned offsets follow its real height.
   useEffect(() => {

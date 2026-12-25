@@ -244,95 +244,54 @@
           }
         }
       ],
-      "figure": {
+      "chart": {
+        "kind": "overlap",
         "caption": {
-          "en": "Each arrow `⊆` goes from a set to a set that contains it. A union contains its parts, and an intersection is inside each of its parts.",
-          "es": "Cada flecha `⊆` va de un conjunto a un conjunto que lo contiene. Una unión contiene sus partes, y una intersección está dentro de cada una de sus partes."
+          "en": "Each box is a set of values. A union contains its two parts, and an intersection is inside each of its parts. The two parts can have values in common.",
+          "es": "Cada caja es un conjunto de valores. Una unión contiene sus dos partes, y una intersección está dentro de cada una de sus partes. Las dos partes pueden tener valores en común."
         },
-        "diagram": {
-          "schemaVersion": 1,
-          "kind": "directed-graph",
-          "id": "smaller-to-larger",
-          "title": "From the smaller set to the larger set",
-          "objects": [
-            {
-              "id": "t",
-              "label": "Transfer"
-            },
-            {
-              "id": "d",
-              "label": "Deduction"
-            },
-            {
-              "id": "e",
-              "label": "Entry"
-            },
-            {
-              "id": "x",
-              "label": "ApprovedEntry"
-            },
-            {
-              "id": "a",
-              "label": "Approval"
+        "input": {
+          "en": "Type",
+          "es": "Tipo"
+        },
+        "start": 3,
+        "sets": [
+          {
+            "label": "Transfer",
+            "meaning": {
+              "en": "It is a part of `Entry`.",
+              "es": "Es una parte de `Entry`."
             }
-          ],
-          "arrows": [
-            {
-              "id": "f",
-              "label": "⊆",
-              "from": "t",
-              "to": "e"
-            },
-            {
-              "id": "g",
-              "label": "⊆",
-              "from": "d",
-              "to": "e"
-            },
-            {
-              "id": "h",
-              "label": "⊆",
-              "from": "x",
-              "to": "e"
-            },
-            {
-              "id": "i",
-              "label": "⊆",
-              "from": "x",
-              "to": "a"
+          },
+          {
+            "label": "Deduction",
+            "meaning": {
+              "en": "It is a part of `Entry`.",
+              "es": "Es una parte de `Entry`."
             }
-          ],
-          "equations": [],
-          "layout": {
-            "nodes": [
-              {
-                "id": "t",
-                "x": 0,
-                "y": 0
-              },
-              {
-                "id": "d",
-                "x": 0,
-                "y": 1
-              },
-              {
-                "id": "e",
-                "x": 1,
-                "y": 1
-              },
-              {
-                "id": "x",
-                "x": 0,
-                "y": 2
-              },
-              {
-                "id": "a",
-                "x": 1,
-                "y": 2
-              }
-            ]
+          },
+          {
+            "label": "Entry",
+            "meaning": {
+              "en": "In `Transfer` or in `Deduction`.",
+              "es": "En `Transfer` o en `Deduction`."
+            }
+          },
+          {
+            "label": "Approval",
+            "meaning": {
+              "en": "Some of its values are not in `Entry`.",
+              "es": "Algunos de sus valores no están en `Entry`."
+            }
+          },
+          {
+            "label": "ApprovedEntry",
+            "meaning": {
+              "en": "In `Entry` and in `Approval`.",
+              "es": "En `Entry` y en `Approval`."
+            }
           }
-        },
+        ],
         "check": {
           "question": {
             "en": "`total` accepts a list of `Entry`. Can you give it a list of `Transfer`?",
@@ -352,8 +311,8 @@
             },
             {
               "text": {
-                "en": "Yes: follow the arrow.",
-                "es": "Sí: sigue la flecha."
+                "en": "Yes: `Transfer` is inside `Entry`.",
+                "es": "Sí: `Transfer` está dentro de `Entry`."
               },
               "correct": true,
               "feedback": {
