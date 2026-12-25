@@ -187,7 +187,7 @@ function Overlap({ chart }: { chart: ChartOf<'overlap'> }) {
               at !== null && (
                 <text
                   key={index}
-                  className={now === 2 || now === 4 ? 'overlap-name is-filled' : 'overlap-name'}
+                  className={index === now || (now === 2 && index !== 3) ? 'overlap-name is-filled' : 'overlap-name'}
                   x={at[0]}
                   y={at[1]}
                   textAnchor="middle"
