@@ -9,7 +9,7 @@ import {
   type ModuleProgress,
   type ProgressRecord,
 } from '@ct/course-core';
-import { getAssessment, getCapstoneAssessment } from '../content/index.ts';
+import { getAssessment, getCapstoneAssessment } from '../content/graded.ts';
 import { correctAnswers, questionCount } from './ReviewedAttempt.tsx';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';

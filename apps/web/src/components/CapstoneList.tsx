@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CAPSTONES, capstoneMissingPrerequisites } from '@ct/course-core';
-import { getCapstoneAssessment } from '../content/index.ts';
+import { getCapstoneAssessment } from '../content/graded.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { PrerequisiteText } from './PrerequisiteLinks.tsx';

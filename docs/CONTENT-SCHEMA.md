@@ -230,9 +230,10 @@ npm run typecheck
 npm run build
 ```
 
-`npm run validate:content` fails on a schema error or a cross-check error. The same checks run when
-the app starts. A bad file becomes an entry in `CONTENT_PROBLEMS`, and the app shows an error page
-instead of the course. The page names the file, the field and the message from the check. It also
+`npm run validate:content` fails on a schema error or a cross-check error. The checks of the
+graded files (concepts, bank and assessments) also run when the app starts. A bad file becomes an
+entry in `GRADED_PROBLEMS`, and the app shows an error page instead of the course. Each lesson is
+parsed again when its module loads (ADR 0029). The page names the file, the field and the message from the check. It also
 says that local progress is safe, and it shows the command that confirms the fix. This works in a
 production build too, so a broken course never shows a blank page.
 

@@ -12,6 +12,8 @@ export interface LessonIndex {
   readonly headings: Readonly<Record<string, readonly LocalizedText[]>>;
   /** The earlier modules that the lessons of a module name. */
   readonly reuse: Readonly<Record<string, readonly string[]>>;
+  /** The concepts of all written lessons, in order. */
+  readonly concepts: readonly string[];
 }
 
 export function buildLessonIndex(lessons: readonly LessonContent[]): LessonIndex {
@@ -27,5 +29,6 @@ export function buildLessonIndex(lessons: readonly LessonContent[]): LessonIndex
       .filter((id) => id < lesson.moduleId)
       .sort();
   }
-  return { headings, reuse };
+  const concepts = [...new Set(lessons.flatMap((lesson) => lesson.concepts))].sort();
+  return { headings, reuse, concepts };
 }

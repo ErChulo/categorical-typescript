@@ -4,7 +4,7 @@ import {
   COURSE_REVISION,
   type ProgressImportContext,
 } from '@ct/course-core';
-import { ASSESSMENTS, BANK_ITEMS, CAPSTONE_ASSESSMENTS } from './index.ts';
+import { ASSESSMENTS, BANK_ITEMS, CAPSTONE_ASSESSMENTS } from './graded.ts';
 
 /** The one course context used by import, hydration, save and answer-gating checks. */
 export const PROGRESS_VALIDATION_CONTEXT: ProgressImportContext = {

@@ -27,7 +27,7 @@ import {
   questionCount,
   type AttemptReview,
 } from '../components/ReviewedAttempt.tsx';
-import { getAssessment, getBankItem } from '../content/index.ts';
+import { getAssessment, getBankItem } from '../content/graded.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { NotFound } from '../components/NotFound.tsx';
 import { InlineText } from '../components/InlineText.tsx';

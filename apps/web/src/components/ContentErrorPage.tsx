@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 import { CodeBlock } from '../highlight/CodeBlock.tsx';
 import { translate, type Lang } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
-import type { ContentProblem } from '../content/index.ts';
+import type { ContentProblem } from '../content/graded.ts';
 import { shownTheme } from '../state/theme.ts';
 import { LanguageSwitch } from './LanguageSwitch.tsx';
 

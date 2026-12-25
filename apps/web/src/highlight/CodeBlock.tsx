@@ -6,7 +6,7 @@
  * text, not this DOM, so whitespace and line breaks stay exact.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { EditorState } from '@codemirror/state';
 import { syntaxHighlighting } from '@codemirror/language';
 import { EditorView } from '@codemirror/view';
@@ -76,5 +76,14 @@ export function CodeBlock({
     };
   }, [text, language, kind, wrap]);
 
-  return <div className={className === undefined ? 'cm-block' : `cm-block ${className}`} ref={host} />;
+  // The editor guesses the height of lines that are not on the screen, and the page then jumps when
+  // they come. Whole lines all have one height, so the block has its true height from the start.
+  const lines = text.replace(/\n$/, '').split('\n').length;
+  return (
+    <div
+      className={['cm-block', !wrap && 'is-whole', className].filter(Boolean).join(' ')}
+      style={wrap ? undefined : ({ '--lines': lines } as CSSProperties)}
+      ref={host}
+    />
+  );
 }

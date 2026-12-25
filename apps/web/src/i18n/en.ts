@@ -574,6 +574,10 @@ export const en = {
   'search.kind.lesson': 'Lesson',
   'search.kind.section': 'Section',
   'search.kind.term': 'Term',
+  'load.title': 'This page did not load',
+  'load.body':
+    'Your progress is safe in this browser. Check your connection, then try again.',
+  'load.again': 'Try again',
   'glossary.title': 'Glossary',
   'glossary.lead':
     'Each term has a short meaning and the lesson that starts it. The pension words have the meaning of this course only.',

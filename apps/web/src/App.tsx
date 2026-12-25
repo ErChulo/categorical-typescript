@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, useEffect, useState, type ComponentType } from 'react';
 import {
   BrowserRouter,
   HashRouter,
@@ -16,19 +16,26 @@ import { ProgressProvider, useProgress } from './state/ProgressContext.tsx';
 import { CodeProvider } from './state/CodeContext.tsx';
 import { loadProgress, readProgressMirror } from './storage/progressStore.ts';
 import { NotFound } from './components/NotFound.tsx';
+import { PageBoundary } from './components/PageBoundary.tsx';
 import { Layout } from './components/Layout.tsx';
 import { DashboardPage } from './pages/DashboardPage.tsx';
-import { CurriculumPage } from './pages/CurriculumPage.tsx';
-import { PreviewPage } from './pages/PreviewPage.tsx';
-import { ChapterPage } from './pages/ChapterPage.tsx';
-import { WorkbenchPage } from './pages/WorkbenchPage.tsx';
-import { GlossaryPage } from './pages/GlossaryPage.tsx';
-import { SourcesPage } from './pages/SourcesPage.tsx';
-import { SettingsPage } from './pages/SettingsPage.tsx';
-import { AssessmentPage } from './pages/AssessmentPage.tsx';
-import { CapstonePage } from './pages/CapstonePage.tsx';
-import { ExcelPage } from './pages/ExcelPage.tsx';
-import { ExcelLessonPage } from './pages/ExcelLessonPage.tsx';
+
+const page = <K extends string>(name: K, load: () => Promise<Record<K, ComponentType>>) =>
+  lazy(async () => ({ default: (await load())[name] }));
+
+// Home is in the first file. Each other page is its own file, and the editor comes with the pages
+// that have code.
+const CurriculumPage = page('CurriculumPage', () => import('./pages/CurriculumPage.tsx'));
+const PreviewPage = page('PreviewPage', () => import('./pages/PreviewPage.tsx'));
+const ChapterPage = page('ChapterPage', () => import('./pages/ChapterPage.tsx'));
+const WorkbenchPage = page('WorkbenchPage', () => import('./pages/WorkbenchPage.tsx'));
+const GlossaryPage = page('GlossaryPage', () => import('./pages/GlossaryPage.tsx'));
+const SourcesPage = page('SourcesPage', () => import('./pages/SourcesPage.tsx'));
+const SettingsPage = page('SettingsPage', () => import('./pages/SettingsPage.tsx'));
+const AssessmentPage = page('AssessmentPage', () => import('./pages/AssessmentPage.tsx'));
+const CapstonePage = page('CapstonePage', () => import('./pages/CapstonePage.tsx'));
+const ExcelPage = page('ExcelPage', () => import('./pages/ExcelPage.tsx'));
+const ExcelLessonPage = page('ExcelLessonPage', () => import('./pages/ExcelLessonPage.tsx'));
 
 const isLang = (value: string | undefined): value is Lang => value === 'en' || value === 'es';
 
@@ -86,6 +93,7 @@ function PreviewShell() {
 }
 
 function PreviewFrame({ lang }: { lang: Lang }) {
+  const { pathname } = useLocation();
   // Read only: the preview never writes the record.
   const [setting] = useState(() => readProgressMirror()?.theme);
   const theme = useShownTheme(setting);
@@ -98,7 +106,9 @@ function PreviewFrame({ lang }: { lang: Lang }) {
     <div className="shell">
       <div className="body">
         <main id="main" className="main main-workspace" tabIndex={-1}>
-          <PreviewPage />
+          <PageBoundary page={pathname}>
+            <PreviewPage />
+          </PageBoundary>
         </main>
       </div>
     </div>
@@ -107,6 +117,7 @@ function PreviewFrame({ lang }: { lang: Lang }) {
 
 function LangShell() {
   const { lang } = useParams();
+  const { pathname } = useLocation();
   if (!isLang(lang)) return <Navigate to="/en/dashboard" replace />;
 
   return (
@@ -116,6 +127,7 @@ function LangShell() {
           <LangSync lang={lang} />
           <RouteScroll />
         <Layout>
+          <PageBoundary page={pathname}>
           <Routes>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<DashboardPage />} />
@@ -131,7 +143,8 @@ function LangShell() {
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound what="page" />} />
           </Routes>
-          </Layout>
+          </PageBoundary>
+        </Layout>
         </CodeProvider>
       </ProgressProvider>
     </I18nProvider>

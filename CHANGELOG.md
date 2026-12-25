@@ -36,6 +36,10 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- Each page loads its own files, and the lessons of one module load when you open it. On a slow
+  connection (1.6 Mbit/s), the home page appears after about 4 seconds in place of 7 (ADR 0029).
+- On GitHub Pages, a direct link to a page of the course has the status 200.
+- Long code blocks have their true height from the start, so the page does not jump on a phone.
 - A pass has one heading, "You passed M01". The path of the course grows below it one time.
 - The completion checklist does not say "Met" about work that nobody did.
 - The composition panel names its three values, gives the unit and shows money in the money colour.

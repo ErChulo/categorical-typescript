@@ -14,7 +14,7 @@ import {
   nextVariant,
   type Capstone,
 } from '@ct/course-core';
-import { getCapstoneAssessment } from '../content/index.ts';
+import { getCapstoneAssessment } from '../content/graded.ts';
 import { NotFound } from '../components/NotFound.tsx';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';

@@ -44,7 +44,8 @@ import {
   type SelectableItem,
   type Theme,
 } from '@ct/course-core';
-import { getAssessment, getBankItem, getCapstoneAssessment, getLesson } from '../content/index.ts';
+import { getAssessment, getBankItem, getCapstoneAssessment } from '../content/graded.ts';
+import { LESSON_INDEX } from '../content/search.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import {
   clearProgress,
@@ -127,18 +128,7 @@ function freshRecord(language: Language, theme: Theme): ProgressRecord {
  * Concept ids the learner can meet: the concepts of every written lesson, because every written
  * lesson is open.
  */
-function masterySnapshot(): string[] {
-  const concepts = new Set<string>();
-  for (const module of COURSE_MODULES) {
-    for (const lesson of module.lessons) {
-      if (!lesson.authored) continue;
-      const content = getLesson(lesson.id);
-      if (content === undefined) continue;
-      for (const conceptId of content.concepts) concepts.add(conceptId);
-    }
-  }
-  return [...concepts].sort();
-}
+const masterySnapshot = (): string[] => [...LESSON_INDEX.concepts];
 
 /**
  * Additional practice targets weak concepts from earlier graded attempts: a concept is weak when

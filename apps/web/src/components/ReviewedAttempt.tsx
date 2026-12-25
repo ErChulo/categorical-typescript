@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
+  COURSE_MODULES,
   FACT_ANSWER_MAX_LENGTH,
   MAX_ATTEMPTS,
   MAX_EVIDENCE_LENGTH,
@@ -15,7 +16,6 @@ import {
   type Variant,
 } from '@ct/course-core';
 import { Link } from 'react-router-dom';
-import { getLesson } from '../content/index.ts';
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useOptionalCode } from '../state/CodeContext.tsx';
@@ -159,14 +159,15 @@ export function AttemptResultCard({
         <>
           <p>{t(review === null ? 'assessment.failedParts' : 'assessment.failedLead')}</p>
           {lessonIds.map((lessonId) => {
-            const lesson = getLesson(lessonId);
+            const module = COURSE_MODULES.find((item) => item.id === lessonId?.slice(0, 3));
+            const lesson = module?.lessons.find((item) => item.id === lessonId);
             const own = weak.filter((part) => lessonOf?.(part.id) === lessonId);
             return (
               <div className="failed-lesson" key={lessonId ?? 'none'}>
-                {lesson !== undefined && (
+                {module !== undefined && lesson !== undefined && (
                   <p>
                     {t('assessment.readAgain')}{' '}
-                    <Link to={`/${lang}/chapter/${lesson.moduleId}#lesson-${lesson.id}`}>
+                    <Link to={`/${lang}/chapter/${module.id}#lesson-${lesson.id}`}>
                       {lesson.id} {pick(lesson.title)}
                     </Link>
                   </p>

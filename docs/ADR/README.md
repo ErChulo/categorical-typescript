@@ -30,6 +30,7 @@
 | [0026](0026-d06-capstone-pilot.md) | D06 optional capstone uses the same checks-only pilot gate | Accepted |
 | [0027](0027-owner-release-v1.md) | Owner decisions for v1.0 and v1.1; overrides older documents on conflict | Accepted |
 | [0028](0028-system-theme.md) | The theme can follow the device; progress schema 8 | Accepted |
+| [0029](0029-load-by-page.md) | Each page loads its own files; one HTML file for each address | Accepted |
 
 New decisions go in this folder as `NNNN-short-name.md`. A material deviation from the owner
 specification needs owner approval and a line in the decision.

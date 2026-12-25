@@ -1,5 +1,6 @@
+import { use } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getLesson } from '../content/index.ts';
+import { loadLessons } from '../content/lessons.ts';
 import { NotFound } from '../components/NotFound.tsx';
 import { useI18n } from '../i18n/index.tsx';
 import { LessonBody } from '../components/LessonBody.tsx';
@@ -12,7 +13,7 @@ import { LessonSources } from '../components/LessonSources.tsx';
 export function PreviewPage() {
   const { lessonId } = useParams();
   const { t, lang, pick } = useI18n();
-  const content = getLesson(lessonId);
+  const content = use(loadLessons(lessonId?.slice(0, 3) ?? '')).find((lesson) => lesson.id === lessonId);
 
   if (content === undefined) {
     return <NotFound what="lesson" />;

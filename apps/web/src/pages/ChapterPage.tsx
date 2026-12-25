@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type RefObject } from 'react';
+import { use, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type RefObject } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
@@ -9,7 +9,7 @@ import {
   nextModuleStep,
   type LessonContent,
 } from '@ct/course-core';
-import { getLesson } from '../content/index.ts';
+import { loadLessons } from '../content/lessons.ts';
 import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 import { PrerequisiteLinks } from '../components/PrerequisiteLinks.tsx';
@@ -25,6 +25,7 @@ import { StatusBadge } from '../components/StatusBadge.tsx';
 export function ChapterPage() {
   const { moduleId } = useParams();
   const location = useLocation();
+  const contents = use(loadLessons(moduleId ?? ''));
   const { t, lang, pick } = useI18n();
   const { record, markLesson, unmarkLesson } = useProgress();
   const [keptOpen, setKeptOpen] = useState<ReadonlySet<string>>(new Set());
@@ -118,9 +119,6 @@ export function ChapterPage() {
   const assessmentNext =
     state !== 'PASSED' && needed.length === 0 && lessons.done >= lessons.required;
   const written = module.lessons.filter((lesson) => lesson.authored);
-  const contents = written
-    .map((lesson) => getLesson(lesson.id))
-    .filter((lesson): lesson is LessonContent => lesson !== undefined);
   const railFoot =
     lessons.required === 1
       ? t('chapter.progressOne', { done: lessons.done })

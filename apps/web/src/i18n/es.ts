@@ -578,6 +578,10 @@ export const es: Dictionary = {
   'search.kind.lesson': 'Lección',
   'search.kind.section': 'Sección',
   'search.kind.term': 'Término',
+  'load.title': 'Esta página no se cargó',
+  'load.body':
+    'Tu progreso está seguro en este navegador. Comprueba tu conexión y prueba otra vez.',
+  'load.again': 'Probar otra vez',
   'glossary.title': 'Glosario',
   'glossary.lead':
     'Cada término tiene un significado corto y la lección que lo empieza a usar. Las palabras de pensiones tienen solo el significado de este curso.',

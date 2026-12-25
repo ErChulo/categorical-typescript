@@ -68,7 +68,7 @@ GitHub Pages serves the same files from the `gh-pages` branch at
 
 ```bash
 npm run build -w @ct/web -- --base=/categorical-typescript/
-cp apps/web/dist/index.html apps/web/dist/404.html   # deep links keep working
+# the build writes one HTML file for each address of the course, and 404.html
 touch apps/web/dist/.nojekyll                        # Jekyll must not filter the assets
 ```
 

@@ -6,7 +6,7 @@ import { TERMS, termAnchor } from './glossary.ts';
 import indexJson from './lesson-index.json';
 import type { LessonIndex } from './lessonIndex.ts';
 
-const INDEX = indexJson as LessonIndex;
+export const LESSON_INDEX: LessonIndex = indexJson;
 
 export interface SearchHit {
   readonly kind: 'lesson' | 'section' | 'term';
@@ -19,7 +19,7 @@ export interface SearchHit {
 /** Text without the code marks, for a comparison with what a person types. */
 const bare = (text: string): string => fold(text.replace(/`(?:math:)?/g, ''));
 
-export const moduleReuse = (moduleId: string): readonly string[] => INDEX.reuse[moduleId] ?? [];
+export const moduleReuse = (moduleId: string): readonly string[] => LESSON_INDEX.reuse[moduleId] ?? [];
 
 export function searchCourse(query: string, lang: Language): readonly SearchHit[] {
   const words = fold(query).split(/\s+/).filter(Boolean);
@@ -38,7 +38,7 @@ export function searchCourse(query: string, lang: Language): readonly SearchHit[
   const sections: SearchHit[] = [];
   for (const module of COURSE_MODULES) {
     for (const lesson of module.lessons) {
-      const headings = INDEX.headings[lesson.id];
+      const headings = LESSON_INDEX.headings[lesson.id];
       if (headings === undefined) continue;
       const page = `/${lang}/chapter/${module.id}`;
       if (has(`${lesson.id} ${lesson.title[lang]} ${module.title[lang]}`)) {

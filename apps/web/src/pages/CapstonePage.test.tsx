@@ -64,8 +64,8 @@ const { TEST_CAPSTONE_ASSESSMENT, capstoneLookup } = vi.hoisted(() => {
 });
 
 // Use a small synthetic reviewed C01 definition so these tests do not depend on the shipped pilot answers.
-vi.mock('../content/index.ts', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../content/index.ts')>();
+vi.mock('../content/graded.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../content/graded.ts')>();
   const assessments = new Map(actual.CAPSTONE_ASSESSMENTS);
   assessments.set('C01', TEST_CAPSTONE_ASSESSMENT);
   return {

@@ -10,7 +10,7 @@ Local-first static single-page application. Functional core, imperative shell.
 sources/                   source manifest and retrieved snapshots (development data)
 scripts/                   version, upgrade and provenance checks
 apps/web/                  shell: routes, React components, browser adapters
-  src/content/             lesson JSON (schema 5), loader and startup validation
+  src/content/             lesson JSON (schema 5), loaders and validation
   src/i18n/                UI strings, English and Spanish
   src/storage/             IndexedDB wrapper, progress and workbench stores, export/import
 packages/course-core/      pure: curriculum graph, progress rules, validation
@@ -46,11 +46,12 @@ passed in as an argument. This keeps the rules testable in Node and reusable by 
 
 Lesson bodies are JSON files in `apps/web/src/content/lessons/`, one per lesson. The schema lives in
 `packages/course-core/src/content.ts` (version 5) and is strict. Version 5 adds `concepts` and the
-IC01–IC16 `instructionalContract`. The loader reads every file with
-`import.meta.glob`, parses it, and cross-checks the set against the curriculum. A bad file is
-collected in `CONTENT_PROBLEMS`, and the app shows an error page that names the file, the field and
-the check message. It never renders a blank page. The same checks run in
-`npm run validate:content`, which fails the build.
+IC01–IC16 `instructionalContract`. `content/index.ts` reads every file with
+`import.meta.glob`, parses it, and cross-checks the set against the curriculum. It is for the tests
+and for `npm run validate:content`, which fails the build. The application loads the lessons of one
+module with `content/lessons.ts`, and the graded files with `content/graded.ts` at startup. A bad
+graded file shows an error page that names the file, the field and the check message. A lesson that
+does not load shows a message with one action. The page is never blank. See ADR 0029.
 
 The curriculum keeps an `authored` flag per lesson. Validation requires exact agreement: every
 `authored: true` lesson has a file, and every file names a lesson that is `authored: true`. See
