@@ -62,8 +62,6 @@ function buildUrl(build: Build, lang: 'en' | 'es', route: string): string {
 async function settle(page: Page): Promise<void> {
   await expect(page.locator('#main')).toBeVisible();
   await expect(page.locator('#main .loading')).toHaveCount(0);
-  // The status of a draft changes a short time after the page opens.
-  await expect(page.locator('#main').getByText(/^(Saving…|Guardando…)$/)).toHaveCount(0);
   await page.evaluate(
     () =>
       new Promise<void>((resolve) => {
@@ -214,6 +212,10 @@ test('the offline single file matches the hosted build layout across routes, siz
       for (const route of ROUTES) {
         await page.goto(buildUrl(build, lang, route));
         await settle(page);
+        if (route === '/workbench') {
+          // The page saves a short time after it opens. Read it when the status is final.
+          await expect(page.getByText(/^(Saved in this browser\.|Guardado en este navegador\.)$/)).toBeVisible();
+        }
         await expect(page.locator('html'), `${build} ${route} theme`).toHaveAttribute(
           'data-theme',
           theme,
