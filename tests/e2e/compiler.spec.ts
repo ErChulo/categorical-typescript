@@ -140,7 +140,7 @@ await attempt('module', () => import('${new URL('/', page.url()).href}attack.js'
 test('the page stops a loop without an end and cuts long output', async ({ page }) => {
   test.setTimeout(120_000);
   await openWithCompiler(page);
-  expect(await runCode(page, 'for (;;) {}')).toContain('did not end in 3 seconds');
+  expect(await runCode(page, 'for (;;) {}')).toContain('still running after 3 seconds, so the page stopped it');
   await expect(page.locator('iframe')).toHaveCount(0);
   const text = await runCode(page, 'for (let i = 0; i < 100_000; i += 1) console.log(`line ${i} <b>text</b>`);');
   expect(text).toContain('line 199 <b>text</b>');

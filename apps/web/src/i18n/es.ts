@@ -419,7 +419,7 @@ export const es: Dictionary = {
   'workbench.run.testsFailed': 'Casos de prueba que fallaron: {count}',
   'workbench.run.testsPassed': 'Todos los casos de prueba pasaron.',
   'workbench.run.limits':
-    'Es buena señal, pero no una demostración: solo se han comprobado los tipos y estos pocos casos, no todas las entradas.',
+    'Recuerda hasta dónde llega esto: el compilador comprueba los tipos, y cada prueba comprueba solo su caso. Nadie ha probado todas las entradas.',
   'workbench.prompt.title': 'Instrucción para una herramienta externa',
   'workbench.prompt.lead':
     'Si quieres ayuda de otra herramienta, puedes llevarte este texto. Contiene tu requisito, tus tipos, tus funciones y tus pruebas. El curso no lo envía a ninguna parte. Antes de pegarlo, asegúrate de que no lleva nada real. Después pon la respuesta en las funciones de aquí y ejecuta las pruebas, porque una respuesta puede sonar bien y estar mal.',

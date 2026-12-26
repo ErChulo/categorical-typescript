@@ -418,7 +418,7 @@ export const en = {
   'workbench.run.testsFailed': 'Test cases that failed: {count}',
   'workbench.run.testsPassed': 'All test cases passed.',
   'workbench.run.limits':
-    "That's a good sign, but it isn't a proof: only the types and these few cases have been checked, not every input.",
+    "Remember what this can tell you: the compiler checks the types, and a test checks only its own case. Neither of them tries every input.",
   'workbench.prompt.title': 'Prompt for an external tool',
   'workbench.prompt.lead':
     "If you'd like help from another tool, you can take this text along. It has your requirement, types, functions and tests in it. The course doesn't send it anywhere. Make sure there's nothing real in it before you paste it. Then put the answer into the functions here and run the tests, because an answer can sound right and still be wrong.",

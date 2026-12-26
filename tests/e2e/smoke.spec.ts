@@ -329,7 +329,7 @@ test('hand-edited storage cannot open the M14 assessment or reveal reference ans
   await expect(page.getByRole('heading', { name: "Something's wrong with your saved progress" })).toHaveCount(0);
 
   await page.goto('/en/assessment/M14');
-  await expect(page.getByText('Pass M13 first. This assessment opens after that pass.')).toBeVisible();
+  await expect(page.getByText("This assessment opens when you've passed M13.")).toBeVisible();
   await expect(page.getByRole('button', { name: 'Check my answers' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Reference answers' })).toHaveCount(0);
 
@@ -2806,7 +2806,7 @@ test('a completed lesson says what the learner can do and joins the path of the 
   // The second lesson alone does not compose: the first arrow is missing.
   await second.getByRole('button', { name: 'Mark lesson complete' }).click();
   await expect(second.getByRole('heading', { name: 'You can now' })).toBeFocused();
-  await expect(second.locator('.lesson-recap')).toContainText('First complete M08.L1.');
+  await expect(second.locator('.lesson-recap')).toContainText('Complete M08.L1 first.');
 
   await first.getByRole('button', { name: 'Mark lesson complete' }).click();
   await expect(first.getByRole('heading', { name: 'You can now' })).toBeFocused();
