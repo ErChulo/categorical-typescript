@@ -8581,16 +8581,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Three fictional questions need 2, 3 and 4 seconds. No question needs the answer of another. Write the form with three `await` in order and the form with `Promise.all`. Give the time of each form. Then the third question needs the answer of the first one. Write the best form for this and give its time.",
-        "es": "Tres preguntas ficticias necesitan 2, 3 y 4 segundos. Ninguna pregunta necesita la respuesta de otra. Escribe la forma con tres `await` en orden y la forma con `Promise.all`. Da el tiempo de cada forma. Después la tercera pregunta necesita la respuesta de la primera. Escribe la mejor forma para esto y da su tiempo."
+        "en": "Three fictional questions take 2, 3 and 4 seconds, and none of them needs any of the others. Write it with three `await` in order, and then with `Promise.all`. How long does each take? Then it turns out that the third needs the answer to the first. What's the best you can do now, and how long does it take?",
+        "es": "Tres preguntas ficticias tardan 2, 3 y 4 segundos, y ninguna necesita a las otras. Escríbelo con tres `await` en orden y después con `Promise.all`. ¿Cuánto tarda cada forma? Luego resulta que la tercera necesita la respuesta de la primera. ¿Qué es lo mejor que puedes hacer ahora y cuánto tarda?"
       },
       "solution": {
-        "en": "In order: `const a = await first(); const b = await second(); const c = await third();`, with 2 + 3 + 4 = 9 seconds. Together: `await Promise.all([first(), second(), third()])`, with 4 seconds, the time of the longest question. With the dependency: `await Promise.all([first().then((a) => third(a)), second()])`. The first part needs 2 + 4 = 6 seconds and the second needs 3, so the time is 6 seconds.",
-        "es": "En orden: `const a = await first(); const b = await second(); const c = await third();`, con 2 + 3 + 4 = 9 segundos. Juntas: `await Promise.all([first(), second(), third()])`, con 4 segundos, el tiempo de la pregunta más larga. Con la dependencia: `await Promise.all([first().then((a) => third(a)), second()])`. La primera parte necesita 2 + 4 = 6 segundos y la segunda necesita 3, así que el tiempo es de 6 segundos."
+        "en": "In order: `const a = await first(); const b = await second(); const c = await third();`, and that takes 2 + 3 + 4 = 9 seconds. All at once: `await Promise.all([first(), second(), third()])`, and that takes 4 seconds, as long as the longest. If the third needs the first: `await Promise.all([first().then((a) => third(a)), second()])`. Then one lane takes 2 + 4 = 6 seconds and the other 3, so it's 6. Only what depends on something has to wait for it.",
+        "es": "En orden: `const a = await first(); const b = await second(); const c = await third();`, y eso tarda 2 + 3 + 4 = 9 segundos. Todas a la vez: `await Promise.all([first(), second(), third()])`, y eso tarda 4 segundos, lo que tarda la más larga. Si la tercera necesita la primera: `await Promise.all([first().then((a) => third(a)), second()])`. Entonces un carril tarda 2 + 4 = 6 segundos, y el otro, 3, así que son 6. Solo tiene que esperar lo que depende de algo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the sum for the first form. Gives the largest time for the second form. Starts the third question after the first answer. Gives the time of the third form.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da la suma en la primera forma. Da el tiempo mayor en la segunda forma. Empieza la tercera pregunta después de la primera respuesta. Da el tiempo de la tercera forma."
+        "en": "A complete answer does four things. You add up the times when the questions wait for each other. You take the longest time when they all run at once. You put the third behind the first, and only behind that one. You work out the time for this mixed form.",
+        "es": "Una respuesta completa hace cuatro cosas. Sumas los tiempos cuando las preguntas se esperan unas a otras. Tomas el tiempo más largo cuando corren todas a la vez. Pones la tercera detrás de la primera, y solo detrás de esa. Calculas el tiempo de esa forma mixta."
       },
       "fixtures": [
         "M39-THREE-IN-ORDER-SECONDS",
@@ -8598,8 +8598,8 @@
       ],
       "hints": [
         {
-          "en": "In order, the times are a sum. Together, the time is the largest one.",
-          "es": "En orden, los tiempos se suman. Juntas, el tiempo es el mayor."
+          "en": "Draw the questions as bars, one below the other. Which may begin at 0?",
+          "es": "Dibuja las preguntas como barras, una debajo de otra. ¿Cuáles pueden empezar en 0?"
         }
       ]
     },
@@ -8626,16 +8626,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional program calls `copy(id, signal)` for the ids 1 to 6, in order. It looks at `signal.aborted` before each call. The function `copy` ignores the signal. A person cancels during the call for id 4. Write the loop. Say which copies are complete at the end. Then write the change with which a cancellation has an effect inside `copy`. Say what the program does with the copy that is not complete.",
-        "es": "Un programa ficticio llama a `copy(id, signal)` con los identificadores del 1 al 6, en orden. Mira `signal.aborted` antes de cada llamada. La función `copy` ignora la señal. Una persona cancela durante la llamada del identificador 4. Escribe el bucle. Di qué copias están completas al final. Después escribe el cambio con el que una cancelación tiene efecto dentro de `copy`. Di qué hace el programa con la copia que no está completa."
+        "en": "A fictional program calls `copy(id, signal)` for the ids 1 to 6, one after the other, and looks at `signal.aborted` before each call. But `copy` itself never looks at the signal. While the call for id 4 is running, somebody cancels. Write the loop. Which copies are complete in the end? Then change `copy` so that it notices a cancellation while it's working. And what do you do with a copy that's only half finished?",
+        "es": "Un programa ficticio llama a `copy(id, signal)` para los ids del 1 al 6, uno detrás de otro, y mira `signal.aborted` antes de cada llamada. Pero `copy` no mira nunca la señal. Mientras corre la llamada del id 4, alguien cancela. Escribe el bucle. ¿Qué copias están completas al final? Cambia después `copy` para que note una cancelación mientras trabaja. ¿Y qué haces con una copia que se ha quedado a medias?"
       },
       "solution": {
-        "en": "`for (const id of ids) { if (signal.aborted) break; await copy(id, signal); }`. The copies 1 to 4 are complete, because `copy` ignores the signal and finishes number 4. The loop stops before 5. In `copy`, call `signal.throwIfAborted()` between the parts of the work. The caller must then catch this exception and remove the copy that is not complete.",
-        "es": "`for (const id of ids) { if (signal.aborted) break; await copy(id, signal); }`. Las copias 1 a 4 están completas, porque `copy` ignora la señal y termina la número 4. El bucle para antes de la 5. En `copy`, llama a `signal.throwIfAborted()` entre las partes del trabajo. Quien llama debe entonces capturar esta excepción y quitar la copia que no está completa."
+        "en": "`for (const id of ids) { if (signal.aborted) break; await copy(id, signal); }`. The copies 1 to 4 are complete: number 4 was already running and doesn't listen. The loop doesn't begin with 5. If `copy` is to stop sooner, it has to call `signal.throwIfAborted()` itself, again and again between the parts of its work. But then half a copy may be left lying around. So whoever calls it has to catch the exception and remove that half.",
+        "es": "`for (const id of ids) { if (signal.aborted) break; await copy(id, signal); }`. Las copias 1 a 4 están completas: la número 4 ya estaba en marcha y no escucha. El bucle no empieza con la 5. Si `copy` tiene que parar antes, debe llamar ella misma a `signal.throwIfAborted()`, una y otra vez entre las partes de su trabajo. Pero entonces puede quedar media copia por ahí. Así que quien la llama tiene que atrapar la excepción y borrar esa mitad."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Looks at the signal before each call. Counts the call that already started. Reads the signal inside the work. Handles the exception or the incomplete copy.",
-        "es": "Una respuesta completa cumple cuatro criterios. Mira la señal antes de cada llamada. Cuenta la llamada que ya había empezado. Lee la señal dentro del trabajo. Trata la excepción o la copia incompleta."
+        "en": "A complete answer does four things. You look at the signal before each new call. You remember the call that had already left. You ask the signal in the middle of the work too. You clean up after yourself.",
+        "es": "Una respuesta completa hace cuatro cosas. Miras la señal antes de cada llamada nueva. Te acuerdas de la llamada que ya había salido. Consultas la señal también en medio del trabajo. Limpias lo que has dejado a medias."
       },
       "fixtures": [
         "M39-COMPLETE-COPIES",
@@ -8643,8 +8643,8 @@
       ],
       "hints": [
         {
-          "en": "A signal is only a message. Who reads it, and when?",
-          "es": "Una señal es solo un mensaje. ¿Quién la lee y cuándo?"
+          "en": "Who looks at the signal here, and when?",
+          "es": "¿Quién mira aquí la señal, y cuándo?"
         }
       ]
     },
@@ -8670,16 +8670,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Use `mapLimit(items, 2, ask)` of the lesson. Four questions A, B, C and D need 3, 1, 1 and 1 seconds. Write a table with the start and the end of each question. Give the total time and the order of the answers in the result. Compare with groups of two, where the next group starts only when the full group before it is complete.",
-        "es": "Usa `mapLimit(items, 2, ask)` de la lección. Cuatro preguntas A, B, C y D necesitan 3, 1, 1 y 1 segundos. Escribe una tabla con el inicio y el final de cada pregunta. Da el tiempo total y el orden de las respuestas en el resultado. Compara con grupos de dos, donde el grupo siguiente empieza solo cuando el grupo anterior está completo."
+        "en": "`mapLimit(items, 2, ask)` from the lesson gets four questions, A, B, C and D, which take 3, 1, 1 and 1 seconds. Make a table: when does each begin, and when does it end? How long does it all take, and in which order are the answers in the result? Now somebody does it in groups of two: the next group only begins when the one before is completely finished. How long does that take?",
+        "es": "`mapLimit(items, 2, ask)` de la lección recibe cuatro preguntas, A, B, C y D, que tardan 3, 1, 1 y 1 segundos. Haz una tabla: ¿cuándo empieza cada una y cuándo acaba? ¿Cuánto tarda todo, y en qué orden están las respuestas en el resultado? Ahora alguien lo hace en grupos de dos: el grupo siguiente solo empieza cuando el anterior ha terminado del todo. ¿Cuánto tarda eso?"
       },
       "solution": {
-        "en": "A: 0 to 3. B: 0 to 1. C: 1 to 2. D: 2 to 3. The total is 3 seconds. The result is in the order A, B, C, D, because each answer goes to its index. With groups: the group A and B needs 3 seconds, the group C and D needs 1, so the total is 4 seconds. A free worker does not wait for the other one.",
-        "es": "A: de 0 a 3. B: de 0 a 1. C: de 1 a 2. D: de 2 a 3. El total es de 3 segundos. El resultado está en el orden A, B, C, D, porque cada respuesta va a su índice. Con grupos: el grupo A y B necesita 3 segundos, el grupo C y D necesita 1, así que el total es de 4 segundos. Un trabajador libre no espera al otro."
+        "en": "A: 0 to 3. B: 0 to 1. C: 1 to 2. D: 2 to 3. So it's 3 seconds. The answers are in the order A, B, C, D, because each has its place, although A comes in last together with D. In groups, it's 4 seconds: A and B take 3, and then C and D take 1. The second worker has been free after 1 second, but isn't allowed to go on.",
+        "es": "A: de 0 a 3. B: de 0 a 1. C: de 1 a 2. D: de 2 a 3. Así que son 3 segundos. Las respuestas están en el orden A, B, C, D, porque cada una tiene su sitio, aunque A llega al final junto con D. En grupos son 4 segundos: A y B tardan 3, y después C y D tardan 1. El segundo ayudante estaba libre desde el segundo 1, pero no puede seguir."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the correct start and end of each question. Gives the total time of `mapLimit`. Keeps the order of the input. Calculates the time of the groups.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da el inicio y el final correctos de cada pregunta. Da el tiempo total de `mapLimit`. Conserva el orden de la entrada. Calcula el tiempo de los grupos."
+        "en": "A complete answer does four things. You write down when each question begins and ends. You see who's free first, and what they do then. You put the answers in the order of the questions. You see what the groups wait for without need.",
+        "es": "Una respuesta completa hace cuatro cosas. Apuntas cuándo empieza y acaba cada pregunta. Ves quién queda libre primero y qué hace entonces. Pones las respuestas en el orden de las preguntas. Ves a qué esperan los grupos sin necesidad."
       },
       "fixtures": [
         "M39-WORKERS-TOTAL-SECONDS",
@@ -8687,8 +8687,8 @@
       ],
       "hints": [
         {
-          "en": "The second worker is free after 1 second.",
-          "es": "El segundo trabajador está libre después de 1 segundo."
+          "en": "Follow the second worker. After 1 second it's free. And then?",
+          "es": "Sigue al segundo ayudante. Al cabo de 1 segundo está libre. ¿Y entonces?"
         }
       ]
     },
@@ -8715,16 +8715,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Write `counted(ask)`: a function that receives a question and gives an object with the new question `ask` and a function `largest()`. `largest()` gives the largest number of questions that were open at the same time. The count must also be correct after a question fails. Use `counted` to test a limit of 3 with 10 items. Say why a test that measures seconds is not a good test here.",
-        "es": "Escribe `counted(ask)`: una función que recibe una pregunta y da un objeto con la pregunta nueva `ask` y una función `largest()`. `largest()` da el mayor número de preguntas que estuvieron abiertas al mismo tiempo. La cuenta debe ser correcta también después del fallo de una pregunta. Usa `counted` para probar un límite de 3 con 10 elementos. Di por qué una prueba que mide segundos no es buena aquí."
+        "en": "Write `counted(ask)`. It takes a question and gives you an object with a new question `ask` and a function `largest()`, which says how many questions were open at the same time at most. If a question fails, the count should still be right. Then test a limit of 3 with 10 items. And why not simply measure how many seconds it takes?",
+        "es": "Escribe `counted(ask)`. Recibe una pregunta y te da un objeto con una pregunta nueva `ask` y una función `largest()`, que dice cuántas preguntas hubo abiertas a la vez como mucho. Si una pregunta falla, la cuenta debe seguir siendo correcta. Prueba después un límite de 3 con 10 elementos. ¿Y por qué no medir sencillamente cuántos segundos tarda?"
       },
       "solution": {
-        "en": "`const counted = <A, B>(ask: (a: A) => Promise<B>) => { let open = 0; let most = 0; return { ask: async (a: A) => { open += 1; most = Math.max(most, open); try { return await ask(a); } finally { open -= 1; } }, largest: () => most }; }`. The code in `finally` runs after a result and also after an exception. With `mapLimit(items, 3, c.ask)`, `c.largest()` must be 3. A measured time depends on the computer, so the test can fail with correct code.",
-        "es": "`const counted = <A, B>(ask: (a: A) => Promise<B>) => { let open = 0; let most = 0; return { ask: async (a: A) => { open += 1; most = Math.max(most, open); try { return await ask(a); } finally { open -= 1; } }, largest: () => most }; }`. El código de `finally` se ejecuta después de un resultado y también después de una excepción. Con `mapLimit(items, 3, c.ask)`, `c.largest()` debe ser 3. Un tiempo medido depende del ordenador, así que la prueba puede fallar con código correcto."
+        "en": "`const counted = <A, B>(ask: (a: A) => Promise<B>) => { let open = 0; let most = 0; return { ask: async (a: A) => { open += 1; most = Math.max(most, open); try { return await ask(a); } finally { open -= 1; } }, largest: () => most }; }`. `finally` runs whether it went well or not, so the count is right even after a failure. After `mapLimit(items, 3, c.ask)`, `c.largest()` must be 3. A clock would be a bad judge. Sometimes the computer is slow, and then the test goes red although the code is fine.",
+        "es": "`const counted = <A, B>(ask: (a: A) => Promise<B>) => { let open = 0; let most = 0; return { ask: async (a: A) => { open += 1; most = Math.max(most, open); try { return await ask(a); } finally { open -= 1; } }, largest: () => most }; }`. `finally` se ejecuta tanto si ha ido bien como si no, así que la cuenta es correcta incluso después de un fallo. Después de `mapLimit(items, 3, c.ask)`, `c.largest()` tiene que ser 3. Un reloj sería mal juez. A veces el ordenador va lento, y entonces la prueba se pone en rojo aunque el código esté bien."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Counts the open questions. Stores the largest number. Subtracts also after a failure. Explains the problem of a test with a time.",
-        "es": "Una respuesta completa cumple cuatro criterios. Cuenta las preguntas abiertas. Guarda el número mayor. Resta también después de un fallo. Explica el problema de una prueba con un tiempo."
+        "en": "A complete answer does four things. You count up before each question. You remember the highest count so far. You count down again, even if something goes wrong. You explain what's wrong with a test that uses a clock.",
+        "es": "Una respuesta completa hace cuatro cosas. Sumas antes de cada pregunta. Recuerdas la cuenta más alta hasta el momento. Restas después, incluso si algo sale mal. Explicas qué tienen de malo las pruebas con reloj."
       },
       "fixtures": [
         "M39-LARGEST-OF-TEN-TOGETHER",
@@ -8732,8 +8732,8 @@
       ],
       "hints": [
         {
-          "en": "Add 1 before the question and subtract 1 after it.",
-          "es": "Suma 1 antes de la pregunta y resta 1 después."
+          "en": "Like somebody at the door of a shop: one more when a person goes in, one less when a person comes out.",
+          "es": "Como quien cuenta a la puerta de una tienda: uno más cuando entra alguien, uno menos cuando sale."
         }
       ]
     },
@@ -8761,16 +8761,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Add a parameter `signal: AbortSignal` to `mapLimit`. After a cancellation, no worker takes a new task, and the promise of `mapLimit` fails. A fictional program has 9 tasks and a limit of 3. The person cancels when the first 3 questions are open and no question has an answer. Write the changed lines. Say how many questions start. Say how many are still open immediately after the cancellation if `ask` ignores the signal.",
-        "es": "Añade un parámetro `signal: AbortSignal` a `mapLimit`. Después de una cancelación, ningún trabajador toma una tarea nueva, y la promesa de `mapLimit` falla. Un programa ficticio tiene 9 tareas y un límite de 3. La persona cancela cuando las 3 primeras preguntas están abiertas y ninguna pregunta tiene respuesta. Escribe las líneas cambiadas. Di cuántas preguntas empiezan. Di cuántas siguen abiertas inmediatamente después de la cancelación si `ask` ignora la señal."
+        "en": "Add a parameter `signal: AbortSignal` to `mapLimit`. After a cancellation, no worker should take anything new, and the promise should fail. A fictional program has 9 tasks and a limit of 3. When the first 3 questions are open and none has been answered, somebody cancels. Which lines do you change? How many questions are ever asked? And if `ask` doesn't listen to the signal, how many are still open right after the cancellation?",
+        "es": "Añade a `mapLimit` un parámetro `signal: AbortSignal`. Después de una cancelación, ningún ayudante debe tomar nada nuevo, y la promesa debe fallar. Un programa ficticio tiene 9 tareas y un límite de 3. Cuando las 3 primeras preguntas están abiertas y ninguna se ha respondido, alguien cancela. ¿Qué líneas cambias? ¿Cuántas preguntas se llegan a hacer? Y si `ask` no hace caso de la señal, ¿cuántas siguen abiertas justo después de la cancelación?"
       },
       "solution": {
-        "en": "In the loop of the worker, write `signal.throwIfAborted();` as the first line, before `const index = next++`. The exception makes the worker fail, and `Promise.all` gives this failure. Only 3 questions start. The 3 questions are still open after the cancellation, because the signal cannot stop a function that ignores it. Give the signal to `ask` also, so that the question can stop.",
-        "es": "En el bucle del trabajador, escribe `signal.throwIfAborted();` como primera línea, antes de `const index = next++`. La excepción hace fallar al trabajador, y `Promise.all` da este fallo. Empiezan solo 3 preguntas. Las 3 preguntas siguen abiertas después de la cancelación, porque la señal no puede parar una función que la ignora. Da la señal también a `ask`, para que la pregunta pueda parar."
+        "en": "In the loop of the worker, `signal.throwIfAborted();` becomes the first line, before `const index = next++`. If it throws, the worker fails, and `Promise.all` passes that on. So only 3 questions are ever asked. Those 3 are still open after the cancellation, though, because they know nothing about it. Hand the signal on to `ask` too, and then they can stop as well.",
+        "es": "En el bucle del ayudante, `signal.throwIfAborted();` pasa a ser la primera línea, antes de `const index = next++`. Si lanza la excepción, el ayudante falla, y `Promise.all` lo transmite. Así que solo se llegan a hacer 3 preguntas. Pero esas 3 siguen abiertas después de la cancelación, porque no saben nada de ella. Pasa la señal también a `ask`, y entonces también podrán detenerse."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Looks at the signal before each new task. Lets the promise fail after a cancellation. Counts the questions that start. Explains the questions that are still open.",
-        "es": "Una respuesta completa cumple cuatro criterios. Mira la señal antes de cada tarea nueva. Hace que la promesa falle después de una cancelación. Cuenta las preguntas que empiezan. Explica las preguntas que siguen abiertas."
+        "en": "A complete answer does four things. You look at the signal before a worker reaches for the pile. You make the whole promise fail. You know which questions had already been asked. You say what's needed so that those stop as well.",
+        "es": "Una respuesta completa hace cuatro cosas. Miras la señal antes de que un ayudante vaya al montón. Haces que falle la promesa entera. Sabes qué preguntas ya se habían hecho. Dices qué hace falta para que esas también se detengan."
       },
       "fixtures": [
         "M39-STARTED-AFTER-CANCEL",
@@ -8778,8 +8778,8 @@
       ],
       "hints": [
         {
-          "en": "Look at the signal before a worker takes the next index.",
-          "es": "Mira la señal antes de que un trabajador tome el índice siguiente."
+          "en": "What does a worker do just before it takes the next task?",
+          "es": "¿Qué hace un ayudante justo antes de tomar la siguiente tarea?"
         }
       ]
     },

@@ -130,16 +130,16 @@
   },
   "objectives": [
     {
-      "en": "Read a promise with `await`.",
-      "es": "Leer una promesa con `await`."
+      "en": "Wait for an answer with `await`.",
+      "es": "Esperar una respuesta con `await`."
     },
     {
-      "en": "Start two independent questions together.",
-      "es": "Empezar juntas dos preguntas independientes."
+      "en": "Ask two questions at once if neither needs the other.",
+      "es": "Hacer dos preguntas a la vez si ninguna necesita a la otra."
     },
     {
-      "en": "Cancel work with a signal.",
-      "es": "Cancelar un trabajo con una señal."
+      "en": "Tell work that's under way that nobody needs it any more.",
+      "es": "Decirle a un trabajo en marcha que ya no hace falta."
     }
   ],
   "sections": [
@@ -150,38 +150,38 @@
       },
       "paragraphs": [
         {
-          "en": "You ask a question by letter, and you do other work until the answer comes. Your program can do the same.",
-          "es": "Haces una pregunta por carta y haces otro trabajo hasta que llega la respuesta. Tu programa puede hacer lo mismo."
+          "en": "You put water on for the pasta. And then? Do you stand next to the pot until it boils, and only then begin with the sauce? Of course not. The water boils without you.",
+          "es": "Pones agua a hervir para la pasta. ¿Y después? ¿Te quedas al lado de la olla hasta que hierva y solo entonces empiezas con la salsa? Claro que no. El agua hierve sin ti."
         },
         {
           "en": "The rule (fictional): \"One office knows the salary of a member, and another office knows the years of service. Ask the two offices and calculate the pension: 2 percent of the salary for each year. The member can cancel. After that, do not ask another office.\"",
-          "es": "La regla (ficticia): «Una oficina conoce el salario de un miembro, y otra oficina conoce los años de servicio. Pregunta a las dos oficinas y calcula la pensión: el 2 por ciento del salario por cada año. El miembro puede cancelar. Después de eso, no preguntes a otra oficina»."
+          "es": "La regla (ficticia): «Una oficina conoce el salario de un miembro, y otra oficina conoce los años de servicio. Pregunta a las dos oficinas y calcula la pensión: el 2 por ciento del salario por cada año. El miembro puede cancelar. Después de eso, no preguntes a ninguna otra oficina»."
         },
         {
-          "en": "An answer comes later, not immediately. The program must not stop while it waits.",
-          "es": "Una respuesta llega más tarde, no inmediatamente. El programa no debe parar mientras espera."
+          "en": "An office takes its time. A second or two, and for a computer that's half an eternity. What does our program do in the meantime?",
+          "es": "Una oficina se toma su tiempo. Un segundo o dos, y para un ordenador eso es media eternidad. ¿Qué hace mientras tanto nuestro programa?"
         }
       ]
     },
     {
       "heading": {
-        "en": "One question, then the next",
-        "es": "Una pregunta y luego la siguiente"
+        "en": "A ticket for an answer",
+        "es": "Un resguardo para una respuesta"
       },
       "paragraphs": [
         {
-          "en": "A promise is a value that stands for an answer that comes later. An `async` function always gives a promise. In it, `await p` waits for the answer of `p` and gives it. During the wait, Node.js can do other work.",
-          "es": "Una promesa es un valor que representa una respuesta que llega más tarde. Una función `async` da siempre una promesa. En ella, `await p` espera la respuesta de `p` y la da. Durante la espera, Node.js puede hacer otro trabajo."
+          "en": "At the dry cleaner's you don't get your coat at once, you get a ticket. That's a **promise**: a value that stands for something that comes later. An `async` function always gives you such a ticket. And `await p` means: here I wait until the answer to `p` is there. The program doesn't freeze while it waits. Node.js can do something else in the meantime.",
+          "es": "En la tintorería no te dan el abrigo en el momento: te dan un resguardo. Eso es una **promesa**: un valor que está en lugar de algo que llega más tarde. Una función `async` siempre te da un resguardo así. Y `await p` significa: aquí espero hasta que esté la respuesta de `p`. El programa no se congela mientras espera. Node.js puede hacer otra cosa entretanto."
         },
         {
-          "en": "The simple solution waits for the salary, then asks for the years, and then waits again. It is easy to read. But the second question does not need the first answer. If each office needs 1 second, the member waits 2 seconds.",
-          "es": "La solución simple espera el salario, después pregunta por los años y después espera otra vez. Es fácil de leer. Pero la segunda pregunta no necesita la primera respuesta. Si cada oficina necesita 1 segundo, el miembro espera 2 segundos."
+          "en": "The direct way: ask for the salary, wait, ask for the years, wait, work it out. It reads like a recipe, and that's its great strength. But did you notice? The second question doesn't need the salary at all, and still it has to wait until the salary is there. If each office takes a second, it's two altogether.",
+          "es": "El camino directo: pregunta el salario, espera, pregunta los años, espera, calcula. Se lee como una receta, y esa es su gran ventaja. Pero ¿te has fijado? La segunda pregunta no necesita para nada el salario y, aun así, tiene que esperar a que esté. Si cada oficina tarda un segundo, son dos en total."
         }
       ],
       "predict": {
         "question": {
-          "en": "The salary office needs 1 second, and the years office needs 3 seconds. How long does the simple solution wait?",
-          "es": "La oficina de salarios necesita 1 segundo, y la oficina de años necesita 3 segundos. ¿Cuánto espera la solución simple?"
+          "en": "The office for the salary takes 1 second, and the one for the years takes 3. How long does the simple solution wait?",
+          "es": "La oficina del salario tarda 1 segundo, y la de los años, 3. ¿Cuánto espera la solución sencilla?"
         },
         "options": [
           {
@@ -191,8 +191,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The second question starts only after the first answer. The two times add.",
-              "es": "La segunda pregunta empieza solo después de la primera respuesta. Los dos tiempos se suman."
+              "en": "It would if both had started together. But here the second has to wait for the first.",
+              "es": "Sería así si las dos hubieran empezado a la vez. Pero aquí la segunda tiene que esperar a la primera."
             }
           },
           {
@@ -202,8 +202,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "1 + 3 = 4. The next section makes this shorter.",
-              "es": "1 + 3 = 4. La sección siguiente lo acorta."
+              "en": "Right, 1 + 3 = 4. One of those seconds we'll save now.",
+              "es": "Eso es, 1 + 3 = 4. Uno de esos segundos nos lo ahorramos ahora."
             }
           }
         ]
@@ -211,28 +211,28 @@
     },
     {
       "heading": {
-        "en": "Together, and with a signal",
-        "es": "Juntas y con una señal"
+        "en": "Both pots on the stove",
+        "es": "Las dos ollas al fuego"
       },
       "paragraphs": [
         {
-          "en": "`Promise.all([p, q])` receives promises that already started, and gives one promise for the two answers. This is the applicative form of module 25: the parts are independent. Use `await` in order only when one question needs the answer before it.",
-          "es": "`Promise.all([p, q])` recibe promesas que ya han empezado, y da una promesa para las dos respuestas. Es la forma aplicativa del módulo 25: las partes son independientes. Usa `await` en orden solo cuando una pregunta necesita la respuesta anterior."
+          "en": "`Promise.all([p, q])` takes two tickets and gives you one for both. By the time you hand it the two, both questions are already on their way. You've met this idea in module 25: two parts that know nothing of each other, that's the applicative. If the second question needs the first answer, it can't be done, and you take two `await` in order.",
+          "es": "`Promise.all([p, q])` toma dos resguardos y te da uno para los dos. Cuando se los entregas, las dos preguntas ya están en camino. Esta idea la conoces del módulo 25: dos partes que no saben nada la una de la otra, eso es el aplicativo. Si la segunda pregunta necesita la primera respuesta, no se puede, y usas dos `await` en orden."
         },
         {
-          "en": "If one of the two fails, `Promise.all` fails with this reason. The other question continues, because a promise has no function to stop it.",
-          "es": "Si una de las dos falla, `Promise.all` falla con ese motivo. La otra pregunta continúa, porque una promesa no tiene una función para pararla."
+          "en": "And if one of them goes wrong? Then `Promise.all` fails at once, with the reason. The other question goes on running, even though nobody is waiting for it any more. You can't take back a ticket.",
+          "es": "¿Y si una sale mal? Entonces `Promise.all` falla enseguida, con el motivo. La otra pregunta sigue corriendo, aunque ya no la espera nadie. Un resguardo no se puede devolver."
         },
         {
-          "en": "To cancel, give each step a signal. `const controller = new AbortController()` makes a pair: `controller.signal` for the steps, and `controller.abort()` for the member. A step calls `signal.throwIfAborted()` before it starts new work. Cancellation is an agreement: a step that does not look at the signal does not stop.",
-          "es": "Para cancelar, da a cada paso una señal. `const controller = new AbortController()` crea un par: `controller.signal` para los pasos, y `controller.abort()` para el miembro. Un paso llama a `signal.throwIfAborted()` antes de empezar un trabajo nuevo. La cancelación es un acuerdo: un paso que no mira la señal no para."
+          "en": "So how can the member cancel? With a tap on the shoulder. `new AbortController()` gives you two things that belong together: `controller.signal`, which you hand to everybody who works for you, and `controller.abort()`, for the member. Whoever begins something new asks first: `signal.throwIfAborted()`. But don't forget that this is only an agreement. Nobody gets stopped by force. If you don't look, you simply go on.",
+          "es": "Entonces, ¿cómo puede cancelar el miembro? Con un toque en el hombro. `new AbortController()` te da dos cosas que van juntas: `controller.signal`, que entregas a todos los que trabajan para ti, y `controller.abort()`, para el miembro. Quien empieza algo nuevo pregunta antes: `signal.throwIfAborted()`. Pero no olvides que esto es solo un acuerdo. No se detiene a nadie a la fuerza. Quien no mira sencillamente sigue."
         }
       ],
       "chart": {
         "kind": "schedule",
         "caption": {
-          "en": "Each bar is one question from its start to its answer. Select 1 for `await` in order. Select 2 for `Promise.all`: the time is then the longest bar, and not the sum.",
-          "es": "Cada barra es una pregunta, desde su inicio hasta su respuesta. Elige 1 para `await` en orden. Elige 2 para `Promise.all`: el tiempo es entonces la barra más larga, y no la suma."
+          "en": "Each bar is a question, from asking to answering. With 1, you wait for each before you ask the next, as with `await` in order. With 2, both run at once, as with `Promise.all`, and then only the longest bar counts.",
+          "es": "Cada barra es una pregunta, desde que se hace hasta que se responde. Con 1, esperas cada una antes de hacer la siguiente, como con `await` en orden. Con 2, corren las dos a la vez, como con `Promise.all`, y entonces solo cuenta la barra más larga."
         },
         "input": {
           "en": "Open questions",
@@ -261,8 +261,8 @@
         ],
         "check": {
           "question": {
-            "en": "A new rule: the question about the years needs the salary. How many questions can be open at the same time?",
-            "es": "Una regla nueva: la pregunta sobre los años necesita el salario. ¿Cuántas preguntas pueden estar abiertas al mismo tiempo?"
+            "en": "Imagine that the office for the years wants to know the salary first. How many questions can be open at the same time then?",
+            "es": "Imagina que la oficina de los años quiere saber antes el salario. ¿Cuántas preguntas pueden estar abiertas entonces a la vez?"
           },
           "options": [
             {
@@ -272,8 +272,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The second question needs the first answer, so use `await` in order.",
-                "es": "La segunda pregunta necesita la primera respuesta, así que usa `await` en orden."
+                "en": "Right. You can't ask something that you don't know yet. So `await`, and then `await` again.",
+                "es": "Eso es. No puedes preguntar algo con un dato que todavía no tienes. Así que `await`, y después otro `await`."
               }
             },
             {
@@ -283,8 +283,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`Promise.all` starts the two questions before an answer exists.",
-                "es": "`Promise.all` empieza las dos preguntas antes de que exista una respuesta."
+                "en": "Then you'd have to hand over the salary before anybody has told it to you.",
+                "es": "Entonces tendrías que entregar el salario antes de que nadie te lo haya dicho."
               }
             }
           ]
@@ -293,21 +293,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Testing without a clock",
+        "es": "Probar sin reloj"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that you do not use a promise as a number. If you forget `await` in a calculation, you get an error. It does not check that each step looks at the signal.",
-          "es": "El compilador comprueba que no uses una promesa como un número. Si olvidas `await` en un cálculo, recibes un error. No comprueba que cada paso mire la señal."
+          "en": "The compiler makes sure that you don't do sums with a ticket. If you forget an `await`, you usually hear about it at once. Whether everybody looks at the signal, it doesn't check.",
+          "es": "El compilador se asegura de que no hagas cuentas con un resguardo. Si olvidas un `await`, casi siempre te enteras enseguida. Si todos miran la señal no lo comprueba."
         },
         {
-          "en": "The tests use offices that answer immediately and write each event in a list. So they test the order of the events, and not the time in milliseconds. A test of time can fail on a slow computer.",
-          "es": "Las pruebas usan oficinas que responden inmediatamente y escriben cada evento en una lista. Así prueban el orden de los eventos, y no el tiempo en milisegundos. Una prueba de tiempo puede fallar en un ordenador lento."
+          "en": "The tests don't measure any time. A test that says \"done in less than 2 seconds\" goes red whenever the computer is busy with something else, and then nobody believes it any more. So our offices keep a diary: asked, answered, asked, answered. The order of the entries shows whether both were on their way at once.",
+          "es": "Las pruebas no miden ningún tiempo. Una prueba que dice «listo en menos de 2 segundos» se pone en rojo cada vez que el ordenador está ocupado con otra cosa, y entonces ya nadie la cree. Así que nuestras oficinas llevan un diario: preguntada, respondida, preguntada, respondida. El orden de los apuntes muestra si las dos estaban en camino a la vez."
         },
         {
-          "en": "A proof about the start: in `pensionTogether`, the two calls are in the same list, before the `await`. JavaScript calculates the full list first. So the two questions start before the program waits for one of them.",
-          "es": "Una demostración sobre el inicio: en `pensionTogether`, las dos llamadas están en la misma lista, antes del `await`. JavaScript calcula primero la lista completa. Por eso las dos preguntas empiezan antes de que el programa espere una de ellas."
+          "en": "You can also see that in the code. In `pensionTogether`, both calls are inside the square brackets, before the `await`. JavaScript first works out the whole list, and only then begins to wait. So by that time both questions have been asked.",
+          "es": "También se ve en el código. En `pensionTogether`, las dos llamadas están dentro de los corchetes, antes del `await`. JavaScript calcula primero la lista entera y solo después empieza a esperar. Así que para entonces ya se han hecho las dos preguntas."
         }
       ],
       "evidence": [
@@ -319,8 +319,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare two waits in order with one wait for two answers.",
-      "es": "Continúa en pension-lab. Compara dos esperas en orden con una espera de dos respuestas."
+      "en": "In `pension-lab`, ask two offices at once, and let the member change their mind.",
+      "es": "En `pension-lab`, pregunta a dos oficinas a la vez y deja que el miembro cambie de idea."
     },
     "steps": [
       {
@@ -328,7 +328,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -337,8 +337,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The second question starts after the first answer.",
-          "es": "La segunda pregunta empieza después de la primera respuesta."
+          "en": "Two `await`, one below the other. The second question has to wait for no good reason.",
+          "es": "Dos `await`, uno debajo de otro. La segunda pregunta tiene que esperar sin ningún motivo."
         }
       },
       {
@@ -346,8 +346,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`throwIfAborted` throws after a cancellation. `signal.aborted` is `true` or `false`, so `pensionsOf` can keep the finished answers.",
-          "es": "`throwIfAborted` lanza una excepción después de una cancelación. `signal.aborted` es `true` o `false`, así que `pensionsOf` puede conservar las respuestas terminadas."
+          "en": "`pensionTogether` throws if somebody has cancelled. `pensionsOf` looks at `signal.aborted` instead, a simple yes or no, and so it can hand over what's already done.",
+          "es": "`pensionTogether` lanza una excepción si alguien ha cancelado. `pensionsOf`, en cambio, mira `signal.aborted`, un simple sí o no, y así puede entregar lo que ya está hecho."
         }
       },
       {
@@ -355,8 +355,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors. `deaf` ignores a cancellation.",
-          "es": "Las dos líneas marcadas son errores esperados. `deaf` ignora una cancelación."
+          "en": "Two errors on purpose. And `deaf`, which has a perfectly good type and never listens.",
+          "es": "Dos errores a propósito. Y `deaf`, que tiene un tipo impecable y no escucha nunca."
         }
       },
       {
@@ -364,8 +364,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "`Promise.resolve()` is a promise that already has its answer. `assert.rejects` passes when the promise fails.",
-          "es": "`Promise.resolve()` es una promesa que ya tiene su respuesta. `assert.rejects` pasa cuando la promesa falla."
+          "en": "The diary is in `events`. `Promise.resolve()` is a ticket whose coat is already waiting. `assert.rejects` wants the promise to fail.",
+          "es": "El diario está en `events`. `Promise.resolve()` es un resguardo cuyo abrigo ya está listo. `assert.rejects` quiere que la promesa falle."
         }
       },
       {
@@ -373,8 +373,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -393,34 +393,34 @@
     {
       "id": "M39.L1.P1",
       "question": {
-        "en": "Which questions can start together? (a) The salary and the address of one member. (b) The id of the employer, and then the rate of this employer.",
-        "es": "¿Qué preguntas pueden empezar juntas? (a) El salario y la dirección de un miembro. (b) El identificador del empleador, y después la tasa de este empleador."
+        "en": "At once, or one after the other? (a) The salary and the address of a member. (b) The id of the employer, and then this employer's rate.",
+        "es": "¿A la vez o una detrás de otra? (a) El salario y la dirección de un miembro. (b) El id de la empresa y después la tasa de esa empresa."
       },
       "answer": {
-        "en": "(a) Together, with `Promise.all`: the two are independent. (b) In order, with two `await`: the second question needs the first answer. This is the difference between an applicative and a monad (modules 25 and 26).",
-        "es": "(a) Juntas, con `Promise.all`: las dos son independientes. (b) En orden, con dos `await`: la segunda pregunta necesita la primera respuesta. Es la diferencia entre un aplicativo y una mónada (módulos 25 y 26)."
+        "en": "(a) At once, with `Promise.all`, because neither needs the other. (b) One after the other, with two `await`, because without the id you can't even ask the second question. That's just the difference between an applicative and a monad, from modules 25 and 26. Here you can feel it in seconds.",
+        "es": "(a) A la vez, con `Promise.all`, porque ninguna necesita a la otra. (b) Una detrás de otra, con dos `await`, porque sin el id ni siquiera puedes hacer la segunda pregunta. Es justo la diferencia entre un aplicativo y una mónada, de los módulos 25 y 26. Aquí se nota en segundos."
       }
     },
     {
       "id": "M39.L1.P2",
       "question": {
-        "en": "In the last test, the member cancels during the question for P-2. Why does the result contain the answer for P-2?",
-        "es": "En la última prueba, el miembro cancela durante la pregunta de P-2. ¿Por qué contiene el resultado la respuesta de P-2?"
+        "en": "In the last test, the member cancels while the question about P-2 is under way. And still the answer for P-2 is in the result. Why?",
+        "es": "En la última prueba, el miembro cancela mientras la pregunta sobre P-2 está en marcha. Y, sin embargo, la respuesta de P-2 está en el resultado. ¿Por qué?"
       },
       "answer": {
-        "en": "`pensionsOf` looks at the signal only before each question. The question for P-2 already started, and this `pensionOf` ignores the signal, so it finishes. The program stops before P-3.",
-        "es": "`pensionsOf` mira la señal solo antes de cada pregunta. La pregunta de P-2 ya había empezado, y esta función `pensionOf` ignora la señal, así que termina. El programa para antes de P-3."
+        "en": "`pensionsOf` only looks at the signal between two questions. The one about P-2 had already left, and this `pensionOf` doesn't listen to any signal, so it finishes its work. Then the loop looks up, sees that it's been cancelled, and doesn't begin with P-3.",
+        "es": "`pensionsOf` solo mira la señal entre dos preguntas. La de P-2 ya había salido, y esta `pensionOf` no hace caso de ninguna señal, así que termina su trabajo. Entonces el bucle levanta la vista, ve que se ha cancelado y no empieza con P-3."
       }
     },
     {
       "id": "M39.L1.P3",
       "question": {
-        "en": "New fictional rule: \"A third office knows a bonus in cents. Add it to the pension.\" Write the new lines of `pensionTogether`. Which tests change?",
-        "es": "Regla ficticia nueva: «Una tercera oficina conoce una prima en céntimos. Súmala a la pensión». Escribe las líneas nuevas de `pensionTogether`. ¿Qué pruebas cambian?"
+        "en": "A new fictional rule: \"A third office knows a bonus in cents. Add it to the pension.\" How does `pensionTogether` change? And the tests?",
+        "es": "Una nueva regla ficticia: «Una tercera oficina conoce una bonificación en céntimos. Súmala a la pensión». ¿Cómo cambia `pensionTogether`? ¿Y las pruebas?"
       },
       "answer": {
-        "en": "Add the parameter `bonusOf: Ask` after `yearsOf`. Write `const [salary, years, bonus] = await Promise.all([salaryOf(id, signal), yearsOf(id, signal), bonusOf(id, signal)])` and `return Math.floor((salary * 2 * years) / 100) + bonus`. The first three tests change: `offices` needs a third office, each call of `pensionTogether` needs it, and the pension and the list of events are different. Without this change the third test still passes, but for a wrong reason. The simple solution then gives a different pension, unless you change it also.",
-        "es": "Añade el parámetro `bonusOf: Ask` después de `yearsOf`. Escribe `const [salary, years, bonus] = await Promise.all([salaryOf(id, signal), yearsOf(id, signal), bonusOf(id, signal)])` y `return Math.floor((salary * 2 * years) / 100) + bonus`. Las tres primeras pruebas cambian: `offices` necesita una tercera oficina, cada llamada a `pensionTogether` la necesita, y la pensión y la lista de eventos son distintas. Sin este cambio la tercera prueba todavía pasa, pero por una razón incorrecta. La solución simple da entonces una pensión distinta, si no la cambias también."
+        "en": "It gets another parameter, `bonusOf: Ask`, after `yearsOf`. Then `const [salary, years, bonus] = await Promise.all([salaryOf(id, signal), yearsOf(id, signal), bonusOf(id, signal)])` and `return Math.floor((salary * 2 * years) / 100) + bonus`. The first three tests need the third office, and expect another pension and a longer diary. Be careful with the third one: it stays green even if you forget it, because it only wants something to fail, and a missing office fails too. And unless you change the simple solution as well, the two no longer agree.",
+        "es": "Recibe otro parámetro, `bonusOf: Ask`, después de `yearsOf`. Después `const [salary, years, bonus] = await Promise.all([salaryOf(id, signal), yearsOf(id, signal), bonusOf(id, signal)])` y `return Math.floor((salary * 2 * years) / 100) + bonus`. Las tres primeras pruebas necesitan la tercera oficina y esperan otra pensión y un diario más largo. Cuidado con la tercera: sigue en verde aunque la olvides, porque solo quiere que algo falle, y una oficina que falta también falla. Y si no cambias también la solución sencilla, las dos dejan de coincidir."
       }
     }
   ]

@@ -18502,12 +18502,12 @@
         {
           "id": "order-of-two-waits",
           "title": {
-            "en": "Calculate the time of two forms",
-            "es": "Calcula el tiempo de dos formas"
+            "en": "How long until dinner?",
+            "es": "¿Cuánto falta para cenar?"
           },
           "prompt": {
-            "en": "Three fictional questions need 2, 3 and 4 seconds. No question needs the answer of another. Write the form with three `await` in order and the form with `Promise.all`. Give the time of each form. Then the third question needs the answer of the first one. Write the best form for this and give its time.",
-            "es": "Tres preguntas ficticias necesitan 2, 3 y 4 segundos. Ninguna pregunta necesita la respuesta de otra. Escribe la forma con tres `await` en orden y la forma con `Promise.all`. Da el tiempo de cada forma. Después la tercera pregunta necesita la respuesta de la primera. Escribe la mejor forma para esto y da su tiempo."
+            "en": "Three fictional questions take 2, 3 and 4 seconds, and none of them needs any of the others. Write it with three `await` in order, and then with `Promise.all`. How long does each take? Then it turns out that the third needs the answer to the first. What's the best you can do now, and how long does it take?",
+            "es": "Tres preguntas ficticias tardan 2, 3 y 4 segundos, y ninguna necesita a las otras. Escríbelo con tres `await` en orden y después con `Promise.all`. ¿Cuánto tarda cada forma? Luego resulta que la tercera necesita la respuesta de la primera. ¿Qué es lo mejor que puedes hacer ahora y cuánto tarda?"
           },
           "bankItemIds": [
             "B-TS17-0002"
@@ -18517,32 +18517,32 @@
               "id": "order",
               "points": 5,
               "text": {
-                "en": "Gives the sum for the first form.",
-                "es": "Da la suma en la primera forma."
+                "en": "You add up the times when the questions wait for each other.",
+                "es": "Sumas los tiempos cuando las preguntas se esperan unas a otras."
               }
             },
             {
               "id": "together",
               "points": 5,
               "text": {
-                "en": "Gives the largest time for the second form.",
-                "es": "Da el tiempo mayor en la segunda forma."
+                "en": "You take the longest time when they all run at once.",
+                "es": "Tomas el tiempo más largo cuando corren todas a la vez."
               }
             },
             {
               "id": "dependency",
               "points": 5,
               "text": {
-                "en": "Starts the third question after the first answer.",
-                "es": "Empieza la tercera pregunta después de la primera respuesta."
+                "en": "You put the third behind the first, and only behind that one.",
+                "es": "Pones la tercera detrás de la primera, y solo detrás de esa."
               }
             },
             {
               "id": "time",
               "points": 5,
               "text": {
-                "en": "Gives the time of the third form.",
-                "es": "Da el tiempo de la tercera forma."
+                "en": "You work out the time for this mixed form.",
+                "es": "Calculas el tiempo de esa forma mixta."
               }
             }
           ],
@@ -18550,38 +18550,54 @@
             {
               "id": "three-in-order-seconds",
               "prompt": {
-                "en": "Give the time, in seconds, of the three questions in order.",
-                "es": "Da el tiempo, en segundos, de las tres preguntas en orden."
+                "en": "How many seconds do the three take in order?",
+                "es": "¿Cuántos segundos tardan las tres en orden?"
               },
               "answers": [
                 "9",
                 "nine",
                 "nueve"
-              ]
+              ],
+              "hint": {
+                "en": "Each waits until the one before has finished.",
+                "es": "Cada una espera a que acabe la anterior."
+              },
+              "why": {
+                "en": "2 + 3 + 4 = 9.",
+                "es": "2 + 3 + 4 = 9."
+              }
             },
             {
               "id": "dependent-seconds",
               "prompt": {
-                "en": "Give the time, in seconds, of the best form when question 3 needs the answer of question 1.",
-                "es": "Da el tiempo, en segundos, de la mejor forma cuando la pregunta 3 necesita la respuesta de la pregunta 1."
+                "en": "Question 3 needs the answer to question 1. How many seconds does the best form take?",
+                "es": "La pregunta 3 necesita la respuesta de la pregunta 1. ¿Cuántos segundos tarda la mejor forma?"
               },
               "answers": [
                 "6",
                 "six",
                 "seis"
-              ]
+              ],
+              "hint": {
+                "en": "There are two lanes. In one there's 1 and then 3. What's in the other?",
+                "es": "Hay dos carriles. En uno van la 1 y después la 3. ¿Qué va en el otro?"
+              },
+              "why": {
+                "en": "One lane takes 2 + 4 = 6 and the other 3. The longer one decides.",
+                "es": "Un carril tarda 2 + 4 = 6, y el otro, 3. Decide el más largo."
+              }
             }
           ]
         },
         {
           "id": "what-a-signal-stops",
           "title": {
-            "en": "Find what a signal stops",
-            "es": "Encuentra qué para una señal"
+            "en": "Somebody who doesn't listen",
+            "es": "Alguien que no escucha"
           },
           "prompt": {
-            "en": "A fictional program calls `copy(id, signal)` for the ids 1 to 6, in order. It looks at `signal.aborted` before each call. The function `copy` ignores the signal. A person cancels during the call for id 4. Write the loop. Say which copies are complete at the end. Then write the change with which a cancellation has an effect inside `copy`. Say what the program does with the copy that is not complete.",
-            "es": "Un programa ficticio llama a `copy(id, signal)` con los identificadores del 1 al 6, en orden. Mira `signal.aborted` antes de cada llamada. La función `copy` ignora la señal. Una persona cancela durante la llamada del identificador 4. Escribe el bucle. Di qué copias están completas al final. Después escribe el cambio con el que una cancelación tiene efecto dentro de `copy`. Di qué hace el programa con la copia que no está completa."
+            "en": "A fictional program calls `copy(id, signal)` for the ids 1 to 6, one after the other, and looks at `signal.aborted` before each call. But `copy` itself never looks at the signal. While the call for id 4 is running, somebody cancels. Write the loop. Which copies are complete in the end? Then change `copy` so that it notices a cancellation while it's working. And what do you do with a copy that's only half finished?",
+            "es": "Un programa ficticio llama a `copy(id, signal)` para los ids del 1 al 6, uno detrás de otro, y mira `signal.aborted` antes de cada llamada. Pero `copy` no mira nunca la señal. Mientras corre la llamada del id 4, alguien cancela. Escribe el bucle. ¿Qué copias están completas al final? Cambia después `copy` para que note una cancelación mientras trabaja. ¿Y qué haces con una copia que se ha quedado a medias?"
           },
           "bankItemIds": [
             "B-TS17-0003"
@@ -18591,32 +18607,32 @@
               "id": "loop",
               "points": 5,
               "text": {
-                "en": "Looks at the signal before each call.",
-                "es": "Mira la señal antes de cada llamada."
+                "en": "You look at the signal before each new call.",
+                "es": "Miras la señal antes de cada llamada nueva."
               }
             },
             {
               "id": "complete",
               "points": 5,
               "text": {
-                "en": "Counts the call that already started.",
-                "es": "Cuenta la llamada que ya había empezado."
+                "en": "You remember the call that had already left.",
+                "es": "Te acuerdas de la llamada que ya había salido."
               }
             },
             {
               "id": "inside",
               "points": 5,
               "text": {
-                "en": "Reads the signal inside the work.",
-                "es": "Lee la señal dentro del trabajo."
+                "en": "You ask the signal in the middle of the work too.",
+                "es": "Consultas la señal también en medio del trabajo."
               }
             },
             {
               "id": "rest",
               "points": 5,
               "text": {
-                "en": "Handles the exception or the incomplete copy.",
-                "es": "Trata la excepción o la copia incompleta."
+                "en": "You clean up after yourself.",
+                "es": "Limpias lo que has dejado a medias."
               }
             }
           ],
@@ -18624,36 +18640,52 @@
             {
               "id": "complete-copies",
               "prompt": {
-                "en": "How many copies are complete with the first version? Give a number.",
-                "es": "¿Cuántas copias están completas con la primera versión? Da un número."
+                "en": "How many copies are complete with the first version?",
+                "es": "¿Cuántas copias están completas con la primera versión?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "What does `copy` do with the id 4 after the cancellation?",
+                "es": "¿Qué hace `copy` con el id 4 después de la cancelación?"
+              },
+              "why": {
+                "en": "Number 4 doesn't hear a thing and finishes. Only before 5 does the loop look up.",
+                "es": "La número 4 no se entera de nada y termina. El bucle no levanta la vista hasta antes de la 5."
+              }
             },
             {
               "id": "signal-stops-alone",
               "prompt": {
-                "en": "Does `controller.abort()` stop a function that ignores the signal? Answer yes or no.",
-                "es": "¿Para `controller.abort()` una función que ignora la señal? Responde sí o no."
+                "en": "Does `controller.abort()` stop a function that ignores the signal?",
+                "es": "¿Detiene `controller.abort()` a una función que no hace caso de la señal?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "A tap on the shoulder, or handcuffs?",
+                "es": "¿Un toque en el hombro o unas esposas?"
+              },
+              "why": {
+                "en": "The signal is only a message. If nobody reads it, nothing happens.",
+                "es": "La señal es solo un mensaje. Si nadie lo lee, no pasa nada."
+              }
             }
           ]
         },
         {
           "id": "rounds-of-a-limit",
           "title": {
-            "en": "Follow the workers",
-            "es": "Sigue a los trabajadores"
+            "en": "Who takes the next one?",
+            "es": "¿Quién toma la siguiente?"
           },
           "prompt": {
-            "en": "Use `mapLimit(items, 2, ask)` of the lesson. Four questions A, B, C and D need 3, 1, 1 and 1 seconds. Write a table with the start and the end of each question. Give the total time and the order of the answers in the result. Compare with groups of two, where the next group starts only when the full group before it is complete.",
-            "es": "Usa `mapLimit(items, 2, ask)` de la lección. Cuatro preguntas A, B, C y D necesitan 3, 1, 1 y 1 segundos. Escribe una tabla con el inicio y el final de cada pregunta. Da el tiempo total y el orden de las respuestas en el resultado. Compara con grupos de dos, donde el grupo siguiente empieza solo cuando el grupo anterior está completo."
+            "en": "`mapLimit(items, 2, ask)` from the lesson gets four questions, A, B, C and D, which take 3, 1, 1 and 1 seconds. Make a table: when does each begin, and when does it end? How long does it all take, and in which order are the answers in the result? Now somebody does it in groups of two: the next group only begins when the one before is completely finished. How long does that take?",
+            "es": "`mapLimit(items, 2, ask)` de la lección recibe cuatro preguntas, A, B, C y D, que tardan 3, 1, 1 y 1 segundos. Haz una tabla: ¿cuándo empieza cada una y cuándo acaba? ¿Cuánto tarda todo, y en qué orden están las respuestas en el resultado? Ahora alguien lo hace en grupos de dos: el grupo siguiente solo empieza cuando el anterior ha terminado del todo. ¿Cuánto tarda eso?"
           },
           "bankItemIds": [
             "B-TS17-0004"
@@ -18663,32 +18695,32 @@
               "id": "table",
               "points": 5,
               "text": {
-                "en": "Gives the correct start and end of each question.",
-                "es": "Da el inicio y el final correctos de cada pregunta."
+                "en": "You write down when each question begins and ends.",
+                "es": "Apuntas cuándo empieza y acaba cada pregunta."
               }
             },
             {
               "id": "total",
               "points": 5,
               "text": {
-                "en": "Gives the total time of `mapLimit`.",
-                "es": "Da el tiempo total de `mapLimit`."
+                "en": "You see who's free first, and what they do then.",
+                "es": "Ves quién queda libre primero y qué hace entonces."
               }
             },
             {
               "id": "order",
               "points": 5,
               "text": {
-                "en": "Keeps the order of the input.",
-                "es": "Conserva el orden de la entrada."
+                "en": "You put the answers in the order of the questions.",
+                "es": "Pones las respuestas en el orden de las preguntas."
               }
             },
             {
               "id": "groups",
               "points": 5,
               "text": {
-                "en": "Calculates the time of the groups.",
-                "es": "Calcula el tiempo de los grupos."
+                "en": "You see what the groups wait for without need.",
+                "es": "Ves a qué esperan los grupos sin necesidad."
               }
             }
           ],
@@ -18696,38 +18728,54 @@
             {
               "id": "workers-total-seconds",
               "prompt": {
-                "en": "Give the total time, in seconds, with `mapLimit`.",
-                "es": "Da el tiempo total, en segundos, con `mapLimit`."
+                "en": "How many seconds does it take with `mapLimit`?",
+                "es": "¿Cuántos segundos se tarda con `mapLimit`?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "One worker is busy with A for quite a while. What does the other do in the meantime?",
+                "es": "Un ayudante está un buen rato ocupado con A. ¿Qué hace el otro mientras tanto?"
+              },
+              "why": {
+                "en": "While A runs, the other does B, C and D, 1 second each. Both are finished after 3.",
+                "es": "Mientras corre A, el otro hace B, C y D, 1 segundo cada una. Los dos acaban a los 3."
+              }
             },
             {
               "id": "groups-total-seconds",
               "prompt": {
-                "en": "Give the total time, in seconds, with groups of two.",
-                "es": "Da el tiempo total, en segundos, con grupos de dos."
+                "en": "And how many seconds with groups of two?",
+                "es": "¿Y cuántos segundos con grupos de dos?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "How long does it take until C may begin?",
+                "es": "¿Cuánto hay que esperar hasta que pueda empezar C?"
+              },
+              "why": {
+                "en": "A and B take 3 together, and only then come C and D, for 1 more.",
+                "es": "A y B tardan 3 juntas, y solo entonces van C y D, 1 más."
+              }
             }
           ]
         },
         {
           "id": "counter-for-a-limit",
           "title": {
-            "en": "Test a limit without a clock",
-            "es": "Prueba un límite sin un reloj"
+            "en": "A counter instead of a clock",
+            "es": "Un contador en vez de un reloj"
           },
           "prompt": {
-            "en": "Write `counted(ask)`: a function that receives a question and gives an object with the new question `ask` and a function `largest()`. `largest()` gives the largest number of questions that were open at the same time. The count must also be correct after a question fails. Use `counted` to test a limit of 3 with 10 items. Say why a test that measures seconds is not a good test here.",
-            "es": "Escribe `counted(ask)`: una función que recibe una pregunta y da un objeto con la pregunta nueva `ask` y una función `largest()`. `largest()` da el mayor número de preguntas que estuvieron abiertas al mismo tiempo. La cuenta debe ser correcta también después del fallo de una pregunta. Usa `counted` para probar un límite de 3 con 10 elementos. Di por qué una prueba que mide segundos no es buena aquí."
+            "en": "Write `counted(ask)`. It takes a question and gives you an object with a new question `ask` and a function `largest()`, which says how many questions were open at the same time at most. If a question fails, the count should still be right. Then test a limit of 3 with 10 items. And why not simply measure how many seconds it takes?",
+            "es": "Escribe `counted(ask)`. Recibe una pregunta y te da un objeto con una pregunta nueva `ask` y una función `largest()`, que dice cuántas preguntas hubo abiertas a la vez como mucho. Si una pregunta falla, la cuenta debe seguir siendo correcta. Prueba después un límite de 3 con 10 elementos. ¿Y por qué no medir sencillamente cuántos segundos tarda?"
           },
           "bankItemIds": [
             "B-TS12-0003"
@@ -18737,32 +18785,32 @@
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Counts the open questions.",
-                "es": "Cuenta las preguntas abiertas."
+                "en": "You count up before each question.",
+                "es": "Sumas antes de cada pregunta."
               }
             },
             {
               "id": "largest",
               "points": 5,
               "text": {
-                "en": "Stores the largest number.",
-                "es": "Guarda el número mayor."
+                "en": "You remember the highest count so far.",
+                "es": "Recuerdas la cuenta más alta hasta el momento."
               }
             },
             {
               "id": "failure",
               "points": 5,
               "text": {
-                "en": "Subtracts also after a failure.",
-                "es": "Resta también después de un fallo."
+                "en": "You count down again, even if something goes wrong.",
+                "es": "Restas después, incluso si algo sale mal."
               }
             },
             {
               "id": "clock",
               "points": 5,
               "text": {
-                "en": "Explains the problem of a test with a time.",
-                "es": "Explica el problema de una prueba con un tiempo."
+                "en": "You explain what's wrong with a test that uses a clock.",
+                "es": "Explicas qué tienen de malo las pruebas con reloj."
               }
             }
           ],
@@ -18770,39 +18818,55 @@
             {
               "id": "largest-of-ten-together",
               "prompt": {
-                "en": "The program calls `Promise.all` with 10 questions and no limit. What does `largest()` give? Give a number.",
-                "es": "El programa llama a `Promise.all` con 10 preguntas y sin límite. ¿Qué da `largest()`? Da un número."
+                "en": "Somebody uses `Promise.all` with 10 questions and no limit. What does `largest()` say?",
+                "es": "Alguien usa `Promise.all` con 10 preguntas y sin límite. ¿Qué dice `largest()`?"
               },
               "answers": [
                 "10",
                 "ten",
                 "diez"
-              ]
+              ],
+              "hint": {
+                "en": "When does the last question leave, before or after the first answer?",
+                "es": "¿Cuándo sale la última pregunta, antes o después de la primera respuesta?"
+              },
+              "why": {
+                "en": "They all leave before the first answer is there, so all 10 are open.",
+                "es": "Salen todas antes de que haya una primera respuesta, así que las 10 están abiertas."
+              }
             },
             {
               "id": "largest-in-order",
               "prompt": {
-                "en": "The program uses a `for` loop with `await`. What does `largest()` give? Give a number.",
-                "es": "El programa usa un bucle `for` con `await`. ¿Qué da `largest()`? Da un número."
+                "en": "And with a `for` loop and `await`?",
+                "es": "¿Y con un bucle `for` y `await`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "When does the loop ask the next question?",
+                "es": "¿Cuándo hace el bucle la siguiente pregunta?"
+              },
+              "why": {
+                "en": "Only when the last answer is there. So there's never more than one open.",
+                "es": "Solo cuando está la última respuesta. Así que nunca hay más de una abierta."
+              }
             }
           ]
         },
         {
           "id": "cancel-with-workers",
           "title": {
-            "en": "Cancel a program with workers",
-            "es": "Cancela un programa con trabajadores"
+            "en": "Everybody stop!",
+            "es": "¡Todo el mundo quieto!"
           },
           "prompt": {
-            "en": "Add a parameter `signal: AbortSignal` to `mapLimit`. After a cancellation, no worker takes a new task, and the promise of `mapLimit` fails. A fictional program has 9 tasks and a limit of 3. The person cancels when the first 3 questions are open and no question has an answer. Write the changed lines. Say how many questions start. Say how many are still open immediately after the cancellation if `ask` ignores the signal.",
-            "es": "Añade un parámetro `signal: AbortSignal` a `mapLimit`. Después de una cancelación, ningún trabajador toma una tarea nueva, y la promesa de `mapLimit` falla. Un programa ficticio tiene 9 tareas y un límite de 3. La persona cancela cuando las 3 primeras preguntas están abiertas y ninguna pregunta tiene respuesta. Escribe las líneas cambiadas. Di cuántas preguntas empiezan. Di cuántas siguen abiertas inmediatamente después de la cancelación si `ask` ignora la señal."
+            "en": "Add a parameter `signal: AbortSignal` to `mapLimit`. After a cancellation, no worker should take anything new, and the promise should fail. A fictional program has 9 tasks and a limit of 3. When the first 3 questions are open and none has been answered, somebody cancels. Which lines do you change? How many questions are ever asked? And if `ask` doesn't listen to the signal, how many are still open right after the cancellation?",
+            "es": "Añade a `mapLimit` un parámetro `signal: AbortSignal`. Después de una cancelación, ningún ayudante debe tomar nada nuevo, y la promesa debe fallar. Un programa ficticio tiene 9 tareas y un límite de 3. Cuando las 3 primeras preguntas están abiertas y ninguna se ha respondido, alguien cancela. ¿Qué líneas cambias? ¿Cuántas preguntas se llegan a hacer? Y si `ask` no hace caso de la señal, ¿cuántas siguen abiertas justo después de la cancelación?"
           },
           "bankItemIds": [
             "B-MA03-0036"
@@ -18812,32 +18876,32 @@
               "id": "line",
               "points": 5,
               "text": {
-                "en": "Looks at the signal before each new task.",
-                "es": "Mira la señal antes de cada tarea nueva."
+                "en": "You look at the signal before a worker reaches for the pile.",
+                "es": "Miras la señal antes de que un ayudante vaya al montón."
               }
             },
             {
               "id": "fails",
               "points": 5,
               "text": {
-                "en": "Lets the promise fail after a cancellation.",
-                "es": "Hace que la promesa falle después de una cancelación."
+                "en": "You make the whole promise fail.",
+                "es": "Haces que falle la promesa entera."
               }
             },
             {
               "id": "started",
               "points": 5,
               "text": {
-                "en": "Counts the questions that start.",
-                "es": "Cuenta las preguntas que empiezan."
+                "en": "You know which questions had already been asked.",
+                "es": "Sabes qué preguntas ya se habían hecho."
               }
             },
             {
               "id": "open",
               "points": 5,
               "text": {
-                "en": "Explains the questions that are still open.",
-                "es": "Explica las preguntas que siguen abiertas."
+                "en": "You say what's needed so that those stop as well.",
+                "es": "Dices qué hace falta para que esas también se detengan."
               }
             }
           ],
@@ -18845,26 +18909,42 @@
             {
               "id": "started-after-cancel",
               "prompt": {
-                "en": "How many of the 9 questions start? Give a number.",
-                "es": "¿Cuántas de las 9 preguntas empiezan? Da un número."
+                "en": "How many of the 9 questions are ever asked?",
+                "es": "¿Cuántas de las 9 preguntas se llegan a hacer?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "How many workers are there, and does any of them get to take a new task?",
+                "es": "¿Cuántos ayudantes hay, y llega alguno a tomar una tarea nueva?"
+              },
+              "why": {
+                "en": "The first 3. After that, nobody takes anything from the pile any more.",
+                "es": "Las 3 primeras. Después nadie toma nada más del montón."
+              }
             },
             {
               "id": "open-after-cancel",
               "prompt": {
-                "en": "How many questions are still open immediately after the cancellation? Give a number.",
-                "es": "¿Cuántas preguntas siguen abiertas inmediatamente después de la cancelación? Da un número."
+                "en": "How many are still open right after the cancellation?",
+                "es": "¿Cuántas siguen abiertas justo después de la cancelación?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Do those that have already left know about it?",
+                "es": "¿Se enteran las que ya han salido?"
+              },
+              "why": {
+                "en": "All 3. They don't listen to the signal, so they run to the end, even though nobody needs them.",
+                "es": "Las 3. No hacen caso de la señal, así que siguen hasta el final, aunque ya no las necesite nadie."
+              }
             }
           ]
         }

@@ -122,16 +122,16 @@
   },
   "objectives": [
     {
-      "en": "Start a limited number of questions.",
-      "es": "Empezar un número limitado de preguntas."
+      "en": "Keep only a few questions open at the same time.",
+      "es": "Tener abiertas a la vez solo unas pocas preguntas."
     },
     {
-      "en": "Keep the answers in the order of the input.",
-      "es": "Conservar las respuestas en el orden de la entrada."
+      "en": "Put each answer in its place, whenever it comes.",
+      "es": "Poner cada respuesta en su sitio, llegue cuando llegue."
     },
     {
-      "en": "Test the limit with a counter.",
-      "es": "Probar el límite con un contador."
+      "en": "Prove the limit, and count to check it.",
+      "es": "Demostrar el límite y contar para comprobarlo."
     }
   ],
   "sections": [
@@ -142,34 +142,34 @@
       },
       "paragraphs": [
         {
-          "en": "Ask five questions together, and the other office is angry. Ask them one by one, and you wait too long.",
-          "es": "Haz cinco preguntas juntas y la otra oficina se enfada. Hazlas una por una y esperas demasiado."
+          "en": "Two tills are open at the supermarket. Nobody opens a till of their own for each customer. But nobody makes everyone queue at a single one either, while the second cashier reads the paper.",
+          "es": "En el supermercado hay dos cajas abiertas. Nadie abre una caja para cada cliente. Pero tampoco pone nadie a todo el mundo en una sola cola mientras en la otra caja se lee el periódico."
         },
         {
           "en": "The rule (fictional): \"Ask another office for the data of 5 members. The office permits not more than 2 questions at the same time. Show the answers in the order of the list, also if a later answer comes first.\"",
-          "es": "La regla (ficticia): «Pide a otra oficina los datos de 5 miembros. La oficina no permite más de 2 preguntas al mismo tiempo. Muestra las respuestas en el orden de la lista, también si una respuesta posterior llega primero»."
+          "es": "La regla (ficticia): «Pide a otra oficina los datos de 5 miembros. La oficina permite no más de 2 preguntas a la vez. Muestra las respuestas en el orden de la lista, aunque una respuesta posterior llegue primero»."
         }
       ]
     },
     {
       "heading": {
-        "en": "One by one, or all together",
-        "es": "Una por una, o todas juntas"
+        "en": "One till, or five",
+        "es": "Una caja o cinco"
       },
       "paragraphs": [
         {
-          "en": "There are two simple solutions. A `for` loop with `await` asks one question after the other. `Promise.all(ids.map(ask))` starts all the questions together. Each one is short and is often the best solution.",
-          "es": "Hay dos soluciones simples. Un bucle `for` con `await` hace una pregunta después de otra. `Promise.all(ids.map(ask))` empieza todas las preguntas juntas. Cada una es corta y es a menudo la mejor solución."
+          "en": "You already know both extremes. A `for` loop with `await` asks one after the other. `Promise.all(ids.map(ask))` sends all of them off at once. Each is a line or two, and very often one of them is just what you need. Always ask first whether it isn't enough.",
+          "es": "Los dos extremos ya los conoces. Un bucle `for` con `await` pregunta uno detrás de otro. `Promise.all(ids.map(ask))` los manda todos de golpe. Cada uno es una línea o dos, y muy a menudo uno de ellos es justo lo que necesitas. Pregúntate siempre primero si no basta con eso."
         },
         {
-          "en": "Here the first is slow, and the second breaks the limit: 5 questions start at the same time.",
-          "es": "Aquí la primera es lenta, y la segunda rompe el límite: 5 preguntas empiezan al mismo tiempo."
+          "en": "Here it isn't. The first is slow without need. The second has 5 questions open, and the office allows 2. If you're unlucky, it'll stop answering you altogether.",
+          "es": "Aquí no basta. El primero es lento sin necesidad. El segundo tiene 5 preguntas abiertas, y la oficina permite 2. Con mala suerte, dejará de responderte del todo."
         }
       ],
       "predict": {
         "question": {
-          "en": "The 5 questions need 3, 1, 1, 2 and 1 seconds. How long does `Promise.all` with all of them wait?",
-          "es": "Las 5 preguntas necesitan 3, 1, 1, 2 y 1 segundos. ¿Cuánto espera `Promise.all` con todas?"
+          "en": "The 5 questions take 3, 1, 1, 2 and 1 seconds. How long does it take if you send them all off at once with `Promise.all`?",
+          "es": "Las 5 preguntas tardan 3, 1, 1, 2 y 1 segundos. ¿Cuánto se tarda si las mandas todas de golpe con `Promise.all`?"
         },
         "options": [
           {
@@ -179,8 +179,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "All start together, so the longest question gives the time. But 5 open questions break the rule.",
-              "es": "Todas empiezan juntas, así que la pregunta más larga da el tiempo. Pero 5 preguntas abiertas rompen la regla."
+              "en": "Right. They all run at once, so you only wait for the longest. It's fast, but it breaks the office's rule.",
+              "es": "Eso es. Corren todas a la vez, así que solo esperas a la más larga. Es rápido, pero rompe la regla de la oficina."
             }
           },
           {
@@ -190,8 +190,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This is the sum: the time of the loop that asks one by one.",
-              "es": "Esta es la suma: el tiempo del bucle que pregunta una por una."
+              "en": "That's all of them added up. You'd get that with the loop, one after the other.",
+              "es": "Eso es la suma de todas. Saldría con el bucle, una detrás de otra."
             }
           }
         ]
@@ -199,28 +199,28 @@
     },
     {
       "heading": {
-        "en": "Workers and one list",
-        "es": "Trabajadores y una lista"
+        "en": "Two workers and a pile",
+        "es": "Dos ayudantes y un montón"
       },
       "paragraphs": [
         {
-          "en": "Think of 2 workers and one list of tasks. Each worker takes the next index, asks, writes the answer at this index, and takes the next one. The number of workers is the limit.",
-          "es": "Piensa en 2 trabajadores y una lista de tareas. Cada trabajador toma el índice siguiente, pregunta, escribe la respuesta en este índice y toma el siguiente. El número de trabajadores es el límite."
+          "en": "Imagine a pile of tasks and two workers. Each takes the top one, does it, and takes the next. Nobody plans who does what. Whoever's free goes on. And how many tasks are being worked on at the same time? Never more than there are workers. So the number of workers is the limit.",
+          "es": "Imagina un montón de tareas y dos ayudantes. Cada uno toma la de arriba, la hace y toma la siguiente. Nadie planea quién hace qué. Quien queda libre sigue. ¿Y en cuántas tareas se trabaja a la vez? Nunca en más que ayudantes hay. Así que el número de ayudantes es el límite."
         },
         {
-          "en": "The line `const index = next++` gives the index and adds 1. No other code runs in the middle of it, because the JavaScript code of the program runs on one thread, and another worker can run only at an `await`. So two workers never take the same task.",
-          "es": "La línea `const index = next++` da el índice y suma 1. Ningún otro código se ejecuta en medio, porque el código JavaScript del programa se ejecuta en un solo hilo, y otro trabajador puede ejecutarse solo en un `await`. Por eso dos trabajadores nunca toman la misma tarea."
+          "en": "Can't two workers grab the same task? They take it with `const index = next++`: read the number, and add 1. In JavaScript, nobody can get in between. Your code runs on a single thread, and another worker only gets a turn when this one says `await`. So each number is handed out once.",
+          "es": "¿No pueden dos ayudantes agarrar la misma tarea? La toman con `const index = next++`: leer el número y sumar 1. En JavaScript nadie puede meterse en medio. Tu código corre en un solo hilo, y a otro ayudante solo le toca cuando este dice `await`. Así que cada número se reparte una vez."
         },
         {
-          "en": "If one question fails, the promise of its worker fails, and `Promise.all` gives this failure. The variable `failed` tells the other workers to take no new task.",
-          "es": "Si una pregunta falla, falla la promesa de su trabajador, y `Promise.all` da este fallo. La variable `failed` dice a los otros trabajadores que no tomen una tarea nueva."
+          "en": "And the order? The worker has remembered the number, and puts the answer in that place. So it doesn't matter who's finished first. If a question goes wrong, `failed` is set, and the others take nothing more from the pile. What's already under way still runs to the end.",
+          "es": "¿Y el orden? El ayudante se ha quedado con el número y pone la respuesta en ese sitio. Así que da igual quién acabe primero. Si una pregunta sale mal, se activa `failed`, y los demás ya no toman nada más del montón. Lo que ya está en marcha sigue hasta el final."
         }
       ],
       "chart": {
         "kind": "schedule",
         "caption": {
-          "en": "Five questions for one office. Change the number of workers. A worker that becomes free takes the next question of the list.",
-          "es": "Cinco preguntas para una oficina. Cambia el número de trabajadores. Un trabajador que queda libre toma la pregunta siguiente de la lista."
+          "en": "Five questions for one office. Change the number of workers and watch: whoever's free takes the next question from the list.",
+          "es": "Cinco preguntas para una oficina. Cambia el número de ayudantes y observa: quien queda libre toma la siguiente pregunta de la lista."
         },
         "input": {
           "en": "Workers",
@@ -271,30 +271,30 @@
         ],
         "check": {
           "question": {
-            "en": "With 2 workers, the answer to question 2 comes before the answer to question 1. Where does the program write it?",
-            "es": "Con 2 trabajadores, la respuesta a la pregunta 2 llega antes que la respuesta a la pregunta 1. ¿Dónde la escribe el programa?"
+            "en": "With 2 workers, the answer to question 2 arrives before the answer to question 1. Where does it go?",
+            "es": "Con 2 ayudantes, la respuesta a la pregunta 2 llega antes que la de la pregunta 1. ¿Dónde se pone?"
           },
           "options": [
             {
               "text": {
-                "en": "In the first position",
-                "es": "En la primera posición"
+                "en": "In the first place, because it came first",
+                "es": "En el primer sitio, porque ha llegado primero"
               },
               "correct": false,
               "feedback": {
-                "en": "Then the list has the order of arrival, and the rule asks for the order of the list.",
-                "es": "Entonces la lista tiene el orden de llegada, y la regla pide el orden de la lista."
+                "en": "Then the list would show who was quickest. But the office wants the order of the members.",
+                "es": "Entonces la lista mostraría quién ha sido más rápido. Pero la oficina quiere el orden de los miembros."
               }
             },
             {
               "text": {
-                "en": "In the second position",
-                "es": "En la segunda posición"
+                "en": "In the second place",
+                "es": "En el segundo sitio"
               },
               "correct": true,
               "feedback": {
-                "en": "The worker took the index before it asked, and it writes the answer at this index.",
-                "es": "El trabajador tomó el índice antes de preguntar, y escribe la respuesta en este índice."
+                "en": "Right. The worker took its number before asking, so it knows where the answer belongs.",
+                "es": "Eso es. El ayudante tomó su número antes de preguntar, así que sabe dónde va la respuesta."
               }
             }
           ]
@@ -303,21 +303,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Count, and then think",
+        "es": "Contar y después pensar"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the function gives a list of answers. It does not know the limit and the order.",
-          "es": "El compilador comprueba que la función dé una lista de respuestas. No conoce el límite ni el orden."
+          "en": "The compiler makes sure that a list of answers comes out. It's never heard of a limit or of an order.",
+          "es": "El compilador se asegura de que salga una lista de respuestas. De un límite o de un orden no ha oído hablar nunca."
         },
         {
-          "en": "The tests control the answers by hand: the test answers each question when it wants. So the test can make the second answer come first, with no clock. A counter stores the largest number of open questions.",
-          "es": "Las pruebas controlan las respuestas a mano: la prueba responde a cada pregunta cuando quiere. Así la prueba puede hacer que la segunda respuesta llegue primero, sin reloj. Un contador guarda el mayor número de preguntas abiertas."
+          "en": "The tests hold the answers in their own hands: the test itself decides when a question is answered. So it can let the second one come first, whenever it likes, without any clock. And a counter remembers how many questions were open at most.",
+          "es": "Las pruebas tienen las respuestas en su mano: la propia prueba decide cuándo se responde una pregunta. Así puede hacer que la segunda llegue primero, cuando quiera, sin ningún reloj. Y un contador recuerda cuántas preguntas hubo abiertas como mucho."
         },
         {
-          "en": "A proof of the limit: each worker has at most one open question, because it waits for the answer before it takes the next task. There are at most `limit` workers. So there are at most `limit` open questions.",
-          "es": "Una demostración del límite: cada trabajador tiene como máximo una pregunta abierta, porque espera la respuesta antes de tomar la tarea siguiente. Hay como máximo `limit` trabajadores. Por eso hay como máximo `limit` preguntas abiertas."
+          "en": "That was a sample. Now for all lists: a worker takes nothing new until it has its answer. So each has at most one question open. There are at most `limit` workers. So there are at most `limit` questions open, however long the list is and however slow the office.",
+          "es": "Eso era una muestra. Ahora, para todas las listas: un ayudante no toma nada nuevo hasta que tiene su respuesta. Así que cada uno tiene abierta como mucho una pregunta. Hay como mucho `limit` ayudantes. Así que hay como mucho `limit` preguntas abiertas, por larga que sea la lista y por lenta que sea la oficina."
         }
       ],
       "evidence": [
@@ -329,8 +329,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare one question, all the questions, and a limited number.",
-      "es": "Continúa en pension-lab. Compara una pregunta, todas las preguntas y un número limitado."
+      "en": "In `pension-lab`, open two tills.",
+      "es": "En `pension-lab`, abre dos cajas."
     },
     "steps": [
       {
@@ -338,7 +338,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -347,8 +347,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The first has 1 open question, and the second has all of them.",
-          "es": "La primera tiene 1 pregunta abierta, y la segunda las tiene todas."
+          "en": "The two extremes: one question open, or all of them.",
+          "es": "Los dos extremos: una pregunta abierta o todas."
         }
       },
       {
@@ -356,8 +356,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`new Array<B>(n)` makes a list with `n` empty places. Each worker fills its places. `RangeError` is an exception for a number outside its limits.",
-          "es": "`new Array<B>(n)` crea una lista con `n` lugares vacíos. Cada trabajador llena sus lugares. `RangeError` es una excepción para un número fuera de sus límites."
+          "en": "`next` is the pile. `new Array<B>(n)` makes a list with `n` empty places, and each worker fills in its own. A `RangeError` is an exception for a number that's out of bounds.",
+          "es": "`next` es el montón. `new Array<B>(n)` hace una lista con `n` sitios vacíos, y cada ayudante rellena los suyos. Un `RangeError` es una excepción para un número fuera de los límites."
         }
       },
       {
@@ -365,8 +365,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors.",
-          "es": "Las dos líneas marcadas son errores esperados."
+          "en": "Two errors on purpose: a question that isn't a promise, and answers that somebody wants right now.",
+          "es": "Dos errores a propósito: una pregunta que no es una promesa y respuestas que alguien quiere ya mismo."
         }
       },
       {
@@ -374,8 +374,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "`new Promise((answer) => …)` makes a promise, and the test calls `answer` later. This is how the test controls the order.",
-          "es": "`new Promise((answer) => …)` crea una promesa, y la prueba llama a `answer` más tarde. Así la prueba controla el orden."
+          "en": "In the third test, `new Promise((answer) => …)` hands the test the key: only when it calls `answer` is there an answer. First b, then a.",
+          "es": "En la tercera prueba, `new Promise((answer) => …)` entrega la llave a la prueba: solo hay respuesta cuando llama a `answer`. Primero b, después a."
         }
       },
       {
@@ -383,8 +383,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -403,34 +403,34 @@
     {
       "id": "M39.L2.P1",
       "question": {
-        "en": "Each question needs 1 second. How many seconds do 5 questions need with a limit of 1, of 2 and of 5? How many with a limit of 10?",
-        "es": "Cada pregunta necesita 1 segundo. ¿Cuántos segundos necesitan 5 preguntas con un límite de 1, de 2 y de 5? ¿Cuántos con un límite de 10?"
+        "en": "Each of 5 questions takes a second. How long does it take with a limit of 1, of 2, of 5? And of 10?",
+        "es": "Cada una de 5 preguntas tarda un segundo. ¿Cuánto se tarda con un límite de 1, de 2, de 5? ¿Y de 10?"
       },
       "answer": {
-        "en": "5 seconds, 3 seconds and 1 second. With 10 it is also 1 second: there are only 5 tasks, so only 5 workers start. The number is `Math.ceil(5 / limit)`, where `Math.ceil` rounds up.",
-        "es": "5 segundos, 3 segundos y 1 segundo. Con 10 también es 1 segundo: hay solo 5 tareas, así que empiezan solo 5 trabajadores. El número es `Math.ceil(5 / limit)`, donde `Math.ceil` redondea hacia arriba."
+        "en": "5 seconds, 3 seconds, 1 second. With 10, it's 1 second too: there are only 5 tasks, so nobody needs more than 5 workers. In general it's `Math.ceil(5 / limit)`. (`Math.ceil` rounds up.)",
+        "es": "5 segundos, 3 segundos, 1 segundo. Con 10 también es 1 segundo: solo hay 5 tareas, así que nadie necesita más de 5 ayudantes. En general es `Math.ceil(5 / limit)`. (`Math.ceil` redondea hacia arriba)."
       }
     },
     {
       "id": "M39.L2.P2",
       "question": {
-        "en": "A person starts with an empty list and writes `answers.push(await ask(items[index]!))` in the worker in place of `answers[index] = …`. Which test fails? Why does the first test pass?",
-        "es": "Una persona empieza con una lista vacía y escribe `answers.push(await ask(items[index]!))` en el trabajador en lugar de `answers[index] = …`. ¿Qué prueba falla? ¿Por qué pasa la primera prueba?"
+        "en": "Somebody begins with an empty list, and in the worker writes `answers.push(await ask(items[index]!))` instead of `answers[index] = …`. Which test notices? And why does the first one stay green?",
+        "es": "Alguien empieza con una lista vacía y en el ayudante escribe `answers.push(await ask(items[index]!))` en vez de `answers[index] = …`. ¿Qué prueba lo nota? ¿Y por qué la primera sigue en verde?"
       },
       "answer": {
-        "en": "The third test fails: it gets `['second', 'first']`. In the first test the answers come in the order of the questions, so the mistake is hidden.",
-        "es": "La tercera prueba falla: recibe `['second', 'first']`. En la primera prueba las respuestas llegan en el orden de las preguntas, así que el error queda oculto."
+        "en": "The third: it gets `['second', 'first']`. In the first test, each answer takes equally long, so they happen to arrive in the right order. That's how such mistakes live on for years, until one day an office is slow.",
+        "es": "La tercera: recibe `['second', 'first']`. En la primera prueba, todas las respuestas tardan lo mismo, así que llegan por casualidad en el orden correcto. Así sobreviven años estos fallos, hasta que un día una oficina va lenta."
       }
     },
     {
       "id": "M39.L2.P3",
       "question": {
-        "en": "New fictional rule: \"If one question fails, continue with the others, and show which ones failed.\" How do you do this with `mapLimit` and no change in it?",
-        "es": "Regla ficticia nueva: «Si una pregunta falla, continúa con las demás y muestra cuáles fallaron». ¿Cómo lo haces con `mapLimit` y sin cambiarla?"
+        "en": "A new fictional rule: \"If one question fails, continue with the others, and show which ones failed.\" Can you do that without touching `mapLimit`?",
+        "es": "Una nueva regla ficticia: «Si una pregunta falla, continúa con las demás y muestra cuáles han fallado». ¿Puedes hacerlo sin tocar `mapLimit`?"
       },
       "answer": {
-        "en": "Give `mapLimit` a question that never fails. It changes the exception into a value, as in lesson 38.1: `async (id) => { try { return { tag: 'ok' as const, value: await ask(id) }; } catch (cause) { return { tag: 'failed' as const, id, cause }; } }`. All the 5 questions run, and the list of answers says which ones failed. No existing test changes.",
-        "es": "Da a `mapLimit` una pregunta que nunca falla. Convierte la excepción en un valor, como en la lección 38.1: `async (id) => { try { return { tag: 'ok' as const, value: await ask(id) }; } catch (cause) { return { tag: 'failed' as const, id, cause }; } }`. Las 5 preguntas se ejecutan, y la lista de respuestas dice cuáles fallaron. Ninguna prueba existente cambia."
+        "en": "Yes. Give it a question that never fails, because it turns the exception into a value, as in lesson 38.1: `async (id) => { try { return { tag: 'ok' as const, value: await ask(id) }; } catch (cause) { return { tag: 'failed' as const, id, cause }; } }`. As far as `mapLimit` can see, all is well, and it asks all 5. In the list, you can read off what became of each. All the old tests stay as they are.",
+        "es": "Sí. Dale una pregunta que no falle nunca, porque convierte la excepción en un valor, como en la lección 38.1: `async (id) => { try { return { tag: 'ok' as const, value: await ask(id) }; } catch (cause) { return { tag: 'failed' as const, id, cause }; } }`. Por lo que ve `mapLimit`, todo va bien, y hace las 5. En la lista puedes leer qué ha sido de cada una. Todas las pruebas antiguas se quedan como están."
       }
     }
   ]
