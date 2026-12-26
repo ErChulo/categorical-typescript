@@ -2360,16 +2360,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Let `A` be a set of 5 plan codes and `0` the empty set. Give the number of total functions `0 → A` and `A → 0`. Explain each count. State the definition of an initial object. Relate the empty set to `never` and say what the compiler does not prove.",
-        "es": "Sea `A` un conjunto de 5 códigos de plan y `0` el conjunto vacío. Da la cantidad de funciones totales `0 → A` y `A → 0`. Explica cada conteo. Enuncia la definición de objeto inicial. Relaciona el conjunto vacío con `never` y di qué no demuestra el compilador."
+        "en": "`A` is a set with 5 plan codes, and `0` is the empty set. How many total functions are there from `0` to `A`, and how many from `A` to `0`? Explain both numbers, because one of them surprises most people. What does it mean for an object to be initial? Then connect the empty set with `never`, and say which part of all this the compiler doesn't prove.",
+        "es": "`A` es un conjunto con 5 códigos de plan, y `0` es el conjunto vacío. ¿Cuántas funciones totales hay de `0` a `A` y cuántas de `A` a `0`? Explica los dos números, porque uno de ellos sorprende a casi todo el mundo. ¿Qué significa que un objeto sea inicial? Después relaciona el conjunto vacío con `never` y di qué parte de todo esto no demuestra el compilador."
       },
       "solution": {
-        "en": "There is 1 function `0 → A`: it has no input, so there is no choice. There are 0 functions `A → 0`: a code needs an output, and `0` has none. An object is initial when there is exactly one map from it to each object. `never` is the type with no values. The compiler checks that `never` is assignable to each type. It does not prove that the map is unique.",
-        "es": "Hay 1 función `0 → A`: no tiene entrada, así que no hay elección. Hay 0 funciones `A → 0`: un código necesita una salida, y `0` no tiene ninguna. Un objeto es inicial cuando hay exactamente un morfismo desde él hacia cada objeto. `never` es el tipo sin valores. El compilador comprueba que `never` se puede asignar a cada tipo. No demuestra que el morfismo sea único."
+        "en": "There's 1 function `0 → A`. It has no inputs, so it has nothing to decide and can't break its promise. There are 0 functions `A → 0`, because each code would need a result, and there isn't one. An object is initial when exactly one arrow goes from it to every object. In TypeScript that role belongs to `never`. The compiler lets a `never` go into any type, but it doesn't prove that there's only one way to do it. That's your argument, not its.",
+        "es": "Hay 1 función `0 → A`. No tiene entradas, así que no tiene nada que decidir y no puede incumplir su promesa. Hay 0 funciones `A → 0`, porque cada código necesitaría un resultado, y no hay ninguno. Un objeto es inicial cuando de él sale exactamente una flecha hacia cada objeto. En TypeScript ese papel lo hace `never`. El compilador deja que un `never` vaya a cualquier tipo, pero no demuestra que haya una sola forma de hacerlo. Ese razonamiento es tuyo, no suyo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Explains the count of `0 → A`. Explains the count of `A → 0`. States the definition of an initial object. Names the uniqueness that the compiler does not prove.",
-        "es": "Una respuesta completa cumple cuatro criterios. Explica el conteo de `0 → A`. Explica el conteo de `A → 0`. Enuncia la definición de objeto inicial. Nombra la unicidad que el compilador no demuestra."
+        "en": "A complete answer does four things. You explain how many functions `0 → A` there are. You explain how many functions `A → 0` there are. You say what an initial object is. You say that the compiler doesn't prove \"exactly one\".",
+        "es": "Una respuesta completa hace cuatro cosas. Explicas cuántas funciones `0 → A` hay. Explicas cuántas funciones `A → 0` hay. Dices qué es un objeto inicial. Dices que el compilador no demuestra «exactamente una»."
       },
       "fixtures": [
         "M12-MAPS-OUT-OF-EMPTY",
@@ -2377,8 +2377,8 @@
       ],
       "hints": [
         {
-          "en": "A total function gives one output for each input.",
-          "es": "Una función total da una salida para cada entrada."
+          "en": "Check the promise: one result for each input that exists.",
+          "es": "Comprueba la promesa: un resultado para cada entrada que existe."
         }
       ]
     },
@@ -2404,16 +2404,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Let `A` be a set of 5 plan codes and `1` a set with one value. Give the number of functions `A → 1` and `1 → A`. Explain each count. State the definition of a terminal object. A fictional rule says: each payment gets the same acknowledgement. Write `acknowledge` in TypeScript and say what information it loses.",
-        "es": "Sea `A` un conjunto de 5 códigos de plan y `1` un conjunto con un valor. Da la cantidad de funciones `A → 1` y `1 → A`. Explica cada conteo. Enuncia la definición de objeto terminal. Una regla ficticia dice: cada pago recibe el mismo acuse. Escribe `acknowledge` en TypeScript y di qué información pierde."
+        "en": "`A` is a set with 5 plan codes, and `1` is a set with one value. How many functions are there from `A` to `1`, and how many from `1` to `A`? Explain both numbers. What does it mean for an object to be terminal? A fictional rule says: each payment gets the same acknowledgement. Write `acknowledge` in TypeScript. What can you no longer find out from its answer?",
+        "es": "`A` es un conjunto con 5 códigos de plan, y `1` es un conjunto con un valor. ¿Cuántas funciones hay de `A` a `1` y cuántas de `1` a `A`? Explica los dos números. ¿Qué significa que un objeto sea terminal? Una regla ficticia dice: cada pago recibe el mismo acuse de recibo. Escribe `acknowledge` en TypeScript. ¿Qué ya no puedes averiguar con su respuesta?"
       },
       "solution": {
-        "en": "There is 1 function `A → 1`: each code goes to the one value. There are 5 functions `1 → A`: each one chooses one code. An object is terminal when there is exactly one map from each object to it. `const acknowledge = (_payment: Payment): undefined => undefined;`. The result does not say which payment arrived.",
-        "es": "Hay 1 función `A → 1`: cada código va al único valor. Hay 5 funciones `1 → A`: cada una elige un código. Un objeto es terminal cuando hay exactamente un morfismo desde cada objeto hacia él. `const acknowledge = (_payment: Payment): undefined => undefined;`. El resultado no dice qué pago llegó."
+        "en": "There's 1 function `A → 1`, because every code has to go to the only value there is. There are 5 functions `1 → A`, one for each code that the single input could choose. An object is terminal when exactly one arrow comes to it from every object. The rule becomes `const acknowledge = (_payment: Payment): undefined => undefined;`. The answer is always the same, so afterwards you can't find out which payment it was.",
+        "es": "Hay 1 función `A → 1`, porque todos los códigos tienen que ir al único valor que hay. Hay 5 funciones `1 → A`, una para cada código que podría elegir la única entrada. Un objeto es terminal cuando a él llega exactamente una flecha desde cada objeto. La regla se convierte en `const acknowledge = (_payment: Payment): undefined => undefined;`. La respuesta es siempre la misma, así que después no puedes averiguar qué pago era."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Explains the count of `A → 1`. Explains the count of `1 → A`. States the definition of a terminal object. Says that the acknowledgement loses the payment.",
-        "es": "Una respuesta completa cumple cuatro criterios. Explica el conteo de `A → 1`. Explica el conteo de `1 → A`. Enuncia la definición de objeto terminal. Dice que el acuse pierde el pago."
+        "en": "A complete answer does four things. You explain how many functions `A → 1` there are. You explain how many functions `1 → A` there are. You say what a terminal object is. You say that the answer no longer tells you which payment it was.",
+        "es": "Una respuesta completa hace cuatro cosas. Explicas cuántas funciones `A → 1` hay. Explicas cuántas funciones `1 → A` hay. Dices qué es un objeto terminal. Dices que la respuesta ya no te dice qué pago era."
       },
       "fixtures": [
         "M12-MAPS-INTO-UNIT",
@@ -2421,8 +2421,8 @@
       ],
       "hints": [
         {
-          "en": "Count the choices for each input.",
-          "es": "Cuenta las opciones para cada entrada."
+          "en": "For each input, count the places where it can go, and multiply.",
+          "es": "Para cada entrada, cuenta los sitios adonde puede ir, y multiplica."
         }
       ]
     },
@@ -2448,16 +2448,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Explain why `const x: never = 'x';` does not compile and why a value of type `never` can go where a `string` is needed. Simplify `string | never`. Write `failPayment(reason: string): never`. Say which event you see at runtime, and why the result type is not `void`.",
-        "es": "Explica por qué `const x: never = 'x';` no compila y por qué un valor de tipo `never` puede ir donde se necesita un `string`. Simplifica `string | never`. Escribe `failPayment(reason: string): never`. Di qué suceso ves en ejecución y por qué el tipo del resultado no es `void`."
+        "en": "Why doesn't `const x: never = 'x';` compile, while a value of type `never` could go wherever a `string` is needed? What's left of `string | never` when you simplify it? Write `failPayment(reason: string): never`. What do you see when you run it? And why would `void` be the wrong word for its result?",
+        "es": "¿Por qué no compila `const x: never = 'x';`, y en cambio un valor de tipo `never` podría ir donde hiciera falta un `string`? ¿Qué queda de `string | never` cuando lo simplificas? Escribe `failPayment(reason: string): never`. ¿Qué ves cuando la ejecutas? ¿Y por qué `void` sería la palabra equivocada para su resultado?"
       },
       "solution": {
-        "en": "No value has type `never`, so the string gives TS2322. `never` is assignable to each type, because it adds no value that could be wrong. `string | never` is `string`. `function failPayment(reason: string): never { throw new Error(reason); }`. At runtime you see a thrown error. The function does not return, and a `void` function does return.",
-        "es": "Ningún valor tiene tipo `never`, así que la cadena da TS2322. `never` se puede asignar a cada tipo, porque no agrega ningún valor que pueda ser incorrecto. `string | never` es `string`. `function failPayment(reason: string): never { throw new Error(reason); }`. En ejecución ves un error lanzado. La función no regresa, y una función `void` sí regresa."
+        "en": "Nothing has the type `never`, so putting a text there gives TS2322. In the other direction there's no danger: a `never` can go anywhere, because there's no value that could turn out to be wrong. In `string | never` the second half adds nothing, so it's `string`. The function is `function failPayment(reason: string): never { throw new Error(reason); }`, and when you run it you see an error with your reason. A `void` function comes back, and this one doesn't, so `void` would be the wrong word.",
+        "es": "Nada tiene el tipo `never`, así que poner ahí un texto da TS2322. En la otra dirección no hay peligro: un `never` puede ir a cualquier sitio, porque no hay ningún valor que pueda resultar equivocado. En `string | never` la segunda mitad no añade nada, así que es `string`. La función es `function failPayment(reason: string): never { throw new Error(reason); }`, y cuando la ejecutas ves un error con tu motivo. Una función `void` vuelve, y esta no, así que `void` sería la palabra equivocada."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that `never` has no values. Says that `never` is assignable to each type. Writes a function that throws and returns `never`. Separates `never` from `void`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que `never` no tiene valores. Dice que `never` se puede asignar a cada tipo. Escribe una función que lanza un error y devuelve `never`. Separa `never` de `void`."
+        "en": "A complete answer does four things. You say that `never` has no values at all. You explain why a `never` can go anywhere. You write a function that stops with an error. You say that a `void` function does come back.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que `never` no tiene ningún valor. Explicas por qué un `never` puede ir a cualquier sitio. Escribes una función que se detiene con un error. Dices que una función `void` sí vuelve."
       },
       "fixtures": [
         "M12-NEVER-ASSIGN-CODE",
@@ -2465,8 +2465,8 @@
       ],
       "hints": [
         {
-          "en": "Count the values of never.",
-          "es": "Cuenta los valores de never."
+          "en": "How many values does never have? Everything else follows from that.",
+          "es": "¿Cuántos valores tiene never? Todo lo demás se deduce de ahí."
         }
       ]
     },
@@ -2493,16 +2493,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Compare `const bad: () => void = (): void => 42;` with `[1, 2].forEach((value) => value + 1);`. Say which line compiles and why. Say what a function `noReturn(): void {}` gives at runtime. Say why `void` is not the unit type in this course, and which type you choose when a caller must store the result.",
-        "es": "Compara `const bad: () => void = (): void => 42;` con `[1, 2].forEach((value) => value + 1);`. Di qué línea compila y por qué. Di qué da en ejecución una función `noReturn(): void {}`. Di por qué `void` no es el tipo unidad en este curso y qué tipo eliges cuando quien llama debe guardar el resultado."
+        "en": "Compare `const bad: () => void = (): void => 42;` with `[1, 2].forEach((value) => value + 1);`. One of them compiles and the other doesn't. Which, and why? What do you get if you print the result of a function `noReturn(): void {}`? And if somebody needs to store the result, why isn't `void` a good type for it, and which one would you use?",
+        "es": "Compara `const bad: () => void = (): void => 42;` con `[1, 2].forEach((value) => value + 1);`. Una compila y la otra no. ¿Cuál, y por qué? ¿Qué obtienes si muestras el resultado de una función `noReturn(): void {}`? Y si alguien necesita guardar el resultado, ¿por qué `void` no es un buen tipo y cuál usarías?"
       },
       "solution": {
-        "en": "The first line fails with TS2322: a function with the annotation `(): void` must not return a value. The second line compiles: the callback has a contextual `void` type, so its number is ignored. `noReturn()` gives `undefined` at runtime. `void` tells the caller not to use a result; it does not name one value. When the caller stores the result, use `undefined`, the one-value type.",
-        "es": "La primera línea falla con TS2322: una función con la anotación `(): void` no debe devolver un valor. La segunda línea compila: la función tiene un tipo `void` contextual, así que su número se ignora. `noReturn()` da `undefined` en ejecución. `void` dice a quien llama que no use el resultado; no nombra un valor. Cuando quien llama guarda el resultado, usa `undefined`, el tipo de un valor."
+        "en": "The first line gives TS2322: the function itself says `(): void`, and then it returns 42. The second compiles, because it's `forEach` that says `void`, and by that it means that it'll ignore the result. When you run `noReturn()` you get `undefined`. But `void` doesn't promise you that value. It only asks you not to use it. If somebody has to store the result, `undefined` is the honest type, because it names its one value.",
+        "es": "La primera línea da TS2322: la propia función dice `(): void`, y después devuelve 42. La segunda compila, porque quien dice `void` es `forEach`, y con eso quiere decir que no hará caso del resultado. Cuando ejecutas `noReturn()` obtienes `undefined`. Pero `void` no te promete ese valor. Solo te pide que no lo uses. Si alguien tiene que guardar el resultado, `undefined` es el tipo honesto, porque nombra su único valor."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Explains the error in the first line. Explains why the callback compiles. Says that the runtime result is `undefined`. Chooses `undefined` for a stored result.",
-        "es": "Una respuesta completa cumple cuatro criterios. Explica el error de la primera línea. Explica por qué compila la función del forEach. Dice que el resultado en ejecución es `undefined`. Elige `undefined` para un resultado guardado."
+        "en": "A complete answer does four things. You explain why the first line fails. You explain why `forEach` doesn't mind the number. You say what `noReturn` really gives when it runs. You choose `undefined` for a result that's stored.",
+        "es": "Una respuesta completa hace cuatro cosas. Explicas por qué falla la primera línea. Explicas por qué a `forEach` no le importa el número. Dices qué da en realidad `noReturn` cuando se ejecuta. Eliges `undefined` para un resultado que se guarda."
       },
       "fixtures": [
         "M12-VOID-RETURN-CODE",
@@ -2510,8 +2510,8 @@
       ],
       "hints": [
         {
-          "en": "Is the void type written on the function itself, or does it come from the context?",
-          "es": "¿El tipo void está escrito en la función misma o viene del contexto?"
+          "en": "Is `void` written on your function, or does it belong to somebody who calls it?",
+          "es": "¿`void` está escrito en tu función o pertenece a quien la llama?"
         }
       ]
     },
@@ -2539,16 +2539,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional rule says: a payment with no amount is a data error, and a payment with amount `null` waits for approval. A file contains `{\"kind\":\"monthly\"}` and a second file contains `{\"kind\":\"monthly\",\"amount\":null}`. Say what the program reads for `amount` in each case. Write a type that keeps the two states apart. Explain the results of `null === undefined` and `typeof null`.",
-        "es": "Una regla ficticia dice: un pago sin monto es un error de datos, y un pago con monto `null` espera aprobación. Un archivo contiene `{\"kind\":\"monthly\"}` y un segundo archivo contiene `{\"kind\":\"monthly\",\"amount\":null}`. Di qué lee el programa para `amount` en cada caso. Escribe un tipo que mantenga separados los dos estados. Explica los resultados de `null === undefined` y `typeof null`."
+        "en": "A fictional rule says: a payment with no amount is a data error, and a payment with amount `null` waits for approval. One file contains `{\"kind\":\"monthly\"}`, and another contains `{\"kind\":\"monthly\",\"amount\":null}`. What does the program find in `amount` each time? Try to predict `null === undefined` and `typeof null`, and explain the results. Then write a type that nobody can misunderstand.",
+        "es": "Una regla ficticia dice: un pago sin importe es un error de datos, y un pago con importe `null` espera aprobación. Un archivo contiene `{\"kind\":\"monthly\"}` y otro contiene `{\"kind\":\"monthly\",\"amount\":null}`. ¿Qué encuentra el programa en `amount` cada vez? Intenta predecir `null === undefined` y `typeof null`, y explica los resultados. Después escribe un tipo que nadie pueda malinterpretar."
       },
       "solution": {
-        "en": "The first file gives `undefined`, because the property is absent. The second gives `null`. The two values are different: `null === undefined` is false. `typeof null` is `object`, so `typeof` does not find null. A type with tags is clear: `type Amount = { kind: 'error' } | { kind: 'waiting' } | { kind: 'known'; value: number };`. The tag says why there is no number.",
-        "es": "El primer archivo da `undefined`, porque la propiedad no existe. El segundo da `null`. Los dos valores son distintos: `null === undefined` es falso. `typeof null` es `object`, así que `typeof` no detecta null. Un tipo con etiquetas es claro: `type Amount = { kind: 'error' } | { kind: 'waiting' } | { kind: 'known'; value: number };`. La etiqueta dice por qué no hay un número."
+        "en": "From the first file you get `undefined`, because the field isn't there. From the second you get `null`, because somebody wrote it. They're two different values, so `null === undefined` is false. `typeof null` is `object`, which means that `typeof` won't find a null for you. To make it clear to everybody, use tags: `type Amount = { kind: 'error' } | { kind: 'waiting' } | { kind: 'known'; value: number };`. Now the type itself says why there's no number.",
+        "es": "Del primer archivo obtienes `undefined`, porque el campo no está. Del segundo obtienes `null`, porque alguien lo escribió. Son dos valores distintos, así que `null === undefined` es falso. `typeof null` es `object`, y eso significa que `typeof` no te encontrará un null. Para que quede claro para todos, usa etiquetas: `type Amount = { kind: 'error' } | { kind: 'waiting' } | { kind: 'known'; value: number };`. Ahora el propio tipo dice por qué no hay un número."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the two values that the program reads. Explains `null === undefined`. Says that `typeof` does not identify null. Writes a type with one tag for each state.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los dos valores que lee el programa. Explica `null === undefined`. Dice que `typeof` no identifica null. Escribe un tipo con una etiqueta para cada estado."
+        "en": "A complete answer does four things. You say what the program reads from each file. You explain why `null` and `undefined` aren't equal. You know that `typeof` doesn't help you to find null. You write a type with a tag for each situation.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué lee el programa de cada archivo. Explicas por qué `null` y `undefined` no son iguales. Sabes que `typeof` no te ayuda a encontrar null. Escribes un tipo con una etiqueta para cada situación."
       },
       "fixtures": [
         "M12-TYPEOF-NULL",
@@ -2556,8 +2556,8 @@
       ],
       "hints": [
         {
-          "en": "Read each property as the program does.",
-          "es": "Lee cada propiedad como lo hace el programa."
+          "en": "Read each file the way the program does: is the field there? And what's in it?",
+          "es": "Lee cada archivo como lo hace el programa: ¿está el campo? ¿Y qué contiene?"
         }
       ]
     },

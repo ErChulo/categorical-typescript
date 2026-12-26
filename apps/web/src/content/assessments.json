@@ -5625,12 +5625,12 @@
         {
           "id": "maps-with-empty",
           "title": {
-            "en": "Maps from and to the empty set",
-            "es": "Funciones desde y hacia el conjunto vacío"
+            "en": "Out of nothing, into nothing",
+            "es": "De la nada y hacia la nada"
           },
           "prompt": {
-            "en": "Let `A` be a set of 5 plan codes and `0` the empty set. Give the number of total functions `0 → A` and `A → 0`. Explain each count. State the definition of an initial object. Relate the empty set to `never` and say what the compiler does not prove.",
-            "es": "Sea `A` un conjunto de 5 códigos de plan y `0` el conjunto vacío. Da la cantidad de funciones totales `0 → A` y `A → 0`. Explica cada conteo. Enuncia la definición de objeto inicial. Relaciona el conjunto vacío con `never` y di qué no demuestra el compilador."
+            "en": "`A` is a set with 5 plan codes, and `0` is the empty set. How many total functions are there from `0` to `A`, and how many from `A` to `0`? Explain both numbers, because one of them surprises most people. What does it mean for an object to be initial? Then connect the empty set with `never`, and say which part of all this the compiler doesn't prove.",
+            "es": "`A` es un conjunto con 5 códigos de plan, y `0` es el conjunto vacío. ¿Cuántas funciones totales hay de `0` a `A` y cuántas de `A` a `0`? Explica los dos números, porque uno de ellos sorprende a casi todo el mundo. ¿Qué significa que un objeto sea inicial? Después relaciona el conjunto vacío con `never` y di qué parte de todo esto no demuestra el compilador."
           },
           "bankItemIds": [
             "B-MA02-0018"
@@ -5640,32 +5640,32 @@
               "id": "out-count",
               "points": 5,
               "text": {
-                "en": "Explains the count of `0 → A`.",
-                "es": "Explica el conteo de `0 → A`."
+                "en": "You explain how many functions `0 → A` there are.",
+                "es": "Explicas cuántas funciones `0 → A` hay."
               }
             },
             {
               "id": "in-count",
               "points": 5,
               "text": {
-                "en": "Explains the count of `A → 0`.",
-                "es": "Explica el conteo de `A → 0`."
+                "en": "You explain how many functions `A → 0` there are.",
+                "es": "Explicas cuántas funciones `A → 0` hay."
               }
             },
             {
               "id": "definition",
               "points": 5,
               "text": {
-                "en": "States the definition of an initial object.",
-                "es": "Enuncia la definición de objeto inicial."
+                "en": "You say what an initial object is.",
+                "es": "Dices qué es un objeto inicial."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Names the uniqueness that the compiler does not prove.",
-                "es": "Nombra la unicidad que el compilador no demuestra."
+                "en": "You say that the compiler doesn't prove \"exactly one\".",
+                "es": "Dices que el compilador no demuestra «exactamente una»."
               }
             }
           ],
@@ -5681,13 +5681,21 @@
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "A function has to answer for each input that exists. Is there any input for which this one breaks its promise?",
+                "es": "Una función tiene que responder por cada entrada que existe. ¿Hay alguna entrada con la que esta incumpla su promesa?"
+              },
+              "why": {
+                "en": "With no inputs there's nothing to decide, so there's exactly one function: the empty one. It isn't \"none\", because it does keep its promise.",
+                "es": "Sin entradas no hay nada que decidir, así que hay exactamente una función: la vacía. No es «ninguna», porque sí cumple su promesa."
+              }
             },
             {
               "id": "maps-into-empty",
               "prompt": {
-                "en": "How many total functions `A → 0` are there?",
-                "es": "¿Cuántas funciones totales `A → 0` hay?"
+                "en": "And how many total functions `A → 0` are there?",
+                "es": "¿Y cuántas funciones totales `A → 0` hay?"
               },
               "answers": [
                 "0",
@@ -5695,19 +5703,27 @@
                 "cero",
                 "none",
                 "ninguna"
-              ]
+              ],
+              "hint": {
+                "en": "Take the first plan code. Where could the function send it?",
+                "es": "Toma el primer código de plan. ¿Adónde podría enviarlo la función?"
+              },
+              "why": {
+                "en": "Each of the 5 codes needs a result, and there isn't a single one to give. So no such function exists.",
+                "es": "Cada uno de los 5 códigos necesita un resultado, y no hay ni uno que dar. Así que no existe ninguna función así."
+              }
             }
           ]
         },
         {
           "id": "maps-with-unit",
           "title": {
-            "en": "Maps to and from one value",
-            "es": "Funciones hacia y desde un valor"
+            "en": "The \"ding\" of the office",
+            "es": "El «ding» de la oficina"
           },
           "prompt": {
-            "en": "Let `A` be a set of 5 plan codes and `1` a set with one value. Give the number of functions `A → 1` and `1 → A`. Explain each count. State the definition of a terminal object. A fictional rule says: each payment gets the same acknowledgement. Write `acknowledge` in TypeScript and say what information it loses.",
-            "es": "Sea `A` un conjunto de 5 códigos de plan y `1` un conjunto con un valor. Da la cantidad de funciones `A → 1` y `1 → A`. Explica cada conteo. Enuncia la definición de objeto terminal. Una regla ficticia dice: cada pago recibe el mismo acuse. Escribe `acknowledge` en TypeScript y di qué información pierde."
+            "en": "`A` is a set with 5 plan codes, and `1` is a set with one value. How many functions are there from `A` to `1`, and how many from `1` to `A`? Explain both numbers. What does it mean for an object to be terminal? A fictional rule says: each payment gets the same acknowledgement. Write `acknowledge` in TypeScript. What can you no longer find out from its answer?",
+            "es": "`A` es un conjunto con 5 códigos de plan, y `1` es un conjunto con un valor. ¿Cuántas funciones hay de `A` a `1` y cuántas de `1` a `A`? Explica los dos números. ¿Qué significa que un objeto sea terminal? Una regla ficticia dice: cada pago recibe el mismo acuse de recibo. Escribe `acknowledge` en TypeScript. ¿Qué ya no puedes averiguar con su respuesta?"
           },
           "bankItemIds": [
             "B-MA02-0019"
@@ -5717,32 +5733,32 @@
               "id": "in-count",
               "points": 5,
               "text": {
-                "en": "Explains the count of `A → 1`.",
-                "es": "Explica el conteo de `A → 1`."
+                "en": "You explain how many functions `A → 1` there are.",
+                "es": "Explicas cuántas funciones `A → 1` hay."
               }
             },
             {
               "id": "out-count",
               "points": 5,
               "text": {
-                "en": "Explains the count of `1 → A`.",
-                "es": "Explica el conteo de `1 → A`."
+                "en": "You explain how many functions `1 → A` there are.",
+                "es": "Explicas cuántas funciones `1 → A` hay."
               }
             },
             {
               "id": "definition",
               "points": 5,
               "text": {
-                "en": "States the definition of a terminal object.",
-                "es": "Enuncia la definición de objeto terminal."
+                "en": "You say what a terminal object is.",
+                "es": "Dices qué es un objeto terminal."
               }
             },
             {
               "id": "loss",
               "points": 5,
               "text": {
-                "en": "Says that the acknowledgement loses the payment.",
-                "es": "Dice que el acuse pierde el pago."
+                "en": "You say that the answer no longer tells you which payment it was.",
+                "es": "Dices que la respuesta ya no te dice qué pago era."
               }
             }
           ],
@@ -5758,31 +5774,47 @@
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Go through the 5 codes. How many places can each one go to?",
+                "es": "Recorre los 5 códigos. ¿A cuántos sitios puede ir cada uno?"
+              },
+              "why": {
+                "en": "All five have to go to the only value there is: 1 × 1 × 1 × 1 × 1 = 1.",
+                "es": "Los cinco tienen que ir al único valor que hay: 1 × 1 × 1 × 1 × 1 = 1."
+              }
             },
             {
               "id": "maps-out-of-unit",
               "prompt": {
-                "en": "How many functions `1 → A` are there?",
-                "es": "¿Cuántas funciones `1 → A` hay?"
+                "en": "And how many functions `1 → A` are there?",
+                "es": "¿Y cuántas funciones `1 → A` hay?"
               },
               "answers": [
                 "5",
                 "five",
                 "cinco"
-              ]
+              ],
+              "hint": {
+                "en": "Now there's one input, and it has to choose one code.",
+                "es": "Ahora hay una sola entrada, y tiene que elegir un código."
+              },
+              "why": {
+                "en": "The single input can go to any of the 5 codes. So a function from `1` is just a way of pointing at one of them.",
+                "es": "La única entrada puede ir a cualquiera de los 5 códigos. Así que una función desde `1` no es más que una forma de señalar uno de ellos."
+              }
             }
           ]
         },
         {
           "id": "never-in-a-union",
           "title": {
-            "en": "What never adds",
-            "es": "Qué agrega never"
+            "en": "The function that doesn't come back",
+            "es": "La función que no vuelve"
           },
           "prompt": {
-            "en": "Explain why `const x: never = 'x';` does not compile and why a value of type `never` can go where a `string` is needed. Simplify `string | never`. Write `failPayment(reason: string): never`. Say which event you see at runtime, and why the result type is not `void`.",
-            "es": "Explica por qué `const x: never = 'x';` no compila y por qué un valor de tipo `never` puede ir donde se necesita un `string`. Simplifica `string | never`. Escribe `failPayment(reason: string): never`. Di qué suceso ves en ejecución y por qué el tipo del resultado no es `void`."
+            "en": "Why doesn't `const x: never = 'x';` compile, while a value of type `never` could go wherever a `string` is needed? What's left of `string | never` when you simplify it? Write `failPayment(reason: string): never`. What do you see when you run it? And why would `void` be the wrong word for its result?",
+            "es": "¿Por qué no compila `const x: never = 'x';`, y en cambio un valor de tipo `never` podría ir donde hiciera falta un `string`? ¿Qué queda de `string | never` cuando lo simplificas? Escribe `failPayment(reason: string): never`. ¿Qué ves cuando la ejecutas? ¿Y por qué `void` sería la palabra equivocada para su resultado?"
           },
           "bankItemIds": [
             "B-TS08-0003"
@@ -5792,32 +5824,32 @@
               "id": "no-value",
               "points": 5,
               "text": {
-                "en": "Says that `never` has no values.",
-                "es": "Dice que `never` no tiene valores."
+                "en": "You say that `never` has no values at all.",
+                "es": "Dices que `never` no tiene ningún valor."
               }
             },
             {
               "id": "bottom",
               "points": 5,
               "text": {
-                "en": "Says that `never` is assignable to each type.",
-                "es": "Dice que `never` se puede asignar a cada tipo."
+                "en": "You explain why a `never` can go anywhere.",
+                "es": "Explicas por qué un `never` puede ir a cualquier sitio."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Writes a function that throws and returns `never`.",
-                "es": "Escribe una función que lanza un error y devuelve `never`."
+                "en": "You write a function that stops with an error.",
+                "es": "Escribes una función que se detiene con un error."
               }
             },
             {
               "id": "void",
               "points": 5,
               "text": {
-                "en": "Separates `never` from `void`.",
-                "es": "Separa `never` de `void`."
+                "en": "You say that a `void` function does come back.",
+                "es": "Dices que una función `void` sí vuelve."
               }
             }
           ],
@@ -5825,34 +5857,80 @@
             {
               "id": "never-assign-code",
               "prompt": {
-                "en": "Give the error code for `const x: never = 'x';`.",
-                "es": "Da el código de error de `const x: never = 'x';`."
+                "en": "What does the compiler say about `const x: never = 'x';`?",
+                "es": "¿Qué dice el compilador de `const x: never = 'x';`?"
               },
               "answers": [
                 "TS2322"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "A text doesn't fit into `never`. (`TS2322`)",
+                    "es": "Un texto no cabe en `never`. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "TS2820",
+                  "text": {
+                    "en": "The word `'x'` is misspelled. (`TS2820`)",
+                    "es": "La palabra `'x'` tiene una errata. (`TS2820`)"
+                  }
+                },
+                {
+                  "value": "TS18048",
+                  "text": {
+                    "en": "`x` might be `undefined`. (`TS18048`)",
+                    "es": "`x` podría ser `undefined`. (`TS18048`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. `never` accepts every value.",
+                    "es": "Nada. `never` acepta cualquier valor."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Think of `never` as a bag. What can be in it?",
+                "es": "Piensa en `never` como una bolsa. ¿Qué puede haber dentro?"
+              },
+              "why": {
+                "en": "`never` has no values, so nothing can be assigned to it, not even a text of one letter.",
+                "es": "`never` no tiene valores, así que no se le puede asignar nada, ni siquiera un texto de una letra."
+              }
             },
             {
               "id": "union-with-never",
               "prompt": {
-                "en": "Simplify `string | never` to one type.",
-                "es": "Simplifica `string | never` a un tipo."
+                "en": "Which single type is `string | never` equal to?",
+                "es": "¿A qué tipo único es igual `string | never`?"
               },
               "answers": [
                 "string"
-              ]
+              ],
+              "hint": {
+                "en": "Pour both bags into one. What does the second bag add?",
+                "es": "Echa las dos bolsas en una. ¿Qué añade la segunda?"
+              },
+              "why": {
+                "en": "`never` adds no value to the union, so all the texts are left, and only those.",
+                "es": "`never` no añade ningún valor a la unión, así que quedan todos los textos, y solo ellos."
+              }
             }
           ]
         },
         {
           "id": "void-and-undefined",
           "title": {
-            "en": "A result that nobody uses",
-            "es": "Un resultado que nadie usa"
+            "en": "Who promised what?",
+            "es": "¿Quién prometió qué?"
           },
           "prompt": {
-            "en": "Compare `const bad: () => void = (): void => 42;` with `[1, 2].forEach((value) => value + 1);`. Say which line compiles and why. Say what a function `noReturn(): void {}` gives at runtime. Say why `void` is not the unit type in this course, and which type you choose when a caller must store the result.",
-            "es": "Compara `const bad: () => void = (): void => 42;` con `[1, 2].forEach((value) => value + 1);`. Di qué línea compila y por qué. Di qué da en ejecución una función `noReturn(): void {}`. Di por qué `void` no es el tipo unidad en este curso y qué tipo eliges cuando quien llama debe guardar el resultado."
+            "en": "Compare `const bad: () => void = (): void => 42;` with `[1, 2].forEach((value) => value + 1);`. One of them compiles and the other doesn't. Which, and why? What do you get if you print the result of a function `noReturn(): void {}`? And if somebody needs to store the result, why isn't `void` a good type for it, and which one would you use?",
+            "es": "Compara `const bad: () => void = (): void => 42;` con `[1, 2].forEach((value) => value + 1);`. Una compila y la otra no. ¿Cuál, y por qué? ¿Qué obtienes si muestras el resultado de una función `noReturn(): void {}`? Y si alguien necesita guardar el resultado, ¿por qué `void` no es un buen tipo y cuál usarías?"
           },
           "bankItemIds": [
             "B-TS08-0004"
@@ -5862,32 +5940,32 @@
               "id": "literal",
               "points": 5,
               "text": {
-                "en": "Explains the error in the first line.",
-                "es": "Explica el error de la primera línea."
+                "en": "You explain why the first line fails.",
+                "es": "Explicas por qué falla la primera línea."
               }
             },
             {
               "id": "contextual",
               "points": 5,
               "text": {
-                "en": "Explains why the callback compiles.",
-                "es": "Explica por qué compila la función del forEach."
+                "en": "You explain why `forEach` doesn't mind the number.",
+                "es": "Explicas por qué a `forEach` no le importa el número."
               }
             },
             {
               "id": "runtime",
               "points": 5,
               "text": {
-                "en": "Says that the runtime result is `undefined`.",
-                "es": "Dice que el resultado en ejecución es `undefined`."
+                "en": "You say what `noReturn` really gives when it runs.",
+                "es": "Dices qué da en realidad `noReturn` cuando se ejecuta."
               }
             },
             {
               "id": "unit",
               "points": 5,
               "text": {
-                "en": "Chooses `undefined` for a stored result.",
-                "es": "Elige `undefined` para un resultado guardado."
+                "en": "You choose `undefined` for a result that's stored.",
+                "es": "Eliges `undefined` para un resultado que se guarda."
               }
             }
           ],
@@ -5895,34 +5973,80 @@
             {
               "id": "void-return-code",
               "prompt": {
-                "en": "Give the error code for the first line.",
-                "es": "Da el código de error de la primera línea."
+                "en": "What does the compiler say about the first line?",
+                "es": "¿Qué dice el compilador de la primera línea?"
               },
               "answers": [
                 "TS2322"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "You promised `void`, and `42` is a value. (`TS2322`)",
+                    "es": "Has prometido `void`, y `42` es un valor. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "TS2345",
+                  "text": {
+                    "en": "`42` was passed as an argument of the wrong type. (`TS2345`)",
+                    "es": "`42` se ha pasado como argumento con el tipo equivocado. (`TS2345`)"
+                  }
+                },
+                {
+                  "value": "TS2304",
+                  "text": {
+                    "en": "It doesn't know the name `bad`. (`TS2304`)",
+                    "es": "No conoce el nombre `bad`. (`TS2304`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. A result of type `void` is always ignored.",
+                    "es": "Nada. Un resultado de tipo `void` siempre se ignora."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Here `: void` is written on the function itself. Who made the promise?",
+                "es": "Aquí `: void` está escrito en la propia función. ¿Quién ha hecho la promesa?"
+              },
+              "why": {
+                "en": "By writing `: void` on your own function, you say that it returns nothing. Then it returns 42. `forEach` is different: there, nobody wrote that promise on your function.",
+                "es": "Al escribir `: void` en tu propia función, dices que no devuelve nada. Después devuelve 42. `forEach` es distinto: ahí nadie ha escrito esa promesa en tu función."
+              }
             },
             {
               "id": "no-return-value",
               "prompt": {
-                "en": "What does `console.log(noReturn())` print?",
-                "es": "¿Qué imprime `console.log(noReturn())`?"
+                "en": "What does `console.log(noReturn())` show?",
+                "es": "¿Qué muestra `console.log(noReturn())`?"
               },
               "answers": [
                 "undefined"
-              ]
+              ],
+              "hint": {
+                "en": "The type `void` isn't there any more when the program runs. What does JavaScript give when a function has no `return`?",
+                "es": "El tipo `void` ya no está cuando el programa se ejecuta. ¿Qué da JavaScript cuando una función no tiene `return`?"
+              },
+              "why": {
+                "en": "A function without a `return` always gives `undefined`. `void` only tells you not to use it.",
+                "es": "Una función sin `return` siempre da `undefined`. `void` solo te dice que no lo uses."
+              }
             }
           ]
         },
         {
           "id": "missing-or-null",
           "title": {
-            "en": "Absent is not null",
-            "es": "Ausente no es null"
+            "en": "Missing, or empty on purpose?",
+            "es": "¿Falta o está vacío a propósito?"
           },
           "prompt": {
-            "en": "A fictional rule says: a payment with no amount is a data error, and a payment with amount `null` waits for approval. A file contains `{\"kind\":\"monthly\"}` and a second file contains `{\"kind\":\"monthly\",\"amount\":null}`. Say what the program reads for `amount` in each case. Write a type that keeps the two states apart. Explain the results of `null === undefined` and `typeof null`.",
-            "es": "Una regla ficticia dice: un pago sin monto es un error de datos, y un pago con monto `null` espera aprobación. Un archivo contiene `{\"kind\":\"monthly\"}` y un segundo archivo contiene `{\"kind\":\"monthly\",\"amount\":null}`. Di qué lee el programa para `amount` en cada caso. Escribe un tipo que mantenga separados los dos estados. Explica los resultados de `null === undefined` y `typeof null`."
+            "en": "A fictional rule says: a payment with no amount is a data error, and a payment with amount `null` waits for approval. One file contains `{\"kind\":\"monthly\"}`, and another contains `{\"kind\":\"monthly\",\"amount\":null}`. What does the program find in `amount` each time? Try to predict `null === undefined` and `typeof null`, and explain the results. Then write a type that nobody can misunderstand.",
+            "es": "Una regla ficticia dice: un pago sin importe es un error de datos, y un pago con importe `null` espera aprobación. Un archivo contiene `{\"kind\":\"monthly\"}` y otro contiene `{\"kind\":\"monthly\",\"amount\":null}`. ¿Qué encuentra el programa en `amount` cada vez? Intenta predecir `null === undefined` y `typeof null`, y explica los resultados. Después escribe un tipo que nadie pueda malinterpretar."
           },
           "bankItemIds": [
             "B-TS08-0005"
@@ -5932,32 +6056,32 @@
               "id": "two-reads",
               "points": 5,
               "text": {
-                "en": "Gives the two values that the program reads.",
-                "es": "Da los dos valores que lee el programa."
+                "en": "You say what the program reads from each file.",
+                "es": "Dices qué lee el programa de cada archivo."
               }
             },
             {
               "id": "comparison",
               "points": 5,
               "text": {
-                "en": "Explains `null === undefined`.",
-                "es": "Explica `null === undefined`."
+                "en": "You explain why `null` and `undefined` aren't equal.",
+                "es": "Explicas por qué `null` y `undefined` no son iguales."
               }
             },
             {
               "id": "typeof",
               "points": 5,
               "text": {
-                "en": "Says that `typeof` does not identify null.",
-                "es": "Dice que `typeof` no identifica null."
+                "en": "You know that `typeof` doesn't help you to find null.",
+                "es": "Sabes que `typeof` no te ayuda a encontrar null."
               }
             },
             {
               "id": "tags",
               "points": 5,
               "text": {
-                "en": "Writes a type with one tag for each state.",
-                "es": "Escribe un tipo con una etiqueta para cada estado."
+                "en": "You write a type with a tag for each situation.",
+                "es": "Escribes un tipo con una etiqueta para cada situación."
               }
             }
           ],
@@ -5965,25 +6089,41 @@
             {
               "id": "typeof-null",
               "prompt": {
-                "en": "Give the result of `typeof null`.",
-                "es": "Da el resultado de `typeof null`."
+                "en": "What does `typeof null` give?",
+                "es": "¿Qué da `typeof null`?"
               },
               "answers": [
                 "object",
                 "'object'",
                 "\"object\""
-              ]
+              ],
+              "hint": {
+                "en": "It isn't what you'd expect. Think back to lesson 6.2: what did `readAge` have to check besides `typeof value === 'object'`?",
+                "es": "No es lo que esperarías. Recuerda la lección 6.2: ¿qué tenía que comprobar `readAge` además de `typeof value === 'object'`?"
+              },
+              "why": {
+                "en": "It's an old quirk of JavaScript that never went away. To find null, compare with `=== null`.",
+                "es": "Es una vieja rareza de JavaScript que nunca se ha quitado. Para encontrar null, compara con `=== null`."
+              }
             },
             {
               "id": "null-equals-undefined",
               "prompt": {
-                "en": "Give the result of `null === undefined`.",
-                "es": "Da el resultado de `null === undefined`."
+                "en": "What does `null === undefined` give?",
+                "es": "¿Qué da `null === undefined`?"
               },
               "answers": [
                 "false",
                 "falso"
-              ]
+              ],
+              "hint": {
+                "en": "`===` only says yes if both sides are exactly the same value.",
+                "es": "`===` solo dice que sí si los dos lados son exactamente el mismo valor."
+              },
+              "why": {
+                "en": "They're two different values, and here that's useful: one means \"missing\", and the other \"empty on purpose\".",
+                "es": "Son dos valores distintos, y aquí eso es útil: uno significa «falta» y el otro «vacío a propósito»."
+              }
             }
           ]
         }

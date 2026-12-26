@@ -136,16 +136,16 @@
   },
   "objectives": [
     {
-      "en": "Explain what never, void, undefined and null are, and classify 0, 1, null, undefined, void and never by values and assignability.",
-      "es": "Explicar qué son never, void, undefined y null, y clasificar 0, 1, null, undefined, void y never por valores y asignabilidad."
+      "en": "Tell `never`, `void`, `undefined` and `null` apart, and choose the right one.",
+      "es": "Distinguir `never`, `void`, `undefined` y `null`, y elegir el adecuado."
     },
     {
-      "en": "Use never for a function that cannot return, and distinguish a literal (): void function from a contextual () => void callback.",
-      "es": "Usar never para una función que no puede retornar, y distinguir una función literal (): void de una función contextual () => void."
+      "en": "Use `never` for a function that doesn't come back, and `void` for a result that nobody should use.",
+      "es": "Usar `never` para una función que no vuelve y `void` para un resultado que nadie debería usar."
     },
     {
-      "en": "Separate a type from a runtime event: a missing property, a thrown error and a function without return, under strictNullChecks.",
-      "es": "Separar un tipo de un evento en ejecución: una propiedad faltante, un error lanzado y una función sin retorno, con strictNullChecks."
+      "en": "Keep apart what a type says and what really happens while the program runs.",
+      "es": "Separar lo que dice un tipo de lo que ocurre de verdad mientras el programa se ejecuta."
     }
   ],
   "sections": [
@@ -156,34 +156,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"The office reads the amount of a payment. If the amount is absent, the program stops with a message.\"",
-          "es": "La regla (ficticia): «La oficina lee el importe de un pago. Si el importe falta, el programa termina con un mensaje.»"
+          "en": "You ask four people for a phone number. The first hangs up and never answers. The second says \"that's not what I'm here for\". The third forgot to fill in the line. The fourth wrote \"none\" on it, quite deliberately. You've got nothing four times, and it means something different each time.",
+          "es": "Les pides un número de teléfono a cuatro personas. La primera cuelga y no responde nunca. La segunda dice «yo no estoy para eso». La tercera olvidó rellenar la línea. La cuarta escribió «ninguno», a propósito. Has obtenido nada cuatro veces, y cada vez significa otra cosa."
         },
         {
-          "en": "A program can have \"nothing\" in different ways: a function that never returns, a result that nobody uses, a field that is absent, an empty value that a person wrote. TypeScript has a word for each: `never`, `void`, `undefined` and `null`.",
-          "es": "Un programa puede tener «nada» de distintas formas: una función que nunca retorna, un resultado que nadie usa, un campo que falta, un valor vacío que escribió una persona. TypeScript tiene una palabra para cada una: `never`, `void`, `undefined` y `null`."
+          "en": "The rule (fictional): \"The office reads the amount of a payment. If the amount is absent, the program stops with a message.\"",
+          "es": "La regla (ficticia): «La oficina lee el importe de un pago. Si el importe no está, el programa se detiene con un mensaje»."
+        },
+        {
+          "en": "A program knows the same four kinds of nothing. A function that never comes back, a result that nobody is supposed to use, a field that isn't there, and an empty value that somebody has written on purpose. TypeScript has a word for each: `never`, `void`, `undefined` and `null`. Many people use them as if they were the same. After this lesson you won't.",
+          "es": "Un programa conoce las mismas cuatro clases de nada. Una función que no vuelve nunca, un resultado que nadie debería usar, un campo que no está y un valor vacío que alguien ha escrito a propósito. TypeScript tiene una palabra para cada una: `never`, `void`, `undefined` y `null`. Mucha gente las usa como si fueran lo mismo. Después de esta lección, tú no."
         }
       ]
     },
     {
       "heading": {
-        "en": "One `undefined` for each problem",
-        "es": "Un `undefined` para cada problema"
+        "en": "Whatever goes wrong, say `undefined`",
+        "es": "Pase lo que pase, responder `undefined`"
       },
       "paragraphs": [
         {
-          "en": "The simple function catches each problem and returns `undefined`. The caller gets one clear type: `number | undefined`.",
-          "es": "La función simple atrapa cada problema y devuelve `undefined`. Quien llama recibe un tipo claro: `number | undefined`."
+          "en": "Here's a function that never makes a fuss. It tries to read the amount, and if anything goes wrong, it catches the problem and gives you `undefined`. The type is short and clear: `number | undefined`.",
+          "es": "Aquí tienes una función que nunca arma escándalo. Intenta leer el importe y, si algo sale mal, atrapa el problema y te da `undefined`. El tipo es corto y claro: `number | undefined`."
         },
         {
-          "en": "But a broken text and a payment with no amount give the same result. The first is an error of the sender. The second is a normal record that is not complete. The caller cannot know which one occurred.",
-          "es": "Pero un texto roto y un pago sin importe dan el mismo resultado. El primero es un error de quien envía. El segundo es un registro normal que no está completo. Quien llama no puede saber cuál ocurrió."
+          "en": "But think of the person who gets that `undefined`. Maybe the text was damaged on the way and somebody should send it again. Or maybe the text is fine, and the payment simply has no amount yet. The first is an accident, the second an ordinary Tuesday. They need different reactions, and the function has thrown away the only thing that would tell them apart.",
+          "es": "Pero piensa en quien recibe ese `undefined`. Quizá el texto se estropeó por el camino y alguien debería volver a enviarlo. O quizá el texto está bien, y el pago simplemente no tiene importe todavía. Lo primero es un accidente, lo segundo es un martes cualquiera. Necesitan reacciones distintas, y la función ha tirado a la basura lo único que permitía distinguirlos."
         }
       ],
       "predict": {
         "question": {
-          "en": "The simple function reads `amount` from the text `{\"amount\":null}`. Its result type is `number | undefined`. What does it return?",
-          "es": "La función simple lee `amount` del texto `{\"amount\":null}`. Su tipo de resultado es `number | undefined`. ¿Qué devuelve?"
+          "en": "This function reads `amount` from the text `{\"amount\":null}`. Its type says `number | undefined`. What do you get?",
+          "es": "Esta función lee `amount` del texto `{\"amount\":null}`. Su tipo dice `number | undefined`. ¿Qué obtienes?"
         },
         "options": [
           {
@@ -193,8 +197,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The field is there, and nothing throws, so `catch` does not run.",
-              "es": "El campo está ahí, y nada lanza un error, así que `catch` no se ejecuta."
+              "en": "You get that when something goes wrong or the field isn't there. Here nothing goes wrong, and the field is there.",
+              "es": "Eso lo obtienes cuando algo sale mal o el campo no está. Aquí nada sale mal, y el campo está."
             }
           },
           {
@@ -204,8 +208,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "JavaScript does not change the value when it reads a field.",
-              "es": "JavaScript no cambia el valor cuando lee un campo."
+              "en": "JavaScript gives you what's in the field, just as it is. It doesn't turn \"nothing\" into a number.",
+              "es": "JavaScript te da lo que hay en el campo, tal cual. No convierte «nada» en un número."
             }
           },
           {
@@ -215,8 +219,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The type does not contain this value, but `JSON.parse` gives `any`, and the compiler asks nothing. There is more than one \"nothing\".",
-              "es": "El tipo no contiene este valor, pero `JSON.parse` da `any`, y el compilador no pregunta nada. Hay más de una «nada»."
+              "en": "Right, although the type never mentioned it! `JSON.parse` gives `any`, so the compiler didn't look. And you've just met a second kind of nothing.",
+              "es": "Eso es, ¡aunque el tipo no lo había mencionado! `JSON.parse` da `any`, así que el compilador no miró. Y acabas de conocer una segunda clase de nada."
             }
           }
         ]
@@ -224,21 +228,21 @@
     },
     {
       "heading": {
-        "en": "What each word promises",
-        "es": "Qué promete cada palabra"
+        "en": "Four words, four promises",
+        "es": "Cuatro palabras, cuatro promesas"
       },
       "paragraphs": [
         {
-          "en": "`never` is the empty type of lesson 12.1. A function with the result `never` throws or never stops. You can use it in each place, because it adds no value: `number | never` is `number`. So `payment.amount ?? failPayment(…)` has the type `number`.",
-          "es": "`never` es el tipo vacío de la lección 12.1. Una función con el resultado `never` lanza un error o nunca termina. Puedes usarlo en cada lugar, porque no añade ningún valor: `number | never` es `number`. Así que `payment.amount ?? failPayment(…)` tiene el tipo `number`."
+          "en": "`never` is the empty type from lesson 12.1. If a function has `never` as its result, it promises not to come back: it stops with an error, or it runs forever. Since there's no value to worry about, a `never` fits anywhere, and in a union it disappears, so `number | never` is just `number`. That's quite handy. In `payment.amount ?? failPayment(…)` you either get the amount or the program stops, so the whole thing has the type `number`.",
+          "es": "`never` es el tipo vacío de la lección 12.1. Si una función tiene `never` como resultado, promete no volver: se detiene con un error o se ejecuta para siempre. Como no hay ningún valor del que preocuparse, un `never` cabe en cualquier sitio, y en una unión desaparece, así que `number | never` es simplemente `number`. Resulta muy práctico. En `payment.amount ?? failPayment(…)`, o bien obtienes el importe o bien el programa se detiene, así que el conjunto tiene el tipo `number`."
         },
         {
-          "en": "`void` speaks to the caller: do not use this result. In this course it is not `1`, because it does not say what the value is. When the function runs, it gives `undefined`.",
-          "es": "`void` le habla a quien llama: no uses este resultado. En este curso no es `1`, porque no dice cuál es el valor. Cuando la función se ejecuta, da `undefined`."
+          "en": "`void` is a message to whoever calls the function: \"don't use what comes back\". It doesn't tell you what the value is. In fact it's `undefined`, but you aren't supposed to rely on that. That's why, in this course, `void` isn't the one-value type `1`, although many people think of it that way.",
+          "es": "`void` es un mensaje para quien llama a la función: «no uses lo que vuelve». No te dice qué valor es. En realidad es `undefined`, pero no deberías contar con ello. Por eso, en este curso, `void` no es el tipo de un solo valor `1`, aunque mucha gente piense en él así."
         },
         {
-          "en": "The position of `void` matters. A function that you write as `(): void` cannot return 42. But `forEach` accepts a function that returns a number, because `forEach` ignores the result.",
-          "es": "La posición de `void` importa. Una función que escribes como `(): void` no puede devolver 42. Pero `forEach` acepta una función que devuelve un número, porque `forEach` ignora el resultado."
+          "en": "There's one thing about `void` that puzzles everybody. If you write a function yourself and mark it `(): void`, you can't return 42. But `forEach` wants a function that gives `void`, and it's perfectly happy with one that returns a number. The difference is who makes the promise. In the first case you've promised to return nothing. In the second, `forEach` promises to ignore whatever you return.",
+          "es": "Hay algo de `void` que desconcierta a todo el mundo. Si escribes tú una función y la marcas como `(): void`, no puedes devolver 42. Pero `forEach` quiere una función que dé `void`, y se conforma sin problema con una que devuelve un número. La diferencia está en quién hace la promesa. En el primer caso, tú has prometido no devolver nada. En el segundo, `forEach` promete no hacer caso de lo que devuelvas."
         }
       ],
       "table": {
@@ -341,8 +345,8 @@
       },
       "figure": {
         "caption": {
-          "en": "If the amount is there, it goes directly to `number`. If it is absent, `failPayment` throws. The arrow `absurd` keeps the types correct, but no value goes along it.",
-          "es": "Si el importe está, va directamente a `number`. Si falta, `failPayment` lanza un error. La flecha `absurd` mantiene los tipos correctos, pero ningún valor pasa por ella."
+          "en": "If the amount is there, it goes straight to `number`. If it isn't, `failPayment` stops the program. The arrow `absurd` is there to keep the types in order, but nothing ever travels along it.",
+          "es": "Si el importe está, va directamente a `number`. Si no está, `failPayment` detiene el programa. La flecha `absurd` está para que los tipos queden en orden, pero nada viaja nunca por ella."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -421,8 +425,8 @@
         },
         "check": {
           "question": {
-            "en": "You change the result type of `failPayment` from `never` to `void`. The function still throws. What occurs in `amountOf`?",
-            "es": "Cambias el tipo del resultado de `failPayment` de `never` a `void`. La función todavía lanza un error. ¿Qué ocurre en `amountOf`?"
+            "en": "You change the result type of `failPayment` from `never` to `void`. It still stops the program, exactly as before. What happens in `amountOf`?",
+            "es": "Cambias el tipo de retorno de `failPayment` de `never` a `void`. Sigue deteniendo el programa, exactamente igual que antes. ¿Qué pasa en `amountOf`?"
           },
           "options": [
             {
@@ -432,8 +436,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The program does the same, but the compiler reads only the type.",
-                "es": "El programa hace lo mismo, pero el compilador lee solo el tipo."
+                "en": "When it runs, you're right. But the compiler doesn't run anything. It only reads the type, and the type has changed.",
+                "es": "Al ejecutarlo, tienes razón. Pero el compilador no ejecuta nada. Solo lee el tipo, y el tipo ha cambiado."
               }
             },
             {
@@ -443,8 +447,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The result is now `number | void`, and `void` does not go into `number`. Only `never` goes into each type.",
-                "es": "El resultado es ahora `number | void`, y `void` no entra en `number`. Solo `never` entra en cada tipo."
+                "en": "Right. For the compiler, `void` means that the function does come back, with something that you shouldn't use. That doesn't fit into `number`. Only `never` fits everywhere.",
+                "es": "Eso es. Para el compilador, `void` significa que la función sí vuelve, con algo que no deberías usar. Eso no cabe en `number`. Solo `never` cabe en todas partes."
               }
             },
             {
@@ -454,8 +458,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The function still throws, so there is no result.",
-                "es": "La función todavía lanza un error, así que no hay resultado."
+                "en": "It would have to come back for that, and `failPayment` still stops the program.",
+                "es": "Para eso tendría que volver, y `failPayment` sigue deteniendo el programa."
               }
             }
           ]
@@ -464,21 +468,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "What `undefined` can't tell you",
+        "es": "Lo que `undefined` no puede decirte"
       },
       "paragraphs": [
         {
-          "en": "The compiler accepts `undefined` in the place of `void`, but not the opposite. It rejects `null` in the place of `undefined`. The option `strictNullChecks` must be on. Without it, `null` and `undefined` go into almost each type.",
-          "es": "El compilador acepta `undefined` en el lugar de `void`, pero no lo contrario. Rechaza `null` en el lugar de `undefined`. La opción `strictNullChecks` debe estar activada. Sin ella, `null` y `undefined` entran en casi todos los tipos."
+          "en": "The compiler lets you put `undefined` where `void` is expected, but not the other way round. It doesn't accept `null` in the place of `undefined`. All this only works with the option `strictNullChecks` on, as it is in this course. Without it, `null` and `undefined` slip into nearly every type, and you're back to finding them by accident.",
+          "es": "El compilador te deja poner `undefined` donde se espera `void`, pero no al revés. No acepta `null` en el lugar de `undefined`. Todo esto solo funciona con la opción `strictNullChecks` activada, como en este curso. Sin ella, `null` y `undefined` se cuelan en casi todos los tipos, y vuelves a encontrártelos por accidente."
         },
         {
-          "en": "The tests run the four words. They show the one result that hides two problems, and the message of `failPayment`.",
-          "es": "Las pruebas ejecutan las cuatro palabras. Muestran el resultado único que oculta dos problemas, y el mensaje de `failPayment`."
+          "en": "The tests go through the four words one by one. The first shows a single `undefined` hiding two different problems, and another checks that `failPayment` gives its message.",
+          "es": "Las pruebas recorren las cuatro palabras una por una. La primera muestra un solo `undefined` que oculta dos problemas distintos, y otra comprueba que `failPayment` da su mensaje."
         },
         {
-          "en": "`undefined` does not say why it is there: an absent field, a variable with no value and a function with no `return` look the same. When the reason matters, give each case a tag (lesson 11.2). Lesson 38.1 does this for a value that can be absent.",
-          "es": "`undefined` no dice por qué está ahí: un campo que falta, una variable sin valor y una función sin `return` se ven iguales. Cuando la razón importa, da una etiqueta a cada caso (lección 11.2). La lección 38.1 lo hace con un valor que puede faltar."
+          "en": "Keep in mind that `undefined` never tells you why it's there. A field that's missing, a variable that nobody has filled in and a function without a `return` all look the same. If the reason matters to you, don't leave people guessing: give each case a tag, as in lesson 11.2. In lesson 38.1 you'll build a type for exactly this.",
+          "es": "Ten presente que `undefined` nunca te dice por qué está ahí. Un campo que falta, una variable que nadie ha rellenado y una función sin `return` tienen el mismo aspecto. Si el motivo te importa, no obligues a nadie a adivinar: dale una etiqueta a cada caso, como en la lección 11.2. En la lección 38.1 construirás un tipo justo para esto."
         }
       ],
       "evidence": [
@@ -490,8 +494,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare one `undefined` for each problem with the four words.",
-      "es": "Continúa en pension-lab. Compara un `undefined` para cada problema con las cuatro palabras."
+      "en": "In `pension-lab`, start with the function that says `undefined` to everything, and then use each of the four words for what it's meant for.",
+      "es": "En `pension-lab`, empieza con la función que responde `undefined` a todo y después usa cada una de las cuatro palabras para lo que sirve."
     },
     "steps": [
       {
@@ -499,7 +503,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -508,8 +512,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two different problems give the same `undefined`.",
-          "es": "Dos problemas distintos dan el mismo `undefined`."
+          "en": "A damaged text and a missing amount both come out as `undefined`.",
+          "es": "Un texto dañado y un importe que falta dan los dos `undefined`."
         }
       },
       {
@@ -517,8 +521,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`amountOf` has the result `number`, because `never` adds no value.",
-          "es": "`amountOf` tiene el resultado `number`, porque `never` no añade ningún valor."
+          "en": "`failPayment` never comes back. `noReturn` comes back with nothing you should use. `amountOf` can promise a `number`, because the other path ends in `never`.",
+          "es": "`failPayment` no vuelve nunca. `noReturn` vuelve sin nada que debas usar. `amountOf` puede prometer un `number`, porque el otro camino acaba en `never`."
         }
       },
       {
@@ -526,8 +530,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two lines that compile, and three that do not.",
-          "es": "Dos líneas que compilan, y tres que no."
+          "en": "Two lines that compile, and three errors on purpose. Compare the last one with the `forEach` line: here you've made the promise yourself.",
+          "es": "Dos líneas que compilan y tres errores a propósito. Compara la última con la línea de `forEach`: aquí la promesa la has hecho tú."
         }
       },
       {
@@ -535,8 +539,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Each test has the name of one word. The first shows the simple function.",
-          "es": "Cada prueba tiene el nombre de una palabra. La primera muestra la función simple."
+          "en": "One test for each word. The first one shows what the simple function hides.",
+          "es": "Una prueba para cada palabra. La primera muestra lo que oculta la función sencilla."
         }
       },
       {
@@ -544,8 +548,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -564,34 +568,34 @@
     {
       "id": "M12.L2.P1",
       "question": {
-        "en": "`failPayment('no payment'): never` throws. `noReturn(): void {}` returns `undefined` at runtime. Explain why the first has type `never` and the second has type `void`, and why `string | never` is `string`.",
-        "es": "`failPayment('no payment'): never` lanza un error. `noReturn(): void {}` devuelve `undefined` en ejecución. Explica por qué la primera tiene tipo `never` y la segunda tiene tipo `void`, y por qué `string | never` es `string`."
+        "en": "`failPayment('no payment')` has the result type `never`, and `noReturn(): void {}` has `void`. What's the difference between the two when you call them? And why is `string | never` the same as `string`?",
+        "es": "`failPayment('no payment')` tiene el tipo de retorno `never`, y `noReturn(): void {}` tiene `void`. ¿Qué diferencia hay entre las dos cuando las llamas? ¿Y por qué `string | never` es lo mismo que `string`?"
       },
       "answer": {
-        "en": "`failPayment` cannot return a value: every path throws, so its result type is `never`. `noReturn` reaches its end and returns no useful value; its type is `void`, and at runtime it produces `undefined`. `never` is assignable to every type and adds no values to a union, so `string | never` is `string`. The compiler checks the return type; it does not prove that `failPayment` terminates, because the throw is the runtime event.",
-        "es": "`failPayment` no puede devolver un valor: cada camino lanza un error, así que su tipo de resultado es `never`. `noReturn` llega a su final y no devuelve un valor útil; su tipo es `void`, y en ejecución produce `undefined`. `never` es asignable a cada tipo y no agrega valores a una unión, así que `string | never` es `string`. El compilador comprueba el tipo de retorno; no demuestra que `failPayment` termine, porque el lanzamiento es el evento en ejecución."
+        "en": "`failPayment` doesn't come back: the program stops there, and the line after it never runs. `noReturn` does come back, with `undefined`, which you aren't supposed to use. And `never` has no values, so when you add it to a union you add nothing, and `string` stays as it was.",
+        "es": "`failPayment` no vuelve: el programa se detiene ahí, y la línea siguiente no se ejecuta nunca. `noReturn` sí vuelve, con `undefined`, que no deberías usar. Y `never` no tiene valores, así que al añadirlo a una unión no añades nada, y `string` se queda como estaba."
       }
     },
     {
       "id": "M12.L2.P2",
       "question": {
-        "en": "Why does `const bad: () => void = (): void => 42` fail, while `[1, 2].forEach((value) => value + 1)` compiles? What does `void` mean in each position?",
-        "es": "¿Por qué falla `const bad: () => void = (): void => 42`, mientras que `[1, 2].forEach((value) => value + 1)` compila? ¿Qué significa `void` en cada posición?"
+        "en": "`const bad: () => void = (): void => 42` fails, but `[1, 2].forEach((value) => value + 1)` compiles. Both have to do with `void` and a number. Who makes which promise in each line?",
+        "es": "`const bad: () => void = (): void => 42` falla, pero `[1, 2].forEach((value) => value + 1)` compila. En las dos aparecen `void` y un número. ¿Quién hace qué promesa en cada línea?"
       },
       "answer": {
-        "en": "The literal annotation `(): void` promises that the function returns no value; returning `42` is a value, so the compiler reports TS2322. The `forEach` callback has the contextual type `(value: number) => void`; a function that returns a number is assignable because the callback result is ignored. `void` is a return marker for a result the caller should not use. It is not the unit type, and `noReturn(): void {}` returns `undefined` at runtime.",
-        "es": "La anotación literal `(): void` promete que la función no devuelve un valor; devolver `42` es un valor, así que el compilador informa TS2322. La función de `forEach` tiene el tipo contextual `(value: number) => void`; una función que devuelve un número es asignable porque el resultado de la función se ignora. `void` es una marca de retorno para un resultado que quien llama no debe usar. No es el tipo unitario, y `noReturn(): void {}` devuelve `undefined` en ejecución."
+        "en": "In the first line, you wrote `: void` on your own function, so you promised to return nothing. Then you return 42, and that's a TS2322. In the second line, you made no promise. `forEach` says that it wants a function of type `(value: number) => void`, which means that it's going to ignore the result. A function that returns a number does no harm there.",
+        "es": "En la primera línea has escrito `: void` en tu propia función, así que has prometido no devolver nada. Después devuelves 42, y eso es un TS2322. En la segunda línea no has prometido nada. `forEach` dice que quiere una función de tipo `(value: number) => void`, y eso significa que no va a hacer caso del resultado. Una función que devuelve un número no hace ningún daño ahí."
       }
     },
     {
       "id": "M12.L2.P3",
       "question": {
-        "en": "Classify `0`, `1`, `null`, `undefined`, `void` and `never`. For each, give the number of values, say whether it is a type, a value or a return marker, and give one assignability rule. What does a missing JSON property show about `undefined`?",
-        "es": "Clasifica `0`, `1`, `null`, `undefined`, `void` y `never`. Para cada uno, da el número de valores, di si es un tipo, un valor o una marca de retorno, y da una regla de asignabilidad. ¿Qué muestra una propiedad JSON faltante sobre `undefined`?"
+        "en": "Sort them out: `0`, `1`, `null`, `undefined`, `void` and `never`. How many values does each one have? What can go in its place, or where can it go? And if a field is missing in a JSON text, what does the `undefined` you get tell you?",
+        "es": "Pon orden: `0`, `1`, `null`, `undefined`, `void` y `never`. ¿Cuántos valores tiene cada uno? ¿Qué puede ir en su lugar, o adónde puede ir él? Y si en un texto JSON falta un campo, ¿qué te dice el `undefined` que obtienes?"
       },
       "answer": {
-        "en": "`0` is the initial object; `never` is its empty type with 0 values, a type, assignable to every type, and only `never` is assignable to it. `1` is the terminal object; `Unit = undefined` is a one-value type, and `undefined` is a value and a type. `null` is a separate one-value type and value. `void` is a return marker, not a one-value type; `undefined` is assignable to `void`, and `void` is not assignable to `undefined`. Under `strictNullChecks`, `undefined` and `null` are assignable to `any` and `unknown`, not to each other or to `never`; without it, both are assignable to almost every type but not `never`. A missing JSON property reads as `undefined` at runtime; the type alone does not say whether the value is absent or intentionally unit, so a tag or Option is needed.",
-        "es": "`0` es el objeto inicial; `never` es su tipo vacío con 0 valores, un tipo, asignable a cada tipo, y solo `never` es asignable a él. `1` es el objeto terminal; `Unit = undefined` es un tipo de un valor, y `undefined` es un valor y un tipo. `null` es un tipo y un valor separado de un valor. `void` es una marca de retorno, no un tipo de un valor; `undefined` es asignable a `void`, y `void` no es asignable a `undefined`. Con `strictNullChecks`, `undefined` y `null` son asignables a `any` y `unknown`, no entre sí ni a `never`; sin él, ambos son asignables a casi todos los tipos pero no a `never`. Una propiedad JSON faltante se lee como `undefined` en ejecución; el tipo por sí solo no dice si el valor está ausente o es una unidad intencional, así que hace falta una etiqueta u Option."
+        "en": "`0` is the initial object, and `never` is how TypeScript writes it: no values, it can go anywhere, and only `never` can go in its place. `1` is the terminal object, and for us that's `Unit = undefined`, with one value. `null` is another type with one value. With `strictNullChecks` on, neither `null` nor `undefined` can take the place of the other. `void` isn't really a set of values. It's a sign that says \"don't use this\". You can put `undefined` where `void` is expected, but not `void` where `undefined` is expected. And an `undefined` from a missing field tells you only that there was nothing to read. It doesn't say whether somebody forgot it or left it out on purpose. If you need to know, use a tag.",
+        "es": "`0` es el objeto inicial, y `never` es la forma de escribirlo en TypeScript: sin valores, puede ir a cualquier sitio, y en su lugar solo puede ir `never`. `1` es el objeto terminal, y para nosotros es `Unit = undefined`, con un valor. `null` es otro tipo con un valor. Con `strictNullChecks` activada, ni `null` ni `undefined` pueden ocupar el lugar del otro. `void` no es realmente un conjunto de valores. Es un cartel que dice «no uses esto». Puedes poner `undefined` donde se espera `void`, pero no `void` donde se espera `undefined`. Y un `undefined` de un campo que falta solo te dice que no había nada que leer. No dice si alguien lo olvidó o lo dejó fuera a propósito. Si necesitas saberlo, usa una etiqueta."
       }
     }
   ]

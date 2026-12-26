@@ -137,16 +137,16 @@
   },
   "objectives": [
     {
-      "en": "State the universal properties of an initial object and a terminal object, and identify the empty set and a singleton in Set.",
-      "es": "Enunciar las propiedades universales de un objeto inicial y un objeto terminal, e identificar el conjunto vacío y un conjunto unitario en Set."
+      "en": "Say what makes the emptiest type and the one-value type special: exactly one arrow out of the first, exactly one arrow into the second.",
+      "es": "Decir qué hace especiales al tipo vacío y al tipo de un solo valor: exactamente una flecha que sale del primero y exactamente una que llega al segundo."
     },
     {
-      "en": "Count the values and functions with 0 and 1, including |0→A|, |A→1|, A×1≅A and A+0≅A.",
-      "es": "Contar los valores y las funciones con 0 y 1, incluidos |0→A|, |A→1|, A×1≅A y A+0≅A."
+      "en": "Count how many functions there are when a type has no values or just one.",
+      "es": "Contar cuántas funciones hay cuando un tipo no tiene valores o tiene solo uno."
     },
     {
-      "en": "Use never and Unit = undefined in TypeScript, and separate the universal property from the compiler's assignability checks.",
-      "es": "Usar never y Unit = undefined en TypeScript, y separar la propiedad universal de las comprobaciones de asignabilidad del compilador."
+      "en": "Use `never` and a one-value type in TypeScript, and know which part of the story the compiler can't check.",
+      "es": "Usar `never` y un tipo de un solo valor en TypeScript, y saber qué parte de la historia no puede comprobar el compilador."
     }
   ],
   "sections": [
@@ -157,34 +157,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"The office acknowledges each payment. The acknowledgement is always the same. It does not say which payment it was.\"",
-          "es": "La regla (ficticia): «La oficina confirma cada pago. La confirmación es siempre la misma. No dice qué pago era.»"
+          "en": "You post a letter through the slot in the door, and the bell goes \"ding\". It's the same \"ding\" for every letter. It tells you that the letter has arrived, and nothing else, because there's nothing else it could say.",
+          "es": "Echas una carta por la ranura de la puerta y el timbre hace «ding». Es el mismo «ding» para todas las cartas. Te dice que la carta ha llegado, y nada más, porque no podría decir otra cosa."
         },
         {
-          "en": "How many values does the type of this answer need? This lesson looks at the two smallest types: the type with one value and the type with no value. You used the second in lesson 11.2, as `never` in the `default` branch.",
-          "es": "¿Cuántos valores necesita el tipo de esta respuesta? Esta lección mira los dos tipos más pequeños: el tipo con un valor y el tipo sin valores. Usaste el segundo en la lección 11.2, como `never` en la rama `default`."
+          "en": "The rule (fictional): \"The office acknowledges each payment. The acknowledgement is always the same. It does not say which payment it was.\"",
+          "es": "La regla (ficticia): «La oficina acusa recibo de cada pago. El acuse de recibo es siempre el mismo. No dice de qué pago se trataba»."
+        },
+        {
+          "en": "How many values does the type of that \"ding\" need? The question sounds too simple to be worth asking. But the two smallest types there are, the one with a single value and the one with no value at all, turn up everywhere, and each of them has a surprising talent. You've already met the emptier one: it's the `never` at the end of the `switch` in lesson 11.2.",
+          "es": "¿Cuántos valores necesita el tipo de ese «ding»? La pregunta parece demasiado simple para hacerla. Pero los dos tipos más pequeños que existen, el que tiene un solo valor y el que no tiene ninguno, aparecen por todas partes, y cada uno tiene un talento sorprendente. Ya conoces el más vacío: es el `never` del final del `switch` de la lección 11.2."
         }
       ]
     },
     {
       "heading": {
-        "en": "Return `true`",
-        "es": "Devolver `true`"
+        "en": "Just say `true`",
+        "es": "Responder `true` y ya está"
       },
       "paragraphs": [
         {
-          "en": "The simple function returns `true` for each payment. Its type is `boolean`.",
-          "es": "La función simple devuelve `true` para cada pago. Su tipo es `boolean`."
+          "en": "A natural choice is to let the function answer `true` for every payment, with the type `boolean`. It's what many people would write without thinking twice.",
+          "es": "Una elección natural es que la función responda `true` a todos los pagos, con el tipo `boolean`. Es lo que mucha gente escribiría sin pensarlo dos veces."
         },
         {
-          "en": "But `boolean` has two values. The caller must write a branch for `false`, and that branch never runs. The type has one value too many: it says that there is news when there is none.",
-          "es": "Pero `boolean` tiene dos valores. Quien llama debe escribir una rama para `false`, y esa rama nunca se ejecuta. El tipo tiene un valor de más: dice que hay una noticia cuando no hay ninguna."
+          "en": "Now put yourself in the place of whoever calls it. They see `boolean` and think: \"So it might be `false`. What should I do then?\" They write a branch for that case, and a message, and perhaps a test. None of it will ever run. The type has one value too many, and that extra value has told them something that isn't true: that there's news to wait for.",
+          "es": "Ponte ahora en el lugar de quien la llama. Ve `boolean` y piensa: «Entonces puede ser `false`. ¿Qué hago en ese caso?». Escribe una rama para ese caso, un mensaje y quizá una prueba. Nada de eso se ejecutará nunca. El tipo tiene un valor de más, y ese valor le ha contado algo que no es verdad: que hay una noticia que esperar."
         }
       ],
       "predict": {
         "question": {
-          "en": "A type has 3 values. How many different functions go from this type to `boolean`?",
-          "es": "Un tipo tiene 3 valores. ¿Cuántas funciones distintas van de este tipo a `boolean`?"
+          "en": "Let's warm up with some counting. A type has 3 values. How many different functions go from it to `boolean`?",
+          "es": "Vamos a calentar contando un poco. Un tipo tiene 3 valores. ¿Cuántas funciones distintas van de él a `boolean`?"
         },
         "options": [
           {
@@ -194,8 +198,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "Each input can go to 2 values, and there are 3 inputs.",
-              "es": "Cada entrada puede ir a 2 valores, y hay 3 entradas."
+              "en": "That's how many choices you have for one input. But there are 3 inputs, and you choose for each of them.",
+              "es": "Esas son las opciones que tienes para una entrada. Pero hay 3 entradas, y eliges para cada una."
             }
           },
           {
@@ -205,8 +209,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The choices multiply, because you make one for each input: 2 × 2 × 2.",
-              "es": "Las elecciones se multiplican, porque haces una para cada entrada: 2 × 2 × 2."
+              "en": "You've added 2 for each input. But every choice for the first input can go with every choice for the second, so they multiply.",
+              "es": "Has sumado 2 por cada entrada. Pero cada opción de la primera entrada puede ir con cada opción de la segunda, así que se multiplican."
             }
           },
           {
@@ -216,8 +220,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "2 × 2 × 2 = 8. If the result type has one value, the number is 1 × 1 × 1 = 1. No choice is left.",
-              "es": "2 × 2 × 2 = 8. Si el tipo del resultado tiene un valor, el número es 1 × 1 × 1 = 1. No queda ninguna elección."
+              "en": "Right: 2 × 2 × 2 = 8. Now imagine that the result has just one possible value: 1 × 1 × 1 = 1. There's exactly one such function, because there's nothing to choose. Keep that in mind.",
+              "es": "Eso es: 2 × 2 × 2 = 8. Imagina ahora que el resultado tiene un solo valor posible: 1 × 1 × 1 = 1. Hay exactamente una función así, porque no hay nada que elegir. No lo olvides."
             }
           }
         ]
@@ -225,21 +229,25 @@
     },
     {
       "heading": {
-        "en": "The initial and the terminal object",
-        "es": "El objeto inicial y el objeto terminal"
+        "en": "Zero and one, but for types",
+        "es": "El cero y el uno, pero con tipos"
       },
       "paragraphs": [
         {
-          "en": "The model is `Set`: the objects are sets, and the arrows are total functions. A total function gives a result for each input. So a function that throws or never stops is outside the model, and the type `any` is outside it too.",
-          "es": "El modelo es `Set`: los objetos son conjuntos, y las flechas son funciones totales. Una función total da un resultado para cada entrada. Así que una función que lanza un error o nunca termina está fuera del modelo, y el tipo `any` también."
+          "en": "Let's look at them in the world of sets, which is called `Set`: the objects are sets, and the arrows are functions that have an answer for every input (total functions, from lesson 7.2). A function that stops with an error or never finishes doesn't belong there, and neither does the type `any`.",
+          "es": "Veámoslos en el mundo de los conjuntos, que se llama `Set`: los objetos son conjuntos, y las flechas son funciones que tienen una respuesta para cada entrada (funciones totales, de la lección 7.2). Una función que se detiene con un error o que no termina nunca no pertenece a ese mundo, y el tipo `any` tampoco."
         },
         {
-          "en": "In TypeScript, `0` is `never`. The function `absurd(value: never)` can promise a result of any type, because no caller has a value for it. The type `1` is `Unit = undefined`, and `toUnit` gives `undefined` for each input. The type `null` also has one value, so it is an equally good `1`.",
-          "es": "En TypeScript, `0` es `never`. La función `absurd(value: never)` puede prometer un resultado de cualquier tipo, porque nadie tiene un valor para ella. El tipo `1` es `Unit = undefined`, y `toUnit` da `undefined` para cada entrada. El tipo `null` también tiene un valor, así que es un `1` igual de bueno."
+          "en": "Start with the type that has one value, `1`. If you want a function from anywhere into it, there's only one place to go, so there's only one function. That's why it's called the **terminal object**: every type has exactly one arrow that ends there. Our \"ding\" is of this type. In TypeScript we'll use `undefined` for it and call it `Unit`, and the function `toUnit` gives `undefined` whatever you hand it. The type `null` has a single value as well, so it would have done just as nicely.",
+          "es": "Empieza por el tipo que tiene un valor, `1`. Si quieres una función desde cualquier sitio hasta él, solo hay un lugar adonde ir, así que solo hay una función. Por eso se llama **objeto terminal**: cada tipo tiene exactamente una flecha que acaba ahí. Nuestro «ding» es de este tipo. En TypeScript usaremos `undefined` y lo llamaremos `Unit`, y la función `toUnit` da `undefined` le des lo que le des. El tipo `null` también tiene un solo valor, así que habría servido igual de bien."
         },
         {
-          "en": "The sign `≅` means that you can go to the other type and come back with the same value. Lesson 14.2 studies it.",
-          "es": "El signo `≅` significa que puedes ir al otro tipo y volver con el mismo valor. La lección 14.2 lo estudia."
+          "en": "Now the type with no values, `0`. Can there be a function out of it? People often say no, because there's nothing to put in. But a function only has to answer for the inputs that exist, and there aren't any, so it has kept its promise without doing anything. There's exactly one such function, and that makes `0` the **initial object**. In TypeScript it's `never`. The function `absurd(value: never)` can promise you a result of any type you like. It's safe to promise, because nobody will ever be able to call it: \"If you bring me a unicorn, I'll give you my house.\"",
+          "es": "Ahora el tipo sin valores, `0`. ¿Puede haber una función que salga de él? Mucha gente dice que no, porque no hay nada que meter. Pero una función solo tiene que responder por las entradas que existen, y no hay ninguna, así que ha cumplido su promesa sin hacer nada. Hay exactamente una función así, y eso convierte a `0` en el **objeto inicial**. En TypeScript es `never`. La función `absurd(value: never)` puede prometerte un resultado del tipo que quieras. Es una promesa segura, porque nadie podrá llamarla nunca: «Si me traes un unicornio, te doy mi casa»."
+        },
+        {
+          "en": "With types you can calculate a little, as the third box shows. The sign `≅` means that you can go to the other type and come back without losing anything, and you'll study it in lesson 14.2.",
+          "es": "Con los tipos se puede calcular un poco, como muestra el tercer recuadro. El signo `≅` significa que puedes ir al otro tipo y volver sin perder nada, y lo estudiarás en la lección 14.2."
         }
       ],
       "statements": [
@@ -251,8 +259,8 @@
           },
           "formula": "0 → A",
           "meaning": {
-            "en": "There is exactly one arrow from `0` to each object `A`. In `Set`, `0` is the empty set `∅`.",
-            "es": "Existe exactamente una flecha de `0` a cada objeto `A`. En `Set`, `0` es el conjunto vacío `∅`."
+            "en": "From `0` there's exactly one arrow to each object `A`. In `Set`, `0` is the empty set `∅`.",
+            "es": "De `0` sale exactamente una flecha hacia cada objeto `A`. En `Set`, `0` es el conjunto vacío `∅`."
           }
         },
         {
@@ -263,8 +271,8 @@
           },
           "formula": "A → 1",
           "meaning": {
-            "en": "There is exactly one arrow from each object `A` to `1`. In `Set`, `1` is each set with one value, `{⋆}`.",
-            "es": "Existe exactamente una flecha de cada objeto `A` a `1`. En `Set`, `1` es cada conjunto con un valor, `{⋆}`."
+            "en": "From each object `A` there's exactly one arrow to `1`. In `Set`, any set with a single value will do, for example `{⋆}`.",
+            "es": "De cada objeto `A` sale exactamente una flecha hacia `1`. En `Set` sirve cualquier conjunto con un solo valor, por ejemplo `{⋆}`."
           }
         },
         {
@@ -275,8 +283,8 @@
           },
           "formula": "A + 0 ≅ A,  A × 1 ≅ A",
           "meaning": {
-            "en": "A case that cannot occur adds no value. A part with one value adds no information.",
-            "es": "Un caso que no puede ocurrir no añade ningún valor. Una parte con un valor no añade información."
+            "en": "A case that can never happen adds nothing to a type. A part that's always the same tells you nothing new. It's just like adding 0 and multiplying by 1.",
+            "es": "Un caso que no puede ocurrir nunca no añade nada a un tipo. Una parte que siempre es igual no te dice nada nuevo. Es como sumar 0 y multiplicar por 1."
           }
         }
       ],
@@ -360,8 +368,8 @@
       },
       "figure": {
         "caption": {
-          "en": "Put any type in the place of `A`. One arrow comes from `0`, and one arrow goes to `1`. The two paths from `0` to `1` must be equal, because only one such arrow exists.",
-          "es": "Pon cualquier tipo en el lugar de `A`. Una flecha viene de `0` y una flecha va a `1`. Los dos caminos de `0` a `1` deben ser iguales, porque solo existe una flecha así."
+          "en": "Put any type you like in the place of `A`. One arrow comes in from `0`, and one goes out to `1`. The path from `0` to `1` through `A` and the direct arrow have to be the same, because there's only one arrow from `0` to `1`.",
+          "es": "Pon el tipo que quieras en el lugar de `A`. Llega una flecha desde `0` y sale otra hacia `1`. El camino de `0` a `1` que pasa por `A` y la flecha directa tienen que ser iguales, porque de `0` a `1` solo hay una flecha."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -448,8 +456,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "One function goes to `1`. The question asks for the other direction.",
-                "es": "Una función va hacia `1`. La pregunta pide la otra dirección."
+                "en": "That's the answer for the arrows that go to `1`. Read the question again: here they start there.",
+                "es": "Esa es la respuesta para las flechas que van a `1`. Vuelve a leer la pregunta: aquí salen de él."
               }
             },
             {
@@ -459,8 +467,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The one input can go to any of the 3 values: `|1 → A| = |A|`.",
-                "es": "La única entrada puede ir a cualquiera de los 3 valores: `|1 → A| = |A|`."
+                "en": "Right. The only input can go to any of the 3 values, so `|1 → A| = |A|`. A function from `1` simply points at one value.",
+                "es": "Eso es. La única entrada puede ir a cualquiera de los 3 valores, así que `|1 → A| = |A|`. Una función que sale de `1` simplemente señala un valor."
               }
             },
             {
@@ -470,8 +478,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "A function from `1` needs one output, and `A` has three.",
-                "es": "Una función desde `1` necesita una salida, y `A` tiene tres."
+                "en": "There's one input, and it needs somewhere to go. `A` offers three places, so it can be done.",
+                "es": "Hay una entrada y necesita un lugar adonde ir. `A` ofrece tres, así que se puede."
               }
             }
           ]
@@ -485,25 +493,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "What nobody can test",
+        "es": "Lo que nadie puede probar"
       },
       "paragraphs": [
         {
-          "en": "The compiler lets you use a `never` as a `string` or a `number`. It rejects a text in the place of `never`, and `null` in the place of `Unit`.",
-          "es": "El compilador te deja usar un `never` como un `string` o un `number`. Rechaza un texto en el lugar de `never`, y `null` en el lugar de `Unit`."
+          "en": "The compiler lets you put a `never` where a `string` or a `number` is needed. It refuses a text in the place of `never`, and it refuses `null` where you've promised `Unit`.",
+          "es": "El compilador te deja poner un `never` donde hace falta un `string` o un `number`. Rechaza un texto en el lugar de `never`, y rechaza `null` donde has prometido `Unit`."
         },
         {
-          "en": "The tests give three different inputs to `toUnit`, and the result is always the same. They force `absurd` and `noPayment` to run, and each one throws.",
-          "es": "Las pruebas dan tres entradas distintas a `toUnit`, y el resultado es siempre el mismo. Fuerzan la ejecución de `absurd` y `noPayment`, y cada una lanza un error."
+          "en": "The tests hand three quite different things to `toUnit` and always get the same answer. They also push `absurd` and `noPayment` into running, which no typed program could do with `absurd`, and both stop with an error.",
+          "es": "Las pruebas le dan a `toUnit` tres cosas muy distintas y siempre obtienen la misma respuesta. También obligan a ejecutarse a `absurd` y a `noPayment`, cosa que ningún programa con tipos podría hacer con `absurd`, y las dos se detienen con un error."
         },
         {
-          "en": "Two functions are different only if one input gives two different results. From `0` there is no input. Into `1` there is no second result. So in the two cases there is one function.",
-          "es": "Dos funciones son distintas solo si una entrada da dos resultados distintos. Desde `0` no hay entrada. Hacia `1` no hay un segundo resultado. Así que en los dos casos hay una sola función."
+          "en": "And why is there only one function in each case? For two functions to be different, there must be an input for which they give different results. Out of `0` there's no input to try. Into `1` there's no second result to give. So you'll never find a difference, and that means they're the same function.",
+          "es": "¿Y por qué en cada caso hay una sola función? Para que dos funciones sean distintas, tiene que haber una entrada con la que den resultados distintos. Desde `0` no hay ninguna entrada que probar. Hacia `1` no hay un segundo resultado que dar. Así que nunca encontrarás una diferencia, y eso significa que son la misma función."
         },
         {
-          "en": "No test and no compiler check shows that a function is the only one. The compiler checks only which type goes in the place of which.",
-          "es": "Ninguna prueba y ninguna comprobación del compilador muestra que una función es la única. El compilador comprueba solo qué tipo va en el lugar de cuál."
+          "en": "Notice who did that work: you did, by thinking. No test can show that there isn't another function somewhere, and the compiler doesn't even ask. It only checks what can go in the place of what.",
+          "es": "Fíjate en quién ha hecho ese trabajo: tú, pensando. Ninguna prueba puede mostrar que no haya otra función en alguna parte, y el compilador ni siquiera lo pregunta. Solo comprueba qué puede ir en el lugar de qué."
         }
       ],
       "evidence": [
@@ -516,8 +524,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare `boolean` with a type of one value, and use the type with no value.",
-      "es": "Continúa en pension-lab. Compara `boolean` con un tipo de un valor, y usa el tipo sin valores."
+      "en": "In `pension-lab`, compare an answer that's always `true` with a type that has only one answer to give. Then play with the type that has none.",
+      "es": "En `pension-lab`, compara una respuesta que siempre es `true` con un tipo que solo tiene una respuesta que dar. Después juega con el tipo que no tiene ninguna."
     },
     "steps": [
       {
@@ -525,7 +533,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -534,8 +542,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The type permits `false`, but the function never returns it.",
-          "es": "El tipo permite `false`, pero la función nunca lo devuelve."
+          "en": "The type leaves room for `false`, and the function never uses it.",
+          "es": "El tipo deja sitio para `false`, y la función nunca lo usa."
         }
       },
       {
@@ -543,8 +551,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "One arrow into `1` for each type, and one arrow out of `0`. The caller selects `A` and `T`.",
-          "es": "Una flecha hacia `1` para cada tipo, y una flecha desde `0`. Quien llama elige `A` y `T`."
+          "en": "`toUnit` is the arrow into `1`: it doesn't even look at its input. `absurd` is the arrow out of `0`. The letters `A` and `T` stand for any type, and whoever calls the function decides which.",
+          "es": "`toUnit` es la flecha que llega a `1`: ni siquiera mira su entrada. `absurd` es la flecha que sale de `0`. Las letras `A` y `T` representan un tipo cualquiera, y quien llama a la función decide cuál."
         }
       },
       {
@@ -552,8 +560,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The compiler reads this file. No program runs it.",
-          "es": "El compilador lee este archivo. Ningún programa lo ejecuta."
+          "en": "Only the compiler reads this file, nobody runs it. `declare` pretends that there's a value of type `never`, just to see where it would fit. The two marked lines are errors on purpose.",
+          "es": "Este archivo solo lo lee el compilador, nadie lo ejecuta. `declare` finge que hay un valor de tipo `never`, solo para ver dónde encajaría. Las dos líneas marcadas son errores a propósito."
         }
       },
       {
@@ -561,8 +569,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "JavaScript has no types, so a test can call `absurd` with nothing.",
-          "es": "JavaScript no tiene tipos, así que una prueba puede llamar a `absurd` sin nada."
+          "en": "The test files are plain JavaScript, without types, so here you can call `absurd` with nothing in your hands.",
+          "es": "Los archivos de prueba son JavaScript puro, sin tipos, así que aquí puedes llamar a `absurd` con las manos vacías."
         }
       },
       {
@@ -570,8 +578,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -590,34 +598,34 @@
     {
       "id": "M12.L1.P1",
       "question": {
-        "en": "In Set, which object is initial and which is terminal? Give |0 → {a, b}|, |{a, b} → 0| and |{a, b} → 1|. Explain why the first answer does not depend on the set {a, b}.",
-        "es": "En Set, ¿qué objeto es inicial y qué objeto es terminal? Da |0 → {a, b}|, |{a, b} → 0| y |{a, b} → 1|. Explica por qué la primera respuesta no depende del conjunto {a, b}."
+        "en": "Which object of `Set` is initial, and which is terminal? How many functions are there in |0 → {a, b}|, in |{a, b} → 0| and in |{a, b} → 1|? And why would the first answer be the same for any other set?",
+        "es": "¿Qué objeto de `Set` es inicial y cuál es terminal? ¿Cuántas funciones hay en |0 → {a, b}|, en |{a, b} → 0| y en |{a, b} → 1|? ¿Y por qué la primera respuesta sería la misma con cualquier otro conjunto?"
       },
       "answer": {
-        "en": "The empty set is initial and any singleton {⋆} is terminal. |0 → {a, b}| = 1: the empty function is the only map. |{a, b} → 0| = 0 because no total function can send a or b to a value of the empty set. |{a, b} → 1| = 1: the constant function sends both values to ⋆. The first answer is 1 for every set A, because a function from the empty set has no input and therefore no choice.",
-        "es": "El conjunto vacío es inicial y cualquier conjunto unitario {⋆} es terminal. |0 → {a, b}| = 1: la función vacía es el único mapa. |{a, b} → 0| = 0 porque ninguna función total puede enviar a o b a un valor del conjunto vacío. |{a, b} → 1| = 1: la función constante envía ambos valores a ⋆. La primera respuesta es 1 para cada conjunto A, porque una función del conjunto vacío no tiene entrada y por lo tanto no tiene elección."
+        "en": "The empty set is initial, and any set with one value, such as {⋆}, is terminal. |0 → {a, b}| = 1: with no input there's nothing to decide. |{a, b} → 0| = 0, because a and b would need somewhere to go, and there's nowhere. |{a, b} → 1| = 1, because both go to ⋆. The first answer doesn't depend on {a, b}: you never get as far as choosing a result, so it doesn't matter which results there are.",
+        "es": "El conjunto vacío es inicial, y cualquier conjunto con un valor, como {⋆}, es terminal. |0 → {a, b}| = 1: sin entradas no hay nada que decidir. |{a, b} → 0| = 0, porque a y b necesitarían un lugar adonde ir, y no lo hay. |{a, b} → 1| = 1, porque los dos van a ⋆. La primera respuesta no depende de {a, b}: nunca llegas a elegir un resultado, así que da igual qué resultados haya."
       }
     },
     {
       "id": "M12.L1.P2",
       "question": {
-        "en": "In TypeScript, why does `const x: never = 'x'` fail? Why does `declare const empty: never; const s: string = empty;` compile? What do these two lines show about never, and what do they not prove?",
-        "es": "En TypeScript, ¿por qué falla `const x: never = 'x'`? ¿Por qué compila `declare const empty: never; const s: string = empty;`? ¿Qué muestran estas dos líneas sobre never y qué no demuestran?"
+        "en": "In TypeScript, `const x: never = 'x'` fails, but `declare const empty: never; const s: string = empty;` compiles. Why? What do the two lines tell you about `never`, and what don't they prove?",
+        "es": "En TypeScript, `const x: never = 'x'` falla, pero `declare const empty: never; const s: string = empty;` compila. ¿Por qué? ¿Qué te dicen las dos líneas sobre `never` y qué no demuestran?"
       },
       "answer": {
-        "en": "The first line fails with TS2322 because 'x' has type string and no value has type never. The second compiles because never is assignable to every type, so a value of type never can be used where string is expected. They show that never is the bottom type: it has no values and is assignable to every type. They do not prove that there is exactly one function from never to string; the compiler checks assignability, not the universal property, and any and non-total functions are outside the model.",
-        "es": "La primera línea falla con TS2322 porque 'x' tiene tipo string y ningún valor tiene tipo never. La segunda compila porque never es asignable a cada tipo, así que un valor de tipo never se puede usar donde se espera string. Muestran que never es el tipo inferior: no tiene valores y es asignable a cada tipo. No demuestran que exista exactamente una función de never a string; el compilador comprueba la asignabilidad, no la propiedad universal, y any y las funciones no totales quedan fuera del modelo."
+        "en": "The first line tries to put a text into a type that has no room for anything, and gives TS2322. The second is fine, because a set with no values is a subset of every set, so a `never` may go anywhere. What they don't prove is that there's exactly one function from `never` to `string`. The compiler only compares types. The counting is up to you, and it's done in a world without errors that stop the program and without `any`.",
+        "es": "La primera línea intenta meter un texto en un tipo donde no cabe nada, y da TS2322. La segunda está bien, porque un conjunto sin valores es un subconjunto de cualquier conjunto, así que un `never` puede ir a cualquier sitio. Lo que no demuestran es que haya exactamente una función de `never` a `string`. El compilador solo compara tipos. Contar es cosa tuya, y se hace en un mundo sin errores que detengan el programa y sin `any`."
       }
     },
     {
       "id": "M12.L1.P3",
       "question": {
-        "en": "Write `type Unit = undefined`, `toUnit<A>(_value: A): Unit` and `absurd<T>(_value: never): T`. Explain why each function matches one universal property. Add one line that must fail for `const u: Unit = null`, and say what the compiler checks. What does the unit type not preserve?",
-        "es": "Escribe `type Unit = undefined`, `toUnit<A>(_value: A): Unit` y `absurd<T>(_value: never): T`. Explica por qué cada función coincide con una propiedad universal. Añade una línea que deba fallar para `const u: Unit = null`, y di qué comprueba el compilador. ¿Qué no conserva el tipo unitario?"
+        "en": "Write `type Unit = undefined`, `toUnit<A>(_value: A): Unit` and `absurd<T>(_value: never): T`. Which arrow of this lesson is each one? Add the line `const u: Unit = null`, which has to fail. And what have you lost once you've sent a value to `Unit`?",
+        "es": "Escribe `type Unit = undefined`, `toUnit<A>(_value: A): Unit` y `absurd<T>(_value: never): T`. ¿Qué flecha de esta lección es cada una? Añade la línea `const u: Unit = null`, que tiene que fallar. ¿Y qué has perdido después de enviar un valor a `Unit`?"
       },
       "answer": {
-        "en": "`type Unit = undefined;` `function toUnit<A>(_value: A): Unit { return undefined; }` `function absurd<T>(_value: never): T { throw new Error('unreachable'); }` `// @ts-expect-error null is not undefined.` `const u: Unit = null;` fails with TS2322. absurd has an empty domain, so it is the empty function from the initial object; the throw is only a guard. toUnit returns the same value for every input, so it is the constant function to the terminal object. The compiler checks that null is not assignable to undefined; it does not prove uniqueness. Unit preserves no information about its input; A × Unit still contains the A.",
-        "es": "`type Unit = undefined;` `function toUnit<A>(_value: A): Unit { return undefined; }` `function absurd<T>(_value: never): T { throw new Error('unreachable'); }` `// @ts-expect-error null is not undefined.` `const u: Unit = null;` falla con TS2322. absurd tiene dominio vacío, así que es la función vacía del objeto inicial; el lanzamiento es solo una guarda. toUnit devuelve el mismo valor para cada entrada, así que es la función constante al objeto terminal. El compilador comprueba que null no es asignable a undefined; no demuestra la unicidad. Unit no conserva información sobre su entrada; A × Unit todavía contiene la A."
+        "en": "`type Unit = undefined;` `function toUnit<A>(_value: A): Unit { return undefined; }` `function absurd<T>(_value: never): T { throw new Error('unreachable'); }`. `toUnit` is the arrow into the terminal object, and `absurd` is the arrow out of the initial one. Its `throw` is only there because the compiler wants to see something. The line `const u: Unit = null;` gives TS2322. After `toUnit`, you've lost everything about the value: they all look the same. If you keep the pair A × Unit instead, your A is still in it.",
+        "es": "`type Unit = undefined;` `function toUnit<A>(_value: A): Unit { return undefined; }` `function absurd<T>(_value: never): T { throw new Error('unreachable'); }`. `toUnit` es la flecha que llega al objeto terminal, y `absurd` es la que sale del inicial. Su `throw` solo está porque el compilador quiere ver algo. La línea `const u: Unit = null;` da TS2322. Después de `toUnit` has perdido todo lo que sabías del valor: todos parecen iguales. Si en su lugar te quedas con el par A × Unit, tu A sigue dentro."
       }
     }
   ]
