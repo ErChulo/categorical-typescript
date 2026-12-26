@@ -6803,16 +6803,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`Logged<A>` is `{ value: A; log: string[] }`. Two steps are `findPlan: (id: string) => Logged<Option<string>>` and `findFee: (plan: string) => Logged<Option<number>>`. Explain why `chain` of `Logged` cannot join them directly. Write the chain for `Logged<Option<A>>`. Give the record when `findPlan` fails, if each step writes one line.",
-        "es": "`Logged<A>` es `{ value: A; log: string[] }`. Dos pasos son `findPlan: (id: string) => Logged<Option<string>>` y `findFee: (plan: string) => Logged<Option<number>>`. Explica por qué `chain` de `Logged` no puede unirlos directamente. Escribe el `chain` para `Logged<Option<A>>`. Da el registro cuando falla `findPlan`, si cada paso escribe una línea."
+        "en": "`Logged<A>` is `{ value: A; log: string[] }`. You have two steps, `findPlan: (id: string) => Logged<Option<string>>` and `findFee: (plan: string) => Logged<Option<number>>`, and each writes one line. Why can't the `chain` of `Logged` join them as they are? Write a chain for `Logged<Option<A>>`. And what does the record look like if `findPlan` finds nothing?",
+        "es": "`Logged<A>` es `{ value: A; log: string[] }`. Tienes dos pasos, `findPlan: (id: string) => Logged<Option<string>>` y `findFee: (plan: string) => Logged<Option<number>>`, y cada uno escribe una línea. ¿Por qué el `chain` de `Logged` no puede unirlos tal como están? Escribe un chain para `Logged<Option<A>>`. ¿Y cómo queda el registro si `findPlan` no encuentra nada?"
       },
       "solution": {
-        "en": "The `chain` of `Logged` gives an `Option<string>` to the next step, but `findFee` needs a `string`. The new chain first looks at the option. If it is present, it calls the next step and joins the two records. If it is absent, it gives `none` with the record of the first step. After a failure of `findPlan` the record has 1 line.",
-        "es": "El `chain` de `Logged` da un `Option<string>` al paso siguiente, pero `findFee` necesita un `string`. El nuevo `chain` mira primero la opción. Si está presente, llama al paso siguiente y une los dos registros. Si falta, da `none` con el registro del primer paso. Después de un fallo de `findPlan` el registro tiene 1 línea."
+        "en": "The `chain` of `Logged` opens only the outer box, so the next step gets an `Option<string>`. But `findFee` wants a `string`. The new chain looks into the option first. If there's something in it, it calls the next step and joins the two trails. If not, it gives `none` and keeps the trail so far. So if `findPlan` finds nothing, there's 1 line in the record.",
+        "es": "El `chain` de `Logged` abre solo la caja de fuera, así que el siguiente paso recibe un `Option<string>`. Pero `findFee` quiere un `string`. El chain nuevo mira primero dentro de la opción. Si hay algo, llama al siguiente paso y une los dos rastros. Si no, da `none` y conserva el rastro hecho hasta ahí. Así que si `findPlan` no encuentra nada, en el registro hay 1 línea."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the types that do not agree. Calls the next step for a present value. Keeps the record after a failure. Joins the records in order.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra los tipos que no concuerdan. Llama al paso siguiente con un valor presente. Conserva el registro después de un fallo. Une los registros en orden."
+        "en": "A complete answer does four things. You point at the place where the types don't fit. You go on only if there's a value. You keep the trail when there's nothing. You join the trails in the right order.",
+        "es": "Una respuesta completa hace cuatro cosas. Señalas el sitio donde los tipos no encajan. Sigues solo si hay un valor. Conservas el rastro cuando no hay nada. Unes los rastros en el orden correcto."
       },
       "fixtures": [
         "M32-LOG-AFTER-FIRST-FAILURE",
@@ -6820,8 +6820,8 @@
       ],
       "hints": [
         {
-          "en": "Write the type of the value that the next step receives.",
-          "es": "Escribe el tipo del valor que recibe el paso siguiente."
+          "en": "What does the next step get to see, and what does it want?",
+          "es": "¿Qué recibe el siguiente paso y qué quiere?"
         }
       ]
     },
@@ -6847,16 +6847,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "In a chain of `Logged<Option<A>>`, a step `addTax: (cents: number) => Logged<number>` adds 10 percent and writes the line `tax`. It cannot fail. Write `lift`, and use it to put `addTax` in the chain. Calculate the value for a first step that gives `some(200)` and the line `read`. Say what occurs if the first step gives `none`.",
-        "es": "En una cadena de `Logged<Option<A>>`, un paso `addTax: (cents: number) => Logged<number>` suma un 10 por ciento y escribe la línea `tax`. No puede fallar. Escribe `lift` y úsala para poner `addTax` en la cadena. Calcula el valor con un primer paso que da `some(200)` y la línea `read`. Di qué ocurre si el primer paso da `none`."
+        "en": "You have a chain of `Logged<Option<A>>`. Now a step comes along that can't fail: `addTax: (cents: number) => Logged<number>` adds 10 percent and writes the line `tax`. Write `lift`, and use it to fit `addTax` into the chain. The first step gives `some(200)` and writes the line `read`. What comes out? And what if the first step gives `none`?",
+        "es": "Tienes una cadena de `Logged<Option<A>>`. Ahora llega un paso que no puede fallar: `addTax: (cents: number) => Logged<number>` añade el 10 por ciento y escribe la línea `tax`. Escribe `lift` y úsalo para encajar `addTax` en la cadena. El primer paso da `some(200)` y escribe la línea `read`. ¿Qué sale? ¿Y si el primer paso da `none`?"
       },
       "solution": {
-        "en": "`lift = (x) => ({ value: some(x.value), log: x.log })`. The chain calls `(cents) => lift(addTax(cents))`. The value is `some(220)`, and the record is `['read', 'tax']`. If the first step gives `none`, the chain does not call `addTax`, and the record is only `['read']`.",
-        "es": "`lift = (x) => ({ value: some(x.value), log: x.log })`. La cadena llama a `(cents) => lift(addTax(cents))`. El valor es `some(220)`, y el registro es `['read', 'tax']`. Si el primer paso da `none`, la cadena no llama a `addTax`, y el registro es solo `['read']`."
+        "en": "`lift = (x) => ({ value: some(x.value), log: x.log })`. In the chain you use `(cents) => lift(addTax(cents))`. That gives `some(220)` with the record `['read', 'tax']`. If the first step gives `none`, nobody calls `addTax`, and the record is just `['read']`.",
+        "es": "`lift = (x) => ({ value: some(x.value), log: x.log })`. En la cadena usas `(cents) => lift(addTax(cents))`. Eso da `some(220)` con el registro `['read', 'tax']`. Si el primer paso da `none`, nadie llama a `addTax`, y el registro es solo `['read']`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Puts the value in `some`. Keeps the line of the step. Calculates the tax. Says that the step does not run after a failure.",
-        "es": "Una respuesta completa cumple cuatro criterios. Pone el valor en `some`. Conserva la línea del paso. Calcula el impuesto. Dice que el paso no se ejecuta después de un fallo."
+        "en": "A complete answer does four things. You put the value into the box that's missing. You leave the line of the step as it is. You work out the amount with the tax. You say what happens to this step after a failure.",
+        "es": "Una respuesta completa hace cuatro cosas. Metes el valor en la caja que falta. Dejas como está la línea del paso. Calculas el importe con el impuesto. Dices qué pasa con este paso después de un fallo."
       },
       "fixtures": [
         "M32-LIFTED-TAX-VALUE",
@@ -6864,8 +6864,8 @@
       ],
       "hints": [
         {
-          "en": "`lift` changes only the value.",
-          "es": "`lift` cambia solo el valor."
+          "en": "One of the two boxes is missing. Put it around the value, and leave the trail alone.",
+          "es": "Falta una de las dos cajas. Pónsela al valor y deja en paz el rastro."
         }
       ]
     },
@@ -6891,16 +6891,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Fictional rule: \"Book the claims one after the other: 100, 250, −1 and 80 cents. A negative claim is wrong and stops the work. The budget must then have its old value. The number of the claims that the program looked at must stay.\" The budget is 1000 cents, and each booked claim is subtracted. Write the type of the result, and give the final budget and the number. Compare the final budget with the result of a simple loop that stops at the wrong claim.",
-        "es": "Regla ficticia: «Registra las reclamaciones una después de otra: 100, 250, −1 y 80 céntimos. Una reclamación negativa es incorrecta y para el trabajo. Entonces el presupuesto debe tener su valor antiguo. El número de reclamaciones que miró el programa debe quedar». El presupuesto es 1000 céntimos, y cada reclamación registrada se resta. Escribe el tipo del resultado y da el presupuesto final y el número. Compara el presupuesto final con el resultado de un bucle simple que para en la reclamación incorrecta."
+        "en": "A fictional rule says: \"Book the claims one after the other: 100, 250, −1 and 80 cents. A negative claim is wrong and stops the work. The budget must then have its old value. The number of the claims that the program looked at must stay.\" The budget is 1000 cents, and every claim that's booked is taken off. What's the type of the result? What are the budget and the number in the end? And what would a simple loop say, one that just stops at the wrong claim?",
+        "es": "Una regla ficticia dice: «Registra las reclamaciones una tras otra: 100, 250, −1 y 80 céntimos. Una reclamación negativa está mal y detiene el trabajo. El presupuesto debe tener entonces su valor antiguo. El número de reclamaciones que ha mirado el programa debe quedarse». El presupuesto es de 1000 céntimos, y se le resta cada reclamación registrada. ¿Cuál es el tipo del resultado? ¿Cuáles son al final el presupuesto y el número? ¿Y qué diría un bucle sencillo, que solo se detiene en la reclamación mala?"
       },
       "solution": {
-        "en": "The type is `{ seen: number; budget: Option<number> }`: the number is outside the failure, and the new budget is inside. The program looks at 100, 250 and −1, so `seen` is 3. The budget is `none`, so the old budget of 1000 stays. A simple loop would give 650.",
-        "es": "El tipo es `{ seen: number; budget: Option<number> }`: el número está fuera del fallo, y el presupuesto nuevo está dentro. El programa mira 100, 250 y −1, así que `seen` es 3. El presupuesto es `none`, así que queda el presupuesto antiguo de 1000. Un bucle simple daría 650."
+        "en": "`{ seen: number; budget: Option<number> }`. The number is outside the failure and stays, and the new budget is inside and is lost. The program looks at 100, 250 and −1, so `seen` is 3. The budget is `none`, so the old 1000 still holds. The simple loop would have said 650: two claims booked, although the rule wanted to forget them.",
+        "es": "`{ seen: number; budget: Option<number> }`. El número está fuera del fallo y se queda, y el presupuesto nuevo está dentro y se pierde. El programa mira 100, 250 y −1, así que `seen` es 3. El presupuesto es `none`, así que siguen valiendo los 1000 antiguos. El bucle sencillo habría dicho 650: dos reclamaciones registradas, aunque la regla quería olvidarlas."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Puts only the budget inside the failure. Counts the wrong claim also. Gives the old budget. Compares with the simple loop.",
-        "es": "Una respuesta completa cumple cuatro criterios. Pone solo el presupuesto dentro del fallo. Cuenta también la reclamación incorrecta. Da el presupuesto antiguo. Compara con el bucle simple."
+        "en": "A complete answer does four things. You decide what goes inside the failure and what stays outside. You count the wrong claim, because the program looked at it. You give the budget that the rule wants. You find out what the simple loop does wrong.",
+        "es": "Una respuesta completa hace cuatro cosas. Decides qué va dentro del fallo y qué se queda fuera. Cuentas la reclamación mala, porque el programa la ha mirado. Das el presupuesto que quiere la regla. Descubres qué hace mal el bucle sencillo."
       },
       "fixtures": [
         "M32-BUDGET-AFTER-FAILURE",
@@ -6908,8 +6908,8 @@
       ],
       "hints": [
         {
-          "en": "Which number must the failure remove?",
-          "es": "¿Qué número debe eliminar el fallo?"
+          "en": "For both numbers, ask: should a failure undo it?",
+          "es": "Pregunta por cada uno de los números: ¿debe deshacerlo un fallo?"
         }
       ]
     },
@@ -6936,16 +6936,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "The state is one of 3 colors, and the value is a `boolean`. The failure has no information. For one input state, the order (1) gives `Option<{ value, state }>`, and the order (2) gives `{ value: Option<boolean>, state }`. Count the possible results of each order. Say which order can show the state after a failure.",
-        "es": "El estado es uno de 3 colores, y el valor es un `boolean`. El fallo no tiene información. Con un estado de entrada, el orden (1) da `Option<{ value, state }>`, y el orden (2) da `{ value: Option<boolean>, state }`. Cuenta los resultados posibles de cada orden. Di qué orden puede mostrar el estado después de un fallo."
+        "en": "The state is one of 3 colors, and the value is a `boolean`. A failure says nothing about itself. You begin with a given state. With order (1) the result is `Option<{ value, state }>`, and with order (2) it's `{ value: Option<boolean>, state }`. How many different results are there in each case? And which order can still tell you the color after a failure?",
+        "es": "El estado es uno de 3 colores, y el valor es un `boolean`. Un fallo no dice nada de sí mismo. Empiezas en un estado dado. Con el orden (1) el resultado es `Option<{ value, state }>`, y con el orden (2) es `{ value: Option<boolean>, state }`. ¿Cuántos resultados distintos hay en cada caso? ¿Y qué orden puede decirte todavía el color después de un fallo?"
       },
       "solution": {
-        "en": "Order (1): 1 + 2 × 3 = 7. Order (2): (1 + 2) × 3 = 9. The numbers are different, so the two types are not isomorphic. Order (2) has 3 different failures, one for each state, so it shows the state after a failure.",
-        "es": "Orden (1): 1 + 2 × 3 = 7. Orden (2): (1 + 2) × 3 = 9. Los números son distintos, así que los dos tipos no son isomorfos. El orden (2) tiene 3 fallos distintos, uno para cada estado, así que muestra el estado después de un fallo."
+        "en": "Order (1): 1 + 2 × 3 = 7. Order (2): (1 + 2) × 3 = 9. Seven isn't nine, so the two types aren't isomorphic. Where do the extra two come from? With order (2) there's a failure for each color, 3 of them, and with order (1) there's only a single one. So it's order (2) that still knows the state after a failure.",
+        "es": "Orden (1): 1 + 2 × 3 = 7. Orden (2): (1 + 2) × 3 = 9. Siete no es nueve, así que los dos tipos no son isomorfos. ¿De dónde salen los dos de más? Con el orden (2) hay un fallo por cada color, 3 en total, y con el orden (1) hay uno solo. Así que es el orden (2) el que todavía conoce el estado después de un fallo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates 1 + 2 × 3. Calculates (1 + 2) × 3. Concludes that there is no isomorphism. Selects the order that keeps the state.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula 1 + 2 × 3. Calcula (1 + 2) × 3. Concluye que no hay isomorfismo. Elige el orden que conserva el estado."
+        "en": "A complete answer does four things. You count the results of the first order. You count the results of the second order. You say what the two numbers mean for an isomorphism. You name the order that still knows the state.",
+        "es": "Una respuesta completa hace cuatro cosas. Cuentas los resultados del primer orden. Cuentas los resultados del segundo orden. Dices qué significan los dos números para un isomorfismo. Nombras el orden que todavía conoce el estado."
       },
       "fixtures": [
         "M32-ORDER-ONE-COUNT",
@@ -6953,8 +6953,8 @@
       ],
       "hints": [
         {
-          "en": "An option adds 1, and a pair multiplies.",
-          "es": "Una opción suma 1, y un par multiplica."
+          "en": "\"Or\" adds and \"and\" multiplies, as in module 11.",
+          "es": "La «o» suma y la «y» multiplica, como en el módulo 11."
         }
       ]
     },
@@ -6982,16 +6982,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "The outer monad is the list: `of(a) = [a]`, and `chain` is `flatMap`. The option transformer gives a chain for `readonly Option<A>[]`. The first step gives `[some(1), none, some(5)]`. The next step for `n` gives `[some(n), some(n * 10)]`. Calculate the result. Say what occurs to the `none`.",
-        "es": "La mónada exterior es la lista: `of(a) = [a]`, y `chain` es `flatMap`. El transformador de opción da un `chain` para `readonly Option<A>[]`. El primer paso da `[some(1), none, some(5)]`. El paso siguiente con `n` da `[some(n), some(n * 10)]`. Calcula el resultado. Di qué ocurre con el `none`."
+        "en": "This time the outer monad is the list: `of(a) = [a]`, and `chain` is `flatMap`. The option transformer gives you a chain for `readonly Option<A>[]`. The first step gives `[some(1), none, some(5)]`, and the next step turns `n` into `[some(n), some(n * 10)]`. What comes out? And what becomes of the `none`?",
+        "es": "Esta vez la mónada de fuera es la lista: `of(a) = [a]`, y `chain` es `flatMap`. El transformador de opciones te da un chain para `readonly Option<A>[]`. El primer paso da `[some(1), none, some(5)]`, y el paso siguiente convierte `n` en `[some(n), some(n * 10)]`. ¿Qué sale? ¿Y qué es del `none`?"
       },
       "solution": {
-        "en": "The chain is `x.flatMap((o) => (o.tag === 'some' ? next(o.value) : [none]))`. The result is `[some(1), some(10), none, some(5), some(50)]`. The `none` stays as one element, because the transformer uses `of(none)`. The other answers continue. The transformer uses only `of` and `chain` of the outer monad.",
-        "es": "El `chain` es `x.flatMap((o) => (o.tag === 'some' ? next(o.value) : [none]))`. El resultado es `[some(1), some(10), none, some(5), some(50)]`. El `none` se queda como un elemento, porque el transformador usa `of(none)`. Las demás respuestas continúan. El transformador usa solo `of` y `chain` de la mónada exterior."
+        "en": "The chain is `x.flatMap((o) => (o.tag === 'some' ? next(o.value) : [none]))`, and out comes `[some(1), some(10), none, some(5), some(50)]`. The `none` can't go on, but it doesn't disappear either: `of(none)` puts it back as one element. The other answers aren't bothered by it. And all this needed nothing but the `of` and the `chain` of the list.",
+        "es": "El chain es `x.flatMap((o) => (o.tag === 'some' ? next(o.value) : [none]))`, y sale `[some(1), some(10), none, some(5), some(50)]`. El `none` no puede seguir, pero tampoco desaparece: `of(none)` lo vuelve a poner como un elemento. A las demás respuestas no les afecta. Y para todo esto no ha hecho falta más que el `of` y el `chain` de la lista."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Uses `flatMap` and looks at the option. Keeps the `none` as one element. Gives the complete list in order. Uses only the operations of the outer monad.",
-        "es": "Una respuesta completa cumple cuatro criterios. Usa `flatMap` y mira la opción. Conserva el `none` como un elemento. Da la lista completa en orden. Usa solo las operaciones de la mónada exterior."
+        "en": "A complete answer does four things. You look into each option before you go on. You know what happens to an empty answer. You write down the whole result in order. You only use `of` and `chain` of the list.",
+        "es": "Una respuesta completa hace cuatro cosas. Miras dentro de cada opción antes de seguir. Sabes qué pasa con una respuesta vacía. Escribes el resultado entero en orden. Usas solo el `of` y el `chain` de la lista."
       },
       "fixtures": [
         "M32-TRANSFORMED-LIST-LENGTH",
@@ -6999,8 +6999,8 @@
       ],
       "hints": [
         {
-          "en": "`of(none)` is a list with one element.",
-          "es": "`of(none)` es una lista con un elemento."
+          "en": "What's `of(none)` when `of(a)` is `[a]`?",
+          "es": "¿Qué es `of(none)` si `of(a)` es `[a]`?"
         }
       ]
     },

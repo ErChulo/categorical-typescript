@@ -127,16 +127,16 @@
   },
   "objectives": [
     {
-      "en": "Explain why two monads need new code to work together.",
-      "es": "Explicar por qué dos mónadas necesitan código nuevo para trabajar juntas."
+      "en": "Explain why two monads don't simply work together.",
+      "es": "Explicar por qué dos mónadas no trabajan juntas sin más."
     },
     {
-      "en": "Write the option transformer for another monad.",
-      "es": "Escribir el transformador de opción para otra mónada."
+      "en": "Write a helper that adds \"perhaps nothing\" to any other monad.",
+      "es": "Escribir una función que añada «quizá nada» a cualquier otra mónada."
     },
     {
-      "en": "Use `lift` for a step that cannot fail.",
-      "es": "Usar `lift` en un paso que no puede fallar."
+      "en": "Fit in a step that can't fail, with `lift`.",
+      "es": "Encajar un paso que no puede fallar, con `lift`."
     }
   ],
   "sections": [
@@ -147,38 +147,38 @@
       },
       "paragraphs": [
         {
-          "en": "The search found nothing, and that is acceptable. But the auditor still wants to know where you looked.",
-          "es": "La búsqueda no encontró nada, y eso es aceptable. Pero la persona que audita quiere saber dónde buscaste."
+          "en": "You've lost your keys. You've looked in your coat, in the kitchen and under the sofa. \"Where have you looked?\" asks somebody who'd like to help. It's a good question, and it's still a good question if you haven't found anything.",
+          "es": "Has perdido las llaves. Has mirado en el abrigo, en la cocina y debajo del sofá. «¿Dónde has mirado?», pregunta alguien que quiere ayudarte. Es una buena pregunta, y lo sigue siendo aunque no hayas encontrado nada."
         },
         {
           "en": "The rule (fictional): \"Find the employer of a member, and then the rate of this employer. Each search can fail. Write each search in the audit record, also when the search fails. After a failure, do not search more.\"",
-          "es": "La regla (ficticia): «Encuentra el empleador de un miembro y después la tasa de ese empleador. Cada búsqueda puede fallar. Escribe cada búsqueda en el registro de auditoría, también cuando falla. Después de un fallo, no busques más»."
+          "es": "La regla (ficticia): «Busca la empresa de un miembro y después la tasa de esa empresa. Cada búsqueda puede fallar. Escribe cada búsqueda en el registro de auditoría, también cuando falle. Después de un fallo, no busques más»."
         },
         {
-          "en": "There are two effects: a value can be absent, and each step adds a line to a record.",
-          "es": "Hay dos efectos: un valor puede faltar, y cada paso añade una línea a un registro."
+          "en": "So two things happen at once here. You may come back with nothing, and in any case you leave a trail. Each of the two you know already. But how do they go together?",
+          "es": "Así que aquí pasan dos cosas a la vez. Puede que vuelvas sin nada y, en cualquier caso, dejas un rastro. Cada una ya la conoces. Pero ¿cómo van juntas?"
         }
       ]
     },
     {
       "heading": {
-        "en": "A log and two `if` statements",
-        "es": "Un registro y dos sentencias `if`"
+        "en": "Write it down, look, ask, and again",
+        "es": "Apunta, mira, pregunta, y otra vez"
       },
       "paragraphs": [
         {
-          "en": "The simple solution has a variable `log`, two searches and one `if` after each search. With two steps it is clear and correct.",
-          "es": "La solución simple tiene una variable `log`, dos búsquedas y un `if` después de cada búsqueda. Con dos pasos es clara y correcta."
+          "en": "A list called `log`, two searches, and after each one an `if`. With two steps that's clear, and you wouldn't want it any other way.",
+          "es": "Una lista llamada `log`, dos búsquedas y, después de cada una, un `if`. Con dos pasos es claro, y no lo querrías de otra manera."
         },
         {
-          "en": "With five steps there are five `if` statements and five joins of the record. If one join is missing, the audit record is not complete, and nobody sees it.",
-          "es": "Con cinco pasos hay cinco `if` y cinco uniones del registro. Si falta una unión, el registro de auditoría no está completo, y nadie lo ve."
+          "en": "With five steps there are five `if`s and five lines that write in the log. All of them look alike, so your eye slides over them. One day somebody puts in a sixth step and forgets its line in the log. The program goes on finding the right rates, and that the trail has a gap comes out at the audit.",
+          "es": "Con cinco pasos hay cinco `if` y cinco líneas que apuntan en el registro. Todas se parecen, así que la vista resbala por encima. Un día alguien añade un sexto paso y olvida su línea del registro. El programa sigue encontrando las tasas correctas, y que el rastro tiene un hueco se descubre en la auditoría."
         }
       ],
       "predict": {
         "question": {
-          "en": "The table has no member `P-7`. How many lines does the record of this search have?",
-          "es": "La tabla no tiene al miembro `P-7`. ¿Cuántas líneas tiene el registro de esta búsqueda?"
+          "en": "There's no member `P-7` in the table. How many lines are there in the record of this search?",
+          "es": "En la tabla no hay ningún miembro `P-7`. ¿Cuántas líneas hay en el registro de esta búsqueda?"
         },
         "options": [
           {
@@ -188,8 +188,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The rule asks for a line also when the search fails.",
-              "es": "La regla pide una línea también cuando la búsqueda falla."
+              "en": "We did look, and the rule wants a line for each search, whether we find something or not.",
+              "es": "Hemos buscado, y la regla quiere una línea por cada búsqueda, encontremos algo o no."
             }
           },
           {
@@ -199,8 +199,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The line for the employer is there. The search for the rate does not start.",
-              "es": "La línea del empleador está ahí. La búsqueda de la tasa no empieza."
+              "en": "Right. We looked for the employer, and that's in the record. There was nothing to look for after that.",
+              "es": "Eso es. Buscamos la empresa, y eso está en el registro. Después ya no había nada que buscar."
             }
           },
           {
@@ -210,8 +210,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "There is no employer, so there is no second search.",
-              "es": "No hay empleador, así que no hay una segunda búsqueda."
+              "en": "Without an employer, whose rate would you look for? The second search never happens.",
+              "es": "Sin empresa, ¿la tasa de quién buscarías? La segunda búsqueda no llega a hacerse."
             }
           }
         ]
@@ -219,27 +219,27 @@
     },
     {
       "heading": {
-        "en": "The transformer",
-        "es": "El transformador"
+        "en": "Look into both boxes",
+        "es": "Mira en las dos cajas"
       },
       "paragraphs": [
         {
-          "en": "Module 26 shows `chain` for one effect. Here one step gives `Logged<Option<A>>`. The `chain` of `Logged` gives an `Option<A>` to the next step, but the next step wants an `A`. So the two `chain` functions are not sufficient.",
-          "es": "El módulo 26 muestra `chain` para un efecto. Aquí un paso da `Logged<Option<A>>`. El `chain` de `Logged` da un `Option<A>` al paso siguiente, pero el paso siguiente quiere un `A`. Por eso las dos funciones `chain` no son suficientes."
+          "en": "Each step gives a `Logged<Option<A>>`: outside a box with a trail, inside a box that may be empty. In module 26 you learned `chain` for one box. If you use the `chain` of `Logged` here, it opens the outer box, looks after the trail and hands the next step what's inside. But that's an `Option<A>`, still packed, and the next step wants an `A`. It doesn't fit, and there's no general way to make one `chain` out of any two.",
+          "es": "Cada paso da un `Logged<Option<A>>`: por fuera, una caja con un rastro; por dentro, una caja que puede estar vacía. En el módulo 26 aprendiste `chain` para una caja. Si usas aquí el `chain` de `Logged`, abre la caja de fuera, se ocupa del rastro y le pasa al siguiente paso lo que hay dentro. Pero eso es un `Option<A>`, todavía empaquetado, y el siguiente paso quiere un `A`. No encaja, y no hay una manera general de hacer un solo `chain` a partir de dos cualesquiera."
         },
         {
-          "en": "`optionT(monad)` takes the monad on the outside and gives a new `chain`. It uses the outer `chain`. If the inner value is present, it calls the next step. If it is absent, it stops with `none`. It asks nothing about the record, so it works for each outer monad.",
-          "es": "`optionT(monad)` toma la mónada exterior y da un nuevo `chain`. Usa el `chain` exterior. Si el valor interior está presente, llama al paso siguiente. Si falta, para con `none`. No pregunta nada sobre el registro, así que trabaja con cualquier mónada exterior."
+          "en": "But with \"perhaps nothing\" on the inside, there is a way. Let the outer `chain` open its box. Then look into the inner one. If there's a value, go on with the next step. If there isn't, stop, and say `none`. That's all there is to `optionT(monad)`. Notice what isn't in it: not a word about trails. It works with whatever is outside. Something that takes a monad and gives you a monad with one more ability is called a **monad transformer**.",
+          "es": "Pero con «quizá nada» por dentro, sí la hay. Deja que el `chain` de fuera abra su caja. Mira después en la de dentro. Si hay un valor, sigue con el siguiente paso. Si no, para y di `none`. Eso es todo lo que hace `optionT(monad)`. Fíjate en lo que no aparece: ni una palabra sobre rastros. Funciona con lo que haya fuera, sea lo que sea. Algo que toma una mónada y te da una mónada con una habilidad más se llama **transformador de mónadas**."
         },
         {
-          "en": "`lift` takes a step with only the outer effect and puts its value in `some`. Use it for a step that writes a line and cannot fail.",
-          "es": "`lift` toma un paso con solo el efecto exterior y pone su valor en `some`. Úsalo en un paso que escribe una línea y no puede fallar."
+          "en": "And if a step only leaves a trail and can't fail? Then it gives you a `Logged<A>`, and the inner box is missing. `lift` puts it around.",
+          "es": "¿Y si un paso solo deja rastro y no puede fallar? Entonces te da un `Logged<A>`, y falta la caja de dentro. `lift` se la pone."
         }
       ],
       "figure": {
         "caption": {
-          "en": "Two calls of `memberRate`. Each arrow is one search, and it writes one line in the record. A call that comes to `none` has no value, but its lines stay.",
-          "es": "Dos llamadas a `memberRate`. Cada flecha es una búsqueda, y escribe una línea en el registro. Una llamada que llega a `none` no tiene valor, pero sus líneas se quedan."
+          "en": "Two calls of `memberRate`. Each arrow is a search, and leaves a line behind. If you end up at `none`, you have no value, but the lines are still there.",
+          "es": "Dos llamadas a `memberRate`. Cada flecha es una búsqueda y deja una línea. Si acabas en `none`, no tienes ningún valor, pero las líneas siguen ahí."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -336,8 +336,8 @@
         },
         "check": {
           "question": {
-            "en": "The office adds a rate for `E-9`. What changes in the result for `P-2`?",
-            "es": "La oficina añade una tasa para `E-9`. ¿Qué cambia en el resultado de `P-2`?"
+            "en": "The office puts a rate for `E-9` into the table. What's different now in the result for `P-2`?",
+            "es": "La oficina pone en la tabla una tasa para `E-9`. ¿Qué cambia ahora en el resultado de `P-2`?"
           },
           "options": [
             {
@@ -347,8 +347,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The two searches occurred before also. Now the second one finds a rate.",
-                "es": "Las dos búsquedas ocurrían también antes. Ahora la segunda encuentra una tasa."
+                "en": "Right. We made both searches before too. Now the second one finds something.",
+                "es": "Eso es. Antes también hacíamos las dos búsquedas. Ahora la segunda encuentra algo."
               }
             },
             {
@@ -358,8 +358,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The record had the two lines already.",
-                "es": "El registro ya tenía las dos líneas."
+                "en": "Both lines were there already.",
+                "es": "Las dos líneas ya estaban ahí."
               }
             },
             {
@@ -369,8 +369,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "A search writes its line before anybody knows if it finds a value.",
-                "es": "Una búsqueda escribe su línea antes de que alguien sepa si encuentra un valor."
+                "en": "A search writes its line before anybody knows how it'll turn out.",
+                "es": "Una búsqueda escribe su línea antes de que nadie sepa cómo va a acabar."
               }
             }
           ]
@@ -379,21 +379,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Does the trail survive?",
+        "es": "¿Sobrevive el rastro?"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the steps fit, and that you do not use an optional value as a normal value. It does not check that each search writes a line.",
-          "es": "El compilador comprueba que los pasos encajen y que no uses un valor opcional como un valor normal. No comprueba que cada búsqueda escriba una línea."
+          "en": "The compiler checks that the steps fit together, and that nobody uses a value that may be missing. If a search forgets to write its line, it won't notice. But now there's only one place where that could happen, in `find`.",
+          "es": "El compilador comprueba que los pasos encajen y que nadie use un valor que puede faltar. Si una búsqueda olvida escribir su línea, no se da cuenta. Pero ahora solo hay un sitio donde eso podría pasar, en `find`."
         },
         {
-          "en": "The tests sample a complete search and a failure at each step. They compare the value and the record.",
-          "es": "Las pruebas muestrean una búsqueda completa y un fallo en cada paso. Comparan el valor y el registro."
+          "en": "The tests let the search succeed, and fail at each of the two steps, and they always compare the trail as well.",
+          "es": "Las pruebas hacen que la búsqueda salga bien y que falle en cada uno de los dos pasos, y siempre comparan también el rastro."
         },
         {
-          "en": "A proof about a failure: if the first step gives `none` with the record `l`, the new `chain` calls `monad.of(none)`. For `Logged`, `of` has an empty record. The outer `chain` joins `l` and the empty record, and this is `l`. So the line of the failed search stays, and no line comes after it.",
-          "es": "Una demostración sobre un fallo: si el primer paso da `none` con el registro `l`, el nuevo `chain` llama a `monad.of(none)`. En `Logged`, `of` tiene un registro vacío. El `chain` exterior une `l` y el registro vacío, y esto es `l`. Por eso la línea de la búsqueda fallida se queda, y ninguna línea llega después."
+          "en": "What if the first step fails, with the trail `l`? Then `optionT` calls `monad.of(none)`, and for `Logged`, `of` has an empty trail. The outer `chain` joins the two trails: `l` and nothing. That's `l`. So the line of the search that failed is kept, and none comes after it. That's just what the rule wanted.",
+          "es": "¿Y si falla el primer paso, con el rastro `l`? Entonces `optionT` llama a `monad.of(none)`, y con `Logged`, `of` lleva un rastro vacío. El `chain` de fuera une los dos rastros: `l` y nada. Eso es `l`. Así que la línea de la búsqueda fallida se conserva, y no viene ninguna detrás. Es justo lo que quería la regla."
         }
       ],
       "evidence": [
@@ -405,8 +405,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare checks by hand with an option transformer.",
-      "es": "Continúa en pension-lab. Compara las comprobaciones a mano con un transformador de opción."
+      "en": "In `pension-lab`, teach a search to leave a trail and to come back with nothing.",
+      "es": "En `pension-lab`, enseña a una búsqueda a dejar rastro y a volver sin nada."
     },
     "steps": [
       {
@@ -414,7 +414,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -423,8 +423,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "A `Map` gives the value for a key, or `undefined`. The data is synthetic.",
-          "es": "Un `Map` da el valor de una clave, o `undefined`. Los datos son sintéticos."
+          "en": "A `Map` is a table: you give it a key, and get the value or `undefined`. All the data is made up.",
+          "es": "Un `Map` es una tabla: le das una clave y obtienes el valor o `undefined`. Todos los datos son inventados."
         }
       },
       {
@@ -432,8 +432,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`Kinds` is the table of containers from lesson 21.2. `memberRate` has no `if`.",
-          "es": "`Kinds` es la tabla de contenedores de la lección 21.2. `memberRate` no tiene ningún `if`."
+          "en": "Take your time with `optionT`. Everything outside comes from `monad`, and the only question it asks is `option.tag === 'some'`. In `memberRate`, there isn't a single `if` left. (`Kinds` is the table from lesson 21.2.)",
+          "es": "Tómate tu tiempo con `optionT`. Todo lo de fuera viene de `monad`, y la única pregunta que hace es `option.tag === 'some'`. En `memberRate` no queda ni un `if`. (`Kinds` es la tabla de la lección 21.2)."
         }
       },
       {
@@ -441,8 +441,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors.",
-          "es": "Las dos líneas marcadas son errores esperados."
+          "en": "Two errors on purpose. The first is the one we've been talking about: a single `chain` isn't enough.",
+          "es": "Dos errores a propósito. El primero es del que hemos hablado: con un solo `chain` no basta."
         }
       },
       {
@@ -450,8 +450,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The second test looks at the record after a failure.",
-          "es": "La segunda prueba mira el registro después de un fallo."
+          "en": "The second test looks at the trail after a failure. The last one fits in a step that can't fail.",
+          "es": "La segunda prueba mira el rastro después de un fallo. La última encaja un paso que no puede fallar."
         }
       },
       {
@@ -459,8 +459,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -479,34 +479,34 @@
     {
       "id": "M32.L1.P1",
       "question": {
-        "en": "Give the value and the record of `search.chain(search.of('P-1'), employerOf)`. Which law of module 26 is this?",
-        "es": "Da el valor y el registro de `search.chain(search.of('P-1'), employerOf)`. ¿Qué ley del módulo 26 es esta?"
+        "en": "What are the value and the record of `search.chain(search.of('P-1'), employerOf)`? You've seen this in module 26. Which law is it?",
+        "es": "¿Cuáles son el valor y el registro de `search.chain(search.of('P-1'), employerOf)`? Esto lo viste en el módulo 26. ¿Qué ley es?"
       },
       "answer": {
-        "en": "The value is `some('E-1')`, and the record is `['employer of P-1']`. It is equal to `employerOf('P-1')`. This is the left identity law.",
-        "es": "El valor es `some('E-1')`, y el registro es `['employer of P-1']`. Es igual a `employerOf('P-1')`. Es la ley de identidad por la izquierda."
+        "en": "The value is `some('E-1')`, and the record is `['employer of P-1']`, just as if you'd called `employerOf('P-1')`. It's left identity: wrap something up and go straight on, and you might as well not have wrapped it.",
+        "es": "El valor es `some('E-1')`, y el registro es `['employer of P-1']`, igual que si hubieras llamado a `employerOf('P-1')`. Es la identidad izquierda: si envuelves algo y sigues enseguida, lo mismo daba no envolverlo."
       }
     },
     {
       "id": "M32.L1.P2",
       "question": {
-        "en": "Write the outer monad `list` for the table. What does `optionT(list)` mean for a search with many answers?",
-        "es": "Escribe la mónada exterior `list` de la tabla. ¿Qué significa `optionT(list)` en una búsqueda con muchas respuestas?"
+        "en": "The table `Kinds` also has a row for lists. Write the monad `list` for it. What could `optionT(list)` be good for?",
+        "es": "La tabla `Kinds` tiene también una fila para las listas. Escribe la mónada `list`. ¿Para qué podría servir `optionT(list)`?"
       },
       "answer": {
-        "en": "`of: (value) => [value]` and `chain: (x, next) => x.flatMap((value) => next(value))`. The result is a list of options: each answer can be present or absent. An absent answer stays in the list as `none`, and the other answers continue.",
-        "es": "`of: (value) => [value]` y `chain: (x, next) => x.flatMap((value) => next(value))`. El resultado es una lista de opciones: cada respuesta puede estar o faltar. Una respuesta que falta se queda en la lista como `none`, y las demás continúan."
+        "en": "`of: (value) => [value]` and `chain: (x, next) => x.flatMap((value) => next(value))`. Then you have a search that can have several answers, and some of them may be empty. An empty one stays in the list as `none`, and the others go on. You didn't have to touch `optionT` for that.",
+        "es": "`of: (value) => [value]` y `chain: (x, next) => x.flatMap((value) => next(value))`. Entonces tienes una búsqueda que puede dar varias respuestas, y algunas pueden estar vacías. Una vacía se queda en la lista como `none`, y las demás siguen. Para eso no has tenido que tocar `optionT`."
       }
     },
     {
       "id": "M32.L1.P3",
       "question": {
-        "en": "New fictional rule: \"After the rate, find the limit of the rate in a third table. A rate can have no limit there.\" The third table has rates as text keys. Write the new last step.",
-        "es": "Regla ficticia nueva: «Después de la tasa, encuentra el límite de la tasa en una tercera tabla. Una tasa puede no tener límite ahí». La tercera tabla tiene las tasas como claves de texto. Escribe el último paso nuevo."
+        "en": "A new fictional rule: \"After the rate, find the limit of the rate in a third table. A rate can have no limit there.\" In the third table, the keys are rates as texts. Write the new last step.",
+        "es": "Una nueva regla ficticia: «Después de la tasa, busca el límite de la tasa en una tercera tabla. Ahí una tasa puede no tener límite». En la tercera tabla, las claves son tasas escritas como texto. Escribe el nuevo último paso."
       },
       "answer": {
-        "en": "Add a table `limits: ReadonlyMap<string, number>` and `const limitOf = find(limits, 'limit')`. Then write `search.chain<number, number>(memberRate(id), (rate) => limitOf(String(rate)))`. The record gets the line `limit of 5` for the member P-1. No earlier step changes.",
-        "es": "Añade una tabla `limits: ReadonlyMap<string, number>` y `const limitOf = find(limits, 'limit')`. Después escribe `search.chain<number, number>(memberRate(id), (rate) => limitOf(String(rate)))`. El registro recibe la línea `limit of 5` con el miembro P-1. Ningún paso anterior cambia."
+        "en": "You need a table `limits: ReadonlyMap<string, number>` and `const limitOf = find(limits, 'limit')`. And then: `search.chain<number, number>(memberRate(id), (rate) => limitOf(String(rate)))`. For P-1, the line `limit of 5` joins the trail. You didn't write an `if`, and nobody had to think of the log.",
+        "es": "Necesitas una tabla `limits: ReadonlyMap<string, number>` y `const limitOf = find(limits, 'limit')`. Y después: `search.chain<number, number>(memberRate(id), (rate) => limitOf(String(rate)))`. Con P-1, la línea `limit of 5` se suma al rastro. No has escrito ningún `if`, y nadie ha tenido que acordarse del registro."
       }
     }
   ]

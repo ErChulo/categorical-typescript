@@ -15196,12 +15196,12 @@
         {
           "id": "two-effects-type",
           "title": {
-            "en": "Join a record and a missing value",
-            "es": "Une un registro y un valor que falta"
+            "en": "A trail, and perhaps nothing",
+            "es": "Un rastro y quizá nada"
           },
           "prompt": {
-            "en": "`Logged<A>` is `{ value: A; log: string[] }`. Two steps are `findPlan: (id: string) => Logged<Option<string>>` and `findFee: (plan: string) => Logged<Option<number>>`. Explain why `chain` of `Logged` cannot join them directly. Write the chain for `Logged<Option<A>>`. Give the record when `findPlan` fails, if each step writes one line.",
-            "es": "`Logged<A>` es `{ value: A; log: string[] }`. Dos pasos son `findPlan: (id: string) => Logged<Option<string>>` y `findFee: (plan: string) => Logged<Option<number>>`. Explica por qué `chain` de `Logged` no puede unirlos directamente. Escribe el `chain` para `Logged<Option<A>>`. Da el registro cuando falla `findPlan`, si cada paso escribe una línea."
+            "en": "`Logged<A>` is `{ value: A; log: string[] }`. You have two steps, `findPlan: (id: string) => Logged<Option<string>>` and `findFee: (plan: string) => Logged<Option<number>>`, and each writes one line. Why can't the `chain` of `Logged` join them as they are? Write a chain for `Logged<Option<A>>`. And what does the record look like if `findPlan` finds nothing?",
+            "es": "`Logged<A>` es `{ value: A; log: string[] }`. Tienes dos pasos, `findPlan: (id: string) => Logged<Option<string>>` y `findFee: (plan: string) => Logged<Option<number>>`, y cada uno escribe una línea. ¿Por qué el `chain` de `Logged` no puede unirlos tal como están? Escribe un chain para `Logged<Option<A>>`. ¿Y cómo queda el registro si `findPlan` no encuentra nada?"
           },
           "bankItemIds": [
             "B-MA05-0033"
@@ -15211,32 +15211,32 @@
               "id": "types",
               "points": 5,
               "text": {
-                "en": "Finds the types that do not agree.",
-                "es": "Encuentra los tipos que no concuerdan."
+                "en": "You point at the place where the types don't fit.",
+                "es": "Señalas el sitio donde los tipos no encajan."
               }
             },
             {
               "id": "present",
               "points": 5,
               "text": {
-                "en": "Calls the next step for a present value.",
-                "es": "Llama al paso siguiente con un valor presente."
+                "en": "You go on only if there's a value.",
+                "es": "Sigues solo si hay un valor."
               }
             },
             {
               "id": "absent",
               "points": 5,
               "text": {
-                "en": "Keeps the record after a failure.",
-                "es": "Conserva el registro después de un fallo."
+                "en": "You keep the trail when there's nothing.",
+                "es": "Conservas el rastro cuando no hay nada."
               }
             },
             {
               "id": "join",
               "points": 5,
               "text": {
-                "en": "Joins the records in order.",
-                "es": "Une los registros en orden."
+                "en": "You join the trails in the right order.",
+                "es": "Unes los rastros en el orden correcto."
               }
             }
           ],
@@ -15244,39 +15244,55 @@
             {
               "id": "log-after-first-failure",
               "prompt": {
-                "en": "How many lines does the record have when `findPlan` fails? Give a number.",
-                "es": "¿Cuántas líneas tiene el registro cuando falla `findPlan`? Da un número."
+                "en": "How many lines are in the record if `findPlan` finds nothing?",
+                "es": "¿Cuántas líneas hay en el registro si `findPlan` no encuentra nada?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Which of the steps have been run by then?",
+                "es": "¿Qué pasos se han hecho hasta ese momento?"
+              },
+              "why": {
+                "en": "`findPlan` has written its line, and `findFee` never gets its turn.",
+                "es": "`findPlan` ha escrito su línea, y a `findFee` no le llega el turno."
+              }
             },
             {
               "id": "log-after-second-failure",
               "prompt": {
-                "en": "How many lines does the record have when `findPlan` succeeds and `findFee` fails? Give a number.",
-                "es": "¿Cuántas líneas tiene el registro cuando `findPlan` tiene éxito y `findFee` falla? Da un número."
+                "en": "And if `findPlan` finds a plan, but `findFee` finds nothing?",
+                "es": "¿Y si `findPlan` encuentra un plan, pero `findFee` no encuentra nada?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "A search leaves a line, even if it comes back with nothing.",
+                "es": "Una búsqueda deja una línea aunque vuelva sin nada."
+              },
+              "why": {
+                "en": "Both steps have searched, so both have left a line.",
+                "es": "Los dos pasos han buscado, así que los dos han dejado una línea."
+              }
             }
           ]
         },
         {
           "id": "lift-a-step",
           "title": {
-            "en": "Lift a step that cannot fail",
-            "es": "Eleva un paso que no puede fallar"
+            "en": "A step that can't fail",
+            "es": "Un paso que no puede fallar"
           },
           "prompt": {
-            "en": "In a chain of `Logged<Option<A>>`, a step `addTax: (cents: number) => Logged<number>` adds 10 percent and writes the line `tax`. It cannot fail. Write `lift`, and use it to put `addTax` in the chain. Calculate the value for a first step that gives `some(200)` and the line `read`. Say what occurs if the first step gives `none`.",
-            "es": "En una cadena de `Logged<Option<A>>`, un paso `addTax: (cents: number) => Logged<number>` suma un 10 por ciento y escribe la línea `tax`. No puede fallar. Escribe `lift` y úsala para poner `addTax` en la cadena. Calcula el valor con un primer paso que da `some(200)` y la línea `read`. Di qué ocurre si el primer paso da `none`."
+            "en": "You have a chain of `Logged<Option<A>>`. Now a step comes along that can't fail: `addTax: (cents: number) => Logged<number>` adds 10 percent and writes the line `tax`. Write `lift`, and use it to fit `addTax` into the chain. The first step gives `some(200)` and writes the line `read`. What comes out? And what if the first step gives `none`?",
+            "es": "Tienes una cadena de `Logged<Option<A>>`. Ahora llega un paso que no puede fallar: `addTax: (cents: number) => Logged<number>` añade el 10 por ciento y escribe la línea `tax`. Escribe `lift` y úsalo para encajar `addTax` en la cadena. El primer paso da `some(200)` y escribe la línea `read`. ¿Qué sale? ¿Y si el primer paso da `none`?"
           },
           "bankItemIds": [
             "B-MA05-0034"
@@ -15286,32 +15302,32 @@
               "id": "lift",
               "points": 5,
               "text": {
-                "en": "Puts the value in `some`.",
-                "es": "Pone el valor en `some`."
+                "en": "You put the value into the box that's missing.",
+                "es": "Metes el valor en la caja que falta."
               }
             },
             {
               "id": "record",
               "points": 5,
               "text": {
-                "en": "Keeps the line of the step.",
-                "es": "Conserva la línea del paso."
+                "en": "You leave the line of the step as it is.",
+                "es": "Dejas como está la línea del paso."
               }
             },
             {
               "id": "value",
               "points": 5,
               "text": {
-                "en": "Calculates the tax.",
-                "es": "Calcula el impuesto."
+                "en": "You work out the amount with the tax.",
+                "es": "Calculas el importe con el impuesto."
               }
             },
             {
               "id": "none",
               "points": 5,
               "text": {
-                "en": "Says that the step does not run after a failure.",
-                "es": "Dice que el paso no se ejecuta después de un fallo."
+                "en": "You say what happens to this step after a failure.",
+                "es": "Dices qué pasa con este paso después de un fallo."
               }
             }
           ],
@@ -15319,34 +15335,50 @@
             {
               "id": "lifted-tax-value",
               "prompt": {
-                "en": "Give the number in the final `some`, in cents.",
-                "es": "Da el número del `some` final, en céntimos."
+                "en": "Which number is in the `some` at the end, in cents?",
+                "es": "¿Qué número hay en el `some` del final, en céntimos?"
               },
               "answers": [
                 "220"
-              ]
+              ],
+              "hint": {
+                "en": "What's 10 percent of 200? Add it on.",
+                "es": "¿Cuánto es el 10 por ciento de 200? Súmalo."
+              },
+              "why": {
+                "en": "200 + 20 = 220.",
+                "es": "200 + 20 = 220."
+              }
             },
             {
               "id": "lifted-tax-skipped",
               "prompt": {
-                "en": "The first step gives `none`. Is the line `tax` in the record? Answer yes or no.",
-                "es": "El primer paso da `none`. ¿Está la línea `tax` en el registro? Responde sí o no."
+                "en": "Say the first step gives `none`. Is the line `tax` in the record?",
+                "es": "Digamos que el primer paso da `none`. ¿Está la línea `tax` en el registro?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "What would `addTax` calculate with?",
+                "es": "¿Con qué calcularía `addTax`?"
+              },
+              "why": {
+                "en": "There are no cents to calculate with, so `addTax` is never called and writes nothing.",
+                "es": "No hay céntimos con los que calcular, así que a `addTax` no se la llama y no escribe nada."
+              }
             }
           ]
         },
         {
           "id": "what-stays",
           "title": {
-            "en": "Decide what stays after a failure",
-            "es": "Decide qué queda después de un fallo"
+            "en": "What's to be forgotten?",
+            "es": "¿Qué hay que olvidar?"
           },
           "prompt": {
-            "en": "Fictional rule: \"Book the claims one after the other: 100, 250, −1 and 80 cents. A negative claim is wrong and stops the work. The budget must then have its old value. The number of the claims that the program looked at must stay.\" The budget is 1000 cents, and each booked claim is subtracted. Write the type of the result, and give the final budget and the number. Compare the final budget with the result of a simple loop that stops at the wrong claim.",
-            "es": "Regla ficticia: «Registra las reclamaciones una después de otra: 100, 250, −1 y 80 céntimos. Una reclamación negativa es incorrecta y para el trabajo. Entonces el presupuesto debe tener su valor antiguo. El número de reclamaciones que miró el programa debe quedar». El presupuesto es 1000 céntimos, y cada reclamación registrada se resta. Escribe el tipo del resultado y da el presupuesto final y el número. Compara el presupuesto final con el resultado de un bucle simple que para en la reclamación incorrecta."
+            "en": "A fictional rule says: \"Book the claims one after the other: 100, 250, −1 and 80 cents. A negative claim is wrong and stops the work. The budget must then have its old value. The number of the claims that the program looked at must stay.\" The budget is 1000 cents, and every claim that's booked is taken off. What's the type of the result? What are the budget and the number in the end? And what would a simple loop say, one that just stops at the wrong claim?",
+            "es": "Una regla ficticia dice: «Registra las reclamaciones una tras otra: 100, 250, −1 y 80 céntimos. Una reclamación negativa está mal y detiene el trabajo. El presupuesto debe tener entonces su valor antiguo. El número de reclamaciones que ha mirado el programa debe quedarse». El presupuesto es de 1000 céntimos, y se le resta cada reclamación registrada. ¿Cuál es el tipo del resultado? ¿Cuáles son al final el presupuesto y el número? ¿Y qué diría un bucle sencillo, que solo se detiene en la reclamación mala?"
           },
           "bankItemIds": [
             "B-MA03-0022"
@@ -15356,32 +15388,32 @@
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Puts only the budget inside the failure.",
-                "es": "Pone solo el presupuesto dentro del fallo."
+                "en": "You decide what goes inside the failure and what stays outside.",
+                "es": "Decides qué va dentro del fallo y qué se queda fuera."
               }
             },
             {
               "id": "seen",
               "points": 5,
               "text": {
-                "en": "Counts the wrong claim also.",
-                "es": "Cuenta también la reclamación incorrecta."
+                "en": "You count the wrong claim, because the program looked at it.",
+                "es": "Cuentas la reclamación mala, porque el programa la ha mirado."
               }
             },
             {
               "id": "budget",
               "points": 5,
               "text": {
-                "en": "Gives the old budget.",
-                "es": "Da el presupuesto antiguo."
+                "en": "You give the budget that the rule wants.",
+                "es": "Das el presupuesto que quiere la regla."
               }
             },
             {
               "id": "compare",
               "points": 5,
               "text": {
-                "en": "Compares with the simple loop.",
-                "es": "Compara con el bucle simple."
+                "en": "You find out what the simple loop does wrong.",
+                "es": "Descubres qué hace mal el bucle sencillo."
               }
             }
           ],
@@ -15389,39 +15421,55 @@
             {
               "id": "budget-after-failure",
               "prompt": {
-                "en": "Give the final budget, in cents.",
-                "es": "Da el presupuesto final, en céntimos."
+                "en": "What's the budget in the end, in cents?",
+                "es": "¿Cuánto es el presupuesto al final, en céntimos?"
               },
               "answers": [
                 "1000",
                 "1,000",
                 "1 000",
                 "1.000"
-              ]
+              ],
+              "hint": {
+                "en": "Has the work been stopped? Then what does the rule say about the budget?",
+                "es": "¿Se ha detenido el trabajo? Entonces, ¿qué dice la regla del presupuesto?"
+              },
+              "why": {
+                "en": "There was a wrong claim, so the budget is as at the start. The 100 and the 250 are forgotten.",
+                "es": "Ha habido una reclamación mala, así que el presupuesto queda como al principio. Los 100 y los 250 se olvidan."
+              }
             },
             {
               "id": "claims-seen",
               "prompt": {
-                "en": "Give the number of the claims that the program looked at.",
-                "es": "Da el número de reclamaciones que miró el programa."
+                "en": "How many claims did the program look at?",
+                "es": "¿Cuántas reclamaciones ha mirado el programa?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "How do you know that a claim is wrong without looking at it?",
+                "es": "¿Cómo sabes que una reclamación está mal sin mirarla?"
+              },
+              "why": {
+                "en": "100, 250 and −1. After that it stopped, so nobody has seen the 80.",
+                "es": "100, 250 y −1. Después se detuvo, así que los 80 no los ha visto nadie."
+              }
             }
           ]
         },
         {
           "id": "count-two-orders",
           "title": {
-            "en": "Count the results of two orders",
-            "es": "Cuenta los resultados de dos órdenes"
+            "en": "Count the possible endings",
+            "es": "Cuenta los finales posibles"
           },
           "prompt": {
-            "en": "The state is one of 3 colors, and the value is a `boolean`. The failure has no information. For one input state, the order (1) gives `Option<{ value, state }>`, and the order (2) gives `{ value: Option<boolean>, state }`. Count the possible results of each order. Say which order can show the state after a failure.",
-            "es": "El estado es uno de 3 colores, y el valor es un `boolean`. El fallo no tiene información. Con un estado de entrada, el orden (1) da `Option<{ value, state }>`, y el orden (2) da `{ value: Option<boolean>, state }`. Cuenta los resultados posibles de cada orden. Di qué orden puede mostrar el estado después de un fallo."
+            "en": "The state is one of 3 colors, and the value is a `boolean`. A failure says nothing about itself. You begin with a given state. With order (1) the result is `Option<{ value, state }>`, and with order (2) it's `{ value: Option<boolean>, state }`. How many different results are there in each case? And which order can still tell you the color after a failure?",
+            "es": "El estado es uno de 3 colores, y el valor es un `boolean`. Un fallo no dice nada de sí mismo. Empiezas en un estado dado. Con el orden (1) el resultado es `Option<{ value, state }>`, y con el orden (2) es `{ value: Option<boolean>, state }`. ¿Cuántos resultados distintos hay en cada caso? ¿Y qué orden puede decirte todavía el color después de un fallo?"
           },
           "bankItemIds": [
             "B-MA02-0045"
@@ -15431,32 +15479,32 @@
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Calculates 1 + 2 × 3.",
-                "es": "Calcula 1 + 2 × 3."
+                "en": "You count the results of the first order.",
+                "es": "Cuentas los resultados del primer orden."
               }
             },
             {
               "id": "two",
               "points": 5,
               "text": {
-                "en": "Calculates (1 + 2) × 3.",
-                "es": "Calcula (1 + 2) × 3."
+                "en": "You count the results of the second order.",
+                "es": "Cuentas los resultados del segundo orden."
               }
             },
             {
               "id": "isomorphism",
               "points": 5,
               "text": {
-                "en": "Concludes that there is no isomorphism.",
-                "es": "Concluye que no hay isomorfismo."
+                "en": "You say what the two numbers mean for an isomorphism.",
+                "es": "Dices qué significan los dos números para un isomorfismo."
               }
             },
             {
               "id": "state",
               "points": 5,
               "text": {
-                "en": "Selects the order that keeps the state.",
-                "es": "Elige el orden que conserva el estado."
+                "en": "You name the order that still knows the state.",
+                "es": "Nombras el orden que todavía conoce el estado."
               }
             }
           ],
@@ -15464,38 +15512,54 @@
             {
               "id": "order-one-count",
               "prompt": {
-                "en": "How many results are possible in the order (1)? Give a number.",
-                "es": "¿Cuántos resultados son posibles en el orden (1)? Da un número."
+                "en": "How many results are possible with order (1)?",
+                "es": "¿Cuántos resultados son posibles con el orden (1)?"
               },
               "answers": [
                 "7",
                 "seven",
                 "siete"
-              ]
+              ],
+              "hint": {
+                "en": "A pair multiplies. An option adds one more on top.",
+                "es": "Un par multiplica. Una opción añade uno más."
+              },
+              "why": {
+                "en": "2 × 3 = 6 pairs, and 1 for `none`: 7.",
+                "es": "2 × 3 = 6 pares, y 1 por `none`: 7."
+              }
             },
             {
               "id": "order-two-count",
               "prompt": {
-                "en": "How many results are possible in the order (2)? Give a number.",
-                "es": "¿Cuántos resultados son posibles en el orden (2)? Da un número."
+                "en": "And with order (2)?",
+                "es": "¿Y con el orden (2)?"
               },
               "answers": [
                 "9",
                 "nine",
                 "nueve"
-              ]
+              ],
+              "hint": {
+                "en": "How many values does `Option<boolean>` have? And each of them goes with each color.",
+                "es": "¿Cuántos valores tiene `Option<boolean>`? Y cada uno va con cada color."
+              },
+              "why": {
+                "en": "`Option<boolean>` has 3 values, and 3 × 3 = 9.",
+                "es": "`Option<boolean>` tiene 3 valores, y 3 × 3 = 9."
+              }
             }
           ]
         },
         {
           "id": "general-transformer",
           "title": {
-            "en": "Use the transformer with a list",
-            "es": "Usa el transformador con una lista"
+            "en": "Several answers, some empty",
+            "es": "Varias respuestas, algunas vacías"
           },
           "prompt": {
-            "en": "The outer monad is the list: `of(a) = [a]`, and `chain` is `flatMap`. The option transformer gives a chain for `readonly Option<A>[]`. The first step gives `[some(1), none, some(5)]`. The next step for `n` gives `[some(n), some(n * 10)]`. Calculate the result. Say what occurs to the `none`.",
-            "es": "La mónada exterior es la lista: `of(a) = [a]`, y `chain` es `flatMap`. El transformador de opción da un `chain` para `readonly Option<A>[]`. El primer paso da `[some(1), none, some(5)]`. El paso siguiente con `n` da `[some(n), some(n * 10)]`. Calcula el resultado. Di qué ocurre con el `none`."
+            "en": "This time the outer monad is the list: `of(a) = [a]`, and `chain` is `flatMap`. The option transformer gives you a chain for `readonly Option<A>[]`. The first step gives `[some(1), none, some(5)]`, and the next step turns `n` into `[some(n), some(n * 10)]`. What comes out? And what becomes of the `none`?",
+            "es": "Esta vez la mónada de fuera es la lista: `of(a) = [a]`, y `chain` es `flatMap`. El transformador de opciones te da un chain para `readonly Option<A>[]`. El primer paso da `[some(1), none, some(5)]`, y el paso siguiente convierte `n` en `[some(n), some(n * 10)]`. ¿Qué sale? ¿Y qué es del `none`?"
           },
           "bankItemIds": [
             "B-MA04-0042"
@@ -15505,32 +15569,32 @@
               "id": "chain",
               "points": 5,
               "text": {
-                "en": "Uses `flatMap` and looks at the option.",
-                "es": "Usa `flatMap` y mira la opción."
+                "en": "You look into each option before you go on.",
+                "es": "Miras dentro de cada opción antes de seguir."
               }
             },
             {
               "id": "none",
               "points": 5,
               "text": {
-                "en": "Keeps the `none` as one element.",
-                "es": "Conserva el `none` como un elemento."
+                "en": "You know what happens to an empty answer.",
+                "es": "Sabes qué pasa con una respuesta vacía."
               }
             },
             {
               "id": "result",
               "points": 5,
               "text": {
-                "en": "Gives the complete list in order.",
-                "es": "Da la lista completa en orden."
+                "en": "You write down the whole result in order.",
+                "es": "Escribes el resultado entero en orden."
               }
             },
             {
               "id": "general",
               "points": 5,
               "text": {
-                "en": "Uses only the operations of the outer monad.",
-                "es": "Usa solo las operaciones de la mónada exterior."
+                "en": "You only use `of` and `chain` of the list.",
+                "es": "Usas solo el `of` y el `chain` de la lista."
               }
             }
           ],
@@ -15538,24 +15602,40 @@
             {
               "id": "transformed-list-length",
               "prompt": {
-                "en": "How many elements does the result have, with each `none` included? Give a number.",
-                "es": "¿Cuántos elementos tiene el resultado, incluido cada `none`? Da un número."
+                "en": "How many elements are there in the result, if you count each `none` too?",
+                "es": "¿Cuántos elementos hay en el resultado, si cuentas también cada `none`?"
               },
               "answers": [
                 "5",
                 "five",
                 "cinco"
-              ]
+              ],
+              "hint": {
+                "en": "Each number turns into two. What does a `none` turn into?",
+                "es": "Cada número se convierte en dos. ¿En qué se convierte un `none`?"
+              },
+              "why": {
+                "en": "Two from the 1, the `none` as it is, and two from the 5.",
+                "es": "Dos del 1, el `none` tal cual y dos del 5."
+              }
             },
             {
               "id": "transformed-list-sum",
               "prompt": {
-                "en": "Give the sum of all the present numbers in the result.",
-                "es": "Da la suma de todos los números presentes en el resultado."
+                "en": "Add up all the numbers in the result. What do you get?",
+                "es": "Suma todos los números del resultado. ¿Qué obtienes?"
               },
               "answers": [
                 "66"
-              ]
+              ],
+              "hint": {
+                "en": "Leave out the `none`: there's no number in it.",
+                "es": "Deja fuera el `none`: dentro no hay ningún número."
+              },
+              "why": {
+                "en": "1 + 10 + 5 + 50 = 66.",
+                "es": "1 + 10 + 5 + 50 = 66."
+              }
             }
           ]
         }
