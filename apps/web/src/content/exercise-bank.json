@@ -2584,16 +2584,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional rule: \"An administration invoice is correct when the fee plus the tax is equal to the stated total.\" Write the predicate for amounts in euros and then for whole cents. Explain why the first version rejects some correct invoices.",
-        "es": "Regla ficticia: «Una factura de administración es correcta cuando la comisión más el impuesto es igual al total declarado». Escribe el predicado para importes en euros y después para céntimos enteros. Explica por qué la primera versión rechaza algunas facturas correctas."
+        "en": "Fictional rule: \"An administration invoice is correct when the fee plus the tax is equal to the stated total.\" Write the predicate for amounts in euros first, and then for whole cents. Why does the version in euros reject some invoices that are perfectly correct?",
+        "es": "Regla ficticia: «Una factura de administración es correcta cuando la comisión más el impuesto es igual al total declarado». Escribe primero el predicado para importes en euros y después para céntimos enteros. ¿Por qué la versión en euros rechaza algunas facturas perfectamente correctas?"
       },
       "solution": {
-        "en": "In euros the predicate is `fee + tax === total`. Decimal amounts such as 0.7 are not exact in binary, so the computed sum can be different from the literal total. In cents, check that each amount is a safe integer from 0, and then compare. The addition of the integers is exact inside the safe range.",
-        "es": "En euros el predicado es `fee + tax === total`. Los importes decimales como 0,7 no son exactos en binario, así que la suma calculada puede ser distinta del total literal. En céntimos, comprueba que cada importe sea un entero seguro desde 0 y después compara. La suma de los enteros es exacta dentro del rango seguro."
+        "en": "In euros it's `fee + tax === total`. The trouble is that amounts such as 0.7 can't be written exactly in binary, so the sum may come out a hair different from the total that was typed. In cents, first check that each amount is a safe integer and not negative, and then compare. Adding whole numbers is exact as long as you stay in the safe range, so a correct invoice is always accepted.",
+        "es": "En euros es `fee + tax === total`. El problema es que importes como 0,7 no se pueden escribir con exactitud en binario, así que la suma puede salir un pelo distinta del total que se escribió. En céntimos, comprueba primero que cada importe sea un entero seguro y no negativo, y después compara. Sumar números enteros es exacto mientras no salgas del rango seguro, así que una factura correcta siempre se acepta."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the predicate in euros. Says that decimal amounts are not exact in binary. Writes the predicate in whole cents. Checks that the amounts are safe integers.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el predicado en euros. Dice que los importes decimales no son exactos en binario. Escribe el predicado en céntimos enteros. Comprueba que los importes sean enteros seguros."
+        "en": "A complete answer does four things. You write the predicate in euros. You explain that binary can't hold every decimal exactly. You write the predicate in whole cents. You check that the amounts are safe integers.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes el predicado en euros. Explicas que el binario no puede guardar con exactitud todos los decimales. Escribes el predicado en céntimos enteros. Compruebas que los importes son enteros seguros."
       },
       "fixtures": [
         "M05-EURO-TENTHS-EQUAL",
@@ -2601,8 +2601,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate one example with tenths of a euro.",
-          "es": "Calcula un ejemplo con décimas de euro."
+          "en": "Try one invoice with tenths of a euro and work it out in JavaScript.",
+          "es": "Prueba con una factura que tenga décimas de euro y calcúlala en JavaScript."
         }
       ]
     },
@@ -2629,16 +2629,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Use `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. For each of the values `12.5`, `-1`, `NaN` and `1200`, say if it is a valid amount and which part of the predicate decides. Then explain why `amount === NaN` cannot find a bad calculation.",
-        "es": "Usa `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. Para cada uno de los valores `12.5`, `-1`, `NaN` y `1200`, di si es un importe válido y qué parte del predicado decide. Después explica por qué `amount === NaN` no puede encontrar un cálculo erróneo."
+        "en": "Take `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. Go through the values `12.5`, `-1`, `NaN` and `1200`. For each one, say whether it's a valid amount and which half of the predicate decides. A colleague suggests finding bad calculations with `amount === NaN`. Why doesn't that work?",
+        "es": "Toma `isCents = (v) => Number.isSafeInteger(v) && v >= 0`. Recorre los valores `12.5`, `-1`, `NaN` y `1200`. Di de cada uno si es un importe válido y qué mitad del predicado lo decide. Alguien de tu equipo propone encontrar los cálculos malos con `amount === NaN`. ¿Por qué no funciona?"
       },
       "solution": {
-        "en": "`12.5` and `NaN` fail the integer test, `-1` fails the test `v >= 0`, and `1200` passes both. `NaN` is not equal to itself, so `amount === NaN` is always `false`. Use `Number.isNaN` or a predicate such as `isCents`.",
-        "es": "`12.5` y `NaN` no cumplen la comprobación de entero, `-1` no cumple `v >= 0`, y `1200` cumple las dos. `NaN` no es igual a sí mismo, así que `amount === NaN` siempre es `false`. Usa `Number.isNaN` o un predicado como `isCents`."
+        "en": "`12.5` and `NaN` are stopped by the first half, because neither is a whole number. `-1` is a whole number, but the second half, `v >= 0`, stops it. `1200` passes both. As for the suggestion, `NaN` isn't equal to anything, not even to itself, so `amount === NaN` is always `false` and never finds anything. Use `Number.isNaN`, or a predicate like `isCents` that says what you do accept.",
+        "es": "A `12.5` y a `NaN` los frena la primera mitad, porque ninguno es un número entero. `-1` es entero, pero lo frena la segunda mitad, `v >= 0`. `1200` pasa las dos. En cuanto a la propuesta, `NaN` no es igual a nada, ni siquiera a sí mismo, así que `amount === NaN` siempre es `false` y nunca encuentra nada. Usa `Number.isNaN`, o un predicado como `isCents`, que dice lo que sí aceptas."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Rejects 12.5 with the integer test. Rejects -1 with the test from 0. Rejects NaN with the integer test. Says that NaN is not equal to itself.",
-        "es": "Una respuesta completa cumple cuatro criterios. Rechaza 12.5 con la comprobación de entero. Rechaza -1 con la comprobación desde 0. Rechaza NaN con la comprobación de entero. Dice que NaN no es igual a sí mismo."
+        "en": "A complete answer does four things. You reject 12.5 because it isn't a whole number. You reject -1 because it's below zero. You reject NaN with the first half of the predicate. You say that NaN isn't equal to itself.",
+        "es": "Una respuesta completa hace cuatro cosas. Rechazas 12,5 porque no es un número entero. Rechazas -1 porque está por debajo de cero. Rechazas NaN con la primera mitad del predicado. Dices que NaN no es igual a sí mismo."
       },
       "fixtures": [
         "M05-VALID-AMOUNT-COUNT",
@@ -2646,8 +2646,8 @@
       ],
       "hints": [
         {
-          "en": "Evaluate the two sides of `&&` for each value.",
-          "es": "Evalúa los dos lados de `&&` para cada valor."
+          "en": "Take one value at a time and work out both sides of `&&`.",
+          "es": "Toma los valores de uno en uno y calcula los dos lados de `&&`."
         }
       ]
     },
@@ -2673,16 +2673,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional rule: \"Each office numbers its own claims from 1.\" The function `makeCounter` has a local variable `last = 0` and returns `() => { last += 1; return last; }`. Explain what each call of `makeCounter` creates. Then explain the defect when `last` is outside the function.",
-        "es": "Regla ficticia: «Cada oficina numera sus propias reclamaciones desde 1». La función `makeCounter` tiene una variable local `last = 0` y devuelve `() => { last += 1; return last; }`. Explica qué crea cada llamada a `makeCounter`. Después explica el defecto cuando `last` está fuera de la función."
+        "en": "Fictional rule: \"Each office numbers its own claims from 1.\" The function `makeCounter` has a local variable `last = 0` and returns `() => { last += 1; return last; }`. What exactly gets created each time you call `makeCounter`? Now suppose somebody moves `last` outside the function. What goes wrong, and which numbers would the offices see?",
+        "es": "Regla ficticia: «Cada oficina numera sus propias reclamaciones desde 1». La función `makeCounter` tiene una variable local `last = 0` y devuelve `() => { last += 1; return last; }`. ¿Qué se crea exactamente cada vez que llamas a `makeCounter`? Supón ahora que alguien saca `last` fuera de la función. ¿Qué sale mal y qué números verían las oficinas?"
       },
       "solution": {
-        "en": "Each call creates a new variable `last` and a function that keeps access to it. This is a closure. Two offices have two variables, so each sequence starts at 1. With one variable outside the function, both offices share it, and the numbers of one office have gaps.",
-        "es": "Cada llamada crea una variable `last` nueva y una función que conserva el acceso a ella. Es una clausura. Dos oficinas tienen dos variables, así que cada secuencia empieza en 1. Con una sola variable fuera de la función, las dos oficinas la comparten y los números de una oficina tienen huecos."
+        "en": "Each call creates a new variable `last` and a function that can still reach it afterwards: a closure. Two offices mean two variables, so each one counts from 1. If `last` is outside, there's one variable for both. The numbers still go up, but each office sees gaps, because the missing numbers went to the other one.",
+        "es": "Cada llamada crea una variable `last` nueva y una función que sigue llegando a ella después: una clausura. Dos oficinas son dos variables, así que cada una cuenta desde 1. Si `last` está fuera, hay una variable para las dos. Los números siguen subiendo, pero cada oficina ve huecos, porque los números que faltan se los ha llevado la otra."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that each call creates a new variable. Says that the returned function keeps access to it. Explains the shared variable. Names the wrong numbers that result.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que cada llamada crea una variable nueva. Dice que la función devuelta conserva el acceso a ella. Explica la variable compartida. Nombra los números equivocados que resultan."
+        "en": "A complete answer does four things. You say that each call creates a new variable. You say that the returned function can still reach that variable. You explain what happens with a single shared variable. You show the wrong numbers that come out.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que cada llamada crea una variable nueva. Dices que la función devuelta sigue llegando a esa variable. Explicas qué pasa con una sola variable compartida. Muestras los números equivocados que salen."
       },
       "fixtures": [
         "M05-CLOSURE-NORTH-LAST",
@@ -2690,8 +2690,8 @@
       ],
       "hints": [
         {
-          "en": "Write the value of each `last` after each call.",
-          "es": "Escribe el valor de cada `last` después de cada llamada."
+          "en": "Write down the value of each `last` after every call.",
+          "es": "Anota el valor de cada `last` después de cada llamada."
         }
       ]
     },
@@ -2717,16 +2717,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A loan balance starts at 900 cents and goes down by 200 cents each month.\" The generator `balances` yields 900, 700, 500 and so on without an end. Write the loop that collects the balances that are greater than 0. Explain when the code of the generator runs and why the loop ends.",
-        "es": "Regla ficticia: «El saldo de un préstamo empieza en 900 céntimos y baja 200 céntimos cada mes». El generador `balances` da 900, 700, 500, etcétera, sin final. Escribe el bucle que reúne los saldos mayores que 0. Explica cuándo se ejecuta el código del generador y por qué termina el bucle."
+        "en": "Fictional rule: \"A loan balance starts at 900 cents and goes down by 200 cents each month.\" The generator `balances` hands over 900, 700, 500 and so on, and it never ends. Write the loop that collects the balances greater than 0. When does the code inside the generator actually run? And how can you be sure that your loop stops, if the generator doesn't?",
+        "es": "Regla ficticia: «El saldo de un préstamo empieza en 900 céntimos y baja 200 céntimos cada mes». El generador `balances` entrega 900, 700, 500 y así sucesivamente, y no termina nunca. Escribe el bucle que recoge los saldos mayores que 0. ¿Cuándo se ejecuta de verdad el código de dentro del generador? ¿Y cómo puedes estar seguro de que tu bucle se detiene si el generador no lo hace?"
       },
       "solution": {
-        "en": "`for (const b of balances()) { if (b <= 0) break; rows.push(b); }`. The generator runs only until the next `yield` when the loop asks for a value. The sequence is 900, 700, 500, 300, 100, -100. The loop ends at the first value that is not greater than 0. A value that goes down by a fixed amount reaches this limit.",
-        "es": "`for (const b of balances()) { if (b <= 0) break; rows.push(b); }`. El generador se ejecuta solo hasta el `yield` siguiente cuando el bucle pide un valor. La secuencia es 900, 700, 500, 300, 100, -100. El bucle termina en el primer valor que no es mayor que 0. Un valor que baja una cantidad fija alcanza ese límite."
+        "en": "The loop is `for (const b of balances()) { if (b <= 0) break; rows.push(b); }`. The generator is asleep most of the time. Each time the loop asks for a value, it runs up to the next `yield` and stops again. The values are 900, 700, 500, 300, 100, -100, and the loop ends at the first one that isn't greater than 0. It has to get there, because a number that goes down by the same amount each time can't stay positive forever.",
+        "es": "El bucle es `for (const b of balances()) { if (b <= 0) break; rows.push(b); }`. El generador está dormido casi todo el tiempo. Cada vez que el bucle pide un valor, se ejecuta hasta el siguiente `yield` y se detiene otra vez. Los valores son 900, 700, 500, 300, 100, -100, y el bucle termina en el primero que no es mayor que 0. Tiene que llegar ahí, porque un número que baja siempre la misma cantidad no puede ser positivo para siempre."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes a loop with an end condition. Says that a value is calculated on request. Gives the correct sequence. Explains why the loop ends.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe un bucle con una condición de final. Dice que un valor se calcula cuando se pide. Da la secuencia correcta. Explica por qué termina el bucle."
+        "en": "A complete answer does four things. You write a loop with a condition to stop. You say that the generator only works when it's asked for a value. You write the sequence correctly. You explain why the loop has to end.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un bucle con una condición para parar. Dices que el generador solo trabaja cuando se le pide un valor. Escribes bien la sucesión. Explicas por qué el bucle tiene que terminar."
       },
       "fixtures": [
         "M05-LOAN-POSITIVE-COUNT",
@@ -2734,8 +2734,8 @@
       ],
       "hints": [
         {
-          "en": "Write the sequence until the first value that is not positive.",
-          "es": "Escribe la secuencia hasta el primer valor que no es positivo."
+          "en": "Write the sequence on paper and carry on until it goes below zero.",
+          "es": "Escribe la sucesión en un papel y sigue hasta que baje de cero."
         }
       ]
     },
@@ -2762,16 +2762,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"An account opens with 500 cents, and each month adds 120 cents.\" Write a formula for the balance after month `n`. Prove it by induction. Say what a test of 12 months shows and what it does not show.",
-        "es": "Regla ficticia: «Una cuenta se abre con 500 céntimos, y cada mes añade 120 céntimos». Escribe una fórmula para el saldo después del mes `n`. Demuéstrala por inducción. Di qué muestra una prueba de 12 meses y qué no muestra."
+        "en": "Fictional rule: \"An account opens with 500 cents, and each month adds 120 cents.\" Find a formula for the balance after month `n`, and prove it by induction: the first domino, and then why each one knocks over the next. A colleague says that a test of 12 months would have been enough. What does that test show, and what does it leave open?",
+        "es": "Regla ficticia: «Una cuenta se abre con 500 céntimos, y cada mes añade 120 céntimos». Encuentra una fórmula para el saldo después del mes `n` y demuéstrala por inducción: la primera ficha y, después, por qué cada una tira la siguiente. Alguien de tu equipo dice que habría bastado con una prueba de 12 meses. ¿Qué muestra esa prueba y qué deja sin responder?"
       },
       "solution": {
-        "en": "The formula is `500 + 120n`. For `n = 0` the balance is 500. If the balance after month `n` is `500 + 120n`, the next month gives `500 + 120n + 120 = 500 + 120(n + 1)`. The test supports the code for 12 months. The induction covers each month while the balance is a safe integer.",
-        "es": "La fórmula es `500 + 120n`. Con `n = 0` el saldo es 500. Si el saldo después del mes `n` es `500 + 120n`, el mes siguiente da `500 + 120n + 120 = 500 + 120(n + 1)`. La prueba apoya el código durante 12 meses. La inducción cubre cada mes mientras el saldo sea un entero seguro."
+        "en": "The formula is `500 + 120n`. At the start, `n = 0`, it gives 500, and that's what the account opens with. Now suppose it's right for month `n`. The next month adds 120, so you have `500 + 120n + 120 = 500 + 120(n + 1)`, which is the same formula for month `n + 1`. So it's right for all of them, as long as the balance stays within the safe integers. A test of 12 months shows that the code does this for 12 months. It doesn't tell you about month 13.",
+        "es": "La fórmula es `500 + 120n`. Al principio, con `n = 0`, da 500, que es con lo que se abre la cuenta. Supón ahora que es correcta para el mes `n`. El mes siguiente añade 120, así que tienes `500 + 120n + 120 = 500 + 120(n + 1)`, que es la misma fórmula para el mes `n + 1`. Por tanto es correcta para todos, mientras el saldo se mantenga dentro de los enteros seguros. Una prueba de 12 meses muestra que el código lo hace así durante 12 meses. No te dice nada del mes 13."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the formula. Proves the first case. Proves the step from n to n + 1. Says what the test does not show.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da la fórmula. Demuestra el primer caso. Demuestra el paso de n a n + 1. Dice qué no muestra la prueba."
+        "en": "A complete answer does four things. You give the formula. You prove the first case. You prove the step from n to n + 1. You say what the test leaves open.",
+        "es": "Una respuesta completa hace cuatro cosas. Das la fórmula. Demuestras el primer caso. Demuestras el paso de n a n + 1. Dices qué deja sin responder la prueba."
       },
       "fixtures": [
         "M05-BALANCE-MONTH-12",
@@ -2779,8 +2779,8 @@
       ],
       "hints": [
         {
-          "en": "Start with month 0.",
-          "es": "Empieza con el mes 0."
+          "en": "Begin with month 0, before anything has been added.",
+          "es": "Empieza por el mes 0, antes de que se haya añadido nada."
         }
       ]
     },

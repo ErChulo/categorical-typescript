@@ -122,16 +122,16 @@
   },
   "objectives": [
     {
-      "en": "Use a closure to give each plan its own state.",
-      "es": "Usar una clausura para dar a cada plan su propio estado."
+      "en": "Give each plan its own private memory with a closure.",
+      "es": "Dar a cada plan su propia memoria privada con una clausura."
     },
     {
-      "en": "Use a generator to describe a sequence without a fixed end.",
-      "es": "Usar un generador para describir una secuencia sin final fijo."
+      "en": "Describe a sequence that has no end, and take only the part you need.",
+      "es": "Describir una sucesión que no tiene fin y tomar solo la parte que necesitas."
     },
     {
-      "en": "State a fact about each step of a loop and prove it by induction.",
-      "es": "Enunciar un hecho sobre cada paso de un bucle y demostrarlo por inducción."
+      "en": "Say something true about every step of a loop, and prove it by induction.",
+      "es": "Decir algo cierto de cada paso de un bucle y demostrarlo por inducción."
     }
   ],
   "sections": [
@@ -142,38 +142,38 @@
       },
       "paragraphs": [
         {
-          "en": "Imagine an office that prints a statement for each plan. What occurs when two plans use the same balance by mistake?",
-          "es": "Imagina una oficina que imprime un extracto para cada plan. ¿Qué ocurre si dos planes usan el mismo saldo por error?"
+          "en": "Imagine two people sharing one piggy bank. One puts in 25 euros and the other puts in 10. Then the first one looks inside and says \"I've saved 35 euros!\". Nobody has counted wrongly. They simply shouldn't be sharing.",
+          "es": "Imagina a dos personas que comparten una hucha. Una mete 25 euros y la otra mete 10. Entonces la primera mira dentro y dice: «¡He ahorrado 35 euros!». Nadie ha contado mal. Simplemente no deberían compartirla."
         },
         {
           "en": "The rule (fictional): \"A plan fixes its monthly accrual once, in cents. Each month of service adds that accrual to the balance. The statement shows the balance after each month.\"",
-          "es": "La regla (ficticia): «Un plan fija su acumulación mensual una vez, en céntimos. Cada mes de servicio añade esa acumulación al saldo. El extracto muestra el saldo después de cada mes»."
+          "es": "La regla (ficticia): «Un plan fija una sola vez su acumulación mensual, en céntimos. Cada mes de servicio suma esa acumulación al saldo. El extracto muestra el saldo después de cada mes»."
         },
         {
-          "en": "For an accrual of 2500 cents, the statement for three months is 2500, 5000, 7500. An office has many plans, and each plan has its own accrual and its own balance.",
-          "es": "Con una acumulación de 2500 céntimos, el extracto de tres meses es 2500, 5000, 7500. Una oficina tiene muchos planes, y cada plan tiene su acumulación y su saldo."
+          "en": "So a plan that adds 2500 cents a month has the statement 2500, 5000, 7500 after three months. That's easy for one plan. But an office has hundreds, each with its own accrual and its own balance, and none of them may touch another one's money. Where should each balance live, so that this can't happen?",
+          "es": "Así, un plan que suma 2500 céntimos al mes tiene el extracto 2500, 5000, 7500 después de tres meses. Con un solo plan es fácil. Pero una oficina tiene cientos, cada uno con su acumulación y su saldo, y ninguno puede tocar el dinero de otro. ¿Dónde debería vivir cada saldo para que eso no pueda ocurrir?"
         }
       ]
     },
     {
       "heading": {
-        "en": "Start with one shared variable",
-        "es": "Empieza con una variable compartida"
+        "en": "One piggy bank for everybody",
+        "es": "Una hucha para todos"
       },
       "paragraphs": [
         {
-          "en": "The simple solution keeps one variable `balance` outside the function. Each call adds the accrual and returns the new balance. For one plan it gives 2500, 5000, 7500.",
-          "es": "La solución simple guarda una variable `balance` fuera de la función. Cada llamada suma la acumulación y devuelve el saldo nuevo. Con un plan da 2500, 5000, 7500."
+          "en": "The shortest version keeps a single variable `balance` outside the function. Each call of `addMonth` adds the accrual to it and returns the new balance. You try it with one plan, you get 2500, 5000, 7500, and it looks finished.",
+          "es": "La versión más corta guarda una sola variable `balance` fuera de la función. Cada llamada a `addMonth` le suma la acumulación y devuelve el nuevo saldo. La pruebas con un plan, obtienes 2500, 5000, 7500, y parece terminada."
         },
         {
-          "en": "With two plans it fails. Both plans use the same variable. A call for a plan of 2500 and then a call for a plan of 1000 gives 3500 for the second plan. The type is correct and each addition is correct. The state is in the wrong place.",
-          "es": "Con dos planes falla. Los dos planes usan la misma variable. Una llamada para un plan de 2500 y después una llamada para un plan de 1000 da 3500 en el segundo plan. El tipo es correcto y cada suma es correcta. El estado está en el lugar equivocado."
+          "en": "Now add a second plan. You call it with 2500 for the first plan and then with 1000 for the second, and the second plan is told that it has 3500. This kind of mistake is hard to find, because every piece you look at is right. The types are right and each addition is right. What's wrong is where the balance lives: there's one, and there should be two.",
+          "es": "Añade ahora un segundo plan. La llamas con 2500 para el primero y después con 1000 para el segundo, y al segundo plan se le dice que tiene 3500. Este tipo de error es difícil de encontrar, porque cada pieza que miras está bien. Los tipos están bien y cada suma está bien. Lo que está mal es dónde vive el saldo: hay uno y debería haber dos."
         }
       ],
       "predict": {
         "question": {
-          "en": "The calls are `addMonth(2500)`, `addMonth(1000)` and `addMonth(2500)`. What does the third call give?",
-          "es": "Las llamadas son `addMonth(2500)`, `addMonth(1000)` y `addMonth(2500)`. ¿Qué da la tercera llamada?"
+          "en": "You call `addMonth(2500)`, `addMonth(1000)` and then `addMonth(2500)` again. What does the third call give?",
+          "es": "Llamas a `addMonth(2500)`, `addMonth(1000)` y otra vez a `addMonth(2500)`. ¿Qué da la tercera llamada?"
         },
         "options": [
           {
@@ -183,8 +183,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This is the correct statement for the first plan. But the second plan also added its 1000.",
-              "es": "Este es el saldo correcto del primer plan. Pero el segundo plan también ha sumado sus 1000."
+              "en": "That's what the first plan should have. But its 1000 neighbour has been in the same piggy bank meanwhile.",
+              "es": "Eso es lo que debería tener el primer plan. Pero mientras tanto su vecino de 1000 ha pasado por la misma hucha."
             }
           },
           {
@@ -194,8 +194,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "2500 + 1000 + 2500 = 6000. The variable does not know which plan calls.",
-              "es": "2500 + 1000 + 2500 = 6000. La variable no sabe qué plan llama."
+              "en": "Right: 2500 + 1000 + 2500 = 6000. The variable has no idea who's calling.",
+              "es": "Eso es: 2500 + 1000 + 2500 = 6000. La variable no tiene ni idea de quién llama."
             }
           },
           {
@@ -205,8 +205,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The variable is outside the function, so it does not start again at 0.",
-              "es": "La variable está fuera de la función, así que no empieza otra vez en 0."
+              "en": "It would start again at 0 if `balance` were created inside the function. It's outside, so it remembers everything.",
+              "es": "Volvería a empezar en 0 si `balance` se creara dentro de la función. Está fuera, así que lo recuerda todo."
             }
           }
         ]
@@ -214,17 +214,17 @@
     },
     {
       "heading": {
-        "en": "Closures and generators",
-        "es": "Clausuras y generadores"
+        "en": "A private memory for each plan",
+        "es": "Una memoria privada para cada plan"
       },
       "paragraphs": [
         {
-          "en": "`makeAccount(2500)` makes a new `balance` and returns a function that uses it. A second call of `makeAccount` makes a second `balance`. The rule says \"a plan fixes its accrual once\", and the code now says the same: one call fixes it.",
-          "es": "`makeAccount(2500)` crea un `balance` nuevo y devuelve una función que lo usa. Una segunda llamada a `makeAccount` crea un segundo `balance`. La regla dice «un plan fija su acumulación una vez», y el código dice ahora lo mismo: una llamada la fija."
+          "en": "What if you had a function that makes piggy banks? You call `makeAccount(2500)`, and it creates a fresh `balance` and hands you back a small function. Only that small function can reach that balance. Call `makeAccount` again, and there's a second balance with a second function. This works because a function in JavaScript doesn't forget the variables that were around it when it was created, even after `makeAccount` has finished. A function together with those variables is called a **closure**. And see how close the code is now to the rule: \"a plan fixes its accrual once\" has become one call.",
+          "es": "¿Y si tuvieras una función que fabrica huchas? Llamas a `makeAccount(2500)`, y crea un `balance` nuevo y te entrega una función pequeña. Solo esa función pequeña puede llegar a ese saldo. Llama otra vez a `makeAccount` y hay un segundo saldo con una segunda función. Esto es posible porque una función de JavaScript no olvida las variables que tenía alrededor cuando se creó, ni siquiera cuando `makeAccount` ya ha terminado. A una función junto con esas variables se le llama **clausura**. Y mira lo cerca que está ahora el código de la regla: «un plan fija una sola vez su acumulación» se ha convertido en una llamada."
         },
         {
-          "en": "The rule does not say how many months a plan has. The generator `balances` describes the sequence without an end. The mark `function*` starts a generator, and `yield` gives one value and stops until the next request. `statement` takes only the months that it needs. So the rule for one step and the decision to stop are two separate parts.",
-          "es": "La regla no dice cuántos meses tiene un plan. El generador `balances` describe la secuencia sin final. La marca `function*` empieza un generador, y `yield` da un valor y se detiene hasta la petición siguiente. `statement` toma solo los meses que necesita. Así, la regla de un paso y la decisión de parar son dos partes separadas."
+          "en": "There's a second question in the rule that's easy to miss: how many months are there? It doesn't say. So let's describe the balances without deciding where they end. `balances` is a **generator**, a function marked with `function*` that can pause. At each `yield` it hands over one value and stops, and it carries on only when somebody asks for the next one. That's why its loop can say `while (true)` without freezing anything. Then `statement` asks for exactly as many months as it needs. One part knows how to go from one month to the next, and another part decides when it's enough.",
+          "es": "En la regla hay una segunda pregunta que es fácil pasar por alto: ¿cuántos meses hay? No lo dice. Así que describamos los saldos sin decidir dónde acaban. `balances` es un **generador**, una función marcada con `function*` que puede hacer una pausa. En cada `yield` entrega un valor y se detiene, y solo sigue cuando alguien le pide el siguiente. Por eso su bucle puede decir `while (true)` sin bloquear nada. Después `statement` pide exactamente los meses que necesita. Una parte sabe pasar de un mes al siguiente, y otra decide cuándo es suficiente."
         }
       ],
       "statements": [
@@ -235,8 +235,8 @@
             "es": "Clausura"
           },
           "meaning": {
-            "en": "A function together with the variables around it.",
-            "es": "Una función junto con las variables que la rodean."
+            "en": "A function that carries with it the variables that were around it when it was created.",
+            "es": "Una función que lleva consigo las variables que tenía alrededor cuando se creó."
           }
         },
         {
@@ -246,15 +246,15 @@
             "es": "Generador"
           },
           "meaning": {
-            "en": "A function that gives one value at a time and waits for the next request.",
-            "es": "Una función que da un valor cada vez y espera la petición siguiente."
+            "en": "A function that hands over one value, pauses, and carries on when somebody asks for the next one.",
+            "es": "Una función que entrega un valor, hace una pausa y sigue cuando alguien pide el siguiente."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "Each plan has one month. The two calls of `addMonth` change the same variable. `planA` and `planB` come from two calls of `makeAccount`, so each one has its own variable.",
-          "es": "Cada plan tiene un mes. Las dos llamadas de `addMonth` cambian la misma variable. `planA` y `planB` vienen de dos llamadas de `makeAccount`, así que cada una tiene su propia variable."
+          "en": "Each plan has had one month. The two calls of `addMonth` changed the same variable. `planA` and `planB` were made by two separate calls of `makeAccount`, so each one has a variable of its own.",
+          "es": "Cada plan lleva un mes. Las dos llamadas a `addMonth` han cambiado la misma variable. `planA` y `planB` salieron de dos llamadas distintas a `makeAccount`, así que cada uno tiene su propia variable."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -374,8 +374,8 @@
         ],
         "check": {
           "question": {
-            "en": "Start again with two new accounts. The calls are `planA()`, `planB()`, `planA()` and `planB()`. What does the last call give?",
-            "es": "Empieza otra vez con dos cuentas nuevas. Las llamadas son `planA()`, `planB()`, `planA()` y `planB()`. ¿Qué da la última llamada?"
+            "en": "Start again with two new accounts and call `planA()`, `planB()`, `planA()`, `planB()`. What does the last call give?",
+            "es": "Empieza de nuevo con dos cuentas recién creadas y llama a `planA()`, `planB()`, `planA()`, `planB()`. ¿Qué da la última llamada?"
           },
           "options": [
             {
@@ -385,8 +385,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "`planB` was called two times, and 2 × 1000 = 2000. The calls of `planA` change nothing here.",
-                "es": "`planB` se ha llamado dos veces, y 2 × 1000 = 2000. Las llamadas de `planA` no cambian nada aquí."
+                "en": "Right. `planB` has been called twice, and 2 × 1000 = 2000. Whatever `planA` did in between makes no difference.",
+                "es": "Eso es. A `planB` se le ha llamado dos veces, y 2 × 1000 = 2000. Lo que hiciera `planA` mientras tanto da igual."
               }
             },
             {
@@ -396,8 +396,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the sum of the two plans after one month. The accounts do not share a balance.",
-                "es": "Esta es la suma de los dos planes después de un mes. Las cuentas no comparten un saldo."
+                "en": "That adds the two plans together after one month each. But these accounts don't share anything.",
+                "es": "Eso suma los dos planes después de un mes cada uno. Pero estas cuentas no comparten nada."
               }
             },
             {
@@ -407,8 +407,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This occurs with one shared variable for the four calls.",
-                "es": "Esto ocurre con una sola variable compartida en las cuatro llamadas."
+                "en": "You'd get this if all four calls used the same piggy bank.",
+                "es": "Saldría esto si las cuatro llamadas usaran la misma hucha."
               }
             }
           ]
@@ -417,21 +417,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "From a few months to every month",
+        "es": "De unos cuantos meses a todos los meses"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that `makeAccount` returns a function from nothing to a number. It rejects the use of the balance as an account: `const wrong: () => number = makeAccount(2500)()` gives TS2322. It does not see that two plans share a variable, and it does not see an infinite loop.",
-          "es": "El compilador comprueba que `makeAccount` devuelva una función sin entrada que da un número. Rechaza usar el saldo como cuenta: `const wrong: () => number = makeAccount(2500)()` da TS2322. No ve que dos planes comparten una variable y no ve un bucle infinito."
+          "en": "The compiler knows that `makeAccount` gives you a function that returns a number. If you confuse the account with its balance, as in `const wrong: () => number = makeAccount(2500)()`, it says TS2322. But it can't see that two plans share a variable, and it can't see that a loop never ends. Both are perfectly fine as far as types go.",
+          "es": "El compilador sabe que `makeAccount` te da una función que devuelve un número. Si confundes la cuenta con su saldo, como en `const wrong: () => number = makeAccount(2500)()`, te dice TS2322. Pero no puede ver que dos planes comparten una variable, ni que un bucle no termina nunca. Para los tipos, las dos cosas están perfectamente."
         },
         {
-          "en": "The tests sample two plans and statements of 0, 3 and 12 months.",
-          "es": "Las pruebas muestrean dos planes y extractos de 0, 3 y 12 meses."
+          "en": "The tests try two plans, and statements of 0, 3 and 12 months. That's convincing, but what about month 400?",
+          "es": "Las pruebas ensayan dos planes y extractos de 0, 3 y 12 meses. Es convincente, pero ¿y el mes 400?"
         },
         {
-          "en": "Induction covers every month. Claim: the balance after month `n` is `n × accrual`. After month 1 the balance is `0 + accrual`. If the claim holds for month `n`, month `n + 1` gives `n × accrual + accrual = (n + 1) × accrual`. The claim needs whole cents and a balance in the safe integers. The tests support the code. The induction shows why the pattern continues.",
-          "es": "La inducción cubre todos los meses. Afirmación: el saldo después del mes `n` es `n × accrual`. Después del mes 1 el saldo es `0 + accrual`. Si la afirmación vale para el mes `n`, el mes `n + 1` da `n × accrual + accrual = (n + 1) × accrual`. La afirmación necesita céntimos enteros y un saldo dentro de los enteros seguros. Las pruebas apoyan el código. La inducción muestra por qué el patrón continúa."
+          "en": "For that there's a way of reasoning called **induction**, and it works like a row of dominoes. We claim that after month `n` the balance is `n × accrual`. The first domino falls: after month 1 the balance is `0 + accrual`. And each domino knocks over the next one: if month `n` has `n × accrual`, then the next month adds one more, `n × accrual + accrual = (n + 1) × accrual`. So they all fall, and the claim is true for every month. The fine print is that the balances have to be whole cents within the safe integers, as in lesson 5.1. The tests tell you that the code does what you think. The induction tells you why it goes on being true.",
+          "es": "Para eso hay una forma de razonar llamada **inducción**, y funciona como una fila de fichas de dominó. Afirmamos que después del mes `n` el saldo es `n × accrual`. Cae la primera ficha: después del mes 1 el saldo es `0 + accrual`. Y cada ficha tira la siguiente: si el mes `n` tiene `n × accrual`, el mes siguiente añade una más, `n × accrual + accrual = (n + 1) × accrual`. Así que caen todas, y la afirmación es cierta para todos los meses. La letra pequeña es que los saldos tienen que ser céntimos enteros dentro de los enteros seguros, como en la lección 5.1. Las pruebas te dicen que el código hace lo que crees. La inducción te dice por qué sigue siendo cierto."
         }
       ],
       "evidence": [
@@ -443,8 +443,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. The first file has the shared variable. The second file moves the state into a closure and adds a generator.",
-      "es": "Continúa en pension-lab. El primer archivo tiene la variable compartida. El segundo lleva el estado a una clausura y añade un generador."
+      "en": "Carry on in `pension-lab`. The first file has the shared piggy bank. The second one gives each plan its own, and adds the generator.",
+      "es": "Sigue en `pension-lab`. El primer archivo tiene la hucha compartida. El segundo le da la suya a cada plan y añade el generador."
     },
     "steps": [
       {
@@ -452,7 +452,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -461,8 +461,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "One variable holds the balance of every plan.",
-          "es": "Una variable guarda el saldo de todos los planes."
+          "en": "The shared version. `balance` is outside the function, so there's only one for everybody.",
+          "es": "La versión compartida. `balance` está fuera de la función, así que hay uno solo para todos."
         }
       },
       {
@@ -470,8 +470,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Generator<number> means a generator that gives numbers.",
-          "es": "Generator<number> significa un generador que da números."
+          "en": "In `makeAccount`, `balance` is inside, so each call creates a new one. `balances` goes on forever, and `statement` decides when to stop. `Generator<number>` just means \"a generator that hands over numbers\".",
+          "es": "En `makeAccount`, `balance` está dentro, así que cada llamada crea uno nuevo. `balances` sigue para siempre, y `statement` decide cuándo parar. `Generator<number>` solo quiere decir «un generador que entrega números»."
         }
       },
       {
@@ -479,8 +479,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The last line is an expected error.",
-          "es": "La última línea es un error esperado."
+          "en": "The last line is an error on purpose. The second pair of brackets calls the account, so you get the balance, a number, and not the account.",
+          "es": "La última línea es un error a propósito. El segundo par de paréntesis llama a la cuenta, así que obtienes el saldo, un número, y no la cuenta."
         }
       },
       {
@@ -488,8 +488,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test records the defect of the simple solution.",
-          "es": "La primera prueba registra el defecto de la solución simple."
+          "en": "The first test records the mistake with the shared variable. The last one checks the claim `n × accrual` for twelve months.",
+          "es": "La primera prueba deja constancia del error de la variable compartida. La última comprueba la afirmación `n × accrual` durante doce meses."
         }
       },
       {
@@ -497,8 +497,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -517,34 +517,34 @@
     {
       "id": "M05.L2.P1",
       "question": {
-        "en": "`const a = makeAccount(300); const b = makeAccount(500);` Then the calls are `a(); b(); a(); b();`. Give the last result of `a` and of `b`.",
-        "es": "`const a = makeAccount(300); const b = makeAccount(500);` Después las llamadas son `a(); b(); a(); b();`. Da el último resultado de `a` y de `b`."
+        "en": "You write `const a = makeAccount(300); const b = makeAccount(500);` and then call `a(); b(); a(); b();`. What's the last result of `a`, and of `b`?",
+        "es": "Escribes `const a = makeAccount(300); const b = makeAccount(500);` y después llamas a `a(); b(); a(); b();`. ¿Cuál es el último resultado de `a`, y el de `b`?"
       },
       "answer": {
-        "en": "`a` gives 600 and `b` gives 1000. Each function has its own `balance`. With the simple solution, the four calls give 300, 800, 1100 and 1600.",
-        "es": "`a` da 600 y `b` da 1000. Cada función tiene su propio `balance`. Con la solución simple, las cuatro llamadas dan 300, 800, 1100 y 1600."
+        "en": "`a` ends with 600 and `b` with 1000, because each one has been called twice and has its own balance. If they had shared a variable, the four calls would have given 300, 800, 1100 and 1600.",
+        "es": "`a` termina con 600 y `b` con 1000, porque a cada una se la ha llamado dos veces y tiene su propio saldo. Si hubieran compartido una variable, las cuatro llamadas habrían dado 300, 800, 1100 y 1600."
       }
     },
     {
       "id": "M05.L2.P2",
       "question": {
-        "en": "Remove the `break` line from `statement`. Does the file compile? What does `statement(2500, 3)` do?",
-        "es": "Quita la línea del `break` de `statement`. ¿Compila el archivo? ¿Qué hace `statement(2500, 3)`?"
+        "en": "Suppose you delete the line with `break` from `statement`. Does the file still compile? And what happens when you call `statement(2500, 3)`?",
+        "es": "Supón que borras de `statement` la línea del `break`. ¿Sigue compilando el archivo? ¿Y qué pasa cuando llamas a `statement(2500, 3)`?"
       },
       "answer": {
-        "en": "The file compiles. The loop has no end condition. The list grows until the program stops with an error. The compiler checks types. It does not check that a program stops.",
-        "es": "El archivo compila. El bucle no tiene condición de final. La lista crece hasta que el programa se detiene con un error. El compilador comprueba tipos. No comprueba que un programa se detenga."
+        "en": "It compiles without a complaint, and then it never stops. The generator always has another month to offer, so the list grows until the program runs out of memory and fails. The compiler checks types, and \"this will finish one day\" isn't a type.",
+        "es": "Compila sin quejas y después no para nunca. El generador siempre tiene otro mes que ofrecer, así que la lista crece hasta que el programa se queda sin memoria y falla. El compilador comprueba tipos, y «esto terminará algún día» no es un tipo."
       }
     },
     {
       "id": "M05.L2.P3",
       "question": {
-        "en": "New fictional rule: \"The accrual grows by 100 cents each month. The first month adds 2500.\" Give the first three balances. Say which part of `accrual.ts` changes and which part stays.",
-        "es": "Regla ficticia nueva: «La acumulación crece 100 céntimos cada mes. El primer mes añade 2500». Da los tres primeros saldos. Di qué parte de `accrual.ts` cambia y qué parte queda."
+        "en": "A new fictional rule: \"The accrual grows by 100 cents each month. The first month adds 2500.\" What are the first three balances? Which part of `accrual.ts` has to change, and which part can stay?",
+        "es": "Una regla ficticia nueva: «La acumulación crece 100 céntimos cada mes. El primer mes suma 2500». ¿Cuáles son los tres primeros saldos? ¿Qué parte de `accrual.ts` tiene que cambiar y cuál puede quedarse?"
       },
       "answer": {
-        "en": "The accruals are 2500, 2600 and 2700, so the balances are 2500, 5100 and 7800. The closure changes: it also keeps the current accrual. `statement` stays, because it only asks for values and decides when to stop. The formula `n × accrual` is no longer true, so the induction and its test must change.",
-        "es": "Las acumulaciones son 2500, 2600 y 2700, así que los saldos son 2500, 5100 y 7800. La clausura cambia: también guarda la acumulación actual. `statement` queda igual, porque solo pide valores y decide cuándo parar. La fórmula `n × accrual` ya no es cierta, así que la inducción y su prueba deben cambiar."
+        "en": "The months add 2500, 2600 and 2700, so the balances are 2500, 5100 and 7800. The closure changes, because now it also has to remember the current accrual. `statement` stays: it asks for values and decides when to stop, and it never knew how they were made. But `n × accrual` is no longer true, so you need a new claim, a new induction and a new test.",
+        "es": "Los meses suman 2500, 2600 y 2700, así que los saldos son 2500, 5100 y 7800. Cambia la clausura, porque ahora también tiene que recordar la acumulación actual. `statement` se queda: pide valores y decide cuándo parar, y nunca supo cómo se fabricaban. Pero `n × accrual` ya no es cierto, así que necesitas otra afirmación, otra inducción y otra prueba."
       }
     }
   ]
