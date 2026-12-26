@@ -8135,16 +8135,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "The requirements are R1 to R5. The tests cover: T1 covers R1 and R2, T2 covers R2, T3 covers R4, and T4 covers R2 and R4. Give the requirements with no test. Give the tests that you must run again when R2 changes. Say which one test you can remove so that the covered requirements stay the same. Say why you can still want to keep it.",
-        "es": "Los requisitos son de R1 a R5. Las pruebas cubren: T1 cubre R1 y R2, T2 cubre R2, T3 cubre R4, y T4 cubre R2 y R4. Da los requisitos sin prueba. Da las pruebas que debes ejecutar otra vez cuando cambia R2. Di qué prueba puedes quitar de forma que los requisitos cubiertos sigan siendo los mismos. Di por qué puedes querer conservarla."
+        "en": "There are five requirements, R1 to R5. T1 is about R1 and R2, T2 about R2, T3 about R4, and T4 about R2 and R4. Which requirements has nobody tested? Which tests do you look at when R2 changes? And which single test could you delete without leaving any more requirements alone? Why might you still want to keep it?",
+        "es": "Hay cinco requisitos, de R1 a R5. T1 trata de R1 y R2, T2 de R2, T3 de R4, y T4 de R2 y R4. ¿Qué requisitos no ha probado nadie? ¿Qué pruebas miras cuando cambia R2? ¿Y qué prueba podrías borrar, ella sola, sin dejar solos más requisitos? ¿Por qué podrías querer conservarla de todos modos?"
       },
       "solution": {
-        "en": "R3 and R5 have no test. For R2, run T1, T2 and T4. You can remove T2, T3 or T4 alone: R2 and R4 have other tests. You cannot remove T1, because only T1 covers R1. You can want to keep a test, because it can use a different input and find a different mistake.",
-        "es": "R3 y R5 no tienen prueba. Para R2, ejecuta T1, T2 y T4. Puedes quitar T2, T3 o T4, solo una: R2 y R4 tienen otras pruebas. No puedes quitar T1, porque solo T1 cubre R1. Puedes querer conservar una prueba, porque puede usar otra entrada y encontrar otro error."
+        "en": "Nobody has tested R3 and R5. If R2 changes, look at T1, T2 and T4. You could delete T2, T3 or T4, any one of them alone, because R2 and R4 each have another test. T1 has to stay, because it's the only one for R1. But I'd think twice before I deleted any. Two tests for the same requirement use different numbers, and perhaps the second finds just the mistake that the first overlooks.",
+        "es": "A R3 y R5 no los ha probado nadie. Si cambia R2, mira T1, T2 y T4. Podrías borrar T2, T3 o T4, cualquiera de ellas sola, porque R2 y R4 tienen cada uno otra prueba. T1 tiene que quedarse, porque es la única de R1. Pero me lo pensaría dos veces antes de borrar ninguna. Dos pruebas del mismo requisito usan números distintos, y quizá la segunda encuentra justo el fallo que se le escapa a la primera."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds R3 and R5. Finds the three tests for R2. Keeps T1. Says that coverage is not correctness.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra R3 y R5. Encuentra las tres pruebas de R2. Conserva T1. Dice que la cobertura no es la corrección."
+        "en": "A complete answer does four things. You find the requirements that no arrow points at. You go back from a requirement to its tests. You notice which test must not be deleted. You know what a complete list doesn't prove.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras los requisitos a los que no apunta ninguna flecha. Vuelves de cierto requisito a sus pruebas. Te das cuenta de qué prueba no se puede borrar. Sabes qué no demuestra una lista completa."
       },
       "fixtures": [
         "M37-UNCOVERED-REQUIREMENT-COUNT",
@@ -8152,8 +8152,8 @@
       ],
       "hints": [
         {
-          "en": "Write the relation as a table.",
-          "es": "Escribe la relación como una tabla."
+          "en": "Draw the arrows from the tests to the requirements.",
+          "es": "Dibuja las flechas de las pruebas a los requisitos."
         }
       ]
     },
@@ -8179,16 +8179,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `requirements` be a constant object with the keys `A1`, `A2` and `B1`. Write a type that contains exactly these names. Write a type `Trace` that gives one or more test names for each requirement, so that a missing requirement is a compiler error. Say what the compiler reports when a person adds `B2` to the requirements only.",
-        "es": "Sea `requirements` un objeto constante con las claves `A1`, `A2` y `B1`. Escribe un tipo que contenga exactamente estos nombres. Escribe un tipo `Trace` que dé uno o más nombres de prueba para cada requisito, de forma que un requisito que falta sea un error del compilador. Di de qué informa el compilador cuando una persona añade `B2` solo a los requisitos."
+        "en": "`requirements` is a constant object with the keys `A1`, `A2` and `B1`. Get a type out of it that has exactly these names. Then write a type `Trace` that has at least one test name for each requirement, so that the compiler notices if one is missing. Somebody adds `B2` to the requirements and nowhere else. What does the compiler say?",
+        "es": "`requirements` es un objeto constante con las claves `A1`, `A2` y `B1`. Saca de él un tipo que tenga exactamente esos nombres. Escribe después un tipo `Trace` que tenga al menos un nombre de prueba para cada requisito, de modo que el compilador note si falta alguno. Alguien añade `B2` a los requisitos y en ningún otro sitio. ¿Qué dice el compilador?"
       },
       "solution": {
-        "en": "`type Id = keyof typeof requirements` is `'A1' | 'A2' | 'B1'`. `type Trace = Readonly<Record<Id, readonly [string, ...string[]]>>`: the tuple needs one name or more. After you add `B2`, the object of type `Trace` has no key `B2`, and the compiler reports the missing property (TS2741). The compiler does not check that the named test exists.",
-        "es": "`type Id = keyof typeof requirements` es `'A1' | 'A2' | 'B1'`. `type Trace = Readonly<Record<Id, readonly [string, ...string[]]>>`: la tupla necesita un nombre o más. Después de añadir `B2`, el objeto de tipo `Trace` no tiene la clave `B2`, y el compilador informa de la propiedad que falta (TS2741). El compilador no comprueba que la prueba nombrada exista."
+        "en": "`type Id = keyof typeof requirements` is `'A1' | 'A2' | 'B1'`, and `type Trace = Readonly<Record<Id, readonly [string, ...string[]]>>`. The `[string, ...string[]]` says: one text, and then as many more as you like. If somebody adds `B2`, the object of type `Trace` is missing a key, and the compiler says so (TS2741). What it doesn't check is whether there really is a test with the name you've written there.",
+        "es": "`type Id = keyof typeof requirements` es `'A1' | 'A2' | 'B1'`, y `type Trace = Readonly<Record<Id, readonly [string, ...string[]]>>`. El `[string, ...string[]]` dice: un texto y después todos los que quieras. Si alguien añade `B2`, al objeto de tipo `Trace` le falta una clave, y el compilador lo dice (TS2741). Lo que no comprueba es si de verdad existe una prueba con el nombre que has escrito ahí."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Makes the type from the object. Uses a record with all the names. Demands one or more tests. Says what the compiler does not check.",
-        "es": "Una respuesta completa cumple cuatro criterios. Crea el tipo a partir del objeto. Usa un registro con todos los nombres. Exige una o más pruebas. Dice qué no comprueba el compilador."
+        "en": "A complete answer does four things. You let the type grow out of the object. You use a record in which every name must appear. You don't accept an empty list of tests. You say what the compiler can't know about the tests.",
+        "es": "Una respuesta completa hace cuatro cosas. Haces que el tipo salga del objeto. Usas un registro en el que tienen que aparecer todos los nombres. Rechazas la lista de pruebas vacía. Dices qué se le escapa al compilador sobre las pruebas."
       },
       "fixtures": [
         "M37-TRACE-EMPTY-LIST-COMPILES",
@@ -8196,8 +8196,8 @@
       ],
       "hints": [
         {
-          "en": "Use `keyof typeof` and `Record`.",
-          "es": "Usa `keyof typeof` y `Record`."
+          "en": "Get the names with `keyof typeof`. And for \"every name must appear\" there's `Record`.",
+          "es": "Saca los nombres con `keyof typeof`. Y para «tienen que aparecer todos los nombres» está `Record`."
         }
       ]
     },
@@ -8223,16 +8223,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional tariff has three rows for the weight in whole kilograms from 1: \"1 to 5: 4 euros\", \"5 to 10: 7 euros\" and \"more than 11: 12 euros\". Find each weight with no row or with two rows. Write the corrected conditions, if the office says that 5 belongs to the first row and 11 to the last row. Give a proof that the new table has exactly one row for each weight.",
-        "es": "Una tarifa ficticia tiene tres filas para el peso en kilogramos enteros desde 1: «de 1 a 5: 4 euros», «de 5 a 10: 7 euros» y «más de 11: 12 euros». Encuentra cada peso sin fila o con dos filas. Escribe las condiciones corregidas, si la oficina dice que 5 pertenece a la primera fila y 11 a la última. Da una demostración de que la tabla nueva tiene exactamente una fila para cada peso."
+        "en": "A fictional tariff has three rows for whole kilograms from 1 on: \"1 to 5: 4 euros\", \"5 to 10: 7 euros\" and \"more than 11: 12 euros\". Which weights have no row, and which have two? The office says that 5 belongs to the first row, and 11 to the last. Write the conditions anew. And show that now every weight has exactly one row, however heavy the parcel may be.",
+        "es": "Una tarifa ficticia tiene tres filas para kilogramos enteros a partir de 1: «1 a 5: 4 euros», «5 a 10: 7 euros» y «más de 11: 12 euros». ¿Qué pesos no tienen fila y cuáles tienen dos? La oficina dice que 5 pertenece a la primera fila y 11 a la última. Escribe de nuevo las condiciones. Y muestra que ahora cada peso tiene exactamente una fila, por mucho que pese el paquete."
       },
       "solution": {
-        "en": "The weight 5 has two rows, and the weight 11 has no row. The corrected conditions are `w >= 1 && w <= 5`, `w >= 6 && w <= 10` and `w >= 11`. Each whole number from 1 is in exactly one of these groups: the next group starts one after the end of the last one, and the final group has no end.",
-        "es": "El peso 5 tiene dos filas, y el peso 11 no tiene ninguna. Las condiciones corregidas son `w >= 1 && w <= 5`, `w >= 6 && w <= 10` y `w >= 11`. Cada número entero desde 1 está en exactamente uno de estos grupos: el grupo siguiente empieza uno después del final del anterior, y el último grupo no tiene final."
+        "en": "5 has two rows, and 11 has none. Now it's `w >= 1 && w <= 5`, `w >= 6 && w <= 10` and `w >= 11`. Each row begins exactly one after the end of the row before, so nothing lies between them and nothing overlaps. And the last one has no end, so there's no parcel too heavy for it. That goes for every whole number from 1 on.",
+        "es": "El 5 tiene dos filas, y el 11, ninguna. Ahora son `w >= 1 && w <= 5`, `w >= 6 && w <= 10` y `w >= 11`. Cada fila empieza justo uno después del final de la anterior, así que no queda nada en medio y nada se solapa. Y la última no tiene final, así que no hay paquete demasiado pesado para ella. Vale para todo número entero a partir de 1."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the weight 5. Finds the weight 11. Corrects the two limits. Covers all the whole numbers from 1.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el peso 5. Encuentra el peso 11. Corrige los dos límites. Trata todos los números enteros desde 1."
+        "en": "A complete answer does four things. You find the weight that two rows claim. You find the weight that no row wants. You write full conditions with the right limits. You argue for all the weights, and not just for a few.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras el peso que reclaman dos filas. Encuentras el peso que no quiere ninguna fila. Escribes condiciones enteras con los límites correctos. Razonas para todos los pesos, y no solo para unos pocos."
       },
       "fixtures": [
         "M37-TARIFF-GAP",
@@ -8240,8 +8240,8 @@
       ],
       "hints": [
         {
-          "en": "Test the limits of each row.",
-          "es": "Prueba los límites de cada fila."
+          "en": "The trouble is nearly always at the edges. Try the first and the last number of each row.",
+          "es": "El problema casi siempre está en los bordes. Prueba el primer y el último número de cada fila."
         }
       ]
     },
@@ -8267,16 +8267,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "This function calculates a fictional discount: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Write it as a table where each row has its full condition. Then change the order of the first two `if` lines, and give the result for 12 years. Say what occurs if you change the order of the rows in your table.",
-        "es": "Esta función calcula un descuento ficticio: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Escríbela como una tabla donde cada fila tiene su condición completa. Después cambia el orden de las dos primeras líneas `if` y da el resultado con 12 años. Di qué ocurre si cambias el orden de las filas de tu tabla."
+        "en": "A fictional discount: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Turn it into a table in which each row has its full condition. Now somebody swaps the first two `if` lines. What does a person with 12 years get? And what happens if somebody swaps two rows in your table?",
+        "es": "Un descuento ficticio: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Conviértelo en una tabla en la que cada fila tenga su condición entera. Ahora alguien intercambia las dos primeras líneas `if`. ¿Qué recibe una persona con 12 años? ¿Y qué pasa si alguien intercambia dos filas de tu tabla?"
       },
       "solution": {
-        "en": "Rows: `years > 10` gives 15; `years > 5 && years <= 10` gives 10; `years <= 5 && member` gives 5; `years <= 5 && !member` gives 0. With the two `if` lines changed, 12 years gives 10, and this is wrong. The order of the rows changes nothing, because for each case only one condition is true.",
-        "es": "Filas: `years > 10` da 15; `years > 5 && years <= 10` da 10; `years <= 5 && member` da 5; `years <= 5 && !member` da 0. Con las dos líneas `if` cambiadas, 12 años da 10, y es incorrecto. El orden de las filas no cambia nada, porque en cada caso solo una condición es verdad."
+        "en": "`years > 10` gives 15, `years > 5 && years <= 10` gives 10, `years <= 5 && member` gives 5, and `years <= 5 && !member` gives 0. With the two `if` lines swapped, somebody with 12 years gets 10 and not 15, because 12 is more than 5 too, and nobody asks any further. You can shuffle the table as you like. Only one condition is ever true, so it doesn't matter which you look at first.",
+        "es": "`years > 10` da 15, `years > 5 && years <= 10` da 10, `years <= 5 && member` da 5, y `years <= 5 && !member` da 0. Con las dos líneas `if` intercambiadas, alguien con 12 años recibe 10 y no 15, porque 12 también es más de 5, y nadie sigue preguntando. La tabla puedes barajarla como quieras. Solo se cumple siempre una condición, así que da igual cuál mires primero."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes four full conditions. Finds the wrong result for 12 years. Says that the order of the rows has no meaning. Uses \"exactly one row\".",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe cuatro condiciones completas. Encuentra el resultado incorrecto con 12 años. Dice que el orden de las filas no tiene significado. Usa «exactamente una fila»."
+        "en": "A complete answer does four things. You write out the full condition in every row. You see what goes wrong when the lines are swapped. You explain why your table doesn't mind. You make sure that each case fits only one row.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes en cada fila la condición entera. Ves qué falla cuando se intercambian las líneas. Explicas por qué a tu tabla le da igual. Te aseguras de que cada caso encaje en una sola fila."
       },
       "fixtures": [
         "M37-CHANGED-ORDER-RESULT",
@@ -8284,8 +8284,8 @@
       ],
       "hints": [
         {
-          "en": "What does each `if` know from the lines before it?",
-          "es": "¿Qué sabe cada `if` por las líneas anteriores?"
+          "en": "What does the third `if` know already, just because we've got that far?",
+          "es": "¿Qué sabe ya el tercer `if`, solo porque hemos llegado hasta ahí?"
         }
       ]
     },
@@ -8313,16 +8313,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Fictional rule: \"A trip of 100 km or less costs 0.20 euros for each km. For a longer trip, each km after the first 100 costs 0.10 euros.\" Write two requirements with ids. Write a table with two rows. Choose tests at the limits and connect each one to a requirement. Give the cost, in cents, of 100, 101 and 250 km. Say what the evidence does not show.",
-        "es": "Regla ficticia: «Un viaje de 100 km o menos cuesta 0.20 euros por cada km. En un viaje más largo, cada km después de los primeros 100 cuesta 0.10 euros». Escribe dos requisitos con nombre. Escribe una tabla con dos filas. Elige pruebas en los límites y conecta cada una con un requisito. Da el coste, en céntimos, de 100, 101 y 250 km. Di qué no muestra la evidencia."
+        "en": "A fictional rule says: \"A trip of 100 km or less costs 0.20 euros for each km. For a longer trip, each km after the first 100 costs 0.10 euros.\" Make two requirements out of it, with names, and a table with two rows. Which tests do you choose, and to which requirement does each belong? What do 100, 101 and 250 km cost, in cents? And what do you still not know if all of that's green?",
+        "es": "Una regla ficticia dice: «Un viaje de 100 km o menos cuesta 0.20 euros por cada km. En un viaje más largo, cada km después de los primeros 100 cuesta 0.10 euros». Haz con ella dos requisitos, con nombre, y una tabla de dos filas. ¿Qué pruebas eliges y a qué requisito pertenece cada una? ¿Cuánto cuestan 100, 101 y 250 km, en céntimos? ¿Y qué sigues sin saber si todo eso sale en verde?"
       },
       "solution": {
-        "en": "V1: \"From 0 to 100 km the cost is 20 cents for each km.\" V2: \"For more than 100 km the cost is 2000 cents plus 10 cents for each km after 100.\" Rows: `km <= 100` with `km * 20`, and `km > 100` with `2000 + (km - 100) * 10`. The costs are 2000, 2010 and 3500 cents. The test for 100 covers V1, and the tests for 101 and 250 cover V2. The evidence does not show that the office wanted this rule, or that the program is correct for a distance that is not a whole number.",
-        "es": "V1: «De 0 a 100 km el coste es de 20 céntimos por cada km». V2: «Con más de 100 km el coste es de 2000 céntimos más 10 céntimos por cada km después de 100». Filas: `km <= 100` con `km * 20`, y `km > 100` con `2000 + (km - 100) * 10`. Los costes son 2000, 2010 y 3500 céntimos. La prueba de 100 cubre V1, y las pruebas de 101 y 250 cubren V2. La evidencia no muestra que la oficina quisiera esta regla, ni que el programa sea correcto con una distancia que no es un número entero."
+        "en": "V1: \"From 0 to 100 km the cost is 20 cents for each km.\" V2: \"For more than 100 km the cost is 2000 cents plus 10 cents for each km after 100.\" The rows are `km <= 100` with `km * 20`, and `km > 100` with `2000 + (km - 100) * 10`. That makes 2000, 2010 and 3500 cents. The test with 100 belongs to V1, and those with 101 and 250 to V2. What you don't know: whether the office meant it like this. And nobody has said a word about half a kilometer.",
+        "es": "V1: «De 0 a 100 km el coste es de 20 céntimos por cada km». V2: «Para más de 100 km el coste es de 2000 céntimos más 10 céntimos por cada km después de 100». Las filas son `km <= 100` con `km * 20`, y `km > 100` con `2000 + (km - 100) * 10`. Salen 2000, 2010 y 3500 céntimos. La prueba con 100 pertenece a V1, y las de 101 y 250, a V2. Lo que no sabes: si la oficina lo quería decir así. Y de medio kilómetro nadie ha dicho una palabra."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes two requirements with ids. Writes two rows with no gap. Tests the two sides of the limit. Says what the evidence does not show.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe dos requisitos con nombre. Escribe dos filas sin huecos. Prueba los dos lados del límite. Dice qué no muestra la evidencia."
+        "en": "A complete answer does four things. You give both requirements a name. You write rows without a gap and without a conflict. You test right at the limit, on either side. You say honestly what all this doesn't show.",
+        "es": "Una respuesta completa hace cuatro cosas. Pones nombre a los requisitos. Escribes filas sin huecos y sin conflictos. Pruebas justo en el límite, a un lado y a otro. Dices con sinceridad qué no muestra todo esto."
       },
       "fixtures": [
         "M37-TRIP-COST-LONG",
@@ -8330,8 +8330,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate the first 100 km separately.",
-          "es": "Calcula por separado los primeros 100 km."
+          "en": "A long trip has two parts. Work them out separately.",
+          "es": "Un viaje largo tiene dos partes. Calcúlalas por separado."
         }
       ]
     },

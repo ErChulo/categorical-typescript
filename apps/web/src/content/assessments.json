@@ -17472,12 +17472,12 @@
         {
           "id": "find-the-holes",
           "title": {
-            "en": "Find the requirements with no test",
-            "es": "Encuentra los requisitos sin prueba"
+            "en": "Who hasn't been tested?",
+            "es": "¿A quién no ha probado nadie?"
           },
           "prompt": {
-            "en": "The requirements are R1 to R5. The tests cover: T1 covers R1 and R2, T2 covers R2, T3 covers R4, and T4 covers R2 and R4. Give the requirements with no test. Give the tests that you must run again when R2 changes. Say which one test you can remove so that the covered requirements stay the same. Say why you can still want to keep it.",
-            "es": "Los requisitos son de R1 a R5. Las pruebas cubren: T1 cubre R1 y R2, T2 cubre R2, T3 cubre R4, y T4 cubre R2 y R4. Da los requisitos sin prueba. Da las pruebas que debes ejecutar otra vez cuando cambia R2. Di qué prueba puedes quitar de forma que los requisitos cubiertos sigan siendo los mismos. Di por qué puedes querer conservarla."
+            "en": "There are five requirements, R1 to R5. T1 is about R1 and R2, T2 about R2, T3 about R4, and T4 about R2 and R4. Which requirements has nobody tested? Which tests do you look at when R2 changes? And which single test could you delete without leaving any more requirements alone? Why might you still want to keep it?",
+            "es": "Hay cinco requisitos, de R1 a R5. T1 trata de R1 y R2, T2 de R2, T3 de R4, y T4 de R2 y R4. ¿Qué requisitos no ha probado nadie? ¿Qué pruebas miras cuando cambia R2? ¿Y qué prueba podrías borrar, ella sola, sin dejar solos más requisitos? ¿Por qué podrías querer conservarla de todos modos?"
           },
           "bankItemIds": [
             "B-MA03-0029"
@@ -17487,32 +17487,32 @@
               "id": "holes",
               "points": 5,
               "text": {
-                "en": "Finds R3 and R5.",
-                "es": "Encuentra R3 y R5."
+                "en": "You find the requirements that no arrow points at.",
+                "es": "Encuentras los requisitos a los que no apunta ninguna flecha."
               }
             },
             {
               "id": "again",
               "points": 5,
               "text": {
-                "en": "Finds the three tests for R2.",
-                "es": "Encuentra las tres pruebas de R2."
+                "en": "You go back from a requirement to its tests.",
+                "es": "Vuelves de cierto requisito a sus pruebas."
               }
             },
             {
               "id": "remove",
               "points": 5,
               "text": {
-                "en": "Keeps T1.",
-                "es": "Conserva T1."
+                "en": "You notice which test must not be deleted.",
+                "es": "Te das cuenta de qué prueba no se puede borrar."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Says that coverage is not correctness.",
-                "es": "Dice que la cobertura no es la corrección."
+                "en": "You know what a complete list doesn't prove.",
+                "es": "Sabes qué no demuestra una lista completa."
               }
             }
           ],
@@ -17520,38 +17520,54 @@
             {
               "id": "uncovered-requirement-count",
               "prompt": {
-                "en": "How many requirements have no test? Give a number.",
-                "es": "¿Cuántos requisitos no tienen prueba? Da un número."
+                "en": "How many requirements have no test?",
+                "es": "¿Cuántos requisitos no tienen prueba?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Cross out everything that T1 to T4 are about.",
+                "es": "Tacha todo aquello de lo que tratan T1 a T4."
+              },
+              "why": {
+                "en": "R1, R2 and R4 come up. R3 and R5 don't.",
+                "es": "Aparecen R1, R2 y R4. R3 y R5, no."
+              }
             },
             {
               "id": "tests-for-r-two",
               "prompt": {
-                "en": "How many tests must you run again when R2 changes? Give a number.",
-                "es": "¿Cuántas pruebas debes ejecutar otra vez cuando cambia R2? Da un número."
+                "en": "R2 changes. How many tests does the trace send you to?",
+                "es": "Cambia R2. ¿A cuántas pruebas te manda la traza?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Which of the tests have R2 in their list?",
+                "es": "¿Qué pruebas tienen R2 en su lista?"
+              },
+              "why": {
+                "en": "T1, T2 and T4.",
+                "es": "T1, T2 y T4."
+              }
             }
           ]
         },
         {
           "id": "names-from-a-table",
           "title": {
-            "en": "Make the names from a table",
-            "es": "Crea los nombres a partir de una tabla"
+            "en": "Names from a table",
+            "es": "Nombres que salen de una tabla"
           },
           "prompt": {
-            "en": "Let `requirements` be a constant object with the keys `A1`, `A2` and `B1`. Write a type that contains exactly these names. Write a type `Trace` that gives one or more test names for each requirement, so that a missing requirement is a compiler error. Say what the compiler reports when a person adds `B2` to the requirements only.",
-            "es": "Sea `requirements` un objeto constante con las claves `A1`, `A2` y `B1`. Escribe un tipo que contenga exactamente estos nombres. Escribe un tipo `Trace` que dé uno o más nombres de prueba para cada requisito, de forma que un requisito que falta sea un error del compilador. Di de qué informa el compilador cuando una persona añade `B2` solo a los requisitos."
+            "en": "`requirements` is a constant object with the keys `A1`, `A2` and `B1`. Get a type out of it that has exactly these names. Then write a type `Trace` that has at least one test name for each requirement, so that the compiler notices if one is missing. Somebody adds `B2` to the requirements and nowhere else. What does the compiler say?",
+            "es": "`requirements` es un objeto constante con las claves `A1`, `A2` y `B1`. Saca de él un tipo que tenga exactamente esos nombres. Escribe después un tipo `Trace` que tenga al menos un nombre de prueba para cada requisito, de modo que el compilador note si falta alguno. Alguien añade `B2` a los requisitos y en ningún otro sitio. ¿Qué dice el compilador?"
           },
           "bankItemIds": [
             "B-TS05-0003"
@@ -17561,32 +17577,32 @@
               "id": "names",
               "points": 5,
               "text": {
-                "en": "Makes the type from the object.",
-                "es": "Crea el tipo a partir del objeto."
+                "en": "You let the type grow out of the object.",
+                "es": "Haces que el tipo salga del objeto."
               }
             },
             {
               "id": "record",
               "points": 5,
               "text": {
-                "en": "Uses a record with all the names.",
-                "es": "Usa un registro con todos los nombres."
+                "en": "You use a record in which every name must appear.",
+                "es": "Usas un registro en el que tienen que aparecer todos los nombres."
               }
             },
             {
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Demands one or more tests.",
-                "es": "Exige una o más pruebas."
+                "en": "You don't accept an empty list of tests.",
+                "es": "Rechazas la lista de pruebas vacía."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Says what the compiler does not check.",
-                "es": "Dice qué no comprueba el compilador."
+                "en": "You say what the compiler can't know about the tests.",
+                "es": "Dices qué se le escapa al compilador sobre las pruebas."
               }
             }
           ],
@@ -17594,36 +17610,52 @@
             {
               "id": "trace-empty-list-compiles",
               "prompt": {
-                "en": "Is `A1: []` permitted in `Trace`? Answer yes or no.",
-                "es": "¿Se permite `A1: []` en `Trace`? Responde sí o no."
+                "en": "May somebody write `A1: []` in a `Trace`?",
+                "es": "¿Se puede escribir `A1: []` en un `Trace`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "At least one test name for each requirement, it said.",
+                "es": "Se pedía al menos un nombre de prueba para cada requisito."
+              },
+              "why": {
+                "en": "The type wants a first element. The empty list hasn't got one.",
+                "es": "El tipo quiere un primer elemento. La lista vacía no lo tiene."
+              }
             },
             {
               "id": "trace-key-count-after-change",
               "prompt": {
-                "en": "How many keys must an object of type `Trace` have after you add `B2`? Give a number.",
-                "es": "¿Cuántas claves debe tener un objeto de tipo `Trace` después de añadir `B2`? Da un número."
+                "en": "Now there's a `B2` as well. How many keys does an object of type `Trace` need?",
+                "es": "Ahora también hay un `B2`. ¿Cuántas claves necesita un objeto de tipo `Trace`?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "One for each requirement.",
+                "es": "Una por requisito."
+              },
+              "why": {
+                "en": "A1, A2, B1 and B2 make 4. The type has grown along by itself.",
+                "es": "A1, A2, B1 y B2 son 4. El tipo ha crecido solo."
+              }
             }
           ]
         },
         {
           "id": "check-a-table",
           "title": {
-            "en": "Find a gap and a conflict",
-            "es": "Encuentra un hueco y un conflicto"
+            "en": "A parcel of exactly 5 kilograms",
+            "es": "Un paquete de 5 kilogramos justos"
           },
           "prompt": {
-            "en": "A fictional tariff has three rows for the weight in whole kilograms from 1: \"1 to 5: 4 euros\", \"5 to 10: 7 euros\" and \"more than 11: 12 euros\". Find each weight with no row or with two rows. Write the corrected conditions, if the office says that 5 belongs to the first row and 11 to the last row. Give a proof that the new table has exactly one row for each weight.",
-            "es": "Una tarifa ficticia tiene tres filas para el peso en kilogramos enteros desde 1: «de 1 a 5: 4 euros», «de 5 a 10: 7 euros» y «más de 11: 12 euros». Encuentra cada peso sin fila o con dos filas. Escribe las condiciones corregidas, si la oficina dice que 5 pertenece a la primera fila y 11 a la última. Da una demostración de que la tabla nueva tiene exactamente una fila para cada peso."
+            "en": "A fictional tariff has three rows for whole kilograms from 1 on: \"1 to 5: 4 euros\", \"5 to 10: 7 euros\" and \"more than 11: 12 euros\". Which weights have no row, and which have two? The office says that 5 belongs to the first row, and 11 to the last. Write the conditions anew. And show that now every weight has exactly one row, however heavy the parcel may be.",
+            "es": "Una tarifa ficticia tiene tres filas para kilogramos enteros a partir de 1: «1 a 5: 4 euros», «5 a 10: 7 euros» y «más de 11: 12 euros». ¿Qué pesos no tienen fila y cuáles tienen dos? La oficina dice que 5 pertenece a la primera fila y 11 a la última. Escribe de nuevo las condiciones. Y muestra que ahora cada peso tiene exactamente una fila, por mucho que pese el paquete."
           },
           "bankItemIds": [
             "B-MA04-0058"
@@ -17633,32 +17665,32 @@
               "id": "conflict",
               "points": 5,
               "text": {
-                "en": "Finds the weight 5.",
-                "es": "Encuentra el peso 5."
+                "en": "You find the weight that two rows claim.",
+                "es": "Encuentras el peso que reclaman dos filas."
               }
             },
             {
               "id": "gap",
               "points": 5,
               "text": {
-                "en": "Finds the weight 11.",
-                "es": "Encuentra el peso 11."
+                "en": "You find the weight that no row wants.",
+                "es": "Encuentras el peso que no quiere ninguna fila."
               }
             },
             {
               "id": "conditions",
               "points": 5,
               "text": {
-                "en": "Corrects the two limits.",
-                "es": "Corrige los dos límites."
+                "en": "You write full conditions with the right limits.",
+                "es": "Escribes condiciones enteras con los límites correctos."
               }
             },
             {
               "id": "proof",
               "points": 5,
               "text": {
-                "en": "Covers all the whole numbers from 1.",
-                "es": "Trata todos los números enteros desde 1."
+                "en": "You argue for all the weights, and not just for a few.",
+                "es": "Razonas para todos los pesos, y no solo para unos pocos."
               }
             }
           ],
@@ -17666,36 +17698,52 @@
             {
               "id": "tariff-gap",
               "prompt": {
-                "en": "Give the weight with no row.",
-                "es": "Da el peso sin ninguna fila."
+                "en": "Which weight has no row?",
+                "es": "¿Qué peso no tiene fila?"
               },
               "answers": [
                 "11"
-              ]
+              ],
+              "hint": {
+                "en": "\"More than 11\": does that include 11 itself?",
+                "es": "«Más de 11»: ¿incluye el propio 11?"
+              },
+              "why": {
+                "en": "11 isn't more than 11, and the second row stops at 10.",
+                "es": "11 no es más de 11, y la segunda fila acaba en 10."
+              }
             },
             {
               "id": "tariff-conflict",
               "prompt": {
-                "en": "Give the weight with two rows.",
-                "es": "Da el peso con dos filas."
+                "en": "Which weight has two rows?",
+                "es": "¿Qué peso tiene dos filas?"
               },
               "answers": [
                 "5",
                 "five",
                 "cinco"
-              ]
+              ],
+              "hint": {
+                "en": "Look at where one row ends and the next begins.",
+                "es": "Mira dónde acaba una fila y dónde empieza la siguiente."
+              },
+              "why": {
+                "en": "\"1 to 5\" and \"5 to 10\" both want the 5.",
+                "es": "«1 a 5» y «5 a 10» quieren las dos el 5."
+              }
             }
           ]
         },
         {
           "id": "order-of-rows",
           "title": {
-            "en": "Remove the meaning of the order",
-            "es": "Quita el significado del orden"
+            "en": "Lines that rely on each other",
+            "es": "Líneas que confían unas en otras"
           },
           "prompt": {
-            "en": "This function calculates a fictional discount: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Write it as a table where each row has its full condition. Then change the order of the first two `if` lines, and give the result for 12 years. Say what occurs if you change the order of the rows in your table.",
-            "es": "Esta función calcula un descuento ficticio: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Escríbela como una tabla donde cada fila tiene su condición completa. Después cambia el orden de las dos primeras líneas `if` y da el resultado con 12 años. Di qué ocurre si cambias el orden de las filas de tu tabla."
+            "en": "A fictional discount: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Turn it into a table in which each row has its full condition. Now somebody swaps the first two `if` lines. What does a person with 12 years get? And what happens if somebody swaps two rows in your table?",
+            "es": "Un descuento ficticio: `if (years > 10) return 15; if (years > 5) return 10; if (member) return 5; return 0;`. Conviértelo en una tabla en la que cada fila tenga su condición entera. Ahora alguien intercambia las dos primeras líneas `if`. ¿Qué recibe una persona con 12 años? ¿Y qué pasa si alguien intercambia dos filas de tu tabla?"
           },
           "bankItemIds": [
             "B-TS03-0002"
@@ -17705,32 +17753,32 @@
               "id": "rows",
               "points": 5,
               "text": {
-                "en": "Writes four full conditions.",
-                "es": "Escribe cuatro condiciones completas."
+                "en": "You write out the full condition in every row.",
+                "es": "Escribes en cada fila la condición entera."
               }
             },
             {
               "id": "changed",
               "points": 5,
               "text": {
-                "en": "Finds the wrong result for 12 years.",
-                "es": "Encuentra el resultado incorrecto con 12 años."
+                "en": "You see what goes wrong when the lines are swapped.",
+                "es": "Ves qué falla cuando se intercambian las líneas."
               }
             },
             {
               "id": "order",
               "points": 5,
               "text": {
-                "en": "Says that the order of the rows has no meaning.",
-                "es": "Dice que el orden de las filas no tiene significado."
+                "en": "You explain why your table doesn't mind.",
+                "es": "Explicas por qué a tu tabla le da igual."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Uses \"exactly one row\".",
-                "es": "Usa «exactamente una fila»."
+                "en": "You make sure that each case fits only one row.",
+                "es": "Te aseguras de que cada caso encaje en una sola fila."
               }
             }
           ],
@@ -17738,36 +17786,52 @@
             {
               "id": "changed-order-result",
               "prompt": {
-                "en": "Give the result for 12 years after you change the two `if` lines.",
-                "es": "Da el resultado con 12 años después de cambiar las dos líneas `if`."
+                "en": "What's the result for 12 years after the two `if` lines have been swapped?",
+                "es": "¿Cuál es el resultado con 12 años después de intercambiar las dos líneas `if`?"
               },
               "answers": [
                 "10"
-              ]
+              ],
+              "hint": {
+                "en": "Which line comes first now, and does 12 fit?",
+                "es": "¿Qué línea va ahora primero, y encaja el 12?"
+              },
+              "why": {
+                "en": "12 is more than 5, so the line that's now first has already answered with 10.",
+                "es": "12 es más de 5, así que la línea que ahora va primera ya ha respondido con 10."
+              }
             },
             {
               "id": "discount-member-five-years",
               "prompt": {
-                "en": "Give the discount from the table for a member with 5 years.",
-                "es": "Da el descuento de la tabla para un miembro con 5 años."
+                "en": "In your table, what does a member with 5 years get?",
+                "es": "En tu tabla, ¿qué recibe un miembro con 5 años?"
               },
               "answers": [
                 "5",
                 "five",
                 "cinco"
-              ]
+              ],
+              "hint": {
+                "en": "Is 5 more than 5?",
+                "es": "¿Es 5 más que 5?"
+              },
+              "why": {
+                "en": "5 isn't more than 5, so it's the row for members with up to 5 years.",
+                "es": "5 no es más que 5, así que es la fila de los miembros con hasta 5 años."
+              }
             }
           ]
         },
         {
           "id": "from-sentence-to-evidence",
           "title": {
-            "en": "Go from a sentence to the evidence",
-            "es": "Pasa de una frase a la evidencia"
+            "en": "From a sentence to a test",
+            "es": "De una frase a una prueba"
           },
           "prompt": {
-            "en": "Fictional rule: \"A trip of 100 km or less costs 0.20 euros for each km. For a longer trip, each km after the first 100 costs 0.10 euros.\" Write two requirements with ids. Write a table with two rows. Choose tests at the limits and connect each one to a requirement. Give the cost, in cents, of 100, 101 and 250 km. Say what the evidence does not show.",
-            "es": "Regla ficticia: «Un viaje de 100 km o menos cuesta 0.20 euros por cada km. En un viaje más largo, cada km después de los primeros 100 cuesta 0.10 euros». Escribe dos requisitos con nombre. Escribe una tabla con dos filas. Elige pruebas en los límites y conecta cada una con un requisito. Da el coste, en céntimos, de 100, 101 y 250 km. Di qué no muestra la evidencia."
+            "en": "A fictional rule says: \"A trip of 100 km or less costs 0.20 euros for each km. For a longer trip, each km after the first 100 costs 0.10 euros.\" Make two requirements out of it, with names, and a table with two rows. Which tests do you choose, and to which requirement does each belong? What do 100, 101 and 250 km cost, in cents? And what do you still not know if all of that's green?",
+            "es": "Una regla ficticia dice: «Un viaje de 100 km o menos cuesta 0.20 euros por cada km. En un viaje más largo, cada km después de los primeros 100 cuesta 0.10 euros». Haz con ella dos requisitos, con nombre, y una tabla de dos filas. ¿Qué pruebas eliges y a qué requisito pertenece cada una? ¿Cuánto cuestan 100, 101 y 250 km, en céntimos? ¿Y qué sigues sin saber si todo eso sale en verde?"
           },
           "bankItemIds": [
             "B-MA03-0030"
@@ -17777,32 +17841,32 @@
               "id": "ids",
               "points": 5,
               "text": {
-                "en": "Writes two requirements with ids.",
-                "es": "Escribe dos requisitos con nombre."
+                "en": "You give both requirements a name.",
+                "es": "Pones nombre a los requisitos."
               }
             },
             {
               "id": "table",
               "points": 5,
               "text": {
-                "en": "Writes two rows with no gap.",
-                "es": "Escribe dos filas sin huecos."
+                "en": "You write rows without a gap and without a conflict.",
+                "es": "Escribes filas sin huecos y sin conflictos."
               }
             },
             {
               "id": "tests",
               "points": 5,
               "text": {
-                "en": "Tests the two sides of the limit.",
-                "es": "Prueba los dos lados del límite."
+                "en": "You test right at the limit, on either side.",
+                "es": "Pruebas justo en el límite, a un lado y a otro."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Says what the evidence does not show.",
-                "es": "Dice qué no muestra la evidencia."
+                "en": "You say honestly what all this doesn't show.",
+                "es": "Dices con sinceridad qué no muestra todo esto."
               }
             }
           ],
@@ -17810,28 +17874,44 @@
             {
               "id": "trip-cost-long",
               "prompt": {
-                "en": "Give the cost, in cents, of 250 km.",
-                "es": "Da el coste, en céntimos, de 250 km."
+                "en": "What do 250 km cost, in cents?",
+                "es": "¿Cuánto cuestan 250 km, en céntimos?"
               },
               "answers": [
                 "3500",
                 "3,500",
                 "3 500",
                 "3.500"
-              ]
+              ],
+              "hint": {
+                "en": "First the first 100 km, and then the rest at the lower price.",
+                "es": "Primero los primeros 100 km, y después el resto al precio más bajo."
+              },
+              "why": {
+                "en": "100 × 20 = 2000, and 150 × 10 = 1500. Together that's 3500.",
+                "es": "100 × 20 = 2000, y 150 × 10 = 1500. Juntos son 3500."
+              }
             },
             {
               "id": "trip-cost-after-limit",
               "prompt": {
-                "en": "Give the cost, in cents, of 101 km.",
-                "es": "Da el coste, en céntimos, de 101 km."
+                "en": "And what do 101 km cost, in cents?",
+                "es": "¿Y cuánto cuestan 101 km, en céntimos?"
               },
               "answers": [
                 "2010",
                 "2,010",
                 "2 010",
                 "2.010"
-              ]
+              ],
+              "hint": {
+                "en": "Does the lower price go for the whole trip, or only for part of it?",
+                "es": "¿El precio más bajo vale para todo el viaje o solo para una parte?"
+              },
+              "why": {
+                "en": "2000 for the first 100, and 10 more for the last kilometer.",
+                "es": "2000 por los primeros 100 y 10 más por el último kilómetro."
+              }
             }
           ]
         }
