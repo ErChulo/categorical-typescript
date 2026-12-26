@@ -130,16 +130,16 @@
   },
   "objectives": [
     {
-      "en": "Name the three constructions of a Cartesian closed category, and give the TypeScript type of each one.",
-      "es": "Nombrar las tres construcciones de una categoría cerrada cartesiana, y dar el tipo de TypeScript de cada una."
+      "en": "Name the three things a Cartesian closed category has, and recognise each of them in TypeScript.",
+      "es": "Nombrar las tres cosas que tiene una categoría cartesiana cerrada y reconocer cada una en TypeScript."
     },
     {
-      "en": "Define evaluation, state its universal property, and explain how `curry` gives the only arrow.",
-      "es": "Definir la evaluación, enunciar su propiedad universal y explicar cómo `curry` da la única flecha."
+      "en": "Explain what evaluation does, and how it fits together with `curry`.",
+      "es": "Explicar qué hace la evaluación y cómo encaja con `curry`."
     },
     {
-      "en": "Write a generic `evalFunction`, and separate the check of the types from the proof of the equation.",
-      "es": "Escribir una función genérica `evalFunction`, y separar la comprobación de los tipos de la demostración de la ecuación."
+      "en": "Write a general `evalFunction`, and say what the compiler checks in it and what needs an argument.",
+      "es": "Escribir una `evalFunction` general y decir qué comprueba en ella el compilador y qué necesita un razonamiento."
     }
   ],
   "sections": [
@@ -150,34 +150,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"A quote is 5% of the salary in the basic band and 8% in the plus band. The office fixes the band and quotes many salaries.\"",
-          "es": "La regla (ficticia): «Una cotización de precio es el 5 % del salario en la banda básica y el 8 % en la banda plus. La oficina fija la banda y calcula muchos salarios.»"
+          "en": "With just a few kinds of building brick, a child can make a house, a dragon or a car. It's rather surprising how few kinds are enough. So let's ask the same about programs: how few bricks do you need to write down rules like this one?",
+          "es": "Con unas pocas clases de piezas, un niño puede construir una casa, un dragón o un coche. Sorprende lo pocas que bastan. Preguntemos lo mismo de los programas: ¿cuántas clases de piezas necesitas como mínimo para escribir reglas como esta?"
         },
         {
-          "en": "Modules 10, 12 and 13 gave three constructions: pairs, the type with one value, and function types. This lesson asks which programs you can write with these three only.",
-          "es": "Los módulos 10, 12 y 13 dieron tres construcciones: los pares, el tipo con un valor y los tipos de función. Esta lección pregunta qué programas puedes escribir solo con estas tres."
+          "en": "The rule (fictional): \"A quote is 5% of the salary in the basic band and 8% in the plus band. The office fixes the band and quotes many salaries.\"",
+          "es": "La regla (ficticia): «Un presupuesto es el 5% del salario en la banda básica y el 8% en la banda plus. La oficina fija la banda y calcula presupuestos para muchos salarios»."
+        },
+        {
+          "en": "You already have three bricks in your box: pairs from module 10, the type with one value from module 12, and function types from module 13. In this lesson you'll put them side by side and see that together they make a small programming language.",
+          "es": "Ya tienes tres piezas en la caja: los pares del módulo 10, el tipo de un solo valor del módulo 12 y los tipos de función del módulo 13. En esta lección las pondrás una al lado de otra y verás que juntas forman un pequeño lenguaje de programación."
         }
       ]
     },
     {
       "heading": {
-        "en": "Keep the answers in a table",
-        "es": "Guardar las respuestas en una tabla"
+        "en": "What if we leave one brick out?",
+        "es": "¿Y si dejamos fuera una pieza?"
       },
       "paragraphs": [
         {
-          "en": "Without function values, the program can calculate the answers before it needs them, and keep them in a record: one row for each band and each salary.",
-          "es": "Sin valores de función, el programa puede calcular las respuestas antes de necesitarlas, y guardarlas en un registro: una fila para cada banda y cada salario."
+          "en": "To see what a brick is good for, take it away. Suppose you can't have functions as values. Then you could work out the answers beforehand and put them in a table, with one row for each band and salary, like the price lists that used to hang on the wall.",
+          "es": "Para ver para qué sirve una pieza, quítala. Supón que no puedes tener funciones como valores. Entonces podrías calcular las respuestas de antemano y ponerlas en una tabla, con una fila para cada banda y cada salario, como las listas de precios que antes colgaban en la pared."
         },
         {
-          "en": "A salary that is not in the table has no answer. For a finite list, the table and the function have the same information. But the salaries are not a short list.",
-          "es": "Un salario que no está en la tabla no tiene respuesta. Con una lista finita, la tabla y la función tienen la misma información. Pero los salarios no son una lista corta."
+          "en": "That's fine as long as somebody asks for a salary on the list. If the list is short and complete, the table even knows exactly as much as the function. But nobody can write a row for every salary there is, and sooner or later somebody comes along with one that isn't there.",
+          "es": "Va bien mientras te pregunten por un salario de la lista. Si la lista es corta y está completa, la tabla sabe incluso exactamente lo mismo que la función. Pero nadie puede escribir una fila para cada salario que existe, y tarde o temprano llega alguien con uno que no está."
         }
       ],
       "predict": {
         "question": {
-          "en": "The table has rows for the salaries 1000 and 2000 only. Somebody writes `quoteTable.basic[2500] + 10`. What occurs?",
-          "es": "La tabla tiene filas solo para los salarios 1000 y 2000. Alguien escribe `quoteTable.basic[2500] + 10`. ¿Qué ocurre?"
+          "en": "The table only has rows for the salaries 1000 and 2000. Somebody writes `quoteTable.basic[2500] + 10`. What happens?",
+          "es": "La tabla solo tiene filas para los salarios 1000 y 2000. Alguien escribe `quoteTable.basic[2500] + 10`. ¿Qué ocurre?"
         },
         "options": [
           {
@@ -187,8 +191,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The type of the table promises a number for each salary, so the compiler accepts the line.",
-              "es": "El tipo de la tabla promete un número para cada salario, así que el compilador acepta la línea."
+              "en": "You'd hope so. But the type of this table promises a number for any salary at all, and the compiler believes it.",
+              "es": "Eso esperarías. Pero el tipo de esta tabla promete un número para cualquier salario, y el compilador se lo cree."
             }
           },
           {
@@ -198,8 +202,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The absent row is `undefined`, and not 0.",
-              "es": "La fila que falta es `undefined`, y no 0."
+              "en": "That would be right if a missing row counted as 0. It doesn't. You get `undefined`.",
+              "es": "Eso sería así si una fila que falta contara como 0. Pero no. Obtienes `undefined`."
             }
           },
           {
@@ -209,8 +213,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "`undefined + 10` is `NaN`. A table has gaps, but a total function has none.",
-              "es": "`undefined + 10` es `NaN`. Una tabla tiene huecos, pero una función total no tiene ninguno."
+              "en": "Right: `undefined + 10` is `NaN`, \"not a number\". A table can have holes. A total function can't.",
+              "es": "Eso es: `undefined + 10` es `NaN`, «no es un número». Una tabla puede tener agujeros. Una función total, no."
             }
           }
         ]
@@ -218,21 +222,21 @@
     },
     {
       "heading": {
-        "en": "Three constructions in one category",
-        "es": "Tres construcciones en una categoría"
+        "en": "Three bricks, one language",
+        "es": "Tres piezas, un lenguaje"
       },
       "paragraphs": [
         {
-          "en": "Each row of the table has a property that you know. In each one, exactly one arrow exists.",
-          "es": "Cada fila de la tabla tiene una propiedad que conoces. En cada una existe exactamente una flecha."
+          "en": "A **Cartesian closed category** is simply a category that has all three bricks. \"Cartesian\" is for the pairs, as in the x and y of a graph in Cartesian coordinates. \"Closed\" is for the functions: the functions from `A` to `B` don't live in some other world, they form a type of their own, `B^A`, right there with the others. The table shows the three, and you'll notice something in its last column. Each brick comes with the same kind of promise: there's exactly one arrow that does the job. A promise like that is called a **universal property**.",
+          "es": "Una **categoría cartesiana cerrada** es simplemente una categoría que tiene las tres piezas. «Cartesiana» es por los pares, como la x y la y de una gráfica en coordenadas cartesianas. «Cerrada» es por las funciones: las funciones de `A` a `B` no viven en otro mundo, sino que forman un tipo propio, `B^A`, ahí mismo, junto a los demás. La tabla muestra las tres, y notarás algo en su última columna. Cada pieza viene con la misma clase de promesa: hay exactamente una flecha que hace el trabajo. Una promesa así se llama **propiedad universal**."
         },
         {
-          "en": "With the three together you can write a small language. A variable is a projection. A function `(a) => …` is `curry`. A call `f(a)` is `eval`. Logic calls this language the simply typed lambda calculus.",
-          "es": "Con las tres juntas puedes escribir un lenguaje pequeño. Una variable es una proyección. Una función `(a) => …` es `curry`. Una llamada `f(a)` es `eval`. La lógica llama a este lenguaje el cálculo lambda simplemente tipado."
+          "en": "And here's the language. Reading a variable means taking it out of a pair, that is, a projection. Writing a function `(a) => …` is `curry`. Calling one, `f(a)`, is `eval`. So every time you write a function and call it, you're using these bricks. In logic, this small language is called the simply typed lambda calculus.",
+          "es": "Y aquí está el lenguaje. Leer una variable es sacarla de un par, es decir, una proyección. Escribir una función `(a) => …` es `curry`. Llamarla, `f(a)`, es `eval`. Así que cada vez que escribes una función y la llamas estás usando estas piezas. En lógica, este pequeño lenguaje se llama cálculo lambda simplemente tipado."
         },
         {
-          "en": "If the category also has `0` and `A + B` (modules 12 and 11), it is bicartesian closed. Lesson 14.2 uses this larger set.",
-          "es": "Si la categoría también tiene `0` y `A + B` (módulos 12 y 11), es cerrada bicartesiana. La lección 14.2 usa este conjunto más grande."
+          "en": "If a category also has the empty type `0` and the choice `A + B`, from modules 12 and 11, people call it bicartesian closed. That's a mouthful, but it only means \"with all five bricks\". You'll use them all in lesson 14.2.",
+          "es": "Si una categoría tiene además el tipo vacío `0` y la elección `A + B`, de los módulos 12 y 11, se llama bicartesiana cerrada. Es un nombre larguísimo, pero solo quiere decir «con las cinco piezas». Las usarás todas en la lección 14.2."
         }
       ],
       "statements": [
@@ -243,8 +247,8 @@
             "es": "Categoría cerrada cartesiana"
           },
           "meaning": {
-            "en": "A category with a terminal object `1`, a product `A × B` for each two objects, and an exponential `B^A` for each two objects. `Set` is an example.",
-            "es": "Una categoría con un objeto terminal `1`, un producto `A × B` para cada dos objetos, y un exponencial `B^A` para cada dos objetos. `Set` es un ejemplo."
+            "en": "A category with a terminal object `1`, a product `A × B` for any two objects, and an exponential `B^A` for any two objects. `Set` is one of them.",
+            "es": "Una categoría con un objeto terminal `1`, un producto `A × B` para dos objetos cualesquiera y un exponencial `B^A` para dos objetos cualesquiera. `Set` es una de ellas."
           }
         },
         {
@@ -255,8 +259,8 @@
           },
           "formula": "eval ∘ (curry(g) × id_A) = g",
           "meaning": {
-            "en": "If you fix the first input with `curry` and then apply the result, you get the same value as `g`.",
-            "es": "Si fijas la primera entrada con `curry` y después aplicas el resultado, obtienes el mismo valor que con `g`."
+            "en": "Set the first input with `curry`, then call the result with the second. You get what `g` would have given you straight away.",
+            "es": "Fija la primera entrada con `curry` y llama después al resultado con la segunda. Obtienes lo que `g` te habría dado directamente."
           }
         }
       ],
@@ -326,8 +330,8 @@
       },
       "figure": {
         "caption": {
-          "en": "An arrow from `1` selects one value. Path 1 selects the band and then makes its rule. Path 2 selects the rule immediately. `B^A` is the type of the functions from a salary to a quote.",
-          "es": "Una flecha desde `1` elige un valor. El camino 1 elige la banda y después hace su regla. El camino 2 elige la regla de inmediato. `B^A` es el tipo de las funciones de un salario a una cotización."
+          "en": "An arrow from `1` points at one value. Path 1 points at a band and then makes its rule. Path 2 points at the rule straight away. Here `B^A` is the type of all functions from a salary to a quote.",
+          "es": "Una flecha desde `1` señala un valor. El camino 1 señala una banda y después construye su regla. El camino 2 señala la regla directamente. Aquí `B^A` es el tipo de todas las funciones de un salario a un presupuesto."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -407,8 +411,8 @@
         },
         "check": {
           "question": {
-            "en": "The office adds a third band with its own percentage. Which function must you change?",
-            "es": "La oficina añade una tercera banda con su propio porcentaje. ¿Qué función debes cambiar?"
+            "en": "The office adds a third band, with a percentage of its own. Which function do you have to change?",
+            "es": "La oficina añade una tercera banda, con su propio porcentaje. ¿Qué función tienes que cambiar?"
           },
           "options": [
             {
@@ -418,8 +422,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Only the rule knows the bands. The other two operate on each type, so they stay the same.",
-                "es": "Solo la regla conoce las bandas. Las otras dos funcionan con cualquier tipo, así que no cambian."
+                "en": "Right. It's the only one that has ever heard of bands. The other two work for any types, so they don't notice.",
+                "es": "Eso es. Es la única que sabe que existen las bandas. Las otras dos funcionan con cualquier tipo, así que ni se enteran."
               }
             },
             {
@@ -429,8 +433,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`curry` never reads the band. It only gives the inputs one at a time.",
-                "es": "`curry` no lee nunca la banda. Solo da las entradas una a una."
+                "en": "`curry` hands over the inputs one at a time, and never looks at what's in them.",
+                "es": "`curry` entrega las entradas de una en una y nunca mira lo que contienen."
               }
             },
             {
@@ -440,8 +444,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`evalFunction` applies a function to its input, for each function.",
-                "es": "`evalFunction` aplica una función a su entrada, para cualquier función."
+                "en": "`evalFunction` uses whatever function it gets on whatever input comes with it. It doesn't care about bands.",
+                "es": "`evalFunction` aplica la función que recibe a la entrada que viene con ella. Las bandas le dan igual."
               }
             }
           ]
@@ -450,25 +454,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Following one pair all the way",
+        "es": "Seguir un par hasta el final"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks the pair that goes into `evalFunction`: the function and its input must agree. It rejects the text `'2000'` for a salary with the code TS2345.",
-          "es": "El compilador comprueba el par que entra en `evalFunction`: la función y su entrada deben concordar. Rechaza el texto `'2000'` para un salario con el código TS2345."
+          "en": "`evalFunction` takes a pair, and the compiler makes sure that the two halves belong together: the input has to be of the type that the function wants. If you try the text `'2000'` as a salary, you get the error TS2345.",
+          "es": "`evalFunction` recibe un par, y el compilador se asegura de que las dos mitades encajen: la entrada tiene que ser del tipo que quiere la función. Si pruebas con el texto `'2000'` como salario, obtienes el error TS2345."
         },
         {
-          "en": "The tests compare the two sides of the equation for two bands and two salaries. One test asks the table for a salary that it does not have.",
-          "es": "Las pruebas comparan los dos lados de la ecuación con dos bandas y dos salarios. Una prueba pide a la tabla un salario que no tiene."
+          "en": "The tests compare both sides of the equation for two bands and two salaries. They also ask the table for a salary that nobody has written down.",
+          "es": "Las pruebas comparan los dos lados de la ecuación con dos bandas y dos salarios. También le piden a la tabla un salario que nadie ha apuntado."
         },
         {
-          "en": "The proof follows one pair `(c, a)`. The arrow `curry(g) × id_A` gives `(curry(g)(c), a)`. Then `eval` gives `curry(g)(c)(a)`, and this is `g(c, a)` by the definition of `curry`.",
-          "es": "La demostración sigue un par `(c, a)`. La flecha `curry(g) × id_A` da `(curry(g)(c), a)`. Después `eval` da `curry(g)(c)(a)`, y esto es `g(c, a)` por la definición de `curry`."
+          "en": "To see that the equation always holds, take any pair `(c, a)` and follow it. First `curry(g) × id_A` turns it into `(curry(g)(c), a)`: a function and its input. Then `eval` uses the one on the other, `curry(g)(c)(a)`. And by the definition of `curry` that's `g(c, a)`. We never asked what `c` and `a` were, so it's true for all of them.",
+          "es": "Para ver que la ecuación se cumple siempre, toma un par cualquiera `(c, a)` y síguelo. Primero `curry(g) × id_A` lo convierte en `(curry(g)(c), a)`: una función y su entrada. Después `eval` aplica la una a la otra, `curry(g)(c)(a)`. Y por la definición de `curry` eso es `g(c, a)`. No hemos preguntado en ningún momento qué eran `c` y `a`, así que vale para todos."
         },
         {
-          "en": "TypeScript is only a model of `Set` in a small part: total functions, `strictNullChecks` on, no `any` and no side effects. The compiler does not check that you stay in that part.",
-          "es": "TypeScript es un modelo de `Set` solo en una parte pequeña: funciones totales, `strictNullChecks` activado, sin `any` y sin efectos secundarios. El compilador no comprueba que te quedes en esa parte."
+          "en": "One honest remark. TypeScript behaves like the world of `Set` only while you behave yourself: functions that always give an answer, `strictNullChecks` on, no `any` and nothing done on the side. Nobody checks whether you stay inside those limits.",
+          "es": "Una observación honesta. TypeScript se comporta como el mundo de `Set` solo mientras tú te portes bien: funciones que siempre dan una respuesta, `strictNullChecks` activada, nada de `any` y nada hecho al margen. Nadie comprueba si te quedas dentro de esos límites."
         }
       ],
       "evidence": [
@@ -481,8 +485,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a table of answers with a function value.",
-      "es": "Continúa en pension-lab. Compara una tabla de respuestas con un valor de función."
+      "en": "In `pension-lab`, compare a price list with a function that can answer any question.",
+      "es": "En `pension-lab`, compara una lista de precios con una función que sabe responder a cualquier pregunta."
     },
     "steps": [
       {
@@ -490,7 +494,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -499,8 +503,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The table has four answers and no more.",
-          "es": "La tabla tiene cuatro respuestas y ninguna más."
+          "en": "Four answers, worked out beforehand. There won't be a fifth.",
+          "es": "Cuatro respuestas, calculadas de antemano. No habrá una quinta."
         }
       },
       {
@@ -508,8 +512,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The terminal object, the exponential, and a pair as the input of `evalFunction`.",
-          "es": "El objeto terminal, el exponencial, y un par como entrada de `evalFunction`."
+          "en": "All the bricks in one file: `toUnit` for the one-value type, `curry` and `evalFunction` for functions, and a pair as the input of `evalFunction`. Only `quote` knows anything about the office.",
+          "es": "Todas las piezas en un archivo: `toUnit` para el tipo de un solo valor, `curry` y `evalFunction` para las funciones, y un par como entrada de `evalFunction`. Solo `quote` sabe algo de la oficina."
         }
       },
       {
@@ -517,8 +521,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`evalFunction` works with each function, also with `toUnit`.",
-          "es": "`evalFunction` funciona con cada función, también con `toUnit`."
+          "en": "`evalFunction` takes any function, even `toUnit`. The marked line is an error on purpose.",
+          "es": "`evalFunction` acepta cualquier función, incluso `toUnit`. La línea marcada es un error a propósito."
         }
       },
       {
@@ -526,8 +530,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The second test compares the two paths of the equation.",
-          "es": "La segunda prueba compara los dos caminos de la ecuación."
+          "en": "The first test finds the hole in the table. The second goes along both paths of the equation and compares.",
+          "es": "La primera prueba encuentra el agujero de la tabla. La segunda recorre los dos caminos de la ecuación y los compara."
         }
       },
       {
@@ -535,8 +539,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -555,34 +559,34 @@
     {
       "id": "M14.L1.P1",
       "question": {
-        "en": "Name the three requirements for a Cartesian closed category. Let `A` have 2 values, `B` have 3 and `C` have 5. Give `|C^(A × B)|` and `|(C^B)^A|`, and say why the two counts agree.",
-        "es": "Nombra los tres requisitos de una categoría cerrada cartesiana. Sean `A` con 2 valores, `B` con 3 y `C` con 5. Da `|C^(A × B)|` y `|(C^B)^A|`, y di por qué los dos conteos coinciden."
+        "en": "Which three things does a Cartesian closed category have? Now count: `A` has 2 values, `B` has 3 and `C` has 5. How much are `|C^(A × B)|` and `|(C^B)^A|`? Why is it no accident that they're equal?",
+        "es": "¿Qué tres cosas tiene una categoría cartesiana cerrada? Ahora cuenta: `A` tiene 2 valores, `B` tiene 3 y `C` tiene 5. ¿Cuánto son `|C^(A × B)|` y `|(C^B)^A|`? ¿Por qué no es casualidad que sean iguales?"
       },
       "answer": {
-        "en": "The requirements are a terminal object, a product for every pair of objects and an exponential for every pair. `|C^(A × B)| = 5^(2·3) = 5^6 = 15625`. `|(C^B)^A| = (5^3)^2 = 125^2 = 15625`. Both sides count the total functions from a pair to a value in `C`; the currying bijection pairs each such function with a function that returns a function.",
-        "es": "Los requisitos son un objeto terminal, un producto para cada par de objetos y un exponencial para cada par. `|C^(A × B)| = 5^(2·3) = 5^6 = 15625`. `|(C^B)^A| = (5^3)^2 = 125^2 = 15625`. Ambos lados cuentan las funciones totales de un par a un valor en `C`; la biyección de currificación empareja cada función así con una función que devuelve una función."
+        "en": "It has a terminal object, a product for any two objects, and an exponential for any two objects. The first count is `|C^(A × B)| = 5^(2·3) = 5^6 = 15625`, and the second is `|(C^B)^A| = (5^3)^2 = 125^2 = 15625`. They have to be equal, because `curry` turns every function on the left into exactly one on the right, and `uncurry` brings it back.",
+        "es": "Tiene un objeto terminal, un producto para dos objetos cualesquiera y un exponencial para dos objetos cualesquiera. El primer número es `|C^(A × B)| = 5^(2·3) = 5^6 = 15625`, y el segundo es `|(C^B)^A| = (5^3)^2 = 125^2 = 15625`. Tienen que ser iguales, porque `curry` convierte cada función de la izquierda en exactamente una de la derecha, y `uncurry` la trae de vuelta."
       }
     },
     {
       "id": "M14.L1.P2",
       "question": {
-        "en": "Why does `evalFunction([curried('basic'), 2000])` compile? Why does `curried('basic')('2000')` fail? What does the compiler not prove about the universal equation?",
-        "es": "¿Por qué compila `evalFunction([curried('basic'), 2000])`? ¿Por qué falla `curried('basic')('2000')`? ¿Qué no demuestra el compilador sobre la ecuación universal?"
+        "en": "Why does `evalFunction([curried('basic'), 2000])` compile, while `curried('basic')('2000')` doesn't? Both have the right plan and the right digits. And what has the compiler still not shown about the equation?",
+        "es": "¿Por qué compila `evalFunction([curried('basic'), 2000])` y no compila `curried('basic')('2000')`? Las dos tienen la banda correcta y las cifras correctas. ¿Y qué no ha mostrado todavía el compilador sobre la ecuación?"
       },
       "answer": {
-        "en": "The pair has the type `readonly [(salary: number) => number, number]`, so `evalFunction` returns a `number`. The second call passes a string where a number is required, so it fails with TS2345. The compiler checks the tuple, the function types, the generics and the call. It does not prove `eval ∘ (curry(g) × id) = g` for every input, and it does not prove that a function is total or pure.",
-        "es": "El par tiene el tipo `readonly [(salary: number) => number, number]`, así que `evalFunction` devuelve un `number`. La segunda llamada pasa una cadena donde se requiere un número, así que falla con TS2345. El compilador comprueba la tupla, los tipos de función, los genéricos y la llamada. No demuestra `eval ∘ (curry(g) × id) = g` para cada entrada, ni que una función sea total o pura."
+        "en": "In the first, the pair has the type `readonly [(salary: number) => number, number]`. The function wants a number, a number comes with it, and out comes a `number`. In the second, the digits are inside quotes, so they're a text, and that gives TS2345. What the compiler hasn't shown is that `eval ∘ (curry(g) × id) = g` for every input. It only knows that both sides have the same type.",
+        "es": "En la primera, el par tiene el tipo `readonly [(salary: number) => number, number]`. La función quiere un número, con ella viene un número, y sale un `number`. En la segunda, las cifras están entre comillas, así que son un texto, y eso da TS2345. Lo que el compilador no ha mostrado es que `eval ∘ (curry(g) × id) = g` para cualquier entrada. Solo sabe que los dos lados tienen el mismo tipo."
       }
     },
     {
       "id": "M14.L1.P3",
       "question": {
-        "en": "Write generic `evalFunction` and use `curry` from lesson 13.2. Apply `curry` to `quote` and call the result with `'basic'` and `2000`. State the universal equation and one thing TypeScript does not check.",
-        "es": "Escribe `evalFunction` genérico y usa `curry` de la lección 13.2. Aplica `curry` a `quote` y llama al resultado con `'basic'` y `2000`. Enuncia la ecuación universal y una cosa que TypeScript no comprueba."
+        "en": "Write `evalFunction` so that it works with any function and its input. Take `curry` from lesson 13.2, use it on `quote`, and give the result `'basic'` and then `2000`. Which equation have you just tried out? And what doesn't TypeScript check about it?",
+        "es": "Escribe `evalFunction` de modo que funcione con cualquier función y su entrada. Toma `curry` de la lección 13.2, úsala con `quote` y dale al resultado `'basic'` y después `2000`. ¿Qué ecuación acabas de probar? ¿Y qué no comprueba TypeScript de ella?"
       },
       "answer": {
-        "en": "`const evalFunction = <A, B>([fn, a]: readonly [(a: A) => B, A]): B => fn(a);` `evalFunction([curry(quote)('basic'), 2000])` returns `100`. The universal equation is `eval ∘ (curry(g) × id_A) = g`. TypeScript checks the types of the tuple and the call; it does not prove the equation for every input, or that `quote` is total and pure.",
-        "es": "`const evalFunction = <A, B>([fn, a]: readonly [(a: A) => B, A]): B => fn(a);` `evalFunction([curry(quote)('basic'), 2000])` devuelve `100`. La ecuación universal es `eval ∘ (curry(g) × id_A) = g`. TypeScript comprueba los tipos de la tupla y de la llamada; no demuestra la ecuación para cada entrada, ni que `quote` sea total y pura."
+        "en": "`const evalFunction = <A, B>([fn, a]: readonly [(a: A) => B, A]): B => fn(a);`. Then `evalFunction([curry(quote)('basic'), 2000])` gives `100`, exactly as `quote` would. You've tried out `eval ∘ (curry(g) × id_A) = g` for one single input. TypeScript has checked that the pieces fit. That the two sides agree for every other input is something you show with the definitions.",
+        "es": "`const evalFunction = <A, B>([fn, a]: readonly [(a: A) => B, A]): B => fn(a);`. Después, `evalFunction([curry(quote)('basic'), 2000])` da `100`, exactamente igual que `quote`. Has probado `eval ∘ (curry(g) × id_A) = g` con una sola entrada. TypeScript ha comprobado que las piezas encajan. Que los dos lados coincidan con todas las demás entradas es algo que tú muestras con las definiciones."
       }
     }
   ]

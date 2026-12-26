@@ -131,16 +131,16 @@
   },
   "objectives": [
     {
-      "en": "Define an isomorphism as two maps with two round-trip equations, and check both directions.",
-      "es": "Definir un isomorfismo como dos mapas con dos ecuaciones de ida y vuelta, y comprobar ambas direcciones."
+      "en": "Say when two types hold exactly the same information, and check it in both directions.",
+      "es": "Decir cuándo dos tipos guardan exactamente la misma información y comprobarlo en las dos direcciones."
     },
     {
-      "en": "Use the type-algebra identities and finite counts for products, sums and exponentials.",
-      "es": "Usar las identidades del álgebra de tipos y los conteos finitos para productos, sumas y exponenciales."
+      "en": "Calculate with types as with numbers at school, and use counting to find mistakes.",
+      "es": "Calcular con tipos como con números en la escuela, y contar para encontrar errores."
     },
     {
-      "en": "Write TypeScript converters for `A × 1`, `A + 0`, the product-exponential identity and currying, and separate the types from the proof.",
-      "es": "Escribir conversores de TypeScript para `A × 1`, `A + 0`, la identidad producto-exponencial y la currificación, y separar los tipos de la prueba."
+      "en": "Write the functions that go there and back for four of these rules, and say what the compiler doesn't check.",
+      "es": "Escribir las funciones de ida y vuelta de cuatro de estas reglas y decir qué no comprueba el compilador."
     }
   ],
   "sections": [
@@ -151,34 +151,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"The office has three plans: basic, plus and gold. A program can store a plan in a different form, but it must give the same plan back.\"",
-          "es": "La regla (ficticia): «La oficina tiene tres planes: básico, plus y oro. Un programa puede guardar un plan en otra forma, pero debe devolver el mismo plan.»"
+          "en": "You translate a sentence into another language and then back again. If you get your sentence back word for word, you feel safe. But what if you started with a sentence in the other language? Would that one survive the trip as well? You can't be sure until you've tried it.",
+          "es": "Traduces una frase a otro idioma y después la traduces de vuelta. Si recuperas tu frase palabra por palabra, te quedas tranquilo. Pero ¿y si hubieras empezado con una frase del otro idioma? ¿Sobreviviría también al viaje? No puedes estar seguro hasta que lo pruebas."
         },
         {
-          "en": "When can you replace one type with another and lose nothing? You need a way to go and a way to come back.",
-          "es": "¿Cuándo puedes cambiar un tipo por otro sin perder nada? Necesitas un camino de ida y un camino de vuelta."
+          "en": "The rule (fictional): \"The office has three plans: basic, plus and gold. A program can store a plan in a different form, but it must give the same plan back.\"",
+          "es": "La regla (ficticia): «La oficina tiene tres planes: básico, plus y oro. Un programa puede guardar un plan en otra forma, pero tiene que devolver el mismo plan»."
+        },
+        {
+          "en": "Programs change the form of their data all the time, because one form is smaller and another is easier to work with. So here's a useful question: when can you swap one type for another and be certain that nothing gets lost?",
+          "es": "Los programas cambian continuamente la forma de sus datos, porque una ocupa menos y otra es más cómoda para trabajar. Así que esta es una pregunta útil: ¿cuándo puedes cambiar un tipo por otro con la certeza de que no se pierde nada?"
         }
       ]
     },
     {
       "heading": {
-        "en": "Test one round trip",
-        "es": "Probar una ida y vuelta"
+        "en": "It came back, so it must be fine",
+        "es": "Ha vuelto, así que estará bien"
       },
       "paragraphs": [
         {
-          "en": "The simple form is a flag: `true` for basic and `false` for the others. The way back gives `'basic'` or `'plus'`. A test with the basic plan passes, and a test with the plus plan passes.",
-          "es": "La forma simple es un indicador: `true` para básico y `false` para los otros. El camino de vuelta da `'basic'` o `'plus'`. Una prueba con el plan básico pasa, y una prueba con el plan plus pasa."
+          "en": "The simplest form for a plan is a flag that's `true` for basic and `false` for anything else. On the way back, `true` becomes `'basic'` and `false` becomes `'plus'`. You test it with a basic plan, and it comes back. You test it with a plus plan, and it comes back too. It looks finished.",
+          "es": "La forma más sencilla de guardar un plan es una marca que vale `true` si es básico y `false` en cualquier otro caso. A la vuelta, `true` se convierte en `'basic'` y `false` en `'plus'`. Lo pruebas con un plan básico, y vuelve. Lo pruebas con un plan plus, y también vuelve. Parece terminado."
         },
         {
-          "en": "The gold plan comes back as plus. From the other side, each round trip is good: a flag always comes back the same. So one direction is not sufficient.",
-          "es": "El plan oro vuelve como plus. Desde el otro lado, cada ida y vuelta es buena: un indicador siempre vuelve igual. Así que una sola dirección no es suficiente."
+          "en": "Then somebody stores a gold plan and gets a plus plan back. What makes it so easy to miss is that from the other side everything looks perfect: whichever flag you start with, you get the same flag again. So one good round trip isn't enough. You have to begin at each end.",
+          "es": "Entonces alguien guarda un plan oro y recupera un plan plus. Es fácil que se te escape, porque desde el otro lado todo parece perfecto: empieces con la marca que empieces, obtienes la misma marca. Así que un buen viaje de ida y vuelta no basta. Tienes que empezar desde cada extremo."
         }
       ],
       "predict": {
         "question": {
-          "en": "A record has 3 plans and 2 states, so 6 combinations. You store it in flags that are `true` or `false`. How many flags do you need at least?",
-          "es": "Un registro tiene 3 planes y 2 estados, así que 6 combinaciones. Lo guardas en indicadores que son `true` o `false`. ¿Cuántos indicadores necesitas como mínimo?"
+          "en": "A record holds one of 3 plans and one of 2 states, so there are 6 combinations. You want to store it in flags, each `true` or `false`. How many flags do you need at least?",
+          "es": "Un registro guarda uno de 3 planes y uno de 2 estados, así que hay 6 combinaciones. Quieres guardarlo en marcas, cada una `true` o `false`. ¿Cuántas marcas necesitas como mínimo?"
         },
         "options": [
           {
@@ -188,8 +192,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "2 flags have 2 × 2 = 4 combinations. Two of the six are lost.",
-              "es": "2 indicadores tienen 2 × 2 = 4 combinaciones. Se pierden dos de las seis."
+              "en": "Two flags give 2 × 2 = 4 combinations. Two of your six records would have nowhere to go.",
+              "es": "Dos marcas dan 2 × 2 = 4 combinaciones. Dos de tus seis registros no tendrían adonde ir."
             }
           },
           {
@@ -199,8 +203,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "2 × 2 × 2 = 8 is sufficient for 6. But 2 combinations have no meaning, so the two forms are not the same.",
-              "es": "2 × 2 × 2 = 8 es suficiente para 6. Pero 2 combinaciones no tienen significado, así que las dos formas no son iguales."
+              "en": "Right, 2 × 2 × 2 = 8 is enough for 6. But notice the 2 combinations left over: they don't stand for any record. So the two forms still don't match exactly.",
+              "es": "Eso es, 2 × 2 × 2 = 8 basta para 6. Pero fíjate en las 2 combinaciones que sobran: no representan ningún registro. Así que las dos formas siguen sin coincidir del todo."
             }
           },
           {
@@ -210,8 +214,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "6 flags are sufficient, but they have 64 combinations. Fewer flags are sufficient too.",
-              "es": "6 indicadores son suficientes, pero tienen 64 combinaciones. También bastan menos."
+              "en": "That's plenty: 6 flags give 64 combinations. You can manage with fewer.",
+              "es": "Eso es de sobra: 6 marcas dan 64 combinaciones. Te las puedes arreglar con menos."
             }
           }
         ]
@@ -219,21 +223,21 @@
     },
     {
       "heading": {
-        "en": "Isomorphism and the algebra of types",
-        "es": "Isomorfismo y el álgebra de los tipos"
+        "en": "School arithmetic, but with types",
+        "es": "La aritmética de la escuela, pero con tipos"
       },
       "paragraphs": [
         {
-          "en": "The drawing shows the smallest example: `A` and the pair `A × 1`. The second part is always `undefined`, so it adds no information.",
-          "es": "El dibujo muestra el ejemplo más pequeño: `A` y el par `A × 1`. La segunda parte es siempre `undefined`, así que no añade información."
+          "en": "When both round trips bring everything back, the two types hold the same information in different clothes. That's called an **isomorphism**, from the Greek for \"same shape\", and you write `A ≅ B`. The drawing shows the smallest interesting example. If you put the one-value type next to an `A`, you get the pair `A × 1`, and its second part is always `undefined`. It takes up space, but tells you nothing.",
+          "es": "Cuando los dos viajes de ida y vuelta lo devuelven todo, los dos tipos guardan la misma información con ropa distinta. Eso se llama **isomorfismo**, del griego «misma forma», y se escribe `A ≅ B`. El dibujo muestra el ejemplo interesante más pequeño. Si pones el tipo de un solo valor al lado de una `A`, obtienes el par `A × 1`, y su segunda parte siempre es `undefined`. Ocupa sitio, pero no te dice nada."
         },
         {
-          "en": "Read `×` as a pair, `+` as a union with a tag, and `B^A` as a function from `A` to `B`. Then the rules of school arithmetic are isomorphisms. The table shows what each rule changes in your code.",
-          "es": "Lee `×` como un par, `+` como una unión con una etiqueta, y `B^A` como una función de `A` a `B`. Entonces las reglas de la aritmética escolar son isomorfismos. La tabla muestra qué cambia cada regla en tu código."
+          "en": "Now read `×` as \"and\", `+` as \"or\" with a tag, and `B^A` as \"a function from `A` to `B`\". Something delightful happens: the rules you learned at school for numbers are true for types as well. And they aren't just pretty. Each one tells you how to rearrange real code without losing anything, as the table shows.",
+          "es": "Ahora lee `×` como «y», `+` como «o» con una etiqueta, y `B^A` como «una función de `A` a `B`». Pasa algo encantador: las reglas que aprendiste en la escuela para los números también valen para los tipos. Y no son un simple adorno. Cada una te dice cómo reorganizar código real sin perder nada, como muestra la tabla."
         },
         {
-          "en": "Count before you write code. If `A` and `B` have 2 values and `C` has 3, then `(A × B)^C` has `4^3 = 64` functions, and `A^C × B^C` has `2^3 · 2^3 = 64`. Different counts show that a rule is wrong. For finite types, equal counts show that an isomorphism exists, but they do not give its two functions.",
-          "es": "Cuenta antes de escribir código. Si `A` y `B` tienen 2 valores y `C` tiene 3, entonces `(A × B)^C` tiene `4^3 = 64` funciones, y `A^C × B^C` tiene `2^3 · 2^3 = 64`. Conteos distintos muestran que una regla es incorrecta. Con tipos finitos, conteos iguales muestran que existe un isomorfismo, pero no dan sus dos funciones."
+          "en": "Before you write any code, count. Say that `A` and `B` have 2 values each and `C` has 3. Then `(A × B)^C` has `4^3 = 64` functions, and `A^C × B^C` has `2^3 · 2^3 = 64`. If the counts are different, your rule is wrong and you've saved yourself an afternoon. If they're the same, there's certainly some way to match the values up. But you still have to find the two functions that do it.",
+          "es": "Antes de escribir código, cuenta. Supón que `A` y `B` tienen 2 valores cada uno y `C` tiene 3. Entonces `(A × B)^C` tiene `4^3 = 64` funciones, y `A^C × B^C` tiene `2^3 · 2^3 = 64`. Si los números son distintos, tu regla está mal y te has ahorrado una tarde. Si son iguales, seguro que hay alguna forma de emparejar los valores. Pero todavía tienes que encontrar las dos funciones que lo hacen."
         }
       ],
       "statements": [
@@ -245,8 +249,8 @@
           },
           "formula": "A ≅ B",
           "meaning": {
-            "en": "Two functions `f : A → B` and `g : B → A` that cancel each other in the two directions.",
-            "es": "Dos funciones `f : A → B` y `g : B → A` que se cancelan en las dos direcciones."
+            "en": "Two functions, `f : A → B` and `g : B → A`, and each undoes the other.",
+            "es": "Dos funciones, `f : A → B` y `g : B → A`, y cada una deshace la otra."
           }
         },
         {
@@ -257,8 +261,8 @@
           },
           "formula": "g ∘ f = id_A,  f ∘ g = id_B",
           "meaning": {
-            "en": "The first says that `A` loses nothing. The second says that `B` has no value that is not used.",
-            "es": "La primera dice que `A` no pierde nada. La segunda dice que `B` no tiene ningún valor sin usar."
+            "en": "The first equation says that nothing in `A` gets lost. The second says that `B` has no values left over.",
+            "es": "La primera ecuación dice que no se pierde nada de `A`. La segunda dice que en `B` no sobra ningún valor."
           }
         }
       ],
@@ -332,8 +336,8 @@
       },
       "figure": {
         "caption": {
-          "en": "`P` is the pair type `A × 1`. Each round trip must be the same as doing nothing.",
-          "es": "`P` es el tipo de par `A × 1`. Cada ida y vuelta debe ser lo mismo que no hacer nada."
+          "en": "`P` is the pair type `A × 1`. Start at either end, go there and come back, and you should be holding the same value as before.",
+          "es": "`P` es el tipo de los pares `A × 1`. Empieza por cualquiera de los extremos, ve y vuelve, y deberías tener el mismo valor que antes."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -417,8 +421,8 @@
         },
         "check": {
           "question": {
-            "en": "Replace `1` with `boolean`: `a` goes to `[a, true]`, and back you take the first part. Is this an isomorphism?",
-            "es": "Cambia `1` por `boolean`: `a` va a `[a, true]`, y de vuelta tomas la primera parte. ¿Es un isomorfismo?"
+            "en": "Put `boolean` in the place of `1`. Now `a` goes to `[a, true]`, and on the way back you keep the first part. Is it still an isomorphism?",
+            "es": "Pon `boolean` en el lugar de `1`. Ahora `a` va a `[a, true]`, y a la vuelta te quedas con la primera parte. ¿Sigue siendo un isomorfismo?"
           },
           "options": [
             {
@@ -428,8 +432,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "That is one round trip. Start from `[a, false]` and test the other one.",
-                "es": "Esa es una sola ida y vuelta. Empieza con `[a, false]` y prueba la otra."
+                "en": "It does come back, and that's one of the two trips. Now begin at the other end, with `[a, false]`.",
+                "es": "Sí que vuelve, y ese es uno de los dos viajes. Ahora empieza por el otro extremo, con `[a, false]`."
               }
             },
             {
@@ -439,8 +443,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "One round trip works and the other loses information. The definition needs both.",
-                "es": "Una ida y vuelta funciona y la otra pierde información. La definición necesita las dos."
+                "en": "Right. One trip is fine, and the other changes your value on the way. You need both.",
+                "es": "Eso es. Un viaje va bien, y el otro te cambia el valor por el camino. Necesitas los dos."
               }
             }
           ]
@@ -473,25 +477,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Did we get everything back?",
+        "es": "¿Lo hemos recuperado todo?"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks the types of the functions. It rejects a number in the place of a plan. It also accepts the flag with its bad round trip, because an equation is not a type.",
-          "es": "El compilador comprueba los tipos de las funciones. Rechaza un número en el lugar de un plan. También acepta el indicador con su ida y vuelta mala, porque una ecuación no es un tipo."
+          "en": "The compiler knows the types of all these functions, so it won't let you pass a number as a plan. But it's perfectly content with the flag that loses the gold plan. \"What comes back is what went in\" is an equation, and an equation isn't a type.",
+          "es": "El compilador conoce los tipos de todas estas funciones, así que no te dejará pasar un número como plan. Pero está encantado con la marca que pierde el plan oro. «Lo que vuelve es lo que entró» es una ecuación, y una ecuación no es un tipo."
         },
         {
-          "en": "The tests run each pair of functions in the two directions. When the values are functions, the tests compare the results for some inputs.",
-          "es": "Las pruebas ejecutan cada par de funciones en las dos direcciones. Cuando los valores son funciones, las pruebas comparan los resultados con algunas entradas."
+          "en": "The tests make both trips for each pair of functions. With numbers and texts that's simple. When the values are functions themselves, you can't just compare them, so the tests ask both functions the same questions and compare the answers.",
+          "es": "Las pruebas hacen los dos viajes con cada par de funciones. Con números y textos es sencillo. Cuando los valores son a su vez funciones, no puedes compararlos sin más, así que las pruebas les hacen a las dos las mismas preguntas y comparan las respuestas."
         },
         {
-          "en": "A proof is for each value. For `(A × B)^C`, start with `fn`. The split gives `c ↦ fn(c)[0]` and `c ↦ fn(c)[1]`. The merge gives `c ↦ [fn(c)[0], fn(c)[1]]`, and that is `fn(c)`. The other direction is the same calculation from the two functions.",
-          "es": "Una demostración vale para cada valor. Para `(A × B)^C`, empieza con `fn`. La división da `c ↦ fn(c)[0]` y `c ↦ fn(c)[1]`. La unión da `c ↦ [fn(c)[0], fn(c)[1]]`, y eso es `fn(c)`. La otra dirección es el mismo cálculo desde las dos funciones."
+          "en": "For a proof you follow any value at all. Take `(A × B)^C` and start with a function `fn`. Splitting it gives `c ↦ fn(c)[0]` and `c ↦ fn(c)[1]`. Putting these together gives `c ↦ [fn(c)[0], fn(c)[1]]`, the first part next to the second part, and that's `fn(c)` again. The trip that starts from two functions works in the same way.",
+          "es": "Para demostrarlo, sigues un valor cualquiera. Toma `(A × B)^C` y empieza con una función `fn`. Al separarla obtienes `c ↦ fn(c)[0]` y `c ↦ fn(c)[1]`. Al juntarlas obtienes `c ↦ [fn(c)[0], fn(c)[1]]`, la primera parte al lado de la segunda, y eso vuelve a ser `fn(c)`. El viaje que empieza con dos funciones se hace de la misma manera."
         },
         {
-          "en": "The rules are true in each category with `0`, `1`, products, sums and exponentials. In TypeScript they need total functions and no `any`. The counts work only for finite types, and `number` is not a small finite type.",
-          "es": "Las reglas son verdaderas en cada categoría con `0`, `1`, productos, sumas y exponenciales. En TypeScript necesitan funciones totales y ningún `any`. Los conteos funcionan solo con tipos finitos, y `number` no es un tipo finito pequeño."
+          "en": "Where do these rules hold? In any category with all five bricks. In TypeScript, as long as your functions always give an answer and you keep `any` out. And the counting only helps with small finite types. Don't try it with `number`.",
+          "es": "¿Dónde valen estas reglas? En cualquier categoría con las cinco piezas. En TypeScript, mientras tus funciones den siempre una respuesta y no uses `any`. Y contar solo ayuda con tipos finitos pequeños. No lo intentes con `number`."
         }
       ],
       "evidence": [
@@ -504,8 +508,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a flag that loses a plan with four isomorphisms.",
-      "es": "Continúa en pension-lab. Compara un indicador que pierde un plan con cuatro isomorfismos."
+      "en": "In `pension-lab`, look at a flag that loses a plan, and then at four pairs of functions that lose nothing.",
+      "es": "En `pension-lab`, mira una marca que pierde un plan y después cuatro pares de funciones que no pierden nada."
     },
     "steps": [
       {
@@ -513,7 +517,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -522,8 +526,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Three plans go into two values, so one plan is lost.",
-          "es": "Tres planes entran en dos valores, así que se pierde un plan."
+          "en": "Three plans have to squeeze into two values. One of them won't come out again.",
+          "es": "Tres planes tienen que caber en dos valores. Uno de ellos no volverá a salir."
         }
       },
       {
@@ -531,8 +535,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Four rules. Each one has a function to go and a function to come back.",
-          "es": "Cuatro reglas. Cada una tiene una función de ida y una función de vuelta."
+          "en": "Four rules, and for each a function to go and a function to come back. Read them in pairs. In the third, `split` takes a function apart into two, and `merge` puts it together again.",
+          "es": "Cuatro reglas, y para cada una, una función para ir y otra para volver. Léelas por parejas. En la tercera, `split` separa una función en dos, y `merge` la vuelve a juntar."
         }
       },
       {
@@ -540,8 +544,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The compiler follows the type `A` through the two functions.",
-          "es": "El compilador sigue el tipo `A` por las dos funciones."
+          "en": "`'gold'` goes there and back, and the compiler still knows that it's a plan. The marked line is an error on purpose.",
+          "es": "`'gold'` va y vuelve, y el compilador sigue sabiendo que es un plan. La línea marcada es un error a propósito."
         }
       },
       {
@@ -549,8 +553,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test has one good side and one bad side.",
-          "es": "La primera prueba tiene un lado bueno y un lado malo."
+          "en": "Look at the first test: one trip is perfect, and the other turns gold into plus.",
+          "es": "Fíjate en la primera prueba: un viaje es perfecto, y el otro convierte el oro en plus."
         }
       },
       {
@@ -558,8 +562,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -578,34 +582,34 @@
     {
       "id": "M14.L2.P1",
       "question": {
-        "en": "Define an isomorphism. Let `A` have 2 values, `B` have 3 and `C` have 2. Give `|(A^B)^C|` and `|A^(B × C)|`. Name the two maps between the function types and say why the counts agree.",
-        "es": "Define un isomorfismo. Sean `A` con 2 valores, `B` con 3 y `C` con 2. Da `|(A^B)^C|` y `|A^(B × C)|`. Nombra los dos mapas entre los tipos de función y di por qué los conteos coinciden."
+        "en": "When are two types isomorphic? Let `A` have 2 values, `B` have 3 and `C` have 2, and work out `|(A^B)^C|` and `|A^(B × C)|`. Which two functions in the example take you from one to the other? And why isn't `curry` from lesson 13.2 quite the right one here?",
+        "es": "¿Cuándo son isomorfos dos tipos? Que `A` tenga 2 valores, `B` tenga 3 y `C` tenga 2, y calcula `|(A^B)^C|` y `|A^(B × C)|`. ¿Qué dos funciones del ejemplo te llevan de uno a otro? ¿Y por qué `curry`, de la lección 13.2, no es exactamente la adecuada aquí?"
       },
       "answer": {
-        "en": "An isomorphism is a pair `f: A → B` and `g: B → A` with `g ∘ f = id_A` and `f ∘ g = id_B`. `|(A^B)^C| = (2^3)^2 = 8^2 = 64`. `|A^(B × C)| = 2^(3·2) = 2^6 = 64`. The maps are `toCurried` and `fromCurried`: `toCurried` turns `(b: B, c: C) => A` into `(c: C) => (b: B) => A`, and `fromCurried` goes back. `curry` alone preserves the argument order; the converters swap the pair to match `(A^B)^C`. Both sides count the total functions from a pair `(b, c)` to a value in `A`; the bijection pairs each such function with a function that returns a function.",
-        "es": "Un isomorfismo es un par `f: A → B` y `g: B → A` con `g ∘ f = id_A` y `f ∘ g = id_B`. `|(A^B)^C| = (2^3)^2 = 8^2 = 64`. `|A^(B × C)| = 2^(3·2) = 2^6 = 64`. Los mapas son `toCurried` y `fromCurried`: `toCurried` convierte `(b: B, c: C) => A` en `(c: C) => (b: B) => A`, y `fromCurried` vuelve. `curry` por sí sola conserva el orden de los argumentos; los conversores intercambian el par para coincidir con `(A^B)^C`. Ambos lados cuentan las funciones totales de un par `(b, c)` a un valor en `A`; la biyección empareja cada función así con una función que devuelve una función."
+        "en": "When there are functions `f: A → B` and `g: B → A` with `g ∘ f = id_A` and `f ∘ g = id_B`, so that both round trips change nothing. The counts are `|(A^B)^C| = (2^3)^2 = 8^2 = 64` and `|A^(B × C)| = 2^(3·2) = 2^6 = 64`. The two functions are `toCurried`, from `(b: B, c: C) => A` to `(c: C) => (b: B) => A`, and `fromCurried`, which goes back. `curry` would ask for `b` first. But in `(A^B)^C` the first thing you hand over is the `c`, so `toCurried` swaps the order. It's a detail, and it catches many people.",
+        "es": "Cuando hay funciones `f: A → B` y `g: B → A` con `g ∘ f = id_A` y `f ∘ g = id_B`, de modo que ninguno de los dos viajes cambia nada. Los números son `|(A^B)^C| = (2^3)^2 = 8^2 = 64` y `|A^(B × C)| = 2^(3·2) = 2^6 = 64`. Las dos funciones son `toCurried`, de `(b: B, c: C) => A` a `(c: C) => (b: B) => A`, y `fromCurried`, que hace el camino de vuelta. `curry` pediría primero la `b`. Pero en `(A^B)^C` lo primero que entregas es la `c`, así que `toCurried` cambia el orden. Es un detalle, y mucha gente tropieza con él."
       }
     },
     {
       "id": "M14.L2.P2",
       "question": {
-        "en": "Write the two maps for `A × 1 ≅ A` and the two maps for `A + 0 ≅ A`. Why can no value fill the `right` branch of `Either<A, Never>`? What does the compiler check, and what does it not prove?",
-        "es": "Escribe los dos mapas para `A × 1 ≅ A` y los dos mapas para `A + 0 ≅ A`. ¿Por qué ningún valor puede llenar la rama `right` de `Either<A, Never>`? ¿Qué comprueba el compilador y qué no demuestra?"
+        "en": "Write the functions that go there and back for `A × 1 ≅ A` and for `A + 0 ≅ A`. In the second one, the type `Either<A, never>` has a case `right` that nobody can ever build. Why not? And what does the compiler not check about your four functions?",
+        "es": "Escribe las funciones de ida y vuelta de `A × 1 ≅ A` y de `A + 0 ≅ A`. En la segunda, el tipo `Either<A, never>` tiene un caso `right` que nadie podrá construir nunca. ¿Por qué? ¿Y qué no comprueba el compilador de tus cuatro funciones?"
       },
       "answer": {
-        "en": "For `A × 1`, `toUnitPair(a) = [a, undefined]` and `fromUnitPair([a, u]) = a`. For `A + 0`, `toEither(a) = { tag: 'left', value: a }` and `fromEither(e) = e.value`. The `right` branch has `value: Never`, and `Never` has no values, so the branch cannot be built. The compiler checks the tuple, the union, the converters and the assignments. It does not prove both round trips for every input, or that a function is total or pure; the tests check samples.",
-        "es": "Para `A × 1`, `toUnitPair(a) = [a, undefined]` y `fromUnitPair([a, u]) = a`. Para `A + 0`, `toEither(a) = { tag: 'left', value: a }` y `fromEither(e) = e.value`. La rama `right` tiene `value: Never`, y `Never` no tiene valores, así que la rama no se puede construir. El compilador comprueba la tupla, la unión, los conversores y las asignaciones. No demuestra ambas idas y vueltas para cada entrada, ni que una función sea total o pura; las pruebas comprueban muestras."
+        "en": "For `A × 1` you have `toUnitPair(a) = [a, undefined]` and `fromUnitPair([a, u]) = a`. For `A + 0` you have `toEither(a) = { tag: 'left', value: a }` and `fromEither(e) = e.value`. To build the `right` case you'd need a value of type `never` to put in it, and there isn't one. The compiler checks the types of all four. It doesn't check that you get back what you put in. You show that by following any value through them, and the tests try a few.",
+        "es": "Para `A × 1` tienes `toUnitPair(a) = [a, undefined]` y `fromUnitPair([a, u]) = a`. Para `A + 0` tienes `toEither(a) = { tag: 'left', value: a }` y `fromEither(e) = e.value`. Para construir el caso `right` necesitarías un valor de tipo `never` que poner dentro, y no hay ninguno. El compilador comprueba los tipos de las cuatro. No comprueba que recuperes lo que has metido. Eso lo muestras siguiendo un valor cualquiera a través de ellas, y las pruebas lo intentan con unos pocos."
       }
     },
     {
       "id": "M14.L2.P3",
       "question": {
-        "en": "Write generic `to` and `from` functions for `(A × B)^C ≅ A^C × B^C`. State both round-trip equations. Use `number` for `C`, `Plan` for `A` and `number` for `B`, and check both directions on two inputs. Say one thing TypeScript does not prove.",
-        "es": "Escribe funciones genéricas `to` y `from` para `(A × B)^C ≅ A^C × B^C`. Enuncia ambas ecuaciones de ida y vuelta. Usa `number` para `C`, `Plan` para `A` y `number` para `B`, y comprueba ambas direcciones en dos entradas. Di una cosa que TypeScript no demuestra."
+        "en": "Now the bigger one: write `to` and `from` for `(A × B)^C ≅ A^C × B^C`. Which two equations should they satisfy? Try them with `number` for `C`, `Plan` for `A` and `number` for `B`, in both directions and with two inputs. What have you still not shown?",
+        "es": "Ahora la más grande: escribe `to` y `from` para `(A × B)^C ≅ A^C × B^C`. ¿Qué dos ecuaciones deben cumplir? Pruébalas con `number` para `C`, `Plan` para `A` y `number` para `B`, en las dos direcciones y con dos entradas. ¿Qué te falta todavía por mostrar?"
       },
       "answer": {
-        "en": "`const to = <A, B, C>(fn: (c: C) => readonly [A, B]): readonly [(c: C) => A, (c: C) => B] => [(c) => fn(c)[0], (c) => fn(c)[1]];` `const from = <A, B, C>([left, right]: readonly [(c: C) => A, (c: C) => B]): ((c: C) => readonly [A, B]) => (c) => [left(c), right(c)];` The equations are `from(to(f)) = f` and `to(from(pair)) = pair`, compared on every input. On `C = number`, `A = Plan`, `B = number`, define `const f = (c: number): readonly [Plan, number] => [c > 0 ? 'basic' : 'plus', c];` and `const pair: readonly [(c: number) => Plan, (c: number) => number] = [(c) => (c > 0 ? 'basic' : 'plus'), (c) => c];`. `const rebuilt = from(to(f));` gives `rebuilt(3) = ['basic', 3]` and `rebuilt(-5) = ['plus', -5]`. `const back = to(from(pair));` gives `[back[0](3), back[1](3)] = ['basic', 3]` and `[back[0](-5), back[1](-5)] = ['plus', -5]`. TypeScript checks the declared function types and the tuples. It does not prove the equations for every input, or that the functions are total and pure.",
-        "es": "`const to = <A, B, C>(fn: (c: C) => readonly [A, B]): readonly [(c: C) => A, (c: C) => B] => [(c) => fn(c)[0], (c) => fn(c)[1]];` `const from = <A, B, C>([left, right]: readonly [(c: C) => A, (c: C) => B]): ((c: C) => readonly [A, B]) => (c) => [left(c), right(c)];` Las ecuaciones son `from(to(f)) = f` y `to(from(pair)) = pair`, comparadas en cada entrada. Con `C = number`, `A = Plan`, `B = number`, define `const f = (c: number): readonly [Plan, number] => [c > 0 ? 'basic' : 'plus', c];` y `const pair: readonly [(c: number) => Plan, (c: number) => number] = [(c) => (c > 0 ? 'basic' : 'plus'), (c) => c];`. `const rebuilt = from(to(f));` da `rebuilt(3) = ['basic', 3]` y `rebuilt(-5) = ['plus', -5]`. `const back = to(from(pair));` da `[back[0](3), back[1](3)] = ['basic', 3]` y `[back[0](-5), back[1](-5)] = ['plus', -5]`. TypeScript comprueba los tipos de función declarados y las tuplas. No demuestra las ecuaciones para cada entrada, ni que las funciones sean totales y puras."
+        "en": "`const to = <A, B, C>(fn: (c: C) => readonly [A, B]): readonly [(c: C) => A, (c: C) => B] => [(c) => fn(c)[0], (c) => fn(c)[1]];` and `const from = <A, B, C>([left, right]: readonly [(c: C) => A, (c: C) => B]): ((c: C) => readonly [A, B]) => (c) => [left(c), right(c)];`. They should satisfy `from(to(f)) = f` and `to(from(pair)) = pair`. For the first trip, take `const f = (c: number): readonly [Plan, number] => [c > 0 ? 'basic' : 'plus', c];`. Then `const rebuilt = from(to(f));` gives `rebuilt(3) = ['basic', 3]` and `rebuilt(-5) = ['plus', -5]`, the same as `f`. For the other trip, start with `const pair: readonly [(c: number) => Plan, (c: number) => number] = [(c) => (c > 0 ? 'basic' : 'plus'), (c) => c];`. With `const back = to(from(pair));` you get `[back[0](3), back[1](3)] = ['basic', 3]` and `[back[0](-5), back[1](-5)] = ['plus', -5]`. That's two inputs. For all the others you still need the argument from section 4.",
+        "es": "`const to = <A, B, C>(fn: (c: C) => readonly [A, B]): readonly [(c: C) => A, (c: C) => B] => [(c) => fn(c)[0], (c) => fn(c)[1]];` y `const from = <A, B, C>([left, right]: readonly [(c: C) => A, (c: C) => B]): ((c: C) => readonly [A, B]) => (c) => [left(c), right(c)];`. Deben cumplir `from(to(f)) = f` y `to(from(pair)) = pair`. Para el primer viaje, toma `const f = (c: number): readonly [Plan, number] => [c > 0 ? 'basic' : 'plus', c];`. Entonces `const rebuilt = from(to(f));` da `rebuilt(3) = ['basic', 3]` y `rebuilt(-5) = ['plus', -5]`, igual que `f`. Para el otro viaje, empieza con `const pair: readonly [(c: number) => Plan, (c: number) => number] = [(c) => (c > 0 ? 'basic' : 'plus'), (c) => c];`. Con `const back = to(from(pair));` obtienes `[back[0](3), back[1](3)] = ['basic', 3]` y `[back[0](-5), back[1](-5)] = ['plus', -5]`. Son dos entradas. Para todas las demás sigues necesitando el razonamiento de la sección 4."
       }
     }
   ]

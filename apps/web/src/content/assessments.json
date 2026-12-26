@@ -6671,12 +6671,12 @@
         {
           "id": "ccc-counts",
           "title": {
-            "en": "CCC requirements and counts",
-            "es": "Requisitos de una CCC y conteos"
+            "en": "Three bricks and a big number",
+            "es": "Tres piezas y un número grande"
           },
           "prompt": {
-            "en": "Name the three requirements for a Cartesian closed category. Let `A` have 2 values, `B` have 3 and `C` have 5. Give `|C^(A × B)|` and `|(C^B)^A|`, and say why the two counts agree.",
-            "es": "Nombra los tres requisitos de una categoría cerrada cartesiana. Sean `A` con 2 valores, `B` con 3 y `C` con 5. Da `|C^(A × B)|` y `|(C^B)^A|`, y di por qué los dos conteos coinciden."
+            "en": "Which three things must a category have to be Cartesian closed? Now `A` has 2 values, `B` has 3 and `C` has 5. How much are `|C^(A × B)|` and `|(C^B)^A|`? Explain why the two numbers have to be the same, without calculating them.",
+            "es": "¿Qué tres cosas debe tener una categoría para ser cartesiana cerrada? Ahora `A` tiene 2 valores, `B` tiene 3 y `C` tiene 5. ¿Cuánto son `|C^(A × B)|` y `|(C^B)^A|`? Explica por qué los dos números tienen que ser iguales, sin calcularlos."
           },
           "bankItemIds": [
             "B-MA02-0001"
@@ -6686,32 +6686,32 @@
               "id": "structures",
               "points": 5,
               "text": {
-                "en": "Names a terminal object, a binary product and an exponential.",
-                "es": "Nombra un objeto terminal, un producto binario y un exponencial."
+                "en": "You name the terminal object, the product and the exponential.",
+                "es": "Nombras el objeto terminal, el producto y el exponencial."
               }
             },
             {
               "id": "first-count",
               "points": 5,
               "text": {
-                "en": "Computes `|C^(A × B)|` correctly from the given values.",
-                "es": "Calcula `|C^(A × B)|` correctamente con los valores dados."
+                "en": "You count the functions that take both inputs at once.",
+                "es": "Cuentas las funciones que reciben las dos entradas a la vez."
               }
             },
             {
               "id": "second-count",
               "points": 5,
               "text": {
-                "en": "Computes `|(C^B)^A|` correctly from the given values.",
-                "es": "Calcula `|(C^B)^A|` correctamente con los valores dados."
+                "en": "You count the functions that take them one at a time.",
+                "es": "Cuentas las funciones que las reciben de una en una."
               }
             },
             {
               "id": "agreement",
               "points": 5,
               "text": {
-                "en": "Says both sides count total functions from a pair to `C`.",
-                "es": "Dice que ambos lados cuentan funciones totales de un par a `C`."
+                "en": "You explain that each function on one side has exactly one partner on the other.",
+                "es": "Explicas que cada función de un lado tiene exactamente una pareja en el otro."
               }
             }
           ],
@@ -6719,40 +6719,56 @@
             {
               "id": "first-count",
               "prompt": {
-                "en": "Give `|C^(A × B)|` for these values.",
-                "es": "Da `|C^(A × B)|` para estos valores."
+                "en": "`A` has 2 values, `B` has 3 and `C` has 5. How much is `|C^(A × B)|`?",
+                "es": "`A` tiene 2 valores, `B` tiene 3 y `C` tiene 5. ¿Cuánto es `|C^(A × B)|`?"
               },
               "answers": [
                 "15625",
                 "15,625",
                 "15 625",
                 "15.625"
-              ]
+              ],
+              "hint": {
+                "en": "How many pairs are there in `A × B`? Each pair chooses one of 5 results. The number is big, so use a calculator if you like.",
+                "es": "¿Cuántos pares hay en `A × B`? Cada par elige uno de 5 resultados. El número es grande, así que usa una calculadora si quieres."
+              },
+              "why": {
+                "en": "There are 6 pairs, and each has 5 choices: 5 multiplied by itself 6 times gives 15625.",
+                "es": "Hay 6 pares, y cada uno tiene 5 opciones: el 5 multiplicado por sí mismo 6 veces da 15625."
+              }
             },
             {
               "id": "second-count",
               "prompt": {
-                "en": "Give `|(C^B)^A|` for these values.",
-                "es": "Da `|(C^B)^A|` para estos valores."
+                "en": "And how much is `|(C^B)^A|` with the same sizes?",
+                "es": "¿Y cuánto es `|(C^B)^A|` con los mismos tamaños?"
               },
               "answers": [
                 "15625",
                 "15,625",
                 "15 625",
                 "15.625"
-              ]
+              ],
+              "hint": {
+                "en": "Count the functions from `B` to `C` first. Then each of the 2 values of `A` chooses one of them.",
+                "es": "Cuenta primero las funciones de `B` a `C`. Después, cada uno de los 2 valores de `A` elige una de ellas."
+              },
+              "why": {
+                "en": "There are 5 × 5 × 5 = 125 functions from `B` to `C`, and two choices among them give 125 × 125 = 15625.",
+                "es": "Hay 5 × 5 × 5 = 125 funciones de `B` a `C`, y dos elecciones entre ellas dan 125 × 125 = 15625."
+              }
             }
           ]
         },
         {
           "id": "eval-universal",
           "title": {
-            "en": "Eval and the universal property",
-            "es": "Eval y la propiedad universal"
+            "en": "A function and its input in one pair",
+            "es": "Una función y su entrada en un par"
           },
           "prompt": {
-            "en": "Use `evalFunction` on `[curried('basic'), 2000]` and explain the result. Then write the generic `evalFunction`, apply `curry` to `quote`, call the result with `'basic'` and `2000`, state the universal equation, and name one thing TypeScript does not prove.",
-            "es": "Usa `evalFunction` en `[curried('basic'), 2000]` y explica el resultado. Luego escribe `evalFunction` genérica, aplica `curry` a `quote`, llama al resultado con `'basic'` y `2000`, enuncia la ecuación universal y nombra una cosa que TypeScript no demuestra."
+            "en": "A fictional quote is 5% of the salary in the `basic` band. What does `evalFunction([curried('basic'), 2000])` do, step by step? Write `evalFunction` so that it works with any types. Then use `curry` on `quote` and give the result `'basic'` and `2000`. Which equation says that this always agrees with `quote`? And what doesn't TypeScript prove?",
+            "es": "Un presupuesto ficticio es el 5% del salario en la banda `basic`. ¿Qué hace `evalFunction([curried('basic'), 2000])`, paso a paso? Escribe `evalFunction` de modo que funcione con cualquier tipo. Después usa `curry` con `quote` y dale al resultado `'basic'` y `2000`. ¿Qué ecuación dice que esto coincide siempre con `quote`? ¿Y qué no demuestra TypeScript?"
           },
           "bankItemIds": [
             "B-MA02-0002",
@@ -6763,32 +6779,32 @@
               "id": "tuple-result",
               "points": 5,
               "text": {
-                "en": "Gives the tuple type `readonly [(salary: number) => number, number]` and says the call returns a number.",
-                "es": "Da el tipo de tupla `readonly [(salary: number) => number, number]` y dice que la llamada devuelve un número."
+                "en": "You say what's in the pair, and what comes out of the call.",
+                "es": "Dices qué hay en el par y qué sale de la llamada."
               }
             },
             {
               "id": "string-error",
               "points": 5,
               "text": {
-                "en": "Says `curried('basic')('2000')` fails and names the TypeScript error code.",
-                "es": "Dice que `curried('basic')('2000')` falla y nombra el código de error de TypeScript."
+                "en": "You explain why the salary can't be a text.",
+                "es": "Explicas por qué el salario no puede ser un texto."
               }
             },
             {
               "id": "eval-curry",
               "points": 5,
               "text": {
-                "en": "Writes `evalFunction` and applies it to `[curry(quote)('basic'), 2000]`.",
-                "es": "Escribe `evalFunction` y la aplica a `[curry(quote)('basic'), 2000]`."
+                "en": "You write `evalFunction` and use it with the curried rule.",
+                "es": "Escribes `evalFunction` y la usas con la regla currificada."
               }
             },
             {
               "id": "universal-limit",
               "points": 5,
               "text": {
-                "en": "States `eval ∘ (curry(g) × id_A) = g` and says the compiler does not prove it for every input, or prove totality or purity.",
-                "es": "Enuncia `eval ∘ (curry(g) × id_A) = g` y dice que el compilador no lo demuestra para cada entrada, ni demuestra totalidad o pureza."
+                "en": "You write the equation, and say what the compiler doesn't prove about it.",
+                "es": "Escribes la ecuación y dices qué no demuestra de ella el compilador."
               }
             }
           ],
@@ -6796,34 +6812,80 @@
             {
               "id": "eval-result",
               "prompt": {
-                "en": "What number does `evalFunction([curried('basic'), 2000])` return?",
-                "es": "¿Qué número devuelve `evalFunction([curried('basic'), 2000])`?"
+                "en": "What does `evalFunction([curried('basic'), 2000])` give?",
+                "es": "¿Qué da `evalFunction([curried('basic'), 2000])`?"
               },
               "answers": [
                 "100"
-              ]
+              ],
+              "hint": {
+                "en": "The first half of the pair is a function that already knows the band. Use it on the second half.",
+                "es": "La primera mitad del par es una función que ya conoce la banda. Aplícala a la segunda mitad."
+              },
+              "why": {
+                "en": "The basic band takes 5%, and 5% of 2000 is 100.",
+                "es": "La banda básica toma el 5%, y el 5% de 2000 es 100."
+              }
             },
             {
               "id": "compiler-code",
               "prompt": {
-                "en": "Which TypeScript error code does `curried('basic')('2000')` give?",
-                "es": "¿Qué código de error de TypeScript da `curried('basic')('2000')`?"
+                "en": "Somebody writes `curried('basic')('2000')`. What does the compiler say?",
+                "es": "Alguien escribe `curried('basic')('2000')`. ¿Qué dice el compilador?"
               },
               "answers": [
                 "TS2345"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2345",
+                  "text": {
+                    "en": "The function wants a number and gets a text. (`TS2345`)",
+                    "es": "La función quiere un número y recibe un texto. (`TS2345`)"
+                  }
+                },
+                {
+                  "value": "TS2554",
+                  "text": {
+                    "en": "There's one input too many. (`TS2554`)",
+                    "es": "Hay una entrada de más. (`TS2554`)"
+                  }
+                },
+                {
+                  "value": "TS2349",
+                  "text": {
+                    "en": "`curried('basic')` isn't a function. (`TS2349`)",
+                    "es": "`curried('basic')` no es una función. (`TS2349`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. The digits are the same.",
+                    "es": "Nada. Las cifras son las mismas."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Look closely at the salary. What do the quotes make of it?",
+                "es": "Mira bien el salario. ¿En qué lo convierten las comillas?"
+              },
+              "why": {
+                "en": "`curried('basic')` is a function that waits for a number, and `'2000'` in quotes is a text.",
+                "es": "`curried('basic')` es una función que espera un número, y `'2000'` entre comillas es un texto."
+              }
             }
           ]
         },
         {
           "id": "isomorphism-currying",
           "title": {
-            "en": "Isomorphisms and currying",
-            "es": "Isomorfismos y currificación"
+            "en": "There and back, from both ends",
+            "es": "Ida y vuelta, desde los dos extremos"
           },
           "prompt": {
-            "en": "Define an isomorphism. Let `A` have 2 values, `B` have 3 and `C` have 2. Give `|(A^B)^C|` and `|A^(B × C)|`. Name the two maps between the function types and say why the counts agree.",
-            "es": "Define un isomorfismo. Sean `A` con 2 valores, `B` con 3 y `C` con 2. Da `|(A^B)^C|` y `|A^(B × C)|`. Nombra los dos mapas entre los tipos de función y di por qué los conteos coinciden."
+            "en": "When are two types isomorphic? Let `A` have 2 values, `B` have 3 and `C` have 2. How much are `|(A^B)^C|` and `|A^(B × C)|`? In the lesson, which two functions go from one form to the other, and in which order do they take their inputs? Why must the two numbers agree?",
+            "es": "¿Cuándo son isomorfos dos tipos? Que `A` tenga 2 valores, `B` tenga 3 y `C` tenga 2. ¿Cuánto son `|(A^B)^C|` y `|A^(B × C)|`? En la lección, ¿qué dos funciones van de una forma a la otra, y en qué orden reciben sus entradas? ¿Por qué tienen que coincidir los dos números?"
           },
           "bankItemIds": [
             "B-MA02-0004"
@@ -6833,32 +6895,32 @@
               "id": "pair-equations",
               "points": 5,
               "text": {
-                "en": "Defines an isomorphism as a pair `f` and `g` with `g ∘ f = id_A` and `f ∘ g = id_B`.",
-                "es": "Define un isomorfismo como un par `f` y `g` con `g ∘ f = id_A` y `f ∘ g = id_B`."
+                "en": "You say that there must be two functions, and that both round trips change nothing.",
+                "es": "Dices que tiene que haber dos funciones y que ninguno de los dos viajes cambia nada."
               }
             },
             {
               "id": "counts",
               "points": 5,
               "text": {
-                "en": "Gives the correct count for both `|(A^B)^C|` and `|A^(B × C)|`.",
-                "es": "Da el conteo correcto para `|(A^B)^C|` y `|A^(B × C)|`."
+                "en": "You count the functions in both forms.",
+                "es": "Cuentas las funciones en las dos formas."
               }
             },
             {
               "id": "maps-order",
               "points": 5,
               "text": {
-                "en": "Names `toCurried` and `fromCurried`, and says the converters swap the pair while `curry` preserves order.",
-                "es": "Nombra `toCurried` y `fromCurried`, y dice que los conversores intercambian el par mientras `curry` conserva el orden."
+                "en": "You name `toCurried` and `fromCurried`, and notice that the order of the inputs changes.",
+                "es": "Nombras `toCurried` y `fromCurried`, y te das cuenta de que cambia el orden de las entradas."
               }
             },
             {
               "id": "total-functions",
               "points": 5,
               "text": {
-                "en": "Says both sides count total functions from a pair to `A`, with a bijection between the two forms.",
-                "es": "Dice que ambos lados cuentan funciones totales de un par a `A`, con una biyección entre las dos formas."
+                "en": "You explain why each function has exactly one partner.",
+                "es": "Explicas por qué cada función tiene exactamente una pareja."
               }
             }
           ],
@@ -6866,34 +6928,50 @@
             {
               "id": "curried-count",
               "prompt": {
-                "en": "Give `|(A^B)^C|` for these values.",
-                "es": "Da `|(A^B)^C|` para estos valores."
+                "en": "`A` has 2 values, `B` has 3 and `C` has 2. How much is `|(A^B)^C|`?",
+                "es": "`A` tiene 2 valores, `B` tiene 3 y `C` tiene 2. ¿Cuánto es `|(A^B)^C|`?"
               },
               "answers": [
                 "64"
-              ]
+              ],
+              "hint": {
+                "en": "Start inside the brackets: how many functions go from `B` to `A`? Then `C` chooses among them.",
+                "es": "Empieza dentro del paréntesis: ¿cuántas funciones van de `B` a `A`? Después `C` elige entre ellas."
+              },
+              "why": {
+                "en": "From `B` to `A` there are 2 × 2 × 2 = 8 functions, and the two values of `C` choose one each: 8 × 8 = 64.",
+                "es": "De `B` a `A` hay 2 × 2 × 2 = 8 funciones, y cada uno de los dos valores de `C` elige una: 8 × 8 = 64."
+              }
             },
             {
               "id": "product-count",
               "prompt": {
-                "en": "Give `|A^(B × C)|` for these values.",
-                "es": "Da `|A^(B × C)|` para estos valores."
+                "en": "And how much is `|A^(B × C)|`?",
+                "es": "¿Y cuánto es `|A^(B × C)|`?"
               },
               "answers": [
                 "64"
-              ]
+              ],
+              "hint": {
+                "en": "Now the inputs are pairs. How many pairs are there, and how many results can each one choose?",
+                "es": "Ahora las entradas son pares. ¿Cuántos pares hay y entre cuántos resultados elige cada uno?"
+              },
+              "why": {
+                "en": "There are 3 × 2 = 6 pairs with 2 choices each: 2 × 2 × 2 × 2 × 2 × 2 = 64. The same number, as it must be.",
+                "es": "Hay 3 × 2 = 6 pares con 2 opciones cada uno: 2 × 2 × 2 × 2 × 2 × 2 = 64. El mismo número, como tiene que ser."
+              }
             }
           ]
         },
         {
           "id": "product-sum",
           "title": {
-            "en": "Product and sum isomorphisms",
-            "es": "Isomorfismos de producto y suma"
+            "en": "What you can leave out",
+            "es": "Lo que puedes quitar"
           },
           "prompt": {
-            "en": "Write the two maps for `A × 1 ≅ A` and the two maps for `A + 0 ≅ A`. Why can no value fill the `right` branch of `Either<A, Never>`? What does the compiler check, and what does it not prove?",
-            "es": "Escribe los dos mapas para `A × 1 ≅ A` y los dos mapas para `A + 0 ≅ A`. ¿Por qué ningún valor puede llenar la rama `right` de `Either<A, Never>`? ¿Qué comprueba el compilador y qué no demuestra?"
+            "en": "Write the two functions for `A × 1 ≅ A`, and the two for `A + 0 ≅ A`. In the type `Either<A, never>`, why can nobody ever build a value with the tag `right`? What does the compiler check about your functions, and what do you have to show yourself?",
+            "es": "Escribe las dos funciones de `A × 1 ≅ A` y las dos de `A + 0 ≅ A`. En el tipo `Either<A, never>`, ¿por qué nadie puede construir nunca un valor con la etiqueta `right`? ¿Qué comprueba el compilador de tus funciones y qué tienes que mostrar tú?"
           },
           "bankItemIds": [
             "B-MA02-0005"
@@ -6903,32 +6981,32 @@
               "id": "unit-pair",
               "points": 5,
               "text": {
-                "en": "Gives both maps for `A × 1` and states the round trip.",
-                "es": "Da ambos mapas para `A × 1` y enuncia la ida y vuelta."
+                "en": "You write both functions for `A × 1`, and say that the value comes back.",
+                "es": "Escribes las dos funciones de `A × 1` y dices que el valor vuelve."
               }
             },
             {
               "id": "either-maps",
               "points": 5,
               "text": {
-                "en": "Gives `toEither(a) = { tag: 'left', value: a }` and `fromEither(e) = e.value`.",
-                "es": "Da `toEither(a) = { tag: 'left', value: a }` y `fromEither(e) = e.value`."
+                "en": "You write both functions for the choice with the empty type.",
+                "es": "Escribes las dos funciones de la elección con el tipo vacío."
               }
             },
             {
               "id": "never-branch",
               "points": 5,
               "text": {
-                "en": "Explains why the `right` branch of `Either<A, Never>` cannot be built.",
-                "es": "Explica por qué la rama `right` de `Either<A, Never>` no se puede construir."
+                "en": "You explain why the `right` case can't be built.",
+                "es": "Explicas por qué no se puede construir el caso `right`."
               }
             },
             {
               "id": "compiler-limit",
               "points": 5,
               "text": {
-                "en": "Says the compiler checks the types and samples, not both round trips for every input, totality or purity.",
-                "es": "Dice que el compilador comprueba los tipos y las muestras, no ambas idas y vueltas para cada entrada, la totalidad o la pureza."
+                "en": "You say that the compiler checks the types and not the round trips.",
+                "es": "Dices que el compilador comprueba los tipos y no los viajes de ida y vuelta."
               }
             }
           ],
@@ -6936,36 +7014,52 @@
             {
               "id": "never-values",
               "prompt": {
-                "en": "How many values does `Never` have?",
-                "es": "¿Cuántos valores tiene `Never`?"
+                "en": "How many values does the type `never` have?",
+                "es": "¿Cuántos valores tiene el tipo `never`?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "You met this type in lesson 12.1, with the unicorn.",
+                "es": "Conociste este tipo en la lección 12.1, con el unicornio."
+              },
+              "why": {
+                "en": "It has none at all. That's why nobody can fill the `right` case, and why it can be left out.",
+                "es": "No tiene ninguno. Por eso nadie puede rellenar el caso `right`, y por eso se puede quitar."
+              }
             },
             {
               "id": "unit-value",
               "prompt": {
-                "en": "Which value fills the second slot of `toUnitPair(a)`?",
-                "es": "¿Qué valor ocupa la segunda posición de `toUnitPair(a)`?"
+                "en": "What's in the second place of the pair that `toUnitPair(a)` gives you?",
+                "es": "¿Qué hay en el segundo lugar del par que te da `toUnitPair(a)`?"
               },
               "answers": [
                 "undefined"
-              ]
+              ],
+              "hint": {
+                "en": "It's always the same: the only value that `Unit` has in this course.",
+                "es": "Siempre es lo mismo: el único valor que tiene `Unit` en este curso."
+              },
+              "why": {
+                "en": "`Unit` is `undefined` here, and that's its only value. So the second place never tells you anything.",
+                "es": "`Unit` es aquí `undefined`, y ese es su único valor. Así que el segundo lugar nunca te dice nada."
+              }
             }
           ]
         },
         {
           "id": "product-exponential",
           "title": {
-            "en": "Product-exponential converters",
-            "es": "Conversores producto-exponencial"
+            "en": "Take a function apart",
+            "es": "Desmonta una función"
           },
           "prompt": {
-            "en": "Write generic `to` and `from` functions for `(A × B)^C ≅ A^C × B^C`. State both round-trip equations. Use `number` for `C`, `Plan` for `A` and `number` for `B`. With `f(c) = [c > 0 ? 'basic' : 'plus', c]`, check both directions on `c = 3` and `c = -5`. Say one thing TypeScript does not prove.",
-            "es": "Escribe funciones genéricas `to` y `from` para `(A × B)^C ≅ A^C × B^C`. Enuncia ambas ecuaciones de ida y vuelta. Usa `number` para `C`, `Plan` para `A` y `number` para `B`. Con `f(c) = [c > 0 ? 'basic' : 'plus', c]`, comprueba ambas direcciones en `c = 3` y `c = -5`. Di una cosa que TypeScript no demuestra."
+            "en": "Write `to` and `from` for `(A × B)^C ≅ A^C × B^C`, so that they work with any types. Which two equations do they satisfy? Now let `C` be `number`, `A` be `Plan` and `B` be `number`, and take `f(c) = [c > 0 ? 'basic' : 'plus', c]`. Try both directions with `c = 3` and `c = -5`. What does TypeScript not prove here?",
+            "es": "Escribe `to` y `from` para `(A × B)^C ≅ A^C × B^C`, de modo que funcionen con cualquier tipo. ¿Qué dos ecuaciones cumplen? Ahora, que `C` sea `number`, `A` sea `Plan` y `B` sea `number`, y toma `f(c) = [c > 0 ? 'basic' : 'plus', c]`. Prueba las dos direcciones con `c = 3` y `c = -5`. ¿Qué no demuestra TypeScript aquí?"
           },
           "bankItemIds": [
             "B-MA02-0006"
@@ -6975,32 +7069,32 @@
               "id": "generic-functions",
               "points": 5,
               "text": {
-                "en": "Writes generic `to` and `from` with the declared tuple and function types.",
-                "es": "Escribe `to` y `from` genéricas con los tipos de tupla y función declarados."
+                "en": "You write `to` and `from` with their types.",
+                "es": "Escribes `to` y `from` con sus tipos."
               }
             },
             {
               "id": "equations",
               "points": 5,
               "text": {
-                "en": "States `from(to(f)) = f` and `to(from(pair)) = pair`.",
-                "es": "Enuncia `from(to(f)) = f` y `to(from(pair)) = pair`."
+                "en": "You write both equations.",
+                "es": "Escribes las dos ecuaciones."
               }
             },
             {
               "id": "four-results",
               "points": 5,
               "text": {
-                "en": "Reports the four results at `c = 3` and `c = -5` in both directions.",
-                "es": "Informa los cuatro resultados en `c = 3` y `c = -5`, en ambas direcciones."
+                "en": "You try both directions with a positive and a negative number.",
+                "es": "Pruebas las dos direcciones con un número positivo y uno negativo."
               }
             },
             {
               "id": "typescript-limit",
               "points": 5,
               "text": {
-                "en": "Says TypeScript checks the declared types and tuples, not the equations for every input, totality or purity.",
-                "es": "Dice que TypeScript comprueba los tipos y las tuplas declaradas, no las ecuaciones para cada entrada, la totalidad o la pureza."
+                "en": "You say what two tries can't show.",
+                "es": "Dices qué no pueden mostrar dos intentos."
               }
             }
           ],
@@ -7008,22 +7102,38 @@
             {
               "id": "at-three",
               "prompt": {
-                "en": "For that `f`, give the `Plan` value of `from(to(f))(3)`.",
-                "es": "Para esa `f`, da el valor de tipo `Plan` de `from(to(f))(3)`."
+                "en": "Which plan do you find in `from(to(f))(3)`?",
+                "es": "¿Qué plan encuentras en `from(to(f))(3)`?"
               },
               "answers": [
                 "basic"
-              ]
+              ],
+              "hint": {
+                "en": "After the round trip you have `f` again. So put 3 into `f`: is it greater than 0?",
+                "es": "Después del viaje vuelves a tener `f`. Así que pon 3 en `f`: ¿es mayor que 0?"
+              },
+              "why": {
+                "en": "`from(to(f))` is `f`, and 3 is greater than 0, so the plan is `'basic'`.",
+                "es": "`from(to(f))` es `f`, y 3 es mayor que 0, así que el plan es `'basic'`."
+              }
             },
             {
               "id": "at-minus-five",
               "prompt": {
-                "en": "For that `f`, give the `Plan` value of `from(to(f))(-5)`.",
-                "es": "Para esa `f`, da el valor de tipo `Plan` de `from(to(f))(-5)`."
+                "en": "And which plan do you find in `from(to(f))(-5)`?",
+                "es": "¿Y qué plan encuentras en `from(to(f))(-5)`?"
               },
               "answers": [
                 "plus"
-              ]
+              ],
+              "hint": {
+                "en": "Now the number is negative. What does `f` choose then?",
+                "es": "Ahora el número es negativo. ¿Qué elige `f` entonces?"
+              },
+              "why": {
+                "en": "-5 isn't greater than 0, so `f` takes the other branch and gives `'plus'`.",
+                "es": "-5 no es mayor que 0, así que `f` toma la otra rama y da `'plus'`."
+              }
             }
           ]
         }
