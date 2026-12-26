@@ -3915,16 +3915,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional rule: \"The statement shows the last claim of a list. If the list is empty, it shows nothing.\" Write `last<A>(items: readonly A[]): Option<A>`. Name the two functors. Say why the same function works for claims, dates and names. Give the result for an empty list.",
-        "es": "Regla ficticia: «El extracto muestra la última reclamación de una lista. Si la lista está vacía, no muestra nada». Escribe `last<A>(items: readonly A[]): Option<A>`. Nombra los dos funtores. Di por qué la misma función sirve para reclamaciones, fechas y nombres. Da el resultado con una lista vacía."
+        "en": "A fictional rule says: \"The statement shows the last claim of a list. If the list is empty, it shows nothing.\" Write `last<A>(items: readonly A[]): Option<A>`. Between which two functors does it go? Why does the very same function work for claims, for dates and for names? And what does it give for an empty list?",
+        "es": "Una regla ficticia dice: «El extracto muestra la última reclamación de una lista. Si la lista está vacía, no muestra nada». Escribe `last<A>(items: readonly A[]): Option<A>`. ¿Entre qué dos funtores va? ¿Por qué sirve exactamente la misma función para reclamaciones, fechas y nombres? ¿Y qué da con una lista vacía?"
       },
       "solution": {
-        "en": "`items.length === 0 ? none : some(items[items.length - 1])`. The functors are the list and `Option`. The body uses the length and a position and does not look at a value, so the type `A` is free. For an empty list the result is `none`.",
-        "es": "`items.length === 0 ? none : some(items[items.length - 1])`. Los funtores son la lista y `Option`. El cuerpo usa la longitud y una posición y no mira ningún valor, así que el tipo `A` es libre. Con una lista vacía el resultado es `none`."
+        "en": "`items.length === 0 ? none : some(items[items.length - 1])`. It goes from the list to `Option`. All it asks for is a length and a position. It never looks at the element, so it doesn't matter whether that's a claim, a date or a name. For an empty list you get `none`.",
+        "es": "`items.length === 0 ? none : some(items[items.length - 1])`. Va de la lista a `Option`. Lo único que pide es una longitud y una posición. Nunca mira el elemento, así que da igual que sea una reclamación, una fecha o un nombre. Con una lista vacía obtienes `none`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the function with two cases. Names the two functors. Explains why A is free. Gives the result for an empty list.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la función con dos casos. Nombra los dos funtores. Explica por qué A es libre. Da el resultado con una lista vacía."
+        "en": "A complete answer does four things. You write the function with its two cases. You name the functor it starts from and the one it goes to. You explain why the function doesn't care what `A` is. You say what comes out when the list is empty.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes la función con sus dos casos. Nombras el funtor del que parte y aquel al que va. Explicas por qué a la función le da igual qué es `A`. Dices qué sale cuando la lista está vacía."
       },
       "fixtures": [
         "M24-LAST-EMPTY-TAG",
@@ -3932,8 +3932,8 @@
       ],
       "hints": [
         {
-          "en": "Which facts about the list does the body need?",
-          "es": "¿Qué datos de la lista necesita el cuerpo?"
+          "en": "What does the body need to know about the list? And about the things in it?",
+          "es": "¿Qué necesita saber el cuerpo de la lista? ¿Y de lo que hay en ella?"
         }
       ]
     },
@@ -3959,16 +3959,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "`toList<A>(option: Option<A>): A[]` gives an empty list for `none` and a list with one element for `some`. `first<A>` goes back. Calculate `first(toList(o))` for both cases of `o`. Calculate `toList(first(items))` for `[8, 6, 4]`. Say in which direction information is lost.",
-        "es": "`toList<A>(option: Option<A>): A[]` da una lista vacía para `none` y una lista con un elemento para `some`. `first<A>` va en la otra dirección. Calcula `first(toList(o))` para los dos casos de `o`. Calcula `toList(first(items))` para `[8, 6, 4]`. Di en qué dirección se pierde información."
+        "en": "`toList<A>(option: Option<A>): A[]` gives an empty list for `none` and a list with one element for `some`. `first<A>` goes the other way. Work out `first(toList(o))` for both kinds of `o`, and `toList(first(items))` for `[8, 6, 4]`. In which direction do you lose something?",
+        "es": "`toList<A>(option: Option<A>): A[]` da una lista vacía con `none` y una lista de un elemento con `some`. `first<A>` va en sentido contrario. Calcula `first(toList(o))` para las dos clases de `o`, y `toList(first(items))` para `[8, 6, 4]`. ¿En qué dirección pierdes algo?"
       },
       "solution": {
-        "en": "`first(toList(none))` is `none`, and `first(toList(some(x)))` is `some(x)`. So this path gives the start value back. `toList(first([8, 6, 4]))` is `[8]`. From the list to the option, `first` keeps one element and loses the others.",
-        "es": "`first(toList(none))` es `none`, y `first(toList(some(x)))` es `some(x)`. Así este camino devuelve el valor inicial. `toList(first([8, 6, 4]))` es `[8]`. De la lista a la opción, `first` conserva un elemento y pierde los demás."
+        "en": "`first(toList(none))` is `none`, and `first(toList(some(x)))` is `some(x)`. If you start with an option, you always get back what you had. But `toList(first([8, 6, 4]))` is `[8]`: the 6 and the 4 are gone. An option has room for one thing only, so on the way from the list to the option everything else is lost.",
+        "es": "`first(toList(none))` es `none`, y `first(toList(some(x)))` es `some(x)`. Si empiezas con una opción, siempre recuperas lo que tenías. Pero `toList(first([8, 6, 4]))` es `[8]`: el 6 y el 4 han desaparecido. En una opción solo cabe una cosa, así que en el camino de la lista a la opción se pierde todo lo demás."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the case none. Calculates the case some. Calculates the path from the list. Names the direction that loses information.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula el caso none. Calcula el caso some. Calcula el camino desde la lista. Nombra la dirección que pierde información."
+        "en": "A complete answer does four things. You go there and back with an empty option. You go there and back with a full option. You go there and back with the list. You say on which way something gets lost, and what.",
+        "es": "Una respuesta completa hace cuatro cosas. Vas y vuelves con una opción vacía. Vas y vuelves con una opción llena. Vas y vuelves con la lista. Dices en qué dirección se pierde algo, y qué."
       },
       "fixtures": [
         "M24-LIST-AFTER-FIRST-LENGTH",
@@ -3976,8 +3976,8 @@
       ],
       "hints": [
         {
-          "en": "Treat the case `none` and the case `some` separately.",
-          "es": "Trata por separado el caso `none` y el caso `some`."
+          "en": "Take `none` and `some` one after the other.",
+          "es": "Ve primero con `none` y después con `some`."
         }
       ]
     },
@@ -4003,16 +4003,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"Each benefit becomes 95 percent of its amount, the new amount is rounded down to a whole cent, and the letter shows the first benefit.\" For the list `[1010, 400, 90]`, calculate both paths of the square of `first`. Write the naturality condition. Say how many calls of the reduction each path makes and why the short path is safe.",
-        "es": "Regla ficticia: «Cada prestación pasa a ser el 95 por ciento de su importe, el importe nuevo se redondea hacia abajo a un céntimo entero, y la carta muestra la primera prestación». Con la lista `[1010, 400, 90]`, calcula los dos caminos del cuadrado de `first`. Escribe la condición de naturalidad. Di cuántas llamadas a la reducción hace cada camino y por qué es seguro el camino corto."
+        "en": "A fictional rule says: \"Each benefit becomes 95 percent of its amount, the new amount is rounded down to a whole cent, and the letter shows the first benefit.\" Take the list `[1010, 400, 90]` and walk around the square of `first` both ways. Write down the law that says they have to meet. How often do you calculate a reduction on each way? And what makes the short one safe?",
+        "es": "Una regla ficticia dice: «Cada prestación pasa a ser el 95 por ciento de su importe, el nuevo importe se redondea hacia abajo a un céntimo entero, y la carta muestra la primera prestación». Toma la lista `[1010, 400, 90]` y rodea el cuadrado de `first` por los dos lados. Escribe la ley que dice que tienen que encontrarse. ¿Cuántas veces calculas una reducción en cada camino? ¿Y qué hace seguro el corto?"
       },
       "solution": {
-        "en": "With the map first the list is `[959, 380, 85]`, and `first` gives `some(959)`. With `first` first, `some(1010)` becomes `some(959)`. The condition is `mapOption(f) ∘ first = first ∘ mapArray(f)`. The long path makes three calls and the short path makes one. The condition holds for each list and each pure `f`.",
-        "es": "Con el map primero la lista es `[959, 380, 85]`, y `first` da `some(959)`. Con `first` primero, `some(1010)` pasa a `some(959)`. La condición es `mapOption(f) ∘ first = first ∘ mapArray(f)`. El camino largo hace tres llamadas y el corto hace una. La condición vale para cada lista y cada función pura `f`."
+        "en": "On the long way, the list becomes `[959, 380, 85]`, and in front there's `some(959)`. On the short way you have `some(1010)`, and that becomes `some(959)`. The law says that this is no accident: `mapOption(f) ∘ first = first ∘ mapArray(f)`. The long way calculates three times, and the short one only once. And it's safe because the law holds for every list and every pure `f`, not just for the one you've tried.",
+        "es": "Por el camino largo, la lista pasa a ser `[959, 380, 85]`, y delante está `some(959)`. Por el corto tienes `some(1010)`, que se convierte en `some(959)`. La ley dice que no es casualidad: `mapOption(f) ∘ first = first ∘ mapArray(f)`. El camino largo calcula tres veces, y el corto, solo una. Y es seguro porque la ley vale para todas las listas y todas las `f` puras, no solo para la que has probado."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the long path. Calculates the short path. Writes the condition. Compares the number of calls.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula el camino largo. Calcula el camino corto. Escribe la condición. Compara el número de llamadas."
+        "en": "A complete answer does four things. You reduce the whole list and then take the first. You take the first and then reduce it. You write the law with `mapOption` and `mapArray`. You count the calculations on both ways and compare them.",
+        "es": "Una respuesta completa hace cuatro cosas. Reduces la lista entera y después tomas la primera. Tomas la primera y después la reduces. Escribes la ley con `mapOption` y `mapArray`. Cuentas los cálculos de los dos caminos y los comparas."
       },
       "fixtures": [
         "M24-REDUCED-FIRST-BENEFIT",
@@ -4020,8 +4020,8 @@
       ],
       "hints": [
         {
-          "en": "Multiply by 95, divide by 100 and round down.",
-          "es": "Multiplica por 95, divide entre 100 y redondea hacia abajo."
+          "en": "To get 95 percent: times 95, divided by 100, and round down.",
+          "es": "Para obtener el 95 por ciento: por 95, entre 100 y redondear hacia abajo."
         }
       ]
     },
@@ -4048,16 +4048,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`smallest : number[] → Option<number>` gives the smallest number. The rule changes debts to balances with `negate(x) = -x`. For the list `[3, 8, 5]`, calculate both paths. Then use `addOne(x) = x + 1` and calculate both paths again. Explain why the second result does not prove the naturality condition.",
-        "es": "`smallest : number[] → Option<number>` da el número más pequeño. La regla cambia deudas a saldos con `negate(x) = -x`. Con la lista `[3, 8, 5]`, calcula los dos caminos. Después usa `addOne(x) = x + 1` y calcula otra vez los dos caminos. Explica por qué el segundo resultado no demuestra la condición de naturalidad."
+        "en": "`smallest : number[] → Option<number>` gives you the smallest number. The office turns debts into balances with `negate(x) = -x`. Take the list `[3, 8, 5]` and walk around the square both ways. Then do it again with `addOne(x) = x + 1`. The second time everything fits. Why doesn't that save the law?",
+        "es": "`smallest : number[] → Option<number>` te da el número más pequeño. La oficina convierte deudas en saldos con `negate(x) = -x`. Toma la lista `[3, 8, 5]` y rodea el cuadrado por los dos lados. Hazlo otra vez con `addOne(x) = x + 1`. La segunda vez todo encaja. ¿Por qué eso no salva la ley?"
       },
       "solution": {
-        "en": "With `negate`, map first gives `[-3, -8, -5]` and the smallest is -8. Pick first gives 3 and then -3. The paths are different. With `addOne` both paths give 4, because this function keeps the order. The condition must hold for each function, so one function that agrees is only a sample.",
-        "es": "Con `negate`, el map primero da `[-3, -8, -5]` y el más pequeño es -8. La elección primero da 3 y después -3. Los caminos son distintos. Con `addOne` los dos caminos dan 4, porque esta función conserva el orden. La condición debe valer para cada función, así que una función que coincide es solo una muestra."
+        "en": "With `negate`, changing first gives `[-3, -8, -5]`, and the smallest is -8. Picking first gives 3, and then -3. So the ways don't meet, because `negate` turns the order round. `addOne` leaves the order as it is, and both ways give 4. That's nice, but the law is about every function. One that fits is only a sample, and one that doesn't fit is enough to refute it.",
+        "es": "Con `negate`, si cambias primero sale `[-3, -8, -5]`, y el más pequeño es -8. Si eliges primero sale 3, y después -3. Así que los caminos no se encuentran, porque `negate` da la vuelta al orden. `addOne` deja el orden como está, y los dos caminos dan 4. Está bien, pero la ley habla de todas las funciones. Una que encaja es solo una muestra, y una que no encaja basta para refutarla."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates map first with negate. Calculates pick first with negate. Calculates both paths with addOne. Says that one function is only a sample.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula el map primero con negate. Calcula la elección primero con negate. Calcula los dos caminos con addOne. Dice que una función es solo una muestra."
+        "en": "A complete answer does four things. You turn all the debts round and then pick. You pick and then turn the one debt round. You go both ways with the second function. You explain what one function that fits is worth.",
+        "es": "Una respuesta completa hace cuatro cosas. Les cambias el signo a todas las deudas y después eliges. Eliges y después le cambias el signo a esa deuda. Vas por los dos caminos con la segunda función. Explicas cuánto vale una función que encaja."
       },
       "fixtures": [
         "M24-NEGATE-MAP-FIRST",
@@ -4065,8 +4065,8 @@
       ],
       "hints": [
         {
-          "en": "Does the function keep the order of the numbers?",
-          "es": "¿Conserva la función el orden de los números?"
+          "en": "Is the smallest number still the smallest after the change?",
+          "es": "¿Sigue siendo el más pequeño después del cambio?"
         }
       ]
     },
@@ -4092,16 +4092,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A colleague says: \"The function is generic, so the square commutes.\" The function `firstText<A>(items: readonly A[]): Option<A>` returns the first element that has `typeof item === 'string'`, or `none`. Use `f = (x) => x.length` on the list `['ab', 'c']`. Calculate both paths and correct the sentence of the colleague.",
-        "es": "Una persona del equipo dice: «La función es genérica, así que el cuadrado conmuta». La función `firstText<A>(items: readonly A[]): Option<A>` devuelve el primer elemento con `typeof item === 'string'`, o `none`. Usa `f = (x) => x.length` con la lista `['ab', 'c']`. Calcula los dos caminos y corrige la frase de esa persona."
+        "en": "Somebody on your team says: \"The function is generic, so the square commutes.\" Now here's `firstText<A>(items: readonly A[]): Option<A>`. It gives you the first element for which `typeof item === 'string'`, or `none`. Take `f = (x) => x.length` and the list `['ab', 'c']`, and go both ways. Then repair the sentence.",
+        "es": "Alguien de tu equipo dice: «La función es genérica, así que el cuadrado conmuta». Pues aquí tienes `firstText<A>(items: readonly A[]): Option<A>`. Te da el primer elemento para el que `typeof item === 'string'`, o `none`. Toma `f = (x) => x.length` y la lista `['ab', 'c']`, y ve por los dos caminos. Arregla después la frase."
       },
       "solution": {
-        "en": "Pick first gives `some('ab')`, and the map gives `some(2)`. Map first gives `[2, 1]`, which has no text, so the result is `none`. The paths are different. A correct sentence is: a generic function that does not inspect its values commutes. TypeScript lets a generic function inspect them with `typeof`, so read the body or prove the condition.",
-        "es": "La elección primero da `some('ab')`, y el map da `some(2)`. El map primero da `[2, 1]`, que no tiene ningún texto, así que el resultado es `none`. Los caminos son distintos. Una frase correcta es: una función genérica que no inspecciona sus valores conmuta. TypeScript permite que una función genérica los inspeccione con `typeof`, así que lee el cuerpo o demuestra la condición."
+        "en": "Pick first: `some('ab')`, and then `some(2)`. Change first: the list is `[2, 1]`, there's no text in it, and you get `none`. So the ways don't meet, although the function is generic. Here's the sentence repaired: \"The function is generic and never looks at its values, so the square commutes.\" In TypeScript, a generic function may peek with `typeof`. So the type isn't enough, and you have to read the body.",
+        "es": "Elige primero: `some('ab')`, y después `some(2)`. Cambia primero: la lista es `[2, 1]`, no hay en ella ningún texto, y obtienes `none`. Así que los caminos no se encuentran, aunque la función es genérica. La frase, arreglada: «La función es genérica y nunca mira sus valores, así que el cuadrado conmuta». En TypeScript, una función genérica puede echar un vistazo con `typeof`. Así que el tipo no basta, y tienes que leer el cuerpo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates pick first. Calculates map first. Says that the body inspects the values. Corrects the sentence.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula la elección primero. Calcula el map primero. Dice que el cuerpo inspecciona los valores. Corrige la frase."
+        "en": "A complete answer does four things. You pick first and then take the length. You take all the lengths first and then pick. You notice what the body does with the values. You repair the sentence so that it's true.",
+        "es": "Una respuesta completa hace cuatro cosas. Eliges primero y después tomas la longitud. Tomas primero todas las longitudes y después eliges. Te das cuenta de lo que hace el cuerpo con los valores. Arreglas la frase para que sea verdad."
       },
       "fixtures": [
         "M24-TEXT-PICK-FIRST-VALUE",
@@ -4109,8 +4109,8 @@
       ],
       "hints": [
         {
-          "en": "What does the list contain after the map?",
-          "es": "¿Qué contiene la lista después del map?"
+          "en": "What's left in the list after the change?",
+          "es": "¿Qué queda en la lista después del cambio?"
         }
       ]
     },

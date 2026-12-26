@@ -11410,12 +11410,12 @@
         {
           "id": "structure-or-value",
           "title": {
-            "en": "Separate structure from values",
-            "es": "Separa la estructura de los valores"
+            "en": "The last one, if there is one",
+            "es": "El último, si lo hay"
           },
           "prompt": {
-            "en": "Fictional rule: \"The statement shows the last claim of a list. If the list is empty, it shows nothing.\" Write `last<A>(items: readonly A[]): Option<A>`. Name the two functors. Say why the same function works for claims, dates and names. Give the result for an empty list.",
-            "es": "Regla ficticia: «El extracto muestra la última reclamación de una lista. Si la lista está vacía, no muestra nada». Escribe `last<A>(items: readonly A[]): Option<A>`. Nombra los dos funtores. Di por qué la misma función sirve para reclamaciones, fechas y nombres. Da el resultado con una lista vacía."
+            "en": "A fictional rule says: \"The statement shows the last claim of a list. If the list is empty, it shows nothing.\" Write `last<A>(items: readonly A[]): Option<A>`. Between which two functors does it go? Why does the very same function work for claims, for dates and for names? And what does it give for an empty list?",
+            "es": "Una regla ficticia dice: «El extracto muestra la última reclamación de una lista. Si la lista está vacía, no muestra nada». Escribe `last<A>(items: readonly A[]): Option<A>`. ¿Entre qué dos funtores va? ¿Por qué sirve exactamente la misma función para reclamaciones, fechas y nombres? ¿Y qué da con una lista vacía?"
           },
           "bankItemIds": [
             "B-MA05-0008"
@@ -11425,32 +11425,32 @@
               "id": "body",
               "points": 5,
               "text": {
-                "en": "Writes the function with two cases.",
-                "es": "Escribe la función con dos casos."
+                "en": "You write the function with its two cases.",
+                "es": "Escribes la función con sus dos casos."
               }
             },
             {
               "id": "functors",
               "points": 5,
               "text": {
-                "en": "Names the two functors.",
-                "es": "Nombra los dos funtores."
+                "en": "You name the functor it starts from and the one it goes to.",
+                "es": "Nombras el funtor del que parte y aquel al que va."
               }
             },
             {
               "id": "generic",
               "points": 5,
               "text": {
-                "en": "Explains why A is free.",
-                "es": "Explica por qué A es libre."
+                "en": "You explain why the function doesn't care what `A` is.",
+                "es": "Explicas por qué a la función le da igual qué es `A`."
               }
             },
             {
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Gives the result for an empty list.",
-                "es": "Da el resultado con una lista vacía."
+                "en": "You say what comes out when the list is empty.",
+                "es": "Dices qué sale cuando la lista está vacía."
               }
             }
           ],
@@ -11458,40 +11458,56 @@
             {
               "id": "last-empty-tag",
               "prompt": {
-                "en": "Which value of `tag` does `last([])` give?",
-                "es": "¿Qué valor de `tag` da `last([])`?"
+                "en": "What's in the field `tag` of `last([])`?",
+                "es": "¿Qué hay en el campo `tag` de `last([])`?"
               },
               "answers": [
                 "none",
                 "'none'",
                 "\"none\"",
                 "`none`"
-              ]
+              ],
+              "hint": {
+                "en": "There's nothing in the list. Which of the two options says that?",
+                "es": "En la lista no hay nada. ¿Cuál de las dos opciones dice eso?"
+              },
+              "why": {
+                "en": "There's no last element, and `none` is the honest way to say so.",
+                "es": "No hay último elemento, y `none` es la manera honesta de decirlo."
+              }
             },
             {
               "id": "last-zero-tag",
               "prompt": {
-                "en": "Which value of `tag` does `last([3, 0])` give?",
-                "es": "¿Qué valor de `tag` da `last([3, 0])`?"
+                "en": "And what's in `tag` for `last([3, 0])`?",
+                "es": "¿Y qué hay en `tag` con `last([3, 0])`?"
               },
               "answers": [
                 "some",
                 "'some'",
                 "\"some\"",
                 "`some`"
-              ]
+              ],
+              "hint": {
+                "en": "Is a 0 in the list the same as an empty list?",
+                "es": "¿Es lo mismo un 0 en la lista que una lista vacía?"
+              },
+              "why": {
+                "en": "The last element is 0, and that's a perfectly good value: `some(0)`. Ask for the length, and not whether the value \"counts as true\".",
+                "es": "El último elemento es 0, y ese es un valor como cualquier otro: `some(0)`. Pregunta por la longitud, y no si el valor «cuenta como verdadero»."
+              }
             }
           ]
         },
         {
           "id": "option-to-list",
           "title": {
-            "en": "Go to a list and back",
-            "es": "Ve a una lista y vuelve"
+            "en": "There and back again",
+            "es": "Ir y volver"
           },
           "prompt": {
-            "en": "`toList<A>(option: Option<A>): A[]` gives an empty list for `none` and a list with one element for `some`. `first<A>` goes back. Calculate `first(toList(o))` for both cases of `o`. Calculate `toList(first(items))` for `[8, 6, 4]`. Say in which direction information is lost.",
-            "es": "`toList<A>(option: Option<A>): A[]` da una lista vacía para `none` y una lista con un elemento para `some`. `first<A>` va en la otra dirección. Calcula `first(toList(o))` para los dos casos de `o`. Calcula `toList(first(items))` para `[8, 6, 4]`. Di en qué dirección se pierde información."
+            "en": "`toList<A>(option: Option<A>): A[]` gives an empty list for `none` and a list with one element for `some`. `first<A>` goes the other way. Work out `first(toList(o))` for both kinds of `o`, and `toList(first(items))` for `[8, 6, 4]`. In which direction do you lose something?",
+            "es": "`toList<A>(option: Option<A>): A[]` da una lista vacía con `none` y una lista de un elemento con `some`. `first<A>` va en sentido contrario. Calcula `first(toList(o))` para las dos clases de `o`, y `toList(first(items))` para `[8, 6, 4]`. ¿En qué dirección pierdes algo?"
           },
           "bankItemIds": [
             "B-MA04-0020"
@@ -11501,32 +11517,32 @@
               "id": "none-case",
               "points": 5,
               "text": {
-                "en": "Calculates the case none.",
-                "es": "Calcula el caso none."
+                "en": "You go there and back with an empty option.",
+                "es": "Vas y vuelves con una opción vacía."
               }
             },
             {
               "id": "some-case",
               "points": 5,
               "text": {
-                "en": "Calculates the case some.",
-                "es": "Calcula el caso some."
+                "en": "You go there and back with a full option.",
+                "es": "Vas y vuelves con una opción llena."
               }
             },
             {
               "id": "list-path",
               "points": 5,
               "text": {
-                "en": "Calculates the path from the list.",
-                "es": "Calcula el camino desde la lista."
+                "en": "You go there and back with the list.",
+                "es": "Vas y vuelves con la lista."
               }
             },
             {
               "id": "loss",
               "points": 5,
               "text": {
-                "en": "Names the direction that loses information.",
-                "es": "Nombra la dirección que pierde información."
+                "en": "You say on which way something gets lost, and what.",
+                "es": "Dices en qué dirección se pierde algo, y qué."
               }
             }
           ],
@@ -11541,31 +11557,47 @@
                 "1",
                 "one",
                 "uno"
-              ]
+              ],
+              "hint": {
+                "en": "How much fits into an `Option`?",
+                "es": "¿Cuánto cabe en un `Option`?"
+              },
+              "why": {
+                "en": "`first` keeps the 8 and forgets the rest, so you come back with `[8]`.",
+                "es": "`first` se queda con el 8 y olvida el resto, así que vuelves con `[8]`."
+              }
             },
             {
               "id": "option-roundtrip-value",
               "prompt": {
-                "en": "`o` is `some(6)`. Which number is inside `first(toList(o))`?",
-                "es": "`o` es `some(6)`. ¿Qué número está dentro de `first(toList(o))`?"
+                "en": "Say `o` is `some(6)`. Which number is in `first(toList(o))`?",
+                "es": "Digamos que `o` es `some(6)`. ¿Qué número hay en `first(toList(o))`?"
               },
               "answers": [
                 "6",
                 "six",
                 "seis"
-              ]
+              ],
+              "hint": {
+                "en": "First write down the list, then take what's in front.",
+                "es": "Escribe primero la lista y después toma lo que está delante."
+              },
+              "why": {
+                "en": "`some(6)` becomes `[6]` and then `some(6)` again. On this way nothing is lost.",
+                "es": "`some(6)` se convierte en `[6]` y después otra vez en `some(6)`. Por este camino no se pierde nada."
+              }
             }
           ]
         },
         {
           "id": "draw-the-square",
           "title": {
-            "en": "Compare the two paths",
-            "es": "Compara los dos caminos"
+            "en": "The long way and the short way",
+            "es": "El camino largo y el corto"
           },
           "prompt": {
-            "en": "Fictional rule: \"Each benefit becomes 95 percent of its amount, the new amount is rounded down to a whole cent, and the letter shows the first benefit.\" For the list `[1010, 400, 90]`, calculate both paths of the square of `first`. Write the naturality condition. Say how many calls of the reduction each path makes and why the short path is safe.",
-            "es": "Regla ficticia: «Cada prestación pasa a ser el 95 por ciento de su importe, el importe nuevo se redondea hacia abajo a un céntimo entero, y la carta muestra la primera prestación». Con la lista `[1010, 400, 90]`, calcula los dos caminos del cuadrado de `first`. Escribe la condición de naturalidad. Di cuántas llamadas a la reducción hace cada camino y por qué es seguro el camino corto."
+            "en": "A fictional rule says: \"Each benefit becomes 95 percent of its amount, the new amount is rounded down to a whole cent, and the letter shows the first benefit.\" Take the list `[1010, 400, 90]` and walk around the square of `first` both ways. Write down the law that says they have to meet. How often do you calculate a reduction on each way? And what makes the short one safe?",
+            "es": "Una regla ficticia dice: «Cada prestación pasa a ser el 95 por ciento de su importe, el nuevo importe se redondea hacia abajo a un céntimo entero, y la carta muestra la primera prestación». Toma la lista `[1010, 400, 90]` y rodea el cuadrado de `first` por los dos lados. Escribe la ley que dice que tienen que encontrarse. ¿Cuántas veces calculas una reducción en cada camino? ¿Y qué hace seguro el corto?"
           },
           "bankItemIds": [
             "B-MA04-0021"
@@ -11575,32 +11607,32 @@
               "id": "long",
               "points": 5,
               "text": {
-                "en": "Calculates the long path.",
-                "es": "Calcula el camino largo."
+                "en": "You reduce the whole list and then take the first.",
+                "es": "Reduces la lista entera y después tomas la primera."
               }
             },
             {
               "id": "short",
               "points": 5,
               "text": {
-                "en": "Calculates the short path.",
-                "es": "Calcula el camino corto."
+                "en": "You take the first and then reduce it.",
+                "es": "Tomas la primera y después la reduces."
               }
             },
             {
               "id": "condition",
               "points": 5,
               "text": {
-                "en": "Writes the condition.",
-                "es": "Escribe la condición."
+                "en": "You write the law with `mapOption` and `mapArray`.",
+                "es": "Escribes la ley con `mapOption` y `mapArray`."
               }
             },
             {
               "id": "calls",
               "points": 5,
               "text": {
-                "en": "Compares the number of calls.",
-                "es": "Compara el número de llamadas."
+                "en": "You count the calculations on both ways and compare them.",
+                "es": "Cuentas los cálculos de los dos caminos y los comparas."
               }
             }
           ],
@@ -11608,18 +11640,26 @@
             {
               "id": "reduced-first-benefit",
               "prompt": {
-                "en": "Give the amount in the letter.",
-                "es": "Da el importe de la carta."
+                "en": "Which amount is in the letter, in cents?",
+                "es": "¿Qué importe aparece en la carta, en céntimos?"
               },
               "answers": [
                 "959"
-              ]
+              ],
+              "hint": {
+                "en": "95 percent of 1010, and what's behind the point falls away.",
+                "es": "El 95 por ciento de 1010, y lo que hay detrás de la coma se quita."
+              },
+              "why": {
+                "en": "1010 × 95 / 100 = 959.5, and rounded down that's 959.",
+                "es": "1010 × 95 / 100 = 959,5, y redondeado hacia abajo es 959."
+              }
             },
             {
               "id": "short-path-calls",
               "prompt": {
-                "en": "How many times does the short path call the reduction for this list?",
-                "es": "¿Cuántas veces llama el camino corto a la reducción con esta lista?"
+                "en": "How many times do you calculate a reduction on the short way?",
+                "es": "¿Cuántas veces calculas una reducción por el camino corto?"
               },
               "answers": [
                 "1",
@@ -11627,19 +11667,27 @@
                 "una",
                 "uno",
                 "once"
-              ]
+              ],
+              "hint": {
+                "en": "On the short way you pick first. How many benefits are left?",
+                "es": "Por el camino corto eliges primero. ¿Cuántas prestaciones quedan?"
+              },
+              "why": {
+                "en": "You pick the first benefit and reduce only that one. The long way does it three times.",
+                "es": "Eliges la primera prestación y reduces solo esa. El camino largo lo hace tres veces."
+              }
             }
           ]
         },
         {
           "id": "broken-square",
           "title": {
-            "en": "Find a square that does not commute",
-            "es": "Encuentra un cuadrado que no conmuta"
+            "en": "The smallest debt",
+            "es": "La deuda más pequeña"
           },
           "prompt": {
-            "en": "`smallest : number[] → Option<number>` gives the smallest number. The rule changes debts to balances with `negate(x) = -x`. For the list `[3, 8, 5]`, calculate both paths. Then use `addOne(x) = x + 1` and calculate both paths again. Explain why the second result does not prove the naturality condition.",
-            "es": "`smallest : number[] → Option<number>` da el número más pequeño. La regla cambia deudas a saldos con `negate(x) = -x`. Con la lista `[3, 8, 5]`, calcula los dos caminos. Después usa `addOne(x) = x + 1` y calcula otra vez los dos caminos. Explica por qué el segundo resultado no demuestra la condición de naturalidad."
+            "en": "`smallest : number[] → Option<number>` gives you the smallest number. The office turns debts into balances with `negate(x) = -x`. Take the list `[3, 8, 5]` and walk around the square both ways. Then do it again with `addOne(x) = x + 1`. The second time everything fits. Why doesn't that save the law?",
+            "es": "`smallest : number[] → Option<number>` te da el número más pequeño. La oficina convierte deudas en saldos con `negate(x) = -x`. Toma la lista `[3, 8, 5]` y rodea el cuadrado por los dos lados. Hazlo otra vez con `addOne(x) = x + 1`. La segunda vez todo encaja. ¿Por qué eso no salva la ley?"
           },
           "bankItemIds": [
             "B-MA04-0022"
@@ -11649,32 +11697,32 @@
               "id": "negate-map",
               "points": 5,
               "text": {
-                "en": "Calculates map first with negate.",
-                "es": "Calcula el map primero con negate."
+                "en": "You turn all the debts round and then pick.",
+                "es": "Les cambias el signo a todas las deudas y después eliges."
               }
             },
             {
               "id": "negate-pick",
               "points": 5,
               "text": {
-                "en": "Calculates pick first with negate.",
-                "es": "Calcula la elección primero con negate."
+                "en": "You pick and then turn the one debt round.",
+                "es": "Eliges y después le cambias el signo a esa deuda."
               }
             },
             {
               "id": "add-one",
               "points": 5,
               "text": {
-                "en": "Calculates both paths with addOne.",
-                "es": "Calcula los dos caminos con addOne."
+                "en": "You go both ways with the second function.",
+                "es": "Vas por los dos caminos con la segunda función."
               }
             },
             {
               "id": "sample",
               "points": 5,
               "text": {
-                "en": "Says that one function is only a sample.",
-                "es": "Dice que una función es solo una muestra."
+                "en": "You explain what one function that fits is worth.",
+                "es": "Explicas cuánto vale una función que encaja."
               }
             }
           ],
@@ -11682,36 +11730,52 @@
             {
               "id": "negate-map-first",
               "prompt": {
-                "en": "Give the number for map first and then `smallest`, with `negate`.",
-                "es": "Da el número con el map primero y después `smallest`, con `negate`."
+                "en": "First `negate` for the whole list, then `smallest`. Which number do you get?",
+                "es": "Primero `negate` con toda la lista y después `smallest`. ¿Qué número obtienes?"
               },
               "answers": [
                 "-8",
                 "−8"
-              ]
+              ],
+              "hint": {
+                "en": "Write down the three negative numbers. Which one lies furthest to the left on the number line?",
+                "es": "Escribe los tres números negativos. ¿Cuál está más a la izquierda en la recta?"
+              },
+              "why": {
+                "en": "The list becomes −3, −8, −5, and the smallest of these is −8.",
+                "es": "La lista pasa a ser −3, −8, −5, y el más pequeño es −8."
+              }
             },
             {
               "id": "negate-pick-first",
               "prompt": {
-                "en": "Give the number for `smallest` first and then the map, with `negate`.",
-                "es": "Da el número con `smallest` primero y después el map, con `negate`."
+                "en": "And the other way round: first `smallest`, then `negate`?",
+                "es": "¿Y al revés: primero `smallest` y después `negate`?"
               },
               "answers": [
                 "-3",
                 "−3"
-              ]
+              ],
+              "hint": {
+                "en": "Find the smallest debt, and only then change its sign.",
+                "es": "Busca la deuda más pequeña y solo entonces cámbiale el signo."
+              },
+              "why": {
+                "en": "The smallest is 3, and that becomes −3. It isn't −8, so the square falls apart.",
+                "es": "La más pequeña es 3, y se convierte en −3. No es −8, así que el cuadrado se viene abajo."
+              }
             }
           ]
         },
         {
           "id": "law-from-type",
           "title": {
-            "en": "Do not trust the type alone",
-            "es": "No confíes solo en el tipo"
+            "en": "Generic, and still nosy",
+            "es": "Genérica y, aun así, curiosa"
           },
           "prompt": {
-            "en": "A colleague says: \"The function is generic, so the square commutes.\" The function `firstText<A>(items: readonly A[]): Option<A>` returns the first element that has `typeof item === 'string'`, or `none`. Use `f = (x) => x.length` on the list `['ab', 'c']`. Calculate both paths and correct the sentence of the colleague.",
-            "es": "Una persona del equipo dice: «La función es genérica, así que el cuadrado conmuta». La función `firstText<A>(items: readonly A[]): Option<A>` devuelve el primer elemento con `typeof item === 'string'`, o `none`. Usa `f = (x) => x.length` con la lista `['ab', 'c']`. Calcula los dos caminos y corrige la frase de esa persona."
+            "en": "Somebody on your team says: \"The function is generic, so the square commutes.\" Now here's `firstText<A>(items: readonly A[]): Option<A>`. It gives you the first element for which `typeof item === 'string'`, or `none`. Take `f = (x) => x.length` and the list `['ab', 'c']`, and go both ways. Then repair the sentence.",
+            "es": "Alguien de tu equipo dice: «La función es genérica, así que el cuadrado conmuta». Pues aquí tienes `firstText<A>(items: readonly A[]): Option<A>`. Te da el primer elemento para el que `typeof item === 'string'`, o `none`. Toma `f = (x) => x.length` y la lista `['ab', 'c']`, y ve por los dos caminos. Arregla después la frase."
           },
           "bankItemIds": [
             "B-TS20-0022"
@@ -11721,32 +11785,32 @@
               "id": "pick",
               "points": 5,
               "text": {
-                "en": "Calculates pick first.",
-                "es": "Calcula la elección primero."
+                "en": "You pick first and then take the length.",
+                "es": "Eliges primero y después tomas la longitud."
               }
             },
             {
               "id": "map",
               "points": 5,
               "text": {
-                "en": "Calculates map first.",
-                "es": "Calcula el map primero."
+                "en": "You take all the lengths first and then pick.",
+                "es": "Tomas primero todas las longitudes y después eliges."
               }
             },
             {
               "id": "inspect",
               "points": 5,
               "text": {
-                "en": "Says that the body inspects the values.",
-                "es": "Dice que el cuerpo inspecciona los valores."
+                "en": "You notice what the body does with the values.",
+                "es": "Te das cuenta de lo que hace el cuerpo con los valores."
               }
             },
             {
               "id": "sentence",
               "points": 5,
               "text": {
-                "en": "Corrects the sentence.",
-                "es": "Corrige la frase."
+                "en": "You repair the sentence so that it's true.",
+                "es": "Arreglas la frase para que sea verdad."
               }
             }
           ],
@@ -11754,27 +11818,43 @@
             {
               "id": "text-pick-first-value",
               "prompt": {
-                "en": "Which number does the path \"pick first, then map\" give?",
-                "es": "¿Qué número da el camino «elegir primero, después el map»?"
+                "en": "Pick first, then take the length. Which number do you get?",
+                "es": "Elige primero y después toma la longitud. ¿Qué número obtienes?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "What's the first text in the list, and how long is it?",
+                "es": "¿Cuál es el primer texto de la lista y qué longitud tiene?"
+              },
+              "why": {
+                "en": "The first text is `'ab'`, and its length is 2.",
+                "es": "El primer texto es `'ab'`, y su longitud es 2."
+              }
             },
             {
               "id": "text-map-first-tag",
               "prompt": {
-                "en": "Which value of `tag` does the path \"map first, then pick\" give?",
-                "es": "¿Qué valor de `tag` da el camino «el map primero, después elegir»?"
+                "en": "Take the lengths first, then pick. What's in the field `tag` of the result?",
+                "es": "Toma primero las longitudes y después elige. ¿Qué hay en el campo `tag` del resultado?"
               },
               "answers": [
                 "none",
                 "'none'",
                 "\"none\"",
                 "`none`"
-              ]
+              ],
+              "hint": {
+                "en": "What kind of thing is in the list once you've taken the lengths?",
+                "es": "¿Qué clase de cosas hay en la lista cuando ya has tomado las longitudes?"
+              },
+              "why": {
+                "en": "After the change the list is `[2, 1]`. There's no text left to find.",
+                "es": "Después del cambio la lista es `[2, 1]`. Ya no queda ningún texto que encontrar."
+              }
             }
           ]
         }

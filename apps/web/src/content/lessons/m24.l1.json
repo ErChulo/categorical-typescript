@@ -121,16 +121,16 @@
   },
   "objectives": [
     {
-      "en": "Tell a change of structure from a change of values.",
-      "es": "Distinguir un cambio de estructura de un cambio de valores."
+      "en": "Tell whether a function changes the values or only the way they're arranged.",
+      "es": "Distinguir si una función cambia los valores o solo la manera en que están colocados."
     },
     {
-      "en": "Write one function from lists to optional values for each type.",
-      "es": "Escribir una función de listas a valores opcionales para cada tipo."
+      "en": "Write one function that goes from a list to an optional value, whatever is in the list.",
+      "es": "Escribir una función que va de una lista a un valor opcional, haya lo que haya en la lista."
     },
     {
-      "en": "Name the two functors and the family of functions.",
-      "es": "Nombrar los dos funtores y la familia de funciones."
+      "en": "Name the two functors and explain what a \"family\" of functions is.",
+      "es": "Nombrar los dos funtores y explicar qué es una «familia» de funciones."
     }
   ],
   "sections": [
@@ -141,38 +141,38 @@
       },
       "paragraphs": [
         {
-          "en": "You must write one line of a letter: \"Your last payment was…\" Then you meet a member who has no payments.",
-          "es": "Debes escribir una línea de una carta: «Tu último pago fue…». Entonces encuentras un miembro sin pagos."
+          "en": "You're writing a letter to a member, and you've got as far as \"Your last payment was…\". Then you look them up, and there are no payments. How does the sentence go on?",
+          "es": "Estás escribiendo una carta a un miembro y ya llevas «Tu último pago fue de…». Entonces buscas sus datos, y no hay pagos. ¿Cómo sigue la frase?"
         },
         {
           "en": "The rule (fictional): \"The payments of a member are in a list, newest first. The letter shows the newest payment. If there is no payment, the letter says so. The same rule applies to the address history.\"",
-          "es": "La regla (ficticia): «Los pagos de un miembro están en una lista, con el más reciente primero. La carta muestra el pago más reciente. Si no hay ningún pago, la carta lo dice. La misma regla se aplica al historial de direcciones»."
+          "es": "La regla (ficticia): «Los pagos de un miembro están en una lista, del más nuevo al más antiguo. La carta muestra el pago más nuevo. Si no hay ningún pago, la carta lo dice. La misma regla se aplica al historial de direcciones»."
         },
         {
-          "en": "The rule does not calculate a new payment. It changes the structure: from a list to one value or nothing.",
-          "es": "La regla no calcula un pago nuevo. Cambia la estructura: de una lista a un valor o nada."
+          "en": "Look closely at what the rule asks you to do. Nobody is calculating a new amount here. The payment that you show is one that was already in the list. What changes is the packaging: you had a list, and you want one thing or nothing.",
+          "es": "Fíjate bien en lo que te pide la regla. Aquí nadie calcula un importe nuevo. El pago que muestras ya estaba en la lista. Lo que cambia es el envase: tenías una lista, y quieres una cosa o ninguna."
         }
       ]
     },
     {
       "heading": {
-        "en": "Take the first element",
-        "es": "Toma el primer elemento"
+        "en": "Just take `payments[0]`",
+        "es": "Toma `payments[0]` y ya está"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is `payments[0]` with the return type `number`. For a list with payments it is correct.",
-          "es": "La solución simple es `payments[0]` con el tipo de retorno `number`. Con una lista que tiene pagos es correcta."
+          "en": "The list is newest first, so the newest payment is `payments[0]`, and the type says `number`. For everybody who has payments, that's right.",
+          "es": "La lista va del más nuevo al más antiguo, así que el pago más nuevo es `payments[0]`, y el tipo dice `number`. Para quien tiene pagos, es correcto."
         },
         {
-          "en": "For an empty list, JavaScript gives `undefined`, but with the options of our project the compiler says `number`. The letter then shows the word `undefined`. The address history needs a second function with the same body.",
-          "es": "Con una lista vacía, JavaScript da `undefined`, pero con las opciones de nuestro proyecto el compilador dice `number`. La carta muestra entonces la palabra `undefined`. El historial de direcciones necesita una segunda función con el mismo cuerpo."
+          "en": "And for the others? You know from lesson 18.2 what happens with an empty list: JavaScript gives `undefined`, and the compiler, with the options of our project, still says `number`. So the letter goes out with \"Your last payment was undefined\". And for the addresses you'd write the same function once more, only with another type.",
+          "es": "¿Y para los demás? Por la lección 18.2 sabes lo que pasa con una lista vacía: JavaScript da `undefined`, y el compilador, con las opciones de nuestro proyecto, sigue diciendo `number`. Así que la carta sale con «Tu último pago fue de undefined». Y para las direcciones escribirías otra vez la misma función, solo que con otro tipo."
         }
       ],
       "predict": {
         "question": {
-          "en": "Somebody repairs the function with `payments[0] ?? 0`. A member has no payments. What does the letter say now?",
-          "es": "Alguien arregla la función con `payments[0] ?? 0`. Un miembro no tiene pagos. ¿Qué dice ahora la carta?"
+          "en": "Somebody fixes it with `payments[0] ?? 0`. What does the letter to a member without payments say now?",
+          "es": "Alguien lo arregla con `payments[0] ?? 0`. ¿Qué dice ahora la carta a un miembro sin pagos?"
         },
         "options": [
           {
@@ -182,19 +182,19 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The function gives a number, so the letter cannot know that the list was empty.",
-              "es": "La función da un número, así que la carta no puede saber que la lista estaba vacía."
+              "en": "It can't. All it gets from the function is a number, and nothing tells it that the list was empty.",
+              "es": "No puede. Lo único que recibe de la función es un número, y nada le dice que la lista estaba vacía."
             }
           },
           {
             "text": {
               "en": "That the last payment was 0",
-              "es": "Que el último pago fue 0"
+              "es": "Que el último pago fue de 0"
             },
             "correct": true,
             "feedback": {
-              "en": "The word `undefined` is gone, but the sentence is false. A payment of 0 and no payment are different facts.",
-              "es": "La palabra `undefined` ya no está, pero la frase es falsa. Un pago de 0 y ningún pago son hechos distintos."
+              "en": "Right. The ugly word is gone, and now the letter tells a lie. \"You got 0\" and \"you got nothing yet\" aren't the same thing.",
+              "es": "Eso es. La palabra fea ha desaparecido, y ahora la carta miente. «Recibiste 0» y «todavía no has recibido nada» no son lo mismo."
             }
           },
           {
@@ -204,8 +204,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The operator `??` puts 0 in its place.",
-              "es": "El operador `??` pone 0 en su lugar."
+              "en": "That one is gone, because `??` puts a 0 in its place. The question is whether that's better.",
+              "es": "Esa ya no está, porque `??` pone un 0 en su lugar. La cuestión es si eso es mejor."
             }
           }
         ]
@@ -213,27 +213,27 @@
     },
     {
       "heading": {
-        "en": "Natural transformation",
-        "es": "Transformación natural"
+        "en": "The same body for every type",
+        "es": "El mismo cuerpo para todos los tipos"
       },
       "paragraphs": [
         {
-          "en": "Write `first<A>(items: readonly A[]): Option<A>`. The two structures are functors with the maps of lesson 23.1. For each type `A` there is one function: `first` for payments, `first` for addresses and so on. This is a family of functions with one body.",
-          "es": "Escribe `first<A>(items: readonly A[]): Option<A>`. Las dos estructuras son funtores con los map de la lección 23.1. Para cada tipo `A` hay una función: `first` para pagos, `first` para direcciones, etcétera. Es una familia de funciones con un solo cuerpo."
+          "en": "We need a result that can say \"nothing\", and we have one: `Option` from lesson 23.1. So write `first<A>(items: readonly A[]): Option<A>`. Its body asks how long the list is and takes what's at position 0. It never looks at the thing itself. That's why it works just as well for addresses, or names, or anything else. There's one `first` for payments, one for addresses, and so on, for every type `A`: a whole family of functions, and all of them have the same body.",
+          "es": "Necesitamos un resultado que pueda decir «nada», y lo tenemos: `Option`, de la lección 23.1. Así que escribe `first<A>(items: readonly A[]): Option<A>`. Su cuerpo pregunta qué longitud tiene la lista y toma lo que hay en la posición 0. Nunca mira la cosa en sí. Por eso sirve igual de bien para direcciones, para nombres o para lo que sea. Hay una `first` para los pagos, otra para las direcciones, y así con cada tipo `A`: toda una familia de funciones, y todas tienen el mismo cuerpo."
         },
         {
-          "en": "A natural transformation from a functor `F` to a functor `G` is a family of arrows `F(A) → G(A)`, one for each object `A`, that agrees with the two maps. Here `F` is the list and `G` is `Option`. Lesson 24.2 writes the agreement as an equation and tests it.",
-          "es": "Una transformación natural de un funtor `F` a un funtor `G` es una familia de flechas `F(A) → G(A)`, una para cada objeto `A`, que concuerda con los dos map. Aquí `F` es la lista y `G` es `Option`. La lección 24.2 escribe esa concordancia como una ecuación y la prueba."
+          "en": "Such a family, going from one functor `F` to another functor `G`, with an arrow `F(A) → G(A)` for each `A`, is called a **natural transformation**. Here `F` is the list and `G` is `Option`. One thing is still missing from the definition: the family has to get along with the two maps. What that means is the subject of the next lesson. For the moment, keep the picture in mind: a natural transformation repacks things and leaves the things themselves alone.",
+          "es": "Una familia así, que va de un funtor `F` a otro funtor `G`, con una flecha `F(A) → G(A)` para cada `A`, se llama **transformación natural**. Aquí `F` es la lista y `G` es `Option`. A la definición le falta todavía algo: la familia tiene que llevarse bien con los dos map. Qué significa eso es el tema de la próxima lección. De momento, quédate con la imagen: una transformación natural cambia el envase y deja en paz las cosas que hay dentro."
         },
         {
-          "en": "There are others. `toList` goes from `Option` to the list and gives a list with 0 or 1 element. `reverse` goes from the list to the list. None of them looks at the values. They select, copy or move them.",
-          "es": "Hay otras. `toList` va de `Option` a la lista y da una lista con 0 o 1 elementos. `reverse` va de la lista a la lista. Ninguna mira los valores. Los seleccionan, los copian o los mueven."
+          "en": "There are plenty of them. `toList` goes back from `Option` to the list and gives you a list with 0 or 1 element. `reverse` goes from the list to the list. They choose, they copy, they move around, and they never look inside.",
+          "es": "Hay muchas. `toList` vuelve de `Option` a la lista y te da una lista con 0 o 1 elemento. `reverse` va de la lista a la lista. Eligen, copian, cambian de sitio, y nunca miran dentro."
         }
       ],
       "figure": {
         "caption": {
-          "en": "Each arrow is `first` for a different type. The body is the same: it takes the first position and never looks at the value. The last arrow is the general form.",
-          "es": "Cada flecha es `first` para un tipo distinto. El cuerpo es el mismo: toma la primera posición y nunca mira el valor. La última flecha es la forma general."
+          "en": "Each arrow is `first`, each time for another type. The body is always the same: take what's in front, without looking at it. The last arrow stands for all of them.",
+          "es": "Cada flecha es `first`, cada vez para otro tipo. El cuerpo es siempre el mismo: tomar lo que está delante, sin mirarlo. La última flecha las representa a todas."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -330,8 +330,8 @@
         },
         "check": {
           "question": {
-            "en": "A different function has the same general type, `(items: readonly A[]) => Option<A>`, with no `any` and no assertion. You give it `[7, 3]`. Which result is not possible?",
-            "es": "Una función distinta tiene el mismo tipo general, `(items: readonly A[]) => Option<A>`, sin `any` y sin aserciones. Le das `[7, 3]`. ¿Qué resultado no es posible?"
+            "en": "Somebody has written another function of type `(items: readonly A[]) => Option<A>`, without `any` and without assertions. You don't get to see the body. You give it `[7, 3]`. Which of these results can't possibly come out?",
+            "es": "Alguien ha escrito otra función de tipo `(items: readonly A[]) => Option<A>`, sin `any` y sin aserciones. No te dejan ver el cuerpo. Le das `[7, 3]`. ¿Cuál de estos resultados es imposible?"
           },
           "options": [
             {
@@ -341,8 +341,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "A function can always give `none`. The type permits this, although it is not useful.",
-                "es": "Una función puede dar siempre `none`. El tipo lo permite, aunque no es útil."
+                "en": "It's possible. A function that always says \"nothing\" isn't much use, but the type allows it.",
+                "es": "Es posible. Una función que siempre dice «nada» no sirve de mucho, pero el tipo la permite."
               }
             },
             {
@@ -352,8 +352,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the last element, and it comes from the list.",
-                "es": "Este es el último elemento, y viene de la lista."
+                "en": "That may well come out. Perhaps it takes the last one.",
+                "es": "Eso puede salir perfectamente. Quizá toma el último."
               }
             },
             {
@@ -363,8 +363,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "10 is not in the list. The body does not know that `A` is a number, so it cannot add. The type alone tells you this.",
-                "es": "10 no está en la lista. El cuerpo no sabe que `A` es un número, así que no puede sumar. El tipo solo ya te lo dice."
+                "en": "Right! Where would it get a 10? It isn't in the list, and the function doesn't know that these are numbers, so it can't add 7 and 3. Isn't it remarkable how much a type can tell you?",
+                "es": "¡Eso es! ¿De dónde sacaría un 10? No está en la lista, y la función no sabe que son números, así que no puede sumar 7 y 3. ¿No es asombroso lo mucho que puede contarte un tipo?"
               }
             }
           ]
@@ -373,21 +373,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Ask for the length, not for the value",
+        "es": "Pregunta por la longitud, no por el valor"
       },
       "paragraphs": [
         {
-          "en": "The compiler makes the letter treat the case `none`. It checks that `first` gives a value of the element type. In the body, a value of type `A` can come only from the list, unless you use a type assertion or `any`. The compiler does not check that it is the first element.",
-          "es": "El compilador obliga a la carta a tratar el caso `none`. Comprueba que `first` dé un valor del tipo de los elementos. En el cuerpo, un valor de tipo `A` solo puede venir de la lista, salvo que uses una aserción de tipo o `any`. El compilador no comprueba que sea el primer elemento."
+          "en": "The compiler won't let the letter forget the case `none`. And it makes sure that `first` gives you something from the list, because where else could it find a value of type `A`? (Unless somebody cheats with `any` or an assertion.) What it can't tell you is whether it's really the first one.",
+          "es": "El compilador no deja que la carta olvide el caso `none`. Y se asegura de que `first` te dé algo de la lista, porque ¿dónde más podría encontrar un valor de tipo `A`? (Salvo que alguien haga trampa con `any` o con una aserción). Lo que no puede decirte es si de verdad es el primero."
         },
         {
-          "en": "The tests sample a list of payments, a list of addresses, an empty list and a list whose first element is `undefined`. The last case shows why the function tests the length and not the value.",
-          "es": "Las pruebas muestrean una lista de pagos, una lista de direcciones, una lista vacía y una lista cuyo primer elemento es `undefined`. El último caso muestra por qué la función comprueba la longitud y no el valor."
+          "en": "The tests try payments, addresses, an empty list, and a rather odd list whose first element is `undefined`. That last one is there for a reason. If `first` asked \"is there a value?\" where it should ask \"how long is the list?\", it would give the wrong answer here.",
+          "es": "Las pruebas usan pagos, direcciones, una lista vacía y una lista bastante rara cuyo primer elemento es `undefined`. Esta última está ahí por algo. Si `first` preguntara «¿hay un valor?» cuando debe preguntar «¿qué longitud tiene la lista?», aquí daría la respuesta equivocada."
         },
         {
-          "en": "The proof has two cases. If the length is 0, the result is `none`, and the rule asks for that. If the length is 1 or more, the element at position 0 exists and it is the newest one, because the list is newest first. The proof uses that condition of the rule. The type does not say that the list is in this order.",
-          "es": "La demostración tiene dos casos. Si la longitud es 0, el resultado es `none`, y la regla lo pide. Si la longitud es 1 o más, el elemento de la posición 0 existe y es el más reciente, porque la lista empieza por el más reciente. La demostración usa esa condición de la regla. El tipo no dice que la lista tenga ese orden."
+          "en": "The proof has two cases. If the length is 0, you get `none`, just as the rule says. If it's 1 or more, there is an element at position 0, and since the list is newest first, it's the newest. Notice that you've used a piece of the rule there. Nothing in the type says that the list is in that order.",
+          "es": "La demostración tiene dos casos. Si la longitud es 0, obtienes `none`, tal como dice la regla. Si es 1 o más, hay un elemento en la posición 0 y, como la lista va del más nuevo al más antiguo, es el más nuevo. Fíjate en que ahí has usado un trozo de la regla. Nada en el tipo dice que la lista esté en ese orden."
         }
       ],
       "evidence": [
@@ -399,8 +399,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. The file option.ts is the same as in lesson 23.1. Save it again if you start here.",
-      "es": "Continúa en pension-lab. El archivo option.ts es el mismo de la lección 23.1. Guárdalo otra vez si empiezas aquí."
+      "en": "In `pension-lab`, finish the sentence in the letter. The file `option.ts` is the one from lesson 23.1. If you're starting here, save it again.",
+      "es": "En `pension-lab`, termina la frase de la carta. El archivo `option.ts` es el de la lección 23.1. Si empiezas aquí, guárdalo otra vez."
     },
     "steps": [
       {
@@ -408,7 +408,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -417,8 +417,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "It compiles, but it is not correct for an empty list.",
-          "es": "Compila, pero no es correcta con una lista vacía."
+          "en": "It compiles, and it says `number` even when there's nothing there.",
+          "es": "Compila, y dice `number` aunque no haya nada."
         }
       },
       {
@@ -426,8 +426,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "It has the two functors.",
-          "es": "Tiene los dos funtores."
+          "en": "The two functors with their maps, as you know them.",
+          "es": "Los dos funtores con sus map, tal como los conoces."
         }
       },
       {
@@ -435,8 +435,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "first and toList do not look at the values.",
-          "es": "first y toList no miran los valores."
+          "en": "Read the bodies of `first` and `toList`: they never ask what the value is. Only `letterLine` knows that we're talking about cents.",
+          "es": "Lee los cuerpos de `first` y `toList`: nunca preguntan cuál es el valor. Solo `letterLine` sabe que hablamos de céntimos."
         }
       },
       {
@@ -444,8 +444,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The last line is an expected error.",
-          "es": "La última línea es un error esperado."
+          "en": "An error on purpose: you may not take the value before you've asked whether there is one.",
+          "es": "Un error a propósito: no puedes tomar el valor antes de preguntar si lo hay."
         }
       },
       {
@@ -453,8 +453,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test records the defect of the simple solution.",
-          "es": "La primera prueba registra el defecto de la solución simple."
+          "en": "The first test keeps a record of what was wrong with the quick solution.",
+          "es": "La primera prueba deja constancia de qué fallaba en la solución rápida."
         }
       },
       {
@@ -462,8 +462,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -482,34 +482,34 @@
     {
       "id": "M24.L1.P1",
       "question": {
-        "en": "Is `raise` from lesson 23.1 a change of structure or a change of values? And `reverse` for lists?",
-        "es": "¿Es `raise` de la lección 23.1 un cambio de estructura o un cambio de valores? ¿Y `reverse` para listas?"
+        "en": "Think of `raise` from lesson 23.1, and of `reverse` for lists. Which of them changes values, and which only rearranges them?",
+        "es": "Piensa en `raise`, de la lección 23.1, y en `reverse` para listas. ¿Cuál cambia los valores y cuál solo los recoloca?"
       },
       "answer": {
-        "en": "`raise` changes a value and knows no structure. `reverse` changes the structure and keeps each value. A rule often needs both, and lesson 24.2 shows when their order does not matter.",
-        "es": "`raise` cambia un valor y no conoce ninguna estructura. `reverse` cambia la estructura y conserva cada valor. Una regla necesita a menudo los dos, y la lección 24.2 muestra cuándo no importa su orden."
+        "en": "`raise` changes a value and has never heard of lists. `reverse` moves things around and leaves each of them as it is. A business rule often needs one of each. Then the question is which goes first, and whether it matters. That's lesson 24.2.",
+        "es": "`raise` cambia un valor y no ha oído hablar nunca de listas. `reverse` cambia las cosas de sitio y deja cada una como está. Una regla de negocio necesita a menudo una de cada. Entonces la pregunta es cuál va primero, y si importa. Eso es la lección 24.2."
       }
     },
     {
       "id": "M24.L1.P2",
       "question": {
-        "en": "A colleague writes `items[0] ? some(items[0]) : none`. For which payment is this wrong?",
-        "es": "Una persona del equipo escribe `items[0] ? some(items[0]) : none`. ¿Para qué pago es incorrecto?"
+        "en": "Somebody on your team writes `items[0] ? some(items[0]) : none`. It looks fine, and it works for almost every member. For whom doesn't it?",
+        "es": "Alguien de tu equipo escribe `items[0] ? some(items[0]) : none`. Tiene buena pinta y funciona con casi todos los miembros. ¿Con quién no?"
       },
       "answer": {
-        "en": "For a newest payment of 0. The number 0 is false in a condition, so the result is `none`. The letter then says that there is no payment. Test the length.",
-        "es": "Para un pago más reciente de 0. El número 0 es falso en una condición, así que el resultado es `none`. La carta dice entonces que no hay ningún pago. Comprueba la longitud."
+        "en": "For somebody whose newest payment was 0. In a condition, 0 counts as false, so the result is `none`, and the letter claims that there's no payment at all. Ask for the length, and it can't happen.",
+        "es": "Con alguien cuyo pago más nuevo fue de 0. En una condición, 0 cuenta como falso, así que el resultado es `none`, y la carta afirma que no hay ningún pago. Pregunta por la longitud, y no puede ocurrir."
       }
     },
     {
       "id": "M24.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The letter shows the oldest payment.\" Write the generic function and its type. Does the type show the difference from `first`?",
-        "es": "Regla ficticia nueva: «La carta muestra el pago más antiguo». Escribe la función genérica y su tipo. ¿Muestra el tipo la diferencia con `first`?"
+        "en": "A new fictional rule: \"The letter shows the oldest payment.\" Write the generic function and its type. If you only saw the type, could you tell it apart from `first`?",
+        "es": "Una nueva regla ficticia: «La carta muestra el pago más antiguo». Escribe la función genérica y su tipo. Si solo vieras el tipo, ¿podrías distinguirla de `first`?"
       },
       "answer": {
-        "en": "`last<A>(items: readonly A[]): Option<A>` returns `none` for length 0 and `some(items[items.length - 1])` in the other case. The type is the same as the type of `first`. Only a test with two or more different elements shows the difference.",
-        "es": "`last<A>(items: readonly A[]): Option<A>` devuelve `none` con longitud 0 y `some(items[items.length - 1])` en el otro caso. El tipo es el mismo que el de `first`. Solo una prueba con dos o más elementos distintos muestra la diferencia."
+        "en": "`last<A>(items: readonly A[]): Option<A>` gives `none` when the length is 0, and otherwise `some(items[items.length - 1])`. And no, you couldn't: its type is exactly the same as that of `first`. You need a test, with a list of at least two different elements.",
+        "es": "`last<A>(items: readonly A[]): Option<A>` da `none` cuando la longitud es 0, y si no, `some(items[items.length - 1])`. Y no, no podrías: su tipo es exactamente el mismo que el de `first`. Necesitas una prueba, con una lista de al menos dos elementos distintos."
       }
     }
   ]
