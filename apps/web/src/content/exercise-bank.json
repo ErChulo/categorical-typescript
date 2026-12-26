@@ -4136,16 +4136,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional rule: \"A person joins the plan with an age written as digits. The age must be at least 18 and at most 75. Give the first reason for a refusal.\" Write the three checks as functions that return a `Result` and join them with `flatMap`. Give the result for `'17'`, `'80'` and `'x'`.",
-        "es": "Regla ficticia: «Una persona entra en el plan con una edad escrita con dígitos. La edad debe ser como mínimo 18 y como máximo 75. Da el primer motivo de un rechazo». Escribe las tres comprobaciones como funciones que devuelven un `Result` y únelas con `flatMap`. Da el resultado para `'17'`, `'80'` y `'x'`."
+        "en": "A fictional rule says: \"A person joins the plan with an age written as digits. The age must be at least 18 and at most 75. Give the first reason for a refusal.\" Write each of the three checks as a function that returns a `Result`, and connect them with `flatMap`. What comes out for `'17'`, for `'80'` and for `'x'`?",
+        "es": "Una regla ficticia dice: «Una persona entra en el plan con una edad escrita con cifras. La edad debe ser como mínimo 18 y como máximo 75. Da la primera razón para rechazarla». Escribe cada una de las tres comprobaciones como una función que devuelve un `Result` y conéctalas con `flatMap`. ¿Qué sale con `'17'`, con `'80'` y con `'x'`?"
       },
       "solution": {
-        "en": "`parse`, `atLeast18` and `atMost75` each return `ok(value)` or an error. The join is `flatMap(flatMap(parse(text), atLeast18), atMost75)`. The results are the errors `too-young`, `too-old` and `not-a-number`. After an error, `flatMap` does not call the next check.",
-        "es": "`parse`, `atLeast18` y `atMost75` devuelven cada una `ok(value)` o un error. La unión es `flatMap(flatMap(parse(text), atLeast18), atMost75)`. Los resultados son los errores `too-young`, `too-old` y `not-a-number`. Después de un error, `flatMap` no llama a la comprobación siguiente."
+        "en": "`parse`, `atLeast18` and `atMost75` all return `ok(value)` or an error. Connected, that's `flatMap(flatMap(parse(text), atLeast18), atMost75)`. For the examples you get `too-young`, `too-old` and `not-a-number`. As soon as one check has said no, `flatMap` passes that on and leaves the others in peace.",
+        "es": "`parse`, `atLeast18` y `atMost75` devuelven `ok(value)` o un error. Conectadas, son `flatMap(flatMap(parse(text), atLeast18), atMost75)`. Con los ejemplos obtienes `too-young`, `too-old` y `not-a-number`. En cuanto una comprobación ha dicho que no, `flatMap` lo pasa adelante y deja en paz a las demás."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes three checks with a Result. Joins them with flatMap. Gives the three results. Says that an error stops the calculation.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe tres comprobaciones con un Result. Las une con flatMap. Da los tres resultados. Dice que un error detiene el cálculo."
+        "en": "A complete answer does four things. You write a function for each check, and each returns a `Result`. You connect them with `flatMap`, in the right order. You find the reason for each of the examples. You explain what happens to the later checks after a refusal.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una función para cada comprobación, y cada una devuelve un `Result`. Las conectas con `flatMap`, en el orden correcto. Encuentras la razón de cada uno de los ejemplos. Explicas qué pasa con las comprobaciones siguientes después de un rechazo."
       },
       "fixtures": [
         "M26-JOIN-AGE-75",
@@ -4153,8 +4153,8 @@
       ],
       "hints": [
         {
-          "en": "Write one function for each condition of the rule.",
-          "es": "Escribe una función para cada condición de la regla."
+          "en": "Write a small function for each sentence of the rule, and only then think about connecting them.",
+          "es": "Escribe una función pequeña para cada frase de la regla, y solo después piensa en conectarlas."
         }
       ]
     },
@@ -4181,16 +4181,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`map(f, r)` applies `f` to the value of a `Result`. The function `check : number → Result<'low', number>` can fail. Give the type of `map(check, r)` when `r` has the type `Result<'low', number>`. Compare it with `flatMap(r, check)`. Say which one you use for `(n) => n * 2` and why.",
-        "es": "`map(f, r)` aplica `f` al valor de un `Result`. La función `check : number → Result<'low', number>` puede fallar. Da el tipo de `map(check, r)` cuando `r` tiene el tipo `Result<'low', number>`. Compáralo con `flatMap(r, check)`. Di cuál usas para `(n) => n * 2` y por qué."
+        "en": "`map(f, r)` applies `f` to the value in a `Result`. Now you have a function `check : number → Result<'low', number>`, which can fail, and an `r` of type `Result<'low', number>`. What's the type of `map(check, r)`? And that of `flatMap(r, check)`? Which of the two would you take for `(n) => n * 2`, and why?",
+        "es": "`map(f, r)` aplica `f` al valor que hay en un `Result`. Ahora tienes una función `check : number → Result<'low', number>`, que puede fallar, y un `r` de tipo `Result<'low', number>`. ¿Cuál es el tipo de `map(check, r)`? ¿Y el de `flatMap(r, check)`? ¿Cuál de los dos usarías con `(n) => n * 2`, y por qué?"
       },
       "solution": {
-        "en": "`map(check, r)` has the type `Result<'low', Result<'low', number>>`, with two levels. `flatMap(r, check)` has the type `Result<'low', number>`, with one level. The function `(n) => n * 2` cannot fail and returns a number, so use `map`. You can also write `flatMap(r, (n) => ok(n * 2))`.",
-        "es": "`map(check, r)` tiene el tipo `Result<'low', Result<'low', number>>`, con dos niveles. `flatMap(r, check)` tiene el tipo `Result<'low', number>`, con un nivel. La función `(n) => n * 2` no puede fallar y devuelve un número, así que usa `map`. También puedes escribir `flatMap(r, (n) => ok(n * 2))`."
+        "en": "`map(check, r)` is of type `Result<'low', Result<'low', number>>`: a box in a box. `flatMap(r, check)` is of type `Result<'low', number>`, just one box. `(n) => n * 2` can't fail and gives you an ordinary number, so `map` is right for it: it puts the number back into the box. You could also write `flatMap(r, (n) => ok(n * 2))`, which wraps the number up by hand.",
+        "es": "`map(check, r)` es de tipo `Result<'low', Result<'low', number>>`: una caja dentro de otra. `flatMap(r, check)` es de tipo `Result<'low', number>`, una sola caja. `(n) => n * 2` no puede fallar y te da un número corriente, así que para ella va bien `map`: vuelve a meter el número en la caja. También podrías escribir `flatMap(r, (n) => ok(n * 2))`, que envuelve el número a mano."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the nested type. Gives the type with one level. Chooses map for a function that cannot fail. Explains the choice.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da el tipo anidado. Da el tipo con un nivel. Elige map para una función que no puede fallar. Explica la elección."
+        "en": "A complete answer does four things. You write down the type with the two boxes. You write down the type with a single box. You choose a tool for the function that can't fail. You give a reason for your choice.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes el tipo con las dos cajas. Escribes el tipo con una sola caja. Eliges una herramienta para la función que no puede fallar. Das una razón para tu elección."
       },
       "fixtures": [
         "M26-NESTED-INNER-TAG",
@@ -4198,8 +4198,8 @@
       ],
       "hints": [
         {
-          "en": "Replace the value type by the output type of the function.",
-          "es": "Sustituye el tipo del valor por el tipo de salida de la función."
+          "en": "In the type of `r`, replace `number` by whatever the function gives back.",
+          "es": "En el tipo de `r`, cambia `number` por lo que devuelve la función."
         }
       ]
     },
@@ -4225,16 +4225,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "State the three monad laws for `ok` and `flatMap`. A colleague writes `flatMap(ok(40), atLeast18)` and `flatMap(result, ok)`. Make each expression simpler and name the law. Then prove associativity for the case that the first result is an error.",
-        "es": "Enuncia las tres leyes de la mónada para `ok` y `flatMap`. Una persona del equipo escribe `flatMap(ok(40), atLeast18)` y `flatMap(result, ok)`. Simplifica cada expresión y nombra la ley. Después demuestra la asociatividad para el caso en que el primer resultado es un error."
+        "en": "Write down the three monad laws for `ok` and `flatMap`. In the code of somebody on your team you find `flatMap(ok(40), atLeast18)` and `flatMap(result, ok)`. Make both of them shorter, and say which law allows it. Then prove associativity, for the case that the first result is an error.",
+        "es": "Escribe las tres leyes de la mónada para `ok` y `flatMap`. En el código de alguien de tu equipo encuentras `flatMap(ok(40), atLeast18)` y `flatMap(result, ok)`. Acorta los dos y di qué ley lo permite. Demuestra después la asociatividad para el caso en que el primer resultado es un error."
       },
       "solution": {
-        "en": "Left identity: `flatMap(ok(x), f) = f(x)`, so the first expression is `atLeast18(40)`. Right identity: `flatMap(r, ok) = r`, so the second expression is `result`. Associativity: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. If `r` is an error, `flatMap(r, f)` is `r`, and then `flatMap(r, g)` is `r`. The right side is also `r`.",
-        "es": "Identidad izquierda: `flatMap(ok(x), f) = f(x)`, así que la primera expresión es `atLeast18(40)`. Identidad derecha: `flatMap(r, ok) = r`, así que la segunda expresión es `result`. Asociatividad: `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Si `r` es un error, `flatMap(r, f)` es `r`, y después `flatMap(r, g)` es `r`. El lado derecho también es `r`."
+        "en": "Left identity says `flatMap(ok(x), f) = f(x)`, so the first one is simply `atLeast18(40)`. Right identity says `flatMap(r, ok) = r`, so the second one is `result`. Associativity says `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Now let `r` be an error. On the left, `flatMap(r, f)` hands on `r`, and then `flatMap(r, g)` hands it on again, so you have `r`. On the right, `flatMap` hands on `r` straight away. Both sides are `r`.",
+        "es": "La identidad izquierda dice `flatMap(ok(x), f) = f(x)`, así que el primero es simplemente `atLeast18(40)`. La identidad derecha dice `flatMap(r, ok) = r`, así que el segundo es `result`. La asociatividad dice `flatMap(flatMap(r, f), g) = flatMap(r, (x) => flatMap(f(x), g))`. Sea ahora `r` un error. A la izquierda, `flatMap(r, f)` pasa `r` adelante, y después `flatMap(r, g)` lo vuelve a pasar, así que tienes `r`. A la derecha, `flatMap` pasa `r` directamente. Los dos lados son `r`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Uses left identity. Uses right identity. States associativity. Proves the error case.",
-        "es": "Una respuesta completa cumple cuatro criterios. Usa la identidad izquierda. Usa la identidad derecha. Enuncia la asociatividad. Demuestra el caso de error."
+        "en": "A complete answer does four things. You shorten the first expression and name the law. You shorten the second expression and name the law. You write down what associativity says. You follow an error through both sides of the equation.",
+        "es": "Una respuesta completa hace cuatro cosas. Acortas la primera expresión y nombras la ley. Acortas la segunda expresión y nombras la ley. Escribes lo que dice la asociatividad. Sigues un error por los dos lados de la ecuación."
       },
       "fixtures": [
         "M26-LEFT-IDENTITY-16",
@@ -4242,8 +4242,8 @@
       ],
       "hints": [
         {
-          "en": "Replace `flatMap` by its two cases.",
-          "es": "Sustituye `flatMap` por sus dos casos."
+          "en": "`flatMap` asks one question. Go through the answer \"it's an error\" on both sides.",
+          "es": "`flatMap` hace una sola pregunta. Sigue la respuesta «es un error» en los dos lados."
         }
       ]
     },
@@ -4269,16 +4269,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`low` refuses an amount below 100 cents with `'too-low'`. `even` refuses an odd amount with `'odd'`. `andThen(f, g)` runs `f` and then `g`. Fictional rule: \"The new plan accepts an even amount of at least 100 cents. If both conditions fail, the letter gives the reason 'too-low'.\" Write the rule and say why the order matters here.",
-        "es": "`low` rechaza un importe por debajo de 100 céntimos con `'too-low'`. `even` rechaza un importe impar con `'odd'`. `andThen(f, g)` ejecuta `f` y después `g`. Regla ficticia: «El plan nuevo acepta un importe par de al menos 100 céntimos. Si fallan las dos condiciones, la carta da el motivo 'too-low'». Escribe la regla y di por qué importa aquí el orden."
+        "en": "`low` refuses an amount below 100 cents with `'too-low'`. `even` refuses an odd amount with `'odd'`. `andThen(f, g)` does `f` first and then `g`. A fictional rule says: \"The new plan accepts an even amount of at least 100 cents. If both conditions fail, the letter gives the reason 'too-low'.\" Write the rule. Why does the order matter here, and who would notice if it were wrong?",
+        "es": "`low` rechaza un importe inferior a 100 céntimos con `'too-low'`. `even` rechaza un importe impar con `'odd'`. `andThen(f, g)` hace primero `f` y después `g`. Una regla ficticia dice: «El nuevo plan acepta un importe par de al menos 100 céntimos. Si fallan las dos condiciones, la carta da la razón 'too-low'». Escribe la regla. ¿Por qué importa aquí el orden, y quién se daría cuenta si estuviera mal?"
       },
       "solution": {
-        "en": "The rule is `andThen(low, even)`. For 99 cents both conditions fail, and `low` runs first, so the reason is `too-low`. With `andThen(even, low)` the reason is `odd`. The compiler accepts both, because both arrows go from `number` to `number`. A test with 99 finds the wrong order.",
-        "es": "La regla es `andThen(low, even)`. Con 99 céntimos fallan las dos condiciones, y `low` se ejecuta primero, así que el motivo es `too-low`. Con `andThen(even, low)` el motivo es `odd`. El compilador acepta las dos, porque las dos flechas van de `number` a `number`. Una prueba con 99 encuentra el orden equivocado."
+        "en": "`andThen(low, even)`. Take 99 cents: it's too low, and it's odd as well. `low` is asked first, so the letter says `too-low`, just as the rule wants. With `andThen(even, low)` it would say `odd`. The compiler accepts either order, because both checks go from a number to a number. So write a test with 99, and it will notice.",
+        "es": "`andThen(low, even)`. Toma 99 céntimos: es demasiado bajo, y además impar. A `low` se le pregunta primero, así que la carta dice `too-low`, justo lo que quiere la regla. Con `andThen(even, low)` diría `odd`. El compilador acepta cualquiera de los dos órdenes, porque las dos comprobaciones van de un número a un número. Así que escribe una prueba con 99, y ella se dará cuenta."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the composite in the correct order. Uses an amount that fails both conditions. Says that both orders compile. Names a test that finds the wrong order.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la compuesta en el orden correcto. Usa un importe que incumple las dos condiciones. Dice que los dos órdenes compilan. Nombra una prueba que encuentra el orden equivocado."
+        "en": "A complete answer does four things. You put the two checks in the order that the rule asks for. You find an amount for which both checks fail. You say whether the compiler would accept the other order. You name a test that would catch the mistake.",
+        "es": "Una respuesta completa hace cuatro cosas. Pones las dos comprobaciones en el orden que pide la regla. Encuentras un importe con el que fallan las dos. Dices si el compilador aceptaría el otro orden. Nombras una prueba que descubriría el error."
       },
       "fixtures": [
         "M26-WRONG-ORDER-REASON-51",
@@ -4286,8 +4286,8 @@
       ],
       "hints": [
         {
-          "en": "Find an amount that fails both conditions.",
-          "es": "Encuentra un importe que incumpla las dos condiciones."
+          "en": "The order only shows if an amount fails both checks. Look for one.",
+          "es": "El orden solo se nota si un importe falla en las dos comprobaciones. Busca uno."
         }
       ]
     },
@@ -4314,16 +4314,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Three functions have the types `read : string → Result<E, number>`, `grade : number → Result<E, Band>` and `letter : Band → Result<E, string>`. Give the start and the end of each arrow in the Kleisli category of `Result`. Write their composite and its type as a TypeScript function. Say what the identity arrow is and which law lets you group the composite in two ways.",
-        "es": "Tres funciones tienen los tipos `read : string → Result<E, number>`, `grade : number → Result<E, Band>` y `letter : Band → Result<E, string>`. Da el inicio y el final de cada flecha en la categoría de Kleisli de `Result`. Escribe su compuesta y su tipo como función de TypeScript. Di cuál es la flecha identidad y qué ley permite agrupar la compuesta de dos formas."
+        "en": "You have three functions: `read : string → Result<E, number>`, `grade : number → Result<E, Band>` and `letter : Band → Result<E, string>`. Where does each of them begin and end, as an arrow in the Kleisli category of `Result`? Join all three, and write the type of the result as a TypeScript function. Which arrow does nothing at all? And which law says that you can bundle them in two ways?",
+        "es": "Tienes tres funciones: `read : string → Result<E, number>`, `grade : number → Result<E, Band>` y `letter : Band → Result<E, string>`. ¿Dónde empieza y dónde acaba cada una, como flecha de la categoría de Kleisli de `Result`? Une las tres y escribe el tipo del resultado como función de TypeScript. ¿Qué flecha no hace nada en absoluto? ¿Y qué ley dice que puedes juntarlas de dos maneras?"
       },
       "solution": {
-        "en": "The arrows go from `string` to `number`, from `number` to `Band` and from `Band` to `string`. The composite is `andThen(andThen(read, grade), letter)`, with the type `(text: string) => Result<E, string>`. The identity arrow is `ok`. Associativity gives the same function for `andThen(read, andThen(grade, letter))`.",
-        "es": "Las flechas van de `string` a `number`, de `number` a `Band` y de `Band` a `string`. La compuesta es `andThen(andThen(read, grade), letter)`, con el tipo `(text: string) => Result<E, string>`. La flecha identidad es `ok`. La asociatividad da la misma función para `andThen(read, andThen(grade, letter))`."
+        "en": "`read` goes from `string` to `number`, `grade` from `number` to `Band`, and `letter` from `Band` to `string`. Joined, they're `andThen(andThen(read, grade), letter)`, of type `(text: string) => Result<E, string>`. The arrow that does nothing is `ok`. And by associativity, `andThen(read, andThen(grade, letter))` is the very same rule.",
+        "es": "`read` va de `string` a `number`, `grade` va de `number` a `Band`, y `letter` va de `Band` a `string`. Unidas, son `andThen(andThen(read, grade), letter)`, de tipo `(text: string) => Result<E, string>`. La flecha que no hace nada es `ok`. Y por la asociatividad, `andThen(read, andThen(grade, letter))` es exactamente la misma regla."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the start and the end of the arrows. Writes the composite and its type. Names the identity arrow. Names associativity.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da el inicio y el final de las flechas. Escribe la compuesta y su tipo. Nombra la flecha identidad. Nombra la asociatividad."
+        "en": "A complete answer does four things. You say where each arrow begins and ends. You join the arrows and write the type of the whole. You name the arrow that does nothing. You name the law about the brackets.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices dónde empieza y dónde acaba cada flecha. Unes las flechas y escribes el tipo del conjunto. Nombras la flecha que no hace nada. Nombras la ley de los paréntesis."
       },
       "fixtures": [
         "M26-KLEISLI-IDENTITY-NAME",
@@ -4331,8 +4331,8 @@
       ],
       "hints": [
         {
-          "en": "Leave out `Result` when you name the end of an arrow.",
-          "es": "Omite `Result` cuando nombres el final de una flecha."
+          "en": "As arrows, they only carry the thing itself. Forget the box around it.",
+          "es": "Como flechas, solo llevan la cosa en sí. Olvida la caja que la envuelve."
         }
       ]
     },
