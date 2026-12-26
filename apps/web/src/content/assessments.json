@@ -16138,12 +16138,12 @@
         {
           "id": "spec-for-a-change",
           "title": {
-            "en": "Specify the change of a machine",
-            "es": "Especifica el cambio de una máquina"
+            "en": "The right change",
+            "es": "El cambio correcto"
           },
           "prompt": {
-            "en": "Fictional rule: \"A machine gives change with coins of 50, 20 and 10 cents. The coins together are equal to the amount. The machine gives not more than 4 coins of the same type.\" Write three conditions on the input `amount` and the output, a list of coins. Say if `[20, 20, 20]` and `[50, 10]` are correct for 60 cents. Say why a test with one expected list is too strict.",
-            "es": "Regla ficticia: «Una máquina da cambio con monedas de 50, 20 y 10 céntimos. Las monedas juntas son iguales al importe. La máquina no da más de 4 monedas del mismo tipo». Escribe tres condiciones sobre la entrada `amount` y la salida, una lista de monedas. Di si `[20, 20, 20]` y `[50, 10]` son correctas con 60 céntimos. Di por qué una prueba con una sola lista esperada es demasiado estricta."
+            "en": "A fictional rule says: \"A machine gives change with coins of 50, 20 and 10 cents. The coins together are equal to the amount. The machine gives not more than 4 coins of the same type.\" The input is `amount`, and the output is a list of coins. Write three conditions. For 60 cents, are `[20, 20, 20]` and `[50, 10]` right? And why would a test with one expected list be unfair?",
+            "es": "Una regla ficticia dice: «Una máquina da el cambio con monedas de 50, 20 y 10 céntimos. Las monedas juntas son iguales al importe. La máquina no da más de 4 monedas del mismo tipo». La entrada es `amount`, y la salida es una lista de monedas. Escribe tres condiciones. Con 60 céntimos, ¿son correctas `[20, 20, 20]` y `[50, 10]`? ¿Y por qué sería injusta una prueba con una lista esperada?"
           },
           "bankItemIds": [
             "B-MA03-0028"
@@ -16153,32 +16153,32 @@
               "id": "types",
               "points": 5,
               "text": {
-                "en": "Permits only the three coins.",
-                "es": "Permite solo las tres monedas."
+                "en": "You say which coins are allowed.",
+                "es": "Dices qué monedas se permiten."
               }
             },
             {
               "id": "sum",
               "points": 5,
               "text": {
-                "en": "Compares the sum with the amount.",
-                "es": "Compara la suma con el importe."
+                "en": "You compare the coins with the amount.",
+                "es": "Comparas las monedas con el importe."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Counts the coins of each type.",
-                "es": "Cuenta las monedas de cada tipo."
+                "en": "You count the coins of each kind.",
+                "es": "Cuentas las monedas de cada clase."
               }
             },
             {
               "id": "strict",
               "points": 5,
               "text": {
-                "en": "Explains the test that is too strict.",
-                "es": "Explica la prueba demasiado estricta."
+                "en": "You explain what a fixed list would demand for no reason.",
+                "es": "Explicas qué exigen sin motivo las listas fijas."
               }
             }
           ],
@@ -16186,39 +16186,55 @@
             {
               "id": "six-tens-failures",
               "prompt": {
-                "en": "How many of the three conditions fail for 60 cents and the list `[10, 10, 10, 10, 10, 10]`? Give a number.",
-                "es": "¿Cuántas de las tres condiciones fallan con 60 céntimos y la lista `[10, 10, 10, 10, 10, 10]`? Da un número."
+                "en": "For 60 cents the machine gives `[10, 10, 10, 10, 10, 10]`. How many of the three conditions does that break?",
+                "es": "Con 60 céntimos la máquina da `[10, 10, 10, 10, 10, 10]`. ¿Cuántas de las tres condiciones no cumple eso?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Ask the three questions one after the other.",
+                "es": "Haz las tres preguntas una tras otra."
+              },
+              "why": {
+                "en": "The coins are allowed, and the sum is right. But there are six of the same kind.",
+                "es": "Las monedas se permiten y la suma es correcta. Pero hay seis de la misma clase."
+              }
             },
             {
               "id": "change-solutions-for-forty",
               "prompt": {
-                "en": "How many different groups of coins are correct for 40 cents, if the order does not matter? Give a number.",
-                "es": "¿Cuántos grupos distintos de monedas son correctos con 40 céntimos, si el orden no importa? Da un número."
+                "en": "How many different handfuls of coins are right for 40 cents, if the order doesn't matter?",
+                "es": "¿Cuántos puñados de monedas distintos son correctos con 40 céntimos, si el orden da igual?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "How many 20-cent coins can be among them: two, one, none?",
+                "es": "¿Cuántas monedas de 20 puede haber: dos, una, ninguna?"
+              },
+              "why": {
+                "en": "20 + 20, or 20 + 10 + 10, or four times 10. Four of a kind are just allowed.",
+                "es": "20 + 20, o 20 + 10 + 10, o cuatro veces 10. Cuatro iguales todavía se permiten."
+              }
             }
           ]
         },
         {
           "id": "weak-specification",
           "title": {
-            "en": "Pass a weak specification with a wrong answer",
-            "es": "Pasa una especificación débil con una respuesta incorrecta"
+            "en": "Cheat the specification",
+            "es": "Engaña a la especificación"
           },
           "prompt": {
-            "en": "A specification for \"the largest number of a list\" has one condition: the output is not smaller than each element. Give a wrong output for `[3, 8, 5]` that passes. Write the missing condition. Then say what the two conditions together demand for the empty list.",
-            "es": "Una especificación de «el mayor número de una lista» tiene una condición: la salida no es menor que ningún elemento. Da una salida incorrecta con `[3, 8, 5]` que pasa. Escribe la condición que falta. Después di qué exigen las dos condiciones juntas con la lista vacía."
+            "en": "Somebody has specified \"the largest number of a list\" with a single condition: the output isn't smaller than any element. Find a wrong answer for `[3, 8, 5]` that gets through. Which condition is missing? And what do the two conditions together say about the empty list?",
+            "es": "Alguien ha especificado «el número más grande de una lista» con una sola condición: la salida no es menor que ningún elemento. Encuentra una respuesta equivocada para `[3, 8, 5]` que se cuele. ¿Qué condición falta? ¿Y qué dicen las dos condiciones juntas sobre la lista vacía?"
           },
           "bankItemIds": [
             "B-MA04-0053"
@@ -16228,32 +16244,32 @@
               "id": "wrong",
               "points": 5,
               "text": {
-                "en": "Gives a wrong output that passes.",
-                "es": "Da una salida incorrecta que pasa."
+                "en": "You find a wrong answer that passes.",
+                "es": "Encuentras alguna respuesta equivocada que pasa."
               }
             },
             {
               "id": "missing",
               "points": 5,
               "text": {
-                "en": "Asks for an element of the list.",
-                "es": "Pide un elemento de la lista."
+                "en": "You add the condition that keeps it out.",
+                "es": "Añades la condición que la deja fuera."
               }
             },
             {
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Finds that no number is correct for the empty list.",
-                "es": "Encuentra que ningún número es correcto con la lista vacía."
+                "en": "You notice what happens with an empty list.",
+                "es": "Te das cuenta de qué pasa con la lista vacía."
               }
             },
             {
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Changes the type or the rule for this case.",
-                "es": "Cambia el tipo o la regla para este caso."
+                "en": "You say what should change, the type or the rule.",
+                "es": "Dices qué debería cambiar, el tipo o la regla."
               }
             }
           ],
@@ -16261,39 +16277,55 @@
             {
               "id": "correct-largest-outputs",
               "prompt": {
-                "en": "With the two conditions, how many outputs are correct for `[3, 8, 5]`? Give a number.",
-                "es": "Con las dos condiciones, ¿cuántas salidas son correctas con `[3, 8, 5]`? Da un número."
+                "en": "With both conditions, how many answers are right for `[3, 8, 5]`?",
+                "es": "Con las dos condiciones, ¿cuántas respuestas son correctas para `[3, 8, 5]`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "It has to be in the list, and nothing in the list may be larger.",
+                "es": "Tiene que estar en la lista, y nada de la lista puede ser mayor."
+              },
+              "why": {
+                "en": "Only the 8. That's just what we want: exactly the largest number, and nothing else.",
+                "es": "Solo el 8. Es justo lo que queremos: el número más grande, y nada más."
+              }
             },
             {
               "id": "weak-largest-smallest-wrong",
               "prompt": {
-                "en": "Only the first condition is used. Give the smallest whole number that is a wrong output and passes for `[3, 8, 5]`.",
-                "es": "Solo se usa la primera condición. Da el menor número entero que es una salida incorrecta y pasa con `[3, 8, 5]`."
+                "en": "Now only with the first condition: what's the smallest whole number that's wrong and still gets through?",
+                "es": "Ahora solo con la primera condición: ¿cuál es el número entero más pequeño que está mal y aun así se cuela?"
               },
               "answers": [
                 "9",
                 "nine",
                 "nueve"
-              ]
+              ],
+              "hint": {
+                "en": "8 is right. So where do the wrong ones begin?",
+                "es": "El 8 es correcto. Entonces, ¿dónde empiezan los equivocados?"
+              },
+              "why": {
+                "en": "9 isn't smaller than 3, 8 or 5, so it passes. But it isn't even in the list.",
+                "es": "9 no es menor que 3, ni que 8, ni que 5, así que pasa. Pero ni siquiera está en la lista."
+              }
             }
           ]
         },
         {
           "id": "path-with-vat",
           "title": {
-            "en": "Compare two orders of a calculation",
-            "es": "Compara dos órdenes de un cálculo"
+            "en": "Tax first, or sum first?",
+            "es": "¿Primero el impuesto o primero la suma?"
           },
           "prompt": {
-            "en": "Fictional rule: \"Add the prices of an invoice and add 10 percent of tax. Remove a part of a cent.\" Path 1: add the tax to each price, remove the part of a cent, and then add. Path 2: add the prices, and then add the tax and remove the part of a cent. Compare the paths for `[15, 15]` and for `[10, 20]` cents. Say if the diagram commutes.",
-            "es": "Regla ficticia: «Suma los precios de una factura y añade un 10 por ciento de impuesto. Elimina la parte de un céntimo». Camino 1: añade el impuesto a cada precio, elimina la parte de un céntimo y después suma. Camino 2: suma los precios, y después añade el impuesto y elimina la parte de un céntimo. Compara los caminos con `[15, 15]` y con `[10, 20]` céntimos. Di si el diagrama conmuta."
+            "en": "A fictional rule says: \"Add the prices of an invoice and add 10 percent of tax. Remove a part of a cent.\" One way is to put the tax on each price, drop any part of a cent, and then add up. The other is to add up first, and then do the tax and drop the part of a cent. Try both with `[15, 15]` and with `[10, 20]` cents. Does the square commute?",
+            "es": "Una regla ficticia dice: «Suma los precios de una factura y añade el 10 por ciento de impuesto. Quita la parte de céntimo que sobre». Un camino es añadir el impuesto a cada precio, quitar la parte de céntimo que sobre y después sumar. El otro es sumar primero y después añadir el impuesto y quitar la parte de céntimo. Prueba los dos con `[15, 15]` y con `[10, 20]` céntimos. ¿Conmuta el cuadrado?"
           },
           "bankItemIds": [
             "B-MA04-0054"
@@ -16303,32 +16335,32 @@
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Calculates path 1 for the two lists.",
-                "es": "Calcula el camino 1 con las dos listas."
+                "en": "You follow the first way for both lists.",
+                "es": "Sigues el primer camino con las dos listas."
               }
             },
             {
               "id": "two",
               "points": 5,
               "text": {
-                "en": "Calculates path 2 for the two lists.",
-                "es": "Calcula el camino 2 con las dos listas."
+                "en": "You follow the second way for both lists.",
+                "es": "Sigues el segundo camino con las dos listas."
               }
             },
             {
               "id": "counterexample",
               "points": 5,
               "text": {
-                "en": "Uses `[15, 15]` as a counterexample.",
-                "es": "Usa `[15, 15]` como contraejemplo."
+                "en": "You know what a single counterexample means.",
+                "es": "Sabes qué significa un solo contraejemplo."
               }
             },
             {
               "id": "rule",
               "points": 5,
               "text": {
-                "en": "Asks the office for the correct path.",
-                "es": "Pregunta a la oficina por el camino correcto."
+                "en": "You remember who decides which way is the right one.",
+                "es": "Recuerdas quién decide cuál es el camino correcto."
               }
             }
           ],
@@ -16336,34 +16368,50 @@
             {
               "id": "tax-each-first",
               "prompt": {
-                "en": "Give the result of path 1 for `[15, 15]`, in cents.",
-                "es": "Da el resultado del camino 1 con `[15, 15]`, en céntimos."
+                "en": "Tax first: what do you get for `[15, 15]`, in cents?",
+                "es": "Primero el impuesto: ¿qué obtienes con `[15, 15]`, en céntimos?"
               },
               "answers": [
                 "32"
-              ]
+              ],
+              "hint": {
+                "en": "15 with tax is 16.5. What's left of that, before you add?",
+                "es": "15 con impuesto son 16.5. ¿Qué queda de eso antes de sumar?"
+              },
+              "why": {
+                "en": "Each price becomes 16.5 and then 16, and 16 + 16 = 32.",
+                "es": "Cada precio pasa a 16.5 y después a 16, y 16 + 16 = 32."
+              }
             },
             {
               "id": "tax-sum-first",
               "prompt": {
-                "en": "Give the result of path 2 for `[15, 15]`, in cents.",
-                "es": "Da el resultado del camino 2 con `[15, 15]`, en céntimos."
+                "en": "Sum first: what do you get for `[15, 15]`, in cents?",
+                "es": "Primero la suma: ¿qué obtienes con `[15, 15]`, en céntimos?"
               },
               "answers": [
                 "33"
-              ]
+              ],
+              "hint": {
+                "en": "Add up, then the tax, and only then drop the part of a cent.",
+                "es": "Suma, después el impuesto, y solo entonces quita la parte de céntimo."
+              },
+              "why": {
+                "en": "30 with 10 percent is exactly 33. Nothing gets lost this time.",
+                "es": "30 con el 10 por ciento son exactamente 33. Esta vez no se pierde nada."
+              }
             }
           ]
         },
         {
           "id": "square-of-a-new-format",
           "title": {
-            "en": "Draw the square of a new format",
-            "es": "Dibuja el cuadrado de un formato nuevo"
+            "en": "From hours to minutes",
+            "es": "De horas a minutos"
           },
           "prompt": {
-            "en": "An old record has the time worked in hours as a number, for example 7.5. A new record has whole minutes. The old rule pays 12 euros for each hour, and the new rule pays 20 cents for each minute. Describe the two paths from an old record to a payment in cents. Calculate them for 7.5 hours. Say what one function `counterexample` needs to compare the paths.",
-            "es": "Un registro antiguo tiene el tiempo trabajado en horas como número, por ejemplo 7.5. Un registro nuevo tiene minutos enteros. La regla antigua paga 12 euros por cada hora, y la regla nueva paga 20 céntimos por cada minuto. Describe los dos caminos de un registro antiguo a un pago en céntimos. Calcúlalos con 7.5 horas. Di qué necesita una función `counterexample` para comparar los caminos."
+            "en": "An old record has the time worked in hours, for example 7.5. A new record has whole minutes. The old rule pays 12 euros an hour, and the new one 20 cents a minute. What are the two ways from an old record to a payment in cents? Follow both for 7.5 hours. And what do you have to give to `counterexample` so that it can compare them?",
+            "es": "Un registro antiguo tiene el tiempo trabajado en horas, por ejemplo 7.5. Un registro nuevo tiene minutos enteros. La regla antigua paga 12 euros la hora, y la nueva, 20 céntimos el minuto. ¿Cuáles son los dos caminos de un registro antiguo a un pago en céntimos? Sigue los dos con 7.5 horas. ¿Y qué tienes que darle a `counterexample` para que pueda compararlos?"
           },
           "bankItemIds": [
             "B-MA05-0044"
@@ -16373,32 +16421,32 @@
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Describes path 1.",
-                "es": "Describe el camino 1."
+                "en": "You describe the way with the old rule.",
+                "es": "Describes el camino con la regla antigua."
               }
             },
             {
               "id": "two",
               "points": 5,
               "text": {
-                "en": "Describes path 2.",
-                "es": "Describe el camino 2."
+                "en": "You describe the way with the new rule.",
+                "es": "Describes el camino con la regla nueva."
               }
             },
             {
               "id": "equal",
               "points": 5,
               "text": {
-                "en": "Calculates the same payment.",
-                "es": "Calcula el mismo pago."
+                "en": "You arrive at the same corner in both cases.",
+                "es": "Llegas a la misma esquina en los dos casos."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Names the three inputs of the function.",
-                "es": "Nombra las tres entradas de la función."
+                "en": "You say what the comparing function needs.",
+                "es": "Dices qué necesita la función que compara."
               }
             }
           ],
@@ -16406,37 +16454,53 @@
             {
               "id": "minutes-of-record",
               "prompt": {
-                "en": "Give the minutes of the new record for 7.5 hours.",
-                "es": "Da los minutos del registro nuevo con 7.5 horas."
+                "en": "How many minutes are there in the new record for 7.5 hours?",
+                "es": "¿Cuántos minutos hay en el registro nuevo para 7.5 horas?"
               },
               "answers": [
                 "450"
-              ]
+              ],
+              "hint": {
+                "en": "An hour has 60 minutes. And half an hour?",
+                "es": "Una hora tiene 60 minutos. ¿Y media hora?"
+              },
+              "why": {
+                "en": "7 × 60 = 420, and half an hour is another 30: 450.",
+                "es": "7 × 60 = 420, y media hora son otros 30: 450."
+              }
             },
             {
               "id": "payment-both-paths",
               "prompt": {
-                "en": "Give the payment, in cents, for 7.5 hours.",
-                "es": "Da el pago, en céntimos, con 7.5 horas."
+                "en": "What's the payment for 7.5 hours, in cents?",
+                "es": "¿Cuánto es el pago de 7.5 horas, en céntimos?"
               },
               "answers": [
                 "9000",
                 "9,000",
                 "9 000",
                 "9.000"
-              ]
+              ],
+              "hint": {
+                "en": "Take either way. If the square commutes, it doesn't matter which.",
+                "es": "Toma cualquiera de los dos caminos. Si el cuadrado conmuta, da igual cuál."
+              },
+              "why": {
+                "en": "450 × 20 = 9000, and by the old way 7.5 × 12 = 90 euros, which is 9000 cents too.",
+                "es": "450 × 20 = 9000, y por el camino antiguo 7.5 × 12 = 90 euros, que también son 9000 céntimos."
+              }
             }
           ]
         },
         {
           "id": "test-or-proof",
           "title": {
-            "en": "Say what the evidence shows",
-            "es": "Di qué muestra la evidencia"
+            "en": "Up to day 99",
+            "es": "Hasta el día 99"
           },
           "prompt": {
-            "en": "Two programs calculate a fee from whole days. A test compares them for the days from 0 to 99 and finds no difference. Program A gives `Math.min(days * 2, 400)`, and program B gives `days * 2`. Say what the test shows. Find the first day with a difference. Say which tests you add, and what a proof must do.",
-            "es": "Dos programas calculan una comisión a partir de días enteros. Una prueba los compara con los días de 0 a 99 y no encuentra ninguna diferencia. El programa A da `Math.min(days * 2, 400)`, y el programa B da `days * 2`. Di qué muestra la prueba. Encuentra el primer día con una diferencia. Di qué pruebas añades y qué debe hacer una demostración."
+            "en": "Two programs work out a fee from a number of whole days. A test compares them for the days from 0 to 99 and finds no difference. Program A gives `Math.min(days * 2, 400)`, and program B gives `days * 2`. What has the test shown, and what hasn't it? On which day do they first disagree? Which tests would you add? And what would a proof have to do?",
+            "es": "Dos programas calculan una tarifa a partir de un número de días enteros. Una prueba los compara con los días de 0 a 99 y no encuentra diferencias. El programa A da `Math.min(days * 2, 400)`, y el programa B da `days * 2`. ¿Qué ha mostrado la prueba y qué no? ¿Qué día dejan de coincidir por primera vez? ¿Qué pruebas añadirías? ¿Y qué tendría que hacer una demostración?"
           },
           "bankItemIds": [
             "B-MA04-0055"
@@ -16446,32 +16510,32 @@
               "id": "sample",
               "points": 5,
               "text": {
-                "en": "Limits the result of the test to 100 days.",
-                "es": "Limita el resultado de la prueba a 100 días."
+                "en": "You don't claim more than the test has shown.",
+                "es": "No afirmas más de lo que ha mostrado la prueba."
               }
             },
             {
               "id": "first",
               "points": 5,
               "text": {
-                "en": "Finds the day 201.",
-                "es": "Encuentra el día 201."
+                "en": "You find the first day on which they disagree.",
+                "es": "Encuentras el primer día en que no coinciden."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Adds tests at the limit.",
-                "es": "Añade pruebas en el límite."
+                "en": "You test right around the limit.",
+                "es": "Pruebas justo alrededor del límite."
               }
             },
             {
               "id": "proof",
               "points": 5,
               "text": {
-                "en": "Divides all the numbers into cases.",
-                "es": "Divide todos los números en casos."
+                "en": "You say how a proof could cover every number of days.",
+                "es": "Dices cómo podría una demostración abarcar cualquier número de días."
               }
             }
           ],
@@ -16479,22 +16543,38 @@
             {
               "id": "first-different-day",
               "prompt": {
-                "en": "Give the first day for which the two programs give different fees.",
-                "es": "Da el primer día en el que los dos programas dan comisiones distintas."
+                "en": "On which day do the two programs first disagree?",
+                "es": "¿Qué día dejan de coincidir por primera vez los dos programas?"
               },
               "answers": [
                 "201"
-              ]
+              ],
+              "hint": {
+                "en": "From when on does `days * 2` go over 400?",
+                "es": "¿A partir de cuándo pasa `days * 2` de 400?"
+              },
+              "why": {
+                "en": "On day 200, both say 400. On day 201, B says 402 and A stays at 400.",
+                "es": "El día 200, los dos dicen 400. El día 201, B dice 402 y A se queda en 400."
+              }
             },
             {
               "id": "different-days-to-300",
               "prompt": {
-                "en": "For how many days from 0 to 300, with both included, are the fees different? Give a number.",
-                "es": "¿En cuántos días de 0 a 300, ambos incluidos, son distintas las comisiones? Da un número."
+                "en": "Take the days from 0 to 300, both included. On how many of them do the fees differ?",
+                "es": "Toma los días de 0 a 300, los dos incluidos. ¿En cuántos difieren las tarifas?"
               },
               "answers": [
                 "100"
-              ]
+              ],
+              "hint": {
+                "en": "Count from the first day that differs up to 300. And count that first day too.",
+                "es": "Cuenta desde el primer día en que difieren hasta el 300. Y cuenta también ese primer día."
+              },
+              "why": {
+                "en": "From 201 to 300, that's 100 days.",
+                "es": "De 201 a 300 son 100 días."
+              }
             }
           ]
         }

@@ -7470,16 +7470,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A machine gives change with coins of 50, 20 and 10 cents. The coins together are equal to the amount. The machine gives not more than 4 coins of the same type.\" Write three conditions on the input `amount` and the output, a list of coins. Say if `[20, 20, 20]` and `[50, 10]` are correct for 60 cents. Say why a test with one expected list is too strict.",
-        "es": "Regla ficticia: «Una máquina da cambio con monedas de 50, 20 y 10 céntimos. Las monedas juntas son iguales al importe. La máquina no da más de 4 monedas del mismo tipo». Escribe tres condiciones sobre la entrada `amount` y la salida, una lista de monedas. Di si `[20, 20, 20]` y `[50, 10]` son correctas con 60 céntimos. Di por qué una prueba con una sola lista esperada es demasiado estricta."
+        "en": "A fictional rule says: \"A machine gives change with coins of 50, 20 and 10 cents. The coins together are equal to the amount. The machine gives not more than 4 coins of the same type.\" The input is `amount`, and the output is a list of coins. Write three conditions. For 60 cents, are `[20, 20, 20]` and `[50, 10]` right? And why would a test with one expected list be unfair?",
+        "es": "Una regla ficticia dice: «Una máquina da el cambio con monedas de 50, 20 y 10 céntimos. Las monedas juntas son iguales al importe. La máquina no da más de 4 monedas del mismo tipo». La entrada es `amount`, y la salida es una lista de monedas. Escribe tres condiciones. Con 60 céntimos, ¿son correctas `[20, 20, 20]` y `[50, 10]`? ¿Y por qué sería injusta una prueba con una lista esperada?"
       },
       "solution": {
-        "en": "(1) Each coin is 50, 20 or 10. (2) The sum of the coins is `amount`. (3) For each type, the number of coins is 4 or less. The two lists pass the three conditions, so both are correct. A test with only `[50, 10]` refuses `[20, 20, 20]`, and the rule does not ask for that.",
-        "es": "(1) Cada moneda es de 50, 20 o 10. (2) La suma de las monedas es `amount`. (3) De cada tipo, el número de monedas es 4 o menos. Las dos listas cumplen las tres condiciones, así que las dos son correctas. Una prueba con solo `[50, 10]` rechaza `[20, 20, 20]`, y la regla no pide eso."
+        "en": "(1) Every coin is a 50, a 20 or a 10. (2) The coins add up to `amount`. (3) There are at most 4 of each kind. Both lists meet all three, so both are right. A test that insists on `[50, 10]` would throw out `[20, 20, 20]`, although nobody has forbidden it. If the office wants as few coins as possible, it has to say so, and then that's a fourth condition.",
+        "es": "(1) Cada moneda es de 50, de 20 o de 10. (2) Las monedas suman `amount`. (3) Hay como mucho 4 de cada clase. Las dos listas cumplen las tres, así que las dos son correctas. Una prueba que se empeñe en `[50, 10]` rechazaría `[20, 20, 20]`, aunque nadie lo haya prohibido. Si la oficina quiere las menos monedas posibles, tiene que decirlo, y entonces es una cuarta condición."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Permits only the three coins. Compares the sum with the amount. Counts the coins of each type. Explains the test that is too strict.",
-        "es": "Una respuesta completa cumple cuatro criterios. Permite solo las tres monedas. Compara la suma con el importe. Cuenta las monedas de cada tipo. Explica la prueba demasiado estricta."
+        "en": "A complete answer does four things. You say which coins are allowed. You compare the coins with the amount. You count the coins of each kind. You explain what a fixed list would demand for no reason.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué monedas se permiten. Comparas las monedas con el importe. Cuentas las monedas de cada clase. Explicas qué exigen sin motivo las listas fijas."
       },
       "fixtures": [
         "M34-SIX-TENS-FAILURES",
@@ -7487,8 +7487,8 @@
       ],
       "hints": [
         {
-          "en": "Write one condition for each sentence.",
-          "es": "Escribe una condición para cada frase."
+          "en": "Turn each sentence of the rule into a question about the list.",
+          "es": "Convierte cada frase de la regla en una pregunta sobre la lista."
         }
       ]
     },
@@ -7514,16 +7514,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "A specification for \"the largest number of a list\" has one condition: the output is not smaller than each element. Give a wrong output for `[3, 8, 5]` that passes. Write the missing condition. Then say what the two conditions together demand for the empty list.",
-        "es": "Una especificación de «el mayor número de una lista» tiene una condición: la salida no es menor que ningún elemento. Da una salida incorrecta con `[3, 8, 5]` que pasa. Escribe la condición que falta. Después di qué exigen las dos condiciones juntas con la lista vacía."
+        "en": "Somebody has specified \"the largest number of a list\" with a single condition: the output isn't smaller than any element. Find a wrong answer for `[3, 8, 5]` that gets through. Which condition is missing? And what do the two conditions together say about the empty list?",
+        "es": "Alguien ha especificado «el número más grande de una lista» con una sola condición: la salida no es menor que ningún elemento. Encuentra una respuesta equivocada para `[3, 8, 5]` que se cuele. ¿Qué condición falta? ¿Y qué dicen las dos condiciones juntas sobre la lista vacía?"
       },
       "solution": {
-        "en": "The output 100 passes, but it is wrong. The missing condition is: the output is an element of the list. For the empty list no number passes the second condition, so there is no correct output. The type of the function must say this, for example with `number | undefined`, and the specification needs a condition for this case.",
-        "es": "La salida 100 pasa, pero es incorrecta. La condición que falta es: la salida es un elemento de la lista. Con la lista vacía ningún número cumple la segunda condición, así que no hay ninguna salida correcta. El tipo de la función debe decirlo, por ejemplo con `number | undefined`, y la especificación necesita una condición para este caso."
+        "en": "100 gets through, for example, and it's nonsense. What's missing is: the output is an element of the list. Now think of the empty list. There's no element, so no number can meet the second condition, and there simply isn't a right answer. The type should admit that, for example with `number | undefined`, and the specification needs a line that says when `undefined` is right.",
+        "es": "Se cuela, por ejemplo, 100, y es un disparate. Lo que falta es: la salida es un elemento de la lista. Piensa ahora en la lista vacía. No hay ningún elemento, así que ningún número puede cumplir la segunda condición, y sencillamente no hay respuesta correcta. El tipo debería reconocerlo, por ejemplo con `number | undefined`, y la especificación necesita una línea que diga cuándo `undefined` es lo correcto."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives a wrong output that passes. Asks for an element of the list. Finds that no number is correct for the empty list. Changes the type or the rule for this case.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da una salida incorrecta que pasa. Pide un elemento de la lista. Encuentra que ningún número es correcto con la lista vacía. Cambia el tipo o la regla para este caso."
+        "en": "A complete answer does four things. You find a wrong answer that passes. You add the condition that keeps it out. You notice what happens with an empty list. You say what should change, the type or the rule.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras alguna respuesta equivocada que pasa. Añades la condición que la deja fuera. Te das cuenta de qué pasa con la lista vacía. Dices qué debería cambiar, el tipo o la regla."
       },
       "fixtures": [
         "M34-CORRECT-LARGEST-OUTPUTS",
@@ -7531,8 +7531,8 @@
       ],
       "hints": [
         {
-          "en": "Try a very large output.",
-          "es": "Prueba una salida muy grande."
+          "en": "What's the easiest way not to be smaller than anything?",
+          "es": "¿Cuál es la manera más fácil de no ser menor que nada?"
         }
       ]
     },
@@ -7558,16 +7558,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"Add the prices of an invoice and add 10 percent of tax. Remove a part of a cent.\" Path 1: add the tax to each price, remove the part of a cent, and then add. Path 2: add the prices, and then add the tax and remove the part of a cent. Compare the paths for `[15, 15]` and for `[10, 20]` cents. Say if the diagram commutes.",
-        "es": "Regla ficticia: «Suma los precios de una factura y añade un 10 por ciento de impuesto. Elimina la parte de un céntimo». Camino 1: añade el impuesto a cada precio, elimina la parte de un céntimo y después suma. Camino 2: suma los precios, y después añade el impuesto y elimina la parte de un céntimo. Compara los caminos con `[15, 15]` y con `[10, 20]` céntimos. Di si el diagrama conmuta."
+        "en": "A fictional rule says: \"Add the prices of an invoice and add 10 percent of tax. Remove a part of a cent.\" One way is to put the tax on each price, drop any part of a cent, and then add up. The other is to add up first, and then do the tax and drop the part of a cent. Try both with `[15, 15]` and with `[10, 20]` cents. Does the square commute?",
+        "es": "Una regla ficticia dice: «Suma los precios de una factura y añade el 10 por ciento de impuesto. Quita la parte de céntimo que sobre». Un camino es añadir el impuesto a cada precio, quitar la parte de céntimo que sobre y después sumar. El otro es sumar primero y después añadir el impuesto y quitar la parte de céntimo. Prueba los dos con `[15, 15]` y con `[10, 20]` céntimos. ¿Conmuta el cuadrado?"
       },
       "solution": {
-        "en": "For `[15, 15]`: path 1 gives 16 + 16 = 32, and path 2 gives 33. For `[10, 20]`: path 1 gives 11 + 22 = 33, and path 2 gives 33. One counterexample is sufficient: the diagram does not commute. The office must say which path is the rule.",
-        "es": "Con `[15, 15]`: el camino 1 da 16 + 16 = 32, y el camino 2 da 33. Con `[10, 20]`: el camino 1 da 11 + 22 = 33, y el camino 2 da 33. Un contraejemplo es suficiente: el diagrama no conmuta. La oficina debe decir qué camino es la regla."
+        "en": "For `[15, 15]`, the first way gives 16 + 16 = 32, and the second gives 33. For `[10, 20]`, it's 11 + 22 = 33 and 33 as well. The second list looks reassuring, but the first is a counterexample, and one is enough: the square doesn't commute. So there are two different rules here, and it's not for you to pick one. Ask the office.",
+        "es": "Con `[15, 15]`, el primer camino da 16 + 16 = 32, y el segundo, 33. Con `[10, 20]`, son 11 + 22 = 33 y también 33. La segunda lista tranquiliza, pero la primera es un contraejemplo, y con uno basta: el cuadrado no conmuta. Así que aquí hay dos reglas distintas, y no te toca a ti elegir una. Pregunta a la oficina."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates path 1 for the two lists. Calculates path 2 for the two lists. Uses `[15, 15]` as a counterexample. Asks the office for the correct path.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula el camino 1 con las dos listas. Calcula el camino 2 con las dos listas. Usa `[15, 15]` como contraejemplo. Pregunta a la oficina por el camino correcto."
+        "en": "A complete answer does four things. You follow the first way for both lists. You follow the second way for both lists. You know what a single counterexample means. You remember who decides which way is the right one.",
+        "es": "Una respuesta completa hace cuatro cosas. Sigues el primer camino con las dos listas. Sigues el segundo camino con las dos listas. Sabes qué significa un solo contraejemplo. Recuerdas quién decide cuál es el camino correcto."
       },
       "fixtures": [
         "M34-TAX-EACH-FIRST",
@@ -7575,8 +7575,8 @@
       ],
       "hints": [
         {
-          "en": "10 percent of 15 is 1.5.",
-          "es": "El 10 por ciento de 15 es 1.5."
+          "en": "Where does a half cent get lost, and how often?",
+          "es": "¿Dónde se pierde medio céntimo, y cuántas veces?"
         }
       ]
     },
@@ -7602,16 +7602,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "An old record has the time worked in hours as a number, for example 7.5. A new record has whole minutes. The old rule pays 12 euros for each hour, and the new rule pays 20 cents for each minute. Describe the two paths from an old record to a payment in cents. Calculate them for 7.5 hours. Say what one function `counterexample` needs to compare the paths.",
-        "es": "Un registro antiguo tiene el tiempo trabajado en horas como número, por ejemplo 7.5. Un registro nuevo tiene minutos enteros. La regla antigua paga 12 euros por cada hora, y la regla nueva paga 20 céntimos por cada minuto. Describe los dos caminos de un registro antiguo a un pago en céntimos. Calcúlalos con 7.5 horas. Di qué necesita una función `counterexample` para comparar los caminos."
+        "en": "An old record has the time worked in hours, for example 7.5. A new record has whole minutes. The old rule pays 12 euros an hour, and the new one 20 cents a minute. What are the two ways from an old record to a payment in cents? Follow both for 7.5 hours. And what do you have to give to `counterexample` so that it can compare them?",
+        "es": "Un registro antiguo tiene el tiempo trabajado en horas, por ejemplo 7.5. Un registro nuevo tiene minutos enteros. La regla antigua paga 12 euros la hora, y la nueva, 20 céntimos el minuto. ¿Cuáles son los dos caminos de un registro antiguo a un pago en céntimos? Sigue los dos con 7.5 horas. ¿Y qué tienes que darle a `counterexample` para que pueda compararlos?"
       },
       "solution": {
-        "en": "Path 1: pay with the old rule, 7.5 × 12 = 90 euros, and change to cents: 9000. Path 2: change the record to 450 minutes, and pay with the new rule: 450 × 20 = 9000 cents. The function needs the two paths, with the same start type and the same end type, and a list of old records. It gives the first record with two different results, or `undefined`.",
-        "es": "Camino 1: paga con la regla antigua, 7.5 × 12 = 90 euros, y cambia a céntimos: 9000. Camino 2: cambia el registro a 450 minutos y paga con la regla nueva: 450 × 20 = 9000 céntimos. La función necesita los dos caminos, con el mismo tipo de inicio y el mismo tipo de final, y una lista de registros antiguos. Da el primer registro con dos resultados distintos, o `undefined`."
+        "en": "With the old rule: 7.5 × 12 = 90 euros, and then into cents, 9000. With the new rule: first the record, 450 minutes, and then 450 × 20 = 9000 cents. `counterexample` needs both ways, which have to begin and end with the same types, and a list of old records to try. It gives you the first record for which the results differ, or `undefined`.",
+        "es": "Con la regla antigua: 7.5 × 12 = 90 euros, y después a céntimos, 9000. Con la regla nueva: primero el registro, 450 minutos, y después 450 × 20 = 9000 céntimos. `counterexample` necesita los dos caminos, que tienen que empezar y acabar en los mismos tipos, y una lista de registros antiguos para probar. Te da el primer registro con resultados distintos, o `undefined`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Describes path 1. Describes path 2. Calculates the same payment. Names the three inputs of the function.",
-        "es": "Una respuesta completa cumple cuatro criterios. Describe el camino 1. Describe el camino 2. Calcula el mismo pago. Nombra las tres entradas de la función."
+        "en": "A complete answer does four things. You describe the way with the old rule. You describe the way with the new rule. You arrive at the same corner in both cases. You say what the comparing function needs.",
+        "es": "Una respuesta completa hace cuatro cosas. Describes el camino con la regla antigua. Describes el camino con la regla nueva. Llegas a la misma esquina en los dos casos. Dices qué necesita la función que compara."
       },
       "fixtures": [
         "M34-MINUTES-OF-RECORD",
@@ -7619,8 +7619,8 @@
       ],
       "hints": [
         {
-          "en": "Start each path at the old record.",
-          "es": "Empieza cada camino en el registro antiguo."
+          "en": "Draw a square with the old record at the top left. Which way can you go first?",
+          "es": "Dibuja un cuadrado con el registro antiguo arriba a la izquierda. ¿Hacia dónde puedes ir primero?"
         }
       ]
     },
@@ -7647,16 +7647,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Two programs calculate a fee from whole days. A test compares them for the days from 0 to 99 and finds no difference. Program A gives `Math.min(days * 2, 400)`, and program B gives `days * 2`. Say what the test shows. Find the first day with a difference. Say which tests you add, and what a proof must do.",
-        "es": "Dos programas calculan una comisión a partir de días enteros. Una prueba los compara con los días de 0 a 99 y no encuentra ninguna diferencia. El programa A da `Math.min(days * 2, 400)`, y el programa B da `days * 2`. Di qué muestra la prueba. Encuentra el primer día con una diferencia. Di qué pruebas añades y qué debe hacer una demostración."
+        "en": "Two programs work out a fee from a number of whole days. A test compares them for the days from 0 to 99 and finds no difference. Program A gives `Math.min(days * 2, 400)`, and program B gives `days * 2`. What has the test shown, and what hasn't it? On which day do they first disagree? Which tests would you add? And what would a proof have to do?",
+        "es": "Dos programas calculan una tarifa a partir de un número de días enteros. Una prueba los compara con los días de 0 a 99 y no encuentra diferencias. El programa A da `Math.min(days * 2, 400)`, y el programa B da `days * 2`. ¿Qué ha mostrado la prueba y qué no? ¿Qué día dejan de coincidir por primera vez? ¿Qué pruebas añadirías? ¿Y qué tendría que hacer una demostración?"
       },
       "solution": {
-        "en": "The test shows that the programs agree for these 100 days, and nothing about the others. For 200 days both give 400. For 201 days A gives 400 and B gives 402, so 201 is the first difference. Add tests at the limit: 199, 200 and 201. A proof must cover each whole number, for example with two cases: up to 200, and more than 200. Here the second case shows that the programs are different.",
-        "es": "La prueba muestra que los programas coinciden en estos 100 días, y nada sobre los demás. Con 200 días los dos dan 400. Con 201 días A da 400 y B da 402, así que 201 es la primera diferencia. Añade pruebas en el límite: 199, 200 y 201. Una demostración debe tratar cada número entero, por ejemplo con dos casos: hasta 200, y más de 200. Aquí el segundo caso muestra que los programas son distintos."
+        "en": "It has shown that they agree on these 100 days. About day 100 it says nothing at all. On day 200 both still give 400, and on day 201 it's 400 and 402, so 201 is the first. Add tests right at the limit: 199, 200 and 201. A proof has to cover every number of days, perhaps in two cases, up to 200 and beyond. In the second case you'd see that it can't be proved, because it isn't true.",
+        "es": "Ha mostrado que coinciden en estos 100 días. Del día 100 no dice nada de nada. El día 200 los dos dan todavía 400, y el día 201 son 400 y 402, así que el primero es el 201. Añade pruebas justo en el límite: 199, 200 y 201. Una demostración tiene que abarcar cualquier número de días, quizá en dos casos, hasta 200 y a partir de ahí. En el segundo caso verías que no se puede demostrar, porque no es verdad."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Limits the result of the test to 100 days. Finds the day 201. Adds tests at the limit. Divides all the numbers into cases.",
-        "es": "Una respuesta completa cumple cuatro criterios. Limita el resultado de la prueba a 100 días. Encuentra el día 201. Añade pruebas en el límite. Divide todos los números en casos."
+        "en": "A complete answer does four things. You don't claim more than the test has shown. You find the first day on which they disagree. You test right around the limit. You say how a proof could cover every number of days.",
+        "es": "Una respuesta completa hace cuatro cosas. No afirmas más de lo que ha mostrado la prueba. Encuentras el primer día en que no coinciden. Pruebas justo alrededor del límite. Dices cómo podría una demostración abarcar cualquier número de días."
       },
       "fixtures": [
         "M34-FIRST-DIFFERENT-DAY",
@@ -7664,8 +7664,8 @@
       ],
       "hints": [
         {
-          "en": "When is `days * 2` more than 400?",
-          "es": "¿Cuándo es `days * 2` más que 400?"
+          "en": "The two programs only differ in the `Math.min`. When does that make itself felt?",
+          "es": "Los dos programas solo se diferencian en el `Math.min`. ¿Cuándo se nota?"
         }
       ]
     },

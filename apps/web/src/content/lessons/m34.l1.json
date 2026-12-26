@@ -121,16 +121,16 @@
   },
   "objectives": [
     {
-      "en": "Write a rule as conditions on the input and the output.",
-      "es": "Escribir una regla como condiciones sobre la entrada y la salida."
+      "en": "Write a rule as conditions that a result has to meet.",
+      "es": "Escribir una regla como condiciones que debe cumplir un resultado."
     },
     {
-      "en": "Check two different solutions with one specification.",
-      "es": "Comprobar dos soluciones distintas con una especificación."
+      "en": "Check two quite different solutions with the same conditions.",
+      "es": "Comprobar dos soluciones muy distintas con las mismas condiciones."
     },
     {
-      "en": "Find a specification that is too weak.",
-      "es": "Encontrar una especificación demasiado débil."
+      "en": "Notice when your conditions let a wrong answer through.",
+      "es": "Darte cuenta de cuándo tus condiciones dejan pasar una respuesta equivocada."
     }
   ],
   "sections": [
@@ -141,38 +141,38 @@
       },
       "paragraphs": [
         {
-          "en": "Try to divide 10 cents into 3 equal payments. You cannot, so what is a fair answer? There is more than one.",
-          "es": "Intenta dividir 10 céntimos en 3 pagos iguales. No puedes, así que ¿cuál es una respuesta justa? Hay más de una."
+          "en": "Share 10 cents among three people, fairly. It doesn't work out. Somebody gets 4 and the others get 3. But who? Does it matter? If all you've asked for is \"fair\", then there are three right answers, and a test that knows only one of them is itself unfair.",
+          "es": "Reparte 10 céntimos entre tres personas de forma justa. No sale. Alguien recibe 4, y los demás, 3. Pero ¿quién? ¿Importa? Si lo único que has pedido es «justo», hay tres respuestas correctas, y una prueba que solo conoce una de ellas es, ella misma, injusta."
         },
         {
           "en": "The rule (fictional): \"Divide a debt in cents into a number of payments. All the payments together are equal to the debt. Two payments never differ by more than 1 cent.\"",
-          "es": "La regla (ficticia): «Divide una deuda en céntimos en un número de pagos. Todos los pagos juntos son iguales a la deuda. Dos pagos nunca difieren en más de 1 céntimo»."
+          "es": "La regla (ficticia): «Divide una deuda en céntimos en un número de pagos. Todos los pagos juntos son iguales a la deuda. Dos pagos nunca se diferencian en más de 1 céntimo»."
         },
         {
-          "en": "The debt is a whole number from 0, and the number of payments is a whole number from 1. The rule does not say which payment is larger.",
-          "es": "La deuda es un número entero desde 0, y el número de pagos es un número entero desde 1. La regla no dice qué pago es mayor."
+          "en": "The debt is a whole number, 0 or more, and there's at least 1 payment. Which of them is the larger one, the rule doesn't say. So we shouldn't pretend that it does.",
+          "es": "La deuda es un número entero, 0 o más, y hay al menos 1 pago. Cuál de ellos es el más grande no lo dice la regla. Así que no deberíamos fingir que lo dice."
         }
       ]
     },
     {
       "heading": {
-        "en": "Give some examples",
-        "es": "Da algunos ejemplos"
+        "en": "For example, 4, 3, 3",
+        "es": "Por ejemplo, 4, 3, 3"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is a function and some examples: 10 cents in 3 payments gives `[4, 3, 3]`. The examples are easy to read.",
-          "es": "La solución simple es una función y algunos ejemplos: 10 céntimos en 3 pagos da `[4, 3, 3]`. Los ejemplos son fáciles de leer."
+          "en": "You write a function, and you write an example next to it: 10 cents in 3 payments gives `[4, 3, 3]`. Everybody understands an example at once, so do keep them.",
+          "es": "Escribes una función y al lado un ejemplo: 10 céntimos en 3 pagos dan `[4, 3, 3]`. Un ejemplo lo entiende cualquiera a la primera, así que consérvalos."
         },
         {
-          "en": "But `[3, 3, 4]` is also correct for the rule, and this test refuses it. The example says more than the rule. It also says nothing about 11 cents.",
-          "es": "Pero `[3, 3, 4]` también es correcto según la regla, y esta prueba lo rechaza. El ejemplo dice más que la regla. Tampoco dice nada sobre 11 céntimos."
+          "en": "But then somebody writes another function, which gives `[3, 3, 4]`. By the rule that's just as good, and your test says it's wrong. So the example demands something that nobody has asked for. And at the same time it's silent about nearly everything. What about 11 cents?",
+          "es": "Pero luego alguien escribe otra función, que da `[3, 3, 4]`. Según la regla es igual de buena, y tu prueba dice que está mal. Así que el ejemplo exige algo que nadie ha pedido. Y a la vez se calla sobre casi todo. ¿Qué pasa con 11 céntimos?"
         }
       ],
       "predict": {
         "question": {
-          "en": "A wrong solution gives three equal payments of `Math.round(debt / 3)`. For which debt does it still give a correct result?",
-          "es": "Una solución incorrecta da tres pagos iguales de `Math.round(debt / 3)`. ¿Con qué deuda da todavía un resultado correcto?"
+          "en": "Somebody makes it easy for themselves: three times `Math.round(debt / 3)`. That's wrong. But for which of these debts does it look right?",
+          "es": "Alguien se lo pone fácil: tres veces `Math.round(debt / 3)`. Está mal. Pero ¿con cuál de estas deudas parece correcto?"
         },
         "options": [
           {
@@ -182,8 +182,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "3 + 3 + 3 = 9. If your only example is 9, the wrong solution passes.",
-              "es": "3 + 3 + 3 = 9. Si tu único ejemplo es 9, la solución incorrecta pasa."
+              "en": "Right. 3 + 3 + 3 = 9. If that's your only example, nobody finds out.",
+              "es": "Eso es. 3 + 3 + 3 = 9. Si ese es tu único ejemplo, no se entera nadie."
             }
           },
           {
@@ -193,8 +193,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "It gives 3, 3 and 3. The sum is 9, so 1 cent is lost.",
-              "es": "Da 3, 3 y 3. La suma es 9, así que se pierde 1 céntimo."
+              "en": "It gives 3, 3 and 3, and that's only 9. A cent has vanished.",
+              "es": "Da 3, 3 y 3, y eso son solo 9. Ha desaparecido un céntimo."
             }
           },
           {
@@ -204,8 +204,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "It gives 4, 4 and 4. The sum is 12, so the member pays 1 cent too much.",
-              "es": "Da 4, 4 y 4. La suma es 12, así que el miembro paga 1 céntimo de más."
+              "en": "It gives 4, 4 and 4, and that's 12. The member pays a cent too many.",
+              "es": "Da 4, 4 y 4, y eso son 12. El miembro paga un céntimo de más."
             }
           }
         ]
@@ -213,27 +213,27 @@
     },
     {
       "heading": {
-        "en": "A specification",
-        "es": "Una especificación"
+        "en": "What makes an answer right?",
+        "es": "¿Qué hace correcta una respuesta?"
       },
       "paragraphs": [
         {
-          "en": "A specification is a list of conditions about the input and the output. Each condition has a name and a function that gives `true` or `false`. It says what a correct output is, and does not say how to calculate it.",
-          "es": "Una especificación es una lista de condiciones sobre la entrada y la salida. Cada condición tiene un nombre y una función que da `true` o `false`. Dice qué es una salida correcta, y no dice cómo calcularla."
+          "en": "Forget for a moment how to get to the answer. Somebody puts a list on your desk and claims it's a fair division. How do you check that? Are there as many payments as there should be? Do they add up to the debt? Are they almost equal? Are they whole cents? These four questions are a **specification**. It says what a right answer is, and not how to find one.",
+          "es": "Olvida por un momento cómo se llega a la respuesta. Alguien te deja una lista en la mesa y asegura que es un reparto justo. ¿Cómo lo compruebas? ¿Hay tantos pagos como debe haber? ¿Suman la deuda? ¿Son casi iguales? ¿Son céntimos enteros? Estas cuatro preguntas son una **especificación**. Dice qué es una respuesta correcta, y no cómo encontrarla."
         },
         {
-          "en": "`failures(spec, input, output)` gives the names of the conditions that are false. You can use it for each solution and for each input. `largeFirst` and `largeLast` give different lists, and both are correct.",
-          "es": "`failures(spec, input, output)` da los nombres de las condiciones que son falsas. Puedes usarla con cada solución y con cada entrada. `largeFirst` y `largeLast` dan listas distintas, y las dos son correctas."
+          "en": "In code, each question gets a name and a function that says `true` or `false`. `failures(spec, input, output)` asks them all and gives you the names of those that weren't met. So you don't just hear \"wrong\", you hear what's wrong. And it doesn't matter who made the list. `largeFirst` and `largeLast` give different ones, and both are fine.",
+          "es": "En código, cada pregunta recibe un nombre y una función que dice `true` o `false`. `failures(spec, input, output)` las hace todas y te da los nombres de las que no se cumplen. Así no oyes solo «mal», sino qué está mal. Y da igual quién haya hecho la lista. `largeFirst` y `largeLast` dan listas distintas, y las dos valen."
         },
         {
-          "en": "A specification can be too weak. Without the condition \"almost equal\", the list `[10, 0, 0]` passes. So try to pass the specification with a wrong solution. If you can, a condition is missing.",
-          "es": "Una especificación puede ser demasiado débil. Sin la condición «casi iguales», la lista `[10, 0, 0]` pasa. Por eso intenta pasar la especificación con una solución incorrecta. Si puedes, falta una condición."
+          "en": "But can you trust your questions? Try to cheat them! Leave out \"almost equal\", and `[10, 0, 0]` gets through: three payments, whole cents, and together they're 10. If you find a wrong answer that passes, then a question is missing. It's the best game you can play with a specification.",
+          "es": "Pero ¿puedes fiarte de tus preguntas? ¡Intenta engañarlas! Quita «casi iguales», y `[10, 0, 0]` se cuela: tres pagos, céntimos enteros, y juntos son 10. Si encuentras una respuesta equivocada que pasa, es que falta una pregunta. Es el mejor juego al que puedes jugar con una especificación."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The two solutions give different lists for the same debt. The specification accepts the two, because the list of failures is empty.",
-          "es": "Las dos soluciones dan listas distintas para la misma deuda. La especificación acepta las dos, porque la lista de fallos está vacía."
+          "en": "The same debt, two solutions, two different lists. The specification is happy with both: the list of failures is empty.",
+          "es": "La misma deuda, dos soluciones, dos listas distintas. La especificación está conforme con las dos: la lista de fallos está vacía."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -326,30 +326,30 @@
         ],
         "check": {
           "question": {
-            "en": "The rule gets a new sentence: \"A later payment is never smaller than an earlier one.\" What do you change first?",
-            "es": "La regla recibe una frase nueva: «Un pago posterior nunca es menor que uno anterior». ¿Qué cambias primero?"
+            "en": "The office adds a sentence: \"A later payment is never smaller than an earlier one.\" What do you do first?",
+            "es": "La oficina añade una frase: «Un pago posterior nunca es menor que uno anterior». ¿Qué haces primero?"
           },
           "options": [
             {
               "text": {
-                "en": "Add a condition to the specification.",
-                "es": "Añadir una condición a la especificación."
+                "en": "Add a question to the specification.",
+                "es": "Añadir una pregunta a la especificación."
               },
               "correct": true,
               "feedback": {
-                "en": "Then `largeFirst` fails with the name of the condition, and `largeLast` still passes. The specification selects the solution.",
-                "es": "Entonces `largeFirst` falla con el nombre de la condición, y `largeLast` pasa todavía. La especificación elige la solución."
+                "en": "Right. Then `largeFirst` fails, and you're told why. `largeLast` still passes. The specification has chosen for you.",
+                "es": "Eso es. Entonces `largeFirst` falla y te dicen por qué. `largeLast` sigue pasando. La especificación ha elegido por ti."
               }
             },
             {
               "text": {
-                "en": "Remove `largeFirst`.",
-                "es": "Eliminar `largeFirst`."
+                "en": "Throw out `largeFirst`.",
+                "es": "Tirar `largeFirst`."
               },
               "correct": false,
               "feedback": {
-                "en": "This is correct today, but nothing stops the next person from writing the same solution again.",
-                "es": "Hoy es correcto, pero nada impide que la siguiente persona escriba otra vez la misma solución."
+                "en": "For today that helps. But next year somebody writes the same thing again, and nothing will stop them.",
+                "es": "Por hoy sirve. Pero el año que viene alguien vuelve a escribir lo mismo, y nada se lo impedirá."
               }
             },
             {
@@ -359,8 +359,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`failures` operates on each specification. It does not know the rule about debts.",
-                "es": "`failures` funciona con cualquier especificación. No conoce la regla sobre las deudas."
+                "en": "`failures` works with any specification. It has never heard of debts.",
+                "es": "`failures` trabaja con cualquier especificación. No ha oído hablar nunca de deudas."
               }
             }
           ]
@@ -369,21 +369,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "357 answers that nobody wrote down",
+        "es": "357 respuestas que nadie ha escrito"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks the types of the input and the output. The type `readonly number[]` permits many wrong lists.",
-          "es": "El compilador comprueba los tipos de la entrada y de la salida. El tipo `readonly number[]` permite muchas listas incorrectas."
+          "en": "The compiler makes sure that a list of numbers comes out. There are a great many lists of numbers, and most of them are wrong.",
+          "es": "El compilador se asegura de que salga una lista de números. Hay muchísimas listas de números, y la mayoría están mal."
         },
         {
-          "en": "The tests sample the debts from 0 to 50 and 1 to 7 payments. This is 357 inputs for each solution, with no expected output written by hand.",
-          "es": "Las pruebas muestrean las deudas de 0 a 50 y de 1 a 7 pagos. Son 357 entradas para cada solución, sin ninguna salida esperada escrita a mano."
+          "en": "The tests try all debts from 0 to 50 with 1 to 7 payments. That's 357 inputs for each solution, and nobody had to work out a single expected list. That's the great advantage of asking questions about a result.",
+          "es": "Las pruebas usan todas las deudas de 0 a 50 con entre 1 y 7 pagos. Son 357 entradas para cada solución, y nadie ha tenido que calcular ni una sola lista esperada. Esa es la gran ventaja de hacer preguntas sobre un resultado."
         },
         {
-          "en": "The proof for `largeFirst` is for all the inputs. Let `base` be the whole part of `debt / count`, and `rest` be the remainder. The first `rest` payments are `base + 1`, and the others are `base`. The sum is `count × base + rest`, which is the debt. The only two values differ by 1.",
-          "es": "La demostración de `largeFirst` es para todas las entradas. Sea `base` la parte entera de `debt / count`, y sea `rest` el resto. Los primeros `rest` pagos son `base + 1`, y los demás son `base`. La suma es `count × base + rest`, que es la deuda. Los dos únicos valores difieren en 1."
+          "en": "And for all the others? Look at `largeFirst`. `base` is `debt / count` without the decimals, and `rest` is what's left over. So the first `rest` payments get `base + 1`, and the others get `base`. Together that's `count × base + rest`, which is the debt. And only two different values occur, one cent apart. That goes for every debt, including those that nobody will ever test.",
+          "es": "¿Y todas las demás? Mira `largeFirst`. `base` es `debt / count` sin los decimales, y `rest` es lo que sobra. Así que los primeros `rest` pagos reciben `base + 1`, y los demás reciben `base`. Juntos son `count × base + rest`, que es la deuda. Y solo aparecen dos valores distintos, con un céntimo de diferencia. Vale para cualquier deuda, también para las que nadie va a probar nunca."
         }
       ],
       "evidence": [
@@ -395,8 +395,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare examples with a specification.",
-      "es": "Continúa en pension-lab. Compara ejemplos con una especificación."
+      "en": "In `pension-lab`, write down what a fair division is, and let two solutions face it.",
+      "es": "En `pension-lab`, escribe qué es un reparto justo y somete a ello dos soluciones."
     },
     "steps": [
       {
@@ -404,7 +404,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -413,8 +413,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`Array.from({ length: n }, f)` makes a list of `n` elements and calls `f` with each index. `%` gives the remainder.",
-          "es": "`Array.from({ length: n }, f)` crea una lista de `n` elementos y llama a `f` con cada índice. `%` da el resto."
+          "en": "`Array.from({ length: n }, f)` makes a list with `n` elements and asks `f` about each index. `%` is what's left over after dividing.",
+          "es": "`Array.from({ length: n }, f)` hace una lista de `n` elementos y pregunta a `f` por cada índice. `%` es lo que sobra al dividir."
         }
       },
       {
@@ -422,8 +422,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The specification has four conditions. `(_, p)` does not use the input. `reverse` turns the order of a list, so `[...list]` makes a copy first.",
-          "es": "La especificación tiene cuatro condiciones. `(_, p)` no usa la entrada. `reverse` invierte el orden de una lista, así que `[...list]` crea primero una copia."
+          "en": "`splitSpec` is the heart of it: four questions with their names. `(_, p)` means that a question doesn't need the input. And since `reverse` would turn the list itself round, `[...list]` makes a copy first.",
+          "es": "`splitSpec` es el corazón: cuatro preguntas con sus nombres. `(_, p)` significa que una pregunta no necesita la entrada. Y como `reverse` daría la vuelta a la propia lista, `[...list]` hace antes una copia."
         }
       },
       {
@@ -431,8 +431,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two lines are expected errors.",
-          "es": "Dos líneas son errores esperados."
+          "en": "Two errors on purpose. And `allInFirst`, an answer with a perfect type that isn't fair at all.",
+          "es": "Dos errores a propósito. Y `allInFirst`, una respuesta con un tipo perfecto que no es nada justa."
         }
       },
       {
@@ -440,8 +440,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test shows why the third condition is necessary.",
-          "es": "La última prueba muestra por qué es necesaria la tercera condición."
+          "en": "The last test plays our game: leave out a question, and a wrong answer gets through.",
+          "es": "La última prueba juega a nuestro juego: quita una pregunta, y se cuela una respuesta equivocada."
         }
       },
       {
@@ -449,8 +449,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -469,34 +469,34 @@
     {
       "id": "M34.L1.P1",
       "question": {
-        "en": "Which conditions fail for the input 10 and 4 and the output `[2.5, 2.5, 2.5, 2.5]`? And for `[5, 5]`?",
-        "es": "¿Qué condiciones fallan con la entrada 10 y 4 y la salida `[2.5, 2.5, 2.5, 2.5]`? ¿Y con `[5, 5]`?"
+        "en": "The debt is 10, and there should be 4 payments. Somebody gives you `[2.5, 2.5, 2.5, 2.5]`. Which questions does it fail? And `[5, 5]`?",
+        "es": "La deuda es 10, y debe haber 4 pagos. Alguien te da `[2.5, 2.5, 2.5, 2.5]`. ¿Qué preguntas no cumple? ¿Y `[5, 5]`?"
       },
       "answer": {
-        "en": "For the first output only `whole cents` fails. For `[5, 5]` only `count` fails: the sum is 10, and the payments are equal.",
-        "es": "Con la primera salida solo falla `whole cents`. Con `[5, 5]` solo falla `count`: la suma es 10, y los pagos son iguales."
+        "en": "The first fails only `whole cents`: otherwise it couldn't be fairer. The second fails only `count`. The two payments are equal and make 10, but there should be 4 of them.",
+        "es": "La primera no cumple solo `whole cents`: por lo demás, no podría ser más justa. La segunda no cumple solo `count`. Los dos pagos son iguales y suman 10, pero tendrían que ser 4."
       }
     },
     {
       "id": "M34.L1.P2",
       "question": {
-        "en": "Write a specification for a function that sorts a list of numbers. A wrong solution always gives an empty list. Which condition refuses it?",
-        "es": "Escribe una especificación para una función que ordena una lista de números. Una solución incorrecta da siempre una lista vacía. ¿Qué condición la rechaza?"
+        "en": "Write a specification for sorting a list of numbers. Then try to cheat: a \"solution\" always gives an empty list. Which of your conditions stops it?",
+        "es": "Escribe una especificación para ordenar una lista de números. Después intenta engañarla: una «solución» da siempre una lista vacía. ¿Cuál de tus condiciones la detiene?"
       },
       "answer": {
-        "en": "Two conditions: (1) each element is not larger than the next one; (2) the output has the same elements as the input, each the same number of times. The empty list passes (1). Condition (2) refuses it when the input is not empty.",
-        "es": "Dos condiciones: (1) cada elemento no es mayor que el siguiente; (2) la salida tiene los mismos elementos que la entrada, cada uno el mismo número de veces. La lista vacía cumple (1). La condición (2) la rechaza cuando la entrada no está vacía."
+        "en": "You need two. (1) No element is larger than the next one. (2) The same elements come out as went in, each as often as before. Most people think of the first and forget the second. An empty list is perfectly in order, so it passes (1). Only (2) says: where are my numbers?",
+        "es": "Necesitas dos. (1) Ningún elemento es mayor que el siguiente. (2) Salen los mismos elementos que entraron, cada uno tantas veces como antes. Casi todo el mundo piensa en la primera y olvida la segunda. Una lista vacía está perfectamente ordenada, así que pasa (1). Solo (2) dice: ¿dónde están mis números?"
       }
     },
     {
       "id": "M34.L1.P3",
       "question": {
-        "en": "New fictional rule: \"A larger payment never comes after a smaller payment.\" Which condition do you add? Which solution fails now?",
-        "es": "Regla ficticia nueva: «Un pago mayor nunca llega después de un pago menor». ¿Qué condición añades? ¿Qué solución falla ahora?"
+        "en": "A new fictional rule: \"A larger payment never comes after a smaller payment.\" Which condition do you add? Who fails now?",
+        "es": "Una nueva regla ficticia: «Un pago mayor nunca va después de uno menor». ¿Qué condición añades? ¿Quién falla ahora?"
       },
       "answer": {
-        "en": "Add `{ name: 'large first', holds: (_, p) => p.every((cents, i) => i === 0 || cents <= p[i - 1]!) }`. `!` says that the value is present, and here it is, because `i` is 1 or more. `largeFirst` passes. `largeLast` fails when the remainder is not 0, for example for 10 and 3. So the first test, which checks `largeLast`, must change.",
-        "es": "Añade `{ name: 'large first', holds: (_, p) => p.every((cents, i) => i === 0 || cents <= p[i - 1]!) }`. `!` dice que el valor está presente, y aquí lo está, porque `i` es 1 o más. `largeFirst` pasa. `largeLast` falla cuando el resto no es 0, por ejemplo con 10 y 3. Por eso debe cambiar la primera prueba, que comprueba `largeLast`."
+        "en": "`{ name: 'large first', holds: (_, p) => p.every((cents, i) => i === 0 || cents <= p[i - 1]!) }`. (The `!` tells the compiler that there really is a value. That's true here, since `i` is at least 1.) `largeFirst` passes. `largeLast` fails whenever something is left over, for example with 10 and 3. So the first test, which wants `largeLast` to pass as well, has to change.",
+        "es": "`{ name: 'large first', holds: (_, p) => p.every((cents, i) => i === 0 || cents <= p[i - 1]!) }`. (El `!` le dice al compilador que de verdad hay un valor. Aquí es cierto, porque `i` es al menos 1). `largeFirst` pasa. `largeLast` falla siempre que sobre algo, por ejemplo con 10 y 3. Así que tiene que cambiar la primera prueba, que quiere que pase también `largeLast`."
       }
     }
   ]
