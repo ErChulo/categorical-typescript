@@ -3251,16 +3251,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` gives the last element that passes the test. For the call `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`, say which type `T` is and what each part of the signature becomes. Say why the result type has `undefined`.",
-        "es": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` da el último elemento que cumple la prueba. Para la llamada `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`, di qué tipo es `T` y en qué se convierte cada parte de la firma. Di por qué el tipo del resultado tiene `undefined`."
+        "en": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` gives the last element that passes the test. Somebody calls `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`. What does the compiler put in the place of `T`? Write the types of the list, of the test and of the result with the blank filled in. Why is `undefined` in the result, although this call finds something?",
+        "es": "`function lastWhere<T>(items: readonly T[], test: (item: T) => boolean): T | undefined` da el último elemento que pasa la prueba. Alguien llama a `lastWhere(['a1', 'b2', 'b3'], (code) => code.startsWith('b'))`. ¿Qué pone el compilador en el lugar de `T`? Escribe los tipos de la lista, de la prueba y del resultado con el hueco relleno. ¿Por qué hay un `undefined` en el resultado, aunque esta llamada encuentra algo?"
       },
       "solution": {
-        "en": "`T` is `string`. The list has the type `readonly string[]`, the test takes a `string`, and the result is `string | undefined`. A list can have no element that passes, so the function needs a second possible result.",
-        "es": "`T` es `string`. La lista tiene el tipo `readonly string[]`, la prueba recibe un `string`, y el resultado es `string | undefined`. Una lista puede no tener ningún elemento que cumpla, así que la función necesita un segundo resultado posible."
+        "en": "The list contains texts, so `T` is `string`. Fill in the blank everywhere: the list is `readonly string[]`, the test takes a `string` and gives a yes or no, and the result is `string | undefined`. In this call there is a match. But the same function will meet other lists one day, and in some of them nothing passes the test. The type has to be honest about that.",
+        "es": "La lista contiene textos, así que `T` es `string`. Rellena el hueco en todas partes: la lista es `readonly string[]`, la prueba recibe un `string` y da un sí o un no, y el resultado es `string | undefined`. En esta llamada hay una coincidencia. Pero la misma función encontrará algún día otras listas, y en alguna no pasará la prueba ningún elemento. El tipo tiene que ser honesto con eso."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Names the type of T. Gives the type of the list. Gives the type of the test. Explains undefined.",
-        "es": "Una respuesta completa cumple cuatro criterios. Nombra el tipo de T. Da el tipo de la lista. Da el tipo de la prueba. Explica undefined."
+        "en": "A complete answer does four things. You say what `T` stands for in this call. You write the type of the list. You write the type of the test. You explain why there may be no result.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué representa `T` en esta llamada. Escribes el tipo de la lista. Escribes el tipo de la prueba. Explicas por qué puede no haber resultado."
       },
       "fixtures": [
         "M17-LAST-B-CODE",
@@ -3268,8 +3268,8 @@
       ],
       "hints": [
         {
-          "en": "Look at the elements of the list.",
-          "es": "Mira los elementos de la lista."
+          "en": "What's the list made of? Put that in every place where you see a T.",
+          "es": "¿De qué está hecha la lista? Ponlo en todos los sitios donde veas una T."
         }
       ]
     },
@@ -3295,16 +3295,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`firstAny(items: any[]): any` and `firstOf<T>(items: readonly T[]): T | undefined` both return the first element. For a list of members `{ name: string }`, compare the expressions `firstAny(members).nmae` and `firstOf(members)?.nmae`. Say what the compiler and the program do in each case.",
-        "es": "`firstAny(items: any[]): any` y `firstOf<T>(items: readonly T[]): T | undefined` devuelven las dos el primer elemento. Para una lista de miembros `{ name: string }`, compara las expresiones `firstAny(members).nmae` y `firstOf(members)?.nmae`. Di qué hacen el compilador y el programa en cada caso."
+        "en": "`firstAny(items: any[]): any` and `firstOf<T>(items: readonly T[]): T | undefined` both give the first element. You have a list of members `{ name: string }`, and you're in a hurry, so you type `nmae`. Compare `firstAny(members).nmae` with `firstOf(members)?.nmae`. What does the compiler say in each case, and what would happen when you run it? What does the `T` remember that `any` has forgotten?",
+        "es": "`firstAny(items: any[]): any` y `firstOf<T>(items: readonly T[]): T | undefined` dan las dos el primer elemento. Tienes una lista de miembros `{ name: string }`, y tienes prisa, así que tecleas `nmae`. Compara `firstAny(members).nmae` con `firstOf(members)?.nmae`. ¿Qué dice el compilador en cada caso y qué pasaría al ejecutarlo? ¿Qué recuerda la `T` que `any` ha olvidado?"
       },
       "solution": {
-        "en": "The first expression compiles, because the result is `any`. At runtime it gives `undefined`. The second one does not compile, because the result is a member and a member has no field `nmae`. The type variable keeps the connection between the list and the result.",
-        "es": "La primera expresión compila, porque el resultado es `any`. En ejecución da `undefined`. La segunda no compila, porque el resultado es un miembro y un miembro no tiene el campo `nmae`. La variable de tipo conserva la relación entre la lista y el resultado."
+        "en": "`firstAny` gives you an `any`, and with `any` everything compiles, so the spelling mistake goes unnoticed. When you run it, you get `undefined`, and you may not find out for a long time. With `firstOf` the compiler stops you, because the result is a member, and a member has no field `nmae`. That's what `T` does for you: it remembers that what comes out is of the same kind as what went in.",
+        "es": "`firstAny` te da un `any`, y con `any` todo compila, así que la errata pasa inadvertida. Al ejecutarlo obtienes `undefined`, y puede que tardes mucho en enterarte. Con `firstOf` el compilador te para, porque el resultado es un miembro, y un miembro no tiene ningún campo `nmae`. Eso hace la `T` por ti: recuerda que lo que sale es de la misma clase que lo que entró."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the version with any compiles. Names the value at runtime. Says that the generic version gives an error. Explains what T keeps.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que la versión con any compila. Nombra el valor en ejecución. Dice que la versión genérica da un error. Explica qué conserva T."
+        "en": "A complete answer does four things. You say what the compiler does with the version that uses `any`. You say what the program really finds under the misspelled name. You say what the compiler does with the generic version. You explain that `T` connects the result with the list.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué hace el compilador con la versión que usa `any`. Dices qué encuentra de verdad el programa bajo el nombre mal escrito. Dices qué hace el compilador con la versión genérica. Explicas que `T` conecta el resultado con la lista."
       },
       "fixtures": [
         "M17-ANY-TYPO-COMPILES",
@@ -3312,8 +3312,8 @@
       ],
       "hints": [
         {
-          "en": "Which result type does each function have for this list?",
-          "es": "¿Qué tipo de resultado tiene cada función con esta lista?"
+          "en": "Which type does each function give back for this list?",
+          "es": "¿Qué tipo devuelve cada función con esta lista?"
         }
       ]
     },
@@ -3339,16 +3339,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"For each list of records with a year, the office finds the latest year.\" Write `latestYear` with a constraint that names only the field that the rule uses. Say what happens with a list of claims, with a list of numbers and with an empty list.",
-        "es": "Regla ficticia: «Para cada lista de registros con un año, la oficina encuentra el año más reciente». Escribe `latestYear` con una restricción que nombre solo el campo que usa la regla. Di qué pasa con una lista de reclamaciones, con una lista de números y con una lista vacía."
+        "en": "A fictional rule says: \"For each list of records with a year, the office finds the latest year.\" Write `latestYear` for any kind of record, and ask only for the one field that the rule needs. What happens if you give it a list of claims? And a list of numbers? What should it give for an empty list, and how does its type say so?",
+        "es": "Una regla ficticia dice: «En cada lista de registros con un año, la oficina busca el año más reciente». Escribe `latestYear` para cualquier clase de registro y pide solo el único campo que necesita la regla. ¿Qué pasa si le das una lista de reclamaciones? ¿Y una lista de números? ¿Qué debería dar con una lista vacía, y cómo lo dice su tipo?"
       },
       "solution": {
-        "en": "`latestYear<T extends { readonly year: number }>(records: readonly T[]): number | undefined`. A list of claims compiles when each claim has a numeric `year`, and other fields are permitted. A list of numbers does not compile. For an empty list there is no year, so the function returns `undefined`.",
-        "es": "`latestYear<T extends { readonly year: number }>(records: readonly T[]): number | undefined`. Una lista de reclamaciones compila cuando cada reclamación tiene un `year` numérico, y se permiten otros campos. Una lista de números no compila. Con una lista vacía no hay año, así que la función devuelve `undefined`."
+        "en": "`latestYear<T extends { readonly year: number }>(records: readonly T[]): number | undefined`. Claims are fine, as long as each has a `year` that's a number, and it doesn't matter what else they have. A list of numbers is refused, because a number like 2025 is a year to you, but it has no field `year`. An empty list has no latest year, so the function gives `undefined`, and its type warns the caller.",
+        "es": "`latestYear<T extends { readonly year: number }>(records: readonly T[]): number | undefined`. Las reclamaciones valen, con tal de que cada una tenga un `year` que sea un número, y da igual qué más tengan. Una lista de números se rechaza, porque un número como 2025 es un año para ti, pero no tiene ningún campo `year`. Una lista vacía no tiene un año más reciente, así que la función da `undefined`, y su tipo avisa a quien la llama."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the constraint with the field year only. Says that additional fields are permitted. Says that a list of numbers does not compile. Treats the empty list.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la restricción solo con el campo year. Dice que se permiten campos adicionales. Dice que una lista de números no compila. Trata la lista vacía."
+        "en": "A complete answer does four things. You write a constraint with just the field for the year. You say that records with more fields are welcome. You say why plain numbers are refused. You decide what to give for an empty list.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una restricción con el campo del año y nada más. Dices que los registros con más campos son bienvenidos. Dices por qué se rechazan los números sueltos. Decides qué dar con una lista vacía."
       },
       "fixtures": [
         "M17-LATEST-YEAR-RESULT",
@@ -3356,8 +3356,8 @@
       ],
       "hints": [
         {
-          "en": "Which single field does the function read?",
-          "es": "¿Qué único campo lee la función?"
+          "en": "Which one field does the function really have to look at?",
+          "es": "¿Cuál es el único campo que la función tiene que mirar de verdad?"
         }
       ]
     },
@@ -3383,16 +3383,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`interface Payment { plan: string; cents: number; paid: boolean }` and `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Write `keyof Payment`. Say which type `valuesOf(payments, 'cents')` has and why `valuesOf(payments, 'cent')` is an error. Compare this with a parameter `field: string`.",
-        "es": "`interface Payment { plan: string; cents: number; paid: boolean }` y `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Escribe `keyof Payment`. Di qué tipo tiene `valuesOf(payments, 'cents')` y por qué `valuesOf(payments, 'cent')` es un error. Compáralo con un parámetro `field: string`."
+        "en": "You have `interface Payment { plan: string; cents: number; paid: boolean }` and `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Write out `keyof Payment`. What's the type of `valuesOf(payments, 'cents')`? Why is `valuesOf(payments, 'cent')` an error? And what would you lose if the parameter were simply `field: string`?",
+        "es": "Tienes `interface Payment { plan: string; cents: number; paid: boolean }` y `function valuesOf<T, K extends keyof T>(records: readonly T[], field: K): T[K][]`. Escribe entero `keyof Payment`. ¿Qué tipo tiene `valuesOf(payments, 'cents')`? ¿Por qué es un error `valuesOf(payments, 'cent')`? ¿Y qué perderías si el parámetro fuera simplemente `field: string`?"
       },
       "solution": {
-        "en": "`keyof Payment` is `'plan' | 'cents' | 'paid'`. For `'cents'`, `T[K]` is `number`, so the result is `number[]`. The text `'cent'` is not in the union. With `field: string` the compiler knows no connection between the text and the record, so it cannot check the name or give the type of the value.",
-        "es": "`keyof Payment` es `'plan' | 'cents' | 'paid'`. Con `'cents'`, `T[K]` es `number`, así que el resultado es `number[]`. El texto `'cent'` no está en la unión. Con `field: string` el compilador no conoce ninguna relación entre el texto y el registro, así que no puede comprobar el nombre ni dar el tipo del valor."
+        "en": "`keyof Payment` is `'plan' | 'cents' | 'paid'`. In the field `'cents'` there's a `number`, so `valuesOf(payments, 'cents')` is a `number[]`. The text `'cent'` isn't one of the three names, so it's refused. With `field: string` you could pass any text at all. The compiler couldn't tell a real name from a misspelled one, and it wouldn't know what kind of value to expect either.",
+        "es": "`keyof Payment` es `'plan' | 'cents' | 'paid'`. En el campo `'cents'` hay un `number`, así que `valuesOf(payments, 'cents')` es un `number[]`. El texto `'cent'` no es uno de los tres nombres, así que se rechaza. Con `field: string` podrías pasar cualquier texto. El compilador no podría distinguir un nombre real de uno mal escrito, y tampoco sabría qué clase de valor esperar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the union of the field names. Gives the type of the result. Explains the error for cent. Explains what a string parameter loses.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la unión de los nombres de campo. Da el tipo del resultado. Explica el error con cent. Explica qué pierde un parámetro string."
+        "en": "A complete answer does four things. You write out all the field names. You give the type of the list that comes back. You explain why the misspelled name is refused. You say what the compiler can no longer check with a plain text.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes todos los nombres de campo. Das el tipo de la lista que vuelve. Explicas por qué se rechaza el nombre mal escrito. Dices qué deja de poder comprobar el compilador con un texto cualquiera."
       },
       "fixtures": [
         "M17-PAYMENT-KEY-COUNT",
@@ -3400,8 +3400,8 @@
       ],
       "hints": [
         {
-          "en": "Write the names of the fields as a union.",
-          "es": "Escribe los nombres de los campos como una unión."
+          "en": "List the field names first. Then see which ones the calls use.",
+          "es": "Haz primero la lista de los nombres de campo. Después mira cuáles usan las llamadas."
         }
       ]
     },
@@ -3427,16 +3427,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. Say what `Page` and `Page<number>` mean. A page has 2 rows and `next` is 3, and the last page has 1 row and `next` is `null`. Explain how a loop uses `next` and which value the type makes you treat.",
-        "es": "`type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. Di qué significan `Page` y `Page<number>`. Una página tiene 2 filas y `next` es 3, y la última página tiene 1 fila y `next` es `null`. Explica cómo usa `next` un bucle y qué valor te obliga a tratar el tipo."
+        "en": "Here's a type with a default: `type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. What do `Page` and `Page<number>` mean? The first page has 2 rows, and its `next` is 3. The last page has 1 row, and its `next` is `null`. How does a loop know when to stop? And which case does the type force you to think about before you use `next` as a number?",
+        "es": "Este es un tipo con un valor por defecto: `type Page<T = string> = { readonly rows: readonly T[]; readonly next: number | null }`. ¿Qué significan `Page` y `Page<number>`? La primera página tiene 2 filas, y su `next` es 3. La última página tiene 1 fila, y su `next` es `null`. ¿Cómo sabe un bucle cuándo parar? ¿Y en qué caso te obliga a pensar el tipo antes de usar `next` como número?"
       },
       "solution": {
-        "en": "`Page` alone is `Page<string>`, so its rows are texts. `Page<number>` has rows that are numbers. The loop reads the rows, and it stops when `next` is `null`. The type makes you treat `null` before you use `next` as a number.",
-        "es": "`Page` solo es `Page<string>`, así que sus filas son textos. `Page<number>` tiene filas que son números. El bucle lee las filas y se detiene cuando `next` es `null`. El tipo te obliga a tratar `null` antes de usar `next` como un número."
+        "en": "A plain `Page` is `Page<string>`, so its rows are texts. In a `Page<number>` the rows are numbers. The loop reads the rows, looks at `next` and fetches that page, until `next` is `null`. Then there's nothing more to fetch. Because the type says `number | null`, the compiler won't let you use `next` as a number until you've dealt with the `null`. It reminds you to stop.",
+        "es": "Un `Page` a secas es `Page<string>`, así que sus filas son textos. En un `Page<number>` las filas son números. El bucle lee las filas, mira `next` y pide esa página, hasta que `next` es `null`. Entonces ya no queda nada que pedir. Como el tipo dice `number | null`, el compilador no te deja usar `next` como número hasta que te hayas ocupado del `null`. Te recuerda que hay que parar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that Page is Page<string>. Explains Page<number>. Explains the use of next. Names the value null.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que Page es Page<string>. Explica Page<number>. Explica el uso de next. Nombra el valor null."
+        "en": "A complete answer does four things. You say what the plain name means. You say what changes when you write a type in the brackets. You explain how the loop goes on and when it stops. You say which case you have to deal with first.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué significa el nombre a secas. Dices qué cambia cuando escribes un tipo entre los corchetes angulares. Explicas cómo sigue el bucle y cuándo se para. Dices de qué caso tienes que ocuparte primero."
       },
       "fixtures": [
         "M17-DEFAULT-ROW-TYPE",
@@ -3444,8 +3444,8 @@
       ],
       "hints": [
         {
-          "en": "What does TypeScript use when no type argument is written?",
-          "es": "¿Qué usa TypeScript cuando no se escribe ningún argumento de tipo?"
+          "en": "What does TypeScript use when nobody fills in the type?",
+          "es": "¿Qué usa TypeScript cuando nadie rellena el tipo?"
         }
       ]
     },

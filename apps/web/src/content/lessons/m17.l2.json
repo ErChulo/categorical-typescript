@@ -124,16 +124,16 @@
   },
   "objectives": [
     {
-      "en": "Give a type variable only the fields that the rule needs.",
-      "es": "Dar a una variable de tipo solo los campos que la regla necesita."
+      "en": "Ask a type variable for just the fields that your rule needs.",
+      "es": "Pedirle a una variable de tipo solo los campos que necesita tu regla."
     },
     {
-      "en": "Use `keyof` so that a field name is checked.",
-      "es": "Usar `keyof` para que se compruebe el nombre de un campo."
+      "en": "Pass the name of a field around in such a way that the compiler can check it.",
+      "es": "Pasar el nombre de un campo de modo que el compilador pueda comprobarlo."
     },
     {
-      "en": "Read a default for a type variable.",
-      "es": "Leer un tipo por defecto para una variable de tipo."
+      "en": "Read a type variable that comes with a default.",
+      "es": "Leer una variable de tipo que trae un valor por defecto."
     }
   ],
   "sections": [
@@ -144,38 +144,38 @@
       },
       "paragraphs": [
         {
-          "en": "It is the last day of the month, and each team wants its records counted. Nobody wants to write the same count three times.",
-          "es": "Es el último día del mes y cada equipo quiere contar sus registros. Nadie quiere escribir el mismo recuento tres veces."
+          "en": "It's the last day of the month, and everybody wants something counted. How many members are there in each plan? How many claims? How many payments? And then, five minutes before you go home: \"Could we have that by office as well?\"",
+          "es": "Es el último día del mes, y todo el mundo quiere que le cuenten algo. ¿Cuántos miembros hay en cada plan? ¿Cuántas reclamaciones? ¿Cuántos pagos? Y entonces, cinco minutos antes de irte a casa: «¿Lo podríamos tener también por oficina?»."
         },
         {
           "en": "The rule (fictional): \"At the end of the month, the office counts the records of each plan. The same count is necessary for members, for claims and for payments. A later report counts the same records by office.\"",
-          "es": "La regla (ficticia): «Al final del mes, la oficina cuenta los registros de cada plan. Se necesita el mismo recuento para miembros, reclamaciones y pagos. Un informe posterior cuenta los mismos registros por oficina»."
+          "es": "La regla (ficticia): «A final de mes, la oficina cuenta los registros de cada plan. Hace falta el mismo recuento para los miembros, para las reclamaciones y para los pagos. Un informe posterior cuenta los mismos registros por oficina»."
         },
         {
-          "en": "The three kinds of record are different. The rule uses only one common part: each record has a plan.",
-          "es": "Los tres tipos de registro son distintos. La regla usa solo una parte común: cada registro tiene un plan."
+          "en": "Members, claims and payments have little in common. But for this job we don't need much: all that matters is that each record says which plan it belongs to.",
+          "es": "Los miembros, las reclamaciones y los pagos tienen poco en común. Pero para este trabajo no necesitamos mucho: lo único que importa es que cada registro diga a qué plan pertenece."
         }
       ]
     },
     {
       "heading": {
-        "en": "Copy the count",
-        "es": "Copia el recuento"
+        "en": "Copy, paste, change the name",
+        "es": "Copiar, pegar, cambiar el nombre"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one function for members: it reads `member.plan` and adds 1. For claims you copy it. Each copy differs only in the type of the list.",
-          "es": "La solución simple es una función para miembros: lee `member.plan` y suma 1. Para reclamaciones la copias. Cada copia se diferencia solo en el tipo de la lista."
+          "en": "You write a function for members. It goes through the list, looks at `member.plan` and adds 1 to the right number. Then come the claims, so you copy it and change `member` to `claim`. Nothing else is different.",
+          "es": "Escribes una función para los miembros. Recorre la lista, mira `member.plan` y suma 1 al número correspondiente. Después llegan las reclamaciones, así que la copias y cambias `member` por `claim`. No hay ninguna otra diferencia."
         },
         {
-          "en": "Lesson 17.1 suggests a type variable. But `item.plan` does not compile for a free `T`, because `T` can be a type without a plan. The compiler gives TS2339. The rule needs something between one fixed type and every type.",
-          "es": "La lección 17.1 sugiere una variable de tipo. Pero `item.plan` no compila con un `T` libre, porque `T` puede ser un tipo sin plan. El compilador da TS2339. La regla necesita algo entre un tipo fijo y todos los tipos."
+          "en": "\"I know this one,\" you say, \"lesson 17.1!\", and you reach for a type variable. But the compiler won't have it: `item.plan` gives TS2339. And it's right. `T` could be anything, and not everything has a plan. So a fixed type is too narrow, and a completely free one is too wide. We need something in between.",
+          "es": "«Esta me la sé —dices—, ¡lección 17.1!», y echas mano de una variable de tipo. Pero el compilador no quiere: `item.plan` da TS2339. Y tiene razón. `T` podría ser cualquier cosa, y no todo tiene un plan. Así que un tipo fijo es demasiado estrecho, y uno completamente libre es demasiado ancho. Necesitamos algo intermedio."
         }
       ],
       "predict": {
         "question": {
-          "en": "There are 3 kinds of record: members, claims and payments. The office wants a count by plan and a count by office for each. How many copies do you write?",
-          "es": "Hay 3 tipos de registro: miembros, reclamaciones y pagos. La oficina quiere un recuento por plan y otro por oficina para cada uno. ¿Cuántas copias escribes?"
+          "en": "There are 3 kinds of record: members, claims and payments. For each, the office wants a count by plan and a count by office. How many functions would you have to copy out?",
+          "es": "Hay 3 clases de registro: miembros, reclamaciones y pagos. Para cada una, la oficina quiere un recuento por plan y otro por oficina. ¿Cuántas funciones tendrías que copiar?"
         },
         "options": [
           {
@@ -185,8 +185,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The kinds and the fields multiply: each kind needs its two counts.",
-              "es": "Los tipos y los campos se multiplican: cada tipo necesita sus dos recuentos."
+              "en": "You've added 3 and 2. But every kind of record needs both counts, so they multiply.",
+              "es": "Has sumado 3 y 2. Pero cada clase de registro necesita los dos recuentos, así que se multiplican."
             }
           },
           {
@@ -196,8 +196,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "3 × 2 = 6. The next section writes one function with the two parts as parameters.",
-              "es": "3 × 2 = 6. La sección siguiente escribe una sola función con las dos partes como parámetros."
+              "en": "Right, 3 × 2 = 6. In a moment, all six will be one function that takes the records and the field as its inputs.",
+              "es": "Eso es, 3 × 2 = 6. Dentro de un momento, las seis serán una sola función que recibe los registros y el campo como entradas."
             }
           }
         ]
@@ -205,41 +205,41 @@
     },
     {
       "heading": {
-        "en": "Constraint, key and default",
-        "es": "Restricción, clave y tipo por defecto"
+        "en": "Anything, as long as it has a plan",
+        "es": "Lo que sea, con tal de que tenga un plan"
       },
       "paragraphs": [
         {
-          "en": "A constraint gives the minimum. `<T extends { readonly plan: string }>` accepts each type that has at least a text field `plan`. In the model of module 06, the word `extends` reads as \"is a subset of\". The function can use `plan` and nothing more.",
-          "es": "Una restricción da el mínimo. `<T extends { readonly plan: string }>` acepta cada tipo que tiene al menos un campo de texto `plan`. En el modelo del módulo 06, la palabra `extends` se lee «es un subconjunto de». La función puede usar `plan` y nada más."
+          "en": "\"You can bring anybody, as long as they can swim.\" That's a condition on a blank. In TypeScript it's called a **constraint**, and you write it with `extends`: `<T extends { readonly plan: string }>` means \"any type at all, as long as it has a `plan` that's a text\". A type with more fields is welcome. In return, the function may read `plan`, and nothing beyond that, because that's all it was promised.",
+          "es": "«Puedes traer a quien quieras, con tal de que sepa nadar». Eso es una condición sobre un hueco. En TypeScript se llama **restricción**, y se escribe con `extends`: `<T extends { readonly plan: string }>` significa «cualquier tipo, con tal de que tenga un `plan` que sea un texto». Un tipo con más campos es bienvenido. A cambio, la función puede leer `plan`, y nada más, porque es lo único que le han prometido."
         },
         {
-          "en": "The last sentence of the rule changes the field. `keyof T` is the union of the field names of `T`. The type `Row<K>` is a record that has a text in the field `K`. With `countBy(records, 'office')` the compiler checks that the field exists and that it is a text.",
-          "es": "La última frase de la regla cambia el campo. `keyof T` es la unión de los nombres de campo de `T`. El tipo `Row<K>` es un registro que tiene un texto en el campo `K`. Con `countBy(records, 'office')` el compilador comprueba que el campo exista y que sea un texto."
+          "en": "And \"by office as well\"? There the field itself changes, so it has to be an input too. But if you pass it as an ordinary text, nobody checks the spelling. TypeScript has an answer: `keyof T` is the type of all the field names of `T`, and only those. For our count we want a bit more, a field that exists and contains a text. That's what the helper type `Row<K>` says: \"a record with a text in the field `K`\". So `countBy(records, 'office')` is accepted only if every record really has an office.",
+          "es": "¿Y lo de «también por oficina»? Ahí cambia el propio campo, así que también tiene que ser una entrada. Pero si lo pasas como un texto cualquiera, nadie comprueba cómo está escrito. TypeScript tiene una respuesta: `keyof T` es el tipo de todos los nombres de campo de `T`, y solo de esos. Para nuestro recuento queremos algo más: un campo que exista y que contenga un texto. Eso dice el tipo auxiliar `Row<K>`: «un registro con un texto en el campo `K`». Así que `countBy(records, 'office')` solo se acepta si todos los registros tienen de verdad una oficina."
         },
         {
-          "en": "A default gives a type when nobody writes one. `Row<K extends string = 'plan'>` means that `Row` alone is `Row<'plan'>`. The common case is short, and the general case stays possible.",
-          "es": "Un tipo por defecto da un tipo cuando nadie escribe uno. `Row<K extends string = 'plan'>` significa que `Row` solo es `Row<'plan'>`. El caso común queda corto, y el caso general sigue siendo posible."
+          "en": "One last convenience. Most of the time you count by plan, and you'd rather not say so every time. A type variable can have a **default**: with `Row<K extends string = 'plan'>`, a plain `Row` means `Row<'plan'>`. The usual case is short, and the unusual one is still possible.",
+          "es": "Una última comodidad. Casi siempre cuentas por plan, y preferirías no tener que decirlo cada vez. Una variable de tipo puede tener un **valor por defecto**: con `Row<K extends string = 'plan'>`, `Row` a secas significa `Row<'plan'>`. El caso habitual es corto, y el menos habitual sigue siendo posible."
         }
       ]
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Does everybody get counted once?",
+        "es": "¿Se cuenta a cada uno una vez?"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that each record has the field and that the field is a text. It rejects a list of numbers and it rejects the field `age`. It does not check the count: a function that adds 2 has the same type.",
-          "es": "El compilador comprueba que cada registro tenga el campo y que el campo sea un texto. Rechaza una lista de números y rechaza el campo `age`. No comprueba el recuento: una función que suma 2 tiene el mismo tipo."
+          "en": "The compiler makes sure that every record has the field and that there's a text in it. A list of numbers is refused, and so is the field `age`, because an age isn't a text. But it doesn't watch the counting. If you add 2 each time by mistake, the type is still right.",
+          "es": "El compilador se asegura de que cada registro tenga el campo y de que haya un texto en él. Rechaza una lista de números, y también el campo `age`, porque una edad no es un texto. Pero no vigila el recuento. Si por error sumas 2 cada vez, el tipo sigue siendo correcto."
         },
         {
-          "en": "The tests sample members and claims, two fields and an empty list. They also check that the counts add up to the number of records.",
-          "es": "Las pruebas muestrean miembros y reclamaciones, dos campos y una lista vacía. También comprueban que los recuentos sumen el número de registros."
+          "en": "The tests count members and claims, by plan and by office, and an empty list. And then there's a clever little test at the end, one that needs no expected numbers: add up all the counts, and you must get the number of records.",
+          "es": "Las pruebas cuentan miembros y reclamaciones, por plan y por oficina, y una lista vacía. Y al final hay una prueba pequeña e ingeniosa que no necesita números esperados: suma todos los recuentos y tiene que salirte el número de registros."
         },
         {
-          "en": "Induction shows that this sum is always correct. An empty list has the sum 0 and 0 records. Each new record adds 1 to exactly one count, so the sum and the number of records grow together.",
-          "es": "La inducción muestra que esa suma siempre es correcta. Una lista vacía tiene la suma 0 y 0 registros. Cada registro nuevo suma 1 a un solo recuento, así que la suma y el número de registros crecen juntos."
+          "en": "Why must that always be so? Begin with an empty list: no records, and the counts add up to 0. Now add one record. It makes exactly one of the counts go up by exactly 1, so the sum goes up by 1, and so does the number of records. If they were equal before, they're equal after. And so it goes on, record after record, however long the list is. This way of arguing is called induction.",
+          "es": "¿Por qué tiene que ser siempre así? Empieza con una lista vacía: no hay registros, y los recuentos suman 0. Añade ahora un registro. Hace que exactamente uno de los recuentos suba exactamente en 1, así que la suma sube en 1, y el número de registros también. Si antes eran iguales, después también. Y así sucesivamente, registro tras registro, por larga que sea la lista. Esta forma de razonar se llama inducción."
         }
       ],
       "evidence": [
@@ -249,8 +249,8 @@
       ],
       "figure": {
         "caption": {
-          "en": "Path 1 counts each plan and adds the counts. Path 2 counts the records directly. The two paths give the same number for each list.",
-          "es": "El camino 1 cuenta cada plan y suma los recuentos. El camino 2 cuenta los registros directamente. Los dos caminos dan el mismo número con cada lista."
+          "en": "Path 1 counts each plan and then adds up the counts. Path 2 counts the records directly. For every list, they arrive at the same number.",
+          "es": "El camino 1 cuenta cada plan y después suma los recuentos. El camino 2 cuenta los registros directamente. Con cualquier lista llegan al mismo número."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -331,8 +331,8 @@
         },
         "check": {
           "question": {
-            "en": "A wrong `countBy` adds 2 for each record. How do you find the mistake?",
-            "es": "Un `countBy` incorrecto suma 2 por cada registro. ¿Cómo encuentras el error?"
+            "en": "Somebody writes a `countBy` that adds 2 for each record. How would you notice?",
+            "es": "Alguien escribe una `countBy` que suma 2 por cada registro. ¿Cómo te darías cuenta?"
           },
           "options": [
             {
@@ -342,8 +342,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "A test that compares the two paths fails for each list that is not empty.",
-                "es": "Una prueba que compara los dos caminos falla con cada lista que no está vacía."
+                "en": "Right. Compare the two paths, and the mistake shows up with any list that isn't empty.",
+                "es": "Eso es. Compara los dos caminos, y el error aparece con cualquier lista que no esté vacía."
               }
             },
             {
@@ -353,8 +353,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The wrong function has the same type, so it compiles.",
-                "es": "La función incorrecta tiene el mismo tipo, así que compila."
+                "en": "Unfortunately not. Texts go in, numbers come out, and the type is just what it should be.",
+                "es": "Por desgracia, no. Entran textos, salen números, y el tipo es justo el que debe ser."
               }
             }
           ]
@@ -381,8 +381,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. The first file counts members only. The second file counts each record that has the field.",
-      "es": "Continúa en pension-lab. El primer archivo cuenta solo miembros. El segundo cuenta cualquier registro que tenga el campo."
+      "en": "In `pension-lab`, begin with a function that can only count members, and end with one that counts anything you like, by any field you like.",
+      "es": "En `pension-lab`, empieza con una función que solo sabe contar miembros y termina con una que cuenta lo que quieras, por el campo que quieras."
     },
     "steps": [
       {
@@ -390,7 +390,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -399,8 +399,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "It works for members only.",
-          "es": "Funciona solo para miembros."
+          "en": "It works, but only for members.",
+          "es": "Funciona, pero solo con miembros."
         }
       },
       {
@@ -408,8 +408,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Row without an argument is Row<'plan'>. valuesOf uses keyof and accepts each field.",
-          "es": "Row sin argumento es Row<'plan'>. valuesOf usa keyof y acepta cualquier campo."
+          "en": "`countBy` is the general one. `countByPlan` is the comfortable one, with a plain `Row` that means `Row<'plan'>`. `valuesOf` takes any field that exists, even `age`, because it only looks and doesn't count.",
+          "es": "`countBy` es la general. `countByPlan` es la cómoda, con un `Row` a secas que significa `Row<'plan'>`. `valuesOf` acepta cualquier campo que exista, incluso `age`, porque solo mira y no cuenta."
         }
       },
       {
@@ -417,8 +417,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three marked lines are expected errors.",
-          "es": "Las tres líneas marcadas son errores esperados."
+          "en": "Three errors on purpose: numbers without a plan, a field that isn't a text, and a misspelled name.",
+          "es": "Tres errores a propósito: números que no tienen plan, un campo que no es un texto y un nombre mal escrito."
         }
       },
       {
@@ -426,8 +426,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test checks a property of the result, not one value.",
-          "es": "La última prueba comprueba una propiedad del resultado, no un valor."
+          "en": "The last test never says which counts it expects. It only asks whether they add up.",
+          "es": "La última prueba no dice nunca qué recuentos espera. Solo pregunta si la suma cuadra."
         }
       },
       {
@@ -435,8 +435,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -455,34 +455,34 @@
     {
       "id": "M17.L2.P1",
       "question": {
-        "en": "Give the type `keyof PlanMember`. Which of its values does `countBy` accept, and why?",
-        "es": "Da el tipo `keyof PlanMember`. ¿Cuáles de sus valores acepta `countBy` y por qué?"
+        "en": "Write out `keyof PlanMember`. With which of these names can you call `countBy`, and with which can't you?",
+        "es": "Escribe entero `keyof PlanMember`. ¿Con cuáles de estos nombres puedes llamar a `countBy` y con cuáles no?"
       },
       "answer": {
-        "en": "`'plan' | 'office' | 'age'`. `countBy` accepts `'plan'` and `'office'`, because those fields are texts. The field `age` is a number, so `PlanMember` is not a `Row<'age'>`.",
-        "es": "`'plan' | 'office' | 'age'`. `countBy` acepta `'plan'` y `'office'`, porque esos campos son textos. El campo `age` es un número, así que `PlanMember` no es un `Row<'age'>`."
+        "en": "It's `'plan' | 'office' | 'age'`. You can use `'plan'` and `'office'`, because there's a text in both. You can't use `'age'`. An age is a number, and `Row<'age'>` would want a text in that field.",
+        "es": "Es `'plan' | 'office' | 'age'`. Puedes usar `'plan'` y `'office'`, porque en los dos hay un texto. No puedes usar `'age'`. Una edad es un número, y `Row<'age'>` querría un texto en ese campo."
       }
     },
     {
       "id": "M17.L2.P2",
       "question": {
-        "en": "A colleague writes `<T extends PlanMember>` for `countByPlan`. It compiles. What is lost?",
-        "es": "Una persona del equipo escribe `<T extends PlanMember>` en `countByPlan`. Compila. ¿Qué se pierde?"
+        "en": "Somebody on your team writes `countByPlan` with `<T extends PlanMember>`. It compiles, and all the members are counted. What have they given away?",
+        "es": "Alguien de tu equipo escribe `countByPlan` con `<T extends PlanMember>`. Compila, y se cuentan todos los miembros. ¿A qué ha renunciado?"
       },
       "answer": {
-        "en": "The function no longer accepts claims, because a claim has no office and no age. The constraint asks for more than the rule uses. Write the smallest constraint that the body needs.",
-        "es": "La función ya no acepta reclamaciones, porque una reclamación no tiene oficina ni edad. La restricción pide más de lo que usa la regla. Escribe la restricción más pequeña que necesita el cuerpo."
+        "en": "You can't count claims with it any more. A claim has no office and no age, and this constraint insists on both, although the function never looks at them. So ask only for what you really read. It costs you nothing, and more people can use your function.",
+        "es": "Ya no se pueden contar reclamaciones con ella. Una reclamación no tiene oficina ni edad, y esta restricción exige las dos, aunque la función nunca las mira. Así que pide solo lo que de verdad lees. No te cuesta nada, y más gente puede usar tu función."
       }
     },
     {
       "id": "M17.L2.P3",
       "question": {
-        "en": "New fictional rule: \"For each list of records with an amount in cents, the office adds the amounts.\" Write the signature with a constraint. Say what the compiler checks and which fact it cannot check.",
-        "es": "Regla ficticia nueva: «Para cada lista de registros con un importe en céntimos, la oficina suma los importes». Escribe la firma con una restricción. Di qué comprueba el compilador y qué hecho no puede comprobar."
+        "en": "A new fictional rule: \"For each list of records with an amount in cents, the office adds the amounts.\" Write the first line of the function, with its constraint. What will the compiler check for you, and what won't it?",
+        "es": "Una nueva regla ficticia: «En cada lista de registros con un importe en céntimos, la oficina suma los importes». Escribe la primera línea de la función, con su restricción. ¿Qué comprobará por ti el compilador y qué no?"
       },
       "answer": {
-        "en": "`totalAmount<T extends { readonly amount: number }>(records: readonly T[]): number`. The compiler checks that each record has a numeric field `amount`. It cannot check that the number is in cents, and it cannot check that the function adds. A test and the predicate from lesson 5.1 cover these points for the inputs that you try.",
-        "es": "`totalAmount<T extends { readonly amount: number }>(records: readonly T[]): number`. El compilador comprueba que cada registro tenga un campo numérico `amount`. No puede comprobar que el número esté en céntimos ni que la función sume. Una prueba y el predicado de la lección 5.1 cubren esos puntos para las entradas que pruebas."
+        "en": "`totalAmount<T extends { readonly amount: number }>(records: readonly T[]): number`. The compiler checks that every record has an `amount` and that it's a number. It can't know whether that number means cents or euros, and it can't know whether you really add. For the amounts you have the check from lesson 5.1, and for the sum you have tests.",
+        "es": "`totalAmount<T extends { readonly amount: number }>(records: readonly T[]): number`. El compilador comprueba que cada registro tenga un `amount` y que sea un número. No puede saber si ese número son céntimos o euros, ni si de verdad sumas. Para los importes tienes la comprobación de la lección 5.1, y para la suma tienes las pruebas."
       }
     }
   ]
