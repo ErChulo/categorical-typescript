@@ -14730,12 +14730,12 @@
         {
           "id": "deep-policy-lens",
           "title": {
-            "en": "Reach a deep field",
-            "es": "Llega a un campo profundo"
+            "en": "Three levels down",
+            "es": "Tres niveles más abajo"
           },
           "prompt": {
-            "en": "A policy is `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Write three lenses for `holder`, `address` and `zone`, and compose them. Use the composed lens to add 1 to the zone. Say which data stays the same, and how many new objects the change makes.",
-            "es": "Una póliza es `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Escribe tres lentes para `holder`, `address` y `zone`, y componlas. Usa la lente compuesta para sumar 1 a la zona. Di qué datos quedan iguales y cuántos objetos nuevos crea el cambio."
+            "en": "A policy looks like this: `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Write three lenses, for `holder`, for `address` and for `zone`, and join them. Use the joined lens to add 1 to the zone. What stays as it was? And how many new objects does it take?",
+            "es": "Una póliza tiene esta forma: `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Escribe tres lentes, para `holder`, para `address` y para `zone`, y únelas. Usa la lente unida para sumar 1 a la zona. ¿Qué se queda como estaba? ¿Y cuántos objetos nuevos hacen falta?"
           },
           "bankItemIds": [
             "B-MA05-0032"
@@ -14745,32 +14745,32 @@
               "id": "lenses",
               "points": 5,
               "text": {
-                "en": "Writes one lens for each level.",
-                "es": "Escribe una lente para cada nivel."
+                "en": "You write a lens for each level.",
+                "es": "Escribes una lente para cada nivel."
               }
             },
             {
               "id": "compose",
               "points": 5,
               "text": {
-                "en": "Composes in the correct order.",
-                "es": "Compone en el orden correcto."
+                "en": "You join them from the outside to the inside.",
+                "es": "Las unes de fuera hacia dentro."
               }
             },
             {
               "id": "same",
               "points": 5,
               "text": {
-                "en": "Names the fields that stay the same.",
-                "es": "Nombra los campos que quedan iguales."
+                "en": "You say which fields are the same as before.",
+                "es": "Dices qué campos son los mismos de antes."
               }
             },
             {
               "id": "objects",
               "points": 5,
               "text": {
-                "en": "Counts the new objects.",
-                "es": "Cuenta los objetos nuevos."
+                "en": "You count the objects that have to be made anew.",
+                "es": "Cuentas los objetos que hay que hacer de nuevo."
               }
             }
           ],
@@ -14778,38 +14778,54 @@
             {
               "id": "deep-lens-objects",
               "prompt": {
-                "en": "How many new objects does the change make? Give a number.",
-                "es": "¿Cuántos objetos nuevos crea el cambio? Da un número."
+                "en": "How many new objects does the change make?",
+                "es": "¿Cuántos objetos nuevos hace el cambio?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Whoever contains something new must be new as well, all the way up.",
+                "es": "Lo que contiene algo nuevo tiene que ser nuevo también, y así hasta arriba."
+              },
+              "why": {
+                "en": "A new address, so a new holder, so a new policy.",
+                "es": "Una dirección nueva, así que un titular nuevo, así que una póliza nueva."
+              }
             },
             {
               "id": "deep-lens-old-zone",
               "prompt": {
-                "en": "The old policy has the zone 4. Which zone does the old policy have after the change?",
-                "es": "La póliza antigua tiene la zona 4. ¿Qué zona tiene la póliza antigua después del cambio?"
+                "en": "In the old policy, the zone is 4. What's the zone in the old policy after the change?",
+                "es": "En la póliza antigua, la zona es 4. ¿Qué zona tiene la póliza antigua después del cambio?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Does `set` write into the old record?",
+                "es": "¿Escribe `set` en el registro antiguo?"
+              },
+              "why": {
+                "en": "Still 4. Only the new policy has a 5. The old one can stay in the archive.",
+                "es": "Sigue siendo 4. Solo la póliza nueva tiene un 5. La antigua puede quedarse en el archivo."
+              }
             }
           ]
         },
         {
           "id": "lens-laws-check",
           "title": {
-            "en": "Check two lenses with the laws",
-            "es": "Comprueba dos lentes con las leyes"
+            "en": "Do you find what you've put in?",
+            "es": "¿Encuentras lo que has puesto?"
           },
           "prompt": {
-            "en": "A record has a field `cents`. Lens (1) has `get` that reads `cents`, and `set` that writes `Math.max(0, cents)`. Lens (2) has `get` that reads `cents`, and `set` that writes the number with no change. For the record `{ cents: 5 }`, test the law `get(set(record, a)) = a` with `a = 7` and with `a = -3`. Say which lens is good, and correct the other one with a type or a check.",
-            "es": "Un registro tiene un campo `cents`. La lente (1) tiene un `get` que lee `cents` y un `set` que escribe `Math.max(0, cents)`. La lente (2) tiene un `get` que lee `cents` y un `set` que escribe el número sin cambio. Con el registro `{ cents: 5 }`, prueba la ley `get(set(record, a)) = a` con `a = 7` y con `a = -3`. Di qué lente es buena y corrige la otra con un tipo o una comprobación."
+            "en": "A record has a field `cents`, and both lenses read it with `get`. With `set`, lens (1) writes `Math.max(0, cents)`, and lens (2) writes the number just as it is. Take the record `{ cents: 5 }` and try the law `get(set(record, a)) = a`, first with `a = 7` and then with `a = -3`. Which lens is good? And how could you save the other one, with a type or with a check?",
+            "es": "Un registro tiene un campo `cents`, y las dos lentes lo leen con `get`. Con `set`, la lente (1) escribe `Math.max(0, cents)`, y la lente (2) escribe el número tal cual. Toma el registro `{ cents: 5 }` y prueba la ley `get(set(record, a)) = a`, primero con `a = 7` y después con `a = -3`. ¿Qué lente es buena? ¿Y cómo podrías salvar la otra, con un tipo o con una comprobación?"
           },
           "bankItemIds": [
             "B-MA04-0040"
@@ -14819,32 +14835,32 @@
               "id": "seven",
               "points": 5,
               "text": {
-                "en": "Tests the two lenses with 7.",
-                "es": "Prueba las dos lentes con 7."
+                "en": "You try both lenses with the first number.",
+                "es": "Pruebas las dos lentes con el primer número."
               }
             },
             {
               "id": "negative",
               "points": 5,
               "text": {
-                "en": "Finds the counterexample −3.",
-                "es": "Encuentra el contraejemplo −3."
+                "en": "You find the number that breaks the law.",
+                "es": "Encuentras el número que rompe la ley."
               }
             },
             {
               "id": "good",
               "points": 5,
               "text": {
-                "en": "Selects lens (2).",
-                "es": "Elige la lente (2)."
+                "en": "You say which lens you can trust.",
+                "es": "Dices de qué lente te puedes fiar."
               }
             },
             {
               "id": "correction",
               "points": 5,
               "text": {
-                "en": "Moves the check out of `set`.",
-                "es": "Saca la comprobación de `set`."
+                "en": "You find a better place for the check than `set`.",
+                "es": "Encuentras un sitio mejor que `set` para la comprobación."
               }
             }
           ],
@@ -14852,38 +14868,54 @@
             {
               "id": "lens-one-negative",
               "prompt": {
-                "en": "For lens (1), give `get(set(record, -3))`.",
-                "es": "En la lente (1), da `get(set(record, -3))`."
+                "en": "What does `get(set(record, -3))` give with lens (1)?",
+                "es": "¿Qué da `get(set(record, -3))` con la lente (1)?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "Which is larger, 0 or -3?",
+                "es": "¿Qué es mayor, 0 o -3?"
+              },
+              "why": {
+                "en": "You've put in −3 and you find 0. So the lens has changed your value on the way, and the law is broken.",
+                "es": "Has puesto −3 y encuentras 0. La lente te ha cambiado el valor por el camino, así que la ley está rota."
+              }
             },
             {
               "id": "lens-two-seven",
               "prompt": {
-                "en": "For lens (2), give `get(set(record, 7))`.",
-                "es": "En la lente (2), da `get(set(record, 7))`."
+                "en": "And what does `get(set(record, 7))` give with lens (2)?",
+                "es": "¿Y qué da `get(set(record, 7))` con la lente (2)?"
               },
               "answers": [
                 "7",
                 "seven",
                 "siete"
-              ]
+              ],
+              "hint": {
+                "en": "Lens (2) writes down just what you give it.",
+                "es": "La lente (2) apunta justo lo que le das."
+              },
+              "why": {
+                "en": "You've put in 7 and you find 7. That's just what the law wants.",
+                "es": "Has puesto 7 y encuentras 7. Es justo lo que quiere la ley."
+              }
             }
           ]
         },
         {
           "id": "lens-or-prism",
           "title": {
-            "en": "Select a lens or a prism",
-            "es": "Elige una lente o un prisma"
+            "en": "Might it be missing?",
+            "es": "¿Podría faltar?"
           },
           "prompt": {
-            "en": "Let `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }`, and let a member have the fields `name` and `contact`. For each path say if you need a lens, a prism or the two: (1) from the member to `name`, (2) from the contact to the phone case, (3) from the member to the phone number. Write `match` for (2).",
-            "es": "Sea `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }`, y tenga un miembro los campos `name` y `contact`. Di para cada ruta si necesitas una lente, un prisma o los dos: (1) del miembro a `name`, (2) del contacto al caso del teléfono, (3) del miembro al número de teléfono. Escribe `match` para (2)."
+            "en": "Take `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }`, and a member with the fields `name` and `contact`. Do you need a lens, a prism, or both to get (1) from the member to `name`, (2) from the contact to the phone case, (3) from the member to the phone number? And write the `match` for (2).",
+            "es": "Toma `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }` y un miembro con los campos `name` y `contact`. ¿Necesitas una lente, un prisma o ambas cosas para llegar (1) del miembro a `name`, (2) del contacto al caso del teléfono, (3) del miembro al número de teléfono? Escribe también el `match` de (2)."
           },
           "bankItemIds": [
             "B-MA02-0044"
@@ -14893,32 +14925,32 @@
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Uses a lens for (1).",
-                "es": "Usa una lente en (1)."
+                "en": "You choose the tool for something that's always there.",
+                "es": "Eliges la herramienta para algo que siempre está."
               }
             },
             {
               "id": "two",
               "points": 5,
               "text": {
-                "en": "Uses a prism for (2).",
-                "es": "Usa un prisma en (2)."
+                "en": "You choose the tool for something that may be missing.",
+                "es": "Eliges la herramienta para algo que puede faltar."
               }
             },
             {
               "id": "three",
               "points": 5,
               "text": {
-                "en": "Uses the two in order for (3).",
-                "es": "Usa los dos en orden en (3)."
+                "en": "You put the pieces of the long path in order.",
+                "es": "Pones en orden las piezas del camino largo."
               }
             },
             {
               "id": "match",
               "points": 5,
               "text": {
-                "en": "Gives the case or `undefined`.",
-                "es": "Da el caso o `undefined`."
+                "en": "You write a `match` that also has an answer for a mail contact.",
+                "es": "Escribes un `match` que también responde a un contacto por correo."
               }
             }
           ],
@@ -14926,36 +14958,52 @@
             {
               "id": "path-with-prism-count",
               "prompt": {
-                "en": "How many of the three paths need a prism? Give a number.",
-                "es": "¿Cuántas de las tres rutas necesitan un prisma? Da un número."
+                "en": "How many of the three paths need a prism?",
+                "es": "¿Cuántos de los tres caminos necesitan un prisma?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "On which paths could you arrive and find nothing?",
+                "es": "¿En qué caminos podrías llegar y no encontrar nada?"
+              },
+              "why": {
+                "en": "(2) and (3), because the contact might be a mail address. A name is always there.",
+                "es": "(2) y (3), porque el contacto podría ser una dirección de correo. El nombre siempre está."
+              }
             },
             {
               "id": "prism-match-mail",
               "prompt": {
-                "en": "Give the result of `match` for `{ kind: 'mail', address: 'Calle 1' }`.",
-                "es": "Da el resultado de `match` con `{ kind: 'mail', address: 'Calle 1' }`."
+                "en": "What does your `match` give for `{ kind: 'mail', address: 'Calle 1' }`?",
+                "es": "¿Qué da tu `match` con `{ kind: 'mail', address: 'Calle 1' }`?"
               },
               "answers": [
                 "undefined"
-              ]
+              ],
+              "hint": {
+                "en": "We're looking for a phone. Is there one here?",
+                "es": "Buscamos un teléfono. ¿Hay alguno aquí?"
+              },
+              "why": {
+                "en": "This is the other case, so the prism says `undefined`.",
+                "es": "Es el otro caso, así que el prisma dice `undefined`."
+              }
             }
           ]
         },
         {
           "id": "change-one-case",
           "title": {
-            "en": "Change one case in a list",
-            "es": "Cambia un caso en una lista"
+            "en": "Double the fees",
+            "es": "Duplica las tarifas"
           },
           "prompt": {
-            "en": "The list is `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. Fictional rule: \"Each fee doubles. A refund does not change.\" Write `overFees(change)`, which changes the cents of each fee and keeps the order. Use it for the rule. Then use it with the identity, and say which law you see.",
-            "es": "La lista es `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. Regla ficticia: «Cada comisión se duplica. Un reembolso no cambia». Escribe `overFees(change)`, que cambia los céntimos de cada comisión y conserva el orden. Úsala para la regla. Después úsala con la identidad y di qué ley ves."
+            "en": "The list is `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. A fictional rule says: \"Each fee doubles. A refund does not change.\" Write `overFees(change)`, which changes the cents of every fee and keeps the order. Then use it for the rule. What happens if you give it the identity, and which law is that?",
+            "es": "La lista es `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. Una regla ficticia dice: «Cada tarifa se duplica. Un reembolso no cambia». Escribe `overFees(change)`, que cambia los céntimos de cada tarifa y conserva el orden. Úsala después para la regla. ¿Qué pasa si le das la identidad, y qué ley es esa?"
           },
           "bankItemIds": [
             "B-TS09-0006"
@@ -14965,32 +15013,32 @@
               "id": "path",
               "points": 5,
               "text": {
-                "en": "Separates the path from the change.",
-                "es": "Separa la ruta del cambio."
+                "en": "You keep the path and the change apart.",
+                "es": "Mantienes separados el camino y el cambio."
               }
             },
             {
               "id": "refund",
               "points": 5,
               "text": {
-                "en": "Does not change the refund.",
-                "es": "No cambia el reembolso."
+                "en": "You leave the refund in peace.",
+                "es": "Dejas en paz el reembolso."
               }
             },
             {
               "id": "order",
               "points": 5,
               "text": {
-                "en": "Keeps the order and the length.",
-                "es": "Conserva el orden y la longitud."
+                "en": "You keep the list as long as it was, and in the same order.",
+                "es": "Conservas la longitud y el orden de la lista."
               }
             },
             {
               "id": "law",
               "points": 5,
               "text": {
-                "en": "Names the identity law.",
-                "es": "Nombra la ley de identidad."
+                "en": "You recognize the law about the change that does nothing.",
+                "es": "Reconoces la ley del cambio que no hace nada."
               }
             }
           ],
@@ -14998,34 +15046,50 @@
             {
               "id": "fees-doubled-sum",
               "prompt": {
-                "en": "Give the sum, in cents, of the full list after the rule.",
-                "es": "Da la suma, en céntimos, de la lista completa después de la regla."
+                "en": "Add up all the cents in the list after the rule. What do you get?",
+                "es": "Suma todos los céntimos de la lista después de la regla. ¿Qué obtienes?"
               },
               "answers": [
                 "190"
-              ]
+              ],
+              "hint": {
+                "en": "Double only the fees, but add up everything.",
+                "es": "Duplica solo las tarifas, pero súmalo todo."
+              },
+              "why": {
+                "en": "80 + 90 + 20 = 190.",
+                "es": "80 + 90 + 20 = 190."
+              }
             },
             {
               "id": "fees-identity-sum",
               "prompt": {
-                "en": "Give the sum, in cents, of the full original list after `overFees` with the identity.",
-                "es": "Da la suma, en céntimos, de la lista original completa después de `overFees` con la identidad."
+                "en": "Now take the original list and use `overFees` with the identity. What's the sum of all the cents?",
+                "es": "Toma ahora la lista original y usa `overFees` con la identidad. ¿Cuánto suman todos los céntimos?"
               },
               "answers": [
                 "140"
-              ]
+              ],
+              "hint": {
+                "en": "The identity gives back what it gets.",
+                "es": "La identidad devuelve lo que recibe."
+              },
+              "why": {
+                "en": "Nothing has changed, so it's 40 + 90 + 10 = 140.",
+                "es": "No ha cambiado nada, así que son 40 + 90 + 10 = 140."
+              }
             }
           ]
         },
         {
           "id": "filter-breaks-law",
           "title": {
-            "en": "Find a path that breaks a law",
-            "es": "Encuentra una ruta que rompe una ley"
+            "en": "Off the path",
+            "es": "Fuera del camino"
           },
           "prompt": {
-            "en": "The path `overLow(change)` changes a number only if it is less than 100. Let `f` add 60 and `g` add 5. For the start value 50, calculate `overLow(g)(overLow(f)(50))` and `overLow((n) => g(f(n)))(50)`. Say which law fails. Then give a start value less than 100 for which the two results are equal.",
-            "es": "La ruta `overLow(change)` cambia un número solo si es menor que 100. Sea `f` sumar 60 y `g` sumar 5. Con el valor de inicio 50, calcula `overLow(g)(overLow(f)(50))` y `overLow((n) => g(f(n)))(50)`. Di qué ley falla. Después da un valor de inicio menor que 100 con el que los dos resultados sean iguales."
+            "en": "`overLow(change)` changes a number only if it's less than 100. `f` adds 60, and `g` adds 5. Start with 50 and work out `overLow(g)(overLow(f)(50))` and `overLow((n) => g(f(n)))(50)`. Which law is broken? Can you find a start below 100 for which nobody would notice?",
+            "es": "`overLow(change)` cambia un número solo si es menor que 100. `f` suma 60, y `g` suma 5. Empieza en 50 y calcula `overLow(g)(overLow(f)(50))` y `overLow((n) => g(f(n)))(50)`. ¿Qué ley se rompe? ¿Encuentras un comienzo menor que 100 con el que nadie se daría cuenta?"
           },
           "bankItemIds": [
             "B-MA04-0041"
@@ -15035,32 +15099,32 @@
               "id": "steps",
               "points": 5,
               "text": {
-                "en": "Calculates the two separate changes.",
-                "es": "Calcula los dos cambios separados."
+                "en": "You do the two changes one after the other.",
+                "es": "Haces los dos cambios uno detrás de otro."
               }
             },
             {
               "id": "composed",
               "points": 5,
               "text": {
-                "en": "Calculates the composed change.",
-                "es": "Calcula el cambio compuesto."
+                "en": "You do both changes in one go.",
+                "es": "Haces los dos cambios de una vez."
               }
             },
             {
               "id": "law",
               "points": 5,
               "text": {
-                "en": "Names the composition law.",
-                "es": "Nombra la ley de composición."
+                "en": "You give the broken law its name.",
+                "es": "Le pones nombre a la ley rota."
               }
             },
             {
               "id": "example",
               "points": 5,
               "text": {
-                "en": "Gives a start value of less than 40.",
-                "es": "Da un valor de inicio menor que 40."
+                "en": "You find a start for which both ways agree.",
+                "es": "Encuentras un comienzo con el que las dos maneras coinciden."
               }
             }
           ],
@@ -15068,22 +15132,38 @@
             {
               "id": "low-two-changes",
               "prompt": {
-                "en": "Give `overLow(g)(overLow(f)(50))`.",
-                "es": "Da `overLow(g)(overLow(f)(50))`."
+                "en": "What's `overLow(g)(overLow(f)(50))`?",
+                "es": "¿Cuánto es `overLow(g)(overLow(f)(50))`?"
               },
               "answers": [
                 "110"
-              ]
+              ],
+              "hint": {
+                "en": "After `f`, look again: is the number still below 100?",
+                "es": "Después de `f`, vuelve a mirar: ¿sigue el número por debajo de 100?"
+              },
+              "why": {
+                "en": "50 + 60 = 110, and that's over 100, so `g` isn't allowed to touch it.",
+                "es": "50 + 60 = 110, y eso pasa de 100, así que `g` ya no puede tocarlo."
+              }
             },
             {
               "id": "low-composed-change",
               "prompt": {
-                "en": "Give `overLow((n) => g(f(n)))(50)`.",
-                "es": "Da `overLow((n) => g(f(n)))(50)`."
+                "en": "And what's `overLow((n) => g(f(n)))(50)`?",
+                "es": "¿Y cuánto es `overLow((n) => g(f(n)))(50)`?"
               },
               "answers": [
                 "115"
-              ]
+              ],
+              "hint": {
+                "en": "Now the question is asked only once, at the start.",
+                "es": "Ahora la pregunta se hace una sola vez, al principio."
+              },
+              "why": {
+                "en": "50 is below 100, so both changes are made: 50 + 60 + 5 = 115.",
+                "es": "50 está por debajo de 100, así que se hacen los dos cambios: 50 + 60 + 5 = 115."
+              }
             }
           ]
         }

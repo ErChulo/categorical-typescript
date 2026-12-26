@@ -6580,16 +6580,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A policy is `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Write three lenses for `holder`, `address` and `zone`, and compose them. Use the composed lens to add 1 to the zone. Say which data stays the same, and how many new objects the change makes.",
-        "es": "Una póliza es `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Escribe tres lentes para `holder`, `address` y `zone`, y componlas. Usa la lente compuesta para sumar 1 a la zona. Di qué datos quedan iguales y cuántos objetos nuevos crea el cambio."
+        "en": "A policy looks like this: `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Write three lenses, for `holder`, for `address` and for `zone`, and join them. Use the joined lens to add 1 to the zone. What stays as it was? And how many new objects does it take?",
+        "es": "Una póliza tiene esta forma: `{ id: string; holder: { name: string; address: { city: string; zone: number } } }`. Escribe tres lentes, para `holder`, para `address` y para `zone`, y únelas. Usa la lente unida para sumar 1 a la zona. ¿Qué se queda como estaba? ¿Y cuántos objetos nuevos hacen falta?"
       },
       "solution": {
-        "en": "`const zone = compose(field<Policy>()('holder'), compose(field<Holder>()('address'), field<Address>()('zone')))` and `modify(zone, (n) => n + 1)`. The fields `id`, `name` and `city` stay the same. The change makes 3 new objects: the policy, the holder and the address. The old policy does not change.",
-        "es": "`const zone = compose(field<Policy>()('holder'), compose(field<Holder>()('address'), field<Address>()('zone')))` y `modify(zone, (n) => n + 1)`. Los campos `id`, `name` y `city` quedan iguales. El cambio crea 3 objetos nuevos: la póliza, el titular y la dirección. La póliza antigua no cambia."
+        "en": "`const zone = compose(field<Policy>()('holder'), compose(field<Holder>()('address'), field<Address>()('zone')))`, and then `modify(zone, (n) => n + 1)`. `id`, `name` and `city` are as they were. There are 3 new objects: the address, because its zone is new, the holder, because it has a new address, and the policy, because it has a new holder. And the old policy never notices.",
+        "es": "`const zone = compose(field<Policy>()('holder'), compose(field<Holder>()('address'), field<Address>()('zone')))`, y después `modify(zone, (n) => n + 1)`. `id`, `name` y `city` siguen como estaban. Hay 3 objetos nuevos: la dirección, porque su zona es nueva; el titular, porque tiene una dirección nueva; y la póliza, porque tiene un titular nuevo. Y la póliza antigua ni se entera."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes one lens for each level. Composes in the correct order. Names the fields that stay the same. Counts the new objects.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe una lente para cada nivel. Compone en el orden correcto. Nombra los campos que quedan iguales. Cuenta los objetos nuevos."
+        "en": "A complete answer does four things. You write a lens for each level. You join them from the outside to the inside. You say which fields are the same as before. You count the objects that have to be made anew.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una lente para cada nivel. Las unes de fuera hacia dentro. Dices qué campos son los mismos de antes. Cuentas los objetos que hay que hacer de nuevo."
       },
       "fixtures": [
         "M31-DEEP-LENS-OBJECTS",
@@ -6597,8 +6597,8 @@
       ],
       "hints": [
         {
-          "en": "Each level of the path needs a new object.",
-          "es": "Cada nivel de la ruta necesita un objeto nuevo."
+          "en": "Start at the zone and go up. What has to be new because something in it is new?",
+          "es": "Empieza en la zona y ve hacia arriba. ¿Qué tiene que ser nuevo porque lleva dentro algo nuevo?"
         }
       ]
     },
@@ -6625,16 +6625,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A record has a field `cents`. Lens (1) has `get` that reads `cents`, and `set` that writes `Math.max(0, cents)`. Lens (2) has `get` that reads `cents`, and `set` that writes the number with no change. For the record `{ cents: 5 }`, test the law `get(set(record, a)) = a` with `a = 7` and with `a = -3`. Say which lens is good, and correct the other one with a type or a check.",
-        "es": "Un registro tiene un campo `cents`. La lente (1) tiene un `get` que lee `cents` y un `set` que escribe `Math.max(0, cents)`. La lente (2) tiene un `get` que lee `cents` y un `set` que escribe el número sin cambio. Con el registro `{ cents: 5 }`, prueba la ley `get(set(record, a)) = a` con `a = 7` y con `a = -3`. Di qué lente es buena y corrige la otra con un tipo o una comprobación."
+        "en": "A record has a field `cents`, and both lenses read it with `get`. With `set`, lens (1) writes `Math.max(0, cents)`, and lens (2) writes the number just as it is. Take the record `{ cents: 5 }` and try the law `get(set(record, a)) = a`, first with `a = 7` and then with `a = -3`. Which lens is good? And how could you save the other one, with a type or with a check?",
+        "es": "Un registro tiene un campo `cents`, y las dos lentes lo leen con `get`. Con `set`, la lente (1) escribe `Math.max(0, cents)`, y la lente (2) escribe el número tal cual. Toma el registro `{ cents: 5 }` y prueba la ley `get(set(record, a)) = a`, primero con `a = 7` y después con `a = -3`. ¿Qué lente es buena? ¿Y cómo podrías salvar la otra, con un tipo o con una comprobación?"
       },
       "solution": {
-        "en": "For 7 both lenses give 7. For −3 lens (1) gives 0, so the law is false. Lens (2) gives −3. Lens (2) is good for all numbers. If a negative amount is not permitted, check the number before `set`, or use a branded type for amounts from 0. Then lens (1) also obeys the law on this smaller type.",
-        "es": "Con 7 las dos lentes dan 7. Con −3 la lente (1) da 0, así que la ley es falsa. La lente (2) da −3. La lente (2) es buena con todos los números. Si no se permite un importe negativo, comprueba el número antes de `set`, o usa un tipo con marca para importes desde 0. Entonces la lente (1) cumple también la ley con este tipo más pequeño."
+        "en": "With 7, both give 7, so you might think that all is well. With −3, lens (1) gives 0, and that isn't what you put in. Lens (2) gives −3, and it's good for every number. If negative amounts aren't allowed, don't let the lens correct them in secret. Check the number before you use `set`, or make a branded type for amounts from 0. For such amounts, lens (1) keeps the law too.",
+        "es": "Con 7, las dos dan 7, así que podrías pensar que todo va bien. Con −3, la lente (1) da 0, y no es lo que habías puesto. La lente (2) da −3, y es buena con cualquier número. Si no se permiten importes negativos, no dejes que la lente los corrija a escondidas. Comprueba el número antes de usar `set`, o haz un tipo con marca para importes desde 0. Con esos importes, la lente (1) también cumple la ley."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Tests the two lenses with 7. Finds the counterexample −3. Selects lens (2). Moves the check out of `set`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Prueba las dos lentes con 7. Encuentra el contraejemplo −3. Elige la lente (2). Saca la comprobación de `set`."
+        "en": "A complete answer does four things. You try both lenses with the first number. You find the number that breaks the law. You say which lens you can trust. You find a better place for the check than `set`.",
+        "es": "Una respuesta completa hace cuatro cosas. Pruebas las dos lentes con el primer número. Encuentras el número que rompe la ley. Dices de qué lente te puedes fiar. Encuentras un sitio mejor que `set` para la comprobación."
       },
       "fixtures": [
         "M31-LENS-ONE-NEGATIVE",
@@ -6642,8 +6642,8 @@
       ],
       "hints": [
         {
-          "en": "A law must be true for each value of the type.",
-          "es": "Una ley debe ser verdad con cada valor del tipo."
+          "en": "One good example isn't enough. Which number would make trouble for `Math.max(0, cents)`?",
+          "es": "No basta con un buen ejemplo. ¿Qué número le daría problemas a `Math.max(0, cents)`?"
         }
       ]
     },
@@ -6670,16 +6670,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Let `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }`, and let a member have the fields `name` and `contact`. For each path say if you need a lens, a prism or the two: (1) from the member to `name`, (2) from the contact to the phone case, (3) from the member to the phone number. Write `match` for (2).",
-        "es": "Sea `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }`, y tenga un miembro los campos `name` y `contact`. Di para cada ruta si necesitas una lente, un prisma o los dos: (1) del miembro a `name`, (2) del contacto al caso del teléfono, (3) del miembro al número de teléfono. Escribe `match` para (2)."
+        "en": "Take `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }`, and a member with the fields `name` and `contact`. Do you need a lens, a prism, or both to get (1) from the member to `name`, (2) from the contact to the phone case, (3) from the member to the phone number? And write the `match` for (2).",
+        "es": "Toma `type Contact = { kind: 'mail'; address: string } | { kind: 'phone'; number: string }` y un miembro con los campos `name` y `contact`. ¿Necesitas una lente, un prisma o ambas cosas para llegar (1) del miembro a `name`, (2) del contacto al caso del teléfono, (3) del miembro al número de teléfono? Escribe también el `match` de (2)."
       },
       "solution": {
-        "en": "(1) A lens: the name is always present. (2) A prism: the contact can be mail. (3) The two: a lens to `contact`, then the prism to the phone case, then a lens to `number`. `match` is `(c) => (c.kind === 'phone' ? c : undefined)`. A lens belongs to a product type, and a prism belongs to a sum type.",
-        "es": "(1) Una lente: el nombre está siempre. (2) Un prisma: el contacto puede ser correo. (3) Los dos: una lente a `contact`, después el prisma al caso del teléfono, y después una lente a `number`. `match` es `(c) => (c.kind === 'phone' ? c : undefined)`. Una lente pertenece a un tipo producto, y un prisma pertenece a un tipo suma."
+        "en": "(1) is a lens, because a member always has a name. (2) is a prism, because the contact may be a mail address. (3) needs both: a lens to `contact`, the prism to the phone case, and then a lens to `number`. `match` is `(c) => (c.kind === 'phone' ? c : undefined)`. It fits with what you know about types: a lens belongs to \"and\", a prism to \"or\".",
+        "es": "(1) es una lente, porque un miembro siempre tiene nombre. (2) es un prisma, porque el contacto puede ser una dirección de correo. (3) necesita ambas cosas: una lente hasta `contact`, el prisma hasta el caso del teléfono y después una lente hasta `number`. `match` es `(c) => (c.kind === 'phone' ? c : undefined)`. Encaja con lo que sabes de los tipos: una lente va con la «y», y un prisma, con la «o»."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Uses a lens for (1). Uses a prism for (2). Uses the two in order for (3). Gives the case or `undefined`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Usa una lente en (1). Usa un prisma en (2). Usa los dos en orden en (3). Da el caso o `undefined`."
+        "en": "A complete answer does four things. You choose the tool for something that's always there. You choose the tool for something that may be missing. You put the pieces of the long path in order. You write a `match` that also has an answer for a mail contact.",
+        "es": "Una respuesta completa hace cuatro cosas. Eliges la herramienta para algo que siempre está. Eliges la herramienta para algo que puede faltar. Pones en orden las piezas del camino largo. Escribes un `match` que también responde a un contacto por correo."
       },
       "fixtures": [
         "M31-PATH-WITH-PRISM-COUNT",
@@ -6687,8 +6687,8 @@
       ],
       "hints": [
         {
-          "en": "Can the part be absent?",
-          "es": "¿Puede faltar la parte?"
+          "en": "Go along each path and ask at each step: is this always there?",
+          "es": "Recorre cada camino y pregunta en cada paso: ¿esto está siempre?"
         }
       ]
     },
@@ -6714,16 +6714,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The list is `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. Fictional rule: \"Each fee doubles. A refund does not change.\" Write `overFees(change)`, which changes the cents of each fee and keeps the order. Use it for the rule. Then use it with the identity, and say which law you see.",
-        "es": "La lista es `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. Regla ficticia: «Cada comisión se duplica. Un reembolso no cambia». Escribe `overFees(change)`, que cambia los céntimos de cada comisión y conserva el orden. Úsala para la regla. Después úsala con la identidad y di qué ley ves."
+        "en": "The list is `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. A fictional rule says: \"Each fee doubles. A refund does not change.\" Write `overFees(change)`, which changes the cents of every fee and keeps the order. Then use it for the rule. What happens if you give it the identity, and which law is that?",
+        "es": "La lista es `[{ kind: 'fee', cents: 40 }, { kind: 'refund', cents: 90 }, { kind: 'fee', cents: 10 }]`. Una regla ficticia dice: «Cada tarifa se duplica. Un reembolso no cambia». Escribe `overFees(change)`, que cambia los céntimos de cada tarifa y conserva el orden. Úsala después para la regla. ¿Qué pasa si le das la identidad, y qué ley es esa?"
       },
       "solution": {
-        "en": "`overFees = (change) => (list) => list.map((e) => (e.kind === 'fee' ? { ...e, cents: change(e.cents) } : e))`. The cents are 80, 90 and 20. With the identity the list does not change. This is the identity law of the path.",
-        "es": "`overFees = (change) => (list) => list.map((e) => (e.kind === 'fee' ? { ...e, cents: change(e.cents) } : e))`. Los céntimos son 80, 90 y 20. Con la identidad la lista no cambia. Es la ley de identidad de la ruta."
+        "en": "`overFees = (change) => (list) => list.map((e) => (e.kind === 'fee' ? { ...e, cents: change(e.cents) } : e))`. For the rule, use `overFees((cents) => cents * 2)`, and the cents are then 80, 90 and 20. With the identity, the list stays as it is, and that's the identity law. The next rule about fees will take you one line.",
+        "es": "`overFees = (change) => (list) => list.map((e) => (e.kind === 'fee' ? { ...e, cents: change(e.cents) } : e))`. Para la regla, usa `overFees((cents) => cents * 2)`, y entonces los céntimos son 80, 90 y 20. Con la identidad, la lista se queda como está, y esa es la ley de la identidad. La próxima regla sobre tarifas te ocupará una línea."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Separates the path from the change. Does not change the refund. Keeps the order and the length. Names the identity law.",
-        "es": "Una respuesta completa cumple cuatro criterios. Separa la ruta del cambio. No cambia el reembolso. Conserva el orden y la longitud. Nombra la ley de identidad."
+        "en": "A complete answer does four things. You keep the path and the change apart. You leave the refund in peace. You keep the list as long as it was, and in the same order. You recognize the law about the change that does nothing.",
+        "es": "Una respuesta completa hace cuatro cosas. Mantienes separados el camino y el cambio. Dejas en paz el reembolso. Conservas la longitud y el orden de la lista. Reconoces la ley del cambio que no hace nada."
       },
       "fixtures": [
         "M31-FEES-DOUBLED-SUM",
@@ -6731,8 +6731,8 @@
       ],
       "hints": [
         {
-          "en": "The change receives only a number.",
-          "es": "El cambio recibe solo un número."
+          "en": "`change` only knows about numbers. Everything about lists and fees belongs in the path.",
+          "es": "`change` solo sabe de números. Todo lo de las listas y las tarifas va en el camino."
         }
       ]
     },
@@ -6758,16 +6758,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "The path `overLow(change)` changes a number only if it is less than 100. Let `f` add 60 and `g` add 5. For the start value 50, calculate `overLow(g)(overLow(f)(50))` and `overLow((n) => g(f(n)))(50)`. Say which law fails. Then give a start value less than 100 for which the two results are equal.",
-        "es": "La ruta `overLow(change)` cambia un número solo si es menor que 100. Sea `f` sumar 60 y `g` sumar 5. Con el valor de inicio 50, calcula `overLow(g)(overLow(f)(50))` y `overLow((n) => g(f(n)))(50)`. Di qué ley falla. Después da un valor de inicio menor que 100 con el que los dos resultados sean iguales."
+        "en": "`overLow(change)` changes a number only if it's less than 100. `f` adds 60, and `g` adds 5. Start with 50 and work out `overLow(g)(overLow(f)(50))` and `overLow((n) => g(f(n)))(50)`. Which law is broken? Can you find a start below 100 for which nobody would notice?",
+        "es": "`overLow(change)` cambia un número solo si es menor que 100. `f` suma 60, y `g` suma 5. Empieza en 50 y calcula `overLow(g)(overLow(f)(50))` y `overLow((n) => g(f(n)))(50)`. ¿Qué ley se rompe? ¿Encuentras un comienzo menor que 100 con el que nadie se daría cuenta?"
       },
       "solution": {
-        "en": "The first is 110: after `f` the number is 110, and the second change does not see it. The second is 115. The composition law fails, because the change moves the value out of the path. For the start value 10 both are 75. One good example does not prove the law.",
-        "es": "El primero es 110: después de `f` el número es 110, y el segundo cambio no lo ve. El segundo es 115. Falla la ley de composición, porque el cambio saca el valor de la ruta. Con el valor de inicio 10 los dos son 75. Un ejemplo bueno no demuestra la ley."
+        "en": "One after the other: `f` makes 110 out of 50, and that's too large for the path, so `g` walks past. You get 110. In one go, both changes arrive, and you get 115. So the law of composition is broken: the change has thrown the value off the path. With 10 you'd get 75 both ways and never suspect a thing. One example that works doesn't prove a law.",
+        "es": "Uno detrás de otro: `f` convierte 50 en 110, y eso es demasiado grande para el camino, así que `g` pasa de largo. Obtienes 110. De una vez, llegan los dos cambios, y obtienes 115. Así que se rompe la ley de la composición: el cambio ha echado el valor del camino. Con 10 obtendrías 75 de las dos maneras y no sospecharías nada. Un ejemplo que funciona no demuestra una ley."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the two separate changes. Calculates the composed change. Names the composition law. Gives a start value of less than 40.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula los dos cambios separados. Calcula el cambio compuesto. Nombra la ley de composición. Da un valor de inicio menor que 40."
+        "en": "A complete answer does four things. You do the two changes one after the other. You do both changes in one go. You give the broken law its name. You find a start for which both ways agree.",
+        "es": "Una respuesta completa hace cuatro cosas. Haces los dos cambios uno detrás de otro. Haces los dos cambios de una vez. Le pones nombre a la ley rota. Encuentras un comienzo con el que las dos maneras coinciden."
       },
       "fixtures": [
         "M31-LOW-TWO-CHANGES",
@@ -6775,8 +6775,8 @@
       ],
       "hints": [
         {
-          "en": "Check the condition again after the first change.",
-          "es": "Comprueba otra vez la condición después del primer cambio."
+          "en": "`overLow` asks its question each time it's called. How often is it called in each version?",
+          "es": "`overLow` hace su pregunta cada vez que la llaman. ¿Cuántas veces la llaman en cada versión?"
         }
       ]
     },

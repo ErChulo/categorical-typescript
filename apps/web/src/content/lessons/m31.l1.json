@@ -122,16 +122,16 @@
   },
   "objectives": [
     {
-      "en": "Write a lens for one field with `get` and `set`.",
-      "es": "Escribir una lente de un campo con `get` y `set`."
+      "en": "Write a lens for a field, with a way to read it and a way to change it.",
+      "es": "Escribir una lente para un campo, con una manera de leerlo y otra de cambiarlo."
     },
     {
-      "en": "Compose two lenses to reach a deep field.",
-      "es": "Componer dos lentes para llegar a un campo profundo."
+      "en": "Join two lenses to reach a field that lies deeper.",
+      "es": "Unir dos lentes para llegar a un campo más profundo."
     },
     {
-      "en": "Test the three lens laws.",
-      "es": "Probar las tres leyes de las lentes."
+      "en": "Test whether a lens keeps the three laws.",
+      "es": "Probar si una lente cumple las tres leyes."
     }
   ],
   "sections": [
@@ -142,38 +142,38 @@
       },
       "paragraphs": [
         {
-          "en": "The field that you want is two boxes deep. You must open them, change one thing, and close them with nothing lost.",
-          "es": "El campo que quieres está dentro de dos cajas. Debes abrirlas, cambiar una cosa y cerrarlas sin perder nada."
+          "en": "You want to change a light bulb, and it's in a lamp in a box in the attic. So you fetch the box, open it, take out the lamp, change the bulb, and then you put everything back the way it was. The bulb was the easy part.",
+          "es": "Quieres cambiar una bombilla, y está en una lámpara dentro de una caja en el desván. Así que bajas la caja, la abres, sacas la lámpara, cambias la bombilla y lo vuelves a dejar todo como estaba. La bombilla era lo fácil."
         },
         {
           "en": "The rule (fictional): \"A member has a job, and the job has a salary and a city. The office can raise the salary by a percentage, and it can correct the city. All the other data stays the same, and the old record stays in the archive.\"",
-          "es": "La regla (ficticia): «Un miembro tiene un empleo, y el empleo tiene un salario y una ciudad. La oficina puede subir el salario un porcentaje y puede corregir la ciudad. Todos los demás datos quedan iguales, y el registro antiguo queda en el archivo»."
+          "es": "La regla (ficticia): «Un miembro tiene un trabajo, y el trabajo tiene un salario y una ciudad. La oficina puede subir el salario en un porcentaje y puede corregir la ciudad. Todos los demás datos siguen igual, y el registro antiguo se queda en el archivo»."
         },
         {
-          "en": "The old record must not change. So each change makes a new record.",
-          "es": "El registro antiguo no debe cambiar. Por eso cada cambio crea un registro nuevo."
+          "en": "The last sentence matters. We mustn't touch the old record, so every change means a new record, in which almost everything is as before.",
+          "es": "La última frase importa. No podemos tocar el registro antiguo, así que cada cambio significa un registro nuevo en el que casi todo está como antes."
         }
       ]
     },
     {
       "heading": {
-        "en": "A spread at each level",
+        "en": "Three dots on every level",
         "es": "Tres puntos en cada nivel"
       },
       "paragraphs": [
         {
-          "en": "The simple solution writes a spread at each level: `{ ...member, job: { ...member.job, salary } }`. For two levels it is good code.",
-          "es": "La solución simple escribe tres puntos en cada nivel: `{ ...member, job: { ...member.job, salary } }`. Con dos niveles es buen código."
+          "en": "`{ ...member, job: { ...member.job, salary } }`. Copy the member, copy the job, put in the new salary. For two levels that's good code, and most programs never need more.",
+          "es": "`{ ...member, job: { ...member.job, salary } }`. Copia el miembro, copia el trabajo, pon el salario nuevo. Para dos niveles es buen código, y la mayoría de los programas nunca necesita más."
         },
         {
-          "en": "Each change repeats the full path. If you forget `...member.job`, the city is lost. TypeScript finds this mistake when the city is a required field, but not when it is optional.",
-          "es": "Cada cambio repite la ruta completa. Si olvidas `...member.job`, la ciudad se pierde. TypeScript encuentra este error cuando la ciudad es un campo requerido, pero no cuando es opcional."
+          "en": "But every change writes out the whole way down again, for the salary, for the city, for whatever comes next. And if you leave out `...member.job`, the city is gone. TypeScript notices that, as long as the city is required. If it's optional, TypeScript keeps quiet: a job without a city is allowed, after all.",
+          "es": "Pero cada cambio vuelve a escribir el camino entero hacia abajo, para el salario, para la ciudad, para lo que venga después. Y si te dejas `...member.job`, la ciudad desaparece. TypeScript lo nota mientras la ciudad sea obligatoria. Si es opcional, TypeScript se calla: al fin y al cabo, un trabajo sin ciudad está permitido."
         }
       ],
       "predict": {
         "question": {
-          "en": "Somebody changes the order in the spread and writes `job: { salary, ...member.job }`. All the fields are required. What occurs?",
-          "es": "Alguien cambia el orden en la copia y escribe `job: { salary, ...member.job }`. Todos los campos son obligatorios. ¿Qué ocurre?"
+          "en": "Somebody writes it the other way round: `job: { salary, ...member.job }`. All the fields are required. What happens?",
+          "es": "Alguien lo escribe al revés: `job: { salary, ...member.job }`. Todos los campos son obligatorios. ¿Qué pasa?"
         },
         "options": [
           {
@@ -183,30 +183,30 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The last value wins, and `...member.job` comes last with the old salary.",
-              "es": "Gana el último valor, y `...member.job` llega al final con el salario antiguo."
+              "en": "Whoever comes last wins, and here `...member.job` comes last, with the old salary in it.",
+              "es": "Gana quien llega el último, y aquí llega el último `...member.job`, que lleva dentro el salario antiguo."
             }
           },
           {
             "text": {
-              "en": "The record keeps the old salary, and nobody sees it.",
-              "es": "El registro conserva el salario antiguo, y nadie lo ve."
+              "en": "The old salary stays, and nobody notices.",
+              "es": "Se queda el salario antiguo y nadie se da cuenta."
             },
             "correct": false,
             "feedback": {
-              "en": "The record would keep the old salary, but the compiler sees that `salary` is always overwritten.",
-              "es": "El registro conservaría el salario antiguo, pero el compilador ve que `salary` se sobrescribe siempre."
+              "en": "The old salary would indeed win. But this time somebody does notice: the compiler sees that your `salary` can never survive.",
+              "es": "Ganaría, efectivamente, el salario antiguo. Pero esta vez alguien se da cuenta: el compilador ve que tu `salary` no puede sobrevivir nunca."
             }
           },
           {
             "text": {
-              "en": "The compiler shows an error.",
-              "es": "El compilador muestra un error."
+              "en": "The compiler complains.",
+              "es": "El compilador protesta."
             },
             "correct": true,
             "feedback": {
-              "en": "The error is TS2783: `...member.job` always overwrites `salary`. The order in a spread is part of the meaning.",
-              "es": "El error es TS2783: `...member.job` sobrescribe siempre `salary`. El orden en una copia es parte del significado."
+              "en": "Right. It's error TS2783: `salary` is always overwritten by `...member.job`. The order means something.",
+              "es": "Eso es. Es el error TS2783: `...member.job` siempre machaca a `salary`. El orden significa algo."
             }
           }
         ]
@@ -214,21 +214,21 @@
     },
     {
       "heading": {
-        "en": "Lenses",
-        "es": "Lentes"
+        "en": "A path you can hold in your hand",
+        "es": "Un camino que cabe en la mano"
       },
       "paragraphs": [
         {
-          "en": "A `Lens<S, A>` is a path as a value. `get` reads the part `A` from the full record `S`. `set` gives a new full record with a new part.",
-          "es": "Una `Lens<S, A>` es una ruta como valor. `get` lee la parte `A` del registro completo `S`. `set` da un registro completo nuevo con una parte nueva."
+          "en": "\"The way to the salary\" is something you'd like to write down once. A **lens** is just that: a path, as a value. A `Lens<S, A>` can do two things. `get` takes the whole thing `S` and shows you the part `A`. `set` takes the whole thing and a new part, and gives you a new whole thing.",
+          "es": "«El camino hasta el salario» es algo que te gustaría escribir una sola vez. Una **lente** es justo eso: un camino, como valor. Una `Lens<S, A>` sabe hacer dos cosas. `get` toma el todo `S` y te enseña la parte `A`. `set` toma el todo y una parte nueva, y te da un todo nuevo."
         },
         {
-          "en": "Two lenses compose: `compose(job, salary)` goes first into the job and then to the salary. For `set`, it reads the job, sets the salary in it, and sets the job in the member. You write each level one time.",
-          "es": "Dos lentes se componen: `compose(job, salary)` entra primero en el empleo y después va al salario. En `set`, lee el empleo, pone el salario en él, y pone el empleo en el miembro. Escribes cada nivel una sola vez."
+          "en": "And paths can be joined. `compose(job, salary)` first goes into the job and from there to the salary. Think through what `set` has to do then: take out the job, put the new salary in it, and put that job back into the member. It's the business with the box in the attic. But you write it down once, for all lenses, and then never again. If you want to change something and not just replace it, `modify` helps: look, change, put back.",
+          "es": "Y los caminos se pueden unir. `compose(job, salary)` entra primero en el trabajo y de ahí va al salario. Piensa lo que tiene que hacer entonces `set`: sacar el trabajo, ponerle el salario nuevo y volver a meter ese trabajo en el miembro. Es lo de la caja del desván. Pero lo escribes una vez, para todas las lentes, y nunca más. Si quieres modificar algo y no solo sustituirlo, te ayuda `modify`: mira, cambia, vuelve a poner."
         },
         {
-          "en": "A good lens obeys the three laws below. `modify` uses the two functions: get, change, set.",
-          "es": "Una buena lente cumple las tres leyes de abajo. `modify` usa las dos funciones: obtener, cambiar, poner."
+          "en": "What must you be able to rely on? What you've put in, you find again. If you put back what you found, nothing has happened. And if you put something in twice, only the second counts. Those are the three laws. They sound so natural that you'd hardly think a lens could break them. One in the checks file does.",
+          "es": "¿En qué tienes que poder confiar? Lo que has puesto, lo encuentras. Si vuelves a poner lo que encontraste, no ha pasado nada. Y si pones algo dos veces, solo cuenta la segunda. Esas son las tres leyes. Suenan tan naturales que apenas creerías que una lente pueda romperlas. En el archivo de comprobaciones hay una que lo hace."
         }
       ],
       "statements": [
@@ -240,8 +240,8 @@
           },
           "formula": "get(set(s, a)) = a",
           "meaning": {
-            "en": "You get what you set.",
-            "es": "Obtienes lo que pones."
+            "en": "What you've put in, you find again.",
+            "es": "Lo que has puesto, lo encuentras."
           }
         },
         {
@@ -252,8 +252,8 @@
           },
           "formula": "set(s, get(s)) = s",
           "meaning": {
-            "en": "If you set what you get, nothing changes.",
-            "es": "Si pones lo que obtienes, nada cambia."
+            "en": "Put back what you found, and nothing has happened.",
+            "es": "Vuelve a poner lo que encontraste, y no ha pasado nada."
           }
         },
         {
@@ -264,15 +264,15 @@
           },
           "formula": "set(set(s, a), b) = set(s, b)",
           "meaning": {
-            "en": "Only the last of two `set` calls counts.",
-            "es": "De dos llamadas a `set`, solo cuenta la última."
+            "en": "If you put something in twice, only the second time counts.",
+            "es": "Si pones algo dos veces, solo cuenta la segunda."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "To read the salary, go into the job and then to the salary. The dashed arrow is the composed lens: one path with one name.",
-          "es": "Para leer el salario, entra en el empleo y después ve al salario. La flecha discontinua es la lente compuesta: una ruta con un nombre."
+          "en": "To see the salary, you go into the job and on from there. The dashed arrow is the joined lens: the whole way, under one name.",
+          "es": "Para ver el salario, entras en el trabajo y sigues desde ahí. La flecha discontinua es la lente unida: el camino entero con un solo nombre."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -357,30 +357,30 @@
         },
         "check": {
           "question": {
-            "en": "You change the salary with `set`. Where must the city come from?",
-            "es": "Cambias el salario con `set`. ¿De dónde debe venir la ciudad?"
+            "en": "You put in a new salary with `set`. Where does the city in the new record come from?",
+            "es": "Pones un salario nuevo con `set`. ¿De dónde sale la ciudad del registro nuevo?"
           },
           "options": [
             {
               "text": {
-                "en": "From the old job.",
-                "es": "Del empleo antiguo."
+                "en": "From the old job",
+                "es": "Del trabajo antiguo"
               },
               "correct": true,
               "feedback": {
-                "en": "`set` reads the old job, changes one field and keeps the others.",
-                "es": "`set` lee el empleo antiguo, cambia un campo y conserva los demás."
+                "en": "Right. `set` takes out the old job, changes a single field in it and keeps the rest.",
+                "es": "Eso es. `set` saca el trabajo antiguo, cambia un solo campo y conserva el resto."
               }
             },
             {
               "text": {
-                "en": "From the new salary.",
-                "es": "Del salario nuevo."
+                "en": "From the new salary",
+                "es": "Del salario nuevo"
               },
               "correct": false,
               "feedback": {
-                "en": "The salary is one number. It does not contain the city.",
-                "es": "El salario es un número. No contiene la ciudad."
+                "en": "A salary is only a number. It knows nothing about cities.",
+                "es": "Un salario es solo un número. No sabe nada de ciudades."
               }
             }
           ]
@@ -389,21 +389,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "A lens that keeps count",
+        "es": "Una lente que lleva la cuenta"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the end of the first lens is the start of the second. It does not check the laws. `counting` in the checks file has a correct type, but its `set` also changes a counter.",
-          "es": "El compilador comprueba que el final de la primera lente sea el inicio de la segunda. No comprueba las leyes. `counting`, en el archivo de comprobaciones, tiene un tipo correcto, pero su `set` cambia también un contador."
+          "en": "The compiler checks that the second lens begins where the first one ends. It knows nothing of the laws. Look at `counting` in the checks file: with each `set` it secretly counts one up. If you put back what you found, something has happened after all, and the type doesn't let on.",
+          "es": "El compilador comprueba que la segunda lente empiece donde acaba la primera. De las leyes no sabe nada. Mira `counting` en el archivo de comprobaciones: con cada `set` suma uno a escondidas. Si vuelves a poner lo que encontraste, resulta que sí ha pasado algo, y el tipo no dice ni pío."
         },
         {
-          "en": "The tests sample the raise, the correction and the three laws for one member.",
-          "es": "Las pruebas muestrean la subida, la corrección y las tres leyes con un miembro."
+          "en": "The tests try the raise and the correction, and the three laws for the salary and for the city.",
+          "es": "Las pruebas usan la subida y la corrección, y las tres leyes con el salario y con la ciudad."
         },
         {
-          "en": "A proof for `compose` and law (1): `get` after `set` reads the job from a member where the job was just set. By law (1) of `job`, this is the new job. The new job had its salary set, so by law (1) of `salary` we read the new salary. The proof uses only the laws of the two parts, so the composition of two good lenses is good for law (1).",
-          "es": "Una demostración para `compose` y la ley (1): `get` después de `set` lee el empleo de un miembro donde se acaba de poner el empleo. Por la ley (1) de `job`, es el empleo nuevo. En el empleo nuevo se puso el salario, así que por la ley (1) de `salary` leemos el salario nuevo. La demostración usa solo las leyes de las dos partes, así que la composición de dos lentes buenas cumple la ley (1)."
+          "en": "Do you have to test the laws again for each new path? No, and that's the nice part. Take the first law for a joined lens. You've put in a salary, and now you want to read it. So `get` first takes out the job. That's the job which `set` has just put in, by the first law of `job`. And in it you find the salary that was just put in, by the first law of `salary`. Two good lenses, joined, make a good lens.",
+          "es": "¿Hay que volver a probar las leyes para cada camino nuevo? No, y eso es lo bonito. Toma la primera ley para una lente unida. Has puesto un salario y ahora quieres leerlo. Así que `get` saca primero el trabajo. Es el que `set` acaba de poner, por la primera ley de `job`. Y en él encuentras el salario que se acaba de poner, por la primera ley de `salary`. Dos lentes buenas, unidas, dan una lente buena."
         }
       ],
       "evidence": [
@@ -415,8 +415,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare nested spreads with a composed lens.",
-      "es": "Continúa en pension-lab. Compara los tres puntos anidados con una lente compuesta."
+      "en": "In `pension-lab`, write down the way to the salary once and for all.",
+      "es": "En `pension-lab`, escribe de una vez por todas el camino hasta el salario."
     },
     "steps": [
       {
@@ -424,7 +424,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -433,8 +433,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The path to the salary is in the function.",
-          "es": "La ruta al salario está en la función."
+          "en": "Everything in one place: the way down, the calculation and the way back up.",
+          "es": "Todo en el mismo sitio: el camino hacia abajo, el cálculo y el camino de vuelta."
         }
       },
       {
@@ -442,8 +442,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`field` makes a lens for one key. `salary` and `city` are paths.",
-          "es": "`field` crea una lente de una clave. `salary` y `city` son rutas."
+          "en": "`field` makes a lens for any key. In `compose`, read the line with `set` from the inside out: that's the box in the attic. And `raise` says nothing any more about how to get there.",
+          "es": "`field` hace una lente para cualquier clave. En `compose`, lee la línea de `set` de dentro hacia fuera: es la caja del desván. Y `raise` ya no dice nada de cómo se llega."
         }
       },
       {
@@ -451,8 +451,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two lines are expected errors. `counting` is not a good lens.",
-          "es": "Dos líneas son errores esperados. `counting` no es una buena lente."
+          "en": "Two errors on purpose. And `counting`, which looks like a lens and isn't a good one.",
+          "es": "Dos errores a propósito. Y `counting`, que parece una lente y no es buena."
         }
       },
       {
@@ -460,8 +460,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test is a counterexample.",
-          "es": "La última prueba es un contraejemplo."
+          "en": "The third test tries the laws, and the last one catches `counting`.",
+          "es": "La tercera prueba comprueba las leyes, y la última pilla a `counting`."
         }
       },
       {
@@ -469,8 +469,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -489,34 +489,34 @@
     {
       "id": "M31.L1.P1",
       "question": {
-        "en": "Calculate `salary.get(salary.set(worker, 5))` and `salary.set(worker, 5).job.city` for the worker in the test.",
-        "es": "Calcula `salary.get(salary.set(worker, 5))` y `salary.set(worker, 5).job.city` con el `worker` de la prueba."
+        "en": "Take the worker from the tests. What are `salary.get(salary.set(worker, 5))` and `salary.set(worker, 5).job.city`?",
+        "es": "Toma el `worker` de las pruebas. ¿Qué son `salary.get(salary.set(worker, 5))` y `salary.set(worker, 5).job.city`?"
       },
       "answer": {
-        "en": "The first is 5, by law (1). The second is `Leon`, because `set` changes only the salary.",
-        "es": "El primero es 5, por la ley (1). El segundo es `Leon`, porque `set` cambia solo el salario."
+        "en": "The first is 5: what you've put in, you find again. The second is `Leon`, because `set` only touched the salary.",
+        "es": "Lo primero es 5: lo que has puesto, lo encuentras. Lo segundo es `Leon`, porque `set` solo ha tocado el salario."
       }
     },
     {
       "id": "M31.L1.P2",
       "question": {
-        "en": "A lens reads an amount in euros from a record in cents: `get` divides by 100, and `set` writes `Math.round(euros * 100)`. The record has 1234 cents. Is law (1) true for `set` with 12.345 euros?",
-        "es": "Una lente lee un importe en euros de un registro en céntimos: `get` divide entre 100, y `set` escribe `Math.round(euros * 100)`. El registro tiene 1234 céntimos. ¿Es verdad la ley (1) para `set` con 12.345 euros?"
+        "en": "A record has 1234 cents, and a lens shows them in euros. `get` divides by 100, and `set` writes `Math.round(euros * 100)`. Does the first law hold if you put in 12.345 euros?",
+        "es": "Un registro tiene 1234 céntimos, y una lente los muestra en euros. `get` divide entre 100, y `set` escribe `Math.round(euros * 100)`. ¿Se cumple la primera ley si pones 12.345 euros?"
       },
       "answer": {
-        "en": "No. `set` writes a whole number of cents, so `get` gives 12.35 or 12.34 and not 12.345. The law is true only for amounts with whole cents. So the lens needs a type or a check for such amounts.",
-        "es": "No. `set` escribe un número entero de céntimos, así que `get` da 12.35 o 12.34 y no 12.345. La ley es verdad solo con importes de céntimos enteros. Por eso la lente necesita un tipo o una comprobación de esos importes."
+        "en": "No. The record can only hold whole cents, so when you look again you'll find 12.35 or 12.34, but never 12.345. As long as you only put in amounts with whole cents, all is well. So say that in the type, or check it before you put anything in.",
+        "es": "No. En el registro solo caben céntimos enteros, así que al volver a mirar encontrarás 12.35 o 12.34, pero nunca 12.345. Mientras solo pongas importes con céntimos enteros, todo va bien. Así que dilo en el tipo o compruébalo antes de poner nada."
       }
     },
     {
       "id": "M31.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The city is now in an address, and the address is in the job.\" What do you change? What does not change?",
-        "es": "Regla ficticia nueva: «La ciudad está ahora en una dirección, y la dirección está en el empleo». ¿Qué cambias? ¿Qué no cambia?"
+        "en": "A new fictional rule: \"The city is now in an address, and the address is in the job.\" What do you change, and who doesn't even notice?",
+        "es": "Una nueva regla ficticia: «La ciudad está ahora en una dirección, y la dirección está en el trabajo». ¿Qué cambias y quién ni se entera?"
       },
       "answer": {
-        "en": "Add `interface Address { readonly city: string }`, and give `Job` the field `address` in place of `city`. The path becomes `compose(job, compose(field<Job>()('address'), field<Address>()('city')))`. The callers of `city.set` and `city.get` do not change. The data in the tests must change, and the test that reads `worker.job.city` must read `worker.job.address.city`.",
-        "es": "Añade `interface Address { readonly city: string }` y da a `Job` el campo `address` en lugar de `city`. La ruta pasa a ser `compose(job, compose(field<Job>()('address'), field<Address>()('city')))`. El código que llama a `city.set` y `city.get` no cambia. Los datos de las pruebas deben cambiar, y la prueba que lee `worker.job.city` debe leer `worker.job.address.city`."
+        "en": "You need `interface Address { readonly city: string }`, and `Job` gets a field `address` where the city used to be. The path is now `compose(job, compose(field<Job>()('address'), field<Address>()('city')))`. Everybody who uses `city.get` and `city.set` goes on as before. You do have to change the data in the tests, and the test that read `worker.job.city` by hand now needs `worker.job.address.city`. It knew the way, and that was its mistake.",
+        "es": "Necesitas `interface Address { readonly city: string }`, y `Job` recibe un campo `address` donde antes estaba la ciudad. El camino es ahora `compose(job, compose(field<Job>()('address'), field<Address>()('city')))`. Todos los que usan `city.get` y `city.set` siguen como antes. Eso sí, tienes que cambiar los datos de las pruebas, y la que leía `worker.job.city` a mano necesita ahora `worker.job.address.city`. Se sabía el camino, y ese fue su error."
       }
     }
   ]
