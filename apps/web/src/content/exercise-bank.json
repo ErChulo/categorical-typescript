@@ -9027,16 +9027,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A function `reverse(list)` gives the list in the opposite order. Write three properties for each list, and use no example with a fixed answer. A person writes the wrong function `(list) => list`. Say which of your properties find this mistake, and give the smallest list of numbers that shows it.",
-        "es": "Una función `reverse(list)` da la lista en el orden contrario. Escribe tres propiedades de cada lista, y no uses ningún ejemplo con una respuesta fija. Una persona escribe la función incorrecta `(list) => list`. Di cuáles de tus propiedades encuentran este error, y da la lista de números más pequeña que lo muestra."
+        "en": "`reverse(list)` gives a list the other way round. Write three properties that hold for every list, without a fixed answer anywhere. Now somebody hands you `(list) => list`, which does nothing at all. Which of your properties find that out? What's the smallest list of numbers that shows it?",
+        "es": "`reverse(list)` da una lista al revés. Escribe tres propiedades que valgan para toda lista, sin ninguna respuesta fija. Ahora alguien te entrega `(list) => list`, que no hace absolutamente nada. ¿Cuáles de tus propiedades lo descubren? ¿Cuál es la lista de números más pequeña que lo muestra?"
       },
       "solution": {
-        "en": "(1) `reverse(reverse(list))` is equal to `list`. (2) The length does not change. (3) The first element of the result is the last element of the list, for a list that is not empty. The wrong function passes (1) and (2), and property (3) finds it. The smallest list has two different numbers, for example `[0, 1]`. With one element the two functions agree.",
-        "es": "(1) `reverse(reverse(list))` es igual a `list`. (2) La longitud no cambia. (3) El primer elemento del resultado es el último elemento de la lista, con una lista que no está vacía. La función incorrecta pasa (1) y (2), y la propiedad (3) la encuentra. La lista más pequeña tiene dos números distintos, por ejemplo `[0, 1]`. Con un elemento las dos funciones coinciden."
+        "en": "(1) `reverse(reverse(list))` is equal to `list`. (2) The length stays the same. (3) If the list isn't empty, the first element of the result is the last element of the list. The do-nothing function passes (1) and (2) with flying colors. Only (3) finds it out, for example with `[0, 1]`. With one element you can't see any difference. The lesson in this: always try your properties on something wrong as well.",
+        "es": "(1) `reverse(reverse(list))` es igual a `list`. (2) La longitud sigue igual. (3) Si la lista no está vacía, el primer elemento del resultado es el último de la lista. La función que no hace nada pasa (1) y (2) con nota. Solo (3) la descubre, por ejemplo con `[0, 1]`. Con un elemento no se ve ninguna diferencia. La moraleja: prueba siempre tus propiedades también con algo que esté mal."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes three properties for each list. Finds that some properties accept the wrong function. Has one property that finds the mistake. Gives a list with two different numbers.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe tres propiedades de cada lista. Encuentra que algunas propiedades aceptan la función incorrecta. Tiene una propiedad que encuentra el error. Da una lista con dos números distintos."
+        "en": "A complete answer does four things. You write sentences about all lists, and not about one. You notice which of them the do-nothing function passes. You have a property that catches it. You make the counterexample as small as it gets.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes frases sobre todas las listas, y no sobre una. Notas cuáles pasa la función que no hace nada. Tienes alguna propiedad que la pilla. Haces el contraejemplo lo más pequeño posible."
       },
       "fixtures": [
         "M41-IDENTITY-REVERSE-TWICE",
@@ -9044,8 +9044,8 @@
       ],
       "hints": [
         {
-          "en": "Try each property on the wrong function.",
-          "es": "Prueba cada propiedad con la función incorrecta."
+          "en": "Ask of each property: would a lazy function get away with it?",
+          "es": "Pregunta a cada propiedad: ¿se libraría una función perezosa?"
         }
       ]
     },
@@ -9071,16 +9071,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A property is false for each list of numbers with a sum of more than 10. The test finds `[4, 9, 3, 8]`. The function `shrink` gives all the lists with one element less, from left to right: first without element 0, then without element 1, and so on. The search takes the first smaller list that also fails, and repeats. Write each step and the end. Is the end the smallest possible counterexample?",
-        "es": "Una propiedad es falsa con cada lista de números con una suma mayor que 10. La prueba encuentra `[4, 9, 3, 8]`. La función `shrink` da todas las listas con un elemento menos, de izquierda a derecha: primero sin el elemento 0, después sin el elemento 1, y así sucesivamente. La búsqueda toma la primera lista más pequeña que también falla, y repite. Escribe cada paso y el final. ¿Es el final el contraejemplo más pequeño posible?"
+        "en": "A property is false for every list of numbers whose sum is more than 10. The search has found `[4, 9, 3, 8]`. `shrink` gives all the lists with one element less: first without element 0, then without element 1, and so on. The search takes the first of these that fails too, and begins again. Write down each step. Where does it end? And is that really the smallest counterexample there is?",
+        "es": "Una propiedad es falsa para toda lista de números cuya suma sea más de 10. La búsqueda ha encontrado `[4, 9, 3, 8]`. `shrink` da todas las listas con un elemento menos: primero sin el elemento 0, después sin el elemento 1, y así sucesivamente. La búsqueda toma la primera que también falla y vuelve a empezar. Escribe cada paso. ¿Dónde acaba? ¿Y es de verdad el contraejemplo más pequeño que hay?"
       },
       "solution": {
-        "en": "Step 1: without 4, `[9, 3, 8]` with the sum 20 fails. Step 2: without 9, `[3, 8]` with the sum 11 fails. Then `[8]` and `[3]` pass, so the end is `[3, 8]`. It is a local end: no smaller list in one step fails. But `[11]` is also a counterexample, and it has one element. This `shrink` cannot find it, because it changes no number.",
-        "es": "Paso 1: sin el 4, `[9, 3, 8]` con la suma 20 falla. Paso 2: sin el 9, `[3, 8]` con la suma 11 falla. Después `[8]` y `[3]` pasan, así que el final es `[3, 8]`. Es un final local: ninguna lista más pequeña en un paso falla. Pero `[11]` también es un contraejemplo, y tiene un elemento. Esta función `shrink` no puede encontrarlo, porque no cambia ningún número."
+        "en": "Without the 4: `[9, 3, 8]`, and the sum 20 still fails. Without the 9: `[3, 8]`, and the sum 11 still fails. After that there are only `[8]` and `[3]`, and both pass. So it ends at `[3, 8]`. It's the smallest that you can get to by taking away, but not the smallest there is: `[11]` fails too, and has one element. The search can't get there, because `shrink` never changes a number.",
+        "es": "Sin el 4: `[9, 3, 8]`, y la suma 20 sigue fallando. Sin el 9: `[3, 8]`, y la suma 11 sigue fallando. Después solo quedan `[8]` y `[3]`, y las dos pasan. Así que acaba en `[3, 8]`. Es la más pequeña a la que se llega quitando, pero no la más pequeña que hay: `[11]` también falla y tiene un elemento. La búsqueda no puede llegar ahí, porque `shrink` no cambia nunca un número."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the two steps in order. Finds the end `[3, 8]`. Explains why the search stops. Says that a smaller counterexample exists.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los dos pasos en orden. Encuentra el final `[3, 8]`. Explica por qué para la búsqueda. Dice que existe un contraejemplo más pequeño."
+        "en": "A complete answer does four things. You try the smaller lists in the right order. You stop where nothing smaller fails any more. You say why the search can't get any further. You find an even smaller list that it can't reach.",
+        "es": "Una respuesta completa hace cuatro cosas. Pruebas las listas más pequeñas en el orden correcto. Paras donde ya no falla nada más pequeño. Dices por qué la búsqueda no puede seguir. Encuentras una lista aún más pequeña a la que no llega."
       },
       "fixtures": [
         "M41-SHRUNK-LIST",
@@ -9088,8 +9088,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate the sum after each removed element.",
-          "es": "Calcula la suma después de quitar cada elemento."
+          "en": "Write the sum next to each list that you try.",
+          "es": "Escribe la suma al lado de cada lista que pruebes."
         }
       ]
     },
@@ -9115,16 +9115,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Check the three laws of a monoid for three structures with whole numbers: (a) `combine = (a, b) => a - b`, `empty = 0`; (b) `combine = (a, b) => a * b`, `empty = 0`; (c) `combine = (a, b) => a`, `empty = 0`. For each law that fails, give a counterexample. The laws are: left empty, right empty, groups.",
-        "es": "Comprueba las tres leyes de un monoide en tres estructuras con números enteros: (a) `combine = (a, b) => a - b`, `empty = 0`; (b) `combine = (a, b) => a * b`, `empty = 0`; (c) `combine = (a, b) => a`, `empty = 0`. En cada ley que falla, da un contraejemplo. Las leyes son: vacío a la izquierda, vacío a la derecha, grupos."
+        "en": "Three structures on the whole numbers: (a) `combine = (a, b) => a - b` with `empty = 0`; (b) `combine = (a, b) => a * b` with `empty = 0`; (c) `combine = (a, b) => a` with `empty = 0`. Go through the three laws for each: left empty, right empty, groups. Wherever one is broken, give a counterexample.",
+        "es": "Tres estructuras sobre los números enteros: (a) `combine = (a, b) => a - b` con `empty = 0`; (b) `combine = (a, b) => a * b` con `empty = 0`; (c) `combine = (a, b) => a` con `empty = 0`. Repasa las tres leyes en cada una: vacío a la izquierda, vacío a la derecha, grupos. Donde se rompa alguna, da un contraejemplo."
       },
       "solution": {
-        "en": "(a) Right empty is correct. Left empty fails: 0 − 1 = −1. Groups fail: (1 − 1) − 1 = −1, and 1 − (1 − 1) = 1. (b) The groups are correct. The two empty laws fail: 0 × 1 = 0 and 1 × 0 = 0. The correct empty value is 1. (c) Groups and right empty are correct. Left empty fails: `combine(0, 1)` is 0.",
-        "es": "(a) El vacío a la derecha es correcto. El vacío a la izquierda falla: 0 − 1 = −1. Los grupos fallan: (1 − 1) − 1 = −1, y 1 − (1 − 1) = 1. (b) Los grupos son correctos. Las dos leyes del vacío fallan: 0 × 1 = 0 y 1 × 0 = 0. El valor vacío correcto es 1. (c) Los grupos y el vacío a la derecha son correctos. El vacío a la izquierda falla: `combine(0, 1)` es 0."
+        "en": "(a) Right empty is fine. Left empty isn't: 0 − 1 = −1. Nor are the groups: (1 − 1) − 1 = −1, but 1 − (1 − 1) = 1. (b) The groups are fine, but both laws about the empty value are broken: 0 × 1 = 0 and 1 × 0 = 0. With 1 as the empty value, it's a monoid. (c) The groups and right empty are fine. Left empty isn't: `combine(0, 1)` is 0, because it only ever looks at the left.",
+        "es": "(a) El vacío a la derecha está bien. A la izquierda, no: 0 − 1 = −1. Los grupos tampoco: (1 − 1) − 1 = −1, pero 1 − (1 − 1) = 1. (b) Los grupos están bien, pero se rompen las dos leyes del valor vacío: 0 × 1 = 0 y 1 × 0 = 0. Con 1 como valor vacío es un monoide. (c) Los grupos y el vacío a la derecha están bien. A la izquierda, no: `combine(0, 1)` es 0, porque solo mira siempre a la izquierda."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the two broken laws of (a). Finds the wrong empty value of (b). Finds the one broken law of (c). Gives a counterexample for each failure.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra las dos leyes rotas de (a). Encuentra el valor vacío incorrecto de (b). Encuentra la única ley rota de (c). Da un contraejemplo en cada fallo."
+        "en": "A complete answer does four things. You go through all the laws for minus. You notice what's wrong with the empty value for times. You notice what the last structure ignores. You back up every accusation with numbers.",
+        "es": "Una respuesta completa hace cuatro cosas. Repasas todas las leyes con la resta. Notas qué le pasa al valor vacío de la multiplicación. Notas de qué no hace caso la última estructura. Apoyas cada acusación en números."
       },
       "fixtures": [
         "M41-SUBTRACTION-BROKEN-LAWS",
@@ -9132,8 +9132,8 @@
       ],
       "hints": [
         {
-          "en": "Use small numbers such as 0 and 1 first.",
-          "es": "Usa primero números pequeños como 0 y 1."
+          "en": "For a counterexample, 0 and 1 are nearly always enough.",
+          "es": "Para un contraejemplo casi siempre bastan 0 y 1."
         }
       ]
     },
@@ -9159,16 +9159,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional signal has the values `red`, `amber` and `green`. `worst(a, b)` gives the more dangerous one: red before amber, and amber before green. Find the empty value. Count the cases for a full check of the law of the groups. Say if the check is a proof. Then say if the same check with 5 selected numbers is a proof for `Math.max`.",
-        "es": "Una señal ficticia tiene los valores `red`, `amber` y `green`. `worst(a, b)` da el más peligroso: el rojo antes que el ámbar, y el ámbar antes que el verde. Encuentra el valor vacío. Cuenta los casos de una comprobación completa de la ley de los grupos. Di si la comprobación es una demostración. Después di si la misma comprobación con 5 números elegidos es una demostración para `Math.max`."
+        "en": "A fictional signal can be `red`, `amber` or `green`. `worst(a, b)` gives the more dangerous of the two: red before amber, and amber before green. What's the empty value? How many cases do you have to try to check the law about the groups completely? Is that a proof then? And if you do the same for `Math.max`, with 5 numbers of your choice?",
+        "es": "Una señal ficticia puede ser `red`, `amber` o `green`. `worst(a, b)` da la más peligrosa de las dos: el rojo antes que el ámbar, y el ámbar antes que el verde. ¿Cuál es el valor vacío? ¿Cuántos casos hay que probar para comprobar del todo la ley de los grupos? ¿Es entonces una demostración? ¿Y si haces lo mismo con `Math.max` y 5 números a tu elección?"
       },
       "solution": {
-        "en": "The empty value is `green`, because it changes nothing. There are 3 × 3 × 3 = 27 cases. The check looks at all of them, so it is a proof by cases, if the check itself is correct. For `Math.max`, 5 numbers give 125 cases of many more. This is a sample and not a proof.",
-        "es": "El valor vacío es `green`, porque no cambia nada. Hay 3 × 3 × 3 = 27 casos. La comprobación los mira todos, así que es una demostración por casos, si la propia comprobación es correcta. Con `Math.max`, 5 números dan 125 casos de muchos más. Es una muestra y no una demostración."
+        "en": "`green`, because it never wins. There are 3 × 3 × 3 = 27 cases, and if you've tried them all, then that's a proof by cases (provided the check itself is right). For `Math.max`, 5 numbers make 125 cases. That's more, and still it's only a sample, because there are other numbers. There you need an argument instead.",
+        "es": "`green`, porque no gana nunca. Hay 3 × 3 × 3 = 27 casos, y si los has probado todos, es una demostración por casos (siempre que la propia comprobación sea correcta). Con `Math.max`, 5 números hacen 125 casos. Son más y, aun así, es solo una muestra, porque hay otros números. Ahí necesitas un razonamiento."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the empty value. Counts the cases of three values. Says when a full check is a proof. Says that the check for numbers is a sample.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el valor vacío. Cuenta los casos de tres valores. Dice cuándo una comprobación completa es una demostración. Dice que la comprobación con números es una muestra."
+        "en": "A complete answer does four things. You find the color that never wins. You count all the ways of choosing three. You say why nothing is left untried. You say what's different with numbers.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras el color que no gana nunca. Cuentas todas las maneras de elegir tres. Dices por qué no queda nada sin probar. Dices qué cambia con los números."
       },
       "fixtures": [
         "M41-SIGNAL-CASES",
@@ -9176,8 +9176,8 @@
       ],
       "hints": [
         {
-          "en": "Which value changes nothing?",
-          "es": "¿Qué valor no cambia nada?"
+          "en": "Empty means: joining it changes nothing. Try the three colors.",
+          "es": "Vacío significa: juntarlo no cambia nada. Prueba los tres colores."
         }
       ]
     },
@@ -9205,16 +9205,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Two laws: (1) `not(not(x))` is `x` for each boolean; (2) `round(a) + round(b)` is `round(a + b)` for amounts with decimals, where `round` is `Math.round`. For each law, select a full check, a proof, or a search for a counterexample. Do it. For law 2 use only amounts from the list 0, 0.5, 1 and 1.5, in this order, and give the first pair (a, b) that breaks the law. Try all the values of b for each a.",
-        "es": "Dos leyes: (1) `not(not(x))` es `x` con cada booleano; (2) `round(a) + round(b)` es `round(a + b)` con importes con decimales, donde `round` es `Math.round`. En cada ley, elige una comprobación completa, una demostración o una búsqueda de un contraejemplo. Hazlo. En la ley 2 usa solo importes de la lista 0, 0.5, 1 y 1.5, en este orden, y da el primer par (a, b) que rompe la ley. Prueba todos los valores de b con cada a."
+        "en": "Here are two claims. (1) `not(not(x))` is `x` for each boolean. (2) `round(a) + round(b)` is `round(a + b)` for amounts with decimals, where `round` is `Math.round`. For each, what's the right thing to do: try everything, prove it, or look for a counterexample? Then do it. For (2), take only 0, 0.5, 1 and 1.5, in this order: for each a, try all the b. What's the first pair (a, b) that brings down the claim?",
+        "es": "Aquí tienes dos afirmaciones. (1) `not(not(x))` es `x` para todo booleano. (2) `round(a) + round(b)` es `round(a + b)` para importes con decimales, donde `round` es `Math.round`. En cada una, ¿qué conviene hacer: probarlo todo, demostrarlo o buscar un contraejemplo? Después hazlo. En (2), toma solo 0, 0.5, 1 y 1.5, en este orden: para cada a, prueba todas las b. ¿Cuál es el primer par (a, b) que derriba la afirmación?"
       },
       "solution": {
-        "en": "Law 1: a full check of two values is a proof: not(not(true)) = true and not(not(false)) = false. Law 2: the search finds a counterexample, so no proof exists. With a = 0 all the pairs agree. The first pair is (0.5, 0.5): `round(0.5) + round(0.5)` is 1 + 1 = 2, and `round(1)` is 1. One counterexample is sufficient to refuse a law.",
-        "es": "Ley 1: una comprobación completa de dos valores es una demostración: not(not(true)) = true y not(not(false)) = false. Ley 2: la búsqueda encuentra un contraejemplo, así que no existe una demostración. Con a = 0 todos los pares coinciden. El primer par es (0.5, 0.5): `round(0.5) + round(0.5)` es 1 + 1 = 2, y `round(1)` es 1. Un contraejemplo es suficiente para rechazar una ley."
+        "en": "(1) There are only two booleans, so try both: not(not(true)) = true and not(not(false)) = false. That's a proof. (2) Here it's worth looking for trouble. With a = 0, everything agrees. Then comes (0.5, 0.5): `round(0.5) + round(0.5)` is 1 + 1 = 2, but `round(1)` is 1. That settles the matter. A single counterexample is enough, and nobody needs to look for a proof any longer.",
+        "es": "(1) Solo hay dos booleanos, así que prueba los dos: not(not(true)) = true y not(not(false)) = false. Eso es una demostración. (2) Aquí merece la pena buscar problemas. Con a = 0 coincide todo. Después viene (0.5, 0.5): `round(0.5) + round(0.5)` es 1 + 1 = 2, pero `round(1)` es 1. Asunto zanjado. Basta un solo contraejemplo, y ya nadie tiene que buscar una demostración."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Checks the two values of law 1. Looks for a counterexample for law 2. Finds the first pair. Says what one counterexample shows.",
-        "es": "Una respuesta completa cumple cuatro criterios. Comprueba los dos valores de la ley 1. Busca un contraejemplo de la ley 2. Encuentra el primer par. Dice qué muestra un contraejemplo."
+        "en": "A complete answer does four things. You notice how few cases the first claim has. You go looking for trouble with the second one. You keep to the order while you search. You say what a single failure is enough for.",
+        "es": "Una respuesta completa hace cuatro cosas. Notas qué pocos casos tiene la primera afirmación. Vas a buscar problemas con la segunda. Respetas el orden mientras buscas. Dices para qué basta un solo fallo."
       },
       "fixtures": [
         "M41-ROUNDED-PAIR-SUM",
@@ -9222,8 +9222,8 @@
       ],
       "hints": [
         {
-          "en": "`Math.round(0.5)` is 1.",
-          "es": "`Math.round(0.5)` es 1."
+          "en": "Before you try to prove something, spend a minute trying to break it.",
+          "es": "Antes de intentar demostrar algo, dedica un minuto a intentar romperlo."
         }
       ]
     },

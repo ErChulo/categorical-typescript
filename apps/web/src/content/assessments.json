@@ -19448,12 +19448,12 @@
         {
           "id": "write-a-property",
           "title": {
-            "en": "Write properties for a function",
-            "es": "Escribe propiedades de una función"
+            "en": "Turn it round, twice",
+            "es": "Dale la vuelta dos veces"
           },
           "prompt": {
-            "en": "A function `reverse(list)` gives the list in the opposite order. Write three properties for each list, and use no example with a fixed answer. A person writes the wrong function `(list) => list`. Say which of your properties find this mistake, and give the smallest list of numbers that shows it.",
-            "es": "Una función `reverse(list)` da la lista en el orden contrario. Escribe tres propiedades de cada lista, y no uses ningún ejemplo con una respuesta fija. Una persona escribe la función incorrecta `(list) => list`. Di cuáles de tus propiedades encuentran este error, y da la lista de números más pequeña que lo muestra."
+            "en": "`reverse(list)` gives a list the other way round. Write three properties that hold for every list, without a fixed answer anywhere. Now somebody hands you `(list) => list`, which does nothing at all. Which of your properties find that out? What's the smallest list of numbers that shows it?",
+            "es": "`reverse(list)` da una lista al revés. Escribe tres propiedades que valgan para toda lista, sin ninguna respuesta fija. Ahora alguien te entrega `(list) => list`, que no hace absolutamente nada. ¿Cuáles de tus propiedades lo descubren? ¿Cuál es la lista de números más pequeña que lo muestra?"
           },
           "bankItemIds": [
             "B-MA04-0059"
@@ -19463,32 +19463,32 @@
               "id": "three",
               "points": 5,
               "text": {
-                "en": "Writes three properties for each list.",
-                "es": "Escribe tres propiedades de cada lista."
+                "en": "You write sentences about all lists, and not about one.",
+                "es": "Escribes frases sobre todas las listas, y no sobre una."
               }
             },
             {
               "id": "weak",
               "points": 5,
               "text": {
-                "en": "Finds that some properties accept the wrong function.",
-                "es": "Encuentra que algunas propiedades aceptan la función incorrecta."
+                "en": "You notice which of them the do-nothing function passes.",
+                "es": "Notas cuáles pasa la función que no hace nada."
               }
             },
             {
               "id": "strong",
               "points": 5,
               "text": {
-                "en": "Has one property that finds the mistake.",
-                "es": "Tiene una propiedad que encuentra el error."
+                "en": "You have a property that catches it.",
+                "es": "Tienes alguna propiedad que la pilla."
               }
             },
             {
               "id": "smallest",
               "points": 5,
               "text": {
-                "en": "Gives a list with two different numbers.",
-                "es": "Da una lista con dos números distintos."
+                "en": "You make the counterexample as small as it gets.",
+                "es": "Haces el contraejemplo lo más pequeño posible."
               }
             }
           ],
@@ -19496,38 +19496,54 @@
             {
               "id": "identity-reverse-twice",
               "prompt": {
-                "en": "Does the wrong function `(list) => list` pass the property `reverse(reverse(list))` is equal to `list`? Answer yes or no.",
-                "es": "¿Pasa la función incorrecta `(list) => list` la propiedad `reverse(reverse(list))` es igual a `list`? Responde sí o no."
+                "en": "Does `(list) => list` pass the property that `reverse(reverse(list))` is equal to `list`?",
+                "es": "¿Pasa `(list) => list` la propiedad de que `reverse(reverse(list))` es igual a `list`?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "Do nothing. And then do nothing once more. What have you got?",
+                "es": "No hagas nada. Y después, otra vez nada. ¿Qué tienes?"
+              },
+              "why": {
+                "en": "Doing nothing twice gives the same list too. So this property isn't enough by itself.",
+                "es": "No hacer nada dos veces también da la misma lista. Así que esta propiedad no basta por sí sola."
+              }
             },
             {
               "id": "smallest-reverse-counterexample",
               "prompt": {
-                "en": "How many elements does the smallest list have that shows the mistake? Give a number.",
-                "es": "¿Cuántos elementos tiene la lista más pequeña que muestra el error? Da un número."
+                "en": "How many elements are there in the smallest list that shows the mistake?",
+                "es": "¿Cuántos elementos tiene la lista más pequeña que muestra el fallo?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Can you tell whether a list with one element has been turned round?",
+                "es": "¿Se nota si se le ha dado la vuelta a una lista de un elemento?"
+              },
+              "why": {
+                "en": "With none or one, back to front is the same as before. It takes two different ones, such as [0, 1].",
+                "es": "Con ninguno o con uno, al revés es lo mismo que antes. Hacen falta dos distintos, como [0, 1]."
+              }
             }
           ]
         },
         {
           "id": "make-it-smaller",
           "title": {
-            "en": "Make a counterexample smaller",
-            "es": "Haz más pequeño un contraejemplo"
+            "en": "Take away as long as it fails",
+            "es": "Quita mientras siga fallando"
           },
           "prompt": {
-            "en": "A property is false for each list of numbers with a sum of more than 10. The test finds `[4, 9, 3, 8]`. The function `shrink` gives all the lists with one element less, from left to right: first without element 0, then without element 1, and so on. The search takes the first smaller list that also fails, and repeats. Write each step and the end. Is the end the smallest possible counterexample?",
-            "es": "Una propiedad es falsa con cada lista de números con una suma mayor que 10. La prueba encuentra `[4, 9, 3, 8]`. La función `shrink` da todas las listas con un elemento menos, de izquierda a derecha: primero sin el elemento 0, después sin el elemento 1, y así sucesivamente. La búsqueda toma la primera lista más pequeña que también falla, y repite. Escribe cada paso y el final. ¿Es el final el contraejemplo más pequeño posible?"
+            "en": "A property is false for every list of numbers whose sum is more than 10. The search has found `[4, 9, 3, 8]`. `shrink` gives all the lists with one element less: first without element 0, then without element 1, and so on. The search takes the first of these that fails too, and begins again. Write down each step. Where does it end? And is that really the smallest counterexample there is?",
+            "es": "Una propiedad es falsa para toda lista de números cuya suma sea más de 10. La búsqueda ha encontrado `[4, 9, 3, 8]`. `shrink` da todas las listas con un elemento menos: primero sin el elemento 0, después sin el elemento 1, y así sucesivamente. La búsqueda toma la primera que también falla y vuelve a empezar. Escribe cada paso. ¿Dónde acaba? ¿Y es de verdad el contraejemplo más pequeño que hay?"
           },
           "bankItemIds": [
             "B-TS03-0006"
@@ -19537,32 +19553,32 @@
               "id": "steps",
               "points": 5,
               "text": {
-                "en": "Gives the two steps in order.",
-                "es": "Da los dos pasos en orden."
+                "en": "You try the smaller lists in the right order.",
+                "es": "Pruebas las listas más pequeñas en el orden correcto."
               }
             },
             {
               "id": "end",
               "points": 5,
               "text": {
-                "en": "Finds the end `[3, 8]`.",
-                "es": "Encuentra el final `[3, 8]`."
+                "en": "You stop where nothing smaller fails any more.",
+                "es": "Paras donde ya no falla nada más pequeño."
               }
             },
             {
               "id": "stop",
               "points": 5,
               "text": {
-                "en": "Explains why the search stops.",
-                "es": "Explica por qué para la búsqueda."
+                "en": "You say why the search can't get any further.",
+                "es": "Dices por qué la búsqueda no puede seguir."
               }
             },
             {
               "id": "local",
               "points": 5,
               "text": {
-                "en": "Says that a smaller counterexample exists.",
-                "es": "Dice que existe un contraejemplo más pequeño."
+                "en": "You find an even smaller list that it can't reach.",
+                "es": "Encuentras una lista aún más pequeña a la que no llega."
               }
             }
           ],
@@ -19570,37 +19586,53 @@
             {
               "id": "shrunk-list",
               "prompt": {
-                "en": "Give the final list in the form `[a,b]`, with no space.",
-                "es": "Da la lista final en la forma `[a,b]`, sin espacio."
+                "en": "Which list is left in the end? Write it like this: `[a,b]`.",
+                "es": "¿Qué lista queda al final? Escríbela así: `[a,b]`."
               },
               "answers": [
                 "[3,8]",
                 "[3, 8]"
-              ]
+              ],
+              "hint": {
+                "en": "Leave out the first number, and add up the rest. Still more than 10?",
+                "es": "Quita el primer número y suma el resto. ¿Sigue siendo más de 10?"
+              },
+              "why": {
+                "en": "Without the 4 it's 20, without the 9 it's 11. If you take away one more, it's 8 or 3, and the property is true.",
+                "es": "Sin el 4 son 20, sin el 9 son 11. Si quitas uno más, son 8 o 3, y la propiedad es verdadera."
+              }
             },
             {
               "id": "shrink-step-count",
               "prompt": {
-                "en": "How many smaller lists does the search take before it stops? Give a number.",
-                "es": "¿Cuántas listas más pequeñas toma la búsqueda antes de parar? Da un número."
+                "en": "How many smaller lists does the search move on to before it stops?",
+                "es": "¿A cuántas listas más pequeñas pasa la búsqueda antes de parar?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Count only the lists that it goes on with, not the ones that it merely tries.",
+                "es": "Cuenta solo las listas con las que sigue, no las que solo prueba."
+              },
+              "why": {
+                "en": "`[9, 3, 8]` and `[3, 8]`. After that, every smaller list passes.",
+                "es": "`[9, 3, 8]` y `[3, 8]`. Después, toda lista más pequeña pasa."
+              }
             }
           ]
         },
         {
           "id": "which-laws-fail",
           "title": {
-            "en": "Find the laws that fail",
-            "es": "Encuentra las leyes que fallan"
+            "en": "Three structures in the dock",
+            "es": "Tres estructuras en el banquillo"
           },
           "prompt": {
-            "en": "Check the three laws of a monoid for three structures with whole numbers: (a) `combine = (a, b) => a - b`, `empty = 0`; (b) `combine = (a, b) => a * b`, `empty = 0`; (c) `combine = (a, b) => a`, `empty = 0`. For each law that fails, give a counterexample. The laws are: left empty, right empty, groups.",
-            "es": "Comprueba las tres leyes de un monoide en tres estructuras con números enteros: (a) `combine = (a, b) => a - b`, `empty = 0`; (b) `combine = (a, b) => a * b`, `empty = 0`; (c) `combine = (a, b) => a`, `empty = 0`. En cada ley que falla, da un contraejemplo. Las leyes son: vacío a la izquierda, vacío a la derecha, grupos."
+            "en": "Three structures on the whole numbers: (a) `combine = (a, b) => a - b` with `empty = 0`; (b) `combine = (a, b) => a * b` with `empty = 0`; (c) `combine = (a, b) => a` with `empty = 0`. Go through the three laws for each: left empty, right empty, groups. Wherever one is broken, give a counterexample.",
+            "es": "Tres estructuras sobre los números enteros: (a) `combine = (a, b) => a - b` con `empty = 0`; (b) `combine = (a, b) => a * b` con `empty = 0`; (c) `combine = (a, b) => a` con `empty = 0`. Repasa las tres leyes en cada una: vacío a la izquierda, vacío a la derecha, grupos. Donde se rompa alguna, da un contraejemplo."
           },
           "bankItemIds": [
             "B-MA04-0060"
@@ -19610,32 +19642,32 @@
               "id": "subtraction",
               "points": 5,
               "text": {
-                "en": "Finds the two broken laws of (a).",
-                "es": "Encuentra las dos leyes rotas de (a)."
+                "en": "You go through all the laws for minus.",
+                "es": "Repasas todas las leyes con la resta."
               }
             },
             {
               "id": "product",
               "points": 5,
               "text": {
-                "en": "Finds the wrong empty value of (b).",
-                "es": "Encuentra el valor vacío incorrecto de (b)."
+                "en": "You notice what's wrong with the empty value for times.",
+                "es": "Notas qué le pasa al valor vacío de la multiplicación."
               }
             },
             {
               "id": "first",
               "points": 5,
               "text": {
-                "en": "Finds the one broken law of (c).",
-                "es": "Encuentra la única ley rota de (c)."
+                "en": "You notice what the last structure ignores.",
+                "es": "Notas de qué no hace caso la última estructura."
               }
             },
             {
               "id": "examples",
               "points": 5,
               "text": {
-                "en": "Gives a counterexample for each failure.",
-                "es": "Da un contraejemplo en cada fallo."
+                "en": "You back up every accusation with numbers.",
+                "es": "Apoyas cada acusación en números."
               }
             }
           ],
@@ -19643,39 +19675,55 @@
             {
               "id": "subtraction-broken-laws",
               "prompt": {
-                "en": "How many of the three laws does structure (a) break? Give a number.",
-                "es": "¿Cuántas de las tres leyes rompe la estructura (a)? Da un número."
+                "en": "How many of the three laws does structure (a) break?",
+                "es": "¿Cuántas de las tres leyes rompe la estructura (a)?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Try `5 - 0`, then `0 - 5`, and then three ones with different groups.",
+                "es": "Prueba `5 - 0`, después `0 - 5`, y después tres unos con grupos distintos."
+              },
+              "why": {
+                "en": "`a - 0` is `a`, so that one's fine. But 0 − 1 isn't 1, and (1 − 1) − 1 isn't 1 − (1 − 1).",
+                "es": "`a - 0` es `a`, así que esa está bien. Pero 0 − 1 no es 1, y (1 − 1) − 1 no es 1 − (1 − 1)."
+              }
             },
             {
               "id": "product-empty",
               "prompt": {
-                "en": "Give the correct empty value of structure (b).",
-                "es": "Da el valor vacío correcto de la estructura (b)."
+                "en": "What should the empty value of structure (b) be?",
+                "es": "¿Cuál debería ser el valor vacío de la estructura (b)?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "What can you multiply by without anything changing?",
+                "es": "¿Por qué puedes multiplicar sin que cambie nada?"
+              },
+              "why": {
+                "en": "1 × a = a and a × 1 = a. With 0, everything would be wiped out.",
+                "es": "1 × a = a, y a × 1 = a. Con 0 se borraría todo."
+              }
             }
           ]
         },
         {
           "id": "all-the-cases",
           "title": {
-            "en": "Count the cases of a proof",
-            "es": "Cuenta los casos de una demostración"
+            "en": "Red beats amber",
+            "es": "El rojo gana al ámbar"
           },
           "prompt": {
-            "en": "A fictional signal has the values `red`, `amber` and `green`. `worst(a, b)` gives the more dangerous one: red before amber, and amber before green. Find the empty value. Count the cases for a full check of the law of the groups. Say if the check is a proof. Then say if the same check with 5 selected numbers is a proof for `Math.max`.",
-            "es": "Una señal ficticia tiene los valores `red`, `amber` y `green`. `worst(a, b)` da el más peligroso: el rojo antes que el ámbar, y el ámbar antes que el verde. Encuentra el valor vacío. Cuenta los casos de una comprobación completa de la ley de los grupos. Di si la comprobación es una demostración. Después di si la misma comprobación con 5 números elegidos es una demostración para `Math.max`."
+            "en": "A fictional signal can be `red`, `amber` or `green`. `worst(a, b)` gives the more dangerous of the two: red before amber, and amber before green. What's the empty value? How many cases do you have to try to check the law about the groups completely? Is that a proof then? And if you do the same for `Math.max`, with 5 numbers of your choice?",
+            "es": "Una señal ficticia puede ser `red`, `amber` o `green`. `worst(a, b)` da la más peligrosa de las dos: el rojo antes que el ámbar, y el ámbar antes que el verde. ¿Cuál es el valor vacío? ¿Cuántos casos hay que probar para comprobar del todo la ley de los grupos? ¿Es entonces una demostración? ¿Y si haces lo mismo con `Math.max` y 5 números a tu elección?"
           },
           "bankItemIds": [
             "B-MA02-0047"
@@ -19685,32 +19733,32 @@
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Finds the empty value.",
-                "es": "Encuentra el valor vacío."
+                "en": "You find the color that never wins.",
+                "es": "Encuentras el color que no gana nunca."
               }
             },
             {
               "id": "cases",
               "points": 5,
               "text": {
-                "en": "Counts the cases of three values.",
-                "es": "Cuenta los casos de tres valores."
+                "en": "You count all the ways of choosing three.",
+                "es": "Cuentas todas las maneras de elegir tres."
               }
             },
             {
               "id": "proof",
               "points": 5,
               "text": {
-                "en": "Says when a full check is a proof.",
-                "es": "Dice cuándo una comprobación completa es una demostración."
+                "en": "You say why nothing is left untried.",
+                "es": "Dices por qué no queda nada sin probar."
               }
             },
             {
               "id": "sample",
               "points": 5,
               "text": {
-                "en": "Says that the check for numbers is a sample.",
-                "es": "Dice que la comprobación con números es una muestra."
+                "en": "You say what's different with numbers.",
+                "es": "Dices qué cambia con los números."
               }
             }
           ],
@@ -19718,37 +19766,53 @@
             {
               "id": "signal-cases",
               "prompt": {
-                "en": "How many cases does the full check of the groups have? Give a number.",
-                "es": "¿Cuántos casos tiene la comprobación completa de los grupos? Da un número."
+                "en": "How many cases are there for the law about the groups?",
+                "es": "¿Cuántos casos hay para la ley de los grupos?"
               },
               "answers": [
                 "27"
-              ]
+              ],
+              "hint": {
+                "en": "Three places, and three colors for each.",
+                "es": "Tres sitios, y tres colores para cada uno."
+              },
+              "why": {
+                "en": "3 × 3 × 3 = 27. Then there's nothing left to try.",
+                "es": "3 × 3 × 3 = 27. Después no queda nada que probar."
+              }
             },
             {
               "id": "signal-empty",
               "prompt": {
-                "en": "Give the empty value of `worst`.",
-                "es": "Da el valor vacío de `worst`."
+                "en": "What's the empty value of `worst`?",
+                "es": "¿Cuál es el valor vacío de `worst`?"
               },
               "answers": [
                 "green",
                 "'green'",
                 "\"green\"",
                 "`green`"
-              ]
+              ],
+              "hint": {
+                "en": "Which color makes no difference if it joins another one?",
+                "es": "¿Qué color no cambia nada cuando se junta con otro?"
+              },
+              "why": {
+                "en": "Green loses to everything, so the other one always stays.",
+                "es": "El verde pierde con todos, así que siempre se queda el otro."
+              }
             }
           ]
         },
         {
           "id": "sample-and-law",
           "title": {
-            "en": "Use three levels of evidence",
-            "es": "Usa tres niveles de evidencia"
+            "en": "Prove it, try it all, or bring it down?",
+            "es": "¿Demostrar, probarlo todo o derribar?"
           },
           "prompt": {
-            "en": "Two laws: (1) `not(not(x))` is `x` for each boolean; (2) `round(a) + round(b)` is `round(a + b)` for amounts with decimals, where `round` is `Math.round`. For each law, select a full check, a proof, or a search for a counterexample. Do it. For law 2 use only amounts from the list 0, 0.5, 1 and 1.5, in this order, and give the first pair (a, b) that breaks the law. Try all the values of b for each a.",
-            "es": "Dos leyes: (1) `not(not(x))` es `x` con cada booleano; (2) `round(a) + round(b)` es `round(a + b)` con importes con decimales, donde `round` es `Math.round`. En cada ley, elige una comprobación completa, una demostración o una búsqueda de un contraejemplo. Hazlo. En la ley 2 usa solo importes de la lista 0, 0.5, 1 y 1.5, en este orden, y da el primer par (a, b) que rompe la ley. Prueba todos los valores de b con cada a."
+            "en": "Here are two claims. (1) `not(not(x))` is `x` for each boolean. (2) `round(a) + round(b)` is `round(a + b)` for amounts with decimals, where `round` is `Math.round`. For each, what's the right thing to do: try everything, prove it, or look for a counterexample? Then do it. For (2), take only 0, 0.5, 1 and 1.5, in this order: for each a, try all the b. What's the first pair (a, b) that brings down the claim?",
+            "es": "Aquí tienes dos afirmaciones. (1) `not(not(x))` es `x` para todo booleano. (2) `round(a) + round(b)` es `round(a + b)` para importes con decimales, donde `round` es `Math.round`. En cada una, ¿qué conviene hacer: probarlo todo, demostrarlo o buscar un contraejemplo? Después hazlo. En (2), toma solo 0, 0.5, 1 y 1.5, en este orden: para cada a, prueba todas las b. ¿Cuál es el primer par (a, b) que derriba la afirmación?"
           },
           "bankItemIds": [
             "B-MA04-0061"
@@ -19758,32 +19822,32 @@
               "id": "full",
               "points": 5,
               "text": {
-                "en": "Checks the two values of law 1.",
-                "es": "Comprueba los dos valores de la ley 1."
+                "en": "You notice how few cases the first claim has.",
+                "es": "Notas qué pocos casos tiene la primera afirmación."
               }
             },
             {
               "id": "search",
               "points": 5,
               "text": {
-                "en": "Looks for a counterexample for law 2.",
-                "es": "Busca un contraejemplo de la ley 2."
+                "en": "You go looking for trouble with the second one.",
+                "es": "Vas a buscar problemas con la segunda."
               }
             },
             {
               "id": "pair",
               "points": 5,
               "text": {
-                "en": "Finds the first pair.",
-                "es": "Encuentra el primer par."
+                "en": "You keep to the order while you search.",
+                "es": "Respetas el orden mientras buscas."
               }
             },
             {
               "id": "conclusion",
               "points": 5,
               "text": {
-                "en": "Says what one counterexample shows.",
-                "es": "Dice qué muestra un contraejemplo."
+                "en": "You say what a single failure is enough for.",
+                "es": "Dices para qué basta un solo fallo."
               }
             }
           ],
@@ -19791,27 +19855,43 @@
             {
               "id": "rounded-pair-sum",
               "prompt": {
-                "en": "Give `round(a) + round(b)` for the first pair that breaks law 2.",
-                "es": "Da `round(a) + round(b)` con el primer par que rompe la ley 2."
+                "en": "For the first pair that brings down (2), how much is `round(a) + round(b)`?",
+                "es": "Para el primer par que derriba (2), ¿cuánto es `round(a) + round(b)`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "`Math.round` rounds a half up.",
+                "es": "`Math.round` redondea la mitad hacia arriba."
+              },
+              "why": {
+                "en": "The pair is (0.5, 0.5). Each half becomes 1, so it's 2. But together they're only 1.",
+                "es": "El par es (0.5, 0.5). Cada mitad se convierte en 1, así que son 2. Pero juntas son solo 1."
+              }
             },
             {
               "id": "first-breaking-a",
               "prompt": {
-                "en": "Give the number a of this first pair.",
-                "es": "Da el número a de este primer par."
+                "en": "And what's a in this pair?",
+                "es": "¿Y cuánto vale a en ese par?"
               },
               "answers": [
                 "0.5",
                 ".5",
                 "0,5",
                 "1/2"
-              ]
+              ],
+              "hint": {
+                "en": "Can anything go wrong with a = 0? If not, take the next one.",
+                "es": "¿Puede salir algo mal con a = 0? Si no, toma el siguiente."
+              },
+              "why": {
+                "en": "With a = 0, both sides are always `round(b)`. So it's the next one in the list, 0.5.",
+                "es": "Con a = 0, los dos lados son siempre `round(b)`. Así que es el siguiente de la lista, 0.5."
+              }
             }
           ]
         }
