@@ -128,16 +128,16 @@
   },
   "objectives": [
     {
-      "en": "Write a union for \"or\" and an intersection for \"and\".",
-      "es": "Escribir una unión para «o» y una intersección para «y»."
+      "en": "Turn the \"or\" of a rule into a union and the \"also\" into an intersection.",
+      "es": "Convertir la «o» de una regla en una unión y el «también» en una intersección."
     },
     {
-      "en": "Say which fields you can read before you narrow a union.",
-      "es": "Decir qué campos puedes leer antes de estrechar una unión."
+      "en": "Say which fields you may read before you know which kind of value you have.",
+      "es": "Decir qué campos puedes leer antes de saber qué clase de valor tienes."
     },
     {
-      "en": "Explain the difference between a union and a sum.",
-      "es": "Explicar la diferencia entre una unión y una suma."
+      "en": "Explain why \"one or the other\" doesn't yet mean \"exactly one\".",
+      "es": "Explicar por qué «uno u otro» todavía no significa «exactamente uno»."
     }
   ],
   "sections": [
@@ -148,38 +148,38 @@
       },
       "paragraphs": [
         {
-          "en": "Read the next rule slowly, and look for two small words: \"or\" and \"also\". They decide the shape of the data.",
-          "es": "Lee despacio la regla siguiente y busca dos palabras pequeñas: «o» y «también». Ellas deciden la forma de los datos."
+          "en": "\"Tea or coffee?\" is a question about two possibilities. \"And milk as well\" adds something, whichever you choose. You do this sort of thing all day long without a second thought. In this lesson you'll teach it to a type, so read the next rule slowly and look for two small words: \"or\" and \"also\".",
+          "es": "«¿Té o café?» es una pregunta sobre dos posibilidades. «Y con leche, por favor» añade algo, elijas lo que elijas. Haces este tipo de cosas todo el día sin pensarlo. En esta lección se lo enseñarás a un tipo, así que lee despacio la siguiente regla y busca dos palabras pequeñas: «o» y «también»."
         },
         {
           "en": "The rule (fictional): \"A payment comes from a bank account or from an employer. Each payment has an amount in cents. An approved payment also has the name of the person who approved it. The report shows the total and the origin of each payment.\"",
-          "es": "La regla (ficticia): «Un pago viene de una cuenta bancaria o de un empleador. Cada pago tiene un importe en céntimos. Un pago aprobado tiene además el nombre de la persona que lo aprobó. El informe muestra el total y el origen de cada pago»."
+          "es": "La regla (ficticia): «Un pago viene de una cuenta bancaria o de un empleador. Cada pago tiene un importe en céntimos. Un pago aprobado tiene también el nombre de la persona que lo aprobó. El informe muestra el total y el origen de cada pago»."
         },
         {
-          "en": "The rule has one \"or\" and one \"also\". The type can say the same two words.",
-          "es": "La regla tiene un «o» y un «además». El tipo puede decir las mismas dos palabras."
+          "en": "There's one \"or\" and one \"also\". It would be nice if the type could simply say the same two words. It can.",
+          "es": "Hay una «o» y un «también». Estaría bien que el tipo pudiera decir simplemente las mismas dos palabras. Y puede."
         }
       ]
     },
     {
       "heading": {
-        "en": "Make each field optional",
-        "es": "Haz opcional cada campo"
+        "en": "Put a question mark behind everything",
+        "es": "Un signo de interrogación detrás de todo"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one record with optional fields: `account?`, `employer?` and `approvedBy?`. The code is short, and it is correct when each record is correct.",
-          "es": "La solución simple es un registro con campos opcionales: `account?`, `employer?` y `approvedBy?`. El código es corto, y es correcto cuando cada registro es correcto."
+          "en": "The quick solution is a single record in which every doubtful field is optional: `account?`, `employer?` and `approvedBy?`. It's short, and if every record that reaches you is right, so is the program.",
+          "es": "La solución rápida es un único registro en el que todos los campos dudosos son opcionales: `account?`, `employer?` y `approvedBy?`. Es corta, y si todos los registros que te llegan son correctos, el programa también lo es."
         },
         {
-          "en": "Count the cases. An account and an employer can each be present or absent, so there are 2 × 2 = 4 cases. The rule permits two. A payment with no origin compiles, and the report shows `employer undefined`.",
-          "es": "Cuenta los casos. La cuenta y el empleador pueden estar o faltar, así que hay 2 × 2 = 4 casos. La regla permite dos. Un pago sin origen compila, y el informe muestra `employer undefined`."
+          "en": "But count what you've allowed. The account can be there or not, and so can the employer. That's 2 × 2 = 4 cases, and the rule knows only two of them. Among the others is the payment that comes from nowhere. It compiles without a murmur, and in the report somebody reads `employer undefined`.",
+          "es": "Pero cuenta lo que has permitido. La cuenta puede estar o no, y el empleador también. Eso son 2 × 2 = 4 casos, y la regla solo conoce dos. Entre los demás está el pago que no viene de ninguna parte. Compila sin rechistar, y en el informe alguien lee `employer undefined`."
         }
       ],
       "predict": {
         "question": {
-          "en": "A third origin comes: a state fund. You add an optional field `fund?`. How many combinations of the three fields are there?",
-          "es": "Llega un tercer origen: un fondo del estado. Añades un campo opcional `fund?`. ¿Cuántas combinaciones de los tres campos hay?"
+          "en": "Now payments can come from a state fund too, and you add an optional field `fund?`. How many combinations of the three fields are possible?",
+          "es": "Ahora los pagos también pueden venir de un fondo estatal, y añades un campo opcional `fund?`. ¿Cuántas combinaciones de los tres campos son posibles?"
         },
         "options": [
           {
@@ -189,8 +189,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "2 × 2 × 2 = 8, and the rule permits only 3. Each new optional field makes the difference larger.",
-              "es": "2 × 2 × 2 = 8, y la regla permite solo 3. Cada campo opcional nuevo hace más grande la diferencia."
+              "en": "Right, 2 × 2 × 2 = 8, and the rule wants only 3. With each question mark, the gap gets wider.",
+              "es": "Eso es, 2 × 2 × 2 = 8, y la regla solo quiere 3. Con cada signo de interrogación, la distancia aumenta."
             }
           },
           {
@@ -200,8 +200,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The cases multiply, they do not add: each field is present or absent for each case of the others.",
-              "es": "Los casos se multiplican, no se suman: cada campo está o falta en cada caso de los otros."
+              "en": "You've added 2 for each field. But each field is there or not in every case of the others, so you have to multiply.",
+              "es": "Has sumado 2 por cada campo. Pero cada campo está o no está en cada caso de los demás, así que hay que multiplicar."
             }
           }
         ]
@@ -209,25 +209,25 @@
     },
     {
       "heading": {
-        "en": "Union and intersection",
-        "es": "Unión e intersección"
+        "en": "Say \"or\", say \"also\"",
+        "es": "Decir «o», decir «también»"
       },
       "paragraphs": [
         {
-          "en": "Read a type as a set of values. A value of `A | B` is in `A` or in `B`. A value of `A & B` is in `A` and in `B`. So `Entry = Transfer | Deduction` says \"or\", and `Entry & Approval` says \"also\". For object types, the intersection has the fields of both parts.",
-          "es": "Lee un tipo como un conjunto de valores. Un valor de `A | B` está en `A` o en `B`. Un valor de `A & B` está en `A` y en `B`. Así, `Entry = Transfer | Deduction` dice «o», y `Entry & Approval` dice «además». En los tipos de objeto, la intersección tiene los campos de las dos partes."
+          "en": "Think of a type as a bag of values again. The **union** `A | B` pours two bags together: a value in it comes from `A` or from `B`. The **intersection** `A & B` keeps only the values that are in both bags at the same time. So `Entry = Transfer | Deduction` says \"or\", and `Entry & Approval` says \"also\". It's odd at first that \"both at once\" gives a record with more fields. But think it over: a value has to satisfy both types, so it needs the fields of the one and the fields of the other.",
+          "es": "Vuelve a pensar en un tipo como en una bolsa de valores. La **unión** `A | B` echa dos bolsas en una: un valor suyo viene de `A` o de `B`. La **intersección** `A & B` se queda solo con los valores que están en las dos bolsas a la vez. Así que `Entry = Transfer | Deduction` dice «o», y `Entry & Approval` dice «también». Al principio resulta raro que «las dos a la vez» dé un registro con más campos. Pero piénsalo: un valor tiene que cumplir los dos tipos, así que necesita los campos del uno y los campos del otro."
         },
         {
-          "en": "Before you narrow a union, you can read only the fields that all its members have. Here this is `amount`. After the check `'account' in entry`, the compiler knows that the entry is a `Transfer`.",
-          "es": "Antes de estrechar una unión, puedes leer solo los campos que tienen todos sus miembros. Aquí es `amount`. Después de la comprobación `'account' in entry`, el compilador sabe que la entrada es un `Transfer`."
+          "en": "Suppose somebody hands you an `Entry`. What can you read? Only what every entry has for sure, and that's the `amount`. You don't know yet whether there's an account. So you ask, `'account' in entry`, and after that the compiler knows that you're holding a `Transfer`. That's the narrowing from lesson 15.2.",
+          "es": "Supón que alguien te entrega un `Entry`. ¿Qué puedes leer? Solo lo que tienen seguro todos, y eso es el `amount`. Todavía no sabes si hay una cuenta. Así que preguntas, `'account' in entry`, y a partir de ahí el compilador sabe que tienes en la mano un `Transfer`. Es el estrechamiento de la lección 15.2."
         },
         {
-          "en": "The two operations agree with a law of sets. An approved entry is an approved transfer or an approved deduction. You write the approval one time.",
-          "es": "Las dos operaciones cumplen una ley de conjuntos. Una entrada aprobada es una transferencia aprobada o una deducción aprobada. Escribes la aprobación una sola vez."
+          "en": "The box shows something practical. \"A transfer or a deduction, and also approved\" is the same as \"an approved transfer, or an approved deduction\". Thanks to that, you write the approval once and not twice.",
+          "es": "El recuadro muestra algo práctico. «Una transferencia o una deducción, y también aprobada» es lo mismo que «una transferencia aprobada, o una deducción aprobada». Gracias a eso escribes la aprobación una vez y no dos."
         },
         {
-          "en": "A union is not always a sum. A sum, from module 11, keeps the side of each value. `number | number` is only `number`, and the side is lost. An object with an account and an employer is also in `Entry`. If a value must have one side only, add a tag.",
-          "es": "Una unión no es siempre una suma. Una suma, del módulo 11, conserva el lado de cada valor. `number | number` es solo `number`, y el lado se pierde. Un objeto con cuenta y empleador también está en `Entry`. Si un valor debe tener un solo lado, añade una etiqueta."
+          "en": "Now for the thing that surprises people. \"Or\" in TypeScript doesn't mean \"but not both\". An object with an account and an employer is in both bags, so it's certainly in the union. And if you pour a bag into itself, `number | number`, you just have `number`, and nobody can tell which side a value came from. The sum from module 11 was different, because there every value carried a tag with its side. So if it has to be exactly one, use tags.",
+          "es": "Ahora viene lo que sorprende a la gente. La «o» de TypeScript no significa «pero no las dos». Un objeto con una cuenta y un empleador está en las dos bolsas, así que desde luego está en la unión. Y si echas una bolsa en sí misma, `number | number`, solo tienes `number`, y nadie puede saber de qué lado venía un valor. La suma del módulo 11 era distinta, porque allí cada valor llevaba una etiqueta con su lado. Así que, si tiene que ser exactamente uno, usa etiquetas."
         }
       ],
       "statements": [
@@ -240,15 +240,15 @@
           "formula": "(A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C)",
           "meaning": {
             "en": "\"A or B, and also C\" is the same as \"A and C, or B and C\".",
-            "es": "«A o B, y además C» es lo mismo que «A y C, o B y C»."
+            "es": "«A o B, y también C» es lo mismo que «A y C, o B y C»."
           }
         }
       ],
       "chart": {
         "kind": "overlap",
         "caption": {
-          "en": "Each box is a set of values. A union contains its two parts, and an intersection is inside each of its parts. The two parts can have values in common.",
-          "es": "Cada caja es un conjunto de valores. Una unión contiene sus dos partes, y una intersección está dentro de cada una de sus partes. Las dos partes pueden tener valores en común."
+          "en": "Each box is a bag of values. A union has both of its parts inside it. An intersection lies inside each of its parts. And the two parts may overlap.",
+          "es": "Cada caja es una bolsa de valores. Una unión tiene dentro sus dos partes. Una intersección está dentro de cada una de sus partes. Y las dos partes pueden solaparse."
         },
         "input": {
           "en": "Type",
@@ -294,30 +294,30 @@
         ],
         "check": {
           "question": {
-            "en": "`total` accepts a list of `Entry`. Can you give it a list of `Transfer`?",
-            "es": "`total` acepta una lista de `Entry`. ¿Puedes darle una lista de `Transfer`?"
+            "en": "`total` takes a list of `Entry`. You have a list with nothing but transfers. May you hand it over?",
+            "es": "`total` recibe una lista de `Entry`. Tú tienes una lista con transferencias y nada más. ¿Puedes entregársela?"
           },
           "options": [
             {
               "text": {
-                "en": "No: it needs the two types in the list.",
-                "es": "No: necesita los dos tipos en la lista."
+                "en": "No, it needs both kinds in the list.",
+                "es": "No, necesita las dos clases en la lista."
               },
               "correct": false,
               "feedback": {
-                "en": "\"Or\" does not ask for the two. Each entry must be in one of the two sets.",
-                "es": "«O» no pide los dos. Cada entrada debe estar en uno de los dos conjuntos."
+                "en": "\"Tea or coffee\" doesn't oblige you to drink both. Each entry has to be one of the two, and a transfer is.",
+                "es": "«Té o café» no te obliga a beber los dos. Cada elemento tiene que ser uno de los dos, y una transferencia lo es."
               }
             },
             {
               "text": {
-                "en": "Yes: `Transfer` is inside `Entry`.",
-                "es": "Sí: `Transfer` está dentro de `Entry`."
+                "en": "Yes, because the bag `Transfer` lies inside the bag `Entry`.",
+                "es": "Sí, porque la bolsa `Transfer` está dentro de la bolsa `Entry`."
               },
               "correct": true,
               "feedback": {
-                "en": "Each `Transfer` is an `Entry`, so the function can read `amount` from each one.",
-                "es": "Cada `Transfer` es un `Entry`, así que la función puede leer `amount` en cada uno."
+                "en": "Right. Every transfer is an entry, so `total` finds an `amount` in each of them.",
+                "es": "Eso es. Cada transferencia es un `Entry`, así que `total` encuentra un `amount` en todas."
               }
             }
           ]
@@ -326,21 +326,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Two origins get through",
+        "es": "Dos orígenes a la vez pasan"
       },
       "paragraphs": [
         {
-          "en": "The compiler rejects an entry with no origin and an approval with no name. It accepts an entry with two origins, because this value is in the two sets.",
-          "es": "El compilador rechaza una entrada sin origen y una aprobación sin nombre. Acepta una entrada con dos orígenes, porque este valor está en los dos conjuntos."
+          "en": "The compiler turns away an entry that comes from nowhere, and an approval without a name. But an entry with two origins gets through, because it really is in both bags. Better to know that now than to find out later.",
+          "es": "El compilador rechaza un pago que no viene de ninguna parte y una aprobación sin nombre. Pero un pago con dos orígenes pasa, porque de verdad está en las dos bolsas. Mejor saberlo ahora que descubrirlo después."
         },
         {
-          "en": "The tests sample an empty list, one payment of each type and one approval. One test shows the result for an entry with two origins.",
-          "es": "Las pruebas muestrean una lista vacía, un pago de cada tipo y una aprobación. Una prueba muestra el resultado con una entrada con dos orígenes."
+          "en": "The tests try an empty list, one payment of each kind and an approval. The last one shows what the report says about an entry with two origins: it names the first and keeps quiet about the second.",
+          "es": "Las pruebas usan una lista vacía, un pago de cada clase y una aprobación. La última muestra qué dice el informe de un pago con dos orígenes: nombra el primero y se calla el segundo."
         },
         {
-          "en": "The proof of the set law has two directions. If `x` is in `(A ∪ B) ∩ C`, then `x` is in `C`, and it is in `A` or in `B`. In the first case it is in `A ∩ C`, and in the second it is in `B ∩ C`. The other direction reads the same steps backward. In the checks file, the compiler accepts the two assignments for our types.",
-          "es": "La demostración de la ley de conjuntos tiene dos direcciones. Si `x` está en `(A ∪ B) ∩ C`, entonces `x` está en `C`, y está en `A` o en `B`. En el primer caso está en `A ∩ C`, y en el segundo está en `B ∩ C`. La otra dirección lee los mismos pasos al revés. En el archivo de comprobaciones, el compilador acepta las dos asignaciones con nuestros tipos."
+          "en": "Is the law in the box really always true? Take any `x` that's in `(A ∪ B) ∩ C`. Then it's in `C`, and it's in `A` or in `B`. If it's in `A`, it's in `A ∩ C`. If it's in `B`, it's in `B ∩ C`. Either way it's on the right-hand side. And every step can be read backwards, so you can come back too. For our own types, the checks file lets the compiler confirm it in both directions.",
+          "es": "¿La ley del recuadro es de verdad siempre cierta? Toma un `x` cualquiera que esté en `(A ∪ B) ∩ C`. Entonces está en `C`, y está en `A` o en `B`. Si está en `A`, está en `A ∩ C`. Si está en `B`, está en `B ∩ C`. En los dos casos está en el lado derecho. Y cada paso se puede leer hacia atrás, así que también puedes volver. Para nuestros propios tipos, el archivo de comprobaciones hace que el compilador lo confirme en las dos direcciones."
         }
       ],
       "evidence": [
@@ -352,8 +352,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare optional fields with a union and an intersection.",
-      "es": "Continúa en pension-lab. Compara los campos opcionales con una unión y una intersección."
+      "en": "In `pension-lab`, compare a record full of question marks with a type that says \"or\" and \"also\".",
+      "es": "En `pension-lab`, compara un registro lleno de signos de interrogación con un tipo que dice «o» y «también»."
     },
     "steps": [
       {
@@ -361,7 +361,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -370,8 +370,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Each origin is optional, so an entry can have no origin.",
-          "es": "Cada origen es opcional, así que una entrada puede no tener origen."
+          "en": "Every origin is optional, so a payment may have none at all.",
+          "es": "Todos los orígenes son opcionales, así que un pago puede no tener ninguno."
         }
       },
       {
@@ -379,8 +379,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The types use the words \"or\" and \"also\" of the rule.",
-          "es": "Los tipos usan las palabras «o» y «además» de la regla."
+          "en": "Read the two lines with `Entry` and `ApprovedEntry` aloud: \"a transfer or a deduction\", \"an entry and also an approval\". `total` reads only what every entry has. `origin` asks first.",
+          "es": "Lee en voz alta las dos líneas con `Entry` y `ApprovedEntry`: «una transferencia o una deducción», «un `Entry` y también una aprobación». `total` lee solo lo que tienen todos. `origin` pregunta antes."
         }
       },
       {
@@ -388,8 +388,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three marked lines are expected errors. The last two functions check the set law.",
-          "es": "Las tres líneas marcadas son errores esperados. Las dos últimas funciones comprueban la ley de conjuntos."
+          "en": "Three errors on purpose. Then an object with two origins, which compiles. The last two functions show the law from the box, in both directions.",
+          "es": "Tres errores a propósito. Después, un objeto con dos orígenes, que compila. Las dos últimas funciones muestran la ley del recuadro, en las dos direcciones."
         }
       },
       {
@@ -397,8 +397,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test shows a limit of the union.",
-          "es": "La última prueba muestra un límite de la unión."
+          "en": "The last test shows what the report does with an entry that has two origins.",
+          "es": "La última prueba muestra qué hace el informe con un pago que tiene dos orígenes."
         }
       },
       {
@@ -406,8 +406,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -426,34 +426,34 @@
     {
       "id": "M16.L1.P1",
       "question": {
-        "en": "Which field of an `Entry` can you read before a check? Which fields of an `ApprovedEntry`?",
-        "es": "¿Qué campo de un `Entry` puedes leer antes de una comprobación? ¿Qué campos de un `ApprovedEntry`?"
+        "en": "Somebody hands you an `Entry`. Which field can you read straight away? And if it's an `ApprovedEntry`, which ones?",
+        "es": "Alguien te entrega un `Entry`. ¿Qué campo puedes leer sin más? ¿Y si es un `ApprovedEntry`, cuáles?"
       },
       "answer": {
-        "en": "For an `Entry`, only `amount`. For an `ApprovedEntry`, `amount` and `approvedBy`. The part `Approval` is in each alternative, so its field is always present.",
-        "es": "En un `Entry`, solo `amount`. En un `ApprovedEntry`, `amount` y `approvedBy`. La parte `Approval` está en cada alternativa, así que su campo está siempre."
+        "en": "From an `Entry`, only the `amount`, because that's the one field that both kinds have. From an `ApprovedEntry`, the `amount` and `approvedBy`. Whether it's a transfer or a deduction, somebody has approved it, so the name is always there.",
+        "es": "De un `Entry`, solo el `amount`, porque es el único campo que tienen las dos clases. De un `ApprovedEntry`, el `amount` y `approvedBy`. Tanto si es una transferencia como si es una deducción, alguien la ha aprobado, así que el nombre siempre está."
       }
     },
     {
       "id": "M16.L1.P2",
       "question": {
-        "en": "What are the values of `{ status: 'open' } & { status: 'closed' }`?",
-        "es": "¿Cuáles son los valores de `{ status: 'open' } & { status: 'closed' }`?"
+        "en": "What's in the bag `{ status: 'open' } & { status: 'closed' }`? Try to think of a value.",
+        "es": "¿Qué hay en la bolsa `{ status: 'open' } & { status: 'closed' }`? Intenta pensar en un valor."
       },
       "answer": {
-        "en": "There are none. A value would need a `status` that is equal to the two texts at the same time. The compiler reduces this type to `never`, the empty set.",
-        "es": "No hay ninguno. Un valor necesitaría un `status` igual a los dos textos a la vez. El compilador reduce este tipo a `never`, el conjunto vacío."
+        "en": "Nothing. The value would need a `status` that's `open` and `closed` at the same time, and no text can be two texts. TypeScript sees it too and turns the whole type into `never`, the empty bag from lesson 12.1.",
+        "es": "Nada. El valor necesitaría un `status` que fuera `open` y `closed` a la vez, y ningún texto puede ser dos textos. TypeScript también se da cuenta y convierte todo el tipo en `never`, la bolsa vacía de la lección 12.1."
       }
     },
     {
       "id": "M16.L1.P3",
       "question": {
-        "en": "New fictional rule: \"A payment has exactly one origin.\" Change the types so that an entry with two origins does not compile. What must you change in `origin`?",
-        "es": "Regla ficticia nueva: «Un pago tiene exactamente un origen». Cambia los tipos para que una entrada con dos orígenes no compile. ¿Qué debes cambiar en `origin`?"
+        "en": "A new fictional rule: \"A payment has exactly one origin.\" How do you change the types so that an entry with two origins doesn't compile any more? And what happens to `origin`?",
+        "es": "Una nueva regla ficticia: «Un pago tiene exactamente un origen». ¿Cómo cambias los tipos para que un pago con dos orígenes ya no compile? ¿Y qué pasa con `origin`?"
       },
       "answer": {
-        "en": "Add a tag: `readonly kind: 'transfer'` in `Transfer` and `readonly kind: 'deduction'` in `Deduction`. A literal with the two fields now does not compile, because each tag selects one alternative. In `origin`, compare `entry.kind`. A variable from another place can still have an extra field, as lesson 15.1 shows. The tag then decides which origin is correct. The data in the old tests must also change.",
-        "es": "Añade una etiqueta: `readonly kind: 'transfer'` en `Transfer` y `readonly kind: 'deduction'` en `Deduction`. Ahora un literal con los dos campos no compila, porque cada etiqueta elige una alternativa. En `origin`, compara `entry.kind`. Una variable de otro lugar todavía puede tener un campo extra, como muestra la lección 15.1. Entonces la etiqueta decide qué origen es el correcto. Los datos de las pruebas antiguas también deben cambiar."
+        "en": "Give each kind a tag: `readonly kind: 'transfer'` in `Transfer`, and `readonly kind: 'deduction'` in `Deduction`. If you now type an object with both origins, its tag decides for one kind, and the field of the other kind is an error. In `origin`, you look at `entry.kind` instead of looking for a field. Remember lesson 15.1, though: a value that arrives in a variable may still carry an extra field. But then the tag tells you which origin counts. And don't forget to add the tags to the data in your old tests.",
+        "es": "Ponle una etiqueta a cada clase: `readonly kind: 'transfer'` en `Transfer` y `readonly kind: 'deduction'` en `Deduction`. Si ahora escribes un objeto con los dos orígenes, su etiqueta decide por una clase, y el campo de la otra es un error. En `origin` miras `entry.kind` en lugar de buscar un campo. Pero recuerda la lección 15.1: un valor que llega en una variable puede seguir trayendo un campo de más. En ese caso, la etiqueta te dice qué origen cuenta. Y no olvides añadir las etiquetas a los datos de tus pruebas antiguas."
       }
     }
   ]

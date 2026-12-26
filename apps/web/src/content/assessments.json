@@ -7635,12 +7635,12 @@
         {
           "id": "count-optional-cases",
           "title": {
-            "en": "Count the cases of optional fields",
-            "es": "Cuenta los casos de los campos opcionales"
+            "en": "Too many question marks",
+            "es": "Demasiados signos de interrogación"
           },
           "prompt": {
-            "en": "Fictional rule: \"A claim comes by letter, by telephone or from a web page.\" A record has the optional fields `letterId?`, `phone?` and `url?`. Each field can be present or absent, with no other condition. Count the cases. Count the cases that the rule permits. Then write a union with one alternative for each origin.",
-            "es": "Regla ficticia: «Una reclamación llega por carta, por teléfono o desde una página web». Un registro tiene los campos opcionales `letterId?`, `phone?` y `url?`. Cada campo puede estar o faltar, sin otra condición. Cuenta los casos. Cuenta los casos que permite la regla. Después escribe una unión con una alternativa para cada origen."
+            "en": "A fictional rule says: \"A claim comes by letter, by telephone or from a web page.\" Somebody has written a record with the optional fields `letterId?`, `phone?` and `url?`, and nothing else is checked. How many cases does that record allow, and how many does the rule want? Write a union that has one alternative for each origin. Does it now rule out everything that the rule rules out?",
+            "es": "Una regla ficticia dice: «Una reclamación llega por carta, por teléfono o desde una página web». Alguien ha escrito un registro con los campos opcionales `letterId?`, `phone?` y `url?`, y no se comprueba nada más. ¿Cuántos casos permite ese registro y cuántos quiere la regla? Escribe una unión que tenga una alternativa para cada origen. ¿Descarta ya todo lo que descarta la regla?"
           },
           "bankItemIds": [
             "B-MA02-0034"
@@ -7650,32 +7650,32 @@
               "id": "cases",
               "points": 5,
               "text": {
-                "en": "Counts the cases with a product.",
-                "es": "Cuenta los casos con un producto."
+                "en": "You multiply to count the cases of the optional fields.",
+                "es": "Multiplicas para contar los casos de los campos opcionales."
               }
             },
             {
               "id": "permitted",
               "points": 5,
               "text": {
-                "en": "Counts the permitted cases.",
-                "es": "Cuenta los casos permitidos."
+                "en": "You count the cases that the rule wants.",
+                "es": "Cuentas los casos que quiere la regla."
               }
             },
             {
               "id": "union",
               "points": 5,
               "text": {
-                "en": "Writes a union with three alternatives.",
-                "es": "Escribe una unión con tres alternativas."
+                "en": "You write a union with three alternatives.",
+                "es": "Escribes una unión con tres alternativas."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Says that two origins still compile, or uses a tag.",
-                "es": "Dice que dos orígenes todavía compilan, o usa una etiqueta."
+                "en": "You notice that two origins at once still compile, or you add tags to prevent it.",
+                "es": "Te das cuenta de que dos orígenes a la vez siguen compilando, o añades etiquetas para evitarlo."
               }
             }
           ],
@@ -7683,36 +7683,52 @@
             {
               "id": "optional-origin-cases",
               "prompt": {
-                "en": "How many cases do the three optional fields give? Give a number.",
-                "es": "¿Cuántos casos dan los tres campos opcionales? Da un número."
+                "en": "Each of the three fields can be there or not. How many cases is that?",
+                "es": "Cada uno de los tres campos puede estar o no. ¿Cuántos casos son?"
               },
               "answers": [
                 "8",
                 "eight",
                 "ocho"
-              ]
+              ],
+              "hint": {
+                "en": "For every case of the first field, the second can be there or not. And then the third.",
+                "es": "Para cada caso del primer campo, el segundo puede estar o no. Y después, el tercero."
+              },
+              "why": {
+                "en": "2 × 2 × 2 = 8 cases, although the rule wants only 3.",
+                "es": "2 × 2 × 2 = 8 casos, aunque la regla solo quiere 3."
+              }
             },
             {
               "id": "no-origin-compiles",
               "prompt": {
-                "en": "Is the empty record `{}` assignable to your union? Answer yes or no.",
-                "es": "¿Es el registro vacío `{}` asignable a tu unión? Responde sí o no."
+                "en": "Does your union accept the empty record `{}`?",
+                "es": "¿Acepta tu unión el registro vacío `{}`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "Try to put it into each of the three alternatives. What's missing?",
+                "es": "Intenta meterlo en cada una de las tres alternativas. ¿Qué falta?"
+              },
+              "why": {
+                "en": "Every alternative asks for one field, and `{}` has none. So it isn't in any of the three.",
+                "es": "Cada alternativa pide un campo, y `{}` no tiene ninguno. Así que no está en ninguna de las tres."
+              }
             }
           ]
         },
         {
           "id": "common-field",
           "title": {
-            "en": "Read the field that all have",
-            "es": "Lee el campo que todos tienen"
+            "en": "What do a fee and a refund share?",
+            "es": "¿Qué comparten una tarifa y un reembolso?"
           },
           "prompt": {
-            "en": "Fictional types: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` and `type Line = Fee | Refund`. Write `sum(lines: readonly Line[])` for the cents. Write `label(line: Line)`, which gives the reason or the claim number. Say which fields you can read before a check.",
-            "es": "Tipos ficticios: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` y `type Line = Fee | Refund`. Escribe `sum(lines: readonly Line[])` para los céntimos. Escribe `label(line: Line)`, que da el motivo o el número de reclamación. Di qué campos puedes leer antes de una comprobación."
+            "en": "These types are fictional: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` and `type Line = Fee | Refund`. Write `sum(lines: readonly Line[])`, which adds up the cents. Write `label(line: Line)`, which gives the reason of a fee or the claim number of a refund. What may you read from a line before you've checked which kind it is, and why?",
+            "es": "Estos tipos son ficticios: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` y `type Line = Fee | Refund`. Escribe `sum(lines: readonly Line[])`, que suma los céntimos. Escribe `label(line: Line)`, que da el motivo de una tarifa o el número de reclamación de un reembolso. ¿Qué puedes leer de una línea antes de comprobar de qué clase es, y por qué?"
           },
           "bankItemIds": [
             "B-TS06-0004"
@@ -7722,32 +7738,32 @@
               "id": "sum",
               "points": 5,
               "text": {
-                "en": "Starts the sum at 0 and adds the cents.",
-                "es": "Empieza la suma en 0 y suma los céntimos."
+                "en": "You add up the amounts, starting from 0.",
+                "es": "Sumas los importes, empezando en 0."
               }
             },
             {
               "id": "check",
               "points": 5,
               "text": {
-                "en": "Checks the line before it reads a different field.",
-                "es": "Comprueba la línea antes de leer un campo distinto."
+                "en": "You check the kind of line before you read anything else.",
+                "es": "Compruebas la clase de línea antes de leer nada más."
               }
             },
             {
               "id": "label",
               "points": 5,
               "text": {
-                "en": "Gives the correct text for each type.",
-                "es": "Da el texto correcto en cada tipo."
+                "en": "You give the right text for each kind.",
+                "es": "Das el texto correcto para cada clase."
               }
             },
             {
               "id": "common",
               "points": 5,
               "text": {
-                "en": "Names the common field.",
-                "es": "Nombra el campo común."
+                "en": "You name the field that both kinds have.",
+                "es": "Nombras el campo que tienen las dos clases."
               }
             }
           ],
@@ -7755,37 +7771,53 @@
             {
               "id": "line-common-field",
               "prompt": {
-                "en": "Give the name of the only field of a `Line` that you can read before a check.",
-                "es": "Da el nombre del único campo de un `Line` que puedes leer antes de una comprobación."
+                "en": "Which is the only field of a `Line` that you can read before any check?",
+                "es": "¿Cuál es el único campo de una `Line` que puedes leer antes de comprobar nada?"
               },
               "answers": [
                 "cents",
                 "'cents'",
                 "\"cents\"",
                 "`cents`"
-              ]
+              ],
+              "hint": {
+                "en": "Write the fields of a fee and of a refund next to each other. Which one appears twice?",
+                "es": "Escribe los campos de una tarifa y de un reembolso uno al lado del otro. ¿Cuál aparece dos veces?"
+              },
+              "why": {
+                "en": "Both kinds have `cents`. The other fields belong to only one of them.",
+                "es": "Las dos clases tienen `cents`. Los demás campos son solo de una de ellas."
+              }
             },
             {
               "id": "line-sum",
               "prompt": {
-                "en": "Give the sum, in cents, for a fee of 250 and a refund of 400.",
-                "es": "Da la suma, en céntimos, de una comisión de 250 y un reembolso de 400."
+                "en": "What does `sum` give, in cents, for a fee of 250 and a refund of 400?",
+                "es": "¿Qué da `sum`, en céntimos, con una tarifa de 250 y un reembolso de 400?"
               },
               "answers": [
                 "650"
-              ]
+              ],
+              "hint": {
+                "en": "The rule says \"adds up the cents\". It says nothing about taking a refund away.",
+                "es": "La regla dice «suma los céntimos». No dice nada de restar un reembolso."
+              },
+              "why": {
+                "en": "0 + 250 + 400 = 650. A real office might want to subtract the refund, but this rule doesn't say so.",
+                "es": "0 + 250 + 400 = 650. Una oficina real quizá querría restar el reembolso, pero esta regla no lo dice."
+              }
             }
           ]
         },
         {
           "id": "empty-intersection",
           "title": {
-            "en": "Calculate with sets of texts",
-            "es": "Calcula con conjuntos de textos"
+            "en": "Three bags of words",
+            "es": "Tres bolsas de palabras"
           },
           "prompt": {
-            "en": "Let `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` and `type C = 'late' | 'closed'`. Calculate `A | B`, `A & B` and `A & C`. Then calculate `(A | B) & C` and `(A & C) | (B & C)`, and compare them.",
-            "es": "Sean `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` y `type C = 'late' | 'closed'`. Calcula `A | B`, `A & B` y `A & C`. Después calcula `(A | B) & C` y `(A & C) | (B & C)`, y compáralos."
+            "en": "Here are three small bags: `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` and `type C = 'late' | 'closed'`. What's in `A | B`, in `A & B` and in `A & C`? Then work out `(A | B) & C` and `(A & C) | (B & C)`, each on its own, and compare.",
+            "es": "Aquí tienes tres bolsas pequeñas: `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` y `type C = 'late' | 'closed'`. ¿Qué hay en `A | B`, en `A & B` y en `A & C`? Calcula después `(A | B) & C` y `(A & C) | (B & C)`, cada uno por su lado, y compáralos."
           },
           "bankItemIds": [
             "B-MA02-0035"
@@ -7795,32 +7827,32 @@
               "id": "union",
               "points": 5,
               "text": {
-                "en": "Calculates the union with no repeated text.",
-                "es": "Calcula la unión sin textos repetidos."
+                "en": "You write each word of the union only once.",
+                "es": "Escribes cada palabra de la unión una sola vez."
               }
             },
             {
               "id": "intersection",
               "points": 5,
               "text": {
-                "en": "Calculates `A & B`.",
-                "es": "Calcula `A & B`."
+                "en": "You find the words that are in both `A` and `B`.",
+                "es": "Encuentras las palabras que están en `A` y en `B`."
               }
             },
             {
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Gives `never` for `A & C`.",
-                "es": "Da `never` en `A & C`."
+                "en": "You see that `A` and `C` have nothing in common, so you get `never`.",
+                "es": "Ves que `A` y `C` no tienen nada en común, así que obtienes `never`."
               }
             },
             {
               "id": "law",
               "points": 5,
               "text": {
-                "en": "Shows that the two sides of the law are equal.",
-                "es": "Muestra que los dos lados de la ley son iguales."
+                "en": "You work out both sides of the law and see that they agree.",
+                "es": "Calculas los dos lados de la ley y ves que coinciden."
               }
             }
           ],
@@ -7828,39 +7860,55 @@
             {
               "id": "union-text-count",
               "prompt": {
-                "en": "How many different texts are in `A | B`? Give a number.",
-                "es": "¿Cuántos textos distintos hay en `A | B`? Da un número."
+                "en": "How many different words are in `A | B`?",
+                "es": "¿Cuántas palabras distintas hay en `A | B`?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Pour both bags out on the table. A word that you see twice is still one word.",
+                "es": "Vacía las dos bolsas sobre la mesa. Una palabra que ves dos veces sigue siendo una sola palabra."
+              },
+              "why": {
+                "en": "`draft`, `sent`, `paid` and `late`: 4 words. `sent` and `paid` are in both bags, but they count once.",
+                "es": "`draft`, `sent`, `paid` y `late`: 4 palabras. `sent` y `paid` están en las dos bolsas, pero cuentan una vez."
+              }
             },
             {
               "id": "law-common-text",
               "prompt": {
-                "en": "Which text is the only value of `(A | B) & C`?",
-                "es": "¿Qué texto es el único valor de `(A | B) & C`?"
+                "en": "There's only one word in `(A | B) & C`. Which one?",
+                "es": "En `(A | B) & C` hay una sola palabra. ¿Cuál?"
               },
               "answers": [
                 "late",
                 "'late'",
                 "\"late\"",
                 "`late`"
-              ]
+              ],
+              "hint": {
+                "en": "`C` has only two words. Which of them did you see in `A` or in `B`?",
+                "es": "`C` tiene solo dos palabras. ¿Cuál de ellas has visto en `A` o en `B`?"
+              },
+              "why": {
+                "en": "`late` is in `B` and in `C`. The other word of `C` appears in neither `A` nor `B`.",
+                "es": "`late` está en `B` y en `C`. La otra palabra de `C` no aparece ni en `A` ni en `B`."
+              }
             }
           ]
         },
         {
           "id": "extend-policy",
           "title": {
-            "en": "Extend a policy record",
-            "es": "Extiende un registro de póliza"
+            "en": "Monthly or yearly?",
+            "es": "¿Mensual o anual?"
           },
           "prompt": {
-            "en": "Fictional rule: \"Each policy has a number and a premium in cents. A monthly policy has the period `month`. A yearly policy has the period `year` and a discount in cents.\" Write a base interface with `period: 'month' | 'year'`, two extensions and an alias for their union. Write `yearCost`: 12 premiums for a month policy, or the premium minus the discount for a year policy.",
-            "es": "Regla ficticia: «Cada póliza tiene un número y una prima en céntimos. Una póliza mensual tiene el periodo `month`. Una póliza anual tiene el periodo `year` y un descuento en céntimos». Escribe una interfaz base con `period: 'month' | 'year'`, dos extensiones y un alias para su unión. Escribe `yearCost`: 12 primas en una póliza mensual, o la prima menos el descuento en una póliza anual."
+            "en": "A fictional rule says: \"Each policy has a number and a premium in cents. A monthly policy has the period `month`. A yearly policy has the period `year` and a discount in cents.\" Write a base interface with `period: 'month' | 'year'`, build the two kinds of policy on it, and give their union a name. Then write `yearCost`: 12 premiums for a monthly policy, and the premium minus the discount for a yearly one.",
+            "es": "Una regla ficticia dice: «Cada póliza tiene un número y una prima en céntimos. Una póliza mensual tiene el periodo `month`. Una póliza anual tiene el periodo `year` y un descuento en céntimos». Escribe una interfaz base con `period: 'month' | 'year'`, construye sobre ella las dos clases de póliza y ponle nombre a su unión. Escribe después `yearCost`: 12 primas para una póliza mensual, y la prima menos el descuento para una anual."
           },
           "bankItemIds": [
             "B-TS07-0001"
@@ -7870,32 +7918,32 @@
               "id": "base",
               "points": 5,
               "text": {
-                "en": "Writes the common fields one time.",
-                "es": "Escribe los campos comunes una vez."
+                "en": "You write the common fields only once.",
+                "es": "Escribes los campos comunes una sola vez."
               }
             },
             {
               "id": "exact",
               "points": 5,
               "text": {
-                "en": "Makes `period` more exact in each extension.",
-                "es": "Hace más exacto `period` en cada extensión."
+                "en": "You make `period` more precise in each kind of policy.",
+                "es": "Precisas `period` en cada clase de póliza."
               }
             },
             {
               "id": "alias",
               "points": 5,
               "text": {
-                "en": "Uses an alias for the union.",
-                "es": "Usa un alias para la unión."
+                "en": "You use a type alias for the union.",
+                "es": "Usas un alias de tipo para la unión."
               }
             },
             {
               "id": "cost",
               "points": 5,
               "text": {
-                "en": "Calculates the two costs.",
-                "es": "Calcula los dos costes."
+                "en": "You calculate the cost for both kinds.",
+                "es": "Calculas el coste de las dos clases."
               }
             }
           ],
@@ -7903,37 +7951,53 @@
             {
               "id": "month-policy-cost",
               "prompt": {
-                "en": "Give `yearCost`, in cents, for a month policy with a premium of 2500.",
-                "es": "Da `yearCost`, en céntimos, de una póliza mensual con una prima de 2500."
+                "en": "What's the `yearCost`, in cents, of a monthly policy with a premium of 2500?",
+                "es": "¿Cuál es el `yearCost`, en céntimos, de una póliza mensual con una prima de 2500?"
               },
               "answers": [
                 "30000",
                 "30,000",
                 "30 000",
                 "30.000"
-              ]
+              ],
+              "hint": {
+                "en": "How often is a monthly premium paid in one year?",
+                "es": "¿Cuántas veces se paga una prima mensual en un año?"
+              },
+              "why": {
+                "en": "12 × 2500 = 30000 cents.",
+                "es": "12 × 2500 = 30000 céntimos."
+              }
             },
             {
               "id": "interface-names-union",
               "prompt": {
-                "en": "Can an `interface` declaration name the union `MonthPolicy | YearPolicy`? Answer yes or no.",
-                "es": "¿Puede una declaración `interface` nombrar la unión `MonthPolicy | YearPolicy`? Responde sí o no."
+                "en": "Can you give the union `MonthPolicy | YearPolicy` its name with an `interface`?",
+                "es": "¿Puedes ponerle nombre a la unión `MonthPolicy | YearPolicy` con una `interface`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "What does an interface describe: one record, or a choice between two?",
+                "es": "¿Qué describe una interfaz: un registro o una elección entre dos?"
+              },
+              "why": {
+                "en": "An interface describes a single record. For \"one or the other\" you need `type`.",
+                "es": "Una interfaz describe un solo registro. Para «uno u otro» necesitas `type`."
+              }
             }
           ]
         },
         {
           "id": "silent-conflict",
           "title": {
-            "en": "Find the conflict in a declaration",
-            "es": "Encuentra el conflicto en una declaración"
+            "en": "Who complains, and when?",
+            "es": "¿Quién protesta y cuándo?"
           },
           "prompt": {
-            "en": "Let `interface Base { readonly year: number }`. Compare three declarations. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, in the same file as the first `Base`. Say which declarations are an error. Give the type of `year` in `Two`, and the fields of `Base` after (3).",
-            "es": "Sea `interface Base { readonly year: number }`. Compara tres declaraciones. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, en el mismo archivo que la primera `Base`. Di qué declaraciones son un error. Da el tipo de `year` en `Two` y los campos de `Base` después de (3)."
+            "en": "You start with `interface Base { readonly year: number }`. Now compare three declarations. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, in the same file as the first `Base`. Which of them does the compiler refuse on the spot? What has become of `year` in `Two`, and when will you find out? And which fields does `Base` have after (3)?",
+            "es": "Empiezas con `interface Base { readonly year: number }`. Compara ahora tres declaraciones. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, en el mismo archivo que la primera `Base`. ¿Cuál rechaza el compilador en el acto? ¿En qué se ha convertido `year` en `Two` y cuándo te enterarás? ¿Y qué campos tiene `Base` después de (3)?"
           },
           "bankItemIds": [
             "B-TS07-0002"
@@ -7943,32 +8007,32 @@
               "id": "extends",
               "points": 5,
               "text": {
-                "en": "Finds the error in (1).",
-                "es": "Encuentra el error en (1)."
+                "en": "You find the declaration that's refused on the spot.",
+                "es": "Encuentras la declaración que se rechaza en el acto."
               }
             },
             {
               "id": "never",
               "points": 5,
               "text": {
-                "en": "Gives `never` for the field in (2).",
-                "es": "Da `never` para el campo en (2)."
+                "en": "You say that no value can fill `year` in declaration (2).",
+                "es": "Dices que ningún valor puede rellenar `year` en la declaración (2)."
               }
             },
             {
               "id": "late",
               "points": 5,
               "text": {
-                "en": "Says when the error of (2) appears.",
-                "es": "Dice cuándo aparece el error de (2)."
+                "en": "You say when that mistake comes to light.",
+                "es": "Dices cuándo sale a la luz ese error."
               }
             },
             {
               "id": "merge",
               "points": 5,
               "text": {
-                "en": "Joins the fields in (3).",
-                "es": "Junta los campos en (3)."
+                "en": "You say that the two interfaces called `Base` are merged.",
+                "es": "Dices que las dos interfaces llamadas `Base` se juntan."
               }
             }
           ],
@@ -7976,28 +8040,44 @@
             {
               "id": "conflict-field-type",
               "prompt": {
-                "en": "Which type does the compiler give to the field `year` of `Two`? Give the name of the type.",
-                "es": "¿Qué tipo da el compilador al campo `year` de `Two`? Da el nombre del tipo."
+                "en": "Which type does the field `year` have in `Two`?",
+                "es": "¿Qué tipo tiene el campo `year` en `Two`?"
               },
               "answers": [
                 "never",
                 "'never'",
                 "\"never\"",
                 "`never`"
-              ]
+              ],
+              "hint": {
+                "en": "What's a number and a text at the same time? Lesson 12.1 has a name for a bag like that.",
+                "es": "¿Qué es a la vez un número y un texto? La lección 12.1 tiene un nombre para una bolsa así."
+              },
+              "why": {
+                "en": "`number & string` is empty, and the type without values is `never`.",
+                "es": "`number & string` está vacío, y el tipo sin valores es `never`."
+              }
             },
             {
               "id": "declaration-error-count",
               "prompt": {
-                "en": "How many of the three declarations are an error at the declaration? Give a number.",
-                "es": "¿Cuántas de las tres declaraciones son un error en la propia declaración? Da un número."
+                "en": "How many of the three declarations does the compiler refuse on the spot?",
+                "es": "¿Cuántas de las tres declaraciones rechaza el compilador en el acto?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Go through them one by one. `extends` compares with the base. What does `&` do? And what happens to two interfaces with the same name?",
+                "es": "Repásalas una a una. `extends` compara con la base. ¿Qué hace `&`? ¿Y qué pasa con dos interfaces que tienen el mismo nombre?"
+              },
+              "why": {
+                "en": "Only (1), because `extends` checks against the base at once. (2) waits for a value, and (3) is allowed: the fields are put together.",
+                "es": "Solo (1), porque `extends` lo compara con la base enseguida. (2) espera a que haya un valor, y (3) está permitida: los campos se juntan."
+              }
             }
           ]
         }

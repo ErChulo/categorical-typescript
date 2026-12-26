@@ -4582,16 +4582,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional rule: \"A claim comes by letter, by telephone or from a web page.\" A record has the optional fields `letterId?`, `phone?` and `url?`. Each field can be present or absent, with no other condition. Count the cases. Count the cases that the rule permits. Then write a union with one alternative for each origin.",
-        "es": "Regla ficticia: «Una reclamación llega por carta, por teléfono o desde una página web». Un registro tiene los campos opcionales `letterId?`, `phone?` y `url?`. Cada campo puede estar o faltar, sin otra condición. Cuenta los casos. Cuenta los casos que permite la regla. Después escribe una unión con una alternativa para cada origen."
+        "en": "A fictional rule says: \"A claim comes by letter, by telephone or from a web page.\" Somebody has written a record with the optional fields `letterId?`, `phone?` and `url?`, and nothing else is checked. How many cases does that record allow, and how many does the rule want? Write a union that has one alternative for each origin. Does it now rule out everything that the rule rules out?",
+        "es": "Una regla ficticia dice: «Una reclamación llega por carta, por teléfono o desde una página web». Alguien ha escrito un registro con los campos opcionales `letterId?`, `phone?` y `url?`, y no se comprueba nada más. ¿Cuántos casos permite ese registro y cuántos quiere la regla? Escribe una unión que tenga una alternativa para cada origen. ¿Descarta ya todo lo que descarta la regla?"
       },
       "solution": {
-        "en": "There are 2 × 2 × 2 = 8 cases, and the rule permits 3. The union is `{ letterId: string } | { phone: string } | { url: string }`. A record with no origin does not compile now. A record with two origins still compiles, so a tag is necessary if this must be an error.",
-        "es": "Hay 2 × 2 × 2 = 8 casos, y la regla permite 3. La unión es `{ letterId: string } | { phone: string } | { url: string }`. Ahora un registro sin origen no compila. Un registro con dos orígenes todavía compila, así que hace falta una etiqueta si esto debe ser un error."
+        "en": "The three question marks allow 2 × 2 × 2 = 8 cases, and the rule wants 3. The union is `{ letterId: string } | { phone: string } | { url: string }`. Now a claim that comes from nowhere doesn't compile. But one with two origins still does, because \"or\" doesn't exclude \"both\". If that has to be an error, give each alternative a tag.",
+        "es": "Los tres signos de interrogación permiten 2 × 2 × 2 = 8 casos, y la regla quiere 3. La unión es `{ letterId: string } | { phone: string } | { url: string }`. Ahora una reclamación que no viene de ninguna parte no compila. Pero una con dos orígenes sigue compilando, porque «o» no excluye «los dos». Si eso tiene que ser un error, ponle una etiqueta a cada alternativa."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Counts the cases with a product. Counts the permitted cases. Writes a union with three alternatives. Says that two origins still compile, or uses a tag.",
-        "es": "Una respuesta completa cumple cuatro criterios. Cuenta los casos con un producto. Cuenta los casos permitidos. Escribe una unión con tres alternativas. Dice que dos orígenes todavía compilan, o usa una etiqueta."
+        "en": "A complete answer does four things. You multiply to count the cases of the optional fields. You count the cases that the rule wants. You write a union with three alternatives. You notice that two origins at once still compile, or you add tags to prevent it.",
+        "es": "Una respuesta completa hace cuatro cosas. Multiplicas para contar los casos de los campos opcionales. Cuentas los casos que quiere la regla. Escribes una unión con tres alternativas. Te das cuenta de que dos orígenes a la vez siguen compilando, o añades etiquetas para evitarlo."
       },
       "fixtures": [
         "M16-OPTIONAL-ORIGIN-CASES",
@@ -4599,8 +4599,8 @@
       ],
       "hints": [
         {
-          "en": "Each optional field multiplies the cases by two.",
-          "es": "Cada campo opcional multiplica los casos por dos."
+          "en": "Every question mark doubles the number of cases.",
+          "es": "Cada signo de interrogación duplica el número de casos."
         }
       ]
     },
@@ -4626,16 +4626,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional types: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` and `type Line = Fee | Refund`. Write `sum(lines: readonly Line[])` for the cents. Write `label(line: Line)`, which gives the reason or the claim number. Say which fields you can read before a check.",
-        "es": "Tipos ficticios: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` y `type Line = Fee | Refund`. Escribe `sum(lines: readonly Line[])` para los céntimos. Escribe `label(line: Line)`, que da el motivo o el número de reclamación. Di qué campos puedes leer antes de una comprobación."
+        "en": "These types are fictional: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` and `type Line = Fee | Refund`. Write `sum(lines: readonly Line[])`, which adds up the cents. Write `label(line: Line)`, which gives the reason of a fee or the claim number of a refund. What may you read from a line before you've checked which kind it is, and why?",
+        "es": "Estos tipos son ficticios: `type Fee = { cents: number; reason: string }`, `type Refund = { cents: number; claimId: string }` y `type Line = Fee | Refund`. Escribe `sum(lines: readonly Line[])`, que suma los céntimos. Escribe `label(line: Line)`, que da el motivo de una tarifa o el número de reclamación de un reembolso. ¿Qué puedes leer de una línea antes de comprobar de qué clase es, y por qué?"
       },
       "solution": {
-        "en": "`sum` is `lines.reduce((total, line) => total + line.cents, 0)`. `label` is `'reason' in line ? line.reason : line.claimId`. Before a check you can read only `cents`, because it is in the two types.",
-        "es": "`sum` es `lines.reduce((total, line) => total + line.cents, 0)`. `label` es `'reason' in line ? line.reason : line.claimId`. Antes de una comprobación puedes leer solo `cents`, porque está en los dos tipos."
+        "en": "`sum` is `lines.reduce((total, line) => total + line.cents, 0)`. It never has to know which kind of line it has. `label` does, so it asks first: `'reason' in line ? line.reason : line.claimId`. Before you ask, all you can read is `cents`. It's the only field that every line has, and the compiler won't let you guess.",
+        "es": "`sum` es `lines.reduce((total, line) => total + line.cents, 0)`. Nunca necesita saber qué clase de línea tiene. `label` sí, así que pregunta antes: `'reason' in line ? line.reason : line.claimId`. Antes de preguntar, lo único que puedes leer es `cents`. Es el único campo que tienen todas las líneas, y el compilador no te deja adivinar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Starts the sum at 0 and adds the cents. Checks the line before it reads a different field. Gives the correct text for each type. Names the common field.",
-        "es": "Una respuesta completa cumple cuatro criterios. Empieza la suma en 0 y suma los céntimos. Comprueba la línea antes de leer un campo distinto. Da el texto correcto en cada tipo. Nombra el campo común."
+        "en": "A complete answer does four things. You add up the amounts, starting from 0. You check the kind of line before you read anything else. You give the right text for each kind. You name the field that both kinds have.",
+        "es": "Una respuesta completa hace cuatro cosas. Sumas los importes, empezando en 0. Compruebas la clase de línea antes de leer nada más. Das el texto correcto para cada clase. Nombras el campo que tienen las dos clases."
       },
       "fixtures": [
         "M16-LINE-COMMON-FIELD",
@@ -4643,8 +4643,8 @@
       ],
       "hints": [
         {
-          "en": "Which field is in the two types?",
-          "es": "¿Qué campo está en los dos tipos?"
+          "en": "Which field can you be sure of, whatever kind of line you get?",
+          "es": "¿De qué campo puedes estar seguro, sea cual sea la clase de línea?"
         }
       ]
     },
@@ -4671,16 +4671,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` and `type C = 'late' | 'closed'`. Calculate `A | B`, `A & B` and `A & C`. Then calculate `(A | B) & C` and `(A & C) | (B & C)`, and compare them.",
-        "es": "Sean `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` y `type C = 'late' | 'closed'`. Calcula `A | B`, `A & B` y `A & C`. Después calcula `(A | B) & C` y `(A & C) | (B & C)`, y compáralos."
+        "en": "Here are three small bags: `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` and `type C = 'late' | 'closed'`. What's in `A | B`, in `A & B` and in `A & C`? Then work out `(A | B) & C` and `(A & C) | (B & C)`, each on its own, and compare.",
+        "es": "Aquí tienes tres bolsas pequeñas: `type A = 'draft' | 'sent' | 'paid'`, `type B = 'sent' | 'paid' | 'late'` y `type C = 'late' | 'closed'`. ¿Qué hay en `A | B`, en `A & B` y en `A & C`? Calcula después `(A | B) & C` y `(A & C) | (B & C)`, cada uno por su lado, y compáralos."
       },
       "solution": {
-        "en": "`A | B` is `'draft' | 'sent' | 'paid' | 'late'`. `A & B` is `'sent' | 'paid'`. `A & C` is `never`, because the two sets have no common text. `(A | B) & C` is `'late'`. `(A & C) | (B & C)` is `never | 'late'`, and this is also `'late'`. The two results are equal, as the set law says.",
-        "es": "`A | B` es `'draft' | 'sent' | 'paid' | 'late'`. `A & B` es `'sent' | 'paid'`. `A & C` es `never`, porque los dos conjuntos no tienen ningún texto común. `(A | B) & C` es `'late'`. `(A & C) | (B & C)` es `never | 'late'`, y esto es también `'late'`. Los dos resultados son iguales, como dice la ley de conjuntos."
+        "en": "`A | B` is `'draft' | 'sent' | 'paid' | 'late'`, with every word just once. `A & B` is `'sent' | 'paid'`. `A & C` is `never`, because no word is in both bags. For the law, start on the left: of all the words in `A | B`, only `'late'` is also in `C`, so `(A | B) & C` is `'late'`. On the right you have `never` from the first half and `'late'` from the second, and `never | 'late'` is again `'late'`. Both sides agree, as they should.",
+        "es": "`A | B` es `'draft' | 'sent' | 'paid' | 'late'`, con cada palabra una sola vez. `A & B` es `'sent' | 'paid'`. `A & C` es `never`, porque ninguna palabra está en las dos bolsas. Para la ley, empieza por la izquierda: de todas las palabras de `A | B`, solo `'late'` está también en `C`, así que `(A | B) & C` es `'late'`. A la derecha tienes `never` de la primera mitad y `'late'` de la segunda, y `never | 'late'` vuelve a ser `'late'`. Los dos lados coinciden, como debe ser."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the union with no repeated text. Calculates `A & B`. Gives `never` for `A & C`. Shows that the two sides of the law are equal.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula la unión sin textos repetidos. Calcula `A & B`. Da `never` en `A & C`. Muestra que los dos lados de la ley son iguales."
+        "en": "A complete answer does four things. You write each word of the union only once. You find the words that are in both `A` and `B`. You see that `A` and `C` have nothing in common, so you get `never`. You work out both sides of the law and see that they agree.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes cada palabra de la unión una sola vez. Encuentras las palabras que están en `A` y en `B`. Ves que `A` y `C` no tienen nada en común, así que obtienes `never`. Calculas los dos lados de la ley y ves que coinciden."
       },
       "fixtures": [
         "M16-UNION-TEXT-COUNT",
@@ -4688,8 +4688,8 @@
       ],
       "hints": [
         {
-          "en": "A text that is in two sets counts one time in the union.",
-          "es": "Un texto que está en dos conjuntos cuenta una vez en la unión."
+          "en": "For \"|\" collect the words from both bags. For \"&\" keep only the ones that you find in both.",
+          "es": "Para «|», reúne las palabras de las dos bolsas. Para «&», quédate solo con las que encuentres en las dos."
         }
       ]
     },
@@ -4716,16 +4716,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"Each policy has a number and a premium in cents. A monthly policy has the period `month`. A yearly policy has the period `year` and a discount in cents.\" Write a base interface with `period: 'month' | 'year'`, two extensions and an alias for their union. Write `yearCost`: 12 premiums for a month policy, or the premium minus the discount for a year policy.",
-        "es": "Regla ficticia: «Cada póliza tiene un número y una prima en céntimos. Una póliza mensual tiene el periodo `month`. Una póliza anual tiene el periodo `year` y un descuento en céntimos». Escribe una interfaz base con `period: 'month' | 'year'`, dos extensiones y un alias para su unión. Escribe `yearCost`: 12 primas en una póliza mensual, o la prima menos el descuento en una póliza anual."
+        "en": "A fictional rule says: \"Each policy has a number and a premium in cents. A monthly policy has the period `month`. A yearly policy has the period `year` and a discount in cents.\" Write a base interface with `period: 'month' | 'year'`, build the two kinds of policy on it, and give their union a name. Then write `yearCost`: 12 premiums for a monthly policy, and the premium minus the discount for a yearly one.",
+        "es": "Una regla ficticia dice: «Cada póliza tiene un número y una prima en céntimos. Una póliza mensual tiene el periodo `month`. Una póliza anual tiene el periodo `year` y un descuento en céntimos». Escribe una interfaz base con `period: 'month' | 'year'`, construye sobre ella las dos clases de póliza y ponle nombre a su unión. Escribe después `yearCost`: 12 primas para una póliza mensual, y la prima menos el descuento para una anual."
       },
       "solution": {
-        "en": "`interface MonthPolicy extends PolicyBase { readonly period: 'month' }` and `interface YearPolicy extends PolicyBase { readonly period: 'year'; readonly discount: number }`. The alias is `type Policy = MonthPolicy | YearPolicy`. The function is `policy.period === 'month' ? policy.premium * 12 : policy.premium - policy.discount`. The alias is necessary, because an interface cannot name a union.",
-        "es": "`interface MonthPolicy extends PolicyBase { readonly period: 'month' }` e `interface YearPolicy extends PolicyBase { readonly period: 'year'; readonly discount: number }`. El alias es `type Policy = MonthPolicy | YearPolicy`. La función es `policy.period === 'month' ? policy.premium * 12 : policy.premium - policy.discount`. El alias es necesario, porque una interfaz no puede nombrar una unión."
+        "en": "Build on the base: `interface MonthPolicy extends PolicyBase { readonly period: 'month' }` and `interface YearPolicy extends PolicyBase { readonly period: 'year'; readonly discount: number }`. The union gets its name from an alias, `type Policy = MonthPolicy | YearPolicy`, because an interface can't describe a choice. The cost is `policy.period === 'month' ? policy.premium * 12 : policy.premium - policy.discount`. Only after the check does the compiler let you read the `discount`.",
+        "es": "Construye sobre la base: `interface MonthPolicy extends PolicyBase { readonly period: 'month' }` e `interface YearPolicy extends PolicyBase { readonly period: 'year'; readonly discount: number }`. La unión recibe su nombre de un alias, `type Policy = MonthPolicy | YearPolicy`, porque una interfaz no puede describir una elección. El coste es `policy.period === 'month' ? policy.premium * 12 : policy.premium - policy.discount`. Solo después de la comprobación te deja el compilador leer el `discount`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the common fields one time. Makes `period` more exact in each extension. Uses an alias for the union. Calculates the two costs.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe los campos comunes una vez. Hace más exacto `period` en cada extensión. Usa un alias para la unión. Calcula los dos costes."
+        "en": "A complete answer does four things. You write the common fields only once. You make `period` more precise in each kind of policy. You use a type alias for the union. You calculate the cost for both kinds.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes los campos comunes una sola vez. Precisas `period` en cada clase de póliza. Usas un alias de tipo para la unión. Calculas el coste de las dos clases."
       },
       "fixtures": [
         "M16-MONTH-POLICY-COST",
@@ -4733,8 +4733,8 @@
       ],
       "hints": [
         {
-          "en": "Make the field `period` more exact in each extension.",
-          "es": "Haz más exacto el campo `period` en cada extensión."
+          "en": "The base allows two periods. What does each kind of policy say about its own?",
+          "es": "La base permite dos periodos. ¿Qué dice cada clase de póliza del suyo?"
         }
       ]
     },
@@ -4761,16 +4761,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `interface Base { readonly year: number }`. Compare three declarations. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, in the same file as the first `Base`. Say which declarations are an error. Give the type of `year` in `Two`, and the fields of `Base` after (3).",
-        "es": "Sea `interface Base { readonly year: number }`. Compara tres declaraciones. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, en el mismo archivo que la primera `Base`. Di qué declaraciones son un error. Da el tipo de `year` en `Two` y los campos de `Base` después de (3)."
+        "en": "You start with `interface Base { readonly year: number }`. Now compare three declarations. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, in the same file as the first `Base`. Which of them does the compiler refuse on the spot? What has become of `year` in `Two`, and when will you find out? And which fields does `Base` have after (3)?",
+        "es": "Empiezas con `interface Base { readonly year: number }`. Compara ahora tres declaraciones. (1) `interface One extends Base { readonly year: string }`. (2) `type Two = Base & { readonly year: string }`. (3) `interface Base { readonly office: string }`, en el mismo archivo que la primera `Base`. ¿Cuál rechaza el compilador en el acto? ¿En qué se ha convertido `year` en `Two` y cuándo te enterarás? ¿Y qué campos tiene `Base` después de (3)?"
       },
       "solution": {
-        "en": "Only (1) is an error: the compiler reports TS2430. Declaration (2) compiles, and `year` has the type `number & string`, which is `never`. You see an error only when you make a value. Declaration (3) compiles, and it joins the fields. `Base` now has `year` and `office`.",
-        "es": "Solo (1) es un error: el compilador informa de TS2430. La declaración (2) compila, y `year` tiene el tipo `number & string`, que es `never`. Ves un error solo cuando creas un valor. La declaración (3) compila y junta los campos. `Base` tiene ahora `year` y `office`."
+        "en": "Only (1) is refused on the spot, with TS2430, because `extends` has to agree with the base. (2) compiles. But `year` has turned into `number & string`, which is `never`, so nobody will ever manage to create a `Two`. You find out on the day somebody tries. (3) compiles as well, and this isn't a mistake: TypeScript puts the two interfaces together, and `Base` now has `year` and `office`.",
+        "es": "Solo (1) se rechaza en el acto, con TS2430, porque `extends` tiene que estar de acuerdo con la base. (2) compila. Pero `year` se ha convertido en `number & string`, que es `never`, así que nadie conseguirá crear nunca un `Two`. Te enteras el día que alguien lo intenta. (3) también compila, y no es un error: TypeScript junta las dos interfaces, y `Base` tiene ahora `year` y `office`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the error in (1). Gives `never` for the field in (2). Says when the error of (2) appears. Joins the fields in (3).",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el error en (1). Da `never` para el campo en (2). Dice cuándo aparece el error de (2). Junta los campos en (3)."
+        "en": "A complete answer does four things. You find the declaration that's refused on the spot. You say that no value can fill `year` in declaration (2). You say when that mistake comes to light. You say that the two interfaces called `Base` are merged.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras la declaración que se rechaza en el acto. Dices que ningún valor puede rellenar `year` en la declaración (2). Dices cuándo sale a la luz ese error. Dices que las dos interfaces llamadas `Base` se juntan."
       },
       "fixtures": [
         "M16-CONFLICT-FIELD-TYPE",
@@ -4778,8 +4778,8 @@
       ],
       "hints": [
         {
-          "en": "Which declaration must agree with the base at once?",
-          "es": "¿Qué declaración debe concordar con la base de inmediato?"
+          "en": "Which of the three has to agree with the base straight away?",
+          "es": "¿Cuál de las tres tiene que estar de acuerdo con la base desde el principio?"
         }
       ]
     },

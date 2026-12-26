@@ -130,16 +130,16 @@
   },
   "objectives": [
     {
-      "en": "Extend a base record and make one field more exact.",
-      "es": "Extender un registro base y hacer más exacto un campo."
+      "en": "Build a new record type on top of another, and make one of its fields more precise.",
+      "es": "Construir un tipo de registro nuevo sobre otro y precisar uno de sus campos."
     },
     {
-      "en": "Compare a conflict in `extends` with a conflict in `&`.",
-      "es": "Comparar un conflicto en `extends` con un conflicto en `&`."
+      "en": "Say when you find out about a contradiction with `extends`, and when with `&`.",
+      "es": "Decir cuándo te enteras de una contradicción con `extends` y cuándo con `&`."
     },
     {
-      "en": "Choose an interface or an alias, and give a reason.",
-      "es": "Elegir una interfaz o un alias y dar una razón."
+      "en": "Choose between an interface and a type alias, and give your reason.",
+      "es": "Elegir entre una interfaz y un alias de tipo, y dar tu razón."
     }
   ],
   "sections": [
@@ -150,38 +150,38 @@
       },
       "paragraphs": [
         {
-          "en": "A closed case with no end day makes no sense to you. But will your program refuse it?",
-          "es": "Un caso cerrado sin día final no tiene sentido para ti. Pero ¿lo rechazará tu programa?"
+          "en": "A library book that's been returned, but nobody knows when? You'd shake your head at that. A closed case without an end day makes just as little sense. The question is whether your program would shake its head as well.",
+          "es": "¿Un libro de la biblioteca que se ha devuelto, pero nadie sabe cuándo? Torcerías el gesto. Un expediente cerrado sin día de fin tiene igual de poco sentido. La pregunta es si tu programa también torcería el gesto."
         },
         {
           "en": "The rule (fictional): \"Each case has a number, a start day and a status: open, suspended or closed. A closed case also has an end day. The duration goes from the start day to the end day. For a case that is not closed, it goes to today.\"",
-          "es": "La regla (ficticia): «Cada expediente tiene un número, un día de inicio y un estado: open, suspended o closed. Un expediente cerrado tiene además un día final. La duración va del día de inicio al día final. En un expediente que no está cerrado, va hasta hoy»."
+          "es": "La regla (ficticia): «Cada expediente tiene un número, un día de inicio y un estado: abierto, suspendido o cerrado. Un expediente cerrado tiene también un día de fin. La duración va del día de inicio al día de fin. Si el expediente no está cerrado, va hasta hoy»."
         },
         {
-          "en": "Days are whole numbers. The end day belongs only to a closed case.",
-          "es": "Los días son números enteros. El día final pertenece solo a un expediente cerrado."
+          "en": "To keep things simple, days are whole numbers here. The point to watch is the end day: only a closed case has one.",
+          "es": "Para simplificar, aquí los días son números enteros. Lo que hay que vigilar es el día de fin: solo lo tiene un expediente cerrado."
         }
       ]
     },
     {
       "heading": {
-        "en": "One optional end day",
-        "es": "Un día final opcional"
+        "en": "Perhaps there's an end day, perhaps not",
+        "es": "Quizá haya día de fin, quizá no"
       },
       "paragraphs": [
         {
-          "en": "The simple solution has one interface with `closedOn?: number`. The duration is `(closedOn ?? today) - openedOn`. It is one line, and it is correct for correct records.",
-          "es": "La solución simple tiene una interfaz con `closedOn?: number`. La duración es `(closedOn ?? today) - openedOn`. Es una línea, y es correcta con registros correctos."
+          "en": "One interface, one optional field `closedOn?: number`, and the duration is `(closedOn ?? today) - openedOn`. In words: use the end day if there is one, otherwise use today. One line, and if the records are right, the answer is right.",
+          "es": "Una interfaz, un campo opcional `closedOn?: number`, y la duración es `(closedOn ?? today) - openedOn`. En palabras: usa el día de fin si lo hay y, si no, usa hoy. Una línea, y si los registros son correctos, la respuesta es correcta."
         },
         {
-          "en": "A closed case with no end day also compiles. Its duration then increases each day, and nobody sees an error.",
-          "es": "Un expediente cerrado sin día final también compila. Entonces su duración aumenta cada día, y nadie ve un error."
+          "en": "But suppose somebody closes a case and forgets to enter the day. That compiles, because the field is optional. The program thinks \"no end day, so I'll take today\", and from then on this closed case gets a day older every day. It's a quiet mistake. Nothing breaks, and the numbers even look believable.",
+          "es": "Pero supón que alguien cierra un expediente y olvida anotar el día. Eso compila, porque el campo es opcional. El programa piensa «no hay día de fin, así que uso hoy», y desde entonces este expediente cerrado envejece un día cada día. Es un error silencioso. No se rompe nada, y los números incluso parecen creíbles."
         }
       ],
       "predict": {
         "question": {
-          "en": "A case opened on day 10 and closed on day 25, but its record has no `closedOn`. Today is day 31. What does the simple solution give?",
-          "es": "Un expediente se abrió el día 10 y se cerró el día 25, pero su registro no tiene `closedOn`. Hoy es el día 31. ¿Qué da la solución simple?"
+          "en": "A case was opened on day 10 and closed on day 25, but nobody entered `closedOn`. Today is day 31. What does the simple solution say?",
+          "es": "Un expediente se abrió el día 10 y se cerró el día 25, pero nadie anotó `closedOn`. Hoy es el día 31. ¿Qué dice la solución sencilla?"
         },
         "options": [
           {
@@ -191,8 +191,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This is the correct duration, but the program does not have the day 25.",
-              "es": "Esta es la duración correcta, pero el programa no tiene el día 25."
+              "en": "That's the true duration, and you know it because I told you about day 25. Nobody told the program.",
+              "es": "Esa es la duración verdadera, y la sabes porque te he hablado del día 25. Al programa no se lo ha dicho nadie."
             }
           },
           {
@@ -202,8 +202,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "31 − 10 = 21. Tomorrow it gives 22, and no error appears.",
-              "es": "31 − 10 = 21. Mañana da 22, y no aparece ningún error."
+              "en": "Right: 31 − 10 = 21. And tomorrow it'll say 22, without a word of warning.",
+              "es": "Eso es: 31 − 10 = 21. Y mañana dirá 22, sin avisar a nadie."
             }
           }
         ]
@@ -211,31 +211,31 @@
     },
     {
       "heading": {
-        "en": "Extension and conflict",
-        "es": "Extensión y conflicto"
+        "en": "Build on what you have",
+        "es": "Construir sobre lo que ya tienes"
       },
       "paragraphs": [
         {
-          "en": "`interface ClosedCase extends CaseBase` starts with the fields of the base and adds fields. It can also make a field more exact: `status: 'closed'` is one of the three statuses. Each `ClosedCase` is then assignable to `CaseBase`.",
-          "es": "`interface ClosedCase extends CaseBase` empieza con los campos de la base y añade campos. También puede hacer más exacto un campo: `status: 'closed'` es uno de los tres estados. Entonces cada `ClosedCase` es asignable a `CaseBase`."
+          "en": "Two kinds of case share most of their fields. So write the common part once, `CaseBase`, and build on it: `interface ClosedCase extends CaseBase` starts with everything the base has and adds the end day. You may also make a field more precise. The base says that `status` is one of three words, and a closed case says it's just this one, `'closed'`. That's allowed, because a closed case is still a case, and wherever a `CaseBase` is wanted, a `ClosedCase` will do.",
+          "es": "Las dos clases de expediente comparten casi todos los campos. Así que escribe la parte común una vez, `CaseBase`, y construye encima: `interface ClosedCase extends CaseBase` empieza con todo lo que tiene la base y añade el día de fin. También puedes precisar un campo. La base dice que `status` es una de tres palabras, y un expediente cerrado dice que es solo esta, `'closed'`. Se puede, porque un expediente cerrado sigue siendo un expediente, y donde se quiera un `CaseBase` vale un `ClosedCase`."
         },
         {
-          "en": "A wrong extension, such as `status: number`, breaks this relation. With `extends`, the compiler reports TS2430 at the declaration. With `CaseBase & { status: number }` the declaration compiles. The field has the type `CaseStatus & number`, which is `never`, so you see the error only when you make a value.",
-          "es": "Una extensión incorrecta, como `status: number`, rompe esta relación. Con `extends`, el compilador informa de TS2430 en la declaración. Con `CaseBase & { status: number }` la declaración compila. El campo tiene el tipo `CaseStatus & number`, que es `never`, así que ves el error solo cuando creas un valor."
+          "en": "What if you contradict the base, say with `status: number`? Then a closed case wouldn't be a case any more. With `extends`, the compiler stops you right there, at the declaration, with TS2430. With `&` it's different. `CaseBase & { status: number }` compiles without any complaint. But think of the bags: what's a status word and a number at the same time? Nothing. So the field has quietly become `never`, and you'll only find out when you try to make such a value, perhaps weeks later and in another file.",
+          "es": "¿Y si contradices a la base, por ejemplo con `status: number`? Entonces un expediente cerrado ya no sería un expediente. Con `extends`, el compilador te para ahí mismo, en la declaración, con TS2430. Con `&` es distinto. `CaseBase & { status: number }` compila sin ninguna queja. Pero piensa en las bolsas: ¿qué es a la vez una palabra de estado y un número? Nada. Así que el campo se ha convertido en `never` sin hacer ruido, y solo te enterarás cuando intentes crear un valor así, quizá semanas después y en otro archivo."
         },
         {
-          "en": "An alias can name each type, also a union: `type PensionCase = ActiveCase | ClosedCase`. An interface cannot name a union. In the other direction, two interfaces with the same name in one file join their fields. Two aliases with the same name are an error.",
-          "es": "Un alias puede nombrar cualquier tipo, también una unión: `type PensionCase = ActiveCase | ClosedCase`. Una interfaz no puede nombrar una unión. En la otra dirección, dos interfaces con el mismo nombre en un archivo juntan sus campos. Dos alias con el mismo nombre son un error."
+          "en": "There are two ways to name a type, and people love to argue about them. An **interface** describes one record. A **type alias**, written with `type`, can give a name to anything, including a union such as `type PensionCase = ActiveCase | ClosedCase`, and an interface can't do that. On the other hand, if two interfaces in the same file have the same name, TypeScript merges their fields, which may surprise you. Two aliases with the same name are simply an error.",
+          "es": "Hay dos formas de ponerle nombre a un tipo, y a la gente le encanta discutir sobre ellas. Una **interfaz** describe un registro. Un **alias de tipo**, que se escribe con `type`, puede ponerle nombre a cualquier cosa, incluida una unión como `type PensionCase = ActiveCase | ClosedCase`, y eso una interfaz no puede hacerlo. Por otro lado, si en el mismo archivo hay dos interfaces con el mismo nombre, TypeScript junta sus campos, y eso puede sorprenderte. Dos alias con el mismo nombre son simplemente un error."
         },
         {
-          "en": "A good choice: use an interface for a record that others extend, and an alias for a union, a function type or a literal type.",
-          "es": "Una buena elección: usa una interfaz para un registro que otros extienden, y un alias para una unión, un tipo de función o un tipo literal."
+          "en": "My advice is simple. Use an interface for a record that others will build on, because then contradictions show up at once. Use an alias for unions, functions and lists of allowed words.",
+          "es": "Mi consejo es sencillo. Usa una interfaz para un registro sobre el que otros van a construir, porque así las contradicciones aparecen enseguida. Usa un alias para uniones, funciones y listas de palabras permitidas."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The two declarations give `status` the type `number`. `extends` compares with the base and shows the error immediately. `&` makes the type `never`, and the error waits until you make a value.",
-          "es": "Las dos declaraciones dan a `status` el tipo `number`. `extends` compara con la base y muestra el error inmediatamente. `&` hace el tipo `never`, y el error espera hasta que creas un valor."
+          "en": "Both declarations say that `status` is a `number`, and both are wrong. `extends` compares with the base and complains at once. `&` turns the field into `never` and says nothing until you try to make a value.",
+          "es": "Las dos declaraciones dicen que `status` es un `number`, y las dos están mal. `extends` compara con la base y protesta enseguida. `&` convierte el campo en `never` y no dice nada hasta que intentas crear un valor."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -314,8 +314,8 @@
         },
         "check": {
           "question": {
-            "en": "You write the declaration of `SilentCase`, and no code makes a value of it. What does the compiler show?",
-            "es": "Escribes la declaración de `SilentCase`, y ningún código crea un valor de este tipo. ¿Qué muestra el compilador?"
+            "en": "You write the declaration of `SilentCase`, and nobody uses it yet. What does the compiler tell you?",
+            "es": "Escribes la declaración de `SilentCase`, y nadie la usa todavía. ¿Qué te dice el compilador?"
           },
           "options": [
             {
@@ -325,8 +325,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "A type with no values is correct. The mistake stays hidden in the declaration.",
-                "es": "Un tipo sin valores es correcto. El error queda oculto en la declaración."
+                "en": "Right. A type without any values isn't against the rules. The mistake sits there and waits.",
+                "es": "Eso es. Un tipo sin ningún valor no va contra las reglas. El error se queda ahí, esperando."
               }
             },
             {
@@ -336,8 +336,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This error needs a value. It comes only at the last arrow.",
-                "es": "Este error necesita un valor. Llega solo en la última flecha."
+                "en": "That one comes at the last arrow, when somebody tries to make a value. Nobody has, so far.",
+                "es": "Ese llega en la última flecha, cuando alguien intenta crear un valor. De momento nadie lo ha hecho."
               }
             }
           ]
@@ -346,21 +346,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Does today matter?",
+        "es": "¿Importa qué día es hoy?"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that a closed case has an end day, and that the extension agrees with the base. It does not check that the end day is after the start day.",
-          "es": "El compilador comprueba que un expediente cerrado tenga un día final y que la extensión concuerde con la base. No comprueba que el día final sea posterior al día de inicio."
+          "en": "The compiler now insists on an end day for every closed case, and it makes sure that what you build agrees with the base. It doesn't compare the two days, though. A case that was closed before it was opened gets through.",
+          "es": "Ahora el compilador exige un día de fin en cada expediente cerrado, y se asegura de que lo que construyes esté de acuerdo con la base. Pero no compara los dos días. Un expediente cerrado antes de abrirse pasa sin problema."
         },
         {
-          "en": "The tests sample the three statuses, and one closed case on two different days.",
-          "es": "Las pruebas muestrean los tres estados, y un expediente cerrado en dos días distintos."
+          "en": "The tests go through all three statuses. And they ask for the duration of one closed case on two very different days.",
+          "es": "Las pruebas recorren los tres estados. Y piden la duración de un mismo expediente cerrado en dos días muy distintos."
         },
         {
-          "en": "A proof reads `daysOpen`. In the branch `closed`, the expression is `closedOn - openedOn`, and `today` is not in it. So the duration of a closed case does not depend on today, for each day.",
-          "es": "Una demostración lee `daysOpen`. En la rama `closed`, la expresión es `closedOn - openedOn`, y `today` no está en ella. Por eso la duración de un expediente cerrado no depende de hoy, para cada día."
+          "en": "That second idea can be proved for all days at once. Read `daysOpen`. For a closed case it calculates `closedOn - openedOn`, and `today` doesn't appear in there at all. What isn't used can't change the answer. So a closed case finally stays the same age.",
+          "es": "Esa segunda idea se puede demostrar para todos los días de una vez. Lee `daysOpen`. Para un expediente cerrado calcula `closedOn - openedOn`, y ahí `today` no aparece por ninguna parte. Lo que no se usa no puede cambiar la respuesta. Así que un expediente cerrado, por fin, deja de envejecer."
         }
       ],
       "evidence": [
@@ -372,8 +372,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare an optional field with an extended interface.",
-      "es": "Continúa en pension-lab. Compara un campo opcional con una interfaz extendida."
+      "en": "In `pension-lab`, compare an optional end day with a closed case that can't do without one.",
+      "es": "En `pension-lab`, compara un día de fin opcional con un expediente cerrado que no puede prescindir de él."
     },
     "steps": [
       {
@@ -381,7 +381,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -390,8 +390,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The end day is optional for each status.",
-          "es": "El día final es opcional en cada estado."
+          "en": "Any case may leave out the end day, even a closed one.",
+          "es": "Cualquier expediente puede dejar fuera el día de fin, incluso uno cerrado."
         }
       },
       {
@@ -399,8 +399,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two interfaces extend the base. The alias names their union.",
-          "es": "Dos interfaces extienden la base. El alias nombra su unión."
+          "en": "The common fields are written once, in `CaseBase`. Two interfaces build on it, and the alias gives their union a name. In `daysOpen`, checking the status opens the way to `closedOn`.",
+          "es": "Los campos comunes se escriben una vez, en `CaseBase`. Dos interfaces construyen encima, y el alias le pone nombre a su unión. En `daysOpen`, comprobar el estado abre el camino a `closedOn`."
         }
       },
       {
@@ -408,8 +408,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The four marked lines are expected errors. SilentCase shows a conflict that you see late.",
-          "es": "Las cuatro líneas marcadas son errores esperados. SilentCase muestra un conflicto que ves tarde."
+          "en": "Four errors on purpose. In between is `SilentCase`, with the same mistake as `WrongCase`, and the compiler lets it pass.",
+          "es": "Cuatro errores a propósito. En medio está `SilentCase`, con el mismo error que `WrongCase`, y el compilador lo deja pasar."
         }
       },
       {
@@ -417,8 +417,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test shows the mistake of the simple solution.",
-          "es": "La primera prueba muestra el error de la solución simple."
+          "en": "The first test shows the closed case that keeps getting older.",
+          "es": "La primera prueba muestra el expediente cerrado que sigue envejeciendo."
         }
       },
       {
@@ -426,8 +426,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -446,34 +446,34 @@
     {
       "id": "M16.L2.P1",
       "question": {
-        "en": "You need a name for `PensionCase | undefined`. Do you use an interface or an alias?",
-        "es": "Necesitas un nombre para `PensionCase | undefined`. ¿Usas una interfaz o un alias?"
+        "en": "You're looking for a case, and perhaps there's none, so you want a name for `PensionCase | undefined`. Interface or alias?",
+        "es": "Buscas un expediente, y quizá no exista, así que quieres un nombre para `PensionCase | undefined`. ¿Interfaz o alias?"
       },
       "answer": {
-        "en": "An alias, for example `type FoundCase = PensionCase | undefined`. An interface cannot name a union.",
-        "es": "Un alias, por ejemplo `type FoundCase = PensionCase | undefined`. Una interfaz no puede nombrar una unión."
+        "en": "An alias, for example `type FoundCase = PensionCase | undefined`. It's a union, and an interface can only describe one record.",
+        "es": "Un alias, por ejemplo `type FoundCase = PensionCase | undefined`. Es una unión, y una interfaz solo puede describir un registro."
       }
     },
     {
       "id": "M16.L2.P2",
       "question": {
-        "en": "Write `type A = CaseBase & { readonly status: 'open' }`. Is there a conflict? What is the type of `status`?",
-        "es": "Escribe `type A = CaseBase & { readonly status: 'open' }`. ¿Hay un conflicto? ¿Cuál es el tipo de `status`?"
+        "en": "Somebody writes `type A = CaseBase & { readonly status: 'open' }`. Both sides say something about `status`. Is that a contradiction? Which type does the field get?",
+        "es": "Alguien escribe `type A = CaseBase & { readonly status: 'open' }`. Los dos lados dicen algo sobre `status`. ¿Es una contradicción? ¿Qué tipo obtiene el campo?"
       },
       "answer": {
-        "en": "There is no conflict. The type of `status` is `CaseStatus & 'open'`, which is `'open'`. The intersection of a set with a part of it is this part. A conflict occurs only when the intersection is empty.",
-        "es": "No hay conflicto. El tipo de `status` es `CaseStatus & 'open'`, que es `'open'`. La intersección de un conjunto con una parte de él es esa parte. Hay un conflicto solo cuando la intersección está vacía."
+        "en": "No, it's fine. What's in the bag `CaseStatus` and in the bag `'open'` at the same time? Just `'open'`, so that's the type of the field. The right-hand side only makes the left one more precise. It's a contradiction only when nothing is left in the bag.",
+        "es": "No, está bien. ¿Qué hay a la vez en la bolsa `CaseStatus` y en la bolsa `'open'`? Solo `'open'`, así que ese es el tipo del campo. El lado derecho solo precisa el izquierdo. Hay contradicción únicamente cuando en la bolsa no queda nada."
       }
     },
     {
       "id": "M16.L2.P3",
       "question": {
-        "en": "New fictional rule: \"A suspended case also has the day of the suspension. Its duration goes to that day.\" Which declarations change? Write the new `daysOpen`.",
-        "es": "Regla ficticia nueva: «Un expediente suspendido tiene además el día de la suspensión. Su duración va hasta ese día». ¿Qué declaraciones cambian? Escribe la función `daysOpen` nueva."
+        "en": "A new fictional rule: \"A suspended case also has the day of the suspension. Its duration goes to that day.\" Which declarations change, and which can you leave alone? Write the new `daysOpen`.",
+        "es": "Una nueva regla ficticia: «Un expediente suspendido tiene también el día de la suspensión. Su duración va hasta ese día». ¿Qué declaraciones cambian y cuáles puedes dejar en paz? Escribe la nueva `daysOpen`."
       },
       "answer": {
-        "en": "Let `ActiveCase` have only `status: 'open'`. Add `interface SuspendedCase extends CaseBase { readonly status: 'suspended'; readonly suspendedOn: number }`, and add it to the union. In `daysOpen`, use a `switch` on `item.status` with one end day for each case: `today`, `item.suspendedOn` and `item.closedOn`. The base and `ClosedCase` do not change. The data in the old tests must also change.",
-        "es": "Deja en `ActiveCase` solo `status: 'open'`. Añade `interface SuspendedCase extends CaseBase { readonly status: 'suspended'; readonly suspendedOn: number }` y añádela a la unión. En `daysOpen`, usa un `switch` sobre `item.status` con un día final en cada caso: `today`, `item.suspendedOn` e `item.closedOn`. La base y `ClosedCase` no cambian. Los datos de las pruebas antiguas también deben cambiar."
+        "en": "`ActiveCase` keeps only `status: 'open'`. The suspended case gets an interface of its own, `interface SuspendedCase extends CaseBase { readonly status: 'suspended'; readonly suspendedOn: number }`, and joins the union. In `daysOpen`, a `switch` on `item.status` chooses the end day: `today`, `item.suspendedOn` or `item.closedOn`. You don't touch the base or `ClosedCase`. The suspended cases in your old tests need the new day, too.",
+        "es": "`ActiveCase` se queda solo con `status: 'open'`. El expediente suspendido recibe su propia interfaz, `interface SuspendedCase extends CaseBase { readonly status: 'suspended'; readonly suspendedOn: number }`, y entra en la unión. En `daysOpen`, un `switch` sobre `item.status` elige el día de fin: `today`, `item.suspendedOn` o `item.closedOn`. No tocas la base ni `ClosedCase`. Los expedientes suspendidos de tus pruebas antiguas también necesitan el nuevo día."
       }
     }
   ]
