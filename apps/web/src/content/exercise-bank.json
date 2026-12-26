@@ -1014,16 +1014,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A fictional rule says: the annual amount is twelve monthly amounts. A teammate writes `export function annual(monthly) { return monthly * 12; }`. Explain what `strict` reports and why. Write the typed function. Say why the options belong in `tsconfig.json` and not in one command.",
-        "es": "Una regla ficticia dice: el monto anual son doce montos mensuales. Una persona del equipo escribe `export function annual(monthly) { return monthly * 12; }`. Explica qué informa `strict` y por qué. Escribe la función con tipos. Di por qué las opciones pertenecen a `tsconfig.json` y no a un solo comando."
+        "en": "A fictional rule says that the annual amount is twelve monthly amounts. A colleague writes `export function annual(monthly) { return monthly * 12; }`. With `strict` on, the compiler complains. What is it unhappy about, and why? Write the function so that it passes. Then explain why the options should be in `tsconfig.json` and not in one person's command.",
+        "es": "Una regla ficticia dice que el importe anual son doce importes mensuales. Alguien de tu equipo escribe `export function annual(monthly) { return monthly * 12; }`. Con `strict` activado, el compilador se queja. ¿Qué es lo que no le gusta, y por qué? Escribe la función de forma que pase. Después explica por qué las opciones deben estar en `tsconfig.json` y no en el comando de una persona."
       },
       "solution": {
-        "en": "The parameter has no type, so TypeScript treats it as `any`. Under `strict`, that gives TS7006. The typed function is `export function annual(monthly: number): number { return monthly * 12; }`. `tsconfig.json` stays with the code, so each machine checks the same rules. An option in one command stays in one shell history.",
-        "es": "El parámetro no tiene tipo, así que TypeScript lo trata como `any`. Con `strict`, eso da TS7006. La función con tipos es `export function annual(monthly: number): number { return monthly * 12; }`. `tsconfig.json` queda junto al código, así que cada máquina comprueba las mismas reglas. Una opción en un comando queda en un solo historial de shell."
+        "en": "Nothing says what `monthly` is, so the compiler falls back on `any`, and with `strict` it tells you: that's error TS7006. The function that passes is `export function annual(monthly: number): number { return monthly * 12; }`. As for the options, `tsconfig.json` stays with the code, so every machine applies the same checks. An option typed in a command stays in the history of one terminal.",
+        "es": "Nada dice qué es `monthly`, así que el compilador recurre a `any`, y con `strict` te lo cuenta: es el error TS7006. La función que pasa es `export function annual(monthly: number): number { return monthly * 12; }`. En cuanto a las opciones, `tsconfig.json` se queda con el código, así que todas las máquinas aplican las mismas comprobaciones. Una opción escrita en un comando se queda en el historial de un terminal."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the parameter has an implicit `any` type. Writes the parameter type and the return type. Says that all machines read the same file. Keeps the factor 12 of the rule.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que el parámetro tiene un tipo `any` implícito. Escribe el tipo del parámetro y el del resultado. Dice que todas las máquinas leen el mismo archivo. Conserva el factor 12 de la regla."
+        "en": "A complete answer does four things. You say that the parameter silently became `any`. You write a type for the parameter and for the result. You say that every machine reads the same file. You keep the factor 12 of the rule.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que el parámetro se convirtió en `any` en silencio. Escribes un tipo para el parámetro y otro para el resultado. Dices que todas las máquinas leen el mismo archivo. Conservas el factor 12 de la regla."
       },
       "fixtures": [
         "M03-IMPLICIT-ANY-CODE",
@@ -1031,8 +1031,8 @@
       ],
       "hints": [
         {
-          "en": "What type does the compiler give to a parameter with no annotation?",
-          "es": "¿Qué tipo da el compilador a un parámetro sin anotación?"
+          "en": "Which type does the compiler use when you don't write one for a parameter?",
+          "es": "¿Qué tipo usa el compilador cuando no escribes ninguno para un parámetro?"
         }
       ]
     },
@@ -1059,16 +1059,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The rule is: the annual amount is twelve monthly amounts. The code says `const annual = (monthly: number): number => monthly * 10;`. You run `npx tsc --noEmit` and it prints nothing. Say what the compiler checked, what it did not check, and which files it wrote. Write one test that catches the error.",
-        "es": "La regla es: el monto anual son doce montos mensuales. El código dice `const annual = (monthly: number): number => monthly * 10;`. Ejecutas `npx tsc --noEmit` y no imprime nada. Di qué comprobó el compilador, qué no comprobó y qué archivos escribió. Escribe una prueba que detecte el error."
+        "en": "The fictional rule is the same: the annual amount is twelve monthly amounts. But somebody wrote `const annual = (monthly: number): number => monthly * 10;`. You run `npx tsc --noEmit`, and it prints nothing. What has the compiler checked, and what hasn't it? Which files did it write? Write one test that finds the mistake.",
+        "es": "La regla ficticia es la misma: el importe anual son doce importes mensuales. Pero alguien ha escrito `const annual = (monthly: number): number => monthly * 10;`. Ejecutas `npx tsc --noEmit` y no muestra nada. ¿Qué ha comprobado el compilador y qué no? ¿Qué archivos ha escrito? Escribe una prueba que encuentre el error."
       },
       "solution": {
-        "en": "The compiler checked that a number goes in and a number comes out. It did not compare the factor 10 with the rule. `--noEmit` writes no files. The test `assert.equal(annual(100), 1200)` fails, because the function returns 1000.",
-        "es": "El compilador comprobó que entra un número y sale un número. No comparó el factor 10 con la regla. `--noEmit` no escribe archivos. La prueba `assert.equal(annual(100), 1200)` falla, porque la función devuelve 1000."
+        "en": "The compiler checked that a number goes in and a number comes out, and that's true. It can't compare the 10 with the rule, because it doesn't know the rule. `--noEmit` writes no files. A test does know the rule, because you put it there: `assert.equal(annual(100), 1200)` fails, since the function gives 1000.",
+        "es": "El compilador comprobó que entra un número y sale un número, y eso es verdad. No puede comparar el 10 con la regla, porque no la conoce. `--noEmit` no escribe archivos. Una prueba sí conoce la regla, porque la pones tú: `assert.equal(annual(100), 1200)` falla, ya que la función da 1000."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the types agree. Says that the compiler does not know the business rule. Says that `--noEmit` writes no JavaScript. Writes a test with an expected value from the rule.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que los tipos coinciden. Dice que el compilador no conoce la regla de negocio. Dice que `--noEmit` no escribe JavaScript. Escribe una prueba con un valor esperado de la regla."
+        "en": "A complete answer does four things. You say that the types agree. You say that the compiler doesn't know the pension rule. You say that `--noEmit` writes no JavaScript. You write a test whose expected value comes from the rule.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que los tipos encajan. Dices que el compilador no conoce la regla de pensión. Dices que `--noEmit` no escribe JavaScript. Escribes una prueba cuyo valor esperado sale de la regla."
       },
       "fixtures": [
         "M03-NOEMIT-FILE-COUNT",
@@ -1076,8 +1076,8 @@
       ],
       "hints": [
         {
-          "en": "The type of the function is correct. Is the value?",
-          "es": "El tipo de la función es correcto. ¿Lo es el valor?"
+          "en": "The type of the function is right. Is its value right too?",
+          "es": "El tipo de la función es correcto. ¿Lo es también su valor?"
         }
       ]
     },
@@ -1105,16 +1105,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A project has `rootDir` `src`, `outDir` `dist` and `sourceMap` `true`. The source file is `src/rules/age.ts`. Name the two output files with their paths. Explain what each one is for. Say why you do not edit `dist` by hand.",
-        "es": "Un proyecto tiene `rootDir` `src`, `outDir` `dist` y `sourceMap` `true`. El archivo fuente es `src/rules/age.ts`. Nombra los dos archivos de salida con sus rutas. Explica para qué sirve cada uno. Di por qué no editas `dist` a mano."
+        "en": "A project has `\"rootDir\": \"src\"`, `\"outDir\": \"dist\"` and `\"sourceMap\": true`. You write `src/rules/age.ts` and run `npx tsc`. Which two files appear, and where? What's each one for? A colleague finds a bug and wants to fix it quickly inside `dist`. What would you tell them?",
+        "es": "Un proyecto tiene `\"rootDir\": \"src\"`, `\"outDir\": \"dist\"` y `\"sourceMap\": true`. Escribes `src/rules/age.ts` y ejecutas `npx tsc`. ¿Qué dos archivos aparecen y dónde? ¿Para qué sirve cada uno? Alguien de tu equipo encuentra un error y quiere arreglarlo deprisa dentro de `dist`. ¿Qué le dirías?"
       },
       "solution": {
-        "en": "The output files are `dist/rules/age.js` and `dist/rules/age.js.map`. Node.js runs the first file. The map relates each output position to a source position, so an error report can name `age.ts`. The next build writes `dist` again and removes a change made by hand.",
-        "es": "Los archivos de salida son `dist/rules/age.js` y `dist/rules/age.js.map`. Node.js ejecuta el primero. El mapa relaciona cada posición de salida con una posición fuente, así que un informe de error puede nombrar `age.ts`. La compilación siguiente vuelve a escribir `dist` y elimina un cambio hecho a mano."
+        "en": "You get `dist/rules/age.js` and `dist/rules/age.js.map`. Node.js runs the first one. The second one connects each position in it with a position in your source, so an error report can point to `age.ts`. And the quick fix in `dist` won't last: the next build writes that folder again, so the bug comes back. Fix `src` and compile.",
+        "es": "Obtienes `dist/rules/age.js` y `dist/rules/age.js.map`. Node.js ejecuta el primero. El segundo conecta cada posición suya con una posición de tu código, así que un informe de error puede señalar `age.ts`. Y el arreglo rápido en `dist` no dura: la siguiente compilación vuelve a escribir esa carpeta, así que el error regresa. Arregla `src` y compila."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that `dist` keeps the structure of `src`. Says which file Node.js runs. Says that the map points to the source position. Says that a new build replaces `dist`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que `dist` conserva la estructura de `src`. Dice qué archivo ejecuta Node.js. Dice que el mapa apunta a la posición fuente. Dice que una compilación nueva reemplaza `dist`."
+        "en": "A complete answer does four things. You see that `dist` keeps the folders of `src`. You say which file Node.js runs. You say that the map leads back to your source. You say that the next build replaces `dist`.",
+        "es": "Una respuesta completa hace cuatro cosas. Ves que `dist` conserva las carpetas de `src`. Dices qué archivo ejecuta Node.js. Dices que el mapa te lleva de vuelta a tu código. Dices que la siguiente compilación reemplaza `dist`."
       },
       "fixtures": [
         "M03-EMITTED-JS-PATH",
@@ -1122,8 +1122,8 @@
       ],
       "hints": [
         {
-          "en": "dist keeps the folder structure of src.",
-          "es": "dist conserva la estructura de carpetas de src."
+          "en": "The folders inside `src` appear again inside `dist`.",
+          "es": "Las carpetas que hay dentro de `src` aparecen otra vez dentro de `dist`."
         }
       ]
     },
@@ -1150,16 +1150,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A form sends an age as text. A teammate writes `const age: number = \"65\"; console.log(age + 1);`. A fast tool removes the types and runs the program. Say what the program prints and why. Say what `npx tsc --noEmit` reports. Write one correct line that changes the text to a number.",
-        "es": "Un formulario envía una edad como texto. Una persona del equipo escribe `const age: number = \"65\"; console.log(age + 1);`. Una herramienta rápida quita los tipos y ejecuta el programa. Di qué imprime el programa y por qué. Di qué informa `npx tsc --noEmit`. Escribe una línea correcta que cambie el texto a número."
+        "en": "A form sends an age as text. A colleague writes `const age: number = \"65\"; console.log(age + 1);`, and a fast tool removes the types and runs it. What does the program print, and why? What would `npx tsc --noEmit` have said? To finish, write one line that turns the text into a number properly.",
+        "es": "Un formulario envía una edad como texto. Alguien de tu equipo escribe `const age: number = \"65\"; console.log(age + 1);`, y una herramienta rápida quita los tipos y lo ejecuta. ¿Qué muestra el programa y por qué? ¿Qué habría dicho `npx tsc --noEmit`? Para terminar, escribe una línea que convierta bien el texto en un número."
       },
       "solution": {
-        "en": "Without the types, the program is `const age = \"65\"; console.log(age + 1);`. `+` with a string joins text, so it prints `651`. The check reports TS2322, because a string is not a number. A correct line is `const age: number = Number(\"65\");`. The check and the removal of types are two different jobs.",
-        "es": "Sin los tipos, el programa es `const age = \"65\"; console.log(age + 1);`. `+` con una cadena une texto, así que imprime `651`. La comprobación informa TS2322, porque una cadena no es un número. Una línea correcta es `const age: number = Number(\"65\");`. Comprobar y quitar tipos son dos trabajos distintos."
+        "en": "Take the types away and you're left with `const age = \"65\"; console.log(age + 1);`. Now `+` has a text on one side, so it joins, and the program prints `651`. The check would have reported TS2322: a text isn't a number. To convert it properly, write `const age: number = Number(\"65\");`. Writing `: number` next to a value doesn't change the value. It's a claim, and somebody has to check it.",
+        "es": "Quita los tipos y te queda `const age = \"65\"; console.log(age + 1);`. Ahora `+` tiene un texto a un lado, así que une, y el programa muestra `651`. La comprobación habría informado de TS2322: un texto no es un número. Para convertirlo bien, escribe `const age: number = Number(\"65\");`. Escribir `: number` junto a un valor no cambia el valor. Es una afirmación, y alguien tiene que comprobarla."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the annotation has no runtime effect. Explains the text result of `+`. Says that the type check is a separate step. Writes a line that converts the text.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que la anotación no tiene efecto en ejecución. Explica el resultado de texto de `+`. Dice que la comprobación de tipos es un paso aparte. Escribe una línea que convierte el texto."
+        "en": "A complete answer does four things. You say that the annotation does nothing while the program runs. You explain what `+` does with a text. You say that the type check is a separate step. You write a line that converts the text.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que la anotación no hace nada mientras el programa se ejecuta. Explicas qué hace `+` con un texto. Dices que la comprobación de tipos es un paso aparte. Escribes una línea que convierte el texto."
       },
       "fixtures": [
         "M03-ERASED-OUTPUT",
@@ -1167,8 +1167,8 @@
       ],
       "hints": [
         {
-          "en": "Write the program without the annotation first.",
-          "es": "Escribe primero el programa sin la anotación."
+          "en": "First write the program again without `: number`, and read that version.",
+          "es": "Primero vuelve a escribir el programa sin `: number` y lee esa versión."
         }
       ]
     },
@@ -1196,16 +1196,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Under `module` `nodenext`, `src/main.ts` imports `rate` from `src/rate.ts`. Write the import line. Explain why the specifier ends in `.js`. Then say how Node.js decides the format of `rule.js` and of `rule.mjs`, and why a project must record its choice.",
-        "es": "Con `module` `nodenext`, `src/main.ts` importa `rate` desde `src/rate.ts`. Escribe la línea de importación. Explica por qué el especificador termina en `.js`. Luego di cómo decide Node.js el formato de `rule.js` y de `rule.mjs`, y por qué un proyecto debe registrar su elección."
+        "en": "The project uses `\"module\": \"nodenext\"`. In `src/main.ts` you want to use `rate`, which lives in `src/rate.ts`. Write the import line, and explain why the path ends in `.js` when your file ends in `.ts`. Then explain how Node.js decides what `rule.js` is and what `rule.mjs` is. Why should a project write its choice down?",
+        "es": "El proyecto usa `\"module\": \"nodenext\"`. En `src/main.ts` quieres usar `rate`, que vive en `src/rate.ts`. Escribe la línea de import y explica por qué la ruta termina en `.js` si tu archivo termina en `.ts`. Después explica cómo decide Node.js qué es `rule.js` y qué es `rule.mjs`. ¿Por qué debería un proyecto dejar escrita su elección?"
       },
       "solution": {
-        "en": "The line is `import { rate } from './rate.js';`. Node.js loads the emitted file, and that file is `rate.js`. A `.mjs` file is always an ES module. A `.js` file follows the `type` field of the nearest `package.json`. Without the field, Node.js must inspect the file, so record the choice.",
-        "es": "La línea es `import { rate } from './rate.js';`. Node.js carga el archivo emitido, y ese archivo es `rate.js`. Un archivo `.mjs` siempre es un módulo ES. Un archivo `.js` sigue el campo `type` del `package.json` más cercano. Sin el campo, Node.js debe inspeccionar el archivo, así que registra la elección."
+        "en": "The line is `import { rate } from './rate.js';`. When the program runs, Node.js looks in `dist`, and there the file is called `rate.js`. As for the kinds: `.mjs` is always an ES module, while `.js` follows the `type` field of the nearest `package.json`. If the field is missing, Node.js has to guess from the contents, so write it down.",
+        "es": "La línea es `import { rate } from './rate.js';`. Cuando el programa se ejecuta, Node.js busca en `dist`, y ahí el archivo se llama `rate.js`. En cuanto a las clases: `.mjs` siempre es un módulo ES, mientras que `.js` sigue el campo `type` del `package.json` más cercano. Si falta el campo, Node.js tiene que adivinarlo por el contenido, así que déjalo escrito."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes a correct import line. Says that the specifier names the emitted file. Says that `.mjs` is always an ES module. Says that `.js` follows the `type` field.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe una línea de importación correcta. Dice que el especificador nombra el archivo emitido. Dice que `.mjs` siempre es un módulo ES. Dice que `.js` sigue el campo `type`."
+        "en": "A complete answer does four things. You write a correct import line. You say that the path names the file that exists after the build. You say that `.mjs` always means ES module. You say that `.js` follows the `type` field.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una línea de import correcta. Dices que la ruta nombra el archivo que existe después de compilar. Dices que `.mjs` siempre significa módulo ES. Dices que `.js` sigue el campo `type`."
       },
       "fixtures": [
         "M03-IMPORT-SPECIFIER",
@@ -1213,8 +1213,8 @@
       ],
       "hints": [
         {
-          "en": "Think about the file that Node.js loads.",
-          "es": "Piensa en el archivo que carga Node.js."
+          "en": "Think of the moment when the program runs. Which files are in the folder then?",
+          "es": "Piensa en el momento en que se ejecuta el programa. ¿Qué archivos hay entonces en la carpeta?"
         }
       ]
     },

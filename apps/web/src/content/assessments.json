@@ -951,12 +951,12 @@
         {
           "id": "strict-check",
           "title": {
-            "en": "Let strict find the gap",
-            "es": "Deja que strict encuentre el hueco"
+            "en": "Let `strict` find the gap",
+            "es": "Deja que `strict` encuentre el hueco"
           },
           "prompt": {
-            "en": "A fictional rule says: the annual amount is twelve monthly amounts. A teammate writes `export function annual(monthly) { return monthly * 12; }`. Explain what `strict` reports and why. Write the typed function. Say why the options belong in `tsconfig.json` and not in one command.",
-            "es": "Una regla ficticia dice: el monto anual son doce montos mensuales. Una persona del equipo escribe `export function annual(monthly) { return monthly * 12; }`. Explica qué informa `strict` y por qué. Escribe la función con tipos. Di por qué las opciones pertenecen a `tsconfig.json` y no a un solo comando."
+            "en": "A fictional rule says that the annual amount is twelve monthly amounts. A colleague writes `export function annual(monthly) { return monthly * 12; }`. With `strict` on, the compiler complains. What is it unhappy about, and why? Write the function so that it passes. Then explain why the options should be in `tsconfig.json` and not in one person's command.",
+            "es": "Una regla ficticia dice que el importe anual son doce importes mensuales. Alguien de tu equipo escribe `export function annual(monthly) { return monthly * 12; }`. Con `strict` activado, el compilador se queja. ¿Qué es lo que no le gusta, y por qué? Escribe la función de forma que pase. Después explica por qué las opciones deben estar en `tsconfig.json` y no en el comando de una persona."
           },
           "bankItemIds": [
             "B-TS19-0016"
@@ -966,32 +966,32 @@
               "id": "implicit-any",
               "points": 5,
               "text": {
-                "en": "Says that the parameter has an implicit `any` type.",
-                "es": "Dice que el parámetro tiene un tipo `any` implícito."
+                "en": "You say that the parameter silently became `any`.",
+                "es": "Dices que el parámetro se convirtió en `any` en silencio."
               }
             },
             {
               "id": "typed-function",
               "points": 5,
               "text": {
-                "en": "Writes the parameter type and the return type.",
-                "es": "Escribe el tipo del parámetro y el del resultado."
+                "en": "You write a type for the parameter and for the result.",
+                "es": "Escribes un tipo para el parámetro y otro para el resultado."
               }
             },
             {
               "id": "shared-file",
               "points": 5,
               "text": {
-                "en": "Says that all machines read the same file.",
-                "es": "Dice que todas las máquinas leen el mismo archivo."
+                "en": "You say that every machine reads the same file.",
+                "es": "Dices que todas las máquinas leen el mismo archivo."
               }
             },
             {
               "id": "rule-kept",
               "points": 5,
               "text": {
-                "en": "Keeps the factor 12 of the rule.",
-                "es": "Conserva el factor 12 de la regla."
+                "en": "You keep the factor 12 of the rule.",
+                "es": "Conservas el factor 12 de la regla."
               }
             }
           ],
@@ -999,34 +999,96 @@
             {
               "id": "implicit-any-code",
               "prompt": {
-                "en": "Give the error code for the untyped `monthly` parameter under `strict`.",
-                "es": "Da el código de error del parámetro `monthly` sin tipo con `strict`."
+                "en": "What does the compiler object to in `annual(monthly)` when `strict` is on?",
+                "es": "¿Qué le reprocha el compilador a `annual(monthly)` cuando `strict` está activado?"
               },
               "answers": [
                 "TS7006"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS7006",
+                  "text": {
+                    "en": "`monthly` has no type, so it silently becomes `any`. (`TS7006`)",
+                    "es": "`monthly` no tiene tipo, así que se convierte en `any` en silencio. (`TS7006`)"
+                  }
+                },
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "The function gives back something that isn't a number. (`TS2322`)",
+                    "es": "La función devuelve algo que no es un número. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "TS2554",
+                  "text": {
+                    "en": "The function is called with the wrong number of arguments. (`TS2554`)",
+                    "es": "Se llama a la función con un número equivocado de argumentos. (`TS2554`)"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Nobody calls the function yet, so the problem is in the definition itself. What information is missing there?",
+                "es": "Nadie llama todavía a la función, así que el problema está en la propia definición. ¿Qué información falta ahí?"
+              },
+              "why": {
+                "en": "Nothing says what `monthly` is. The compiler can't check it, and `strict` asks you to say it.",
+                "es": "Nada dice qué es `monthly`. El compilador no puede comprobarlo, y `strict` te pide que lo digas."
+              }
             },
             {
               "id": "null-rate-code",
               "prompt": {
-                "en": "Give the error code for `const rate: number = null;` under `strict`.",
-                "es": "Da el código de error de `const rate: number = null;` con `strict`."
+                "en": "And what does it object to in `const rate: number = null;` when `strict` is on?",
+                "es": "¿Y qué le reprocha a `const rate: number = null;` cuando `strict` está activado?"
               },
               "answers": [
                 "TS2322"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "`null` isn't a number, so it can't go into `rate`. (`TS2322`)",
+                    "es": "`null` no es un número, así que no puede ir en `rate`. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "TS7006",
+                  "text": {
+                    "en": "`rate` has no type. (`TS7006`)",
+                    "es": "`rate` no tiene tipo. (`TS7006`)"
+                  }
+                },
+                {
+                  "value": "TS2304",
+                  "text": {
+                    "en": "The name `rate` doesn't exist. (`TS2304`)",
+                    "es": "El nombre `rate` no existe. (`TS2304`)"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "This time the type is written: `number`. Compare it with the value on the right.",
+                "es": "Esta vez el tipo está escrito: `number`. Compáralo con el valor de la derecha."
+              },
+              "why": {
+                "en": "You promised a number and gave `null`, which means \"no value\". With `strict` on, `null` doesn't count as a number.",
+                "es": "Prometiste un número y diste `null`, que significa «ningún valor». Con `strict` activado, `null` no cuenta como número."
+              }
             }
           ]
         },
         {
           "id": "check-without-output",
           "title": {
-            "en": "What a clean check proves",
-            "es": "Qué demuestra una comprobación limpia"
+            "en": "What silence proves",
+            "es": "Qué demuestra el silencio"
           },
           "prompt": {
-            "en": "The rule is: the annual amount is twelve monthly amounts. The code says `const annual = (monthly: number): number => monthly * 10;`. You run `npx tsc --noEmit` and it prints nothing. Say what the compiler checked, what it did not check, and which files it wrote. Write one test that catches the error.",
-            "es": "La regla es: el monto anual son doce montos mensuales. El código dice `const annual = (monthly: number): number => monthly * 10;`. Ejecutas `npx tsc --noEmit` y no imprime nada. Di qué comprobó el compilador, qué no comprobó y qué archivos escribió. Escribe una prueba que detecte el error."
+            "en": "The fictional rule is the same: the annual amount is twelve monthly amounts. But somebody wrote `const annual = (monthly: number): number => monthly * 10;`. You run `npx tsc --noEmit`, and it prints nothing. What has the compiler checked, and what hasn't it? Which files did it write? Write one test that finds the mistake.",
+            "es": "La regla ficticia es la misma: el importe anual son doce importes mensuales. Pero alguien ha escrito `const annual = (monthly: number): number => monthly * 10;`. Ejecutas `npx tsc --noEmit` y no muestra nada. ¿Qué ha comprobado el compilador y qué no? ¿Qué archivos ha escrito? Escribe una prueba que encuentre el error."
           },
           "bankItemIds": [
             "B-TS19-0017"
@@ -1036,32 +1098,32 @@
               "id": "checked",
               "points": 5,
               "text": {
-                "en": "Says that the types agree.",
-                "es": "Dice que los tipos coinciden."
+                "en": "You say that the types agree.",
+                "es": "Dices que los tipos encajan."
               }
             },
             {
               "id": "not-checked",
               "points": 5,
               "text": {
-                "en": "Says that the compiler does not know the business rule.",
-                "es": "Dice que el compilador no conoce la regla de negocio."
+                "en": "You say that the compiler doesn't know the pension rule.",
+                "es": "Dices que el compilador no conoce la regla de pensión."
               }
             },
             {
               "id": "no-files",
               "points": 5,
               "text": {
-                "en": "Says that `--noEmit` writes no JavaScript.",
-                "es": "Dice que `--noEmit` no escribe JavaScript."
+                "en": "You say that `--noEmit` writes no JavaScript.",
+                "es": "Dices que `--noEmit` no escribe JavaScript."
               }
             },
             {
               "id": "test",
               "points": 5,
               "text": {
-                "en": "Writes a test with an expected value from the rule.",
-                "es": "Escribe una prueba con un valor esperado de la regla."
+                "en": "You write a test whose expected value comes from the rule.",
+                "es": "Escribes una prueba cuyo valor esperado sale de la regla."
               }
             }
           ],
@@ -1069,8 +1131,8 @@
             {
               "id": "noemit-file-count",
               "prompt": {
-                "en": "How many `.js` files does `npx tsc --noEmit` write for this project?",
-                "es": "¿Cuántos archivos `.js` escribe `npx tsc --noEmit` para este proyecto?"
+                "en": "How many `.js` files does `npx tsc --noEmit` write in this project?",
+                "es": "¿Cuántos archivos `.js` escribe `npx tsc --noEmit` en este proyecto?"
               },
               "answers": [
                 "0",
@@ -1078,32 +1140,48 @@
                 "cero",
                 "none",
                 "ninguno"
-              ]
+              ],
+              "hint": {
+                "en": "Emit means \"send out\". Read the option as two words.",
+                "es": "En inglés, emit significa «emitir». Lee la opción como dos palabras."
+              },
+              "why": {
+                "en": "With `--noEmit` the compiler only does its first job, the check, and doesn't write any output.",
+                "es": "Con `--noEmit` el compilador solo hace su primer trabajo, comprobar, y no escribe ninguna salida."
+              }
             },
             {
               "id": "wrong-factor-value",
               "prompt": {
-                "en": "What does `annual(100)` return with the code above?",
-                "es": "¿Qué devuelve `annual(100)` con el código anterior?"
+                "en": "What does `annual(100)` give with the code as it's written above?",
+                "es": "¿Qué da `annual(100)` con el código tal como está escrito arriba?"
               },
               "answers": [
                 "1000",
                 "1,000",
                 "1.000",
                 "1 000"
-              ]
+              ],
+              "hint": {
+                "en": "Work out what the code does, not what the rule says it should do.",
+                "es": "Calcula lo que hace el código, no lo que la regla dice que debería hacer."
+              },
+              "why": {
+                "en": "The code multiplies by 10. The rule needs 1200, so a test that expects 1200 fails and shows you the mistake.",
+                "es": "El código multiplica por 10. La regla necesita 1200, así que una prueba que espere 1200 falla y te enseña el error."
+              }
             }
           ]
         },
         {
           "id": "output-files",
           "title": {
-            "en": "Find the output",
-            "es": "Encuentra la salida"
+            "en": "Where did my file go?",
+            "es": "¿Adónde ha ido mi archivo?"
           },
           "prompt": {
-            "en": "A project has `rootDir` `src`, `outDir` `dist` and `sourceMap` `true`. The source file is `src/rules/age.ts`. Name the two output files with their paths. Explain what each one is for. Say why you do not edit `dist` by hand.",
-            "es": "Un proyecto tiene `rootDir` `src`, `outDir` `dist` y `sourceMap` `true`. El archivo fuente es `src/rules/age.ts`. Nombra los dos archivos de salida con sus rutas. Explica para qué sirve cada uno. Di por qué no editas `dist` a mano."
+            "en": "A project has `\"rootDir\": \"src\"`, `\"outDir\": \"dist\"` and `\"sourceMap\": true`. You write `src/rules/age.ts` and run `npx tsc`. Which two files appear, and where? What's each one for? A colleague finds a bug and wants to fix it quickly inside `dist`. What would you tell them?",
+            "es": "Un proyecto tiene `\"rootDir\": \"src\"`, `\"outDir\": \"dist\"` y `\"sourceMap\": true`. Escribes `src/rules/age.ts` y ejecutas `npx tsc`. ¿Qué dos archivos aparecen y dónde? ¿Para qué sirve cada uno? Alguien de tu equipo encuentra un error y quiere arreglarlo deprisa dentro de `dist`. ¿Qué le dirías?"
           },
           "bankItemIds": [
             "B-TS19-0018"
@@ -1113,32 +1191,32 @@
               "id": "structure",
               "points": 5,
               "text": {
-                "en": "Says that `dist` keeps the structure of `src`.",
-                "es": "Dice que `dist` conserva la estructura de `src`."
+                "en": "You see that `dist` keeps the folders of `src`.",
+                "es": "Ves que `dist` conserva las carpetas de `src`."
               }
             },
             {
               "id": "run-file",
               "points": 5,
               "text": {
-                "en": "Says which file Node.js runs.",
-                "es": "Dice qué archivo ejecuta Node.js."
+                "en": "You say which file Node.js runs.",
+                "es": "Dices qué archivo ejecuta Node.js."
               }
             },
             {
               "id": "map-file",
               "points": 5,
               "text": {
-                "en": "Says that the map points to the source position.",
-                "es": "Dice que el mapa apunta a la posición fuente."
+                "en": "You say that the map leads back to your source.",
+                "es": "Dices que el mapa te lleva de vuelta a tu código."
               }
             },
             {
               "id": "generated",
               "points": 5,
               "text": {
-                "en": "Says that a new build replaces `dist`.",
-                "es": "Dice que una compilación nueva reemplaza `dist`."
+                "en": "You say that the next build replaces `dist`.",
+                "es": "Dices que la siguiente compilación reemplaza `dist`."
               }
             }
           ],
@@ -1146,36 +1224,52 @@
             {
               "id": "emitted-js-path",
               "prompt": {
-                "en": "Give the path of the emitted JavaScript file.",
-                "es": "Da la ruta del archivo JavaScript emitido."
+                "en": "Where is the JavaScript file? Give its path, starting at the project folder.",
+                "es": "¿Dónde está el archivo de JavaScript? Da su ruta, empezando en la carpeta del proyecto."
               },
               "answers": [
                 "dist/rules/age.js",
                 "./dist/rules/age.js"
-              ]
+              ],
+              "hint": {
+                "en": "Change the first folder and the ending. Everything in between stays the same.",
+                "es": "Cambia la primera carpeta y la terminación. Todo lo que hay en medio se queda igual."
+              },
+              "why": {
+                "en": "`src` becomes `dist`, the folder `rules` is kept, and `.ts` becomes `.js`.",
+                "es": "`src` pasa a ser `dist`, la carpeta `rules` se conserva y `.ts` pasa a ser `.js`."
+              }
             },
             {
               "id": "emitted-map-path",
               "prompt": {
-                "en": "Give the path of the source map.",
-                "es": "Da la ruta del mapa de código fuente."
+                "en": "And where is its source map?",
+                "es": "¿Y dónde está su mapa de origen?"
               },
               "answers": [
                 "dist/rules/age.js.map",
                 "./dist/rules/age.js.map"
-              ]
+              ],
+              "hint": {
+                "en": "The map sits right next to its JavaScript file and adds one more ending to the same name.",
+                "es": "El mapa está justo al lado de su archivo de JavaScript y añade otra terminación al mismo nombre."
+              },
+              "why": {
+                "en": "The compiler writes the map beside the file it describes and adds `.map` to its name.",
+                "es": "El compilador escribe el mapa junto al archivo que describe y le añade `.map` al nombre."
+              }
             }
           ]
         },
         {
           "id": "erase-or-check",
           "title": {
-            "en": "Erased types do not check",
-            "es": "Los tipos borrados no comprueban"
+            "en": "What the types can't do once they're gone",
+            "es": "Lo que los tipos no pueden hacer cuando ya no están"
           },
           "prompt": {
-            "en": "A form sends an age as text. A teammate writes `const age: number = \"65\"; console.log(age + 1);`. A fast tool removes the types and runs the program. Say what the program prints and why. Say what `npx tsc --noEmit` reports. Write one correct line that changes the text to a number.",
-            "es": "Un formulario envía una edad como texto. Una persona del equipo escribe `const age: number = \"65\"; console.log(age + 1);`. Una herramienta rápida quita los tipos y ejecuta el programa. Di qué imprime el programa y por qué. Di qué informa `npx tsc --noEmit`. Escribe una línea correcta que cambie el texto a número."
+            "en": "A form sends an age as text. A colleague writes `const age: number = \"65\"; console.log(age + 1);`, and a fast tool removes the types and runs it. What does the program print, and why? What would `npx tsc --noEmit` have said? To finish, write one line that turns the text into a number properly.",
+            "es": "Un formulario envía una edad como texto. Alguien de tu equipo escribe `const age: number = \"65\"; console.log(age + 1);`, y una herramienta rápida quita los tipos y lo ejecuta. ¿Qué muestra el programa y por qué? ¿Qué habría dicho `npx tsc --noEmit`? Para terminar, escribe una línea que convierta bien el texto en un número."
           },
           "bankItemIds": [
             "B-TS19-0019"
@@ -1185,32 +1279,32 @@
               "id": "erased",
               "points": 5,
               "text": {
-                "en": "Says that the annotation has no runtime effect.",
-                "es": "Dice que la anotación no tiene efecto en ejecución."
+                "en": "You say that the annotation does nothing while the program runs.",
+                "es": "Dices que la anotación no hace nada mientras el programa se ejecuta."
               }
             },
             {
               "id": "joined-text",
               "points": 5,
               "text": {
-                "en": "Explains the text result of `+`.",
-                "es": "Explica el resultado de texto de `+`."
+                "en": "You explain what `+` does with a text.",
+                "es": "Explicas qué hace `+` con un texto."
               }
             },
             {
               "id": "check-step",
               "points": 5,
               "text": {
-                "en": "Says that the type check is a separate step.",
-                "es": "Dice que la comprobación de tipos es un paso aparte."
+                "en": "You say that the type check is a separate step.",
+                "es": "Dices que la comprobación de tipos es un paso aparte."
               }
             },
             {
               "id": "conversion",
               "points": 5,
               "text": {
-                "en": "Writes a line that converts the text.",
-                "es": "Escribe una línea que convierte el texto."
+                "en": "You write a line that converts the text.",
+                "es": "Escribes una línea que convierte el texto."
               }
             }
           ],
@@ -1218,34 +1312,73 @@
             {
               "id": "erased-output",
               "prompt": {
-                "en": "What does the program print after the types are removed?",
-                "es": "¿Qué imprime el programa después de quitar los tipos?"
+                "en": "What does the program print once the types are gone?",
+                "es": "¿Qué muestra el programa cuando ya no están los tipos?"
               },
               "answers": [
                 "651"
-              ]
+              ],
+              "hint": {
+                "en": "Cross out `: number` and read what's left. Is `age` a number or a text? What does `+` do with it?",
+                "es": "Tacha `: number` y lee lo que queda. ¿`age` es un número o un texto? ¿Qué hace `+` con él?"
+              },
+              "why": {
+                "en": "`age` is the text \"65\", and `+` with a text joins the two pieces instead of adding them.",
+                "es": "`age` es el texto \"65\", y `+` con un texto une los dos trozos en vez de sumarlos."
+              }
             },
             {
               "id": "erased-code",
               "prompt": {
-                "en": "Which error code does `npx tsc --noEmit` report?",
-                "es": "¿Qué código de error informa `npx tsc --noEmit`?"
+                "en": "What does `npx tsc --noEmit` say about the original line?",
+                "es": "¿Qué dice `npx tsc --noEmit` de la línea original?"
               },
               "answers": [
                 "TS2322"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "A text can't go into a variable that was declared as a number. (`TS2322`)",
+                    "es": "Un texto no puede ir en una variable declarada como número. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "TS2365",
+                  "text": {
+                    "en": "A number and a text can't be added with `+`. (`TS2365`)",
+                    "es": "Un número y un texto no se pueden sumar con `+`. (`TS2365`)"
+                  }
+                },
+                {
+                  "value": "none",
+                  "text": {
+                    "en": "Nothing: the line is fine.",
+                    "es": "Nada: la línea está bien."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "The compiler compares what you promised after the colon with what you gave after the equals sign.",
+                "es": "El compilador compara lo que prometiste después de los dos puntos con lo que diste después del signo igual."
+              },
+              "why": {
+                "en": "The mistake is in the first statement: the promise is a number and the value is a text. One check before running would have shown it.",
+                "es": "El error está en la primera instrucción: la promesa es un número y el valor es un texto. Una comprobación antes de ejecutar lo habría mostrado."
+              }
             }
           ]
         },
         {
           "id": "module-format",
           "title": {
-            "en": "Choose the module format",
-            "es": "Elige el formato de módulo"
+            "en": "Which kind of module?",
+            "es": "¿Qué clase de módulo?"
           },
           "prompt": {
-            "en": "Under `module` `nodenext`, `src/main.ts` imports `rate` from `src/rate.ts`. Write the import line. Explain why the specifier ends in `.js`. Then say how Node.js decides the format of `rule.js` and of `rule.mjs`, and why a project must record its choice.",
-            "es": "Con `module` `nodenext`, `src/main.ts` importa `rate` desde `src/rate.ts`. Escribe la línea de importación. Explica por qué el especificador termina en `.js`. Luego di cómo decide Node.js el formato de `rule.js` y de `rule.mjs`, y por qué un proyecto debe registrar su elección."
+            "en": "The project uses `\"module\": \"nodenext\"`. In `src/main.ts` you want to use `rate`, which lives in `src/rate.ts`. Write the import line, and explain why the path ends in `.js` when your file ends in `.ts`. Then explain how Node.js decides what `rule.js` is and what `rule.mjs` is. Why should a project write its choice down?",
+            "es": "El proyecto usa `\"module\": \"nodenext\"`. En `src/main.ts` quieres usar `rate`, que vive en `src/rate.ts`. Escribe la línea de import y explica por qué la ruta termina en `.js` si tu archivo termina en `.ts`. Después explica cómo decide Node.js qué es `rule.js` y qué es `rule.mjs`. ¿Por qué debería un proyecto dejar escrita su elección?"
           },
           "bankItemIds": [
             "B-TS16-0001"
@@ -1255,32 +1388,32 @@
               "id": "import-line",
               "points": 5,
               "text": {
-                "en": "Writes a correct import line.",
-                "es": "Escribe una línea de importación correcta."
+                "en": "You write a correct import line.",
+                "es": "Escribes una línea de import correcta."
               }
             },
             {
               "id": "emitted-name",
               "points": 5,
               "text": {
-                "en": "Says that the specifier names the emitted file.",
-                "es": "Dice que el especificador nombra el archivo emitido."
+                "en": "You say that the path names the file that exists after the build.",
+                "es": "Dices que la ruta nombra el archivo que existe después de compilar."
               }
             },
             {
               "id": "extension",
               "points": 5,
               "text": {
-                "en": "Says that `.mjs` is always an ES module.",
-                "es": "Dice que `.mjs` siempre es un módulo ES."
+                "en": "You say that `.mjs` always means ES module.",
+                "es": "Dices que `.mjs` siempre significa módulo ES."
               }
             },
             {
               "id": "type-field",
               "points": 5,
               "text": {
-                "en": "Says that `.js` follows the `type` field.",
-                "es": "Dice que `.js` sigue el campo `type`."
+                "en": "You say that `.js` follows the `type` field.",
+                "es": "Dices que `.js` sigue el campo `type`."
               }
             }
           ],
@@ -1288,26 +1421,42 @@
             {
               "id": "import-specifier",
               "prompt": {
-                "en": "Give the specifier that `src/main.ts` uses for `src/rate.ts`.",
-                "es": "Da el especificador que usa `src/main.ts` para `src/rate.ts`."
+                "en": "In `src/main.ts`, which path do you write after `from` to reach `src/rate.ts`?",
+                "es": "En `src/main.ts`, ¿qué ruta escribes después de `from` para llegar a `src/rate.ts`?"
               },
               "answers": [
                 "./rate.js",
                 "'./rate.js'",
                 "\"./rate.js\""
-              ]
+              ],
+              "hint": {
+                "en": "Both files are in the same folder, so start with `./`. Then name the file that Node.js will find when the program runs.",
+                "es": "Los dos archivos están en la misma carpeta, así que empieza por `./`. Después nombra el archivo que encontrará Node.js cuando se ejecute el programa."
+              },
+              "why": {
+                "en": "Node.js runs the compiled files, and in `dist` there's no `.ts`. The path has to name what will be there.",
+                "es": "Node.js ejecuta los archivos compilados, y en `dist` no hay ningún `.ts`. La ruta tiene que nombrar lo que habrá allí."
+              }
             },
             {
               "id": "mjs-format",
               "prompt": {
-                "en": "A package has `\"type\": \"commonjs\"`. Is `rule.mjs` an ES module? Answer yes or no.",
-                "es": "Un paquete tiene `\"type\": \"commonjs\"`. ¿Es `rule.mjs` un módulo ES? Responde sí o no."
+                "en": "A package has `\"type\": \"commonjs\"`. Is `rule.mjs` an ES module, yes or no?",
+                "es": "Un paquete tiene `\"type\": \"commonjs\"`. ¿Es `rule.mjs` un módulo ES, sí o no?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "There are two clues, and one of them always wins. Which one does Node.js look at first?",
+                "es": "Hay dos pistas, y una de ellas gana siempre. ¿Cuál mira primero Node.js?"
+              },
+              "why": {
+                "en": "The extension comes first, and `.mjs` always means ES module. The `type` field only decides for files that end in `.js`.",
+                "es": "La extensión va primero, y `.mjs` siempre significa módulo ES. El campo `type` solo decide para los archivos que terminan en `.js`."
+              }
             }
           ]
         }

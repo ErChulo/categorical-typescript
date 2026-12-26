@@ -143,16 +143,16 @@
   },
   "objectives": [
     {
-      "en": "Read `tsconfig.json` and name the option that turns on strict checking.",
-      "es": "Leer `tsconfig.json` y nombrar la opción que activa la comprobación estricta."
+      "en": "Read a `tsconfig.json` and find the option that turns on the strict checks.",
+      "es": "Leer un `tsconfig.json` y encontrar la opción que activa las comprobaciones estrictas."
     },
     {
-      "en": "Say why a project keeps its compiler settings in a file.",
-      "es": "Decir por qué un proyecto guarda los ajustes del compilador en un archivo."
+      "en": "Explain why the settings of the compiler belong in a file and not in a command.",
+      "es": "Explicar por qué los ajustes del compilador van en un archivo y no en un comando."
     },
     {
-      "en": "Run a type check that writes no files and read its first error.",
-      "es": "Ejecutar una comprobación de tipos que no escribe archivos y leer su primer error."
+      "en": "Check your types without writing any files, and make sense of the first error.",
+      "es": "Comprobar tus tipos sin escribir ningún archivo y entender el primer error."
     }
   ],
   "sections": [
@@ -163,16 +163,16 @@
       },
       "paragraphs": [
         {
-          "en": "A build runs on your machine, on a teammate's machine and on a build server. The compiler must read the same settings on all three.",
-          "es": "Una compilación se ejecuta en tu máquina, en la de un compañero y en un servidor de compilación. El compilador debe leer los mismos ajustes en las tres."
+          "en": "Suppose you ask three people to proofread the same letter. One only looks for spelling mistakes, another one also checks the dates, and the third just glances at it. You'll get three different opinions about one letter.",
+          "es": "Imagina que pides a tres personas que revisen la misma carta. Una solo busca faltas de ortografía, otra también comprueba las fechas y la tercera le echa un vistazo rápido. Tendrás tres opiniones distintas sobre una sola carta."
         },
         {
-          "en": "You can pass an option to one command. That choice stays in your shell history. The next machine starts with the compiler defaults, and the result can differ.",
-          "es": "Puedes pasar una opción a un comando. Esa elección queda en el historial de tu terminal. La siguiente máquina empieza con los valores predeterminados del compilador, y el resultado puede diferir."
+          "en": "The TypeScript compiler can behave like any of the three, and it's you who decides which. You can give it an option each time you run it, but then the choice lives in your terminal's history. Your colleague doesn't know about it, and neither does the server that builds the project. Each of them gets the default settings of the compiler, and code that failed on your machine can pass on theirs.",
+          "es": "El compilador de TypeScript puede comportarse como cualquiera de las tres, y eres tú quien decide como cuál. Puedes darle una opción cada vez que lo ejecutas, pero entonces la decisión vive en el historial de tu terminal. Los demás no la conocen, y el servidor que construye el proyecto tampoco. A ellos les tocan los ajustes por defecto del compilador, y un código que en tu máquina fallaba puede pasar en la suya."
         },
         {
-          "en": "`tsconfig.json` records the settings next to the code. The compiler reads the file, so every machine checks the same rules.",
-          "es": "`tsconfig.json` guarda los ajustes junto al código. El compilador lee el archivo, así que cada máquina comprueba las mismas reglas."
+          "en": "The way out is to write the choice down next to the code. That's what `tsconfig.json` is for: the compiler reads it each time, so everybody's code is checked by the same reader. In this lesson you'll write one, and then you'll watch it catch its first mistake.",
+          "es": "La solución es dejar la decisión escrita junto al código. Para eso está `tsconfig.json`: el compilador lo lee cada vez, así que a todos les revisa el código el mismo lector. En esta lección escribirás uno y verás cómo atrapa su primer error."
         }
       ]
     },
@@ -183,22 +183,22 @@
       },
       "paragraphs": [
         {
-          "en": "When you run `tsc` with no input files, the compiler searches for `tsconfig.json` in the current folder and then in each parent folder.",
-          "es": "Cuando ejecutas `tsc` sin archivos de entrada, el compilador busca `tsconfig.json` en la carpeta actual y después en cada carpeta superior."
+          "en": "When you type `npx tsc` without naming a file, the compiler has to find its instructions. It looks for a `tsconfig.json` in the folder where you are. If there isn't one, it goes up to the parent folder, then to the next one, and so on. The first file it finds is the one it uses.",
+          "es": "Cuando escribes `npx tsc` sin nombrar ningún archivo, el compilador tiene que encontrar sus instrucciones. Busca un `tsconfig.json` en la carpeta en la que estás. Si no hay ninguno, sube a la carpeta padre, luego a la siguiente, y así sucesivamente. Usa el primero que encuentra."
         },
         {
-          "en": "The file holds a compilerOptions object. Each key changes a check or the output. The example sets strict, target, module, moduleResolution, outDir and rootDir.",
-          "es": "El archivo contiene un objeto compilerOptions. Cada clave cambia una comprobación o la salida. El ejemplo fija strict, target, module, moduleResolution, outDir y rootDir."
+          "en": "Inside, you'll find an object called `compilerOptions`. Each entry changes either what gets checked or what gets written. Our example uses six: `strict` for the checks, `target`, `module` and `moduleResolution` for the kind of JavaScript you want, and `rootDir` and `outDir` for where your code lives and where the result goes. You don't have to learn them by heart. We'll meet each one when it matters.",
+          "es": "Dentro verás un objeto llamado `compilerOptions`. Cada entrada cambia qué se comprueba o qué se escribe. Nuestro ejemplo usa seis: `strict` para las comprobaciones; `target`, `module` y `moduleResolution` para el tipo de JavaScript que quieres; y `rootDir` y `outDir` para dónde está tu código y dónde va el resultado. No tienes que aprenderlas de memoria. Iremos conociendo cada una cuando haga falta."
         },
         {
-          "en": "module nodenext makes the compiler write the module format that Node.js will load. The module page says you very likely want nodenext for modern Node.js projects.",
-          "es": "module nodenext hace que el compilador escriba el formato de módulo que cargará Node.js. La página de module dice que lo más probable es que quieras nodenext para proyectos modernos de Node.js."
+          "en": "One of them deserves a word now. JavaScript files can be connected to each other in more than one way, and Node.js has its own rules about it. `\"module\": \"nodenext\"` tells the compiler to follow those rules, and the TypeScript documentation says that it's very likely what you want for a modern Node.js project. Lesson 3.3 shows what goes on behind it.",
+          "es": "Una de ellas merece unas palabras ahora. Los archivos de JavaScript se pueden conectar entre sí de más de una manera, y Node.js tiene sus propias reglas. `\"module\": \"nodenext\"` le dice al compilador que siga esas reglas, y la documentación de TypeScript dice que es muy probablemente lo que quieres en un proyecto moderno de Node.js. En la lección 3.3 verás qué hay detrás."
         }
       ],
       "predict": {
         "question": {
-          "en": "`pension-lab/tsconfig.json` has your settings. Somebody adds a second file, `src/tsconfig.json`, that contains only `{}`. You run `npx tsc` in the folder `src`. Which settings does the compiler use?",
-          "es": "`pension-lab/tsconfig.json` tiene tus ajustes. Alguien añade un segundo archivo, `src/tsconfig.json`, que contiene solo `{}`. Ejecutas `npx tsc` en la carpeta `src`. ¿Qué ajustes usa el compilador?"
+          "en": "Your settings are in `pension-lab/tsconfig.json`. Somebody adds a second file, `src/tsconfig.json`, with nothing in it but `{}`. You go into `src` and run `npx tsc`. Which settings does the compiler use?",
+          "es": "Tus ajustes están en `pension-lab/tsconfig.json`. Alguien añade un segundo archivo, `src/tsconfig.json`, que solo contiene `{}`. Entras en `src` y ejecutas `npx tsc`. ¿Qué ajustes usa el compilador?"
         },
         "options": [
           {
@@ -208,8 +208,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The compiler looks in the parent folder only when the current folder has no such file.",
-              "es": "El compilador mira en la carpeta superior solo cuando la carpeta actual no tiene ese archivo."
+              "en": "It would only go up to `pension-lab` if there were no `tsconfig.json` in `src`. But there is one, and that ends the search.",
+              "es": "Solo subiría a `pension-lab` si no hubiera un `tsconfig.json` en `src`. Pero lo hay, y ahí termina la búsqueda."
             }
           },
           {
@@ -219,8 +219,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The search stops at the first file. It does not add the files together.",
-              "es": "La búsqueda para en el primer archivo. No junta los archivos."
+              "en": "You might expect it to combine them, but the search stops at the first file and never looks at the other one.",
+              "es": "Parecería lógico que los combinara, pero la búsqueda se detiene en el primer archivo y no llega a mirar el otro."
             }
           },
           {
@@ -230,8 +230,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The file is empty, so your settings are gone, and no message tells you. One small file can hide a large one.",
-              "es": "El archivo está vacío, así que tus ajustes ya no están, y ningún mensaje te avisa. Un archivo pequeño puede ocultar uno grande."
+              "en": "Right, and it's a nasty surprise. That file is empty, so all your settings are gone, and no message tells you.",
+              "es": "Eso es, y es una sorpresa desagradable. Ese archivo está vacío, así que tus ajustes han desaparecido, y ningún mensaje te avisa."
             }
           }
         ]
@@ -239,27 +239,27 @@
     },
     {
       "heading": {
-        "en": "strict is a family of checks",
-        "es": "strict es una familia de comprobaciones"
+        "en": "What `strict` really turns on",
+        "es": "Qué activa `strict` en realidad"
       },
       "paragraphs": [
         {
-          "en": "strict enables a wide range of type checks. The documentation says that these checks give stronger guarantees of program correctness.",
-          "es": "strict activa una amplia gama de comprobaciones de tipos. La documentación dice que estas comprobaciones dan garantías más fuertes de corrección del programa."
+          "en": "`strict` looks like a single switch, but it turns on a whole group of checks at once. They share one idea: if the compiler isn't sure about something, it should tell you instead of letting it pass. In return you get stronger guarantees that your program is correct.",
+          "es": "`strict` parece un solo interruptor, pero activa de golpe todo un grupo de comprobaciones. Comparten una idea: si el compilador no está seguro de algo, debe decírtelo en vez de dejarlo pasar. A cambio tienes garantías más fuertes de que tu programa es correcto."
         },
         {
-          "en": "The family can grow. A newer compiler can add a check under strict and reject code that passed before. The pinned compiler version from lesson 2.2 keeps the rules stable.",
-          "es": "La familia puede crecer. Un compilador más nuevo puede agregar una comprobación bajo strict y rechazar código que antes pasaba. La versión fijada del compilador de la lección 2.2 mantiene las reglas estables."
+          "en": "The group can also grow. A newer compiler may add a check to `strict`, and then code that was fine yesterday gives an error today. That isn't a fault in your code. It's one more reason to pin the version of the compiler, as you did in lesson 2.2.",
+          "es": "El grupo también puede crecer. Un compilador más nuevo puede añadir una comprobación a `strict`, y entonces un código que ayer estaba bien hoy da un error. No es un fallo de tu código. Es una razón más para fijar la versión del compilador, como hiciste en la lección 2.2."
         },
         {
-          "en": "The first error in the example is TS7006: the parameter x has no type, so TypeScript treats it as any.",
-          "es": "El primer error del ejemplo es TS7006: el parámetro x no tiene tipo, así que TypeScript lo trata como any."
+          "en": "Here's the most common one. Suppose you write a function with a parameter `x` and you don't say what `x` is. The compiler can't guess, so it treats it as `any`, a type that means \"anything at all, don't check it\". Without `strict`, that happens in silence. With it, you get error `TS7006`, which says exactly that: this parameter has become `any` and nobody asked for it.",
+          "es": "Esta es la más frecuente. Supón que escribes una función con un parámetro `x` y no dices qué es `x`. El compilador no puede adivinarlo, así que lo trata como `any`, un tipo que significa «cualquier cosa, no lo compruebes». Sin `strict`, eso ocurre en silencio. Con él, recibes el error `TS7006`, que dice justo eso: este parámetro se ha convertido en `any` y nadie lo ha pedido."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The source is the same: `rate(x)` with no type for `x`. With `strict` the compiler shows an error. Without it, `x` is silently `any`, and the program compiles.",
-          "es": "El código es el mismo: `rate(x)` sin tipo para `x`. Con `strict` el compilador muestra un error. Sin él, `x` es `any` en silencio, y el programa compila."
+          "en": "The code is the same on both sides: `rate(x)`, and nothing says what `x` is. With `strict` you hear about it. Without it, `x` quietly becomes `any` and the program compiles.",
+          "es": "El código es el mismo en los dos lados: `rate(x)`, y nada dice qué es `x`. Con `strict` te enteras. Sin él, `x` se convierte en `any` sin hacer ruido y el programa compila."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -317,8 +317,8 @@
         },
         "check": {
           "question": {
-            "en": "With `strict: false`, somebody calls `rate('two')`. The function is `x * 2`. What occurs?",
-            "es": "Con `strict: false`, alguien llama a `rate('two')`. La función es `x * 2`. ¿Qué ocurre?"
+            "en": "Somebody sets `strict: false`, and then calls `rate('two')`. The function returns `x * 2`. What happens?",
+            "es": "Alguien pone `strict: false` y luego llama a `rate('two')`. La función devuelve `x * 2`. ¿Qué pasa?"
           },
           "options": [
             {
@@ -328,8 +328,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The type of `x` is `any`, so the compiler accepts each argument.",
-                "es": "El tipo de `x` es `any`, así que el compilador acepta cualquier argumento."
+                "en": "The compiler has given `x` the type `any`, and `any` accepts everything, even a word.",
+                "es": "El compilador le ha dado a `x` el tipo `any`, y `any` lo acepta todo, incluso una palabra."
               }
             },
             {
@@ -339,8 +339,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "JavaScript multiplies the text and continues.",
-                "es": "JavaScript multiplica el texto y continúa."
+                "en": "You'd hope so, but JavaScript doesn't stop for this. It tries to multiply the word and carries on.",
+                "es": "Ojalá, pero JavaScript no se detiene por esto. Intenta multiplicar la palabra y sigue adelante."
               }
             },
             {
@@ -350,8 +350,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Nobody sees the mistake: not the compiler, and not Node.js.",
-                "es": "Nadie ve el error: ni el compilador ni Node.js."
+                "en": "Right. `NaN` means \"not a number\", and it can travel through the rest of your calculations without anybody noticing: neither the compiler nor Node.js says a word.",
+                "es": "Eso es. `NaN` significa «no es un número», y puede recorrer el resto de tus cálculos sin que nadie se dé cuenta: ni el compilador ni Node.js dicen nada."
               }
             }
           ]
@@ -360,49 +360,49 @@
     },
     {
       "heading": {
-        "en": "A check that writes no files",
-        "es": "Una comprobación que no escribe archivos"
+        "en": "Check without writing anything",
+        "es": "Comprobar sin escribir nada"
       },
       "paragraphs": [
         {
-          "en": "`npx tsc --noEmit` checks the project and writes no JavaScript. Use it before a build or in a review.",
-          "es": "`npx tsc --noEmit` comprueba el proyecto y no escribe JavaScript. Úsalo antes de una compilación o en una revisión."
+          "en": "The compiler can do two jobs: check your types and write JavaScript. Often you only want the first one, for example when you'd like to know whether a change makes sense. `npx tsc --noEmit` does just that. It checks everything and writes no files.",
+          "es": "El compilador puede hacer dos trabajos: comprobar tus tipos y escribir JavaScript. Muchas veces solo quieres el primero, por ejemplo para saber si un cambio tiene sentido. `npx tsc --noEmit` hace justo eso. Lo comprueba todo y no escribe ningún archivo."
         },
         {
-          "en": "The example prints `src/rate.ts`(1,22): error TS7006: Parameter 'x' implicitly has an 'any' type. The command exits with code 1.",
-          "es": "El ejemplo imprime `src/rate.ts`(1,22): error TS7006: Parameter 'x' implicitly has an 'any' type. El comando termina con el código 1."
+          "en": "In the example you'll see this line: `src/rate.ts(1,22): error TS7006: Parameter 'x' implicitly has an 'any' type.` An error can look intimidating, but it's a set of answers in a fixed order. Where is it? In the file `src/rate.ts`, line 1, column 22. Which rule is it? `TS7006`, a code that you can search for. What's wrong? The parameter `x` has turned into `any`. The command also ends with exit code 1, so a script would notice as well.",
+          "es": "En el ejemplo verás esta línea: `src/rate.ts(1,22): error TS7006: Parameter 'x' implicitly has an 'any' type.` Un error puede imponer, pero es una serie de respuestas en un orden fijo. ¿Dónde está? En el archivo `src/rate.ts`, línea 1, columna 22. ¿Qué regla es? `TS7006`, un código que puedes buscar. ¿Qué está mal? El parámetro `x` se ha convertido en `any`. Además, el comando termina con código de salida 1, así que un script también se daría cuenta."
         },
         {
-          "en": "Add the parameter type and the return type, then run the same command. It prints nothing and exits with code 0.",
-          "es": "Agrega el tipo del parámetro y el tipo del resultado, y ejecuta el mismo comando. No imprime nada y termina con el código 0."
+          "en": "To fix it, you say what `x` is and what the function gives back. Run the command again and it prints nothing, with exit code 0. Silence is good news here.",
+          "es": "Para arreglarlo, dices qué es `x` y qué devuelve la función. Vuelve a ejecutar el comando y no muestra nada, con código de salida 0. Aquí el silencio es buena noticia."
         },
         {
-          "en": "Read the first error before you change the file. One error can hide another.",
-          "es": "Lee el primer error antes de cambiar el archivo. Un error puede ocultar otro."
+          "en": "One tip for when there are twenty errors on the screen: start with the first one. The others are often consequences of it, and they disappear when you fix it.",
+          "es": "Un consejo para cuando haya veinte errores en la pantalla: empieza por el primero. Los demás suelen ser consecuencia suya y desaparecen cuando lo arreglas."
         }
       ]
     },
     {
       "heading": {
-        "en": "Where the settings stop",
-        "es": "Dónde terminan los ajustes"
+        "en": "What the check can't tell you",
+        "es": "Lo que la comprobación no puede decirte"
       },
       "paragraphs": [
         {
-          "en": "The check compares types. It does not run the program and does not prove a runtime result.",
-          "es": "La comprobación compara tipos. No ejecuta el programa y no demuestra un resultado en tiempo de ejecución."
+          "en": "It's tempting to read \"no errors\" as \"it works\". But the compiler never runs your program. It only compares types: a number goes in, a number comes out. If you multiply by 2 where the rule says 3, both are numbers, and the compiler is perfectly happy.",
+          "es": "Es tentador leer «sin errores» como «funciona». Pero el compilador nunca ejecuta tu programa. Solo compara tipos: entra un número, sale un número. Si multiplicas por 2 donde la regla dice 3, los dos son números, y el compilador se queda tan contento."
         },
         {
-          "en": "Keep `tsconfig.json` with the project, next to `package.json` and the lockfile. Lesson 3.2 compiles the same project and reads the output.",
-          "es": "Mantén `tsconfig.json` con el proyecto, junto a `package.json` y el archivo de bloqueo. La lección 3.2 compila el mismo proyecto y lee la salida."
+          "en": "So the check catches one kind of mistake, and your tests have to catch the others. Keep `tsconfig.json` in the project, next to `package.json` and the lockfile, so that everybody gets the same check. In lesson 3.2 you'll let the compiler do its second job, and you'll look at the JavaScript it writes.",
+          "es": "Así que la comprobación atrapa un tipo de errores, y tus pruebas tienen que atrapar los demás. Guarda `tsconfig.json` en el proyecto, junto a `package.json` y el archivo de bloqueo, para que todos tengan la misma comprobación. En la lección 3.2 dejarás que el compilador haga su segundo trabajo y mirarás el JavaScript que escribe."
         }
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Use the pension-lab project from lesson 2.2. Write the settings, add a small module, run the check, read the error, add the types, and run the check again.",
-      "es": "Usa el proyecto pension-lab de la lección 2.2. Escribe los ajustes, agrega un módulo pequeño, ejecuta la comprobación, lee el error, agrega los tipos y ejecuta la comprobación otra vez."
+      "en": "Go back to `pension-lab` as you left it in lesson 2.2. You'll write the settings, make a small mistake on purpose, let the compiler find it, and then fix it.",
+      "es": "Vuelve a `pension-lab` tal como lo dejaste en la lección 2.2. Escribirás los ajustes, cometerás un pequeño error a propósito, dejarás que el compilador lo encuentre y luego lo arreglarás."
     },
     "steps": [
       {
@@ -410,8 +410,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 2.2.",
-          "es": "Entra en el proyecto de la lección 2.2."
+          "en": "Go into the project.",
+          "es": "Entra en el proyecto."
         }
       },
       {
@@ -419,8 +419,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Creates the source folder.",
-          "es": "Crea la carpeta de código fuente."
+          "en": "Your own code will live in this folder.",
+          "es": "Tu propio código vivirá en esta carpeta."
         }
       },
       {
@@ -428,8 +428,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes the settings file in one line. printf writes the text, and %s\\n ends the line.",
-          "es": "Escribe el archivo de ajustes en una línea. printf escribe el texto, y %s\\n termina la línea."
+          "en": "Writes the settings. It's one long line, but don't be put off: `printf` prints the text and `>` sends it to the file. The next step shows it in a form that's easier to read.",
+          "es": "Escribe los ajustes. Es una línea larga, pero que no te asuste: `printf` muestra el texto y `>` lo envía al archivo. En el paso siguiente lo tienes en una forma más fácil de leer."
         }
       },
       {
@@ -437,8 +437,8 @@
         "language": "json",
         "kind": "configuration",
         "comment": {
-          "en": "The same file, with indentation for reading.",
-          "es": "El mismo archivo, con sangría para leerlo."
+          "en": "The same settings with line breaks. `include` says which folder to check.",
+          "es": "Los mismos ajustes, con saltos de línea. `include` dice qué carpeta hay que comprobar."
         }
       },
       {
@@ -446,8 +446,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes a module with one untyped parameter.",
-          "es": "Escribe un módulo con un parámetro sin tipo."
+          "en": "A function that doubles a number. The mistake is on purpose: nothing says what `x` is.",
+          "es": "Una función que multiplica por dos. El error es a propósito: nada dice qué es `x`."
         }
       },
       {
@@ -455,8 +455,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes no files. It prints the TS7006 error.",
-          "es": "Comprueba los tipos y no escribe archivos. Imprime el error TS7006."
+          "en": "Checks the types and writes no files. You'll see the `TS7006` error.",
+          "es": "Comprueba los tipos y no escribe archivos. Verás el error `TS7006`."
         }
       },
       {
@@ -464,8 +464,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Adds the parameter type and the return type.",
-          "es": "Agrega el tipo del parámetro y el tipo del resultado."
+          "en": "Now the function says that it takes a number and gives back a number.",
+          "es": "Ahora la función dice que recibe un número y devuelve un número."
         }
       },
       {
@@ -473,27 +473,27 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints nothing and exits with code 0.",
-          "es": "No imprime nada y termina con el código 0."
+          "en": "No output and exit code 0: the types agree.",
+          "es": "Sin salida y con código de salida 0: los tipos encajan."
         }
       }
     ],
     "notes": [
       {
-        "en": "The JSON block is the same file as the printed line. Only the indentation differs.",
-        "es": "El bloque JSON es el mismo archivo que la línea impresa. Solo cambia la sangría."
+        "en": "The one-line file and the block with line breaks are the same thing. JSON doesn't care about spaces between its parts.",
+        "es": "El archivo de una línea y el bloque con saltos de línea son lo mismo. A JSON le dan igual los espacios entre sus partes."
       },
       {
-        "en": "Your `package.json` can differ from the one in lesson 2.2. In `tsconfig.json`, the strict, module and folder keys are the ones this lesson needs.",
-        "es": "Tu `package.json` puede diferir del de la lección 2.2. En `tsconfig.json`, las claves strict, module y las de carpetas son las que necesita esta lección."
+        "en": "Your `package.json` may look different from ours by now, and that doesn't matter here. The entries of `tsconfig.json` do.",
+        "es": "Tu `package.json` quizá ya no se parezca al nuestro, y aquí no importa. Las entradas de `tsconfig.json`, sí."
       }
     ]
   },
   "exercise": {
     "id": "M03.L1.E1",
     "prompt": {
-      "en": "In pension-lab, make the src folder, write the strict tsconfig from the example, write `src/rate.ts` with an untyped parameter, and run a check that writes no files. The check must report an error about the untyped parameter. Use the exact lines from the example. One command per line.",
-      "es": "En pension-lab, crea la carpeta src, escribe el tsconfig estricto del ejemplo, escribe `src/rate.ts` con un parámetro sin tipo y ejecuta una comprobación que no escriba archivos. La comprobación debe informar un error sobre el parámetro sin tipo. Usa las líneas exactas del ejemplo. Un comando por línea."
+      "en": "You're in `pension-lab`. Create the `src` folder, write the strict settings from the example, write `src/rate.ts` with the parameter that has no type, and check the project without writing files. This time you want to see the error. Copy the long lines from the example, and write one command per line.",
+      "es": "Estás en `pension-lab`. Crea la carpeta `src`, escribe los ajustes estrictos del ejemplo, escribe `src/rate.ts` con el parámetro sin tipo y comprueba el proyecto sin escribir archivos. Esta vez quieres ver el error. Copia las líneas largas del ejemplo y escribe un comando por línea."
     },
     "starter": "# one command per line\n",
     "language": "bash",
@@ -527,45 +527,45 @@
     {
       "id": "M03.L1.P1",
       "question": {
-        "en": "A teammate runs `npx tsc` in pension-lab with no file arguments. Where does the compiler look for settings?",
-        "es": "Un compañero ejecuta `npx tsc` en pension-lab sin archivos de entrada. ¿Dónde busca el compilador los ajustes?"
+        "en": "A colleague runs `npx tsc` in `pension-lab` without naming any file. How does the compiler find its settings?",
+        "es": "Alguien de tu equipo ejecuta `npx tsc` en `pension-lab` sin nombrar ningún archivo. ¿Cómo encuentra el compilador sus ajustes?"
       },
       "answer": {
-        "en": "In `tsconfig.json` in the current folder first. If the file is absent, it searches each parent folder.",
-        "es": "En `tsconfig.json` en la carpeta actual primero. Si el archivo no está, busca en cada carpeta superior."
+        "en": "It looks for `tsconfig.json` in that folder first. If it isn't there, it goes up one folder at a time until it finds one. The first one it finds is the only one it uses.",
+        "es": "Busca primero `tsconfig.json` en esa carpeta. Si no está, va subiendo de carpeta en carpeta hasta encontrar uno. El primero que encuentra es el único que usa."
       }
     },
     {
       "id": "M03.L1.P2",
       "question": {
-        "en": "Which compiler option turns on the strict family of checks? With that option on, what does the check report for the untyped parameter x?",
-        "es": "¿Qué opción del compilador activa la familia de comprobaciones estrictas? Con esa opción activa, ¿qué error muestra la comprobación para el parámetro x sin tipo?"
+        "en": "Which option turns on the whole group of careful checks? And with it on, what does the compiler tell you about a parameter `x` that has no type?",
+        "es": "¿Qué opción activa todo el grupo de comprobaciones cuidadosas? Y con ella activada, ¿qué te dice el compilador de un parámetro `x` sin tipo?"
       },
       "answer": {
-        "en": "strict. The check reports TS7006: Parameter 'x' implicitly has an 'any' type.",
-        "es": "strict. La comprobación muestra TS7006: Parameter 'x' implicitly has an 'any' type."
+        "en": "It's `strict`. You get `TS7006`: the parameter `x` implicitly has the type `any`. \"Implicitly\" means that you didn't write it: the compiler had to fall back on it.",
+        "es": "Es `strict`. Recibes `TS7006`: el parámetro `x` tiene implícitamente el tipo `any`. «Implícitamente» quiere decir que tú no lo has escrito: el compilador ha tenido que recurrir a él."
       }
     },
     {
       "id": "M03.L1.P3",
       "question": {
-        "en": "`npx tsc --noEmit` prints nothing and exits with code 0. Does that prove the program works at runtime?",
-        "es": "`npx tsc --noEmit` no imprime nada y termina con el código 0. ¿Eso demuestra que el programa funciona en tiempo de ejecución?"
+        "en": "`npx tsc --noEmit` prints nothing and ends with exit code 0. A colleague says: \"Great, so the program works\". Do you agree?",
+        "es": "`npx tsc --noEmit` no muestra nada y termina con código de salida 0. Alguien de tu equipo dice: «Genial, entonces el programa funciona». ¿Estás de acuerdo?"
       },
       "answer": {
-        "en": "No. It proves that the types agree. The check does not run the program.",
-        "es": "No. Demuestra que los tipos son coherentes. La comprobación no ejecuta el programa."
+        "en": "Not quite. It tells you that the types agree. The program hasn't run yet, so nobody has checked a single result. For that you need tests.",
+        "es": "No del todo. Te dice que los tipos encajan. El programa todavía no se ha ejecutado, así que nadie ha comprobado ni un resultado. Para eso necesitas pruebas."
       }
     },
     {
       "id": "M03.L1.P4",
       "question": {
-        "en": "Why keep the compiler settings in `tsconfig.json` instead of typing them on one command?",
-        "es": "¿Por qué guardar los ajustes del compilador en `tsconfig.json` en vez de escribirlos en un comando?"
+        "en": "You could type the options after `npx tsc` each time. Why is it better to keep them in `tsconfig.json`?",
+        "es": "Podrías escribir las opciones después de `npx tsc` cada vez. ¿Por qué es mejor guardarlas en `tsconfig.json`?"
       },
       "answer": {
-        "en": "The file travels with the project. Your machine, a teammate's machine and the build server read the same settings.",
-        "es": "El archivo viaja con el proyecto. Tu máquina, la de un compañero y el servidor de compilación leen los mismos ajustes."
+        "en": "Because the file travels with the project. You, your colleagues and the server all read the same settings, and nobody has to remember anything.",
+        "es": "Porque el archivo viaja con el proyecto. Tú, los demás y el servidor leéis los mismos ajustes, y nadie tiene que acordarse de nada."
       }
     }
   ]

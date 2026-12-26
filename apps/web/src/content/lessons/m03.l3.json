@@ -127,16 +127,16 @@
   },
   "objectives": [
     {
-      "en": "Say which file extensions force an ES module and which force CommonJS.",
-      "es": "Decir qué extensiones de archivo fuerzan un módulo ES y cuáles fuerzan CommonJS."
+      "en": "Look at a file's extension and say which module system it uses.",
+      "es": "Mirar la extensión de un archivo y decir qué sistema de módulos usa."
     },
     {
-      "en": "Explain what the `package.json` type field changes for .js files.",
-      "es": "Explicar qué cambia el campo type de `package.json` para los archivos .js."
+      "en": "Explain what the `type` field in `package.json` means for `.js` files.",
+      "es": "Explicar qué significa el campo `type` de `package.json` para los archivos `.js`."
     },
     {
-      "en": "Run one compiled program as an ES module and as CommonJS.",
-      "es": "Ejecutar un programa compilado como módulo ES y como CommonJS."
+      "en": "Compile and run the same program in both module systems.",
+      "es": "Compilar y ejecutar el mismo programa en los dos sistemas de módulos."
     }
   ],
   "sections": [
@@ -147,71 +147,71 @@
       },
       "paragraphs": [
         {
-          "en": "A project can install a package that uses ES modules and a package that uses CommonJS. Node.js must load both.",
-          "es": "Un proyecto puede instalar un paquete que usa módulos ES y un paquete que usa CommonJS. Node.js debe cargar ambos."
+          "en": "As a program grows, you split it into files, and then one file has to use something from another. JavaScript didn't have a way to do that at first, so Node.js brought its own, called **CommonJS**: you write `require('./rate.js')`. Years later the language got an official way, **ES modules**, and there you write `import { rate } from './rate.js'`.",
+          "es": "Cuando un programa crece, lo divides en archivos, y entonces un archivo tiene que usar algo de otro. Al principio JavaScript no tenía una forma de hacerlo, así que Node.js trajo la suya, llamada **CommonJS**: escribes `require('./rate.js')`. Años después el lenguaje tuvo una forma oficial, los **módulos ES**, y ahí escribes `import { rate } from './rate.js'`."
         },
         {
-          "en": "Node.js decides the format of a file before the code runs. A module syntax error stops the file at load time, before the first line runs.",
-          "es": "Node.js decide el formato de un archivo antes de que se ejecute el código. Un error de sintaxis de módulo detiene el archivo al cargarlo, antes de que se ejecute la primera línea."
+          "en": "The new way didn't replace the old one. A lot of code still uses CommonJS, so your project may contain packages of both kinds, and Node.js has to load them all. For that, it must decide which kind each file is before it runs a single line. If it decides one way and the file is written the other way, the file stops while it's being loaded.",
+          "es": "La forma nueva no sustituyó a la antigua. Mucho código sigue usando CommonJS, así que tu proyecto puede tener paquetes de las dos clases, y Node.js tiene que cargarlos todos. Para eso debe decidir de qué clase es cada archivo antes de ejecutar una sola línea. Si decide una cosa y el archivo está escrito de la otra manera, el archivo se detiene mientras se carga."
         },
         {
-          "en": "This lesson uses the build from lesson 3.2. The types are already checked. The question here is the format of the output.",
-          "es": "Esta lección usa la compilación de la lección 3.2. Los tipos ya están comprobados. La pregunta aquí es el formato de la salida."
+          "en": "That's why this lesson matters: the error you'll see one day, \"cannot use import statement outside a module\" or something like it, isn't about your logic. It's about this decision. Your types were already checked in lesson 3.2. Now the question is what kind of file comes out.",
+          "es": "Por eso importa esta lección: el error que verás algún día, «cannot use import statement outside a module» o algo parecido, no tiene que ver con tu lógica. Tiene que ver con esta decisión. Tus tipos ya se comprobaron en la lección 3.2. Ahora la pregunta es qué clase de archivo sale."
         }
       ]
     },
     {
       "heading": {
-        "en": "The extension decides the format",
-        "es": "La extensión decide el formato"
+        "en": "First clue: the extension",
+        "es": "Primera pista: la extensión"
       },
       "paragraphs": [
         {
-          "en": "Node.js reads the extension first. A .mjs file is always an ES module. A .cjs file is always a CommonJS module.",
-          "es": "Node.js lee la extensión primero. Un archivo .mjs es siempre un módulo ES. Un archivo .cjs es siempre un módulo CommonJS."
+          "en": "Node.js looks at the end of the file name first. If it's `.mjs`, the file is an ES module, always. If it's `.cjs`, it's CommonJS, always. It may help to read the first letter as a label: m for module, c for CommonJS.",
+          "es": "Node.js mira primero el final del nombre del archivo. Si es `.mjs`, el archivo es un módulo ES, siempre. Si es `.cjs`, es CommonJS, siempre. Quizá te ayude leer la primera letra como una etiqueta: m de módulo, c de CommonJS."
         },
         {
-          "en": "The extension does not depend on `package.json`. Use it when one file must differ from the rest of the package.",
-          "es": "La extensión no depende de `package.json`. Úsala cuando un archivo deba diferir del resto del paquete."
+          "en": "These two endings don't depend on anything else in the project. That makes them handy for the exception: the one file that has to be different from all the others.",
+          "es": "Estas dos terminaciones no dependen de nada más en el proyecto. Por eso vienen bien para la excepción: ese archivo que tiene que ser distinto de todos los demás."
         }
       ],
       "predict": {
         "question": {
-          "en": "The package has type module. An old file, `settings.js`, uses `require`, so it stops with an error. You must not change its code. What do you do?",
-          "es": "El paquete tiene type module. Un archivo antiguo, `settings.js`, usa `require`, así que para con un error. No debes cambiar su código. ¿Qué haces?"
+          "en": "Your package has `\"type\": \"module\"`. There's an old file, `settings.js`, that uses `require`, so it stops with an error. You're not allowed to change the code inside it. What do you do?",
+          "es": "Tu paquete tiene `\"type\": \"module\"`. Hay un archivo antiguo, `settings.js`, que usa `require`, así que se detiene con un error. No puedes cambiar el código que lleva dentro. ¿Qué haces?"
         },
         "options": [
           {
             "text": {
-              "en": "Change the name to `settings.cjs`.",
-              "es": "Cambiar el nombre a `settings.cjs`."
+              "en": "Rename it to `settings.cjs`.",
+              "es": "Cambiarle el nombre a `settings.cjs`."
             },
             "correct": true,
             "feedback": {
-              "en": "The extension decides for this one file, and the other files stay ES modules.",
-              "es": "La extensión decide para este único archivo, y los otros archivos siguen siendo módulos ES."
+              "en": "Right. The ending settles the matter for this one file, and all the others stay as they were.",
+              "es": "Eso es. La terminación resuelve la cuestión para este archivo, y todos los demás se quedan como estaban."
             }
           },
           {
             "text": {
-              "en": "Change the name to `settings.mjs`.",
-              "es": "Cambiar el nombre a `settings.mjs`."
+              "en": "Rename it to `settings.mjs`.",
+              "es": "Cambiarle el nombre a `settings.mjs`."
             },
             "correct": false,
             "feedback": {
-              "en": "This is always an ES module, and `require` does not exist there.",
-              "es": "Esto es siempre un módulo ES, y `require` no existe ahí."
+              "en": "That would make it an ES module for certain, and `require` doesn't exist there.",
+              "es": "Con eso sería un módulo ES con toda seguridad, y ahí `require` no existe."
             }
           },
           {
             "text": {
-              "en": "Change the type to commonjs.",
-              "es": "Cambiar type a commonjs."
+              "en": "Change the type of the package to `commonjs`.",
+              "es": "Cambiar el tipo del paquete a `commonjs`."
             },
             "correct": false,
             "feedback": {
-              "en": "This repairs one file, but it changes the format of each .js file in the package.",
-              "es": "Esto arregla un archivo, pero cambia el formato de cada archivo .js del paquete."
+              "en": "It would fix this file, but at the same time it would change what every other `.js` file in the package is.",
+              "es": "Arreglaría este archivo, pero a la vez cambiaría lo que son todos los demás archivos `.js` del paquete."
             }
           }
         ]
@@ -219,51 +219,51 @@
     },
     {
       "heading": {
-        "en": "package.json type decides the .js files",
-        "es": "El campo type de package.json decide los archivos .js"
+        "en": "Second clue: the `type` field",
+        "es": "Segunda pista: el campo `type`"
       },
       "paragraphs": [
         {
-          "en": "A .js file follows the nearest `package.json`. If type is module, Node.js treats the file as an ES module. If type is commonjs, Node.js treats the file as CommonJS. If the field is absent, the next paragraph gives the rule.",
-          "es": "Un archivo .js sigue el `package.json` más cercano. Si type es module, Node.js trata el archivo como módulo ES. Si type es commonjs, Node.js trata el archivo como CommonJS. Si el campo no está, el párrafo siguiente da la regla."
+          "en": "Most files simply end in `.js`, and that ending says nothing. So Node.js looks for the nearest `package.json` and reads its `type` field. With `\"type\": \"module\"`, the `.js` files are ES modules. With `\"type\": \"commonjs\"`, they're CommonJS. One field decides for the whole package.",
+          "es": "La mayoría de los archivos terminan simplemente en `.js`, y esa terminación no dice nada. Entonces Node.js busca el `package.json` más cercano y lee su campo `type`. Con `\"type\": \"module\"`, los archivos `.js` son módulos ES. Con `\"type\": \"commonjs\"`, son CommonJS. Un solo campo decide por todo el paquete."
         },
         {
-          "en": "If the package has no type field, Node.js tries CommonJS first. If the file uses ES module syntax, the CommonJS evaluation fails and Node.js retries the file as an ES module.",
-          "es": "Si el paquete no tiene el campo type, Node.js intenta CommonJS primero. Si el archivo usa sintaxis de módulo ES, la evaluación como CommonJS falla y Node.js reintenta el archivo como módulo ES."
+          "en": "And if the field isn't there? Then Node.js has to guess from the contents. It tries the file as CommonJS first. If that fails because the file uses ES module syntax, it tries again as an ES module.",
+          "es": "¿Y si el campo no está? Entonces Node.js tiene que adivinarlo por el contenido. Prueba primero el archivo como CommonJS. Si eso falla porque el archivo usa sintaxis de módulos ES, lo intenta otra vez como módulo ES."
         },
         {
-          "en": "The Node.js documentation asks package authors to always include the type field, even when all sources are CommonJS.",
-          "es": "La documentación de Node.js pide a los autores de paquetes que siempre incluyan el campo type, incluso cuando todo el código fuente es CommonJS."
+          "en": "That usually works, but you're leaving a decision to a guess, and whoever reads the project has to guess too. The Node.js documentation asks the authors of packages to always include `type`, even if everything is CommonJS.",
+          "es": "Suele funcionar, pero estás dejando una decisión en manos de una suposición, y quien lea el proyecto también tendrá que suponer. La documentación de Node.js pide a quienes publican paquetes que incluyan siempre `type`, aunque todo sea CommonJS."
         },
         {
-          "en": "Be explicit. Without the field, Node.js inspects the file.",
-          "es": "Sé explícito. Sin el campo, Node.js inspecciona el archivo."
+          "en": "So the advice is short: write the field. It's one line, and nobody has to wonder.",
+          "es": "Así que el consejo es corto: escribe el campo. Es una línea, y nadie tiene que preguntárselo."
         }
       ]
     },
     {
       "heading": {
-        "en": "The compiler follows the same rule",
-        "es": "El compilador sigue la misma regla"
+        "en": "The compiler reads the same clues",
+        "es": "El compilador lee las mismas pistas"
       },
       "paragraphs": [
         {
-          "en": "module nodenext tells the compiler to use the Node.js rule. The package type and the file extension choose the output format.",
-          "es": "module nodenext dice al compilador que use la regla de Node.js. El campo type del paquete y la extensión del archivo eligen el formato de salida."
+          "en": "So who writes `import` and who writes `require` in the final file? The compiler does, and it would be useless if it followed different rules from Node.js. That's what `\"module\": \"nodenext\"`, the setting from lesson 3.1, is for: it makes the compiler look at the extension and at `type`, just as Node.js will.",
+          "es": "Entonces, ¿quién escribe `import` y quién escribe `require` en el archivo final? El compilador, y no serviría de nada si siguiera reglas distintas de las de Node.js. Para eso está `\"module\": \"nodenext\"`, el ajuste de la lección 3.1: hace que el compilador mire la extensión y el campo `type`, igual que hará Node.js."
         },
         {
-          "en": "The example compiles one `main.ts` twice. Under type module, `dist/main.js` keeps the import line. Under type commonjs, `dist/main.js` uses require.",
-          "es": "El ejemplo compila un `main.ts` dos veces. Con type module, `dist/main.js` mantiene la línea import. Con type commonjs, `dist/main.js` usa require."
+          "en": "In the example you'll compile the same `main.ts` twice. With `\"type\": \"module\"`, the `dist/main.js` that comes out keeps your `import` line. With `\"type\": \"commonjs\"`, the same line comes out as a `require`.",
+          "es": "En el ejemplo compilarás dos veces el mismo `main.ts`. Con `\"type\": \"module\"`, el `dist/main.js` que sale conserva tu línea de `import`. Con `\"type\": \"commonjs\"`, la misma línea sale como un `require`."
         },
         {
-          "en": "The source does not change. The package field selects the format.",
-          "es": "El código fuente no cambia. El campo del paquete selecciona el formato."
+          "en": "What confuses people here is that nothing in `main.ts` changed. You always write `import` in TypeScript. The field in `package.json` decides what it becomes.",
+          "es": "Lo que confunde a la gente es que en `main.ts` no ha cambiado nada. En TypeScript siempre escribes `import`. El campo de `package.json` decide en qué se convierte."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The field type selects the format of `main.js`. Path 1 is type module, and path 2 is type commonjs. The files are different, but the program prints the same value.",
-          "es": "El campo type elige el formato de `main.js`. El camino 1 es type module, y el camino 2 es type commonjs. Los archivos son distintos, pero el programa imprime el mismo valor."
+          "en": "One source, two outputs. Path 1 uses `\"type\": \"module\"` and path 2 uses `\"type\": \"commonjs\"`. The files look different, but both print the same value.",
+          "es": "Un origen, dos salidas. El camino 1 usa `\"type\": \"module\"` y el camino 2 usa `\"type\": \"commonjs\"`. Los archivos son distintos, pero los dos muestran el mismo valor."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -361,8 +361,8 @@
         },
         "check": {
           "question": {
-            "en": "You compile with type module. Then you change the field to commonjs, and you do not compile again. What does `node dist/main.js` do?",
-            "es": "Compilas con type module. Después cambias el campo a commonjs, y no compilas otra vez. ¿Qué hace `node dist/main.js`?"
+            "en": "You compile with `\"type\": \"module\"`. Then you change the field to `commonjs`, but you forget to compile again. What does `node dist/main.js` do?",
+            "es": "Compilas con `\"type\": \"module\"`. Después cambias el campo a `commonjs`, pero se te olvida volver a compilar. ¿Qué hace `node dist/main.js`?"
           },
           "options": [
             {
@@ -372,30 +372,30 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The path needs the two steps with the same type. Here the first step used module, and the second uses commonjs.",
-                "es": "El camino necesita los dos pasos con el mismo type. Aquí el primer paso usó module, y el segundo usa commonjs."
+                "en": "It would, if both steps used the same type. Here the file was written for one type and is being read with the other.",
+                "es": "Lo haría si los dos pasos usaran el mismo tipo. Aquí el archivo se escribió para un tipo y se está leyendo con el otro."
               }
             },
             {
               "text": {
-                "en": "It stops at load time.",
-                "es": "Para al cargar el archivo."
+                "en": "It stops while the file is loading.",
+                "es": "Se detiene mientras carga el archivo."
               },
               "correct": true,
               "feedback": {
-                "en": "The file has an `import` line, and Node.js now reads it as CommonJS. Compile again after you change the field.",
-                "es": "El archivo tiene una línea `import`, y Node.js lo lee ahora como CommonJS. Compila otra vez después de cambiar el campo."
+                "en": "Right. There's still an `import` line in the file, but now Node.js reads it as CommonJS. Whenever you change the field, compile again.",
+                "es": "Eso es. En el archivo sigue habiendo una línea de `import`, pero ahora Node.js lo lee como CommonJS. Siempre que cambies el campo, vuelve a compilar."
               }
             },
             {
               "text": {
-                "en": "It changes `import` to `require`.",
-                "es": "Cambia `import` por `require`."
+                "en": "It turns the `import` into a `require`.",
+                "es": "Convierte el `import` en un `require`."
               },
               "correct": false,
               "feedback": {
-                "en": "Only the compiler writes the output. Node.js reads it.",
-                "es": "Solo el compilador escribe la salida. Node.js la lee."
+                "en": "Only the compiler rewrites code. Node.js takes the file as it is.",
+                "es": "Solo el compilador reescribe código. Node.js toma el archivo tal como está."
               }
             }
           ]
@@ -404,29 +404,29 @@
     },
     {
       "heading": {
-        "en": "Choose the format for the project",
-        "es": "Elige el formato del proyecto"
+        "en": "Decide once, and write it down",
+        "es": "Decide una vez y déjalo escrito"
       },
       "paragraphs": [
         {
-          "en": "Choose the format and record it in `package.json`. A package that mixes formats needs a clear rule for each file.",
-          "es": "Elige el formato y regístralo en `package.json`. Un paquete que mezcla formatos necesita una regla clara para cada archivo."
+          "en": "Choose one system for your project and record it in `type`. If you really need to mix them, give the exceptions an explicit `.mjs` or `.cjs` ending, so nobody has to guess.",
+          "es": "Elige un sistema para tu proyecto y déjalo anotado en `type`. Si de verdad necesitas mezclarlos, dales a las excepciones una terminación explícita, `.mjs` o `.cjs`, para que nadie tenga que adivinar."
         },
         {
-          "en": "Run the compiled output, not only the type check. A type check does not load the module.",
-          "es": "Ejecuta la salida compilada, no solo la comprobación de tipos. Una comprobación de tipos no carga el módulo."
+          "en": "And don't trust the type check alone for this. It never loads your files, so it can't tell you whether Node.js will accept them. Compile, and then actually run the result.",
+          "es": "Y para esto no te fíes solo de la comprobación de tipos. Nunca carga tus archivos, así que no puede decirte si Node.js los aceptará. Compila y después ejecuta de verdad el resultado."
         },
         {
-          "en": "Two runs of the same source in two formats confirm the rule. The Node.js page records v26.15.0; these commands ran on Node 24.22.1.",
-          "es": "Dos ejecuciones del mismo código en dos formatos confirman la regla. La página de Node.js registra v26.15.0; estos comandos se ejecutaron en Node 24.22.1."
+          "en": "You'll do that now, twice. If the same source prints the same value in both systems, you've seen the rule at work with your own eyes. (The Node.js page we used is for v26.15.0, and we ran these commands on Node.js 24.22.1.)",
+          "es": "Es lo que vas a hacer ahora, dos veces. Si el mismo origen muestra el mismo valor en los dos sistemas, habrás visto la regla en acción con tus propios ojos. (La página de Node.js que usamos es la de la v26.15.0, y ejecutamos estos comandos con Node.js 24.22.1)."
         }
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Start in the folder that contains pension-lab. Use the pension-lab project from lesson 3.2. Write one module that exports a value and one module that imports it. Compile and run the program as an ES module. Then change the package type, compile again, and run the same source as CommonJS.",
-      "es": "Empieza en la carpeta que contiene pension-lab. Usa el proyecto pension-lab de la lección 3.2. Escribe un módulo que exporta un valor y otro que lo importa. Compila y ejecuta el programa como módulo ES. Después cambia el tipo del paquete, compila otra vez y ejecuta el mismo código como CommonJS."
+      "en": "Start in the folder that contains `pension-lab`, with the project from lesson 3.2. You'll write two small files, one that offers a value and one that uses it. Then you'll build and run them as ES modules, change a single field, and build and run them again as CommonJS.",
+      "es": "Empieza en la carpeta que contiene `pension-lab`, con el proyecto de la lección 3.2. Escribirás dos archivos pequeños, uno que ofrece un valor y otro que lo usa. Después los compilarás y ejecutarás como módulos ES, cambiarás un solo campo y los compilarás y ejecutarás otra vez como CommonJS."
     },
     "steps": [
       {
@@ -434,8 +434,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 3.2.",
-          "es": "Entra en el proyecto de la lección 3.2."
+          "en": "Go into the project.",
+          "es": "Entra en el proyecto."
         }
       },
       {
@@ -443,8 +443,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Sets the package format to ES modules.",
-          "es": "Fija el formato del paquete como módulos ES."
+          "en": "From now on the `.js` files of this package are ES modules.",
+          "es": "A partir de ahora, los archivos `.js` de este paquete son módulos ES."
         }
       },
       {
@@ -452,8 +452,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Replaces `rate.ts` with a module that exports one value.",
-          "es": "Reemplaza `rate.ts` con un módulo que exporta un valor."
+          "en": "The first file: `export` lets other files use this value.",
+          "es": "El primer archivo: `export` permite que otros archivos usen este valor."
         }
       },
       {
@@ -461,8 +461,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes a module that imports the value and prints it.",
-          "es": "Escribe un módulo que importa el valor y lo imprime."
+          "en": "The second file uses it. Notice that the path says `rate.js` even though you wrote `rate.ts`: it names the file that Node.js will find in `dist`.",
+          "es": "El segundo archivo lo usa. Fíjate en que la ruta dice `rate.js` aunque tú has escrito `rate.ts`: nombra el archivo que Node.js encontrará en `dist`."
         }
       },
       {
@@ -470,8 +470,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes `dist/main.js` as an ES module.",
-          "es": "Escribe `dist/main.js` como módulo ES."
+          "en": "Builds the project. `dist/main.js` is now an ES module.",
+          "es": "Compila el proyecto. `dist/main.js` es ahora un módulo ES."
         }
       },
       {
@@ -480,7 +480,7 @@
         "kind": "command",
         "comment": {
           "en": "Prints 0.02.",
-          "es": "Imprime 0.02."
+          "es": "Muestra 0.02."
         }
       },
       {
@@ -488,8 +488,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Sets the package format to CommonJS.",
-          "es": "Fija el formato del paquete como CommonJS."
+          "en": "Changes the one field. The source files stay the same.",
+          "es": "Cambia ese único campo. Los archivos de origen siguen igual."
         }
       },
       {
@@ -497,8 +497,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes `dist/main.js` as CommonJS.",
-          "es": "Escribe `dist/main.js` como CommonJS."
+          "en": "Builds again, because the old output was written for the other system.",
+          "es": "Compila otra vez, porque la salida anterior se escribió para el otro sistema."
         }
       },
       {
@@ -507,7 +507,7 @@
         "kind": "command",
         "comment": {
           "en": "Prints 0.02 again.",
-          "es": "Imprime 0.02 otra vez."
+          "es": "Muestra 0.02 otra vez."
         }
       },
       {
@@ -515,27 +515,27 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Shows require in the emitted file.",
-          "es": "Muestra require en el archivo emitido."
+          "en": "Look for `require` in the file: you never wrote it, the compiler did.",
+          "es": "Busca `require` en el archivo: tú no lo has escrito nunca, ha sido el compilador."
         }
       }
     ],
     "notes": [
       {
-        "en": "A .js file follows `package.json`. Use .mjs or .cjs when one file must differ from the package.",
-        "es": "Un archivo .js sigue `package.json`. Usa .mjs o .cjs cuando un archivo deba diferir del paquete."
+        "en": "Remember the order of the clues: `.mjs` and `.cjs` always win, and `.js` follows the `type` field of the nearest `package.json`.",
+        "es": "Recuerda el orden de las pistas: `.mjs` y `.cjs` ganan siempre, y `.js` sigue el campo `type` del `package.json` más cercano."
       },
       {
-        "en": "The Node.js page records v26.15.0. The commands here ran on Node 24.22.1.",
-        "es": "La página de Node.js registra v26.15.0. Los comandos de aquí se ejecutaron en Node 24.22.1."
+        "en": "We read the rules on the Node.js page for v26.15.0 and ran the commands on Node.js 24.22.1.",
+        "es": "Leímos las reglas en la página de Node.js para la v26.15.0 y ejecutamos los comandos con Node.js 24.22.1."
       }
     ]
   },
   "exercise": {
     "id": "M03.L3.E1",
     "prompt": {
-      "en": "In pension-lab, set the package type to module, write one module that exports a value and one module that imports it, compile, and run the output. Then set the package type to commonjs, compile to dist-cjs, and run the output. Use the example lines; add --outDir dist-cjs to the second compile. One command per line.",
-      "es": "En pension-lab, fija el tipo del paquete como module, escribe un módulo que exporta un valor y otro que lo importa, compila y ejecuta la salida. Después fija el tipo del paquete como commonjs, compila a dist-cjs y ejecuta la salida. Usa las líneas del ejemplo; agrega --outDir dist-cjs a la segunda compilación. Un comando por línea."
+      "en": "You're in `pension-lab`. Set the type of the package to `module`, write the file that exports the value and the file that imports it, compile, and run the result. Then set the type to `commonjs`, compile into a different folder by adding `--outDir dist-cjs`, and run that result. Use the lines from the example, and write one command per line.",
+      "es": "Estás en `pension-lab`. Pon el tipo del paquete a `module`, escribe el archivo que exporta el valor y el que lo importa, compila y ejecuta el resultado. Después pon el tipo a `commonjs`, compila en otra carpeta añadiendo `--outDir dist-cjs` y ejecuta ese resultado. Usa las líneas del ejemplo y escribe un comando por línea."
     },
     "starter": "# one command per line\n",
     "language": "bash",
@@ -589,34 +589,34 @@
     {
       "id": "M03.L3.P1",
       "question": {
-        "en": "Which file is always an ES module: rate.mjs or rate.cjs?",
-        "es": "¿Qué archivo es siempre un módulo ES: rate.mjs o rate.cjs?"
+        "en": "Two files are called `rate.mjs` and `rate.cjs`. Without opening them, what can you say about each one?",
+        "es": "Dos archivos se llaman `rate.mjs` y `rate.cjs`. Sin abrirlos, ¿qué puedes decir de cada uno?"
       },
       "answer": {
-        "en": "rate.mjs is always an ES module. rate.cjs is always CommonJS.",
-        "es": "rate.mjs es siempre un módulo ES. rate.cjs es siempre CommonJS."
+        "en": "`rate.mjs` is an ES module and `rate.cjs` is CommonJS. With these endings you don't even need to look at `package.json`.",
+        "es": "`rate.mjs` es un módulo ES y `rate.cjs` es CommonJS. Con estas terminaciones ni siquiera hace falta mirar `package.json`."
       }
     },
     {
       "id": "M03.L3.P2",
       "question": {
-        "en": "`package.json` has no type field. Node.js reads a .js file that uses ES module syntax. What happens?",
-        "es": "`package.json` no tiene el campo type. Node.js lee un archivo .js que usa sintaxis de módulo ES. ¿Qué ocurre?"
+        "en": "A `package.json` has no `type` field, and there's a `.js` file that uses `import`. What does Node.js do with it?",
+        "es": "Un `package.json` no tiene campo `type`, y hay un archivo `.js` que usa `import`. ¿Qué hace Node.js con él?"
       },
       "answer": {
-        "en": "Node.js tries CommonJS first. The ES module syntax fails, so Node.js retries the file as an ES module.",
-        "es": "Node.js intenta CommonJS primero. La sintaxis de módulo ES falla, así que Node.js reintenta el archivo como módulo ES."
+        "en": "It tries it as CommonJS first. That fails, because of the `import`, so it tries again as an ES module. It works in the end, but it's better to write the field and spare everybody the guessing.",
+        "es": "Primero lo prueba como CommonJS. Falla, por el `import`, así que lo intenta otra vez como módulo ES. Al final funciona, pero es mejor escribir el campo y ahorrarle a todo el mundo las suposiciones."
       }
     },
     {
       "id": "M03.L3.P3",
       "question": {
-        "en": "The same `main.ts` writes import under type module and require under type commonjs. Why?",
-        "es": "El mismo `main.ts` escribe import con type module y require con type commonjs. ¿Por qué?"
+        "en": "The same `main.ts` becomes a file with `import` in one package and a file with `require` in another. What decides it?",
+        "es": "El mismo `main.ts` se convierte en un archivo con `import` en un paquete y en uno con `require` en otro. ¿Qué lo decide?"
       },
       "answer": {
-        "en": "The compiler writes the format that Node.js will use. The package type and the extension decide it.",
-        "es": "El compilador escribe el formato que usará Node.js. El tipo del paquete y la extensión lo deciden."
+        "en": "The `type` field of the package, because the extension here is a plain `.js`. The compiler writes the kind of file that Node.js will expect when it reads the same field.",
+        "es": "El campo `type` del paquete, porque aquí la extensión es un simple `.js`. El compilador escribe la clase de archivo que Node.js esperará cuando lea ese mismo campo."
       }
     }
   ]
