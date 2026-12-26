@@ -176,20 +176,20 @@
   },
   "objectives": [
     {
-      "en": "Create folders and empty files with commands.",
-      "es": "Crear carpetas y archivos vacíos con comandos."
+      "en": "Create folders and empty files from the command line.",
+      "es": "Crear carpetas y archivos vacíos desde la línea de comandos."
     },
     {
-      "en": "Copy, move and rename a file, and say what stays behind.",
-      "es": "Copiar, mover y renombrar un archivo, y decir qué queda en su lugar."
+      "en": "Copy, move and rename a file, and predict what will be left where.",
+      "es": "Copiar, mover y renombrar un archivo, y predecir qué queda en cada sitio."
     },
     {
-      "en": "Delete a file or a folder only after you list it.",
-      "es": "Borrar un archivo o una carpeta solo después de listarla."
+      "en": "Delete a file or a folder safely, by looking first at what will go.",
+      "es": "Borrar un archivo o una carpeta sin sustos, mirando antes qué se va a perder."
     },
     {
-      "en": "Read the first lines of a file and count its lines with `wc -l`, without an editor.",
-      "es": "Leer las primeras líneas de un archivo y contar sus líneas con `wc -l`, sin editor."
+      "en": "Look at part of a file and count its lines with `wc -l`, without opening an editor.",
+      "es": "Ver una parte de un archivo y contar sus líneas con `wc -l`, sin abrir un editor."
     }
   ],
   "sections": [
@@ -200,16 +200,16 @@
       },
       "paragraphs": [
         {
-          "en": "A nightly job reads a log, copies it to an archive folder, and deletes the working copy once the copy exists. No person watches it.",
-          "es": "Una tarea nocturna lee un registro, lo copia a una carpeta de archivo y borra la copia de trabajo cuando la copia existe. Nadie la vigila."
+          "en": "Every night a job takes the day's log, copies it to an archive folder, and then deletes the working copy so that tomorrow starts clean. It sounds harmless, and you could do it with the mouse in ten seconds. But at night there's no mouse and nobody watching, so the job has to be written as commands.",
+          "es": "Cada noche, una tarea toma el registro del día, lo copia a una carpeta de archivo histórico y después borra la copia de trabajo para que el día siguiente empiece limpio. Suena inofensivo, y con el ratón lo harías en diez segundos. Pero de noche no hay ratón ni nadie mirando, así que la tarea tiene que estar escrita con comandos."
         },
         {
-          "en": "Two commands carry the risk. `cp` overwrites a target without a question, so a wrong name loses the archive. `rm` deletes without a trash, so a wrong pattern removes more than the log.",
-          "es": "Dos comandos llevan el riesgo. `cp` sobrescribe un destino sin preguntar, así que un nombre equivocado pierde el archivo. `rm` borra sin papelera, así que un patrón equivocado elimina más que el registro."
+          "en": "Two of those commands deserve respect. `cp` copies a file, and if there's already a file with that name in the archive, it replaces it without asking. So one wrong name can wipe out last week's copy. `rm` deletes, and there's no trash to rescue things from. So one pattern that's a bit too wide can take much more than the log.",
+          "es": "Dos de esos comandos merecen respeto. `cp` copia un archivo y, si en el destino ya hay otro con ese nombre, lo reemplaza sin preguntar. Así, un nombre equivocado puede acabar con la copia de la semana pasada. `rm` borra, y no hay papelera de la que rescatar nada. Así, un patrón un poco más amplio de la cuenta puede llevarse mucho más que el registro."
         },
         {
-          "en": "This lesson teaches the four tasks the job needs and the check before each risk: create, copy or move, read, and delete after a listing.",
-          "es": "Esta lección enseña las cuatro tareas que necesita el trabajo y la comprobación antes de cada paso riesgoso: crear, copiar o mover, leer y borrar después de listar."
+          "en": "Neither command is badly made. They do what they're told, quickly and quietly, so the checking is up to you. In this lesson you'll learn the everyday file jobs (create, copy, move, read and delete) and, for each risky one, the quick look that keeps it safe.",
+          "es": "Ninguno de los dos está mal hecho. Hacen lo que se les dice, rápido y en silencio, así que comprobar te toca a ti. En esta lección aprenderás las tareas de todos los días (crear, copiar, mover, leer y borrar) y, para cada una de las arriesgadas, el vistazo rápido que la hace segura."
         }
       ]
     },
@@ -220,51 +220,55 @@
       },
       "paragraphs": [
         {
-          "en": "`mkdir` makes a folder. `mkdir -p` makes the whole chain and does not fail when the folder is already there. Without -p, a missing parent gives an error.",
-          "es": "`mkdir` crea una carpeta. `mkdir -p` crea toda la cadena y no falla si la carpeta ya existe. Sin -p, un padre ausente da un error."
+          "en": "Before you can put something away, there has to be a place for it. `mkdir` makes a folder. That's enough for one folder, but if you ask for `reports/2026` and `reports` doesn't exist yet, `mkdir` stops with an error, because it has nowhere to put `2026`.",
+          "es": "Antes de guardar algo, tiene que haber un sitio donde guardarlo. `mkdir` crea una carpeta. Con eso basta para una sola, pero si pides `reports/2026` y `reports` todavía no existe, `mkdir` se detiene con un error, porque no tiene dónde poner `2026`."
         },
         {
-          "en": "touch makes an empty file, or updates the time of a file that exists. Use it to reserve a name before you write the content.",
-          "es": "touch crea un archivo vacío o actualiza la fecha de uno que existe. Úsalo para reservar un nombre antes de escribir el contenido."
+          "en": "The option `-p` solves this. `mkdir -p reports/2026` creates every folder that's missing along the way, and if they're all there already, it simply leaves them alone. That second part is why scripts love it: you can run the same line every night, and it works the first time and every time after.",
+          "es": "La opción `-p` lo resuelve. `mkdir -p reports/2026` crea todas las carpetas que falten por el camino y, si ya están todas, simplemente las deja como están. Por eso gusta tanto en los scripts: puedes ejecutar la misma línea cada noche, y funciona la primera vez y todas las siguientes."
+        },
+        {
+          "en": "For files there's `touch`. If the file doesn't exist, `touch` creates it empty. If it does exist, `touch` leaves the content alone and only updates its date. It's a good way to reserve a name now and write the content later.",
+          "es": "Para los archivos está `touch`. Si el archivo no existe, `touch` lo crea vacío. Si ya existe, no toca el contenido y solo actualiza su fecha. Es una buena forma de reservar un nombre ahora y escribir el contenido más tarde."
         }
       ],
       "predict": {
         "question": {
-          "en": "The folder `week-12` does not exist. You run `touch week-12/log.txt`. What occurs?",
-          "es": "La carpeta `week-12` no existe. Ejecutas `touch week-12/log.txt`. ¿Qué ocurre?"
+          "en": "The folder `week-12` doesn't exist yet. You run `touch week-12/log.txt`. What do you think you'll get?",
+          "es": "La carpeta `week-12` todavía no existe. Ejecutas `touch week-12/log.txt`. ¿Qué crees que obtendrás?"
         },
         "options": [
           {
             "text": {
-              "en": "You get the folder and the file.",
-              "es": "Obtienes la carpeta y el archivo."
+              "en": "Both the folder and the file.",
+              "es": "La carpeta y el archivo."
             },
             "correct": false,
             "feedback": {
-              "en": "`touch` makes files only. Run `mkdir -p week-12` first.",
-              "es": "`touch` solo crea archivos. Ejecuta primero `mkdir -p week-12`."
+              "en": "That would be convenient, but `touch` only makes files. The folder is your job: run `mkdir -p week-12` first.",
+              "es": "Sería cómodo, pero `touch` solo crea archivos. La carpeta te toca a ti: ejecuta antes `mkdir -p week-12`."
             }
           },
           {
             "text": {
-              "en": "You get an error and no file.",
-              "es": "Obtienes un error y ningún archivo."
+              "en": "An error, and no file.",
+              "es": "Un error, y ningún archivo."
             },
             "correct": true,
             "feedback": {
-              "en": "The file has no folder to go into. This is why the section says: create the place first.",
-              "es": "El archivo no tiene una carpeta donde entrar. Por eso la sección dice: crea primero el lugar."
+              "en": "Right. The file has no folder to live in, so nothing is created. That's the point of this section: make the place first.",
+              "es": "Eso es. El archivo no tiene ninguna carpeta en la que vivir, así que no se crea nada. De eso trata esta sección: primero se crea el lugar."
             }
           },
           {
             "text": {
-              "en": "You get the file in the current folder.",
-              "es": "Obtienes el archivo en la carpeta actual."
+              "en": "The file, in the folder you're in now.",
+              "es": "El archivo, en la carpeta en la que estás."
             },
             "correct": false,
             "feedback": {
-              "en": "The path is an instruction. The shell does not select a different folder for you.",
-              "es": "La ruta es una instrucción. La shell no elige otra carpeta por ti."
+              "en": "The path says exactly where the file should go. If that place doesn't exist, the command stops. It never picks another folder for you.",
+              "es": "La ruta dice exactamente dónde debe ir el archivo. Si ese lugar no existe, el comando se detiene. Nunca elige otra carpeta por ti."
             }
           }
         ]
@@ -277,22 +281,26 @@
       },
       "paragraphs": [
         {
-          "en": "`cp file target` copies. The original stays. `cp -r` copies a folder and everything in it. A folder needs -r, -R or -a; without one of them, `cp` reports an error.",
-          "es": "`cp archivo destino` copia. El original queda. `cp -r` copia una carpeta y todo su contenido. Una carpeta necesita -r, -R o -a; sin una de ellas, `cp` da un error."
+          "en": "Copying and moving feel similar, but they answer different questions. `cp file target` makes a second copy, so the original stays where it was. To copy a folder, you have to say that you want everything inside it too: `cp -r folder target`. Without `-r` (or `-R`, or `-a`), `cp` refuses and shows an error.",
+          "es": "Copiar y mover se parecen, pero responden a preguntas distintas. `cp file target` hace una segunda copia, así que el original se queda donde estaba. Para copiar una carpeta tienes que decir que también quieres todo lo que hay dentro: `cp -r folder target`. Sin `-r` (o `-R`, o `-a`), `cp` se niega y muestra un error."
         },
         {
-          "en": "`mv file target` moves. On the same disk it is a rename, so it is fast and the data is not copied. `mv data/ archive/` puts the folder inside archive, when archive exists. `mv data/ archive` gives the folder the new name archive, but only when archive does not exist yet.",
-          "es": "`mv archivo destino` mueve. En el mismo disco es un renombrado, así que es rápido y los datos no se copian. `mv data/ archive/` pone la carpeta dentro de archive, cuando archive existe. `mv data/ archive` le pone el nombre archive a la carpeta, pero solo si archive aún no existe."
+          "en": "`mv file target` doesn't make a second one: the file leaves its old place and appears in the new one. That's also how you rename things, because giving a file a new name is just moving it from one name to another. On the same disk, `mv` only changes the name and never copies the data, so even a huge file moves in an instant.",
+          "es": "`mv file target` no crea un segundo archivo: el archivo deja su sitio y aparece en el nuevo. Así es también como se renombra, porque darle otro nombre a un archivo no es más que moverlo de un nombre a otro. Dentro del mismo disco, `mv` solo cambia el nombre y no copia los datos, así que hasta un archivo enorme se mueve en un instante."
         },
         {
-          "en": "`cp` and `mv` overwrite an existing target with no question. Use `cp -i` or `mv -i` when the target may exist.",
-          "es": "`cp` y `mv` sobrescriben un destino existente sin preguntar. Usa `cp -i` o `mv -i` cuando el destino pueda existir."
+          "en": "Now for the part that confuses people. The last word, the target, can mean two different things. If you run `mv data archive` and `archive` is a folder that already exists, `data` goes inside it. If `archive` doesn't exist, `data` is renamed to `archive`. Same command, two outcomes, and the difference is something the command doesn't mention: what was there before. If you mean \"put it inside\", write the slash, `mv data/ archive/`, and check with `ls` that `archive` is there.",
+          "es": "Ahora viene lo que confunde a la gente. La última palabra, el destino, puede significar dos cosas. Si ejecutas `mv data archive` y `archive` es una carpeta que ya existe, `data` entra en ella. Si `archive` no existe, `data` pasa a llamarse `archive`. El mismo comando, dos resultados, y la diferencia es algo que el comando no menciona: qué había allí antes. Si lo que quieres es «ponla dentro», escribe la barra, `mv data/ archive/`, y comprueba con `ls` que `archive` está ahí."
+        },
+        {
+          "en": "Remember, too, that `cp` and `mv` replace an existing file without a word. When you aren't sure whether the target already exists, use `cp -i` or `mv -i`. They ask first.",
+          "es": "Recuerda también que `cp` y `mv` reemplazan un archivo existente sin decir nada. Si no sabes si el destino ya existe, usa `cp -i` o `mv -i`, que preguntan antes."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The command is `mv data archive` in the two cases. If the folder `archive` exists, `data` goes into it. If it does not exist, `data` gets the new name `archive`.",
-          "es": "El comando es `mv data archive` en los dos casos. Si la carpeta `archive` existe, `data` entra en ella. Si no existe, `data` recibe el nombre nuevo `archive`."
+          "en": "Both sides run the very same command, `mv data archive`. On one side the folder `archive` already exists, so `data` goes inside it. On the other it doesn't, so `data` takes the name `archive`.",
+          "es": "En los dos casos se ejecuta exactamente el mismo comando, `mv data archive`. En uno, la carpeta `archive` ya existe, así que `data` entra en ella. En el otro no existe, así que `data` pasa a llamarse `archive`."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -350,8 +358,8 @@
         },
         "check": {
           "question": {
-            "en": "The folder `archive` does not exist. You run `cp -r data archive` two times. Where is `log.txt` in `archive` now?",
-            "es": "La carpeta `archive` no existe. Ejecutas `cp -r data archive` dos veces. ¿Dónde está ahora `log.txt` dentro de `archive`?"
+            "en": "The folder `archive` doesn't exist. You run `cp -r data archive` twice in a row. Where in `archive` can you find `log.txt` now?",
+            "es": "La carpeta `archive` no existe. Ejecutas `cp -r data archive` dos veces seguidas. ¿En qué lugar de `archive` puedes encontrar ahora `log.txt`?"
           },
           "options": [
             {
@@ -361,8 +369,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the result of the first run. After it, `archive` exists.",
-                "es": "Este es el resultado de la primera ejecución. Después de ella, `archive` existe."
+                "en": "That's what the first run leaves you with. But now `archive` exists, so the second run doesn't do the same thing again.",
+                "es": "Eso es lo que deja la primera ejecución. Pero ahora `archive` ya existe, así que la segunda no hace lo mismo."
               }
             },
             {
@@ -372,19 +380,19 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The second run puts a copy there, but the first copy stays.",
-                "es": "La segunda ejecución pone ahí una copia, pero la primera copia queda."
+                "en": "The second run does put a copy there. But nothing removed the copy from the first run, so it's still around.",
+                "es": "La segunda ejecución sí pone una copia ahí. Pero nada ha quitado la copia de la primera, así que sigue estando."
               }
             },
             {
               "text": {
-                "en": "In the two places",
+                "en": "In both places",
                 "es": "En los dos lugares"
               },
               "correct": true,
               "feedback": {
-                "en": "The first run makes `archive`. The second run finds it and puts `data` into it. The same command gave two different results.",
-                "es": "La primera ejecución crea `archive`. La segunda la encuentra y pone `data` dentro. El mismo comando dio dos resultados distintos."
+                "en": "Right. The first run creates `archive` as a copy of `data`. The second run finds `archive` already there, so it puts `data` inside. You typed the same command twice and got two different results.",
+                "es": "Eso es. La primera ejecución crea `archive` como copia de `data`. La segunda encuentra que `archive` ya existe y mete `data` dentro. Has escrito dos veces el mismo comando y has obtenido dos resultados distintos."
               }
             }
           ]
@@ -398,12 +406,16 @@
       },
       "paragraphs": [
         {
-          "en": "`rm` names a file and deletes it. There is no trash and no undo. `rm -r` names a folder and deletes the folder with everything inside. `rm -ri` asks before each item in a folder.",
-          "es": "`rm` nombra un archivo y lo borra. No hay papelera y no se deshace. `rm -r` nombra una carpeta y la borra con todo su contenido. `rm -ri` pregunta antes de cada elemento de una carpeta."
+          "en": "`rm` deletes a file. It really deletes it: the file doesn't go to a trash, and there's no undo. For a folder, `rm -r` deletes the folder and everything inside it, however deep it goes. If you want to be asked about each item, use `rm -ri`.",
+          "es": "`rm` borra un archivo. Lo borra de verdad: no va a ninguna papelera y no se puede deshacer. Con una carpeta, `rm -r` borra la carpeta y todo lo que contiene, por muy profundo que llegue. Si quieres que te pregunte por cada elemento, usa `rm -ri`."
         },
         {
-          "en": "A pattern is dangerous here. `rm -r data*` deletes every name that starts with data. Run `ls data*` first, then repeat the same pattern with `rm`. Read the list before you delete it.",
-          "es": "Un patrón es peligroso aquí. `rm -r data*` borra todo nombre que empiece por data. Ejecuta primero `ls data*` y luego repite el mismo patrón con `rm`. Lee la lista antes de borrarla."
+          "en": "The most dangerous version uses a pattern. The `*` in `data*` means \"anything, or nothing\", so `rm -r data*` deletes every name that starts with `data`. You might be thinking of `data-1` and `data-2`. The shell will also find `database-backup`, because that name starts with `data` too.",
+          "es": "La versión más peligrosa usa un patrón. El `*` de `data*` significa «cualquier cosa, o nada», así que `rm -r data*` borra todos los nombres que empiezan por `data`. Quizá tú estés pensando en `data-1` y `data-2`. El intérprete también encontrará `database-backup`, porque ese nombre también empieza por `data`."
+        },
+        {
+          "en": "There's an easy way to avoid the surprise. Run `ls data*` first, with exactly the same pattern, and read the list it gives you. Those are the names `rm` would delete. If the list is what you expected, press the up arrow and replace `ls` with `rm -r`. If it isn't, you've just saved a file.",
+          "es": "Hay una forma fácil de evitar la sorpresa. Ejecuta antes `ls data*`, con exactamente el mismo patrón, y lee la lista que te da. Esos son los nombres que `rm` borraría. Si la lista es la que esperabas, pulsa la flecha hacia arriba y cambia `ls` por `rm -r`. Si no lo es, acabas de salvar un archivo."
         }
       ]
     },
@@ -414,20 +426,24 @@
       },
       "paragraphs": [
         {
-          "en": "cat prints the whole file. head -n 5 prints the first five lines and tail -n 5 prints the last five. Use them on a log before you open the full file.",
-          "es": "cat muestra el archivo completo. head -n 5 muestra las cinco primeras líneas y tail -n 5 las cinco últimas. Úsalos en un registro antes de abrir el archivo completo."
+          "en": "Often you don't want to edit a file, you just want a look. `cat` prints the whole file, which is fine for a short one. For a log with thousands of lines, `head -n 5` shows the first five lines and `tail -n 5` shows the last five. In a log the end is usually the interesting part, because that's where the newest entries are.",
+          "es": "Muchas veces no quieres editar un archivo, solo echarle un vistazo. `cat` muestra el archivo entero, y eso está bien si es corto. Para un registro de miles de líneas, `head -n 5` muestra las cinco primeras y `tail -n 5` las cinco últimas. En un registro lo interesante suele estar al final, porque ahí están las entradas más recientes."
         },
         {
-          "en": "`wc -l` counts newline characters, not lines. Each complete line ends with one newline, so a text file whose last line ends with a newline gives one newline per line. A last line with no newline is not counted. With a pipe, the count comes from another command: `head -n 3 log.txt | wc -l` prints 3.",
-          "es": "`wc -l` cuenta caracteres de nueva línea, no líneas. Cada línea completa termina en una nueva línea, así que un archivo de texto cuya última línea termina en nueva línea da una nueva línea por línea. Una última línea sin nueva línea no se cuenta. Con una tubería, el conteo viene de otro comando: `head -n 3 log.txt | wc -l` muestra 3."
+          "en": "To know how long a file is, use `wc -l`. It gives the number of lines, but it's worth knowing how it counts. When you press Enter, the file stores an invisible character called a newline, and `wc -l` counts those characters. Normally each line ends with one, so the two numbers agree. But if the last line of a file has no newline at the end, `wc -l` gives one less than you'd expect.",
+          "es": "Para saber cuánto mide un archivo, usa `wc -l`. Te da el número de líneas, pero conviene saber cómo cuenta. Cuando pulsas Enter, el archivo guarda un carácter invisible llamado salto de línea, y `wc -l` cuenta esos caracteres. Lo normal es que cada línea termine en uno, así que los dos números coinciden. Pero si la última línea del archivo no termina en un salto de línea, `wc -l` da uno menos de lo que esperabas."
+        },
+        {
+          "en": "You can also count the output of another command. The bar `|`, called a pipe, takes what the first command prints and hands it to the second. So `head -n 3 log.txt | wc -l` prints 3 (if the file has at least three lines): `head` passes on three lines, and `wc` counts them.",
+          "es": "También puedes contar lo que produce otro comando. La barra `|`, llamada tubería, toma lo que muestra el primer comando y se lo entrega al segundo. Por eso `head -n 3 log.txt | wc -l` muestra 3 (si el archivo tiene al menos tres líneas): `head` deja pasar tres líneas y `wc` las cuenta."
         }
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Build a small folder tree, change it, read it, then delete one folder. Every command acts on the folder you are in, so check where you are with `pwd` first.",
-      "es": "Construye un árbol pequeño de carpetas, cámbialo, léelo y luego borra una carpeta. Cada comando actúa en la carpeta donde estás, así que comprueba con `pwd` dónde estás primero."
+      "en": "Let's put it all together. You'll build a tiny tree of folders, change it, read it and then delete part of it. Everything happens in a practice folder. Each command acts on the folder you're in, so run `pwd` first and make sure you know where that is.",
+      "es": "Vamos a juntarlo todo. Construirás un pequeño árbol de carpetas, lo cambiarás, lo leerás y luego borrarás una parte. Todo pasa en una carpeta de prácticas. Cada comando actúa sobre la carpeta en la que estás, así que ejecuta antes `pwd` y asegúrate de saber cuál es."
     },
     "steps": [
       {
@@ -435,8 +451,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Creates the chain and moves into the last folder.",
-          "es": "Crea la cadena y entra en la última carpeta."
+          "en": "Makes both folders and, if that worked, moves you into the last one.",
+          "es": "Crea las dos carpetas y, si ha funcionado, te lleva dentro de la última."
         }
       },
       {
@@ -444,8 +460,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reserves an empty file with that name.",
-          "es": "Reserva un archivo vacío con ese nombre."
+          "en": "Reserves the name with an empty file. You'll write in it in a moment.",
+          "es": "Reserva el nombre con un archivo vacío. Enseguida escribirás en él."
         }
       },
       {
@@ -453,8 +469,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Makes a folder next to the file.",
-          "es": "Crea una carpeta junto al archivo."
+          "en": "Makes a folder right next to the file.",
+          "es": "Crea una carpeta justo al lado del archivo."
         }
       },
       {
@@ -462,8 +478,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Copies the file into the folder with a new name. `plan.txt` stays.",
-          "es": "Copia el archivo en la carpeta con otro nombre. `plan.txt` queda."
+          "en": "Copies the file into the folder and gives the copy its own name. The original `plan.txt` stays here, so now there are two files.",
+          "es": "Copia el archivo dentro de la carpeta y le pone otro nombre a la copia. El `plan.txt` original se queda aquí, así que ahora hay dos archivos."
         }
       },
       {
@@ -471,8 +487,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "The first > replaces the content. The >> adds one line.",
-          "es": "El primer > reemplaza el contenido. El >> agrega una línea."
+          "en": "`>` writes the text into the file and replaces whatever was there. `>>` adds to the end. Mixing them up is a classic way to lose a file's content.",
+          "es": "`>` escribe el texto en el archivo y reemplaza lo que hubiera. `>>` añade al final. Confundirlos es una forma clásica de perder el contenido de un archivo."
         }
       },
       {
@@ -480,7 +496,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints only the first line.",
+          "en": "Shows just the first line.",
           "es": "Muestra solo la primera línea."
         }
       },
@@ -489,8 +505,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints 2 for `plan.txt`: each line ends with one newline.",
-          "es": "Muestra 2 para `plan.txt`: cada línea termina en una nueva línea."
+          "en": "Prints 2 next to `plan.txt`: you wrote two lines, and each one ends with a newline.",
+          "es": "Muestra 2 junto a `plan.txt`: has escrito dos líneas, y cada una termina en un salto de línea."
         }
       },
       {
@@ -498,27 +514,27 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Lists the folder, then deletes it with its content.",
-          "es": "Lista la carpeta y luego la borra con su contenido."
+          "en": "Looks inside the folder first, then deletes it with everything in it. That's the habit from this lesson in one line.",
+          "es": "Mira primero dentro de la carpeta y luego la borra con todo lo que contiene. Es la costumbre de esta lección en una sola línea."
         }
       }
     ],
     "notes": [
       {
-        "en": "A path that ends with / must name a folder. `cp plan.txt notes/` copies the file into the folder. When the last argument is a file that exists, `cp` replaces the text of that file. To copy with a new name, write the full path: `cp plan.txt notes/plan-copy.txt`.",
-        "es": "Una ruta que termina en / debe nombrar una carpeta. `cp plan.txt notes/` copia el archivo dentro de la carpeta. Cuando el último argumento es un archivo que existe, `cp` reemplaza el texto de ese archivo. Para copiarlo con otro nombre, escribe la ruta completa: `cp plan.txt notes/plan-copy.txt`."
+        "en": "A slash at the end says \"this is a folder\". `cp plan.txt notes/` puts a copy inside `notes`, with the same name. If the last word is the name of a file that already exists, `cp` replaces that file's content instead. To copy and rename in one go, write the whole path: `cp plan.txt notes/plan-copy.txt`.",
+        "es": "Una barra al final dice «esto es una carpeta». `cp plan.txt notes/` pone una copia dentro de `notes`, con el mismo nombre. Si la última palabra es el nombre de un archivo que ya existe, `cp` reemplaza el contenido de ese archivo. Para copiar y renombrar a la vez, escribe la ruta entera: `cp plan.txt notes/plan-copy.txt`."
       },
       {
-        "en": "PowerShell uses New-Item -ItemType Directory, New-Item -ItemType File, Copy-Item, Move-Item, Remove-Item and Get-Content for the same jobs.",
-        "es": "PowerShell usa New-Item -ItemType Directory, New-Item -ItemType File, Copy-Item, Move-Item, Remove-Item y Get-Content para las mismas tareas."
+        "en": "In PowerShell the same jobs are `New-Item -ItemType Directory`, `New-Item -ItemType File`, `Copy-Item`, `Move-Item`, `Remove-Item` and `Get-Content`.",
+        "es": "En PowerShell, las mismas tareas son `New-Item -ItemType Directory`, `New-Item -ItemType File`, `Copy-Item`, `Move-Item`, `Remove-Item` y `Get-Content`."
       }
     ]
   },
   "exercise": {
     "id": "M01.L2.E1",
     "prompt": {
-      "en": "Write the commands that make the folder chain practice/03, enter it, reserve an empty file named `notes.txt`, and list the folder with the plain `ls` command, with no flags. Use practice/03 and `notes.txt` exactly as written; the check compares the words. One command per line.",
-      "es": "Escribe los comandos que crean la cadena de carpetas practice/03, entran en ella, reservan un archivo vacío llamado `notes.txt` y listan la carpeta con el comando `ls` simple, sin opciones. Usa practice/03 y `notes.txt` exactamente como están escritos; la comprobación compara las palabras. Un comando por línea."
+      "en": "Your turn. Create the folder `practice/03` (both levels at once), move into it, create an empty file called `notes.txt`, and list what's in the folder. Write one command per line, with those exact names. If you solve it another way, you can compare your commands with an accepted answer after the check.",
+      "es": "Te toca. Crea la carpeta `practice/03` (los dos niveles de una vez), entra en ella, crea un archivo vacío llamado `notes.txt` y lista lo que hay en la carpeta. Escribe un comando por línea y usa esos mismos nombres. Si lo resuelves de otra manera, después de comprobar puedes comparar tus comandos con una respuesta aceptada."
     },
     "starter": "# one command per line\n",
     "language": "bash",
@@ -561,23 +577,23 @@
     {
       "id": "M01.L2.P1",
       "question": {
-        "en": "You run `cp report.txt backup/`. Then you edit `report.txt`. What does `backup/report.txt` hold, and what happens with `mv` instead of `cp`?",
-        "es": "Ejecutas `cp report.txt backup/`. Luego editas `report.txt`. ¿Qué contiene `backup/report.txt`, y qué pasa con `mv` en lugar de `cp`?"
+        "en": "You run `cp report.txt backup/`, and afterwards you edit `report.txt`. What's in `backup/report.txt` now? And what would have happened if you'd used `mv` instead of `cp`?",
+        "es": "Ejecutas `cp report.txt backup/` y después editas `report.txt`. ¿Qué hay ahora en `backup/report.txt`? ¿Y qué habría pasado si hubieras usado `mv` en lugar de `cp`?"
       },
       "answer": {
-        "en": "`backup/report.txt` keeps the old text, because `cp` made a second copy. With `mv` there is one file: the edit changes the only copy, now inside backup/.",
-        "es": "`backup/report.txt` guarda el texto anterior, porque `cp` hizo una segunda copia. Con `mv` hay un solo archivo: la edición cambia la única copia, ahora dentro de backup/."
+        "en": "The backup still has the old text. `cp` made a separate file, and editing one doesn't touch the other, which is exactly what you want from a backup. With `mv` there's only ever one file, and it now lives in `backup/`. There's no `report.txt` left where you were, and if you edit the one in `backup/`, you're editing the only copy you have.",
+        "es": "La copia sigue teniendo el texto antiguo. `cp` creó un archivo independiente, y editar uno no afecta al otro, que es justo lo que quieres de una copia de seguridad. Con `mv` solo hay un archivo, y ahora vive en `backup/`. Donde estabas ya no queda ningún `report.txt` y, si editas el de `backup/`, estás editando la única copia que tienes."
       }
     },
     {
       "id": "M01.L2.P2",
       "question": {
-        "en": "Why does `rm -r old-data` fail after you rename the folder to old-data-2024, and what do you run to check first?",
-        "es": "¿Por qué falla `rm -r old-data` después de renombrar la carpeta a old-data-2024, y qué ejecutas para comprobar primero?"
+        "en": "You renamed the folder `old-data` to `old-data-2024`, and now `rm -r old-data` fails. Why? And what would you run to check before trying again?",
+        "es": "Has renombrado la carpeta `old-data` a `old-data-2024`, y ahora `rm -r old-data` falla. ¿Por qué? ¿Y qué ejecutarías para comprobarlo antes de volver a intentarlo?"
       },
       "answer": {
-        "en": "The name no longer exists, so `rm` reports an error and deletes nothing. Run `ls` to see the real name, or use the pattern old-data* after `ls` shows what it matches.",
-        "es": "El nombre ya no existe, así que `rm` da un error y no borra nada. Ejecuta `ls` para ver el nombre real, o usa el patrón old-data* después de que `ls` muestre qué coincide."
+        "en": "There's nothing called `old-data` any more, so `rm` reports an error and deletes nothing. The error is good news: it stopped you. Run `ls` to see the real name. You could use the pattern `old-data*`, but run `ls old-data*` first, because it may match more than one folder.",
+        "es": "Ya no hay nada que se llame `old-data`, así que `rm` da un error y no borra nada. El error es una buena noticia: te ha frenado. Ejecuta `ls` para ver el nombre real. Podrías usar el patrón `old-data*`, pero ejecuta antes `ls old-data*`, porque puede coincidir con más de una carpeta."
       },
       "code": {
         "text": "ls",
@@ -588,12 +604,12 @@
     {
       "id": "M01.L2.P3",
       "question": {
-        "en": "A log has 900 lines, and every line ends with a newline. Which command prints the last 5 lines, and which prints the number of lines without printing the text?",
-        "es": "Un registro tiene 900 líneas y cada línea termina en una nueva línea. ¿Qué comando muestra las últimas 5 líneas y qué comando muestra el número de líneas sin mostrar el texto?"
+        "en": "A log has 900 lines, and every line ends with a newline. How do you see only the last 5 lines? And how do you get the number of lines without printing the whole text?",
+        "es": "Un registro tiene 900 líneas y cada una termina en un salto de línea. ¿Cómo ves solo las 5 últimas? ¿Y cómo obtienes el número de líneas sin mostrar todo el texto?"
       },
       "answer": {
-        "en": "`tail -n 5 log.txt` prints the last five lines. `wc -l log.txt` prints 900 with the file name, because each of the 900 lines ends with a newline. `tail -n 5 log.txt | wc -l` prints 5.",
-        "es": "`tail -n 5 log.txt` muestra las últimas cinco líneas. `wc -l log.txt` muestra 900 con el nombre del archivo, porque cada una de las 900 líneas termina en una nueva línea. `tail -n 5 log.txt | wc -l` muestra 5."
+        "en": "`tail -n 5 log.txt` shows the last five. `wc -l log.txt` prints 900 and the name of the file, because it counts one newline for each line. And if you join them, `tail -n 5 log.txt | wc -l` prints 5: this time `wc` only sees the lines that `tail` let through.",
+        "es": "`tail -n 5 log.txt` muestra las cinco últimas. `wc -l log.txt` muestra 900 y el nombre del archivo, porque cuenta un salto de línea por cada línea. Y si los unes, `tail -n 5 log.txt | wc -l` muestra 5: esta vez `wc` solo ve las líneas que `tail` ha dejado pasar."
       }
     }
   ]

@@ -32,8 +32,8 @@
             "es": "Sigue una ruta"
           },
           "prompt": {
-            "en": "You are in `/home/ada/pension-lab`. It contains the folders `data/2026` and `rules`. You run `cd data/2026` and then `cd ../../rules`. Explain what each `..` does. Give one absolute path for the same place. Say why a night job must check its folder before it writes.",
-            "es": "Estás en `/home/ada/pension-lab`. Contiene las carpetas `data/2026` y `rules`. Ejecutas `cd data/2026` y luego `cd ../../rules`. Explica qué hace cada `..`. Da una ruta absoluta para el mismo lugar. Di por qué un trabajo nocturno debe comprobar su carpeta antes de escribir."
+            "en": "You're in `/home/ada/pension-lab`, which contains the folders `data/2026` and `rules`. You run `cd data/2026` and then `cd ../../rules`. Follow the journey step by step: what does each `..` do, and what's the absolute path of the place where you end up? Then think about a job that runs at night. Why should it check its folder before it writes anything?",
+            "es": "Estás en `/home/ada/pension-lab`, que contiene las carpetas `data/2026` y `rules`. Ejecutas `cd data/2026` y luego `cd ../../rules`. Sigue el recorrido paso a paso: ¿qué hace cada `..` y cuál es la ruta absoluta del lugar al que llegas? Después piensa en una tarea que se ejecuta de noche. ¿Por qué debería comprobar su carpeta antes de escribir nada?"
           },
           "bankItemIds": [
             "B-TS20-0010"
@@ -43,32 +43,32 @@
               "id": "parent",
               "points": 5,
               "text": {
-                "en": "Says that each `..` goes up one level.",
-                "es": "Dice que cada `..` sube un nivel."
+                "en": "You say that each `..` goes up one level.",
+                "es": "Dices que cada `..` sube un nivel."
               }
             },
             {
               "id": "absolute",
               "points": 5,
               "text": {
-                "en": "Gives the absolute path from the root.",
-                "es": "Da la ruta absoluta desde la raíz."
+                "en": "You give the absolute path, starting at the root.",
+                "es": "Das la ruta absoluta, empezando por la raíz."
               }
             },
             {
               "id": "relative",
               "points": 5,
               "text": {
-                "en": "Says that a relative path depends on the current folder.",
-                "es": "Dice que una ruta relativa depende de la carpeta actual."
+                "en": "You explain that a relative path depends on the folder you're in.",
+                "es": "Explicas que una ruta relativa depende de la carpeta en la que estás."
               }
             },
             {
               "id": "risk",
               "points": 5,
               "text": {
-                "en": "Names the damage of a write in the wrong folder.",
-                "es": "Nombra el daño de una escritura en la carpeta equivocada."
+                "en": "You say what goes wrong when a job writes in the wrong folder.",
+                "es": "Dices qué sale mal cuando una tarea escribe en la carpeta equivocada."
               }
             }
           ],
@@ -76,22 +76,38 @@
             {
               "id": "path-after-two-moves",
               "prompt": {
-                "en": "What does `pwd` print after both `cd` commands?",
-                "es": "¿Qué imprime `pwd` después de los dos comandos `cd`?"
+                "en": "After both `cd` commands, what does `pwd` print?",
+                "es": "Después de los dos comandos `cd`, ¿qué muestra `pwd`?"
               },
               "answers": [
                 "/home/ada/pension-lab/rules"
-              ]
+              ],
+              "hint": {
+                "en": "Write down the folder you're in after each move. `data/2026` takes you down two levels, and each `..` takes you up one. `pwd` always shows the whole path, from the root.",
+                "es": "Anota en qué carpeta estás después de cada movimiento. `data/2026` te baja dos niveles y cada `..` te sube uno. `pwd` siempre muestra la ruta entera, desde la raíz."
+              },
+              "why": {
+                "en": "You go down two levels into `data/2026`, the two `..` bring you back up to `/home/ada/pension-lab`, and from there you step into `rules`.",
+                "es": "Bajas dos niveles hasta `data/2026`, los dos `..` te devuelven a `/home/ada/pension-lab` y desde ahí entras en `rules`."
+              }
             },
             {
               "id": "path-two-levels-up",
               "prompt": {
-                "en": "From `/home/ada/pension-lab/rules` you run `cd ../..`. What does `pwd` print?",
-                "es": "Desde `/home/ada/pension-lab/rules` ejecutas `cd ../..`. ¿Qué imprime `pwd`?"
+                "en": "Now you're in `/home/ada/pension-lab/rules` and you run `cd ../..`. What does `pwd` print?",
+                "es": "Ahora estás en `/home/ada/pension-lab/rules` y ejecutas `cd ../..`. ¿Qué muestra `pwd`?"
               },
               "answers": [
                 "/home/ada"
-              ]
+              ],
+              "hint": {
+                "en": "Each `..` removes the last folder from the path. Do it twice.",
+                "es": "Cada `..` quita la última carpeta de la ruta. Hazlo dos veces."
+              },
+              "why": {
+                "en": "The first `..` leaves `rules` and the second one leaves `pension-lab`, so you end up in Ada's home folder.",
+                "es": "El primer `..` sale de `rules` y el segundo sale de `pension-lab`, así que acabas en la carpeta personal de Ada."
+              }
             }
           ]
         },
@@ -102,8 +118,8 @@
             "es": "Detente en el primer fallo"
           },
           "prompt": {
-            "en": "A night job runs `mkdir -p week-52 && cd week-52 && touch report.txt`. Explain what `&&` does with an exit status and what `$?` holds. Say what can happen when you replace `&&` with `;`. Write one line that prints the exit status of `ls missing.txt`.",
-            "es": "Un trabajo nocturno ejecuta `mkdir -p week-52 && cd week-52 && touch report.txt`. Explica qué hace `&&` con un código de salida y qué contiene `$?`. Di qué puede pasar si reemplazas `&&` por `;`. Escribe una línea que imprima el código de salida de `ls missing.txt`."
+            "en": "A night job runs `mkdir -p week-52 && cd week-52 && touch report.txt`. In your own words, what is `&&` doing between the commands, and what can you find in `$?` after each one? Now imagine somebody replaces each `&&` with `;`. What could go wrong? To finish, write one line that prints the exit status of `ls missing.txt`.",
+            "es": "Una tarea nocturna ejecuta `mkdir -p week-52 && cd week-52 && touch report.txt`. Con tus palabras, ¿qué hace `&&` entre los comandos y qué encuentras en `$?` después de cada uno? Ahora imagina que alguien cambia cada `&&` por `;`. ¿Qué podría salir mal? Para terminar, escribe una línea que muestre el código de salida de `ls missing.txt`."
           },
           "bankItemIds": [
             "B-TS20-0011"
@@ -113,32 +129,32 @@
               "id": "zero",
               "points": 5,
               "text": {
-                "en": "Says that 0 is success and another number is failure.",
-                "es": "Dice que 0 es éxito y otro número es fallo."
+                "en": "You say that zero means success and any other number means failure.",
+                "es": "Dices que cero significa éxito y cualquier otro número significa fallo."
               }
             },
             {
               "id": "and-list",
               "points": 5,
               "text": {
-                "en": "Says that `&&` runs the next command only after success.",
-                "es": "Dice que `&&` ejecuta el comando siguiente solo tras un éxito."
+                "en": "You explain that `&&` runs the next command only if the one before it worked.",
+                "es": "Explicas que `&&` ejecuta el comando siguiente solo si el anterior ha funcionado."
               }
             },
             {
               "id": "semicolon",
               "points": 5,
               "text": {
-                "en": "Names the wrong write that `;` permits.",
-                "es": "Nombra la escritura incorrecta que `;` permite."
+                "en": "You notice that with `;` the file can be created in the wrong folder.",
+                "es": "Te das cuenta de que con `;` el archivo puede crearse en la carpeta equivocada."
               }
             },
             {
               "id": "status-line",
               "points": 5,
               "text": {
-                "en": "Writes a line that prints `$?` immediately after `ls`.",
-                "es": "Escribe una línea que imprime `$?` justo después de `ls`."
+                "en": "You print `$?` immediately after `ls`, before any other command changes it.",
+                "es": "Muestras `$?` justo después de `ls`, antes de que otro comando lo cambie."
               }
             }
           ],
@@ -146,22 +162,38 @@
             {
               "id": "status-of-true",
               "prompt": {
-                "en": "What number does `true; echo $?` print?",
-                "es": "¿Qué número imprime `true; echo $?`?"
+                "en": "What number does `true; echo $?` print? (`true` is a command that always succeeds.)",
+                "es": "¿Qué número muestra `true; echo $?`? (`true` es un comando que siempre funciona.)"
               },
               "answers": [
                 "0"
-              ]
+              ],
+              "hint": {
+                "en": "There's only one way for a command to go well, and it has its own number. Compare it with what `false; echo $?` printed in the lesson.",
+                "es": "Un comando solo puede ir bien de una manera, y esa tiene su propio número. Compáralo con lo que mostraba `false; echo $?` en la lección."
+              },
+              "why": {
+                "en": "`true` succeeds, and in the shell success is the number zero. Every other number means that something failed.",
+                "es": "`true` funciona, y para el intérprete el éxito es el número cero. Cualquier otro número significa que algo ha fallado."
+              }
             },
             {
               "id": "and-list-output",
               "prompt": {
-                "en": "`false && echo saved; echo end` prints one line. Give that line.",
-                "es": "`false && echo saved; echo end` imprime una línea. Da esa línea."
+                "en": "`false && echo saved; echo end` prints a single line. Which one?",
+                "es": "`false && echo saved; echo end` muestra una sola línea. ¿Cuál?"
               },
               "answers": [
                 "end"
-              ]
+              ],
+              "hint": {
+                "en": "Read it in two pieces, split at the `;`. In the first piece, does `false` let the next command run?",
+                "es": "Léelo en dos trozos, separados por el `;`. En el primero, ¿deja `false` que se ejecute el comando siguiente?"
+              },
+              "why": {
+                "en": "`false` fails, so `&&` skips `echo saved`. The `;` doesn't care whether anything failed, so `echo end` always runs.",
+                "es": "`false` falla, así que `&&` se salta `echo saved`. Al `;` le da igual si algo ha fallado, así que `echo end` se ejecuta siempre."
+              }
             }
           ]
         },
@@ -172,8 +204,8 @@
             "es": "Entrecomilla un nombre antes de borrar"
           },
           "prompt": {
-            "en": "A folder holds one file with the name `member list.txt`. Compare `rm member list.txt` with `rm \"member list.txt\"`. Say how many file names each command passes to `rm` and which command deletes the file. Name two checks that you do before a delete.",
-            "es": "Una carpeta contiene un archivo con el nombre `member list.txt`. Compara `rm member list.txt` con `rm \"member list.txt\"`. Di cuántos nombres de archivo pasa cada comando a `rm` y qué comando borra el archivo. Nombra dos comprobaciones que haces antes de borrar."
+            "en": "A folder holds a single file, and its name has a space in it: `member list.txt`. Compare `rm member list.txt` with `rm \"member list.txt\"`. How many names does `rm` receive in each case, and which of the two commands deletes the file? Then name two things you'd check before you delete anything.",
+            "es": "Una carpeta contiene un solo archivo, y su nombre lleva un espacio: `member list.txt`. Compara `rm member list.txt` con `rm \"member list.txt\"`. ¿Cuántos nombres recibe `rm` en cada caso, y cuál de los dos comandos borra el archivo? Después di dos cosas que comprobarías antes de borrar nada."
           },
           "bankItemIds": [
             "B-TS20-0012"
@@ -183,32 +215,32 @@
               "id": "two-words",
               "points": 5,
               "text": {
-                "en": "Says that the unquoted name gives two arguments.",
-                "es": "Dice que el nombre sin comillas da dos argumentos."
+                "en": "You say that without quotes the shell splits the name at the space.",
+                "es": "Dices que sin comillas el intérprete parte el nombre por el espacio."
               }
             },
             {
               "id": "one-word",
               "points": 5,
               "text": {
-                "en": "Says that the quoted name gives one argument.",
-                "es": "Dice que el nombre entre comillas da un argumento."
+                "en": "You say that the quotes keep it together as a single name.",
+                "es": "Dices que las comillas lo mantienen unido como un solo nombre."
               }
             },
             {
               "id": "result",
               "points": 5,
               "text": {
-                "en": "Says which command deletes the file.",
-                "es": "Dice qué comando borra el archivo."
+                "en": "You say which command deletes the file, and why the other one fails.",
+                "es": "Dices qué comando borra el archivo y por qué falla el otro."
               }
             },
             {
               "id": "checks",
               "points": 5,
               "text": {
-                "en": "Names two checks before a delete.",
-                "es": "Nombra dos comprobaciones antes de borrar."
+                "en": "You give a pair of checks to do before a delete.",
+                "es": "Das un par de comprobaciones que hacer antes de borrar."
               }
             }
           ],
@@ -216,26 +248,42 @@
             {
               "id": "unquoted-argument-count",
               "prompt": {
-                "en": "How many file names does `rm member list.txt` pass to `rm`?",
-                "es": "¿Cuántos nombres de archivo pasa `rm member list.txt` a `rm`?"
+                "en": "How many file names does `rm` receive from `rm member list.txt`?",
+                "es": "¿Cuántos nombres de archivo recibe `rm` con `rm member list.txt`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "You see one file name with a space in it. The shell sees only words, and it cuts the line at every space that isn't inside quotes.",
+                "es": "Tú ves un nombre de archivo con un espacio. El intérprete solo ve palabras, y corta la línea en cada espacio que no esté entre comillas."
+              },
+              "why": {
+                "en": "The space splits the name, so `rm` looks for `member` and for `list.txt`. Neither exists, so both fail and your file is still there.",
+                "es": "El espacio parte el nombre, así que `rm` busca `member` y busca `list.txt`. Ninguno existe, así que los dos fallan y tu archivo sigue ahí."
+              }
             },
             {
               "id": "unquoted-folder-count",
               "prompt": {
-                "en": "In an empty folder you run `mkdir new folder`. How many folders exist after the command?",
-                "es": "En una carpeta vacía ejecutas `mkdir new folder`. ¿Cuántas carpetas existen después del comando?"
+                "en": "You're in an empty folder and you run `mkdir new folder`. How many folders are there now?",
+                "es": "Estás en una carpeta vacía y ejecutas `mkdir new folder`. ¿Cuántas carpetas hay ahora?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "It's the same trap as with `rm`: count the words after `mkdir`.",
+                "es": "Es la misma trampa que con `rm`: cuenta las palabras que hay después de `mkdir`."
+              },
+              "why": {
+                "en": "`mkdir` creates one folder for each word it receives, so you get `new` and `folder`. For one folder with a space in its name, write `mkdir \"new folder\"`.",
+                "es": "`mkdir` crea una carpeta por cada palabra que recibe, así que obtienes `new` y `folder`. Para una sola carpeta con un espacio en el nombre, escribe `mkdir \"new folder\"`."
+              }
             }
           ]
         },
@@ -246,8 +294,8 @@
             "es": "Copia, mueve y cuenta"
           },
           "prompt": {
-            "en": "Start in an empty folder and run these commands in order: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Draw the final tree. Explain the difference between `cp` and `mv`, why `mkdir` needs `-p` here, and what `cp` does when the target exists.",
-            "es": "Empieza en una carpeta vacía y ejecuta estos comandos en orden: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Dibuja el árbol final. Explica la diferencia entre `cp` y `mv`, por qué `mkdir` necesita `-p` aquí y qué hace `cp` cuando el destino existe."
+            "en": "Start in an empty folder and run these commands in order: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Draw the tree of folders and files you end up with. How are `cp` and `mv` different? Why does `mkdir` need `-p` here? And what would `cp` do if the target already existed?",
+            "es": "Empieza en una carpeta vacía y ejecuta estos comandos en orden: `mkdir -p rules/2026`, `touch rules/2026/a.txt rules/2026/b.txt`, `cp rules/2026/a.txt rules/a-copy.txt`, `mv rules/2026/b.txt rules/`. Dibuja el árbol de carpetas y archivos con el que terminas. ¿En qué se diferencian `cp` y `mv`? ¿Por qué necesita `mkdir` la opción `-p` aquí? ¿Y qué haría `cp` si el destino ya existiera?"
           },
           "bankItemIds": [
             "B-TS20-0013"
@@ -257,32 +305,32 @@
               "id": "tree",
               "points": 5,
               "text": {
-                "en": "Draws the correct final tree.",
-                "es": "Dibuja el árbol final correcto."
+                "en": "Your tree has every file in the right folder.",
+                "es": "Tu árbol tiene cada archivo en la carpeta correcta."
               }
             },
             {
               "id": "copy-move",
               "points": 5,
               "text": {
-                "en": "Says that `cp` keeps the original and `mv` does not.",
-                "es": "Dice que `cp` conserva el original y `mv` no."
+                "en": "You explain that `cp` keeps the original and `mv` doesn't.",
+                "es": "Explicas que `cp` conserva el original y `mv` no."
               }
             },
             {
               "id": "parents",
               "points": 5,
               "text": {
-                "en": "Says that `-p` creates the missing parent.",
-                "es": "Dice que `-p` crea la carpeta superior que falta."
+                "en": "You explain that `-p` creates the parent folder that was missing.",
+                "es": "Explicas que `-p` crea la carpeta padre que faltaba."
               }
             },
             {
               "id": "overwrite",
               "points": 5,
               "text": {
-                "en": "Says that `cp` overwrites without a question.",
-                "es": "Dice que `cp` sobrescribe sin preguntar."
+                "en": "You mention that `cp` replaces an existing file without asking.",
+                "es": "Mencionas que `cp` reemplaza un archivo existente sin preguntar."
               }
             }
           ],
@@ -290,26 +338,42 @@
             {
               "id": "files-in-2026",
               "prompt": {
-                "en": "How many files does `rules/2026` hold at the end?",
-                "es": "¿Cuántos archivos contiene `rules/2026` al final?"
+                "en": "At the end, how many files are left directly in `rules/2026`?",
+                "es": "Al final, ¿cuántos archivos quedan directamente en `rules/2026`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno"
-              ]
+              ],
+              "hint": {
+                "en": "Two files start there. Ask of each command whether the file it touches is still in its old place afterwards.",
+                "es": "Al principio hay dos archivos ahí. Pregúntate, con cada comando, si el archivo que toca sigue después en su sitio de antes."
+              },
+              "why": {
+                "en": "`cp` leaves `a.txt` where it was, but `mv` takes `b.txt` away to `rules`. Only `a.txt` stays.",
+                "es": "`cp` deja `a.txt` donde estaba, pero `mv` se lleva `b.txt` a `rules`. Solo se queda `a.txt`."
+              }
             },
             {
               "id": "files-under-rules",
               "prompt": {
-                "en": "How many files are in `rules` and in all folders below it at the end?",
-                "es": "¿Cuántos archivos hay en `rules` y en todas las carpetas de debajo al final?"
+                "en": "At the end, how many files are there in total, counting `rules` and every folder below it?",
+                "es": "Al final, ¿cuántos archivos hay en total, contando `rules` y todas las carpetas que contiene?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Start from the files that `touch` made. Then ask which of the other commands adds a new file and which one only changes a file's place.",
+                "es": "Parte de los archivos que creó `touch`. Luego pregúntate cuál de los otros comandos añade un archivo nuevo y cuál solo cambia uno de sitio."
+              },
+              "why": {
+                "en": "`touch` makes two files and `cp` adds another. `mv` only moves one, so it doesn't change the total. You have `rules/a-copy.txt`, `rules/b.txt` and `rules/2026/a.txt`.",
+                "es": "`touch` crea dos archivos y `cp` añade otro. `mv` solo mueve uno, así que no cambia el total. Tienes `rules/a-copy.txt`, `rules/b.txt` y `rules/2026/a.txt`."
+              }
             }
           ]
         },
@@ -320,8 +384,8 @@
             "es": "Lee, lista y luego borra"
           },
           "prompt": {
-            "en": "You run `echo one > log.txt`, `echo two >> log.txt` and `echo three > log.txt`. Explain the final content and what `wc -l` counts. Then a folder holds `data-1.txt`, `data-2.txt` and `rules.txt`. Write the safe two-command sequence that deletes only the two data files, and say why the order matters.",
-            "es": "Ejecutas `echo one > log.txt`, `echo two >> log.txt` y `echo three > log.txt`. Explica el contenido final y qué cuenta `wc -l`. Luego una carpeta contiene `data-1.txt`, `data-2.txt` y `rules.txt`. Escribe la secuencia segura de dos comandos que borra solo los dos archivos de datos y di por qué importa el orden."
+            "en": "You run `echo one > log.txt`, then `echo two >> log.txt`, then `echo three > log.txt`. What's in the file at the end, and what exactly does `wc -l` count? Here's a second situation: a folder holds `data-1.txt`, `data-2.txt` and `rules.txt`, and you want to delete only the two data files. Write the two commands you'd run, in a safe order, and say why the order matters.",
+            "es": "Ejecutas `echo one > log.txt`, luego `echo two >> log.txt` y luego `echo three > log.txt`. ¿Qué hay en el archivo al final y qué cuenta exactamente `wc -l`? Y ahora otra situación: una carpeta contiene `data-1.txt`, `data-2.txt` y `rules.txt`, y quieres borrar solo los dos archivos de datos. Escribe los dos comandos que ejecutarías, en un orden seguro, y di por qué importa el orden."
           },
           "bankItemIds": [
             "B-TS20-0014"
@@ -331,32 +395,32 @@
               "id": "redirect",
               "points": 5,
               "text": {
-                "en": "Says that `>` replaces and `>>` adds.",
-                "es": "Dice que `>` reemplaza y `>>` agrega."
+                "en": "You explain that `>` replaces the content and `>>` adds to it.",
+                "es": "Explicas que `>` reemplaza el contenido y `>>` añade al final."
               }
             },
             {
               "id": "newlines",
               "points": 5,
               "text": {
-                "en": "Says that `wc -l` counts newline characters.",
-                "es": "Dice que `wc -l` cuenta caracteres de nueva línea."
+                "en": "You say that `wc -l` counts newline characters.",
+                "es": "Dices que `wc -l` cuenta caracteres de salto de línea."
               }
             },
             {
               "id": "sequence",
               "points": 5,
               "text": {
-                "en": "Writes `ls data*` before `rm data*`.",
-                "es": "Escribe `ls data*` antes de `rm data*`."
+                "en": "You run `ls data*` first and `rm data*` after it.",
+                "es": "Ejecutas primero `ls data*` y después `rm data*`."
               }
             },
             {
               "id": "no-undo",
               "points": 5,
               "text": {
-                "en": "Says that `rm` has no undo.",
-                "es": "Dice que `rm` no se puede deshacer."
+                "en": "You mention that `rm` can't be undone.",
+                "es": "Mencionas que lo que borra `rm` no se puede recuperar."
               }
             }
           ],
@@ -364,24 +428,40 @@
             {
               "id": "newline-count",
               "prompt": {
-                "en": "What number does `wc -l log.txt` give after the three `echo` commands?",
-                "es": "¿Qué número da `wc -l log.txt` después de los tres comandos `echo`?"
+                "en": "After the three `echo` commands, what number does `wc -l log.txt` give?",
+                "es": "Después de los tres comandos `echo`, ¿qué número da `wc -l log.txt`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno"
-              ]
+              ],
+              "hint": {
+                "en": "Look closely at the last command. Does it have one arrow or two? One of them throws away everything that was there before.",
+                "es": "Fíjate bien en el último comando. ¿Tiene una flecha o dos? Una de las dos formas tira todo lo que había antes."
+              },
+              "why": {
+                "en": "The last command uses a single `>`, so it replaces the whole file. Only the line `three` is left, and it ends with a newline.",
+                "es": "El último comando usa un solo `>`, así que reemplaza el archivo entero. Solo queda la línea `three`, que termina en un salto de línea."
+              }
             },
             {
               "id": "file-after-delete",
               "prompt": {
-                "en": "Which file remains after `rm data*`?",
-                "es": "¿Qué archivo queda después de `rm data*`?"
+                "en": "Which file is still there after `rm data*`?",
+                "es": "¿Qué archivo sigue ahí después de `rm data*`?"
               },
               "answers": [
                 "rules.txt"
-              ]
+              ],
+              "hint": {
+                "en": "The pattern `data*` matches every name that starts with `data`. Which of the three doesn't?",
+                "es": "El patrón `data*` coincide con todos los nombres que empiezan por `data`. ¿Cuál de los tres no empieza así?"
+              },
+              "why": {
+                "en": "`data-1.txt` and `data-2.txt` start with `data`, so the pattern takes both. The rules file doesn't, so it survives.",
+                "es": "`data-1.txt` y `data-2.txt` empiezan por `data`, así que el patrón se lleva los dos. El archivo de reglas no, así que sobrevive."
+              }
             }
           ]
         }
@@ -8572,12 +8652,12 @@
         {
           "id": "map-the-rule",
           "title": {
-            "en": "Apply one rule in two structures",
-            "es": "Aplica una regla en dos estructuras"
+            "en": "One rule, two structures",
+            "es": "Una regla, dos estructuras"
           },
           "prompt": {
-            "en": "Fictional rule: \"Each claim is reduced to 90 percent of its amount. The reduced amount is rounded down to a whole cent. Then a stamp of 5 cents is added.\" Write the rule for one amount. Then apply it to the list `[200, 99]` and to an optional claim that is missing. Say which code knows the rule and which code knows the structure.",
-            "es": "Regla ficticia: «Cada reclamación se reduce al 90 por ciento de su importe. El importe reducido se redondea hacia abajo a un céntimo entero. Después se añade un timbre de 5 céntimos». Escribe la regla para un importe. Después aplícala a la lista `[200, 99]` y a una reclamación opcional que falta. Di qué código conoce la regla y qué código conoce la estructura."
+            "en": "Fictional rule: \"Each claim is reduced to 90 percent of its amount. The reduced amount is rounded down to a whole cent. Then a stamp of 5 cents is added.\" Write a function `charge` for one amount. Then use it on the list `[200, 99]`, and on an optional claim that turns out to be missing. Which part of your code knows the rule, and which part knows the structure?",
+            "es": "Regla ficticia: «Cada reclamación se reduce al 90 por ciento de su importe. El importe reducido se redondea hacia abajo a un céntimo entero. Después se añade un timbre de 5 céntimos». Escribe una función `charge` para un importe. Después úsala con la lista `[200, 99]` y con una reclamación opcional que resulta que falta. ¿Qué parte de tu código conoce la regla y qué parte conoce la estructura?"
           },
           "bankItemIds": [
             "B-MA05-0006"
@@ -8587,32 +8667,32 @@
               "id": "rule",
               "points": 5,
               "text": {
-                "en": "Writes the rule for one amount.",
-                "es": "Escribe la regla para un importe."
+                "en": "You write the rule for a single amount.",
+                "es": "Escribes la regla para un solo importe."
               }
             },
             {
               "id": "list",
               "points": 5,
               "text": {
-                "en": "Gives the new list.",
-                "es": "Da la lista nueva."
+                "en": "You give the new list.",
+                "es": "Das la lista nueva."
               }
             },
             {
               "id": "missing",
               "points": 5,
               "text": {
-                "en": "Says that the missing claim stays missing.",
-                "es": "Dice que la reclamación que falta sigue faltando."
+                "en": "You see that a missing claim stays missing.",
+                "es": "Ves que una reclamación que falta sigue faltando."
               }
             },
             {
               "id": "parts",
               "points": 5,
               "text": {
-                "en": "Separates the rule from the structure.",
-                "es": "Separa la regla de la estructura."
+                "en": "You separate the code that knows the rule from the code that knows the structure.",
+                "es": "Separas el código que conoce la regla del código que conoce la estructura."
               }
             }
           ],
@@ -8620,12 +8700,20 @@
             {
               "id": "charge-of-99",
               "prompt": {
-                "en": "Give the result of the rule for 99 cents.",
-                "es": "Da el resultado de la regla para 99 céntimos."
+                "en": "What does the rule give for a claim of 99 cents?",
+                "es": "¿Qué da la regla para una reclamación de 99 céntimos?"
               },
               "answers": [
                 "94"
-              ]
+              ],
+              "hint": {
+                "en": "Follow the order in the rule: take 90 percent, round down, and only then add the stamp.",
+                "es": "Sigue el orden de la regla: calcula el 90 por ciento, redondea hacia abajo y solo entonces añade el timbre."
+              },
+              "why": {
+                "en": "90 percent of 99 is 89.1. Rounded down that's 89, and the stamp of 5 brings it to 94.",
+                "es": "El 90 por ciento de 99 es 89,1. Redondeado hacia abajo es 89, y el timbre de 5 lo deja en 94."
+              }
             },
             {
               "id": "map-missing-calls",
@@ -8639,19 +8727,27 @@
                 "cero",
                 "none",
                 "ninguna"
-              ]
+              ],
+              "hint": {
+                "en": "`charge` needs an amount to work on. Does `none` have one to give it?",
+                "es": "`charge` necesita un importe con el que trabajar. ¿Tiene `none` alguno que darle?"
+              },
+              "why": {
+                "en": "There's no value inside `none`, so `mapOption` gives back `none` without calling `charge` at all.",
+                "es": "Dentro de `none` no hay ningún valor, así que `mapOption` devuelve `none` sin llamar a `charge` ni una vez."
+              }
             }
           ]
         },
         {
           "id": "check-map-laws",
           "title": {
-            "en": "Find the map that breaks a law",
-            "es": "Encuentra el map que rompe una ley"
+            "en": "The map that breaks a law",
+            "es": "El map que rompe una ley"
           },
           "prompt": {
-            "en": "`mapUnique(f, items)` applies `f` to each element and removes repeated results. Its type is the same as the type of `mapArray`. State the two functor laws. Give a list that breaks the identity law. Say what this means for the list of monthly payments of a member.",
-            "es": "`mapUnique(f, items)` aplica `f` a cada elemento y elimina los resultados repetidos. Su tipo es el mismo que el de `mapArray`. Enuncia las dos leyes de funtor. Da una lista que rompa la ley de identidad. Di qué significa esto para la lista de pagos mensuales de un miembro."
+            "en": "A colleague writes `mapUnique(f, items)`, which applies `f` to each element and then removes repeated results. It has the same type as `mapArray`, so the compiler is happy. Say what the two functor laws promise, and find a list for which `mapUnique` breaks the identity law. Then think of the monthly payments of a member. What would go wrong?",
+            "es": "Alguien de tu equipo escribe `mapUnique(f, items)`, que aplica `f` a cada elemento y después elimina los resultados repetidos. Tiene el mismo tipo que `mapArray`, así que el compilador está contento. Di qué prometen las dos leyes de funtor y busca una lista con la que `mapUnique` rompa la ley de identidad. Después piensa en los pagos mensuales de un miembro. ¿Qué saldría mal?"
           },
           "bankItemIds": [
             "B-MA04-0018"
@@ -8661,32 +8757,32 @@
               "id": "laws",
               "points": 5,
               "text": {
-                "en": "States both laws.",
-                "es": "Enuncia las dos leyes."
+                "en": "You state both laws.",
+                "es": "Enuncias las dos leyes."
               }
             },
             {
               "id": "list",
               "points": 5,
               "text": {
-                "en": "Gives a list with a repeated value.",
-                "es": "Da una lista con un valor repetido."
+                "en": "You find a list with a repeated value.",
+                "es": "Encuentras una lista con un valor repetido."
               }
             },
             {
               "id": "failure",
               "points": 5,
               "text": {
-                "en": "Shows the different result.",
-                "es": "Muestra el resultado distinto."
+                "en": "You show that the result is different from the list you started with.",
+                "es": "Muestras que el resultado es distinto de la lista con la que empezaste."
               }
             },
             {
               "id": "meaning",
               "points": 5,
               "text": {
-                "en": "Names the lost payment.",
-                "es": "Nombra el pago perdido."
+                "en": "You notice that a real payment would disappear.",
+                "es": "Te das cuenta de que desaparecería un pago real."
               }
             }
           ],
@@ -8701,31 +8797,47 @@
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "The function does nothing to the values, so only the second job of `mapUnique` is left. How many different numbers are in the list?",
+                "es": "La función no les hace nada a los valores, así que solo queda la segunda tarea de `mapUnique`. ¿Cuántos números distintos hay en la lista?"
+              },
+              "why": {
+                "en": "Only 100 and 250 are different, so the result is `[100, 250]`. You applied a function that does nothing and still lost elements, which is what the identity law forbids.",
+                "es": "Solo 100 y 250 son distintos, así que el resultado es `[100, 250]`. Has aplicado una función que no hace nada y aun así has perdido elementos, que es justo lo que prohíbe la ley de identidad."
+              }
             },
             {
               "id": "array-identity-length",
               "prompt": {
-                "en": "How many elements does `mapArray((x) => x, [100, 250, 100, 100])` give?",
-                "es": "¿Cuántos elementos da `mapArray((x) => x, [100, 250, 100, 100])`?"
+                "en": "And how many does `mapArray((x) => x, [100, 250, 100, 100])` give?",
+                "es": "¿Y cuántos da `mapArray((x) => x, [100, 250, 100, 100])`?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "`mapArray` is a lawful map. What does the identity law say about the list you get back?",
+                "es": "`mapArray` es un map que cumple las leyes. ¿Qué dice la ley de identidad sobre la lista que te devuelve?"
+              },
+              "why": {
+                "en": "A lawful map with the identity gives back the same list, repeated values included. All the elements are still there.",
+                "es": "Un map que cumple las leyes, aplicado con la identidad, devuelve la misma lista, con sus valores repetidos. Siguen estando todos los elementos."
+              }
             }
           ]
         },
         {
           "id": "fuse-two-passes",
           "title": {
-            "en": "Join two passes",
-            "es": "Une dos pasadas"
+            "en": "Two passes in one",
+            "es": "Dos pasadas en una"
           },
           "prompt": {
-            "en": "A report first applies `half(c) = Math.floor(c / 2)` to a list and then applies `half` again. A colleague joins the two passes into one pass with `half ∘ half`. Another colleague uses `Math.round(c / 4)`. For the list `[7, 6]`, compare the three results. Say which change a functor law supports.",
-            "es": "Un informe aplica primero `half(c) = Math.floor(c / 2)` a una lista y después aplica `half` otra vez. Una persona del equipo une las dos pasadas en una con `half ∘ half`. Otra usa `Math.round(c / 4)`. Con la lista `[7, 6]`, compara los tres resultados. Di qué cambio apoya una ley de funtor."
+            "en": "A report applies `half(c) = Math.floor(c / 2)` to a list, and then applies `half` to the result once more. One colleague joins the two passes into a single pass with `half ∘ half`. Another says that halving twice is dividing by 4, and writes `Math.round(c / 4)`. Work out all three versions for the list `[7, 6]`. Which of the two changes does a functor law support, and why not the other?",
+            "es": "Un informe aplica `half(c) = Math.floor(c / 2)` a una lista y luego vuelve a aplicar `half` al resultado. Una persona del equipo une las dos pasadas en una sola con `half ∘ half`. Otra dice que partir dos veces por la mitad es dividir entre 4, y escribe `Math.round(c / 4)`. Calcula las tres versiones con la lista `[7, 6]`. ¿Cuál de los dos cambios está respaldado por una ley de funtor, y por qué el otro no?"
           },
           "bankItemIds": [
             "B-MA04-0019"
@@ -8735,32 +8847,32 @@
               "id": "passes",
               "points": 5,
               "text": {
-                "en": "Calculates the two passes.",
-                "es": "Calcula las dos pasadas."
+                "en": "You work out the two separate passes.",
+                "es": "Calculas las dos pasadas por separado."
               }
             },
             {
               "id": "fusion",
               "points": 5,
               "text": {
-                "en": "Calculates the joined pass.",
-                "es": "Calcula la pasada única."
+                "en": "You work out the joined pass.",
+                "es": "Calculas la pasada única."
               }
             },
             {
               "id": "formula",
               "points": 5,
               "text": {
-                "en": "Shows that the new formula is different.",
-                "es": "Muestra que la fórmula nueva es distinta."
+                "en": "You show that the new formula gives something else.",
+                "es": "Muestras que la fórmula nueva da otra cosa."
               }
             },
             {
               "id": "law",
               "points": 5,
               "text": {
-                "en": "Names the composition law.",
-                "es": "Nombra la ley de composición."
+                "en": "You name the composition law and say that it joins the same functions.",
+                "es": "Nombras la ley de composición y dices que une las mismas funciones."
               }
             }
           ],
@@ -8768,38 +8880,54 @@
             {
               "id": "half-twice-of-7",
               "prompt": {
-                "en": "Give `half(half(7))`.",
-                "es": "Da `half(half(7))`."
+                "en": "What is `half(half(7))`?",
+                "es": "¿Cuánto es `half(half(7))`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno"
-              ]
+              ],
+              "hint": {
+                "en": "Do the inner one first and round down, then use that number for the outer one. The rounding happens twice.",
+                "es": "Haz primero la de dentro y redondea hacia abajo, y usa ese número en la de fuera. El redondeo ocurre dos veces."
+              },
+              "why": {
+                "en": "`half(7)` is 3.5 rounded down, so 3. Then `half(3)` is 1.5 rounded down, so 1.",
+                "es": "`half(7)` es 3,5 redondeado hacia abajo, o sea 3. Después `half(3)` es 1,5 redondeado hacia abajo, o sea 1."
+              }
             },
             {
               "id": "round-quarter-of-7",
               "prompt": {
-                "en": "Give `Math.round(7 / 4)`.",
-                "es": "Da `Math.round(7 / 4)`."
+                "en": "What is `Math.round(7 / 4)`?",
+                "es": "¿Cuánto es `Math.round(7 / 4)`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "`Math.round` goes to the nearest whole number, and `Math.floor` always goes down. Which whole number is closest to 1.75?",
+                "es": "`Math.round` va al número entero más cercano, y `Math.floor` va siempre hacia abajo. ¿Qué número entero está más cerca de 1,75?"
+              },
+              "why": {
+                "en": "7 / 4 is 1.75, and the nearest whole number is 2. The two halvings gave 1, so the \"simpler\" formula changes the result. No functor law promised that they were equal.",
+                "es": "7 / 4 es 1,75, y el entero más cercano es 2. Partir dos veces por la mitad daba 1, así que la fórmula «más simple» cambia el resultado. Ninguna ley de funtor prometía que fueran iguales."
+              }
             }
           ]
         },
         {
           "id": "two-sides",
           "title": {
-            "en": "Change the two sides of a result",
-            "es": "Cambia los dos lados de un resultado"
+            "en": "The two sides of a result",
+            "es": "Los dos lados de un resultado"
           },
           "prompt": {
-            "en": "An import gives `Result<number, number>`: an error with a line number, or a value in cents. The report must show `line 12` for an error on line 12 and `3 euros` for 300 cents. Write the two functions for `bimap`. Say which one runs for each case, and what `bimap(id, id, r)` gives.",
-            "es": "Una importación da `Result<number, number>`: un error con un número de línea, o un valor en céntimos. El informe debe mostrar `line 12` para un error en la línea 12 y `3 euros` para 300 céntimos. Escribe las dos funciones para `bimap`. Di cuál se ejecuta en cada caso y qué da `bimap(id, id, r)`."
+            "en": "An import gives a `Result<number, number>`: either an error with the number of the line where it happened, or a value in cents. The report has to show `line 12` for an error on line 12, and `3 euros` for 300 cents. Write the two functions you'd give to `bimap`. Which one runs in each case? And what does `bimap(id, id, r)` give?",
+            "es": "Una importación da un `Result<number, number>`: o un error con el número de la línea en la que ocurrió, o un valor en céntimos. El informe tiene que mostrar `line 12` para un error en la línea 12, y `3 euros` para 300 céntimos. Escribe las dos funciones que le darías a `bimap`. ¿Cuál se ejecuta en cada caso? ¿Y qué da `bimap(id, id, r)`?"
           },
           "bankItemIds": [
             "B-MA05-0007"
@@ -8809,32 +8937,32 @@
               "id": "error-side",
               "points": 5,
               "text": {
-                "en": "Writes the function for the error.",
-                "es": "Escribe la función para el error."
+                "en": "You write the function for the error side.",
+                "es": "Escribes la función para el lado del error."
               }
             },
             {
               "id": "value-side",
               "points": 5,
               "text": {
-                "en": "Writes the function for the value.",
-                "es": "Escribe la función para el valor."
+                "en": "You write the function for the value side.",
+                "es": "Escribes la función para el lado del valor."
               }
             },
             {
               "id": "runs",
               "points": 5,
               "text": {
-                "en": "Says which function runs.",
-                "es": "Dice qué función se ejecuta."
+                "en": "You say which one runs in each case.",
+                "es": "Dices cuál se ejecuta en cada caso."
               }
             },
             {
               "id": "identity",
               "points": 5,
               "text": {
-                "en": "States the identity law.",
-                "es": "Enuncia la ley de identidad."
+                "en": "You recognise the identity law in the last question.",
+                "es": "Reconoces la ley de identidad en la última pregunta."
               }
             }
           ],
@@ -8842,40 +8970,56 @@
             {
               "id": "bimap-value-text",
               "prompt": {
-                "en": "Give the text for `{ tag: 'ok', value: 700 }`.",
-                "es": "Da el texto para `{ tag: 'ok', value: 700 }`."
+                "en": "What text does the report show for `{ tag: 'ok', value: 700 }`?",
+                "es": "¿Qué texto muestra el informe para `{ tag: 'ok', value: 700 }`?"
               },
               "answers": [
                 "7 euros",
                 "'7 euros'",
                 "\"7 euros\"",
                 "`7 euros`"
-              ]
+              ],
+              "hint": {
+                "en": "The tag tells you which side it is, and so which function runs. Follow the pattern of the 300 cents in the text.",
+                "es": "La etiqueta te dice de qué lado se trata y, por tanto, qué función se ejecuta. Sigue el modelo de los 300 céntimos del enunciado."
+              },
+              "why": {
+                "en": "The tag is `ok`, so the function for the value runs: 700 cents divided by 100, followed by the word `euros`.",
+                "es": "La etiqueta es `ok`, así que se ejecuta la función del valor: 700 céntimos divididos entre 100, seguidos de la palabra `euros`."
+              }
             },
             {
               "id": "bimap-swapped-text",
               "prompt": {
-                "en": "You exchange the two functions by mistake. Which text does the report show for an error on line 300?",
-                "es": "Intercambias las dos funciones por error. ¿Qué texto muestra el informe para un error en la línea 300?"
+                "en": "By mistake, you give the two functions to `bimap` in the wrong order. What text does the report show for an error on line 300?",
+                "es": "Por error, le das a `bimap` las dos funciones en el orden equivocado. ¿Qué texto muestra el informe para un error en la línea 300?"
               },
               "answers": [
                 "3 euros",
                 "'3 euros'",
                 "\"3 euros\"",
                 "`3 euros`"
-              ]
+              ],
+              "hint": {
+                "en": "The first function still handles the errors, but now it's the one you wrote for amounts. What does that one do with the number 300?",
+                "es": "La primera función sigue encargándose de los errores, pero ahora es la que escribiste para los importes. ¿Qué hace esa con el número 300?"
+              },
+              "why": {
+                "en": "The line number 300 is treated as 300 cents, so an error comes out looking like an amount of money. Both sides hold a number, so the compiler can't notice the mix-up. Different types for the two sides would have caught it.",
+                "es": "El número de línea 300 se trata como 300 céntimos, así que un error acaba pareciendo una cantidad de dinero. Los dos lados contienen un número, por lo que el compilador no puede notar la confusión. Con tipos distintos en cada lado, la habría detectado."
+              }
             }
           ]
         },
         {
           "id": "predicate-direction",
           "title": {
-            "en": "Move a predicate to another type",
-            "es": "Lleva un predicado a otro tipo"
+            "en": "A question about another type",
+            "es": "Una pregunta sobre otro tipo"
           },
           "prompt": {
-            "en": "`isLong : Predicate<number>` is true for more than 10 days. A claim has the fields `opened` and `closed`, which are day numbers. The days open are the difference of the two numbers. Fictional rule: \"A claim that was open for more than 10 days needs a letter.\" Write the function that you need and the predicate on claims with `contramap`. Explain the direction of the function and of the predicates.",
-            "es": "`isLong : Predicate<number>` es verdadero con más de 10 días. Una reclamación tiene los campos `opened` y `closed`, que son números de día. Los días abierta son la diferencia de los dos números. Regla ficticia: «Una reclamación que estuvo abierta más de 10 días necesita una carta». Escribe la función que necesitas y el predicado sobre reclamaciones con `contramap`. Explica la dirección de la función y de los predicados."
+            "en": "You already have `isLong : Predicate<number>`, which is true for more than 10 days. A claim has two fields, `opened` and `closed`, and both are day numbers, so the difference tells you how many days it was open. Fictional rule: \"A claim that was open for more than 10 days needs a letter.\" Write the function you're missing, call it `daysOpen`, and use `contramap` to get the question about claims. Then explain which way the function goes and which way the predicates go.",
+            "es": "Ya tienes `isLong : Predicate<number>`, que es verdadero con más de 10 días. Una reclamación tiene dos campos, `opened` y `closed`, y los dos son números de día, así que la diferencia te dice cuántos días estuvo abierta. Regla ficticia: «Una reclamación que estuvo abierta más de 10 días necesita una carta». Escribe la función que te falta, llámala `daysOpen`, y usa `contramap` para obtener la pregunta sobre reclamaciones. Después explica en qué sentido va la función y en qué sentido van los predicados."
           },
           "bankItemIds": [
             "B-MA02-0028"
@@ -8885,32 +9029,32 @@
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Writes the function from Claim to number.",
-                "es": "Escribe la función de Claim a number."
+                "en": "You write a function from `Claim` to `number`.",
+                "es": "Escribes una función de `Claim` a `number`."
               }
             },
             {
               "id": "predicate",
               "points": 5,
               "text": {
-                "en": "Writes the predicate with contramap.",
-                "es": "Escribe el predicado con contramap."
+                "en": "You build the new question with `contramap`.",
+                "es": "Construyes la pregunta nueva con `contramap`."
               }
             },
             {
               "id": "direction",
               "points": 5,
               "text": {
-                "en": "Gives both directions.",
-                "es": "Da las dos direcciones."
+                "en": "You give the direction of the function and of the predicates.",
+                "es": "Das el sentido de la función y el de los predicados."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Explains the inversion.",
-                "es": "Explica la inversión."
+                "en": "You explain why they're opposite: the claim is what comes in.",
+                "es": "Explicas por qué son contrarios: la reclamación es lo que entra."
               }
             }
           ],
@@ -8918,25 +9062,41 @@
             {
               "id": "claim-letter-exactly-10",
               "prompt": {
-                "en": "A claim has `opened: 5` and `closed: 15`. Does it need a letter? Answer yes or no.",
-                "es": "Una reclamación tiene `opened: 5` y `closed: 15`. ¿Necesita una carta? Responde sí o no."
+                "en": "A claim has `opened: 5` and `closed: 15`. Does it need a letter, yes or no?",
+                "es": "Una reclamación tiene `opened: 5` y `closed: 15`. ¿Necesita una carta, sí o no?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "Work out how many days it was open, and then read the rule again slowly: is it \"10 days or more\", or \"more than 10 days\"?",
+                "es": "Calcula cuántos días estuvo abierta y vuelve a leer la regla despacio: ¿dice «10 días o más» o «más de 10 días»?"
+              },
+              "why": {
+                "en": "It was open for 15 - 5 = 10 days. The rule asks for more than 10, so exactly 10 isn't enough and there's no letter.",
+                "es": "Estuvo abierta 15 - 5 = 10 días. La regla pide más de 10, así que 10 justos no bastan y no hay carta."
+              }
             },
             {
               "id": "contramap-second-argument",
               "prompt": {
-                "en": "In `contramap(daysOpen, isLong)`, which function runs first for a claim? Give its name.",
-                "es": "En `contramap(daysOpen, isLong)`, ¿qué función se ejecuta primero para una reclamación? Da su nombre."
+                "en": "In `contramap(daysOpen, isLong)`, which of the two functions runs first when a claim comes in?",
+                "es": "En `contramap(daysOpen, isLong)`, ¿cuál de las dos funciones se ejecuta primero cuando entra una reclamación?"
               },
               "answers": [
                 "daysOpen",
                 "'daysOpen'",
                 "\"daysOpen\"",
                 "`daysOpen`"
-              ]
+              ],
+              "hint": {
+                "en": "What has just come in is a claim. Which of the two functions knows how to read a claim?",
+                "es": "Lo que acaba de entrar es una reclamación. ¿Cuál de las dos funciones sabe leer una reclamación?"
+              },
+              "why": {
+                "en": "`isLong` can only read a number, so the claim has to become a number first. `daysOpen` does that, and then `isLong` answers the question.",
+                "es": "`isLong` solo sabe leer un número, así que antes la reclamación tiene que convertirse en un número. Eso lo hace `daysOpen`, y después `isLong` responde a la pregunta."
+              }
             }
           ]
         }

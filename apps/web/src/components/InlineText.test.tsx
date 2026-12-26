@@ -15,7 +15,13 @@ describe('inline code in content text', () => {
     );
   });
 
-  it('leaves no unpaired backtick in a lesson or an assessment', () => {
+  it('shows a new term between double asterisks in bold', () => {
+    expect(html('A **functor** has a `map`, and 2 ** 3 is 8.')).toBe(
+      'A <strong>functor</strong> has a <code class="inline-code">map</code>, and 2 ** 3 is 8.',
+    );
+  });
+
+  it('leaves no unpaired backtick and no unpaired term mark in a lesson or an assessment', () => {
     const texts: string[] = [];
     const collect = (value: unknown): void => {
       if (typeof value !== 'object' || value === null) return;
@@ -27,6 +33,7 @@ describe('inline code in content text', () => {
     for (const text of texts) {
       const outside = html(text).replace(/<code[^>]*>.*?<\/code>/gs, '');
       expect(outside, text).not.toContain('`');
+      expect(outside, text).not.toMatch(/\*\*?\p{L}|\p{L}\*\*?/u);
     }
   });
 });

@@ -168,20 +168,20 @@
   },
   "objectives": [
     {
-      "en": "Read the four parts of a shell prompt.",
-      "es": "Leer las cuatro partes del símbolo del sistema."
+      "en": "Read a shell prompt and say which part tells you where you are.",
+      "es": "Leer el símbolo del sistema y decir qué parte te indica dónde estás."
     },
     {
-      "en": "Tell an absolute path from a relative path.",
-      "es": "Distinguir una ruta absoluta de una ruta relativa."
+      "en": "Tell an absolute path from a relative one, and predict where each one leads.",
+      "es": "Distinguir una ruta absoluta de una relativa y predecir adónde lleva cada una."
     },
     {
-      "en": "Run a command only after you can say what it changes.",
-      "es": "Ejecutar un comando solo después de poder decir qué cambia."
+      "en": "Say what a command will change before you run it.",
+      "es": "Decir qué va a cambiar un comando antes de ejecutarlo."
     },
     {
-      "en": "Read an exit status and explain why it matters for automation.",
-      "es": "Leer un código de salida y explicar por qué importa para la automatización."
+      "en": "Read an exit status, and explain why a script depends on it.",
+      "es": "Leer un código de salida y explicar por qué un script depende de él."
     }
   ],
   "sections": [
@@ -192,16 +192,16 @@
       },
       "paragraphs": [
         {
-          "en": "You write a script that keeps a weekly archive. It runs at night, with no screen. The script receives one folder name, creates a folder for the week, checks where it is, and must leave every other file untouched.",
-          "es": "Escribes un script que mantiene un archivo semanal. Se ejecuta de noche, sin pantalla. El script recibe el nombre de una carpeta, crea una carpeta para la semana, comprueba dónde está y no debe tocar los demás archivos."
+          "en": "Imagine you write a small script that keeps a weekly archive. Every night, while you sleep, it creates a folder for the week and puts that week's data inside. You tested it, it works, and you go to bed.",
+          "es": "Imagina que escribes un pequeño script que guarda un archivo histórico cada semana. Todas las noches, mientras duermes, crea una carpeta para la semana y mete dentro los datos de esos días. Lo has probado, funciona, y te vas a dormir."
         },
         {
-          "en": "If the script uses the wrong folder, it still runs and still reports success. `mkdir -p` creates the tree in the wrong place, and the week's data lands there. The shell gives no warning, because every path you gave it existed.",
-          "es": "Si el script usa la carpeta equivocada, igual se ejecuta e igual informa éxito. `mkdir -p` crea el árbol en el lugar equivocado y los datos de la semana quedan allí. El intérprete de comandos no avisa, porque todas las rutas que le diste existían."
+          "en": "One day the script starts in the wrong folder. Nothing crashes. `mkdir -p` is happy to create folders anywhere, so it builds the whole tree in the wrong place, the week's data lands there, and the script reports success. The computer did exactly what you asked. The trouble is that you asked from the wrong place, and nothing on the screen said so. You find out weeks later, when somebody needs the data.",
+          "es": "Un día el script arranca en la carpeta equivocada. No falla nada. A `mkdir -p` le da igual dónde crear carpetas, así que construye todo el árbol en el sitio equivocado, los datos de la semana acaban ahí y el script informa de que todo ha ido bien. El ordenador hizo justo lo que le pediste. El problema es que se lo pediste desde el lugar equivocado, y nada en la pantalla te avisó. Lo descubres semanas después, cuando alguien necesita los datos."
         },
         {
-          "en": "This lesson teaches you to read the prompt, tell an absolute path from a relative path, and check the exit status. Those three skills let you see the wrong folder before the script writes to it.",
-          "es": "Esta lección te enseña a leer el símbolo del sistema, distinguir una ruta absoluta de una relativa y revisar el código de salida. Esas tres habilidades te dejan ver la carpeta equivocada antes de que el script escriba en ella."
+          "en": "That's why we begin here and not with programming. In this lesson you'll learn three small habits: look at where you are, know where a path leads, and check whether the last command really worked. Together they let you catch the wrong folder before anything is written to it.",
+          "es": "Por eso empezamos aquí y no por la programación. En esta lección vas a adquirir tres costumbres pequeñas: mirar dónde estás, saber adónde lleva una ruta y comprobar si el último comando funcionó de verdad. Con las tres puedes detectar la carpeta equivocada antes de que se escriba nada en ella."
         }
       ]
     },
@@ -212,55 +212,55 @@
       },
       "paragraphs": [
         {
-          "en": "The shell is a program that reads a line of text and runs it. The text before your cursor is the prompt. It is not part of the command.",
-          "es": "El intérprete de comandos es un programa que lee una línea de texto y la ejecuta. El texto antes del cursor es el símbolo del sistema. No forma parte del comando."
+          "en": "When you open a terminal, a program called the **shell** is waiting for you. You type a line, press Enter, and the shell runs it. Before your cursor there's already some text. That text is the **prompt**: the shell's way of saying \"I'm ready, and this is where we are\". You didn't type it, and it isn't part of your command.",
+          "es": "Cuando abres un terminal, hay un programa esperándote: el **intérprete de comandos**, también llamado shell. Tú escribes una línea, pulsas Enter y él la ejecuta. Antes del cursor ya hay algo escrito. Ese texto es el **símbolo del sistema** (en inglés, prompt): su manera de decir «estoy listo, y estamos aquí». No lo has escrito tú y no forma parte de tu comando."
         },
         {
-          "en": "A recent Bash prompt looks like this: user@host:~/work$ . Four parts: who you are, the machine, the current folder, and a symbol that marks the start of input. The dollar sign means a normal user. A hash means the root user, and then a mistake can change the whole machine.",
-          "es": "Un símbolo reciente de Bash se ve así: user@host:~/work$ . Cuatro partes: quién eres, la máquina, la carpeta actual y un símbolo que marca el inicio de la entrada. El signo de dólar significa usuario normal. Una almohadilla significa el usuario root, y entonces un error puede cambiar toda la máquina."
+          "en": "Here's a typical one: `user@host:~/work$`. Read it from left to right. First comes who you are (`user`), then the machine you're on (`host`), then the folder you're in (`~/work`), and at the end a symbol that means \"type here\". The folder is the part to look at every single time, because most commands act on whatever folder you're in. The last symbol matters too: `$` means you're a normal user, while `#` means you're **root**, a user with permission to change anything. As root, one small mistake can affect the whole machine.",
+          "es": "Este es uno típico: `user@host:~/work$`. Léelo de izquierda a derecha. Primero quién eres (`user`), después en qué máquina estás (`host`), luego en qué carpeta (`~/work`) y al final un símbolo que significa «escribe aquí». La carpeta es la parte que conviene mirar siempre, porque la mayoría de los comandos actúan sobre la carpeta en la que estás. El último símbolo también importa: `$` indica que eres un usuario normal, y `#` indica que eres **root**, un usuario con permiso para cambiarlo todo. Siendo root, un descuido pequeño puede afectar a la máquina entera."
         },
         {
-          "en": "PowerShell uses the same idea with a different shape: PS C:\\work> . The folder is a Windows path. The commands below are Bash commands; PowerShell does the same jobs with other names, given in the notes at the end.",
-          "es": "PowerShell usa la misma idea con otra forma: PS C:\\work> . La carpeta es una ruta de Windows. Los comandos de abajo son de Bash; PowerShell hace las mismas tareas con otros nombres, que están en las notas del final."
+          "en": "If you use PowerShell on Windows, the prompt looks like `PS C:\\work>`. The shape is different, but it answers the same question: where am I? In this lesson we use Bash commands. PowerShell can do the same jobs under other names, and you'll find those names in the notes at the end.",
+          "es": "Si usas PowerShell en Windows, verás algo como `PS C:\\work>`. La forma cambia, pero responde a la misma pregunta: ¿dónde estoy? En esta lección usamos comandos de Bash. PowerShell hace lo mismo con otros nombres, y los tienes en las notas del final."
         }
       ],
       "predict": {
         "question": {
-          "en": "A page shows the line `$ mkdir week-12`. You copy the full line, with the dollar sign, and run it in Bash. What occurs?",
-          "es": "Una página muestra la línea `$ mkdir week-12`. Copias la línea completa, con el signo de dólar, y la ejecutas en Bash. ¿Qué ocurre?"
+          "en": "A web page shows the line `$ mkdir week-12`. You copy all of it, dollar sign included, and run it in Bash. What do you think happens?",
+          "es": "Una página web muestra la línea `$ mkdir week-12`. La copias entera, con el signo de dólar, y la ejecutas en Bash. ¿Qué crees que pasa?"
         },
         "options": [
           {
             "text": {
-              "en": "Bash makes the folder.",
+              "en": "Bash creates the folder.",
               "es": "Bash crea la carpeta."
             },
             "correct": false,
             "feedback": {
-              "en": "Bash reads the first word as the name of a command, and here the first word is `$`.",
-              "es": "Bash lee la primera palabra como el nombre de un comando, y aquí la primera palabra es `$`."
+              "en": "It looks reasonable, because you can see `mkdir` right there. But Bash takes the first word of the line as the name of the command, and the first word here is `$`.",
+              "es": "Parece razonable, porque `mkdir` está ahí a la vista. Pero Bash toma la primera palabra de la línea como nombre del comando, y aquí la primera palabra es `$`."
             }
           },
           {
             "text": {
-              "en": "Bash does not find a command with the name `$`.",
-              "es": "Bash no encuentra un comando con el nombre `$`."
+              "en": "Bash says it can't find a command called `$`.",
+              "es": "Bash dice que no encuentra ningún comando llamado `$`."
             },
             "correct": true,
             "feedback": {
-              "en": "The message is `$: command not found`, and there is no new folder. On the page, the dollar sign is the prompt.",
-              "es": "El mensaje es `$: command not found`, y no hay carpeta nueva. En la página, el signo de dólar es el prompt."
+              "en": "Exactly. You get `$: command not found`, and no folder is created. On the page, the dollar sign was the prompt: it shows where the author typed, and it isn't something for you to type.",
+              "es": "Exacto. Ves `$: command not found` y no se crea ninguna carpeta. En la página, el signo de dólar era el símbolo del sistema: muestra dónde escribió el autor, no es algo que tengas que escribir tú."
             }
           },
           {
             "text": {
-              "en": "Bash makes a folder with the name `$`.",
-              "es": "Bash crea una carpeta con el nombre `$`."
+              "en": "Bash creates a folder called `$`.",
+              "es": "Bash crea una carpeta llamada `$`."
             },
             "correct": false,
             "feedback": {
-              "en": "`mkdir` does not run, so nothing makes a folder.",
-              "es": "`mkdir` no se ejecuta, así que nada crea una carpeta."
+              "en": "For that, `mkdir` would have to run. It never does, because Bash already stopped at the first word.",
+              "es": "Para eso tendría que ejecutarse `mkdir`, y no llega a hacerlo, porque Bash ya se detuvo en la primera palabra."
             }
           }
         ]
@@ -273,22 +273,30 @@
       },
       "paragraphs": [
         {
-          "en": "An absolute path starts at the root. On Linux and macOS the root is /. On Windows it starts with a drive letter, for example C:\\. An absolute path names one place, whatever folder you are in.",
-          "es": "Una ruta absoluta empieza en la raíz. En Linux y macOS la raíz es /. En Windows empieza con una letra de unidad, por ejemplo C:\\. Una ruta absoluta nombra un solo lugar, sin importar en qué carpeta estés."
+          "en": "A path is a set of directions to a file or folder, and there are two ways to give directions. You can give a full address, which works wherever the listener is. Or you can say \"go up one floor, second door\", which only works if you both start from the same spot.",
+          "es": "Una ruta es una serie de indicaciones para llegar a un archivo o a una carpeta, y hay dos maneras de dar indicaciones. Puedes dar la dirección completa, que sirve esté donde esté quien te escucha. O puedes decir «sube un piso, segunda puerta», que solo sirve si los dos partís del mismo sitio."
         },
         {
-          "en": "A relative path starts at the current folder. A dot names the current folder. Two dots name the parent. The tilde names your home folder. So ./data and data mean the same thing, and ../data means one level up.",
-          "es": "Una ruta relativa empieza en la carpeta actual. Un punto nombra la carpeta actual. Dos puntos nombran la carpeta padre. La tilde nombra tu carpeta personal. Así, ./data y data significan lo mismo, y ../data significa un nivel arriba."
+          "en": "The full address is an **absolute path**. It starts at the root, the folder that contains all the others. On Linux and macOS the root is `/`, so an absolute path looks like `/home/ana/course`. On Windows it starts with a drive letter, such as `C:\\`. It names the same place no matter which folder you're in.",
+          "es": "La dirección completa es una **ruta absoluta**. Empieza en la raíz, la carpeta que contiene a todas las demás. En Linux y macOS la raíz es `/`, así que una ruta absoluta se parece a `/home/ana/course`. En Windows empieza con la letra de una unidad, como `C:\\`. Señala siempre el mismo lugar, estés en la carpeta que estés."
         },
         {
-          "en": "A space in a path must be quoted: `mkdir \"new folder\"`. Without quotes the shell sees two arguments.",
-          "es": "Un espacio en una ruta se debe citar: `mkdir \"carpeta nueva\"`. Sin comillas el intérprete de comandos ve dos argumentos."
+          "en": "The \"from here\" version is a **relative path**: it starts at your current folder. Three short names help you write one. A single dot `.` is the folder you're in, two dots `..` are the folder one level up (its parent), and the tilde `~` stands for your home folder. So `./data` and `data` mean the same thing, \"the `data` folder right here\", while `../data` means \"go up one level, then into `data`\".",
+          "es": "La versión «desde aquí» es una **ruta relativa**: empieza en tu carpeta actual. Para escribirla tienes tres abreviaturas. Un punto `.` es la carpeta en la que estás, dos puntos `..` son la carpeta de un nivel más arriba (la carpeta padre) y la tilde `~` es tu carpeta personal. Por eso `./data` y `data` significan lo mismo, «la carpeta `data` que hay aquí», mientras que `../data` significa «sube un nivel y luego entra en `data`»."
+        },
+        {
+          "en": "This is where the archive script went wrong. A relative path like `data` isn't wrong or right by itself: it depends on where you're standing. When a script has to work at night with nobody watching, that dependence is the danger.",
+          "es": "Aquí es donde se equivocó el script del archivo histórico. Una ruta relativa como `data` no es correcta ni incorrecta por sí sola: depende de dónde estés. Cuando un script tiene que trabajar de noche sin que nadie lo mire, esa dependencia es el peligro."
+        },
+        {
+          "en": "One last detail that catches everybody at some point: spaces. The shell uses spaces to separate words, so `mkdir new folder` asks for two folders, `new` and `folder`. Put quotes around the name, as in `mkdir \"new folder\"`, and it's one name again.",
+          "es": "Un último detalle con el que todo el mundo tropieza alguna vez: los espacios. El intérprete usa los espacios para separar palabras, así que `mkdir new folder` pide dos carpetas, `new` y `folder`. Pon el nombre entre comillas, como en `mkdir \"new folder\"`, y vuelve a ser un solo nombre."
         }
       ],
       "figure": {
         "caption": {
-          "en": "Each arrow is one relative move. The same words, `cd ..`, go to a different folder from each start. An absolute path always goes to the same folder.",
-          "es": "Cada flecha es un movimiento relativo. Las mismas palabras, `cd ..`, van a una carpeta distinta desde cada inicio. Una ruta absoluta va siempre a la misma carpeta."
+          "en": "Each arrow is one relative move. Notice that the same words, `cd ..`, take you to a different folder depending on where you start. An absolute path would always take you to the same one.",
+          "es": "Cada flecha es un movimiento relativo. Fíjate en que las mismas palabras, `cd ..`, te llevan a una carpeta distinta según dónde empieces. Una ruta absoluta te llevaría siempre a la misma."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -358,8 +366,8 @@
         },
         "check": {
           "question": {
-            "en": "You are in `~/work/data`. Where does `cd ../..` go?",
-            "es": "Estás en `~/work/data`. ¿Adónde va `cd ../..`?"
+            "en": "You're in `~/work/data`. Where does `cd ../..` take you?",
+            "es": "Estás en `~/work/data`. ¿Adónde te lleva `cd ../..`?"
           },
           "options": [
             {
@@ -369,8 +377,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "One `..` goes there. The path has two.",
-                "es": "Un solo `..` llega ahí. La ruta tiene dos."
+                "en": "That's where a single `..` takes you. This path has two of them, so you still have one step to go.",
+                "es": "Ahí te lleva un solo `..`. Esta ruta tiene dos, así que te queda un paso más."
               }
             },
             {
@@ -380,8 +388,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The first `..` goes to `~/work` and the second goes to `~`.",
-                "es": "El primer `..` va a `~/work` y el segundo va a `~`."
+                "en": "Right. The first `..` takes you up to `~/work`, and the second one takes you from there up to `~`.",
+                "es": "Eso es. El primer `..` te sube a `~/work`, y el segundo te sube desde ahí hasta `~`."
               }
             },
             {
@@ -391,8 +399,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "That is where you start. A single dot names the current folder.",
-                "es": "Ahí es donde empiezas. Un solo punto nombra la carpeta actual."
+                "en": "That's where you started. You'd stay there with a single dot, which means \"the folder I'm in\".",
+                "es": "Ahí es donde empezaste. Te quedarías ahí con un solo punto, que significa «la carpeta en la que estoy»."
               }
             }
           ]
@@ -406,12 +414,16 @@
       },
       "paragraphs": [
         {
-          "en": "Three rules prevent most damage. Read the whole command before you press Enter, because one flag you missed decides what the command touches. Use the safe form of a destructive command, because `rm -i` asks before each file. Run a listing command before a delete command, because `ls` shows the names that the pattern matches.",
-          "es": "Tres reglas evitan casi todo el daño. Lee el comando completo antes de presionar Enter, porque una opción que no viste decide qué toca el comando. Usa la forma segura de un comando destructivo, porque `rm -i` pregunta antes de cada archivo. Ejecuta un comando de listado antes de uno de borrado, porque `ls` muestra qué nombres coinciden con el patrón."
+          "en": "A graphical desktop often asks \"are you sure?\" and keeps deleted files in a trash. The command line usually does neither: it assumes you meant what you typed. That's what makes it fast, and it's also why a careful second before pressing Enter is worth so much.",
+          "es": "Un escritorio gráfico suele preguntarte «¿seguro?» y guarda en una papelera lo que borras. La línea de comandos normalmente no hace ninguna de las dos cosas: da por hecho que querías decir lo que has escrito. Eso la hace rápida, y también es la razón por la que vale tanto la pena pararse un segundo antes de pulsar Enter."
         },
         {
-          "en": "Never paste a command you do not understand from a web page into a shell with elevated rights. A command that needs sudo can change the whole machine, not one folder.",
-          "es": "Nunca pegues en un intérprete de comandos con permisos elevados un comando que no entiendes, copiado de una página web. Un comando que necesita sudo puede cambiar toda la máquina, no una carpeta."
+          "en": "Three habits prevent most accidents. First, read the whole command before you run it, because one option you overlooked can decide what it touches. Second, when a command deletes things, choose its careful version: `rm -i` asks you about each file before it goes. Third, look before you delete. `ls` with the same names shows you exactly which files you're about to lose, and it changes nothing.",
+          "es": "Tres costumbres evitan casi todos los accidentes. Primera: lee el comando entero antes de ejecutarlo, porque una sola opción que se te pase puede decidir sobre qué actúa. Segunda: si un comando borra cosas, elige su versión prudente; `rm -i` te pregunta por cada archivo antes de borrarlo. Tercera: mira antes de borrar. `ls` con los mismos nombres te enseña exactamente qué archivos estás a punto de perder, y no cambia nada."
+        },
+        {
+          "en": "And one rule for commands you find on the web: if you don't understand it, don't paste it, above all when it starts with `sudo`. That word runs the rest of the line with root's permissions, so a mistake is no longer limited to one of your folders. It can reach the whole machine.",
+          "es": "Y una regla para los comandos que encuentras en la web: si no lo entiendes, no lo pegues, sobre todo si empieza por `sudo`. Esa palabra ejecuta el resto de la línea con los permisos de root, así que un error ya no se queda en una de tus carpetas. Puede llegar a la máquina entera."
         }
       ]
     },
@@ -422,20 +434,28 @@
       },
       "paragraphs": [
         {
-          "en": "In Bash, every command returns a number. Zero means success. Any other number means failure, and each program defines its own codes. The number is in the special variable $?. In PowerShell, $? is true when the last command succeeded. $LASTEXITCODE holds the exit code of the last native program, such as git; a cmdlet such as New-Item does not set it.",
-          "es": "En Bash, cada comando devuelve un número. Cero significa éxito. Cualquier otro número significa fallo, y cada programa define sus códigos. El número está en la variable especial $?. En PowerShell, $? es verdadero cuando el último comando tuvo éxito. $LASTEXITCODE guarda el código de salida del último programa nativo, como git; un cmdlet como New-Item no lo cambia."
+          "en": "How does a program tell another program that something went wrong? A person can read an error message, but a script needs something simpler. So in Bash every command leaves behind a number when it finishes, called its **exit status**.",
+          "es": "¿Cómo le dice un programa a otro que algo ha salido mal? Una persona puede leer un mensaje de error, pero un script necesita algo más simple. Por eso, en Bash, cada comando deja un número al terminar: su **código de salida**."
         },
         {
-          "en": "Build scripts rely on this. A script that stops on the first failure checks the exit status. If you ignore it, a failed build can look like a successful one.",
-          "es": "Los scripts de compilación dependen de esto. Un script que se detiene en el primer fallo revisa el código de salida. Si lo ignoras, una compilación fallida puede parecer exitosa."
+          "en": "Zero means success. Any other number means something failed, and each program chooses what its own numbers mean. That surprises people, because zero often means \"nothing\" or \"false\". Here it makes sense: there's only one way for a command to go well, and there are many ways for it to go wrong. You can read the number of the last command with `echo $?`.",
+          "es": "Cero significa que fue bien. Cualquier otro número significa que algo falló, y cada programa decide qué quieren decir sus números. A mucha gente le sorprende, porque el cero suele significar «nada» o «falso». Aquí tiene sentido: un comando solo puede ir bien de una manera, pero puede ir mal de muchas. El número del último comando se lee con `echo $?`."
+        },
+        {
+          "en": "Now you can see why the exit status matters so much for automation. A good script checks it after each step and stops at the first failure. If it doesn't, the script carries on after an error, does the next steps with missing pieces, and the final message can still look like a success.",
+          "es": "Ahora se entiende por qué el código de salida es tan importante en la automatización. Un buen script lo comprueba después de cada paso y se detiene en el primer fallo. Si no lo hace, sigue adelante después de un error, da los pasos siguientes con piezas que faltan y el mensaje final puede parecer un éxito."
+        },
+        {
+          "en": "PowerShell splits this idea in two. Its `$?` holds true or false: did the last command succeed? The number is in `$LASTEXITCODE`, but only for ordinary programs such as `git`. PowerShell's own commands, like `New-Item`, don't set it.",
+          "es": "PowerShell reparte esta idea en dos. Su `$?` vale verdadero o falso: ¿funcionó el último comando? El número está en `$LASTEXITCODE`, pero solo para programas normales, como `git`. Los comandos propios de PowerShell, como `New-Item`, no lo cambian."
         }
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Make a scratch folder and read the result of each command. Open a terminal first: Terminal on macOS, or your terminal app on Linux. Start in your home folder. The examples use Bash. Linux usually starts Bash, and macOS starts zsh; these commands work in both. On Windows, open WSL or Git Bash first. The lines after each command show the shape of the output; your machine will show its own names.",
-      "es": "Crea una carpeta de pruebas y lee el resultado de cada comando. Abre un terminal primero: Terminal en macOS, o tu aplicación de terminal en Linux. Empieza en tu carpeta personal. Los ejemplos usan Bash. Linux suele iniciar Bash y macOS inicia zsh; estos comandos funcionan en ambos. En Windows, abre WSL o Git Bash primero. Las líneas tras cada comando muestran la forma de la salida; tu máquina mostrará sus propios nombres."
+      "en": "Now try it yourself. You'll make a folder just for practice, so nothing you do here can hurt your real files. Open a terminal: it's called Terminal on macOS, and on Linux it's your terminal app. On Windows, open WSL or Git Bash. Start in your home folder and run the commands one at a time, looking at the prompt after each one. The examples use Bash. macOS normally starts a different shell called zsh, but these commands work the same way in both. The names you see will be the ones on your machine.",
+      "es": "Ahora pruébalo tú. Vas a crear una carpeta solo para practicar, así que nada de lo que hagas aquí puede estropear tus archivos. Abre un terminal: en macOS se llama Terminal, y en Linux es tu aplicación de terminal. En Windows, abre WSL o Git Bash. Empieza en tu carpeta personal y ejecuta los comandos de uno en uno, mirando el símbolo del sistema después de cada uno. Los ejemplos usan Bash. macOS suele arrancar otro intérprete, llamado zsh, pero estos comandos funcionan igual en los dos. Los nombres que veas serán los de tu máquina."
     },
     "steps": [
       {
@@ -443,8 +463,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints the current folder as an absolute path.",
-          "es": "Muestra la carpeta actual como ruta absoluta."
+          "en": "Where am I? `pwd` (\"print working directory\") prints your current folder as an absolute path. It's always a safe command to run.",
+          "es": "¿Dónde estoy? `pwd` (de «print working directory») muestra tu carpeta actual como ruta absoluta. Es un comando que siempre puedes ejecutar sin riesgo."
         }
       },
       {
@@ -452,8 +472,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Creates the folder chain, then moves into it.",
-          "es": "Crea la cadena de carpetas y entra en ella."
+          "en": "Creates `sandbox` and, inside it, `session-01`. The `-p` option creates both at once. Then, only if that worked, `cd` moves you inside.",
+          "es": "Crea `sandbox` y, dentro, `session-01`. La opción `-p` crea las dos de una vez. Después, solo si eso ha funcionado, `cd` te lleva dentro."
         }
       },
       {
@@ -461,8 +481,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Now ends with /sandbox/session-01.",
-          "es": "Ahora termina en /sandbox/session-01."
+          "en": "The answer has changed: it now ends with `/sandbox/session-01`. The prompt shows it too.",
+          "es": "La respuesta ha cambiado: ahora termina en `/sandbox/session-01`. El símbolo del sistema también lo muestra."
         }
       },
       {
@@ -470,8 +490,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Creates an empty file.",
-          "es": "Crea un archivo vacío."
+          "en": "Creates an empty file here. No message means it worked.",
+          "es": "Crea aquí un archivo vacío. Si no sale ningún mensaje, es que ha funcionado."
         }
       },
       {
@@ -479,8 +499,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Lists every entry, with permissions and size.",
-          "es": "Lista todas las entradas, con permisos y tamaño."
+          "en": "Lists everything in this folder, with permissions and sizes. You'll also see `.` and `..`, the two short names you just met.",
+          "es": "Lista todo lo que hay en esta carpeta, con permisos y tamaños. También verás `.` y `..`, las dos abreviaturas que acabas de conocer."
         }
       },
       {
@@ -488,8 +508,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Moves up two levels, to your home folder.",
-          "es": "Sube dos niveles, a tu carpeta personal."
+          "en": "Goes up twice, so you're back in your home folder.",
+          "es": "Sube dos veces, así que vuelves a tu carpeta personal."
         }
       },
       {
@@ -497,8 +517,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Lists the sandbox folder from your home folder, using a relative path.",
-          "es": "Lista la carpeta sandbox desde tu carpeta personal, con una ruta relativa."
+          "en": "Looks inside `sandbox` without moving there. It's a relative path, and it works because you're in your home folder.",
+          "es": "Mira dentro de `sandbox` sin entrar. Es una ruta relativa, y funciona porque estás en tu carpeta personal."
         }
       },
       {
@@ -506,19 +526,19 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "A command that fails, then its exit status: 1.",
-          "es": "Un comando que falla y luego su código de salida: 1."
+          "en": "`false` is a command that does nothing except fail, which is handy for practice. The second command prints its exit status: 1.",
+          "es": "`false` es un comando que no hace nada más que fallar, y viene muy bien para practicar. El segundo comando muestra su código de salida: 1."
         }
       }
     ],
     "notes": [
       {
-        "en": "The && between two commands runs the second only when the first succeeds. That is the exit status in use.",
-        "es": "El && entre dos comandos ejecuta el segundo solo si el primero tiene éxito. Ese es el código de salida en uso."
+        "en": "Look again at the `&&` in the second command. It means \"run the next one only if this one succeeded\", and to decide that, the shell looks at the exit status. So you've already used it: if `mkdir` had failed, you'd never have moved into the wrong place.",
+        "es": "Vuelve a mirar el `&&` del segundo comando. Significa «ejecuta el siguiente solo si este ha funcionado», y para decidirlo el intérprete mira el código de salida. Así que ya lo has usado: si `mkdir` hubiera fallado, nunca habrías entrado en el lugar equivocado."
       },
       {
-        "en": "With PowerShell, use New-Item -ItemType Directory, Set-Location, New-Item -ItemType File, and Get-ChildItem. The concepts are identical.",
-        "es": "Con PowerShell, usa New-Item -ItemType Directory, Set-Location, New-Item -ItemType File y Get-ChildItem. Los conceptos son idénticos."
+        "en": "In PowerShell, use `New-Item -ItemType Directory` to create a folder, `Set-Location` to move, `New-Item -ItemType File` to create a file and `Get-ChildItem` to list. The names are longer, but the ideas are the ones you've just practised.",
+        "es": "En PowerShell, usa `New-Item -ItemType Directory` para crear una carpeta, `Set-Location` para moverte, `New-Item -ItemType File` para crear un archivo y `Get-ChildItem` para listar. Los nombres son más largos, pero las ideas son las que acabas de practicar."
       }
     ]
   },
@@ -526,34 +546,34 @@
     {
       "id": "M01.L1.P1",
       "question": {
-        "en": "You are in /home/ana/course, and your home folder is /home/ana. Which of these names /home/ana/course/data? Choose all that apply: data, ./data, ../course/data, ~/course/data.",
-        "es": "Estás en /home/ana/course, y tu carpeta personal es /home/ana. ¿Cuáles de estas rutas nombran /home/ana/course/data? Elige todas: data, ./data, ../course/data, ~/course/data."
+        "en": "You're in `/home/ana/course`, and your home folder is `/home/ana`. Which of these lead to `/home/ana/course/data`? There may be more than one: `data`, `./data`, `../course/data`, `~/course/data`.",
+        "es": "Estás en `/home/ana/course`, y tu carpeta personal es `/home/ana`. ¿Cuáles de estas rutas llevan a `/home/ana/course/data`? Puede haber más de una: `data`, `./data`, `../course/data`, `~/course/data`."
       },
       "answer": {
-        "en": "All four. data and ./data are relative to the current folder. ../course/data goes up one level and back down. ~/course/data starts at your home folder, /home/ana.",
-        "es": "Las cuatro. data y ./data son relativas a la carpeta actual. ../course/data sube un nivel y baja otra vez. ~/course/data empieza en tu carpeta personal, /home/ana."
+        "en": "All four of them. `data` and `./data` both start right where you are. `../course/data` takes a detour: it goes up to `/home/ana` and comes back down into `course`. And `~/course/data` starts at your home folder, `/home/ana`. If you walk each path one step at a time, you'll see them all arrive at the same door.",
+        "es": "Las cuatro. `data` y `./data` empiezan justo donde estás. `../course/data` da un rodeo: sube a `/home/ana` y vuelve a bajar a `course`. Y `~/course/data` empieza en tu carpeta personal, `/home/ana`. Si recorres cada ruta paso a paso, verás que todas llegan a la misma puerta."
       }
     },
     {
       "id": "M01.L1.P2",
       "question": {
-        "en": "A script runs three commands in a row. The second one fails. What happens with &&, and what happens with ;?",
-        "es": "Un script ejecuta tres comandos seguidos. El segundo falla. ¿Qué pasa con && y qué pasa con ;?"
+        "en": "A script runs three commands one after another, and the second one fails. What happens if they're joined with `&&`? And what if they're joined with `;`?",
+        "es": "Un script ejecuta tres comandos seguidos y el segundo falla. ¿Qué pasa si están unidos con `&&`? ¿Y si están unidos con `;`?"
       },
       "answer": {
-        "en": "With && the third command does not run, because the second returned a non-zero status. With ; the third command runs anyway, because ; ignores the exit status. For a build pipeline, && is the safe default.",
-        "es": "Con && el tercer comando no se ejecuta, porque el segundo devolvió un estado distinto de cero. Con ; el tercer comando se ejecuta igual, porque ; ignora el código de salida. Para una cadena de compilación, && es lo seguro por defecto."
+        "en": "With `&&` the third command doesn't run, because the second one left a number other than zero. With `;` it runs anyway: the semicolon only means \"and then\", and nobody looks at the exit status. When each step needs the one before it, as in a script that builds something, `&&` is the safer choice.",
+        "es": "Con `&&` el tercero no se ejecuta, porque el segundo dejó un número distinto de cero. Con `;` se ejecuta igualmente: el punto y coma solo significa «y luego», y nadie mira el código de salida. Cuando cada paso necesita al anterior, como en un script que construye algo, `&&` es la opción más segura."
       }
     },
     {
       "id": "M01.L1.P3",
       "question": {
-        "en": "Why is `rm -rf data/` dangerous when the current folder is wrong, and what do you run first?",
-        "es": "¿Por qué es peligroso `rm -rf data/` cuando la carpeta actual es incorrecta, y qué ejecutas primero?"
+        "en": "Suppose you're not in the folder you think you're in. Why is `rm -rf data/` so dangerous then, and what would you run first?",
+        "es": "Supón que no estás en la carpeta en la que crees. ¿Por qué es entonces tan peligroso `rm -rf data/`, y qué ejecutarías primero?"
       },
       "answer": {
-        "en": "The path is relative, so it deletes data/ in whatever folder you are in, with no prompt and no undo. Run `pwd` and `ls data` first. Prefer `rm -ri`, or name the absolute path.",
-        "es": "La ruta es relativa, así que borra data/ en la carpeta en la que estés, sin pregunta y sin deshacer. Ejecuta `pwd` y `ls data` primero. Prefiere `rm -ri` o escribe la ruta absoluta."
+        "en": "`data/` is a relative path, so the command deletes whichever `data` folder happens to be where you are. It doesn't ask, and there's no way back. Run `pwd` first to see where you are and `ls data` to see what you'd lose. It's also safer to use `rm -ri`, which asks about each item, or to write the absolute path, which can't mean a different folder.",
+        "es": "`data/` es una ruta relativa, así que el comando borra la carpeta `data` que haya en el lugar donde estés, sea cual sea. No pregunta y no hay vuelta atrás. Ejecuta primero `pwd` para ver dónde estás y `ls data` para ver qué perderías. También es más seguro usar `rm -ri`, que pregunta por cada elemento, o escribir la ruta absoluta, que no puede referirse a otra carpeta."
       },
       "code": {
         "text": "pwd\nls data",

@@ -82,7 +82,26 @@ function withLinks(part: string, offset: number, links: readonly TextLink[]): Re
   return nodes;
 }
 
-/** Show text from the content files. A part between backticks is code or a formula. */
+/** A new term in a lesson, such as `**functor**`. The text has the marks only outside code. */
+const TERM = /(\*\*[^*\s][^*]*\*\*)/;
+
+function withTerms(part: string, offset: number, links: readonly TextLink[]): ReactNode {
+  let at = offset;
+  return part.split(TERM).map((piece, index) => {
+    const start = at;
+    at += piece.length;
+    return index % 2 === 0 ? (
+      <Fragment key={index}>{withLinks(piece, start, links)}</Fragment>
+    ) : (
+      <strong key={index}>{withLinks(piece.slice(2, -2), start + 2, links)}</strong>
+    );
+  });
+}
+
+/**
+ * Show text from the content files. A part between backticks is code or a formula, and a part
+ * between double asterisks is a new term in bold.
+ */
 export function InlineText({ text, plain = false }: { text: string; plain?: boolean }) {
   const linksFor = useContext(LessonLinks);
   const links = plain || linksFor === null ? [] : linksFor(text);
@@ -90,7 +109,7 @@ export function InlineText({ text, plain = false }: { text: string; plain?: bool
   return text.split(CODE_SPAN).map((part, index) => {
     const start = offset;
     offset += part.length;
-    if (index % 2 === 0) return <Fragment key={index}>{withLinks(part, start, links)}</Fragment>;
+    if (index % 2 === 0) return <Fragment key={index}>{withTerms(part, start, links)}</Fragment>;
     const inner = part.startsWith('``') ? part.slice(2, -2).trim() : part.slice(1, -1);
     return isFormula(inner) ? (
       <Formula text={inner} key={index} />
