@@ -18025,12 +18025,12 @@
         {
           "id": "option-or-result",
           "title": {
-            "en": "Select the type of a failure",
-            "es": "Elige el tipo de un fallo"
+            "en": "Three functions, three ways to fail",
+            "es": "Tres funciones, tres maneras de fallar"
           },
           "prompt": {
-            "en": "Three fictional functions can fail. (1) `findRoom(code)` looks for a room in a table. (2) `checkForm(data)` refuses a form for one of three reasons, and the person must see the reason. (3) `lastOf(list)` is called only after a check that the list is not empty. Select an option, a result or an exception for each one. Give a reason. Write the type of `checkForm`.",
-            "es": "Tres funciones ficticias pueden fallar. (1) `findRoom(code)` busca una sala en una tabla. (2) `checkForm(data)` rechaza un formulario por uno de tres motivos, y la persona debe ver el motivo. (3) `lastOf(list)` se llama solo después de comprobar que la lista no está vacía. Elige una opción, un resultado o una excepción para cada una. Da una razón. Escribe el tipo de `checkForm`."
+            "en": "Three fictional functions can go wrong. (1) `findRoom(code)` looks for a room in a table. (2) `checkForm(data)` turns a form down for one of three reasons, and the person has to see which. (3) `lastOf(list)` is only called after somebody has made sure that the list isn't empty. An option, a result or an exception: which goes where, and why? Write the type of `checkForm`.",
+            "es": "Tres funciones ficticias pueden fallar. (1) `findRoom(code)` busca una sala en una tabla. (2) `checkForm(data)` rechaza un formulario por uno de tres motivos, y la persona tiene que ver cuál. (3) `lastOf(list)` solo se llama después de que alguien se haya asegurado de que la lista no está vacía. Una opción, un resultado o una excepción: ¿qué va en cada sitio y por qué? Escribe el tipo de `checkForm`."
           },
           "bankItemIds": [
             "B-TS18-0009"
@@ -18040,32 +18040,32 @@
               "id": "option",
               "points": 5,
               "text": {
-                "en": "Selects an option for one reason.",
-                "es": "Elige una opción cuando hay un solo motivo."
+                "en": "You notice where there's only a single reason.",
+                "es": "Notas dónde hay un único motivo."
               }
             },
             {
               "id": "result",
               "points": 5,
               "text": {
-                "en": "Selects a result for the form.",
-                "es": "Elige un resultado para el formulario."
+                "en": "You give the person at the form their reason.",
+                "es": "Das su motivo a quien rellena el formulario."
               }
             },
             {
               "id": "exception",
               "points": 5,
               "text": {
-                "en": "Selects an exception for a mistake of the program.",
-                "es": "Elige una excepción para un error del programa."
+                "en": "You notice where only the program can be at fault.",
+                "es": "Notas dónde solo puede tener la culpa el programa."
               }
             },
             {
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Writes the three reasons in the type.",
-                "es": "Escribe los tres motivos en el tipo."
+                "en": "You write the possible reasons into the type.",
+                "es": "Escribes en el tipo los motivos posibles."
               }
             }
           ],
@@ -18073,38 +18073,54 @@
             {
               "id": "find-room-choice",
               "prompt": {
-                "en": "Does `findRoom` need an option, a result or an exception? Give one word.",
-                "es": "¿Necesita `findRoom` una opción, un resultado o una excepción? Da una palabra."
+                "en": "What suits `findRoom`: an option, a result or an exception?",
+                "es": "¿Qué le va bien a `findRoom`: una opción, un resultado o una excepción?"
               },
               "answers": [
                 "option",
                 "opción",
                 "opcion"
-              ]
+              ],
+              "hint": {
+                "en": "How many reasons are there for not finding a room?",
+                "es": "¿Cuántos motivos hay para no encontrar una sala?"
+              },
+              "why": {
+                "en": "The room is there or it isn't. \"Nothing\" says it all, so an option is enough.",
+                "es": "La sala está o no está. Con «nada» queda todo dicho, así que basta una opción."
+              }
             },
             {
               "id": "form-reason-count",
               "prompt": {
-                "en": "How many different errors does the type of `checkForm` have? Give a number.",
-                "es": "¿Cuántos errores distintos tiene el tipo de `checkForm`? Da un número."
+                "en": "How many different errors appear in the type of `checkForm`?",
+                "es": "¿Cuántos errores distintos aparecen en el tipo de `checkForm`?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "One for each reason that the person may get to see.",
+                "es": "Uno por cada motivo que la persona puede llegar a ver."
+              },
+              "why": {
+                "en": "There are three reasons, so three texts in the union.",
+                "es": "Hay tres motivos, así que tres textos en la unión."
+              }
             }
           ]
         },
         {
           "id": "join-two-steps",
           "title": {
-            "en": "Join two steps that can fail",
-            "es": "Une dos pasos que pueden fallar"
+            "en": "First a number, then half of it",
+            "es": "Primero un número, después la mitad"
           },
           "prompt": {
-            "en": "Use the type `Outcome<E, A>` of the lesson. The first step reads a text as a whole number: `number(text)` gives the error `'not-a-number'`. The second step, `half(n)`, gives the error `'odd'` for an odd number. Write the two steps and join them with `then`. Give the result for `'8'`, `'7'` and `'x'`, and the type of the error.",
-            "es": "Usa el tipo `Outcome<E, A>` de la lección. El primer paso lee un texto como un número entero: `number(text)` da el error `'not-a-number'`. El segundo paso, `half(n)`, da el error `'odd'` con un número impar. Escribe los dos pasos y únelos con `then`. Da el resultado con `'8'`, `'7'` y `'x'`, y el tipo del error."
+            "en": "Take `Outcome<E, A>` from the lesson. The first step, `number(text)`, reads a whole number from a text, and its error is `'not-a-number'`. The second step, `half(n)`, gives half of it, and for an odd number the error `'odd'`. Write both, and join them with `then`. What do `'8'`, `'7'` and `'x'` give? And what's the type of the error?",
+            "es": "Toma `Outcome<E, A>` de la lección. El primer paso, `number(text)`, lee un número entero de un texto, y su error es `'not-a-number'`. El segundo paso, `half(n)`, da la mitad y, con un número impar, el error `'odd'`. Escribe los dos y únelos con `then`. ¿Qué dan `'8'`, `'7'` y `'x'`? ¿Y cuál es el tipo del error?"
           },
           "bankItemIds": [
             "B-MA05-0049"
@@ -18114,32 +18130,32 @@
               "id": "steps",
               "points": 5,
               "text": {
-                "en": "Writes two steps with their own errors.",
-                "es": "Escribe dos pasos con sus propios errores."
+                "en": "You write each step with an error of its own.",
+                "es": "Escribes cada paso con su propio error."
               }
             },
             {
               "id": "join",
               "points": 5,
               "text": {
-                "en": "Joins the steps with `then`.",
-                "es": "Une los pasos con `then`."
+                "en": "You leave it to `then` to join them.",
+                "es": "Dejas que los una `then`."
               }
             },
             {
               "id": "results",
               "points": 5,
               "text": {
-                "en": "Gives the three correct results.",
-                "es": "Da los tres resultados correctos."
+                "en": "You follow three texts through both steps.",
+                "es": "Sigues tres textos por los dos pasos."
               }
             },
             {
               "id": "union",
               "points": 5,
               "text": {
-                "en": "Gives the union of the errors.",
-                "es": "Da la unión de los errores."
+                "en": "You write down which errors are possible in the end.",
+                "es": "Escribes qué errores son posibles al final."
               }
             }
           ],
@@ -18147,39 +18163,55 @@
             {
               "id": "half-of-eight",
               "prompt": {
-                "en": "Give the value for the text `'8'`.",
-                "es": "Da el valor con el texto `'8'`."
+                "en": "Which value comes out for the text `'8'`?",
+                "es": "¿Qué valor sale con el texto `'8'`?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Both steps go well. What does the second one do?",
+                "es": "Los dos pasos van bien. ¿Qué hace el segundo?"
+              },
+              "why": {
+                "en": "The text becomes the number 8, and half of that is 4.",
+                "es": "El texto se convierte en el número 8, y su mitad es 4."
+              }
             },
             {
               "id": "error-of-seven",
               "prompt": {
-                "en": "Give the error for the text `'7'`.",
-                "es": "Da el error con el texto `'7'`."
+                "en": "Which error comes out for the text `'7'`?",
+                "es": "¿Qué error sale con el texto `'7'`?"
               },
               "answers": [
                 "odd",
                 "'odd'",
                 "\"odd\"",
                 "`odd`"
-              ]
+              ],
+              "hint": {
+                "en": "The first step is content. And the second?",
+                "es": "El primer paso está conforme. ¿Y el segundo?"
+              },
+              "why": {
+                "en": "`'7'` is a number all right, but it can't be halved without a rest.",
+                "es": "`'7'` sí es un número, pero no se puede partir por la mitad sin que sobre nada."
+              }
             }
           ]
         },
         {
           "id": "sort-the-failures",
           "title": {
-            "en": "Put each failure in a group",
-            "es": "Pon cada fallo en un grupo"
+            "en": "Whose turn is it?",
+            "es": "¿A quién le toca?"
           },
           "prompt": {
-            "en": "A fictional program books a room. Four failures occur: (a) the person writes 31 February; (b) the network is not available for 5 seconds; (c) a function reads a field of `undefined`; (d) the person selects a room that does not exist. Use the groups `input`, `temporary` and `defect`. For each failure, say who acts and what the person sees.",
-            "es": "Un programa ficticio reserva una sala. Ocurren cuatro fallos: (a) la persona escribe el 31 de febrero; (b) la red no está disponible durante 5 segundos; (c) una función lee un campo de `undefined`; (d) la persona elige una sala que no existe. Usa los grupos `input`, `temporary` y `defect`. En cada fallo, di quién actúa y qué ve la persona."
+            "en": "A fictional program books rooms. Four things go wrong: (a) somebody enters 31 February; (b) the network is gone for 5 seconds; (c) a function reads a field of `undefined`; (d) somebody picks a room that doesn't exist. Sort them into `input`, `temporary` and `defect`. For each, who has to act, and what does the person at the screen get to read?",
+            "es": "Un programa ficticio reserva salas. Fallan cuatro cosas: (a) alguien escribe 31 de febrero; (b) la red desaparece durante 5 segundos; (c) una función lee un campo de `undefined`; (d) alguien elige una sala que no existe. Repártelas entre `input`, `temporary` y `defect`. En cada caso, ¿quién tiene que actuar y qué lee la persona que está ante la pantalla?"
           },
           "bankItemIds": [
             "B-TS18-0010"
@@ -18189,32 +18221,32 @@
               "id": "input",
               "points": 5,
               "text": {
-                "en": "Finds the two failures of the input.",
-                "es": "Encuentra los dos fallos de la entrada."
+                "en": "You see what the person can put right themselves.",
+                "es": "Ves qué puede corregir la propia persona."
               }
             },
             {
               "id": "temporary",
               "points": 5,
               "text": {
-                "en": "Finds the failure that a later try can correct.",
-                "es": "Encuentra el fallo que un intento posterior puede corregir."
+                "en": "You see where it's enough to wait.",
+                "es": "Ves dónde basta con esperar."
               }
             },
             {
               "id": "defect",
               "points": 5,
               "text": {
-                "en": "Finds the mistake of the program.",
-                "es": "Encuentra el error del programa."
+                "en": "You see where only a programmer can help.",
+                "es": "Ves dónde solo puede ayudar un programador."
               }
             },
             {
               "id": "messages",
               "points": 5,
               "text": {
-                "en": "Gives a useful message for each group.",
-                "es": "Da un mensaje útil en cada grupo."
+                "en": "You write messages that somebody can do something with.",
+                "es": "Escribes mensajes con los que alguien puede hacer algo."
               }
             }
           ],
@@ -18222,39 +18254,55 @@
             {
               "id": "input-failure-count",
               "prompt": {
-                "en": "How many of the four failures are in the group `input`? Give a number.",
-                "es": "¿Cuántos de los cuatro fallos están en el grupo `input`? Da un número."
+                "en": "How many of the four belong in the group `input`?",
+                "es": "¿Cuántas de las cuatro van en el grupo `input`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "What can you correct at the keyboard?",
+                "es": "¿Qué se puede corregir con el teclado?"
+              },
+              "why": {
+                "en": "The date and the room, so (a) and (d).",
+                "es": "La fecha y la sala, así que (a) y (d)."
+              }
             },
             {
               "id": "network-group",
               "prompt": {
-                "en": "Give the group of failure (b).",
-                "es": "Da el grupo del fallo (b)."
+                "en": "Which group does (b) belong in?",
+                "es": "¿En qué grupo va (b)?"
               },
               "answers": [
                 "temporary",
                 "'temporary'",
                 "\"temporary\"",
                 "`temporary`"
-              ]
+              ],
+              "hint": {
+                "en": "What's the situation 6 seconds later?",
+                "es": "¿Cuál es la situación 6 segundos después?"
+              },
+              "why": {
+                "en": "The network comes back by itself, so it's worth trying again.",
+                "es": "La red vuelve sola, así que merece la pena volver a intentarlo."
+              }
             }
           ]
         },
         {
           "id": "count-the-tries",
           "title": {
-            "en": "Count the calls of a retry",
-            "es": "Cuenta las llamadas de un reintento"
+            "en": "How often does the telephone ring?",
+            "es": "¿Cuántas veces suena el teléfono?"
           },
           "prompt": {
-            "en": "Use `retry(ask, tries)` of the lesson with `tries` equal to 5. Office A never answers. Office B gives no answer two times and then gives 40. Office C gives a failure of the group `input`. Give the number of calls and the result for each office. Then say what happens if a person puts the failure of office C in the group `temporary`.",
-            "es": "Usa `retry(ask, tries)` de la lección con `tries` igual a 5. La oficina A nunca responde. La oficina B no responde dos veces y después da 40. La oficina C da un fallo del grupo `input`. Da el número de llamadas y el resultado en cada oficina. Después di qué ocurre si una persona pone el fallo de la oficina C en el grupo `temporary`."
+            "en": "You use `retry(ask, tries)` from the lesson, with 5 for `tries`. Office A never answers. Office B doesn't answer two times, and then says 40. Office C reports a failure in the group `input`. For each office: how many calls, and what's the result? Then somebody puts the failure of office C into the group `temporary`. What changes?",
+            "es": "Usas `retry(ask, tries)` de la lección, con 5 para `tries`. La oficina A no responde nunca. La oficina B no responde dos veces y después dice 40. La oficina C comunica un fallo del grupo `input`. Con cada oficina: ¿cuántas llamadas y cuál es el resultado? Después alguien pone el fallo de la oficina C en el grupo `temporary`. ¿Qué cambia?"
           },
           "bankItemIds": [
             "B-TS03-0005"
@@ -18264,32 +18312,32 @@
               "id": "never",
               "points": 5,
               "text": {
-                "en": "Counts five calls for office A.",
-                "es": "Cuenta cinco llamadas en la oficina A."
+                "en": "You know when `retry` gives up on office A.",
+                "es": "Sabes cuándo se rinde `retry` con la oficina A."
               }
             },
             {
               "id": "later",
               "points": 5,
               "text": {
-                "en": "Counts three calls for office B.",
-                "es": "Cuenta tres llamadas en la oficina B."
+                "en": "You count the calls until office B answers.",
+                "es": "Cuentas las llamadas hasta que responde la oficina B."
               }
             },
             {
               "id": "input",
               "points": 5,
               "text": {
-                "en": "Counts one call for office C.",
-                "es": "Cuenta una llamada en la oficina C."
+                "en": "You see why office C gets no second call.",
+                "es": "Ves por qué la oficina C no recibe otra llamada."
               }
             },
             {
               "id": "wrong",
               "points": 5,
               "text": {
-                "en": "Explains the effect of the wrong group.",
-                "es": "Explica el efecto del grupo incorrecto."
+                "en": "You say what a failure in the wrong group costs.",
+                "es": "Dices qué cuesta un fallo en el grupo equivocado."
               }
             }
           ],
@@ -18297,38 +18345,54 @@
             {
               "id": "office-b-calls",
               "prompt": {
-                "en": "How many calls does office B get? Give a number.",
-                "es": "¿Cuántas llamadas recibe la oficina B? Da un número."
+                "en": "How many calls does office B get?",
+                "es": "¿Cuántas llamadas recibe la oficina B?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Count the failed ones, and don't forget the good one.",
+                "es": "Cuenta las fallidas y no olvides la buena."
+              },
+              "why": {
+                "en": "Two without an answer, and the third gives 40.",
+                "es": "Dos sin respuesta, y la tercera da 40."
+              }
             },
             {
               "id": "office-a-calls",
               "prompt": {
-                "en": "How many calls does office A get? Give a number.",
-                "es": "¿Cuántas llamadas recibe la oficina A? Da un número."
+                "en": "How many calls does office A get?",
+                "es": "¿Cuántas llamadas recibe la oficina A?"
               },
               "answers": [
                 "5",
                 "five",
                 "cinco"
-              ]
+              ],
+              "hint": {
+                "en": "Does the first call count as a try?",
+                "es": "¿Cuenta la primera llamada como intento?"
+              },
+              "why": {
+                "en": "`tries` is the number of calls altogether, the first included, so 5.",
+                "es": "`tries` es el número de llamadas en total, contando la primera, así que 5."
+              }
             }
           ]
         },
         {
           "id": "result-with-groups",
           "title": {
-            "en": "Give the errors of a step their group",
-            "es": "Da su grupo a los errores de un paso"
+            "en": "From a reason to a group",
+            "es": "De un motivo a un grupo"
           },
           "prompt": {
-            "en": "A fictional step gives `Outcome<'no-page' | 'busy' | 'closed-account', number>`. `'busy'` can disappear after some seconds. The other two need the person. Write `groupOf(reason)`, which gives `'input'` or `'temporary'`, with one `switch` that has a case for each reason. Then write `shouldRepeat(outcome)`. Say what the compiler reports when the step gets the new error `'no-rights'`. Say what a `default` case changes.",
-            "es": "Un paso ficticio da `Outcome<'no-page' | 'busy' | 'closed-account', number>`. `'busy'` puede desaparecer después de unos segundos. Los otros dos necesitan a la persona. Escribe `groupOf(reason)`, que da `'input'` o `'temporary'`, con un solo `switch` que tiene un caso para cada motivo. Después escribe `shouldRepeat(outcome)`. Di de qué informa el compilador cuando el paso recibe el error nuevo `'no-rights'`. Di qué cambia un caso `default`."
+            "en": "A fictional step gives `Outcome<'no-page' | 'busy' | 'closed-account', number>`. `'busy'` often goes away after a few seconds. For the other two, the person has to do something. Write `groupOf(reason)`, which says `'input'` or `'temporary'`, with a `switch` that has a case for every reason. Then write `shouldRepeat(outcome)`. One day the step gets a new error, `'no-rights'`. What does the compiler say? And what would it say if you had a `default`?",
+            "es": "Un paso ficticio da `Outcome<'no-page' | 'busy' | 'closed-account', number>`. `'busy'` suele desaparecer a los pocos segundos. Con los otros dos, tiene que hacer algo la persona. Escribe `groupOf(reason)`, que dice `'input'` o `'temporary'`, con un `switch` que tenga un caso para cada motivo. Escribe después `shouldRepeat(outcome)`. Un día, el paso recibe un error nuevo, `'no-rights'`. ¿Qué dice el compilador? ¿Y qué diría si tuvieras un `default`?"
           },
           "bankItemIds": [
             "B-TS09-0013"
@@ -18338,32 +18402,32 @@
               "id": "groups",
               "points": 5,
               "text": {
-                "en": "Gives each reason its group.",
-                "es": "Da a cada motivo su grupo."
+                "en": "You sort every reason into its group.",
+                "es": "Pones cada motivo en su grupo."
               }
             },
             {
               "id": "repeat",
               "points": 5,
               "text": {
-                "en": "Repeats only a temporary error.",
-                "es": "Repite solo un error temporal."
+                "en": "You repeat only where waiting helps.",
+                "es": "Repites solo donde ayuda esperar."
               }
             },
             {
               "id": "compiler",
               "points": 5,
               "text": {
-                "en": "Says what the compiler reports for the new error.",
-                "es": "Dice de qué informa el compilador con el error nuevo."
+                "en": "You say where the compiler stops you after the new error.",
+                "es": "Dices dónde te detiene el compilador tras el error nuevo."
               }
             },
             {
               "id": "default",
               "points": 5,
               "text": {
-                "en": "Uses no `default`, or explains its risk.",
-                "es": "No usa `default`, o explica su riesgo."
+                "en": "You explain what a `default` would keep quiet about.",
+                "es": "Explicas qué se callaría un `default`."
               }
             }
           ],
@@ -18371,25 +18435,41 @@
             {
               "id": "repeat-closed-account",
               "prompt": {
-                "en": "Does `shouldRepeat` repeat after `'closed-account'`? Answer yes or no.",
-                "es": "¿Repite `shouldRepeat` después de `'closed-account'`? Responde sí o no."
+                "en": "Does `shouldRepeat` try again after `'closed-account'`?",
+                "es": "¿Lo vuelve a intentar `shouldRepeat` después de `'closed-account'`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "Will the account be open again in ten seconds?",
+                "es": "¿Volverá a estar abierta la cuenta dentro de diez segundos?"
+              },
+              "why": {
+                "en": "That's a matter for the person, so it's in `input`, and only `temporary` is repeated.",
+                "es": "Es asunto de la persona, así que está en `input`, y solo se repite `temporary`."
+              }
             },
             {
               "id": "busy-group",
               "prompt": {
-                "en": "Give the result of `groupOf('busy')`.",
-                "es": "Da el resultado de `groupOf('busy')`."
+                "en": "What does `groupOf('busy')` give?",
+                "es": "¿Qué da `groupOf('busy')`?"
               },
               "answers": [
                 "temporary",
                 "'temporary'",
                 "\"temporary\"",
                 "`temporary`"
-              ]
+              ],
+              "hint": {
+                "en": "There are only two possible answers. Which of them means \"wait a little\"?",
+                "es": "Solo hay dos respuestas posibles. ¿Cuál significa «espera un poco»?"
+              },
+              "why": {
+                "en": "It often goes away by itself, and that's just what `temporary` means.",
+                "es": "Suele desaparecer solo, y eso es justo lo que significa `temporary`."
+              }
             }
           ]
         }

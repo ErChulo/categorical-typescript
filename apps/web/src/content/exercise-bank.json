@@ -8358,16 +8358,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Three fictional functions can fail. (1) `findRoom(code)` looks for a room in a table. (2) `checkForm(data)` refuses a form for one of three reasons, and the person must see the reason. (3) `lastOf(list)` is called only after a check that the list is not empty. Select an option, a result or an exception for each one. Give a reason. Write the type of `checkForm`.",
-        "es": "Tres funciones ficticias pueden fallar. (1) `findRoom(code)` busca una sala en una tabla. (2) `checkForm(data)` rechaza un formulario por uno de tres motivos, y la persona debe ver el motivo. (3) `lastOf(list)` se llama solo después de comprobar que la lista no está vacía. Elige una opción, un resultado o una excepción para cada una. Da una razón. Escribe el tipo de `checkForm`."
+        "en": "Three fictional functions can go wrong. (1) `findRoom(code)` looks for a room in a table. (2) `checkForm(data)` turns a form down for one of three reasons, and the person has to see which. (3) `lastOf(list)` is only called after somebody has made sure that the list isn't empty. An option, a result or an exception: which goes where, and why? Write the type of `checkForm`.",
+        "es": "Tres funciones ficticias pueden fallar. (1) `findRoom(code)` busca una sala en una tabla. (2) `checkForm(data)` rechaza un formulario por uno de tres motivos, y la persona tiene que ver cuál. (3) `lastOf(list)` solo se llama después de que alguien se haya asegurado de que la lista no está vacía. Una opción, un resultado o una excepción: ¿qué va en cada sitio y por qué? Escribe el tipo de `checkForm`."
       },
       "solution": {
-        "en": "(1) An option, `Room | undefined`: there is only one reason. (2) A result: `(data: unknown) => Outcome<'no-name' | 'no-date' | 'wrong-date', Form>`. (3) An exception: an empty list here is a mistake of the program, and no input of a person can correct it.",
-        "es": "(1) Una opción, `Room | undefined`: hay solo un motivo. (2) Un resultado: `(data: unknown) => Outcome<'no-name' | 'no-date' | 'wrong-date', Form>`. (3) Una excepción: aquí una lista vacía es un error del programa, y ninguna entrada de una persona puede corregirla."
+        "en": "(1) An option, `Room | undefined`. There's nothing to explain: the room isn't there. (2) A result: `(data: unknown) => Outcome<'no-name' | 'no-date' | 'wrong-date', Form>`. (3) An exception. If the list is empty all the same, then somebody made a mistake in the program, and there's nothing that anybody could type to put it right.",
+        "es": "(1) Una opción, `Room | undefined`. No hay nada que explicar: la sala no está. (2) Un resultado: `(data: unknown) => Outcome<'no-name' | 'no-date' | 'wrong-date', Form>`. (3) Una excepción. Si la lista está vacía a pesar de todo, alguien se ha equivocado en el programa, y no hay nada que se pueda teclear para arreglarlo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Selects an option for one reason. Selects a result for the form. Selects an exception for a mistake of the program. Writes the three reasons in the type.",
-        "es": "Una respuesta completa cumple cuatro criterios. Elige una opción cuando hay un solo motivo. Elige un resultado para el formulario. Elige una excepción para un error del programa. Escribe los tres motivos en el tipo."
+        "en": "A complete answer does four things. You notice where there's only a single reason. You give the person at the form their reason. You notice where only the program can be at fault. You write the possible reasons into the type.",
+        "es": "Una respuesta completa hace cuatro cosas. Notas dónde hay un único motivo. Das su motivo a quien rellena el formulario. Notas dónde solo puede tener la culpa el programa. Escribes en el tipo los motivos posibles."
       },
       "fixtures": [
         "M38-FIND-ROOM-CHOICE",
@@ -8375,8 +8375,8 @@
       ],
       "hints": [
         {
-          "en": "Who needs the reason?",
-          "es": "¿Quién necesita el motivo?"
+          "en": "Is there somebody who would like to know the reason?",
+          "es": "¿Hay alguien que quiera saber el motivo?"
         }
       ]
     },
@@ -8402,16 +8402,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Use the type `Outcome<E, A>` of the lesson. The first step reads a text as a whole number: `number(text)` gives the error `'not-a-number'`. The second step, `half(n)`, gives the error `'odd'` for an odd number. Write the two steps and join them with `then`. Give the result for `'8'`, `'7'` and `'x'`, and the type of the error.",
-        "es": "Usa el tipo `Outcome<E, A>` de la lección. El primer paso lee un texto como un número entero: `number(text)` da el error `'not-a-number'`. El segundo paso, `half(n)`, da el error `'odd'` con un número impar. Escribe los dos pasos y únelos con `then`. Da el resultado con `'8'`, `'7'` y `'x'`, y el tipo del error."
+        "en": "Take `Outcome<E, A>` from the lesson. The first step, `number(text)`, reads a whole number from a text, and its error is `'not-a-number'`. The second step, `half(n)`, gives half of it, and for an odd number the error `'odd'`. Write both, and join them with `then`. What do `'8'`, `'7'` and `'x'` give? And what's the type of the error?",
+        "es": "Toma `Outcome<E, A>` de la lección. El primer paso, `number(text)`, lee un número entero de un texto, y su error es `'not-a-number'`. El segundo paso, `half(n)`, da la mitad y, con un número impar, el error `'odd'`. Escribe los dos y únelos con `then`. ¿Qué dan `'8'`, `'7'` y `'x'`? ¿Y cuál es el tipo del error?"
       },
       "solution": {
-        "en": "`number = (text: string): Outcome<'not-a-number', number> => /^\\d+$/.test(text) ? ok(Number(text)) : error('not-a-number')` and `half = (n: number): Outcome<'odd', number> => n % 2 === 0 ? ok(n / 2) : error('odd')`. `then(number(text), half)` gives 4 for `'8'`, the error `'odd'` for `'7'` and the error `'not-a-number'` for `'x'`. The type of the error is `'not-a-number' | 'odd'`. After the first error, `half` does not run.",
-        "es": "`number = (text: string): Outcome<'not-a-number', number> => /^\\d+$/.test(text) ? ok(Number(text)) : error('not-a-number')` y `half = (n: number): Outcome<'odd', number> => n % 2 === 0 ? ok(n / 2) : error('odd')`. `then(number(text), half)` da 4 con `'8'`, el error `'odd'` con `'7'` y el error `'not-a-number'` con `'x'`. El tipo del error es `'not-a-number' | 'odd'`. Después del primer error, `half` no se ejecuta."
+        "en": "`number = (text: string): Outcome<'not-a-number', number> => /^\\d+$/.test(text) ? ok(Number(text)) : error('not-a-number')` and `half = (n: number): Outcome<'odd', number> => n % 2 === 0 ? ok(n / 2) : error('odd')`. With `then(number(text), half)`, `'8'` gives 4, `'7'` gives the error `'odd'`, and `'x'` gives the error `'not-a-number'`. For `'x'`, `half` isn't even called. The type of the error is `'not-a-number' | 'odd'`.",
+        "es": "`number = (text: string): Outcome<'not-a-number', number> => /^\\d+$/.test(text) ? ok(Number(text)) : error('not-a-number')` y `half = (n: number): Outcome<'odd', number> => n % 2 === 0 ? ok(n / 2) : error('odd')`. Con `then(number(text), half)`, `'8'` da 4, `'7'` da el error `'odd'`, y `'x'` da el error `'not-a-number'`. Con `'x'` ni siquiera se llama a `half`. El tipo del error es `'not-a-number' | 'odd'`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes two steps with their own errors. Joins the steps with `then`. Gives the three correct results. Gives the union of the errors.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe dos pasos con sus propios errores. Une los pasos con `then`. Da los tres resultados correctos. Da la unión de los errores."
+        "en": "A complete answer does four things. You write each step with an error of its own. You leave it to `then` to join them. You follow three texts through both steps. You write down which errors are possible in the end.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes cada paso con su propio error. Dejas que los una `then`. Sigues tres textos por los dos pasos. Escribes qué errores son posibles al final."
       },
       "fixtures": [
         "M38-HALF-OF-EIGHT",
@@ -8419,8 +8419,8 @@
       ],
       "hints": [
         {
-          "en": "`then` calls the second step only with a value.",
-          "es": "`then` llama al segundo paso solo con un valor."
+          "en": "`half` may rely on getting a number. Who sees to that?",
+          "es": "`half` puede contar con que recibe un número. ¿Quién se ocupa de eso?"
         }
       ]
     },
@@ -8446,16 +8446,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A fictional program books a room. Four failures occur: (a) the person writes 31 February; (b) the network is not available for 5 seconds; (c) a function reads a field of `undefined`; (d) the person selects a room that does not exist. Use the groups `input`, `temporary` and `defect`. For each failure, say who acts and what the person sees.",
-        "es": "Un programa ficticio reserva una sala. Ocurren cuatro fallos: (a) la persona escribe el 31 de febrero; (b) la red no está disponible durante 5 segundos; (c) una función lee un campo de `undefined`; (d) la persona elige una sala que no existe. Usa los grupos `input`, `temporary` y `defect`. En cada fallo, di quién actúa y qué ve la persona."
+        "en": "A fictional program books rooms. Four things go wrong: (a) somebody enters 31 February; (b) the network is gone for 5 seconds; (c) a function reads a field of `undefined`; (d) somebody picks a room that doesn't exist. Sort them into `input`, `temporary` and `defect`. For each, who has to act, and what does the person at the screen get to read?",
+        "es": "Un programa ficticio reserva salas. Fallan cuatro cosas: (a) alguien escribe 31 de febrero; (b) la red desaparece durante 5 segundos; (c) una función lee un campo de `undefined`; (d) alguien elige una sala que no existe. Repártelas entre `input`, `temporary` y `defect`. En cada caso, ¿quién tiene que actuar y qué lee la persona que está ante la pantalla?"
       },
       "solution": {
-        "en": "(a) and (d) are `input`: the person corrects the date or the room, and the message names the field. (b) is `temporary`: the program tries again, and after the last try it says \"Come back later.\" (c) is `defect`: a programmer acts, and the person sees a general message with no technical text.",
-        "es": "(a) y (d) son `input`: la persona corrige la fecha o la sala, y el mensaje nombra el campo. (b) es `temporary`: el programa prueba otra vez, y después del último intento dice «Vuelve más tarde». (c) es `defect`: actúa un programador, y la persona ve un mensaje general sin texto técnico."
+        "en": "(a) and (d) are `input`. The person corrects the date or the room, so the message should name the field. (b) is `temporary`. The program tries again by itself, and only if that doesn't help does it say \"Come back later.\" (c) is a `defect`. A programmer has to see to it. The person gets a general sentence, without any technical text, because there's nothing for them to do.",
+        "es": "(a) y (d) son `input`. La persona corrige la fecha o la sala, así que el mensaje debería nombrar el campo. (b) es `temporary`. El programa lo vuelve a intentar solo, y únicamente si eso no ayuda dice «Vuelve más tarde». (c) es un `defect`. Tiene que ocuparse un programador. La persona recibe una frase general, sin texto técnico, porque no hay nada que pueda hacer."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the two failures of the input. Finds the failure that a later try can correct. Finds the mistake of the program. Gives a useful message for each group.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra los dos fallos de la entrada. Encuentra el fallo que un intento posterior puede corregir. Encuentra el error del programa. Da un mensaje útil en cada grupo."
+        "en": "A complete answer does four things. You see what the person can put right themselves. You see where it's enough to wait. You see where only a programmer can help. You write messages that somebody can do something with.",
+        "es": "Una respuesta completa hace cuatro cosas. Ves qué puede corregir la propia persona. Ves dónde basta con esperar. Ves dónde solo puede ayudar un programador. Escribes mensajes con los que alguien puede hacer algo."
       },
       "fixtures": [
         "M38-INPUT-FAILURE-COUNT",
@@ -8463,8 +8463,8 @@
       ],
       "hints": [
         {
-          "en": "Ask who can act now.",
-          "es": "Pregunta quién puede actuar ahora."
+          "en": "Don't ask what's broken. Ask who can do something about it.",
+          "es": "No preguntes qué se ha roto. Pregunta quién puede hacer algo."
         }
       ]
     },
@@ -8490,16 +8490,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Use `retry(ask, tries)` of the lesson with `tries` equal to 5. Office A never answers. Office B gives no answer two times and then gives 40. Office C gives a failure of the group `input`. Give the number of calls and the result for each office. Then say what happens if a person puts the failure of office C in the group `temporary`.",
-        "es": "Usa `retry(ask, tries)` de la lección con `tries` igual a 5. La oficina A nunca responde. La oficina B no responde dos veces y después da 40. La oficina C da un fallo del grupo `input`. Da el número de llamadas y el resultado en cada oficina. Después di qué ocurre si una persona pone el fallo de la oficina C en el grupo `temporary`."
+        "en": "You use `retry(ask, tries)` from the lesson, with 5 for `tries`. Office A never answers. Office B doesn't answer two times, and then says 40. Office C reports a failure in the group `input`. For each office: how many calls, and what's the result? Then somebody puts the failure of office C into the group `temporary`. What changes?",
+        "es": "Usas `retry(ask, tries)` de la lección, con 5 para `tries`. La oficina A no responde nunca. La oficina B no responde dos veces y después dice 40. La oficina C comunica un fallo del grupo `input`. Con cada oficina: ¿cuántas llamadas y cuál es el resultado? Después alguien pone el fallo de la oficina C en el grupo `temporary`. ¿Qué cambia?"
       },
       "solution": {
-        "en": "Office A: 5 calls and the temporary failure. Office B: 3 calls and the value 40. Office C: 1 call and the input failure. With the wrong group, office C gets 5 calls, the person waits for a longer time, and the message does not name the field.",
-        "es": "Oficina A: 5 llamadas y el fallo temporal. Oficina B: 3 llamadas y el valor 40. Oficina C: 1 llamada y el fallo de la entrada. Con el grupo incorrecto, la oficina C recibe 5 llamadas, la persona espera más tiempo y el mensaje no nombra el campo."
+        "en": "Office A gets 5 calls, and the result is the temporary failure. Office B gets 3 calls, and the result is 40. Office C gets 1 call, and the input failure comes back at once. In the wrong group, office C gets 5 calls as well, and each time it says the same. The person waits for nothing, and in the end reads \"come back later\" and not which field is wrong.",
+        "es": "La oficina A recibe 5 llamadas, y el resultado es el fallo temporal. La oficina B recibe 3 llamadas, y el resultado es 40. La oficina C recibe 1 llamada, y el fallo de entrada vuelve enseguida. En el grupo equivocado, también la oficina C recibe 5 llamadas, y cada vez dice lo mismo. La persona espera para nada y al final lee «vuelve más tarde», y no qué campo está mal."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Counts five calls for office A. Counts three calls for office B. Counts one call for office C. Explains the effect of the wrong group.",
-        "es": "Una respuesta completa cumple cuatro criterios. Cuenta cinco llamadas en la oficina A. Cuenta tres llamadas en la oficina B. Cuenta una llamada en la oficina C. Explica el efecto del grupo incorrecto."
+        "en": "A complete answer does four things. You know when `retry` gives up on office A. You count the calls until office B answers. You see why office C gets no second call. You say what a failure in the wrong group costs.",
+        "es": "Una respuesta completa hace cuatro cosas. Sabes cuándo se rinde `retry` con la oficina A. Cuentas las llamadas hasta que responde la oficina B. Ves por qué la oficina C no recibe otra llamada. Dices qué cuesta un fallo en el grupo equivocado."
       },
       "fixtures": [
         "M38-OFFICE-B-CALLS",
@@ -8507,8 +8507,8 @@
       ],
       "hints": [
         {
-          "en": "The first call is also one of the tries.",
-          "es": "La primera llamada también es uno de los intentos."
+          "en": "After each call, `retry` asks two things: which group, and how many tries are left?",
+          "es": "Después de cada llamada, `retry` pregunta dos cosas: ¿qué grupo es y cuántos intentos quedan?"
         }
       ]
     },
@@ -8536,16 +8536,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "A fictional step gives `Outcome<'no-page' | 'busy' | 'closed-account', number>`. `'busy'` can disappear after some seconds. The other two need the person. Write `groupOf(reason)`, which gives `'input'` or `'temporary'`, with one `switch` that has a case for each reason. Then write `shouldRepeat(outcome)`. Say what the compiler reports when the step gets the new error `'no-rights'`. Say what a `default` case changes.",
-        "es": "Un paso ficticio da `Outcome<'no-page' | 'busy' | 'closed-account', number>`. `'busy'` puede desaparecer después de unos segundos. Los otros dos necesitan a la persona. Escribe `groupOf(reason)`, que da `'input'` o `'temporary'`, con un solo `switch` que tiene un caso para cada motivo. Después escribe `shouldRepeat(outcome)`. Di de qué informa el compilador cuando el paso recibe el error nuevo `'no-rights'`. Di qué cambia un caso `default`."
+        "en": "A fictional step gives `Outcome<'no-page' | 'busy' | 'closed-account', number>`. `'busy'` often goes away after a few seconds. For the other two, the person has to do something. Write `groupOf(reason)`, which says `'input'` or `'temporary'`, with a `switch` that has a case for every reason. Then write `shouldRepeat(outcome)`. One day the step gets a new error, `'no-rights'`. What does the compiler say? And what would it say if you had a `default`?",
+        "es": "Un paso ficticio da `Outcome<'no-page' | 'busy' | 'closed-account', number>`. `'busy'` suele desaparecer a los pocos segundos. Con los otros dos, tiene que hacer algo la persona. Escribe `groupOf(reason)`, que dice `'input'` o `'temporary'`, con un `switch` que tenga un caso para cada motivo. Escribe después `shouldRepeat(outcome)`. Un día, el paso recibe un error nuevo, `'no-rights'`. ¿Qué dice el compilador? ¿Y qué diría si tuvieras un `default`?"
       },
       "solution": {
-        "en": "`groupOf` returns `'temporary'` for `'busy'` and `'input'` for the other two cases. `shouldRepeat = (outcome) => outcome.tag === 'error' && groupOf(outcome.error) === 'temporary'`. With the new error, the call `groupOf(outcome.error)` does not compile until the parameter type also has `'no-rights'`. Then the `switch` misses one case, and the compiler reports that the function has no return at the end. A `default` would hide this.",
-        "es": "`groupOf` devuelve `'temporary'` con `'busy'` e `'input'` en los otros dos casos. `shouldRepeat = (outcome) => outcome.tag === 'error' && groupOf(outcome.error) === 'temporary'`. Con el error nuevo, la llamada `groupOf(outcome.error)` no compila hasta que el tipo del parámetro tenga también `'no-rights'`. Después falta un caso en el `switch`, y el compilador informa de que la función no tiene un retorno al final. Un `default` ocultaría esto."
+        "en": "`groupOf` gives `'temporary'` for `'busy'` and `'input'` for the other two. `shouldRepeat = (outcome) => outcome.tag === 'error' && groupOf(outcome.error) === 'temporary'`. When `'no-rights'` turns up, the call `groupOf(outcome.error)` no longer compiles. So you add it to the type of the parameter, and now the `switch` has a hole, and the compiler reports that a return is missing. That way you're forced to decide. With a `default`, the new error would quietly have slipped into some group, and nobody would have thought about it.",
+        "es": "`groupOf` da `'temporary'` para `'busy'` e `'input'` para los otros dos. `shouldRepeat = (outcome) => outcome.tag === 'error' && groupOf(outcome.error) === 'temporary'`. Cuando aparece `'no-rights'`, la llamada `groupOf(outcome.error)` deja de compilar. Así que lo añades al tipo del parámetro, y ahora el `switch` tiene un agujero, y el compilador avisa de que falta un retorno. De esa manera te obliga a decidir. Con un `default`, el error nuevo se habría colado en silencio en algún grupo, y nadie habría pensado en él."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives each reason its group. Repeats only a temporary error. Says what the compiler reports for the new error. Uses no `default`, or explains its risk.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da a cada motivo su grupo. Repite solo un error temporal. Dice de qué informa el compilador con el error nuevo. No usa `default`, o explica su riesgo."
+        "en": "A complete answer does four things. You sort every reason into its group. You repeat only where waiting helps. You say where the compiler stops you after the new error. You explain what a `default` would keep quiet about.",
+        "es": "Una respuesta completa hace cuatro cosas. Pones cada motivo en su grupo. Repites solo donde ayuda esperar. Dices dónde te detiene el compilador tras el error nuevo. Explicas qué se callaría un `default`."
       },
       "fixtures": [
         "M38-REPEAT-CLOSED-ACCOUNT",
@@ -8553,8 +8553,8 @@
       ],
       "hints": [
         {
-          "en": "Write the return type of `groupOf`, and use no `default`.",
-          "es": "Escribe el tipo de retorno de `groupOf` y no uses `default`."
+          "en": "Write down the return type of `groupOf`, or the compiler has nothing to complain about.",
+          "es": "Escribe el tipo de retorno de `groupOf`, o el compilador no tendrá de qué quejarse."
         }
       ]
     },
