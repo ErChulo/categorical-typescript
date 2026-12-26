@@ -128,16 +128,16 @@
   },
   "objectives": [
     {
-      "en": "State the two identity laws.",
-      "es": "Enunciar las dos leyes de identidad."
+      "en": "Say what makes a value an identity.",
+      "es": "Decir qué hace que un valor sea una identidad."
     },
     {
-      "en": "Write one fold that works for each monoid.",
-      "es": "Escribir un plegado que funciona con cada monoide."
+      "en": "Write a single fold that works for every monoid.",
+      "es": "Escribir un solo pliegue que sirva para todos los monoides."
     },
     {
-      "en": "Find a business decision that is hidden in an empty list.",
-      "es": "Encontrar una decisión de negocio que se oculta en una lista vacía."
+      "en": "Notice when an empty list is really a question for the business.",
+      "es": "Darte cuenta de cuándo una lista vacía es en realidad una pregunta para el negocio."
     }
   ],
   "sections": [
@@ -148,38 +148,38 @@
       },
       "paragraphs": [
         {
-          "en": "An empty list looks harmless. But for one calculation it means zero, and for another it means \"not ready\".",
-          "es": "Una lista vacía parece inofensiva. Pero para un cálculo significa cero y para otro significa «no está listo»."
+          "en": "You empty your pockets to count your money, and there's nothing in them. How much have you got? 0, of course. Now somebody asks whether all your papers are in order, and you haven't got any papers. Do you say \"yes\"? An empty list looks harmless, but it's where many programs trip up.",
+          "es": "Te vacías los bolsillos para contar el dinero, y no hay nada. ¿Cuánto tienes? 0, claro. Ahora alguien te pregunta si todos tus papeles están en regla, y no tienes ningún papel. ¿Dices que «sí»? Una lista vacía parece inofensiva, pero es donde tropiezan muchos programas."
         },
         {
           "en": "The rule (fictional): \"The month report adds the contributions of a member. A member without contributions has a total of 0. A member is ready for payment only when all the required documents are complete. A member without a list of documents is not ready.\"",
-          "es": "La regla (ficticia): «El informe del mes suma las aportaciones de un miembro. Un miembro sin aportaciones tiene un total de 0. Un miembro está listo para el pago solo cuando todos los documentos requeridos están completos. Un miembro sin lista de documentos no está listo»."
+          "es": "La regla (ficticia): «El informe del mes suma las aportaciones de un miembro. Un miembro sin aportaciones tiene un total de 0. Un miembro está listo para el pago solo cuando todos los documentos necesarios están completos. Un miembro sin lista de documentos no está listo»."
         },
         {
-          "en": "The rule has two calculations over a list, and for each one it says what happens with an empty list.",
-          "es": "La regla tiene dos cálculos sobre una lista, y para cada uno dice qué pasa con una lista vacía."
+          "en": "It's a careful rule. Twice it goes through a list, and both times it also says what to do if there's nothing in it.",
+          "es": "Es una regla cuidadosa. Dos veces recorre una lista, y las dos veces dice también qué hacer si dentro no hay nada."
         }
       ]
     },
     {
       "heading": {
-        "en": "Reduce the list",
-        "es": "Reduce la lista"
+        "en": "A list with nothing in it",
+        "es": "Una lista sin nada dentro"
       },
       "paragraphs": [
         {
-          "en": "The simple solution uses `amounts.reduce((x, y) => x + y)`. It is correct for a list with one or more amounts. For an empty list, `reduce` without an initial value throws a `TypeError`. The report stops at the first member without contributions.",
-          "es": "La solución simple usa `amounts.reduce((x, y) => x + y)`. Es correcta con una lista de uno o más importes. Con una lista vacía, `reduce` sin valor inicial lanza un `TypeError`. El informe se detiene en el primer miembro sin aportaciones."
+          "en": "For the total you write `amounts.reduce((x, y) => x + y)`. It works for one amount, for ten, for a thousand. For none, `reduce` doesn't know where to start and throws a `TypeError`. So the report stops at the first member without contributions, and nobody after them gets one.",
+          "es": "Para el total escribes `amounts.reduce((x, y) => x + y)`. Funciona con un importe, con diez, con mil. Con ninguno, `reduce` no sabe por dónde empezar y lanza un `TypeError`. Así que el informe se detiene en el primer miembro sin aportaciones, y los que van detrás se quedan sin el suyo."
         },
         {
-          "en": "For the documents, the simple solution uses `documents.every((complete) => complete)`. For an empty list, `every` gives `true`. The program pays a member without documents, and there is no error message.",
-          "es": "Para los documentos, la solución simple usa `documents.every((complete) => complete)`. Con una lista vacía, `every` da `true`. El programa paga a un miembro sin documentos, y no hay ningún mensaje de error."
+          "en": "For the documents you write `documents.every((complete) => complete)`. This one doesn't crash. For an empty list, `every` says `true`: there's no document that isn't complete. So the program pays somebody who has never handed in a single piece of paper. Which of the two mistakes would you rather have? The noisy one, surely.",
+          "es": "Para los documentos escribes `documents.every((complete) => complete)`. Este no se rompe. Con una lista vacía, `every` dice `true`: no hay ningún documento que no esté completo. Así que el programa le paga a alguien que nunca ha entregado ni un papel. ¿Cuál de los dos errores preferirías tener? El que hace ruido, seguro."
         }
       ],
       "predict": {
         "question": {
-          "en": "A loop finds the largest amount. It starts with 0 and keeps the larger number each time. The list has two corrections, -50 and -20 (fictional). What does it give?",
-          "es": "Un bucle busca el importe mayor. Empieza con 0 y guarda cada vez el número mayor. La lista tiene dos correcciones, -50 y -20 (ficticias). ¿Qué da?"
+          "en": "Somebody looks for the largest amount with a loop that starts at 0 and always keeps the larger number. The list has two corrections, -50 and -20 (fictional). What comes out?",
+          "es": "Alguien busca el importe más grande con un bucle que empieza en 0 y siempre se queda con el número mayor. La lista tiene dos correcciones, -50 y -20 (ficticias). ¿Qué sale?"
         },
         "options": [
           {
@@ -189,8 +189,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This is the largest amount in the list, but 0 is larger, and the loop started with 0.",
-              "es": "Este es el importe mayor de la lista, pero 0 es mayor, y el bucle empezó con 0."
+              "en": "That would be right, because it's the largest amount in the list. But the loop starts at 0, and -20 never beats 0.",
+              "es": "Eso sería lo correcto, porque es el importe más grande de la lista. Pero el bucle empieza en 0, y -20 nunca le gana a 0."
             }
           },
           {
@@ -200,8 +200,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "0 is not in the list. It is a safe start for a sum, but not for a maximum. Each operation has its own start value.",
-              "es": "0 no está en la lista. Es un comienzo seguro para una suma, pero no para un máximo. Cada operación tiene su propio valor inicial."
+              "en": "Right, and 0 isn't even in the list. For a sum it's the perfect place to start. For a maximum it isn't. Each operation has a starting value of its own.",
+              "es": "Eso es, y 0 ni siquiera está en la lista. Para una suma es el sitio perfecto para empezar. Para un máximo, no. Cada operación tiene su propio valor inicial."
             }
           },
           {
@@ -211,8 +211,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "-50 is the smallest number here.",
-              "es": "-50 es aquí el número menor."
+              "en": "That's the smallest one. The loop keeps the larger number each time.",
+              "es": "Ese es el más pequeño. El bucle se queda cada vez con el número mayor."
             }
           }
         ]
@@ -220,21 +220,21 @@
     },
     {
       "heading": {
-        "en": "Monoid and fold",
-        "es": "Monoide y plegado"
+        "en": "A value that changes nothing",
+        "es": "Un valor que no cambia nada"
       },
       "paragraphs": [
         {
-          "en": "The set of the numbers with addition has a value that changes nothing: 0. Call it the identity, `e`. For \"and\" on truth values, `e` is `true`. The identity is the correct answer for an empty list, because it changes nothing.",
-          "es": "Los números con la suma tienen un valor que no cambia nada: 0. Llámalo identidad, `e`. Para «y» sobre valores de verdad, `e` es `true`. La identidad es la respuesta correcta para una lista vacía, porque no cambia nada."
+          "en": "What's so special about 0? You can add it to any number, and nothing happens. A value like that is called the identity of the operation, or `e` for short. For \"and\", it's `true`: `true` and x is always just x. That explains the strange answer of `every`. If you've got nothing to combine, the only answer that doesn't falsify anything is the one that changes nothing.",
+          "es": "¿Qué tiene de especial el 0? Puedes sumárselo a cualquier número, y no pasa nada. A un valor así se le llama la identidad de la operación, o `e` para abreviar. Para «y» es `true`: `true` y x es siempre simplemente x. Eso explica la extraña respuesta de `every`. Si no tienes nada que combinar, la única respuesta que no falsea nada es la que no cambia nada."
         },
         {
-          "en": "The type `Monoid<T>` has two fields, `empty` and `combine`. The function `fold` starts with `empty` and combines each element. One tested loop now serves sums, subtotals and conditions.",
-          "es": "El tipo `Monoid<T>` tiene dos campos, `empty` y `combine`. La función `fold` empieza con `empty` y combina cada elemento. Un solo bucle probado sirve ahora para sumas, subtotales y condiciones."
+          "en": "An associative operation that has such a value is called a **monoid**. We write it down as a type with two fields, `empty` and `combine`. And now comes the reward: one function `fold`, which starts at `empty` and takes in one element after another. You test this loop once, and then you can use it for sums, for subtotals, for conditions, for whatever you like.",
+          "es": "Una operación asociativa que tiene un valor así se llama **monoide**. Lo escribimos como un tipo con dos campos, `empty` y `combine`. Y ahora llega la recompensa: una sola función `fold`, que empieza en `empty` y va incorporando un elemento tras otro. Pruebas este bucle una vez, y después puedes usarlo para sumas, para subtotales, para condiciones, para lo que quieras."
         },
         {
-          "en": "The mathematics does not decide the business rule. \"All documents of an empty list are complete\" is true in logic. The rule says that this member is not ready. So `isReady` needs a second predicate: the list is not empty. The monoid makes the empty case visible, and the rule decides it.",
-          "es": "Las matemáticas no deciden la regla de negocio. «Todos los documentos de una lista vacía están completos» es verdadero en lógica. La regla dice que este miembro no está listo. Por eso `isReady` necesita un segundo predicado: la lista no está vacía. El monoide hace visible el caso vacío, y la regla lo decide."
+          "en": "But mathematics doesn't run the office. \"All documents in an empty list are complete\" is perfectly good logic, and the rule still says that this member isn't ready. So `isReady` has to ask one thing more: is there a document at all? The monoid puts the empty case on the table. What happens then, the rule decides.",
+          "es": "Pero las matemáticas no dirigen la oficina. «Todos los documentos de una lista vacía están completos» es lógica de la buena, y aun así la regla dice que ese miembro no está listo. Así que `isReady` tiene que preguntar una cosa más: ¿hay algún documento? El monoide pone el caso vacío encima de la mesa. Lo que ocurre entonces lo decide la regla."
         }
       ],
       "statements": [
@@ -245,8 +245,8 @@
             "es": "Monoide"
           },
           "meaning": {
-            "en": "A set with an associative operation `•` and an identity `e`.",
-            "es": "Un conjunto con una operación asociativa `•` y una identidad `e`."
+            "en": "Things that you can put together with an associative `•`, and among them one, `e`, that changes nothing.",
+            "es": "Cosas que se pueden juntar con un `•` asociativo, y entre ellas una, `e`, que no cambia nada."
           }
         },
         {
@@ -257,8 +257,8 @@
           },
           "formula": "e • x = x",
           "meaning": {
-            "en": "Start with the identity, and `x` does not change.",
-            "es": "Empieza con la identidad, y `x` no cambia."
+            "en": "Begin with `e`, and `x` stays as it is.",
+            "es": "Empieza con `e`, y `x` se queda como está."
           }
         },
         {
@@ -269,15 +269,15 @@
           },
           "formula": "x • e = x",
           "meaning": {
-            "en": "End with the identity, and `x` does not change.",
-            "es": "Termina con la identidad, y `x` no cambia."
+            "en": "Finish with `e`, and `x` stays as it is.",
+            "es": "Acaba con `e`, y `x` se queda como está."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "Path 1 joins the two parts and adds the complete list. Path 2 adds each part and then combines the two totals. The two paths give 400.",
-          "es": "El camino 1 une las dos partes y suma la lista completa. El camino 2 suma cada parte y después combina los dos totales. Los dos caminos dan 400."
+          "en": "Path 1 first makes one long list and then adds it up. Path 2 adds up each part and then the two totals. Both get to 400.",
+          "es": "El camino 1 hace primero una sola lista larga y después la suma. El camino 2 suma cada parte y después los dos totales. Los dos llegan a 400."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -385,8 +385,8 @@
         ],
         "check": {
           "question": {
-            "en": "Now the second part is the empty list. Which law keeps the total at 400?",
-            "es": "Ahora la segunda parte es la lista vacía. ¿Qué ley mantiene el total en 400?"
+            "en": "Now everything is in the first part, and the second one is empty. Which law makes sure that the total is still 400?",
+            "es": "Ahora está todo en la primera parte, y la segunda está vacía. ¿Qué ley asegura que el total sigue siendo 400?"
           },
           "options": [
             {
@@ -396,8 +396,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The empty part gives `e`, and `400 • e` is 400. With a wrong `e`, each cut changes the total.",
-                "es": "La parte vacía da `e`, y `400 • e` es 400. Con un `e` incorrecto, cada corte cambia el total."
+                "en": "Right. The empty part gives `e`, and `400 • e` is still 400. If `e` were wrong, the total would depend on how often you cut the list.",
+                "es": "Eso es. La parte vacía da `e`, y `400 • e` sigue siendo 400. Si `e` estuviera mal, el total dependería de cuántas veces cortes la lista."
               }
             },
             {
@@ -407,8 +407,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This law is for an empty first part.",
-                "es": "Esta ley es para una primera parte vacía."
+                "en": "Nearly. That's the law for when the first part is the empty one.",
+                "es": "Casi. Esa es la ley para cuando la parte vacía es la primera."
               }
             },
             {
@@ -418,8 +418,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "A monoid does not promise this law. Here the order did not change.",
-                "es": "Un monoide no promete esta ley. Aquí el orden no ha cambiado."
+                "en": "A monoid doesn't promise that you may swap things. And here nothing has been swapped.",
+                "es": "Un monoide no promete que puedas intercambiar cosas. Y aquí no se ha intercambiado nada."
               }
             }
           ]
@@ -428,21 +428,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "What no type can say",
+        "es": "Lo que ningún tipo puede decir"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that `empty` and `combine` use the same type `T`. It does not check the laws. `{ empty: 1, combine: (x, y) => x + y }` has the type `Monoid<number>` and gives a wrong total for each list.",
-          "es": "El compilador comprueba que `empty` y `combine` usen el mismo tipo `T`. No comprueba las leyes. `{ empty: 1, combine: (x, y) => x + y }` tiene el tipo `Monoid<number>` y da un total equivocado para cada lista."
+          "en": "The compiler checks that `empty` and `combine` are about the same kind of thing. Whether `empty` really changes nothing, it can't tell. `{ empty: 1, combine: (x, y) => x + y }` is a fine `Monoid<number>` in its eyes, and it gives a wrong total for every list.",
+          "es": "El compilador comprueba que `empty` y `combine` hablen de la misma clase de cosa. Si `empty` de verdad no cambia nada, eso no lo sabe. `{ empty: 1, combine: (x, y) => x + y }` es a sus ojos un `Monoid<number>` estupendo, y da un total equivocado con todas las listas."
         },
         {
-          "en": "The function `identityHolds` samples the identity laws. The tests use it to accept `sum` and to reject the wrong monoid. For the type `boolean`, two values are the complete set, so the test of `all` covers each case.",
-          "es": "La función `identityHolds` muestrea las leyes de identidad. Las pruebas la usan para aceptar `sum` y para rechazar el monoide equivocado. Con el tipo `boolean`, dos valores son el conjunto completo, así que la prueba de `all` cubre todos los casos."
+          "en": "That's why there's `identityHolds`, which tries the two laws on a few values. The tests use it on `sum`, and they also use it on the wrong monoid, to make sure that it does find mistakes. For `boolean` there are only two values in the world, so trying both is as good as a proof.",
+          "es": "Por eso está `identityHolds`, que prueba las dos leyes con unos cuantos valores. Las pruebas la usan con `sum`, y también con el monoide equivocado, para asegurarse de que encuentra los errores. En `boolean` solo hay dos valores en el mundo, así que probar los dos vale tanto como una demostración."
         },
         {
-          "en": "The right identity law, associativity and induction show that a long list can be cut at any place. `fold(first part) • fold(second part) = fold(complete list)`. With an empty second part, this is the law `x • e = x`. Each new element at the end of the second part follows from associativity.",
-          "es": "La ley de identidad derecha, la asociatividad y la inducción muestran que una lista larga se puede cortar en cualquier lugar. `fold(primera parte) • fold(segunda parte) = fold(lista completa)`. Con una segunda parte vacía, es la ley `x • e = x`. Cada elemento nuevo al final de la segunda parte se sigue de la asociatividad."
+          "en": "What about cutting a list, as in the figure? We want `fold(first part) • fold(second part) = fold(complete list)`, wherever the cut is. If the second part is empty, that's just `x • e = x`. Now put one more element at the end of the second part. By associativity, it doesn't matter whether you combine it with the second part or with everything that came before. So the equation still holds, and it goes on holding, element after element. That's induction again.",
+          "es": "¿Y lo de cortar una lista, como en la figura? Queremos que `fold(first part) • fold(second part) = fold(complete list)`, esté donde esté el corte. Si la segunda parte está vacía, eso es simplemente `x • e = x`. Pon ahora un elemento más al final de la segunda parte. Por la asociatividad, da igual que lo combines con la segunda parte o con todo lo que había antes. Así que la ecuación se sigue cumpliendo, y se cumple elemento tras elemento. Otra vez inducción."
         }
       ],
       "evidence": [
@@ -454,8 +454,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. The first file fails for an empty list. The second file gives the empty case a name.",
-      "es": "Continúa en pension-lab. El primer archivo falla con una lista vacía. El segundo da un nombre al caso vacío."
+      "en": "In `pension-lab`, see how two ordinary functions deal with an empty list, and then give the empty case a name.",
+      "es": "En `pension-lab`, mira cómo se las arreglan dos funciones corrientes con una lista vacía, y después ponle nombre al caso vacío."
     },
     "steps": [
       {
@@ -463,7 +463,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -472,8 +472,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Both functions have a problem with an empty list.",
-          "es": "Las dos funciones tienen un problema con una lista vacía."
+          "en": "With an empty list, the first one crashes and the second one says yes.",
+          "es": "Con una lista vacía, la primera se rompe y la segunda dice que sí."
         }
       },
       {
@@ -481,8 +481,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "isReady has the decision of the rule about the empty list.",
-          "es": "isReady tiene la decisión de la regla sobre la lista vacía."
+          "en": "Look at `isReady`: `documents.length > 0` isn't mathematics, it's the last sentence of the rule.",
+          "es": "Fíjate en `isReady`: `documents.length > 0` no es matemáticas, es la última frase de la regla."
         }
       },
       {
@@ -490,8 +490,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The compiler rejects the wrong type and accepts the wrong law.",
-          "es": "El compilador rechaza el tipo equivocado y acepta la ley equivocada."
+          "en": "The wrong type is refused. The wrong law gets through.",
+          "es": "El tipo equivocado se rechaza. La ley equivocada pasa."
         }
       },
       {
@@ -499,8 +499,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The fourth test shows that a test can find a wrong law.",
-          "es": "La cuarta prueba muestra que una prueba puede encontrar una ley equivocada."
+          "en": "The last test cuts the list at every possible place, before the first amount and after the last one included.",
+          "es": "La última prueba corta la lista en todos los sitios posibles, también antes del primer importe y después del último."
         }
       },
       {
@@ -508,8 +508,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -528,34 +528,34 @@
     {
       "id": "M22.L2.P1",
       "question": {
-        "en": "Give the identity for each operation: multiplication of numbers, joining of texts, \"or\" on truth values.",
-        "es": "Da la identidad de cada operación: multiplicación de números, unión de textos, «o» sobre valores de verdad."
+        "en": "Which value changes nothing when you multiply numbers? When you join texts? When you say \"or\"?",
+        "es": "¿Qué valor no cambia nada cuando multiplicas números? ¿Y cuando unes textos? ¿Y cuando dices «o»?"
       },
       "answer": {
-        "en": "1, the empty text `''` and `false`. Check one of them: `false || x` is `x`, and `x || false` is `x`.",
-        "es": "1, el texto vacío `''` y `false`. Comprueba una: `false || x` es `x`, y `x || false` es `x`."
+        "en": "1, the empty text `''`, and `false`. Check the last one, because it's the least obvious: `false || x` is `x`, and `x || false` is `x` too.",
+        "es": "1, el texto vacío `''` y `false`. Comprueba el último, que es el menos evidente: `false || x` es `x`, y `x || false` también es `x`."
       }
     },
     {
       "id": "M22.L2.P2",
       "question": {
-        "en": "Does `Math.max` on whole cents from 0 have an identity? And on all numbers?",
-        "es": "¿Tiene identidad `Math.max` con céntimos enteros desde 0? ¿Y con todos los números?"
+        "en": "Think of `Math.max` on whole cents from 0. Is there a value that changes nothing? And if negative numbers are allowed as well?",
+        "es": "Piensa en `Math.max` con céntimos enteros desde 0. ¿Hay algún valor que no cambie nada? ¿Y si también se permiten números negativos?"
       },
       "answer": {
-        "en": "For cents from 0, the identity is 0, because `Math.max(0, x) = x`. For all numbers it is `-Infinity`. A report must then show an empty office in a special way, because `-Infinity` is not an amount of money.",
-        "es": "Con céntimos desde 0, la identidad es 0, porque `Math.max(0, x) = x`. Con todos los números es `-Infinity`. Un informe debe entonces mostrar de forma especial una oficina vacía, porque `-Infinity` no es un importe de dinero."
+        "en": "From 0 upwards it's 0, because `Math.max(0, x) = x`. If negative numbers are allowed, 0 won't do any more, as we saw with -50 and -20. Then you need `-Infinity`. That's fine for the mathematics, but don't print it in a report: \"highest contribution: minus infinity\" isn't an amount of money. For an empty office you have to think of something else to show.",
+        "es": "Desde 0 hacia arriba es 0, porque `Math.max(0, x) = x`. Si se permiten números negativos, el 0 ya no sirve, como vimos con -50 y -20. Entonces necesitas `-Infinity`. Para las matemáticas está bien, pero no lo imprimas en un informe: «aportación más alta: menos infinito» no es una cantidad de dinero. Para una oficina vacía tienes que pensar en mostrar otra cosa."
       }
     },
     {
       "id": "M22.L2.P3",
       "question": {
-        "en": "New fictional rule: \"A claim is urgent when at least one reason is urgent. A claim without reasons is not urgent.\" Give the monoid. Does the rule need a second predicate as in `isReady`?",
-        "es": "Regla ficticia nueva: «Una reclamación es urgente cuando al menos un motivo es urgente. Una reclamación sin motivos no es urgente». Da el monoide. ¿Necesita la regla un segundo predicado como en `isReady`?"
+        "en": "A new fictional rule: \"A claim is urgent when at least one reason is urgent. A claim without reasons is not urgent.\" What's the monoid? And do you need an extra question here, as in `isReady`?",
+        "es": "Una nueva regla ficticia: «Una reclamación es urgente cuando al menos un motivo es urgente. Una reclamación sin motivos no es urgente». ¿Cuál es el monoide? ¿Y necesitas aquí una pregunta más, como en `isReady`?"
       },
       "answer": {
-        "en": "`{ empty: false, combine: (x, y) => x || y }`. No second predicate is necessary. The identity gives `false` for an empty list, and the rule says the same. Compare the identity with the rule each time. Here they agree. For the documents they did not agree.",
-        "es": "`{ empty: false, combine: (x, y) => x || y }`. No hace falta un segundo predicado. La identidad da `false` con una lista vacía, y la regla dice lo mismo. Compara la identidad con la regla cada vez. Aquí coinciden. Con los documentos no coincidían."
+        "en": "`{ empty: false, combine: (x, y) => x || y }`, and you need nothing more. For an empty list the identity gives `false`, and the rule says \"not urgent\". This time the two agree, and with the documents they didn't. So make it a habit: hold the identity up against the rule every time.",
+        "es": "`{ empty: false, combine: (x, y) => x || y }`, y no necesitas nada más. Con una lista vacía la identidad da `false`, y la regla dice «no es urgente». Esta vez coinciden, y con los documentos no. Así que conviértelo en costumbre: compara siempre la identidad con la regla."
       }
     }
   ]

@@ -3472,16 +3472,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional rule: \"The office joins the notes of three days into one text with a dash between them.\" The operation is `join(x, y) = x + '-' + y`. A second rule keeps the difference of two amounts: `diff(x, y) = x - y`. For each operation, calculate both groupings of three values. Say which one is associative and why.",
-        "es": "Regla ficticia: «La oficina une las notas de tres días en un solo texto con un guion entre ellas». La operación es `join(x, y) = x + '-' + y`. Una segunda regla guarda la diferencia de dos importes: `diff(x, y) = x - y`. Para cada operación, calcula las dos agrupaciones de tres valores. Di cuál es asociativa y por qué."
+        "en": "Two fictional rules. The first says: \"The office joins the notes of three days into one text with a dash between them.\" The operation is `join(x, y) = x + '-' + y`. The second keeps the difference of two amounts: `diff(x, y) = x - y`. For each of them, take three values and calculate with the brackets on the left and on the right. Which operation doesn't care? And why not?",
+        "es": "Dos reglas ficticias. La primera dice: «La oficina une las notas de tres días en un solo texto con un guion entre ellas». La operación es `join(x, y) = x + '-' + y`. La segunda se queda con la diferencia de dos importes: `diff(x, y) = x - y`. Para cada una, toma tres valores y calcula con los paréntesis a la izquierda y a la derecha. ¿A qué operación le da igual? ¿Y por qué?"
       },
       "solution": {
-        "en": "Both groupings of `join` for a, b, c give `a-b-c`. In general both sides are the three texts with a dash between them, so `join` is associative. For `diff`, `(9 - 4) - 2 = 3` and `9 - (4 - 2) = 7`. This counterexample is enough to reject the law.",
-        "es": "Las dos agrupaciones de `join` para a, b, c dan `a-b-c`. En general los dos lados son los tres textos con un guion entre ellos, así que `join` es asociativa. Para `diff`, `(9 - 4) - 2 = 3` y `9 - (4 - 2) = 7`. Este contraejemplo basta para rechazar la ley."
+        "en": "With the notes a, b and c, `join` gives `a-b-c` either way. And that's no accident: wherever the brackets are, you end up with the three texts and a dash between each two of them. So `join` is associative. For `diff`, try 9, 4 and 2: `(9 - 4) - 2 = 3`, but `9 - (4 - 2) = 7`. One such case is enough, and the law is refuted.",
+        "es": "Con las notas a, b y c, `join` da `a-b-c` de las dos maneras. Y no es casualidad: estén donde estén los paréntesis, acabas con los tres textos y un guion entre cada dos. Así que `join` es asociativa. Con `diff`, prueba 9, 4 y 2: `(9 - 4) - 2 = 3`, pero `9 - (4 - 2) = 7`. Con un caso así basta, y la ley queda refutada."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates both groupings of join. Gives a reason for all texts. Calculates both groupings of diff. Says that one counterexample is enough.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula las dos agrupaciones de join. Da una razón para todos los textos. Calcula las dos agrupaciones de diff. Dice que basta un contraejemplo."
+        "en": "A complete answer does four things. You try `join` with both kinds of brackets. You give a reason that holds for all texts, not just for yours. You try `diff` with both kinds of brackets. You know how many bad cases it takes to refute a law.",
+        "es": "Una respuesta completa hace cuatro cosas. Pruebas `join` con las dos maneras de poner los paréntesis. Das una razón que vale para todos los textos, no solo para los tuyos. Pruebas `diff` con las dos maneras de poner los paréntesis. Sabes cuántos casos malos hacen falta para refutar una ley."
       },
       "fixtures": [
         "M22-DIFF-RIGHT-GROUPING",
@@ -3489,8 +3489,8 @@
       ],
       "hints": [
         {
-          "en": "Write the brackets on the left and then on the right.",
-          "es": "Escribe los paréntesis a la izquierda y después a la derecha."
+          "en": "Write it once with the brackets around the first two, and once around the last two.",
+          "es": "Escríbelo una vez con los paréntesis en los dos primeros y otra vez en los dos últimos."
         }
       ]
     },
@@ -3516,16 +3516,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional data: office A has 4 claims with an average of 100 cents. Office B has 1 claim with an average of 600 cents. Explain why the average of the two averages is wrong. Give a type that combines correctly, its operation and the correct average.",
-        "es": "Datos ficticios: la oficina A tiene 4 reclamaciones con una media de 100 céntimos. La oficina B tiene 1 reclamación con una media de 600 céntimos. Explica por qué la media de las dos medias es incorrecta. Da un tipo que se combine bien, su operación y la media correcta."
+        "en": "Fictional data: office A has 4 claims with an average of 100 cents. Office B has 1 claim with an average of 600 cents. Somebody takes the average of the two averages. What's wrong with that? Which type should the offices send, how do you put two of them together, and what's the correct average?",
+        "es": "Datos ficticios: la oficina A tiene 4 reclamaciones con una media de 100 céntimos. La oficina B tiene 1 reclamación con una media de 600 céntimos. Alguien calcula la media de las dos medias. ¿Qué tiene eso de malo? ¿Qué tipo deberían enviar las oficinas, cómo se juntan dos y cuál es la media correcta?"
       },
       "solution": {
-        "en": "The average of averages gives each office the same weight, but office A has four claims. Use `{ count, total }` and add the two fields. The subtotals are `{ 4, 400 }` and `{ 1, 600 }`, and the combined subtotal is `{ 5, 1000 }`. Divide once, at the end.",
-        "es": "La media de las medias da a cada oficina el mismo peso, pero la oficina A tiene cuatro reclamaciones. Usa `{ count, total }` y suma los dos campos. Los subtotales son `{ 4, 400 }` y `{ 1, 600 }`, y el subtotal combinado es `{ 5, 1000 }`. Divide una vez, al final."
+        "en": "The average of the averages treats both offices alike, although A has four claims and B has only one. Let them send `{ count, total }`, and add both fields. The subtotals are `{ 4, 400 }` and `{ 1, 600 }`, so together `{ 5, 1000 }`. Now divide, once and at the very end: 200 cents.",
+        "es": "La media de las medias trata igual a las dos oficinas, aunque A tiene cuatro reclamaciones y B solo una. Haz que envíen `{ count, total }` y suma los dos campos. Los subtotales son `{ 4, 400 }` y `{ 1, 600 }`, así que juntos son `{ 5, 1000 }`. Ahora divide, una vez y al final del todo: 200 céntimos."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Explains the wrong weight. Gives a type with count and total. Adds the two fields. Divides at the end.",
-        "es": "Una respuesta completa cumple cuatro criterios. Explica el peso equivocado. Da un tipo con recuento y total. Suma los dos campos. Divide al final."
+        "en": "A complete answer does four things. You explain why the small office counts for too much. You choose a type that remembers how many claims there were. You add each field for itself. You divide once, right at the end.",
+        "es": "Una respuesta completa hace cuatro cosas. Explicas por qué la oficina pequeña pesa demasiado. Eliges un tipo que recuerda cuántas reclamaciones había. Sumas cada campo por su cuenta. Divides una sola vez, justo al final."
       },
       "fixtures": [
         "M22-COMBINED-AVERAGE-OFFICES",
@@ -3533,8 +3533,8 @@
       ],
       "hints": [
         {
-          "en": "Recover the total of each office first.",
-          "es": "Recupera primero el total de cada oficina."
+          "en": "You know the average and the number of claims. How much did each office have altogether?",
+          "es": "Conoces la media y el número de reclamaciones. ¿Cuánto tenía en total cada oficina?"
         }
       ]
     },
@@ -3560,16 +3560,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "The operation `later(x, y)` gives the greater of two whole numbers of years from 0. State the two identity laws. Find the identity element and check both laws. Say why the number 1 is not an identity.",
-        "es": "La operación `later(x, y)` da el mayor de dos números enteros de años desde 0. Enuncia las dos leyes de identidad. Encuentra el elemento identidad y comprueba las dos leyes. Di por qué el número 1 no es una identidad."
+        "en": "The operation `later(x, y)` gives you the greater of two whole numbers of years, and years start from 0. Write down the two laws that an identity has to satisfy. Then find the identity of `later` and check both. Somebody suggests the number 1. Why doesn't that work?",
+        "es": "La operación `later(x, y)` te da el mayor de dos números enteros de años, y los años empiezan en 0. Escribe las dos leyes que tiene que cumplir una identidad. Encuentra después la identidad de `later` y comprueba las dos. Alguien propone el número 1. ¿Por qué no funciona?"
       },
       "solution": {
-        "en": "The laws are `later(e, x) = x` and `later(x, e) = x` for each `x`. The identity is 0, because no value in the set is smaller, so the greater of 0 and `x` is `x`. The number 1 fails for `x = 0`: `later(1, 0)` is 1 and not 0.",
-        "es": "Las leyes son `later(e, x) = x` y `later(x, e) = x` para cada `x`. La identidad es 0, porque ningún valor del conjunto es menor, así que el mayor de 0 y `x` es `x`. El número 1 falla con `x = 0`: `later(1, 0)` es 1 y no 0."
+        "en": "The laws are `later(e, x) = x` and `later(x, e) = x`, for every `x`. The identity is 0: no number of years is smaller, so 0 never beats `x`, and `x` comes out unchanged. The number 1 works for most years, but not for `x = 0`. There `later(1, 0)` is 1, and it should have been 0. An identity isn't allowed any exceptions.",
+        "es": "Las leyes son `later(e, x) = x` y `later(x, e) = x`, para todo `x`. La identidad es 0: ningún número de años es menor, así que 0 nunca le gana a `x`, y `x` sale sin cambios. El número 1 funciona con casi todos los años, pero no con `x = 0`. Ahí `later(1, 0)` es 1, y debería haber sido 0. A una identidad no se le permiten excepciones."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. States both laws. Gives the identity. Checks the laws. Gives a counterexample for 1.",
-        "es": "Una respuesta completa cumple cuatro criterios. Enuncia las dos leyes. Da la identidad. Comprueba las leyes. Da un contraejemplo para 1."
+        "en": "A complete answer does four things. You write both laws, with the identity on the left and on the right. You find the identity of `later`. You check the laws for any number of years. You show a case in which the suggested number goes wrong.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes las dos leyes, con la identidad a la izquierda y a la derecha. Encuentras la identidad de `later`. Compruebas las leyes para cualquier número de años. Muestras un caso en el que el número propuesto falla."
       },
       "fixtures": [
         "M22-IDENTITY-OF-LATER",
@@ -3577,8 +3577,8 @@
       ],
       "hints": [
         {
-          "en": "Which value never wins against another one?",
-          "es": "¿Qué valor nunca gana a otro?"
+          "en": "Look for the value that loses against every other one, or at best draws.",
+          "es": "Busca el valor que pierde contra todos los demás o, como mucho, empata."
         }
       ]
     },
@@ -3605,16 +3605,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A plan year is closed when each month is approved. A year without months is not closed.\" The code is `months.every((month) => month.approved)`. Say what it gives for an empty list and why mathematics gives this answer. Write a correct predicate, and give a list for each branch.",
-        "es": "Regla ficticia: «Un año del plan está cerrado cuando cada mes está aprobado. Un año sin meses no está cerrado». El código es `months.every((month) => month.approved)`. Di qué da con una lista vacía y por qué las matemáticas dan esa respuesta. Escribe un predicado correcto y da una lista para cada rama."
+        "en": "A fictional rule says: \"A plan year is closed when each month is approved. A year without months is not closed.\" The code says `months.every((month) => month.approved)`. What does it give for an empty list, and why does mathematics think that's fine? Write a version that follows the rule, and find a list for every way through it.",
+        "es": "Una regla ficticia dice: «Un año del plan está cerrado cuando cada mes está aprobado. Un año sin meses no está cerrado». El código dice `months.every((month) => month.approved)`. ¿Qué da con una lista vacía, y por qué a las matemáticas les parece bien? Escribe una versión que siga la regla y encuentra una lista para cada camino posible."
       },
       "solution": {
-        "en": "For an empty list `every` gives `true`. No month breaks the condition, and `true` is the identity of \"and\". The rule asks for `false`, so write `months.length > 0 && months.every((month) => month.approved)`. Test an empty list, a list with all months approved and a list with one month not approved.",
-        "es": "Con una lista vacía `every` da `true`. Ningún mes incumple la condición, y `true` es la identidad de «y». La regla pide `false`, así que escribe `months.length > 0 && months.every((month) => month.approved)`. Prueba una lista vacía, una lista con todos los meses aprobados y una lista con un mes no aprobado."
+        "en": "For an empty list, `every` gives `true`. No month spoils the condition, and `true` is the value that changes nothing in an \"and\". But the rule wants `false`, so ask first whether there's anything there: `months.length > 0 && months.every((month) => month.approved)`. Three lists go through all the ways: an empty one, one with only approved months, and one with a month that isn't approved.",
+        "es": "Con una lista vacía, `every` da `true`. Ningún mes estropea la condición, y `true` es el valor que no cambia nada en una «y». Pero la regla quiere `false`, así que pregunta antes si hay algo: `months.length > 0 && months.every((month) => month.approved)`. Tres listas recorren todos los caminos: una vacía, una con todos los meses aprobados y una con un mes sin aprobar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the result for an empty list. Connects it to the identity of and. Writes the additional condition. Gives a list for each branch.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da el resultado con una lista vacía. Lo relaciona con la identidad de «y». Escribe la condición adicional. Da una lista para cada rama."
+        "en": "A complete answer does four things. You say what the code does with an empty list. You explain it with the value that changes nothing in an \"and\". You add the question that is missing. You choose lists that go through every branch.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué hace el código con una lista vacía. Lo explicas con el valor que no cambia nada en una «y». Añades la pregunta que falta. Eliges listas que pasan por todas las ramas."
       },
       "fixtures": [
         "M22-EVERY-EMPTY-RESULT",
@@ -3622,8 +3622,8 @@
       ],
       "hints": [
         {
-          "en": "Compare the identity with the second sentence of the rule.",
-          "es": "Compara la identidad con la segunda frase de la regla."
+          "en": "What does the code say about an empty year, and what does the rule say?",
+          "es": "¿Qué dice el código de un año vacío y qué dice la regla?"
         }
       ]
     },
@@ -3650,16 +3650,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Use the monoid `{ empty: 0, combine: (x, y) => x + y }` and the list `[40, 15, 25, 60]`. Fold the first two amounts, fold the last two and combine the results. Explain which laws make this equal to one fold of the list. Then say what each partial fold gives with the wrong `empty: 1`.",
-        "es": "Usa el monoide `{ empty: 0, combine: (x, y) => x + y }` y la lista `[40, 15, 25, 60]`. Pliega los dos primeros importes, pliega los dos últimos y combina los resultados. Explica qué leyes hacen que esto sea igual a un solo plegado de la lista. Después di qué da cada plegado parcial con el valor equivocado `empty: 1`."
+        "en": "Take the monoid `{ empty: 0, combine: (x, y) => x + y }` and the list `[40, 15, 25, 60]`. Fold the first two amounts, then the last two, and put the results together. Why is that the same as folding the whole list at once? Which laws do you need? Now somebody types `empty: 1`. What does each part give then?",
+        "es": "Toma el monoide `{ empty: 0, combine: (x, y) => x + y }` y la lista `[40, 15, 25, 60]`. Pliega los dos primeros importes, después los dos últimos, y junta los resultados. ¿Por qué da lo mismo que plegar la lista entera de una vez? ¿Qué leyes necesitas? Ahora alguien teclea `empty: 1`. ¿Qué da entonces cada parte?"
       },
       "solution": {
-        "en": "The parts give 55 and 85, and together they give the fold of the complete list. Associativity permits the new grouping, and the identity law permits the start value in each part. With `empty: 1` each partial fold is 1 too high. Two parts add 2 to the result, and one fold adds 1, so the number of parts changes the answer.",
-        "es": "Las partes dan 55 y 85, y juntas dan el plegado de la lista completa. La asociatividad permite la agrupación nueva, y la ley de identidad permite el valor inicial en cada parte. Con `empty: 1` cada plegado parcial da 1 de más. Dos partes suman 2 al resultado, y un solo plegado suma 1, así que el número de partes cambia la respuesta."
+        "en": "The parts give 55 and 85, and together they're 140, just like one fold over the whole list. Associativity lets you group the amounts differently, and the identity law makes the starting value of the second part harmless. With `empty: 1`, it isn't harmless any more. Each fold comes out 1 too high, so two parts are 2 too high and one fold is only 1 too high. The answer now depends on how you cut the list, and that's exactly what a monoid is meant to rule out.",
+        "es": "Las partes dan 55 y 85, y juntas son 140, igual que un solo pliegue de la lista entera. La asociatividad te deja agrupar los importes de otra manera, y la ley de la identidad hace inofensivo el valor inicial de la segunda parte. Con `empty: 1` ya no es inofensivo. Cada pliegue sale 1 por encima, así que dos partes salen 2 por encima y un solo pliegue, solo 1. La respuesta depende ahora de cómo cortes la lista, y eso es justo lo que un monoide debería impedir."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives both partial results. Names associativity. Names the identity law. Explains the effect of the wrong start.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los dos resultados parciales. Nombra la asociatividad. Nombra la ley de identidad. Explica el efecto del valor inicial equivocado."
+        "en": "A complete answer does four things. You calculate both parts with the correct monoid. You name the law about the brackets. You name the law about the starting value. You explain why the mistake grows with the number of parts.",
+        "es": "Una respuesta completa hace cuatro cosas. Calculas las dos partes con el monoide correcto. Nombras la ley de los paréntesis. Nombras la ley del valor inicial. Explicas por qué el error crece con el número de partes."
       },
       "fixtures": [
         "M22-FOLD-TOTAL-PARTS",
@@ -3667,8 +3667,8 @@
       ],
       "hints": [
         {
-          "en": "Count how many times the start value enters the sum.",
-          "es": "Cuenta cuántas veces entra el valor inicial en la suma."
+          "en": "Each fold begins with the starting value. How many folds are there?",
+          "es": "Cada pliegue empieza con el valor inicial. ¿Cuántos pliegues hay?"
         }
       ]
     },

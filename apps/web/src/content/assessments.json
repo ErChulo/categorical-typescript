@@ -10470,12 +10470,12 @@
         {
           "id": "combine-associative",
           "title": {
-            "en": "Test the grouping",
-            "es": "Prueba la agrupación"
+            "en": "Do the brackets matter?",
+            "es": "¿Importan los paréntesis?"
           },
           "prompt": {
-            "en": "Fictional rule: \"The office joins the notes of three days into one text with a dash between them.\" The operation is `join(x, y) = x + '-' + y`. A second rule keeps the difference of two amounts: `diff(x, y) = x - y`. For each operation, calculate both groupings of three values. Say which one is associative and why.",
-            "es": "Regla ficticia: «La oficina une las notas de tres días en un solo texto con un guion entre ellas». La operación es `join(x, y) = x + '-' + y`. Una segunda regla guarda la diferencia de dos importes: `diff(x, y) = x - y`. Para cada operación, calcula las dos agrupaciones de tres valores. Di cuál es asociativa y por qué."
+            "en": "Two fictional rules. The first says: \"The office joins the notes of three days into one text with a dash between them.\" The operation is `join(x, y) = x + '-' + y`. The second keeps the difference of two amounts: `diff(x, y) = x - y`. For each of them, take three values and calculate with the brackets on the left and on the right. Which operation doesn't care? And why not?",
+            "es": "Dos reglas ficticias. La primera dice: «La oficina une las notas de tres días en un solo texto con un guion entre ellas». La operación es `join(x, y) = x + '-' + y`. La segunda se queda con la diferencia de dos importes: `diff(x, y) = x - y`. Para cada una, toma tres valores y calcula con los paréntesis a la izquierda y a la derecha. ¿A qué operación le da igual? ¿Y por qué?"
           },
           "bankItemIds": [
             "B-MA04-0016"
@@ -10485,32 +10485,32 @@
               "id": "join-left-right",
               "points": 5,
               "text": {
-                "en": "Calculates both groupings of join.",
-                "es": "Calcula las dos agrupaciones de join."
+                "en": "You try `join` with both kinds of brackets.",
+                "es": "Pruebas `join` con las dos maneras de poner los paréntesis."
               }
             },
             {
               "id": "join-reason",
               "points": 5,
               "text": {
-                "en": "Gives a reason for all texts.",
-                "es": "Da una razón para todos los textos."
+                "en": "You give a reason that holds for all texts, not just for yours.",
+                "es": "Das una razón que vale para todos los textos, no solo para los tuyos."
               }
             },
             {
               "id": "diff-left-right",
               "points": 5,
               "text": {
-                "en": "Calculates both groupings of diff.",
-                "es": "Calcula las dos agrupaciones de diff."
+                "en": "You try `diff` with both kinds of brackets.",
+                "es": "Pruebas `diff` con las dos maneras de poner los paréntesis."
               }
             },
             {
               "id": "counterexample",
               "points": 5,
               "text": {
-                "en": "Says that one counterexample is enough.",
-                "es": "Dice que basta un contraejemplo."
+                "en": "You know how many bad cases it takes to refute a law.",
+                "es": "Sabes cuántos casos malos hacen falta para refutar una ley."
               }
             }
           ],
@@ -10518,37 +10518,53 @@
             {
               "id": "diff-right-grouping",
               "prompt": {
-                "en": "Give `diff(20, diff(8, 5))`.",
-                "es": "Da `diff(20, diff(8, 5))`."
+                "en": "What is `diff(20, diff(8, 5))`?",
+                "es": "¿Cuánto es `diff(20, diff(8, 5))`?"
               },
               "answers": [
                 "17"
-              ]
+              ],
+              "hint": {
+                "en": "Work out the inner one first.",
+                "es": "Calcula primero la de dentro."
+              },
+              "why": {
+                "en": "8 − 5 = 3, and 20 − 3 = 17. With the brackets on the left you'd get 7.",
+                "es": "8 − 5 = 3, y 20 − 3 = 17. Con los paréntesis a la izquierda saldría 7."
+              }
             },
             {
               "id": "join-three-notes",
               "prompt": {
-                "en": "Give `join(join('mon', 'tue'), 'wed')`.",
-                "es": "Da `join(join('mon', 'tue'), 'wed')`."
+                "en": "And what is `join(join('mon', 'tue'), 'wed')`?",
+                "es": "¿Y qué es `join(join('mon', 'tue'), 'wed')`?"
               },
               "answers": [
                 "mon-tue-wed",
                 "'mon-tue-wed'",
                 "\"mon-tue-wed\"",
                 "`mon-tue-wed`"
-              ]
+              ],
+              "hint": {
+                "en": "Again from the inside out. Each `join` puts in one dash.",
+                "es": "Otra vez de dentro hacia fuera. Cada `join` pone un guion."
+              },
+              "why": {
+                "en": "The inner one gives `mon-tue`, and the outer one adds a dash and `wed`.",
+                "es": "La de dentro da `mon-tue`, y la de fuera añade un guion y `wed`."
+              }
             }
           ]
         },
         {
           "id": "average-needs-count",
           "title": {
-            "en": "Keep the facts that combine",
-            "es": "Conserva los datos que se combinan"
+            "en": "A big office and a small one",
+            "es": "Una oficina grande y una pequeña"
           },
           "prompt": {
-            "en": "Fictional data: office A has 4 claims with an average of 100 cents. Office B has 1 claim with an average of 600 cents. Explain why the average of the two averages is wrong. Give a type that combines correctly, its operation and the correct average.",
-            "es": "Datos ficticios: la oficina A tiene 4 reclamaciones con una media de 100 céntimos. La oficina B tiene 1 reclamación con una media de 600 céntimos. Explica por qué la media de las dos medias es incorrecta. Da un tipo que se combine bien, su operación y la media correcta."
+            "en": "Fictional data: office A has 4 claims with an average of 100 cents. Office B has 1 claim with an average of 600 cents. Somebody takes the average of the two averages. What's wrong with that? Which type should the offices send, how do you put two of them together, and what's the correct average?",
+            "es": "Datos ficticios: la oficina A tiene 4 reclamaciones con una media de 100 céntimos. La oficina B tiene 1 reclamación con una media de 600 céntimos. Alguien calcula la media de las dos medias. ¿Qué tiene eso de malo? ¿Qué tipo deberían enviar las oficinas, cómo se juntan dos y cuál es la media correcta?"
           },
           "bankItemIds": [
             "B-MA03-0009"
@@ -10558,32 +10574,32 @@
               "id": "weight",
               "points": 5,
               "text": {
-                "en": "Explains the wrong weight.",
-                "es": "Explica el peso equivocado."
+                "en": "You explain why the small office counts for too much.",
+                "es": "Explicas por qué la oficina pequeña pesa demasiado."
               }
             },
             {
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Gives a type with count and total.",
-                "es": "Da un tipo con recuento y total."
+                "en": "You choose a type that remembers how many claims there were.",
+                "es": "Eliges un tipo que recuerda cuántas reclamaciones había."
               }
             },
             {
               "id": "operation",
               "points": 5,
               "text": {
-                "en": "Adds the two fields.",
-                "es": "Suma los dos campos."
+                "en": "You add each field for itself.",
+                "es": "Sumas cada campo por su cuenta."
               }
             },
             {
               "id": "average",
               "points": 5,
               "text": {
-                "en": "Divides at the end.",
-                "es": "Divide al final."
+                "en": "You divide once, right at the end.",
+                "es": "Divides una sola vez, justo al final."
               }
             }
           ],
@@ -10591,34 +10607,50 @@
             {
               "id": "combined-average-offices",
               "prompt": {
-                "en": "Give the correct average in cents for all claims.",
-                "es": "Da la media correcta en céntimos de todas las reclamaciones."
+                "en": "What's the correct average of all the claims, in cents?",
+                "es": "¿Cuál es la media correcta de todas las reclamaciones, en céntimos?"
               },
               "answers": [
                 "200"
-              ]
+              ],
+              "hint": {
+                "en": "How much did all the claims come to, and how many were there?",
+                "es": "¿Cuánto sumaron todas las reclamaciones y cuántas había?"
+              },
+              "why": {
+                "en": "A has 4 × 100 = 400 and B has 600. That's 1000 for 5 claims, and 1000 / 5 = 200.",
+                "es": "A tiene 4 × 100 = 400 y B tiene 600. Son 1000 por 5 reclamaciones, y 1000 / 5 = 200."
+              }
             },
             {
               "id": "average-of-averages-offices",
               "prompt": {
-                "en": "Give the wrong result, in cents, of the average of the two averages.",
-                "es": "Da el resultado equivocado, en céntimos, de la media de las dos medias."
+                "en": "And what does the average of the two averages give, in cents?",
+                "es": "¿Y qué da la media de las dos medias, en céntimos?"
               },
               "answers": [
                 "350"
-              ]
+              ],
+              "hint": {
+                "en": "Forget the number of claims, just as the mistake does.",
+                "es": "Olvida el número de reclamaciones, igual que hace el error."
+              },
+              "why": {
+                "en": "(100 + 600) / 2 = 350. The single claim of B pulls as hard as the four of A.",
+                "es": "(100 + 600) / 2 = 350. La única reclamación de B tira tan fuerte como las cuatro de A."
+              }
             }
           ]
         },
         {
           "id": "find-identity",
           "title": {
-            "en": "Find the identity",
-            "es": "Encuentra la identidad"
+            "en": "Which value changes nothing?",
+            "es": "¿Qué valor no cambia nada?"
           },
           "prompt": {
-            "en": "The operation `later(x, y)` gives the greater of two whole numbers of years from 0. State the two identity laws. Find the identity element and check both laws. Say why the number 1 is not an identity.",
-            "es": "La operación `later(x, y)` da el mayor de dos números enteros de años desde 0. Enuncia las dos leyes de identidad. Encuentra el elemento identidad y comprueba las dos leyes. Di por qué el número 1 no es una identidad."
+            "en": "The operation `later(x, y)` gives you the greater of two whole numbers of years, and years start from 0. Write down the two laws that an identity has to satisfy. Then find the identity of `later` and check both. Somebody suggests the number 1. Why doesn't that work?",
+            "es": "La operación `later(x, y)` te da el mayor de dos números enteros de años, y los años empiezan en 0. Escribe las dos leyes que tiene que cumplir una identidad. Encuentra después la identidad de `later` y comprueba las dos. Alguien propone el número 1. ¿Por qué no funciona?"
           },
           "bankItemIds": [
             "B-MA04-0017"
@@ -10628,32 +10660,32 @@
               "id": "laws",
               "points": 5,
               "text": {
-                "en": "States both laws.",
-                "es": "Enuncia las dos leyes."
+                "en": "You write both laws, with the identity on the left and on the right.",
+                "es": "Escribes las dos leyes, con la identidad a la izquierda y a la derecha."
               }
             },
             {
               "id": "identity",
               "points": 5,
               "text": {
-                "en": "Gives the identity.",
-                "es": "Da la identidad."
+                "en": "You find the identity of `later`.",
+                "es": "Encuentras la identidad de `later`."
               }
             },
             {
               "id": "check",
               "points": 5,
               "text": {
-                "en": "Checks the laws.",
-                "es": "Comprueba las leyes."
+                "en": "You check the laws for any number of years.",
+                "es": "Compruebas las leyes para cualquier número de años."
               }
             },
             {
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Gives a counterexample for 1.",
-                "es": "Da un contraejemplo para 1."
+                "en": "You show a case in which the suggested number goes wrong.",
+                "es": "Muestras un caso en el que el número propuesto falla."
               }
             }
           ],
@@ -10661,38 +10693,54 @@
             {
               "id": "identity-of-later",
               "prompt": {
-                "en": "Give the identity element of `later`.",
-                "es": "Da el elemento identidad de `later`."
+                "en": "What's the identity of `later`?",
+                "es": "¿Cuál es la identidad de `later`?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "Which number of years never beats another one?",
+                "es": "¿Qué número de años no le gana nunca a otro?"
+              },
+              "why": {
+                "en": "Nothing is smaller than 0 here, so in `later(0, x)` the winner is always `x`.",
+                "es": "Aquí nada es menor que 0, así que en `later(0, x)` siempre gana `x`."
+              }
             },
             {
               "id": "one-as-identity",
               "prompt": {
-                "en": "Give `later(1, 0)`.",
-                "es": "Da `later(1, 0)`."
+                "en": "What is `later(1, 0)`?",
+                "es": "¿Cuánto es `later(1, 0)`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno"
-              ]
+              ],
+              "hint": {
+                "en": "Just take the greater one.",
+                "es": "Toma simplemente el mayor."
+              },
+              "why": {
+                "en": "The greater of 1 and 0 is 1. An identity would have given 0 back unchanged, so 1 isn't one.",
+                "es": "El mayor de 1 y 0 es 1. Una identidad habría devuelto el 0 sin cambiarlo, así que el 1 no lo es."
+              }
             }
           ]
         },
         {
           "id": "empty-list-decision",
           "title": {
-            "en": "Decide the empty list",
-            "es": "Decide la lista vacía"
+            "en": "A year without months",
+            "es": "Un año sin meses"
           },
           "prompt": {
-            "en": "Fictional rule: \"A plan year is closed when each month is approved. A year without months is not closed.\" The code is `months.every((month) => month.approved)`. Say what it gives for an empty list and why mathematics gives this answer. Write a correct predicate, and give a list for each branch.",
-            "es": "Regla ficticia: «Un año del plan está cerrado cuando cada mes está aprobado. Un año sin meses no está cerrado». El código es `months.every((month) => month.approved)`. Di qué da con una lista vacía y por qué las matemáticas dan esa respuesta. Escribe un predicado correcto y da una lista para cada rama."
+            "en": "A fictional rule says: \"A plan year is closed when each month is approved. A year without months is not closed.\" The code says `months.every((month) => month.approved)`. What does it give for an empty list, and why does mathematics think that's fine? Write a version that follows the rule, and find a list for every way through it.",
+            "es": "Una regla ficticia dice: «Un año del plan está cerrado cuando cada mes está aprobado. Un año sin meses no está cerrado». El código dice `months.every((month) => month.approved)`. ¿Qué da con una lista vacía, y por qué a las matemáticas les parece bien? Escribe una versión que siga la regla y encuentra una lista para cada camino posible."
           },
           "bankItemIds": [
             "B-MA03-0010"
@@ -10702,32 +10750,32 @@
               "id": "empty-result",
               "points": 5,
               "text": {
-                "en": "Gives the result for an empty list.",
-                "es": "Da el resultado con una lista vacía."
+                "en": "You say what the code does with an empty list.",
+                "es": "Dices qué hace el código con una lista vacía."
               }
             },
             {
               "id": "identity",
               "points": 5,
               "text": {
-                "en": "Connects it to the identity of and.",
-                "es": "Lo relaciona con la identidad de «y»."
+                "en": "You explain it with the value that changes nothing in an \"and\".",
+                "es": "Lo explicas con el valor que no cambia nada en una «y»."
               }
             },
             {
               "id": "predicate",
               "points": 5,
               "text": {
-                "en": "Writes the additional condition.",
-                "es": "Escribe la condición adicional."
+                "en": "You add the question that is missing.",
+                "es": "Añades la pregunta que falta."
               }
             },
             {
               "id": "tests",
               "points": 5,
               "text": {
-                "en": "Gives a list for each branch.",
-                "es": "Da una lista para cada rama."
+                "en": "You choose lists that go through every branch.",
+                "es": "Eliges listas que pasan por todas las ramas."
               }
             }
           ],
@@ -10741,30 +10789,46 @@
               "answers": [
                 "true",
                 "verdadero"
-              ]
+              ],
+              "hint": {
+                "en": "Can you find a month in this list that isn't approved?",
+                "es": "¿Encuentras en esta lista un mes que no esté aprobado?"
+              },
+              "why": {
+                "en": "There's no month that spoils it. `true` is where every \"and\" begins.",
+                "es": "No hay ningún mes que lo estropee. `true` es donde empieza toda «y»."
+              }
             },
             {
               "id": "closed-empty-result",
               "prompt": {
-                "en": "What must the correct predicate give for an empty list, according to the rule?",
-                "es": "¿Qué debe dar el predicado correcto con una lista vacía, según la regla?"
+                "en": "And what should your version give for an empty list, if it follows the rule?",
+                "es": "¿Y qué debería dar tu versión con una lista vacía, si sigue la regla?"
               },
               "answers": [
                 "false",
                 "falso"
-              ]
+              ],
+              "hint": {
+                "en": "Read the second sentence of the rule.",
+                "es": "Lee la segunda frase de la regla."
+              },
+              "why": {
+                "en": "\"A year without months is not closed.\" The rule decides, and not the mathematics.",
+                "es": "«Un año sin meses no está cerrado». Decide la regla, y no las matemáticas."
+              }
             }
           ]
         },
         {
           "id": "fold-in-parts",
           "title": {
-            "en": "Fold a list in parts",
-            "es": "Pliega una lista por partes"
+            "en": "A wrong start, twice",
+            "es": "Un mal comienzo, dos veces"
           },
           "prompt": {
-            "en": "Use the monoid `{ empty: 0, combine: (x, y) => x + y }` and the list `[40, 15, 25, 60]`. Fold the first two amounts, fold the last two and combine the results. Explain which laws make this equal to one fold of the list. Then say what each partial fold gives with the wrong `empty: 1`.",
-            "es": "Usa el monoide `{ empty: 0, combine: (x, y) => x + y }` y la lista `[40, 15, 25, 60]`. Pliega los dos primeros importes, pliega los dos últimos y combina los resultados. Explica qué leyes hacen que esto sea igual a un solo plegado de la lista. Después di qué da cada plegado parcial con el valor equivocado `empty: 1`."
+            "en": "Take the monoid `{ empty: 0, combine: (x, y) => x + y }` and the list `[40, 15, 25, 60]`. Fold the first two amounts, then the last two, and put the results together. Why is that the same as folding the whole list at once? Which laws do you need? Now somebody types `empty: 1`. What does each part give then?",
+            "es": "Toma el monoide `{ empty: 0, combine: (x, y) => x + y }` y la lista `[40, 15, 25, 60]`. Pliega los dos primeros importes, después los dos últimos, y junta los resultados. ¿Por qué da lo mismo que plegar la lista entera de una vez? ¿Qué leyes necesitas? Ahora alguien teclea `empty: 1`. ¿Qué da entonces cada parte?"
           },
           "bankItemIds": [
             "B-TS20-0021"
@@ -10774,32 +10838,32 @@
               "id": "parts",
               "points": 5,
               "text": {
-                "en": "Gives both partial results.",
-                "es": "Da los dos resultados parciales."
+                "en": "You calculate both parts with the correct monoid.",
+                "es": "Calculas las dos partes con el monoide correcto."
               }
             },
             {
               "id": "associativity",
               "points": 5,
               "text": {
-                "en": "Names associativity.",
-                "es": "Nombra la asociatividad."
+                "en": "You name the law about the brackets.",
+                "es": "Nombras la ley de los paréntesis."
               }
             },
             {
               "id": "identity",
               "points": 5,
               "text": {
-                "en": "Names the identity law.",
-                "es": "Nombra la ley de identidad."
+                "en": "You name the law about the starting value.",
+                "es": "Nombras la ley del valor inicial."
               }
             },
             {
               "id": "wrong",
               "points": 5,
               "text": {
-                "en": "Explains the effect of the wrong start.",
-                "es": "Explica el efecto del valor inicial equivocado."
+                "en": "You explain why the mistake grows with the number of parts.",
+                "es": "Explicas por qué el error crece con el número de partes."
               }
             }
           ],
@@ -10807,22 +10871,38 @@
             {
               "id": "fold-total-parts",
               "prompt": {
-                "en": "Give the fold of the complete list with the correct monoid.",
-                "es": "Da el plegado de la lista completa con el monoide correcto."
+                "en": "What does the correct monoid give for the whole list?",
+                "es": "¿Qué da el monoide correcto con la lista entera?"
               },
               "answers": [
                 "140"
-              ]
+              ],
+              "hint": {
+                "en": "Start at 0 and add one amount after another.",
+                "es": "Empieza en 0 y suma un importe tras otro."
+              },
+              "why": {
+                "en": "40 + 15 + 25 + 60 = 140, and in parts it's 55 + 85, the same.",
+                "es": "40 + 15 + 25 + 60 = 140, y por partes es 55 + 85, lo mismo."
+              }
             },
             {
               "id": "wrong-empty-two-parts",
               "prompt": {
-                "en": "Give the combined result of the two parts with `empty: 1`.",
-                "es": "Da el resultado combinado de las dos partes con `empty: 1`."
+                "en": "Now `empty` is 1, and you put the two parts together. What comes out?",
+                "es": "Ahora `empty` es 1, y juntas las dos partes. ¿Qué sale?"
               },
               "answers": [
                 "142"
-              ]
+              ],
+              "hint": {
+                "en": "How many times does the wrong start get into the sum?",
+                "es": "¿Cuántas veces entra en la suma el mal comienzo?"
+              },
+              "why": {
+                "en": "The parts give 56 and 86, so 142. The 1 has crept in once for each part.",
+                "es": "Las partes dan 56 y 86, así que 142. El 1 se ha colado una vez por cada parte."
+              }
             }
           ]
         }
