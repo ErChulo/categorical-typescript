@@ -2136,16 +2136,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A fictional rule says: a member is active, deferred or retired, and nothing else. Write the type as a union of literal types. Give the number of values. Explain why `string` is too wide. Say what the compiler reports for `'actve'`, and why `let state = 'retired'; const fixed: 'retired' = state;` fails.",
-        "es": "Una regla ficticia dice: una persona está activa, diferida o jubilada, y nada más. Escribe el tipo como unión de tipos literales. Da la cantidad de valores. Explica por qué `string` es demasiado amplio. Di qué informa el compilador para `'actve'` y por qué falla `let state = 'retired'; const fixed: 'retired' = state;`."
+        "en": "A fictional rule says: a member is active, deferred or retired, and nothing else. Write that as a type. How many values does it have, and why would `string` be too generous? Then look at two mistakes. Somebody writes `'actve'`: what does the compiler do? And somebody writes `let state = 'retired'; const fixed: 'retired' = state;`: the word is right, so why does it fail?",
+        "es": "Una regla ficticia dice: un miembro está activo, diferido o jubilado, y nada más. Escríbelo como un tipo. ¿Cuántos valores tiene y por qué `string` sería demasiado generoso? Después mira dos errores. Alguien escribe `'actve'`: ¿qué hace el compilador? Y alguien escribe `let state = 'retired'; const fixed: 'retired' = state;`: la palabra es correcta, así que ¿por qué falla?"
       },
       "solution": {
-        "en": "`type MemberState = 'active' | 'deferred' | 'retired';` has 3 values. `string` accepts each text, so a typing error compiles. For `'actve'` the compiler reports TS2820 and suggests `'active'`. `let` widens the type of `state` to `string`, because the variable can change. A `string` is not assignable to `'retired'`, so the second line gives TS2322.",
-        "es": "`type MemberState = 'active' | 'deferred' | 'retired';` tiene 3 valores. `string` acepta cualquier texto, así que un error de escritura compila. Para `'actve'` el compilador informa TS2820 y sugiere `'active'`. `let` amplía el tipo de `state` a `string`, porque la variable puede cambiar. Un `string` no se puede asignar a `'retired'`, así que la segunda línea da TS2322."
+        "en": "The type is `type MemberState = 'active' | 'deferred' | 'retired';`, and it has 3 values. `string` would accept any text, so a typing mistake would go unnoticed. With the exact words, `'actve'` gives TS2820, and the compiler suggests `'active'`. In the second mistake the word is right, but `let` means that it could change, so `state` gets the type `string`. A `string` doesn't fit into `'retired'`, and that's a TS2322.",
+        "es": "El tipo es `type MemberState = 'active' | 'deferred' | 'retired';`, y tiene 3 valores. `string` aceptaría cualquier texto, así que una errata pasaría desapercibida. Con las palabras exactas, `'actve'` da TS2820, y el compilador sugiere `'active'`. En el segundo error la palabra es correcta, pero `let` significa que podría cambiar, así que `state` recibe el tipo `string`. Un `string` no cabe en `'retired'`, y eso es un TS2322."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes a union of three literal types. Says that `string` accepts a wrong word. Says that the compiler finds the typing error. Explains that `let` widens the literal.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe una unión de tres tipos literales. Dice que `string` acepta una palabra incorrecta. Dice que el compilador encuentra el error de escritura. Explica que `let` amplía el literal."
+        "en": "A complete answer does four things. You write a union of three exact words. You say that `string` would let a wrong word in. You say that the compiler catches the typing mistake. You explain what `let` does to the exact word.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una unión de tres palabras exactas. Dices que `string` dejaría entrar una palabra equivocada. Dices que el compilador detecta la errata. Explicas qué le hace `let` a la palabra exacta."
       },
       "fixtures": [
         "M11-TYPO-CODE",
@@ -2153,8 +2153,8 @@
       ],
       "hints": [
         {
-          "en": "\"And nothing else\" asks for a finite type.",
-          "es": "\"Y nada más\" pide un tipo finito."
+          "en": "The words \"and nothing else\" tell you that you can write down all the values.",
+          "es": "Las palabras «y nada más» te dicen que puedes escribir todos los valores."
         }
       ]
     },
@@ -2181,16 +2181,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A configuration has `{ kind: 'active', age: 66 }`. Compare three ways to write it: a plain `const` object, `as const`, and `satisfies { kind: 'active' | 'retired'; age: number }`. Give the type of `kind` in each case. Say which one rejects an extra field `years` and which one makes the fields readonly. Say what `satisfies` does not do at runtime.",
-        "es": "Una configuración tiene `{ kind: 'active', age: 66 }`. Compara tres formas de escribirla: un objeto `const` simple, `as const` y `satisfies { kind: 'active' | 'retired'; age: number }`. Da el tipo de `kind` en cada caso. Di cuál rechaza un campo extra `years` y cuál hace los campos de solo lectura. Di qué no hace `satisfies` en ejecución."
+        "en": "Take the record `{ kind: 'active', age: 66 }`. You can write it as a plain `const`, with `as const`, or with `satisfies { kind: 'active' | 'retired'; age: number }`. Which type does `kind` have in each case? Which one would notice an extra field `years`, and which one stops you from changing the fields later? And is there anything that `satisfies` does while the program runs?",
+        "es": "Toma el registro `{ kind: 'active', age: 66 }`. Puedes escribirlo como un simple `const`, con `as const` o con `satisfies { kind: 'active' | 'retired'; age: number }`. ¿Qué tipo tiene `kind` en cada caso? ¿Cuál notaría un campo `years` de más, y cuál te impide cambiar los campos después? ¿Y hace algo `satisfies` mientras el programa se ejecuta?"
       },
       "solution": {
-        "en": "In the plain object `kind` has type `string`. With `as const` it has type `'active'` and is readonly; a write gives TS2540. With `satisfies` it keeps `'active'` and the shape is checked; an extra field gives TS2353. `satisfies` disappears after compilation, so it does not check JSON or a form.",
-        "es": "En el objeto simple `kind` tiene tipo `string`. Con `as const` tiene tipo `'active'` y es de solo lectura; una escritura da TS2540. Con `satisfies` conserva `'active'` y se comprueba la forma; un campo extra da TS2353. `satisfies` desaparece después de compilar, así que no comprueba JSON ni un formulario."
+        "en": "In the plain record, `kind` is widened to `string`. With `as const` it stays `'active'`, but every field becomes read-only, so writing to one gives TS2540. With `satisfies` it also stays `'active'`, and on top of that the record is compared with the type, so an extra field gives TS2353. When the program runs, `satisfies` isn't there any more. It can't check a JSON text or what somebody types into a form.",
+        "es": "En el registro simple, `kind` se amplía a `string`. Con `as const` sigue siendo `'active'`, pero todos los campos pasan a ser de solo lectura, así que escribir en uno da TS2540. Con `satisfies` también sigue siendo `'active'`, y además el registro se compara con el tipo, así que un campo de más da TS2353. Cuando el programa se ejecuta, `satisfies` ya no está. No puede comprobar un texto JSON ni lo que alguien escribe en un formulario."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the type of `kind` in the three cases. Says that `as const` makes the fields readonly. Says that `satisfies` checks the shape. Says that `satisfies` has no runtime effect.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da el tipo de `kind` en los tres casos. Dice que `as const` hace los campos de solo lectura. Dice que `satisfies` comprueba la forma. Dice que `satisfies` no tiene efecto en ejecución."
+        "en": "A complete answer does four things. You give the type of `kind` for all three. You say that `as const` makes the fields read-only. You say that `satisfies` compares the record with a type. You say that `satisfies` is gone when the program runs.",
+        "es": "Una respuesta completa hace cuatro cosas. Das el tipo de `kind` en los tres casos. Dices que `as const` hace que los campos sean de solo lectura. Dices que `satisfies` compara el registro con un tipo. Dices que `satisfies` ya no está cuando el programa se ejecuta."
       },
       "fixtures": [
         "M11-SATISFIES-EXTRA-CODE",
@@ -2198,8 +2198,8 @@
       ],
       "hints": [
         {
-          "en": "One form fixes the values. One form checks the shape.",
-          "es": "Una forma fija los valores. Otra comprueba la forma."
+          "en": "One way freezes the values. Another one compares them with a type.",
+          "es": "Una forma congela los valores. Otra los compara con un tipo."
         }
       ]
     },
@@ -2225,16 +2225,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Set `A = {1, 2, 3}` holds codes for early retirement. Set `B = {3, 4}` holds codes for normal retirement. Give the size of the ordinary union `A ∪ B` and of the coproduct `A + B`. Explain the difference with the code 3. Name the two injections and write a TypeScript type that keeps the side of a code.",
-        "es": "El conjunto `A = {1, 2, 3}` contiene códigos de jubilación anticipada. El conjunto `B = {3, 4}` contiene códigos de jubilación normal. Da el tamaño de la unión ordinaria `A ∪ B` y del coproducto `A + B`. Explica la diferencia con el código 3. Nombra las dos inyecciones y escribe un tipo de TypeScript que conserve el lado de un código."
+        "en": "The set `A = {1, 2, 3}` has the codes for early retirement, and `B = {3, 4}` has the codes for normal retirement. How many values are there in the ordinary union `A ∪ B`, and how many in the coproduct `A + B`? Use the code 3 to explain the difference. Then name the two injections, and write a TypeScript type that never forgets which side a code came from.",
+        "es": "El conjunto `A = {1, 2, 3}` tiene los códigos de la jubilación anticipada, y `B = {3, 4}` tiene los de la jubilación normal. ¿Cuántos valores hay en la unión ordinaria `A ∪ B` y cuántos en el coproducto `A + B`? Usa el código 3 para explicar la diferencia. Después nombra las dos inyecciones y escribe un tipo de TypeScript que no olvide nunca de qué lado viene un código."
       },
       "solution": {
-        "en": "`A ∪ B = {1, 2, 3, 4}` has 4 values. `A + B` has `3 + 2 = 5`: it holds 3 two times, once for each side. The injections are `ιl: A → A + B` and `ιr: B → A + B`. In TypeScript: `type Code = { kind: 'early'; code: 1 | 2 | 3 } | { kind: 'normal'; code: 3 | 4 };`. Without the tag, the code 3 does not say which rule applies.",
-        "es": "`A ∪ B = {1, 2, 3, 4}` tiene 4 valores. `A + B` tiene `3 + 2 = 5`: contiene 3 dos veces, una por cada lado. Las inyecciones son `ιl: A → A + B` y `ιr: B → A + B`. En TypeScript: `type Code = { kind: 'early'; code: 1 | 2 | 3 } | { kind: 'normal'; code: 3 | 4 };`. Sin la etiqueta, el código 3 no dice qué regla se aplica."
+        "en": "`A ∪ B = {1, 2, 3, 4}` has 4 values, because the two threes become one. `A + B` has `3 + 2 = 5`, because it keeps both threes, one from each side. The injections are `ιl: A → A + B` and `ιr: B → A + B`. In TypeScript, the tag does the same job: `type Code = { kind: 'early'; code: 1 | 2 | 3 } | { kind: 'normal'; code: 3 | 4 };`. Without it, somebody shows you the code 3 and you can't tell which rule they mean.",
+        "es": "`A ∪ B = {1, 2, 3, 4}` tiene 4 valores, porque los dos treses se convierten en uno. `A + B` tiene `3 + 2 = 5`, porque conserva los dos treses, uno de cada lado. Las inyecciones son `ιl: A → A + B` e `ιr: B → A + B`. En TypeScript, la etiqueta hace el mismo trabajo: `type Code = { kind: 'early'; code: 1 | 2 | 3 } | { kind: 'normal'; code: 3 | 4 };`. Sin ella, alguien te enseña el código 3 y no puedes saber de qué regla habla."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives both sizes with a calculation. Explains what happens with the code 3. Names both injections. Writes a tagged union.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los dos tamaños con un cálculo. Explica qué pasa con el código 3. Nombra las dos inyecciones. Escribe una unión con etiqueta."
+        "en": "A complete answer does four things. You count both and show how. You say what happens to the code 3 in each of them. You name the two injections. You write a union with a tag on each side.",
+        "es": "Una respuesta completa hace cuatro cosas. Cuentas los dos y muestras cómo. Dices qué le pasa al código 3 en cada uno. Nombras las dos inyecciones. Escribes una unión con una etiqueta en cada lado."
       },
       "fixtures": [
         "M11-UNION-SIZE",
@@ -2242,8 +2242,8 @@
       ],
       "hints": [
         {
-          "en": "How many times does 3 appear in each construction?",
-          "es": "¿Cuántas veces aparece 3 en cada construcción?"
+          "en": "Follow the number 3. How many times does it appear in each of the two?",
+          "es": "Sigue al número 3. ¿Cuántas veces aparece en cada uno de los dos?"
         }
       ]
     },
@@ -2271,16 +2271,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional rule says: a payment is monthly, with an amount and a number of months, or annual, with an amount. Write the tagged union and `totalPaid` with a `switch` and a `never` default. Compute the total for 250 each month for 12 months. A plan then adds a third tag. Say what the compiler reports in the default branch and why that is useful. Relate `totalPaid` to the map `[f, g]`.",
-        "es": "Una regla ficticia dice: un pago es mensual, con un monto y un número de meses, o anual, con un monto. Escribe la unión con etiqueta y `totalPaid` con un `switch` y un default `never`. Calcula el total de 250 cada mes durante 12 meses. Luego un plan agrega una tercera etiqueta. Di qué informa el compilador en la rama default y por qué es útil. Relaciona `totalPaid` con el morfismo `[f, g]`."
+        "en": "A fictional rule says: a payment is monthly, with an amount and a number of months, or annual, with an amount. Write the union with its tags, and write `totalPaid` as a `switch` that ends with `never`. What's the total for 250 a month over 12 months? Later the plan invents a third kind of payment. What does the compiler say at the last line, and why should you be glad about it? And where can you see the map `[f, g]` in your function?",
+        "es": "Una regla ficticia dice: un pago es mensual, con un importe y un número de meses, o anual, con un importe. Escribe la unión con sus etiquetas, y escribe `totalPaid` como un `switch` que termine con `never`. ¿Cuál es el total de 250 al mes durante 12 meses? Más tarde el plan inventa una tercera clase de pago. ¿Qué dice el compilador en la última línea y por qué deberías alegrarte? ¿Y dónde ves en tu función el mapa `[f, g]`?"
       },
       "solution": {
-        "en": "`type Payment = { kind: 'monthly'; amount: number; months: number } | { kind: 'annual'; amount: number };`. The monthly case returns `amount * months`, here 3000. The annual case returns `amount`. The default holds `const unreachable: never = payment;`. A third tag reaches that line, so the compiler reports TS2322 and names the place to change. The two cases are `f` and `g`; `totalPaid` is the one map `[f, g]` that agrees with both.",
-        "es": "`type Payment = { kind: 'monthly'; amount: number; months: number } | { kind: 'annual'; amount: number };`. El caso mensual devuelve `amount * months`, aquí 3000. El caso anual devuelve `amount`. El default contiene `const unreachable: never = payment;`. Una tercera etiqueta llega a esa línea, así que el compilador informa TS2322 y nombra el lugar que debes cambiar. Los dos casos son `f` y `g`; `totalPaid` es el único morfismo `[f, g]` que coincide con los dos."
+        "en": "The type is `type Payment = { kind: 'monthly'; amount: number; months: number } | { kind: 'annual'; amount: number };`. The monthly case gives `amount * months`, here 3000, and the annual case gives `amount`. The last branch is `const unreachable: never = payment;`. A third kind of payment ends up there, the compiler reports TS2322, and you know exactly which function to finish. Your two cases are `f` and `g`, and `totalPaid` is the only function `[f, g]` that agrees with both.",
+        "es": "El tipo es `type Payment = { kind: 'monthly'; amount: number; months: number } | { kind: 'annual'; amount: number };`. El caso mensual da `amount * months`, aquí 3000, y el caso anual da `amount`. La última rama es `const unreachable: never = payment;`. Una tercera clase de pago acaba ahí, el compilador informa de TS2322, y sabes exactamente qué función te falta terminar. Tus dos casos son `f` y `g`, y `totalPaid` es la única función `[f, g]` que coincide con las dos."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes one record for each alternative. Writes a `switch` with both cases. Explains the use of the `never` line. Relates the two cases to `[f, g]`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe un registro para cada alternativa. Escribe un `switch` con los dos casos. Explica el uso de la línea `never`. Relaciona los dos casos con `[f, g]`."
+        "en": "A complete answer does four things. You write one record for each kind of payment. You write a `switch` with a case for each of them. You explain what the `never` line is good for. You recognise your two cases as `f` and `g` in `[f, g]`.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un registro para cada clase de pago. Escribes un `switch` con un caso para cada una. Explicas para qué sirve la línea de `never`. Reconoces tus dos casos como `f` y `g` en `[f, g]`."
       },
       "fixtures": [
         "M11-MONTHLY-TOTAL",
@@ -2288,8 +2288,8 @@
       ],
       "hints": [
         {
-          "en": "Write one case for each word of the choice.",
-          "es": "Escribe un caso para cada palabra de la elección."
+          "en": "Look for the word \"or\" in the rule. Each side of it is one case.",
+          "es": "Busca la palabra «o» en la regla. Cada uno de sus lados es un caso."
         }
       ]
     },
@@ -2316,16 +2316,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional benefit is a lump sum with an amount, or an annuity with an amount and a number of months. Write the type `Benefit`. Say why the literal `{ kind: 'lump', amount: 5000, months: 12 }` is rejected. Then a file contains `{\"kind\":\"weekly\"}`, and the code says `const b: Benefit = JSON.parse(text)`. Say what the compiler and the program do. Write the parser steps.",
-        "es": "Un beneficio ficticio es una suma única con un monto, o una renta con un monto y un número de meses. Escribe el tipo `Benefit`. Di por qué se rechaza el literal `{ kind: 'lump', amount: 5000, months: 12 }`. Luego un archivo contiene `{\"kind\":\"weekly\"}`, y el código dice `const b: Benefit = JSON.parse(text)`. Di qué hacen el compilador y el programa. Escribe los pasos del analizador."
+        "en": "A fictional benefit is a lump sum with an amount, or an annuity (a monthly payment) with an amount and a number of months. Write the type `Benefit`. Why does the compiler refuse `{ kind: 'lump', amount: 5000, months: 12 }`? Now a file contains `{\"kind\":\"weekly\"}`, and somebody writes `const b: Benefit = JSON.parse(text)`. What does the compiler say, and what's in `b` when the program runs? Describe, step by step, how a careful parser would read this file.",
+        "es": "Una prestación ficticia es un pago único con un importe, o una renta (un pago mensual) con un importe y un número de meses. Escribe el tipo `Benefit`. ¿Por qué rechaza el compilador `{ kind: 'lump', amount: 5000, months: 12 }`? Ahora un archivo contiene `{\"kind\":\"weekly\"}`, y alguien escribe `const b: Benefit = JSON.parse(text)`. ¿Qué dice el compilador y qué hay en `b` cuando el programa se ejecuta? Describe, paso a paso, cómo leería este archivo un lector cuidadoso."
       },
       "solution": {
-        "en": "`type Benefit = { kind: 'lump'; amount: number } | { kind: 'annuity'; amount: number; months: number };`. The lump alternative has no `months`, so the literal gives TS2353. `JSON.parse` returns `any`, so the compiler accepts the annotation, and `b.kind` is `weekly` at runtime. A parser reads `unknown`, checks that it is an object, checks the tag, checks the fields of that tag, and then returns a `Benefit` or throws.",
-        "es": "`type Benefit = { kind: 'lump'; amount: number } | { kind: 'annuity'; amount: number; months: number };`. La alternativa de suma única no tiene `months`, así que el literal da TS2353. `JSON.parse` devuelve `any`, así que el compilador acepta la anotación, y `b.kind` es `weekly` en ejecución. Un analizador lee `unknown`, comprueba que es un objeto, comprueba la etiqueta, comprueba los campos de esa etiqueta y luego devuelve un `Benefit` o lanza un error."
+        "en": "The type is `type Benefit = { kind: 'lump'; amount: number } | { kind: 'annuity'; amount: number; months: number };`. A lump sum has no `months`, so writing one gives TS2353. `JSON.parse` gives `any`, and `any` goes anywhere, so the compiler doesn't object, and at runtime `b.kind` is `weekly`. A careful parser starts from `unknown`. Is it an object? Is the tag one we know? Are the fields of that tag there, with the right types? Only then does it give you a `Benefit`, and otherwise it stops with an error.",
+        "es": "El tipo es `type Benefit = { kind: 'lump'; amount: number } | { kind: 'annuity'; amount: number; months: number };`. Un pago único no tiene `months`, así que escribirlo da TS2353. `JSON.parse` da `any`, y `any` cabe en cualquier sitio, así que el compilador no protesta, y al ejecutar, `b.kind` es `weekly`. Un lector cuidadoso parte de `unknown`. ¿Es un objeto? ¿Conocemos la etiqueta? ¿Están los campos de esa etiqueta, con los tipos correctos? Solo entonces te da un `Benefit`; si no, se detiene con un error."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes both alternatives with their own fields. Explains why `months` is rejected. Says that `JSON.parse` returns `any`. Lists the checks of a parser in order.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe las dos alternativas con sus propios campos. Explica por qué se rechaza `months`. Dice que `JSON.parse` devuelve `any`. Enumera las comprobaciones de un analizador en orden."
+        "en": "A complete answer does four things. You write both cases, each with its own fields. You explain why a lump sum may not bring `months`. You say that `JSON.parse` gives `any`, so nobody checks. You list the parser's questions in a sensible order.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes los dos casos, cada uno con sus propios campos. Explicas por qué un pago único no puede traer `months`. Dices que `JSON.parse` da `any`, así que nadie comprueba. Enumeras las preguntas del lector en un orden razonable."
       },
       "fixtures": [
         "M11-LUMP-MONTHS-CODE",
@@ -2333,8 +2333,8 @@
       ],
       "hints": [
         {
-          "en": "An annotation is not a runtime check.",
-          "es": "Una anotación no es una comprobación en ejecución."
+          "en": "Writing a type next to a variable doesn't make anybody look at the value.",
+          "es": "Escribir un tipo al lado de una variable no hace que nadie mire el valor."
         }
       ]
     },

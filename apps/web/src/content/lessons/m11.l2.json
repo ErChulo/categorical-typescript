@@ -133,16 +133,16 @@
   },
   "objectives": [
     {
-      "en": "Read a coproduct with its two injections and its eliminator, and state its universal property.",
-      "es": "Leer un coproducto con sus dos inyecciones y su eliminador, y enunciar su propiedad universal."
+      "en": "Turn a rule that says \"either this or that\" into a type, with a tag and the right data for each case.",
+      "es": "Convertir una regla que dice «o esto o aquello» en un tipo, con una etiqueta y los datos propios de cada caso."
     },
     {
-      "en": "Derive a discriminated union from a written payment requirement, with a tag, valid values and invalid values.",
-      "es": "Derivar una unión discriminada de un requisito de pago escrito, con una etiqueta, valores válidos y valores inválidos."
+      "en": "Handle every case once, and let the compiler tell you if you've forgotten one.",
+      "es": "Tratar cada caso una vez y dejar que el compilador te avise si has olvidado uno."
     },
     {
-      "en": "Use a switch on the tag to narrow the value, use a never check, and parse external data into a typed alternative before use.",
-      "es": "Usar un switch sobre la etiqueta para estrechar el valor, usar una comprobación con never y analizar datos externos en una alternativa tipada antes de usarlos."
+      "en": "Say why two ways in and one way out make this the mirror image of a product.",
+      "es": "Decir por qué dos entradas y una salida hacen de esto la imagen en el espejo de un producto."
     }
   ],
   "sections": [
@@ -153,34 +153,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"A payment is monthly or annual. A monthly payment has an amount and a number of months. An annual payment has an amount and a year.\"",
-          "es": "La regla (ficticia): «Un pago es mensual o anual. Un pago mensual tiene un importe y un número de meses. Un pago anual tiene un importe y un año.»"
+          "en": "You can pay the bus with a ticket or with a card. The driver doesn't need a card number from somebody who's holding a ticket. Each way of paying brings its own details, and nobody brings both.",
+          "es": "Puedes pagar el autobús con un billete o con una tarjeta. El conductor no necesita un número de tarjeta de quien tiene un billete en la mano. Cada forma de pagar trae sus propios datos, y nadie trae los de las dos."
         },
         {
-          "en": "Lesson 11.1 gave names to the cases. Now each case also has its own data. The product of lesson 10.1 says \"and\". This type must say \"or\".",
-          "es": "La lección 11.1 dio nombres a los casos. Ahora cada caso tiene también sus propios datos. El producto de la lección 10.1 dice «y». Este tipo debe decir «o»."
+          "en": "The rule (fictional): \"A payment is monthly or annual. A monthly payment has an amount and a number of months. An annual payment has an amount and a year.\"",
+          "es": "La regla (ficticia): «Un pago es mensual o anual. Un pago mensual tiene un importe y un número de meses. Un pago anual tiene un importe y un año»."
+        },
+        {
+          "en": "In lesson 11.1 the cases got their names. Now each case brings its own data as well. A product, as in lesson 10.1, says \"and\": this part and that part, always both. Here we need its counterpart, a type that says \"or\".",
+          "es": "En la lección 11.1 los casos recibieron sus nombres. Ahora cada caso trae además sus propios datos. Un producto, como en la lección 10.1, dice «y»: esta parte y aquella, siempre las dos. Aquí necesitamos lo contrario, un tipo que diga «o»."
         }
       ]
     },
     {
       "heading": {
-        "en": "One record with optional fields",
-        "es": "Un registro con campos opcionales"
+        "en": "One form with some blank lines",
+        "es": "Un formulario con algunas líneas en blanco"
       },
       "paragraphs": [
         {
-          "en": "The simple type is one record: `{ amount: number; months?: number; year?: number }`.",
-          "es": "El tipo simple es un registro: `{ amount: number; months?: number; year?: number }`."
+          "en": "You've just learned about optional fields, so it's natural to reach for them: `{ amount: number; months?: number; year?: number }`. One record for everybody, and each payment fills in what it needs.",
+          "es": "Acabas de conocer los campos opcionales, así que es natural echar mano de ellos: `{ amount: number; months?: number; year?: number }`. Un solo registro para todos, y cada pago rellena lo que necesita."
         },
         {
-          "en": "It accepts a payment with `months` and `year`, and a payment with neither of them. Forget the months of a monthly payment of 1200 euros: the total is 1200, and no check fails.",
-          "es": "Acepta un pago con `months` y con `year`, y un pago sin ninguno de los dos. Olvida los meses de un pago mensual de 1200 euros: el total es 1200, y ninguna comprobación falla."
+          "en": "But the type has no idea that the two lines belong to different cases. It's happy with a payment that has both `months` and `year`. It's just as happy with one that has neither, and that's the dangerous one. Forget the months of a monthly payment of 1200 euros, and a function that fills in a 1 for the missing number tells you that the total is 1200. It should have been twelve times as much, and nothing has complained.",
+          "es": "Pero el tipo no tiene ni idea de que las dos líneas pertenecen a casos distintos. Le parece bien un pago que tiene `months` y `year`. Y le parece igual de bien uno que no tiene ninguno de los dos, que es el peligroso. Olvida los meses de un pago mensual de 1200 euros, y una función que pone un 1 donde falta el número te dirá que el total es 1200. Debería haber sido doce veces más, y nada ha protestado."
         }
       ],
       "predict": {
         "question": {
-          "en": "In the simple type, `months` can be present or absent, and `year` can be present or absent. How many of these forms does the type accept?",
-          "es": "En el tipo simple, `months` puede estar o faltar, y `year` puede estar o faltar. ¿Cuántas de estas formas acepta el tipo?"
+          "en": "In this record, `months` may be there or not, and `year` may be there or not. How many different forms does the type accept?",
+          "es": "En este registro, `months` puede estar o no, y `year` puede estar o no. ¿Cuántas formas distintas acepta el tipo?"
         },
         "options": [
           {
@@ -190,8 +194,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The rule has two forms: monthly and annual. The type accepts more than the rule.",
-              "es": "La regla tiene dos formas: mensual y anual. El tipo acepta más que la regla."
+              "en": "That's how many the rule has: monthly and annual. Unfortunately, the type is more generous than the rule.",
+              "es": "Esas son las que tiene la regla: mensual y anual. Por desgracia, el tipo es más generoso que la regla."
             }
           },
           {
@@ -201,8 +205,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "Count again: the two, only `months`, only `year`, and neither.",
-              "es": "Cuenta otra vez: los dos, solo `months`, solo `year`, y ninguno."
+              "en": "Nearly. There's both of them, only `months`, only `year`, and one more that's easy to forget: neither.",
+              "es": "Casi. Están los dos, solo `months`, solo `year`, y una más que se olvida con facilidad: ninguno."
             }
           },
           {
@@ -212,8 +216,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "2 × 2 = 4, and the rule has 2. So half of the forms are wrong, and with each new optional field the number doubles.",
-              "es": "2 × 2 = 4, y la regla tiene 2. Así que la mitad de las formas son incorrectas, y con cada campo opcional nuevo el número se duplica."
+              "en": "Right: 2 × 2 = 4, and the rule has only 2. So half of what the type allows is nonsense, and every optional field that you add doubles the number again.",
+              "es": "Eso es: 2 × 2 = 4, y la regla solo tiene 2. Así que la mitad de lo que admite el tipo no tiene sentido, y cada campo opcional que añadas vuelve a duplicar el número."
             }
           }
         ]
@@ -221,21 +225,25 @@
     },
     {
       "heading": {
-        "en": "The coproduct and its eliminator",
-        "es": "El coproducto y su eliminador"
+        "en": "Two doors in, one way out",
+        "es": "Dos puertas de entrada y una de salida"
       },
       "paragraphs": [
         {
-          "en": "Ask the same questions for each rule that has cases. Which cases are there? Can two occur at the same time? What data does each case need? The answers give one record for each case, with a tag, and one union.",
-          "es": "Haz las mismas preguntas con cada regla que tiene casos. ¿Qué casos hay? ¿Pueden ocurrir dos a la vez? ¿Qué datos necesita cada caso? Las respuestas dan un registro para cada caso, con una etiqueta, y una unión."
+          "en": "When a rule has cases, three questions take you to the type. Which cases are there? Can two of them happen at once? What does each one need? Here the answers are: monthly and annual, no, and \"months\" for one and \"year\" for the other. So you write one record for each case, put a tag on it, and join them with `|`. This is a **discriminated union**, a long name for something simple: a union in which every value carries a label that says which case it is.",
+          "es": "Cuando una regla tiene casos, tres preguntas te llevan al tipo. ¿Qué casos hay? ¿Pueden darse dos a la vez? ¿Qué necesita cada uno? Aquí las respuestas son: mensual y anual, no, y «meses» para uno y «año» para el otro. Así que escribes un registro para cada caso, le pones una etiqueta y los unes con `|`. Esto es una **unión discriminada**, un nombre largo para algo sencillo: una unión en la que cada valor lleva una etiqueta que dice qué caso es."
         },
         {
-          "en": "An injection puts a value into the union with its tag: `monthlyPayment` and `annualPayment`. The eliminator reads a value of the union: a `switch` on the tag with one branch for each case.",
-          "es": "Una inyección pone un valor en la unión con su etiqueta: `monthlyPayment` y `annualPayment`. El eliminador lee un valor de la unión: un `switch` sobre la etiqueta con una rama para cada caso."
+          "en": "Mathematicians call it a **coproduct**, or sum, and write it as `A + B`. There are two ways in, called **injections**. Here they're `monthlyPayment` and `annualPayment`, and each one puts its tag on. To get out again, you have to be ready for both, because you don't know which one you'll meet. So you look at the tag and have one answer for each case. In code that's a `switch`, and its mathematical name is the **eliminator**, `[f, g]`.",
+          "es": "En matemáticas se llama **coproducto**, o suma, y se escribe `A + B`. Hay dos formas de entrar, llamadas **inyecciones**. Aquí son `monthlyPayment` y `annualPayment`, y cada una pone su etiqueta. Para volver a salir tienes que estar preparado para las dos, porque no sabes cuál te vas a encontrar. Así que miras la etiqueta y tienes una respuesta para cada caso. En el código eso es un `switch`, y su nombre matemático es el **eliminador**, `[f, g]`."
         },
         {
-          "en": "In `default`, no case is left. The compiler gives `payment` the type `never`, which has no values. If you add a third payment and forget its case, the line `const unreachable: never = payment` does not compile.",
-          "es": "En `default` no queda ningún caso. El compilador da a `payment` el tipo `never`, que no tiene valores. Si añades un tercer pago y olvidas su caso, la línea `const unreachable: never = payment` no compila."
+          "en": "At the end of the `switch` you'll find the trick with `never` from lesson 6.2. If all the cases have been dealt with, nothing is left, and `const unreachable: never = payment` compiles. If somebody adds a third kind of payment and forgets to deal with it, that line stops compiling and takes them straight to the right place.",
+          "es": "Al final del `switch` encontrarás el truco con `never` de la lección 6.2. Si te has ocupado de todos los casos, no queda nada, y `const unreachable: never = payment` compila. Si alguien añade una tercera clase de pago y olvida ocuparse de ella, esa línea deja de compilar y lo lleva directamente al sitio correcto."
+        },
+        {
+          "en": "Now compare the drawing with the one in lesson 10.1. It's the same picture with every arrow turned round. A product has one way in and two ways out, and a coproduct has two ways in and one way out. That's what the \"co\" stands for.",
+          "es": "Compara ahora el dibujo con el de la lección 10.1. Es la misma imagen con todas las flechas al revés. Un producto tiene una entrada y dos salidas, y un coproducto tiene dos entradas y una salida. Eso es lo que significa el «co»."
         }
       ],
       "statements": [
@@ -247,8 +255,8 @@
           },
           "formula": "A + B",
           "meaning": {
-            "en": "Each value of `A` and each value of `B`, with a mark for its side. In TypeScript, it is a union with a tag.",
-            "es": "Cada valor de `A` y cada valor de `B`, con una marca de su lado. En TypeScript, es una unión con una etiqueta."
+            "en": "Every value of `A` and every value of `B`, each with a label that says where it came from. In TypeScript it's a union with a tag.",
+            "es": "Todos los valores de `A` y todos los de `B`, cada uno con una etiqueta que dice de dónde viene. En TypeScript es una unión con una etiqueta."
           }
         },
         {
@@ -259,8 +267,8 @@
           },
           "formula": "ιl : A → A + B,  ιr : B → A + B",
           "meaning": {
-            "en": "The two ways into the sum. The letter `ι` is iota.",
-            "es": "Los dos caminos de entrada a la suma. La letra `ι` es iota."
+            "en": "The two ways into the sum, from the left and from the right. The letter `ι` is a Greek iota.",
+            "es": "Las dos entradas a la suma, por la izquierda y por la derecha. La letra `ι` es una iota griega."
           }
         },
         {
@@ -271,8 +279,8 @@
           },
           "formula": "[f, g] ∘ ιl = f,  [f, g] ∘ ιr = g",
           "meaning": {
-            "en": "For each `f : A → D` and each `g : B → D`, exactly one function `[f, g] : A + B → D` obeys the two equations.",
-            "es": "Para cada `f : A → D` y cada `g : B → D`, exactamente una función `[f, g] : A + B → D` cumple las dos ecuaciones."
+            "en": "Tell me what to do with an `A` (`f : A → D`) and what to do with a `B` (`g : B → D`), and there's exactly one function `[f, g] : A + B → D` that does both.",
+            "es": "Dime qué hacer con un `A` (`f : A → D`) y qué hacer con un `B` (`g : B → D`), y hay exactamente una función `[f, g] : A + B → D` que hace las dos cosas."
           }
         },
         {
@@ -283,15 +291,15 @@
           },
           "formula": "|A + B| = |A| + |B|",
           "meaning": {
-            "en": "For finite types, add the two numbers.",
-            "es": "Con tipos finitos, suma los dos números."
+            "en": "With finite types you add, because each value is either one of these or one of those. That's why it's called a sum.",
+            "es": "Con tipos finitos se suma, porque cada valor es o bien uno de estos o bien uno de aquellos. Por eso se llama suma."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "Here `f` is `describeMonthly`, `g` is `describeAnnual`, and `[f, g]` is `describePayment`. There is exactly one arrow `[f, g]` for the two equations. Compare with the product in lesson 10.1: each arrow has the opposite direction.",
-          "es": "Aquí `f` es `describeMonthly`, `g` es `describeAnnual`, y `[f, g]` es `describePayment`. Existe exactamente una flecha `[f, g]` para las dos ecuaciones. Compara con el producto de la lección 10.1: cada flecha tiene la dirección opuesta."
+          "en": "Here `f` is `describeMonthly`, `g` is `describeAnnual`, and the arrow `[f, g]` is `describePayment`. There's exactly one such arrow that makes both equations true. Put it next to the product in lesson 10.1: every arrow points the other way.",
+          "es": "Aquí `f` es `describeMonthly`, `g` es `describeAnnual`, y la flecha `[f, g]` es `describePayment`. Hay exactamente una flecha así que cumple las dos ecuaciones. Ponla al lado del producto de la lección 10.1: todas las flechas apuntan al revés."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -399,8 +407,8 @@
         },
         "check": {
           "question": {
-            "en": "What fixes `describePayment` completely?",
-            "es": "¿Qué fija por completo `describePayment`?"
+            "en": "What do you have to know to know everything about `describePayment`?",
+            "es": "¿Qué tienes que saber para saberlo todo sobre `describePayment`?"
           },
           "options": [
             {
@@ -410,8 +418,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Each payment has one tag, and the function for that tag gives the result. No choice remains.",
-                "es": "Cada pago tiene una etiqueta, y la función de esa etiqueta da el resultado. No queda ninguna elección."
+                "en": "Right. Every payment has one tag, and the tag says which of the two functions answers. There's nothing left to decide.",
+                "es": "Eso es. Cada pago tiene una etiqueta, y la etiqueta dice cuál de las dos funciones responde. No queda nada que decidir."
               }
             },
             {
@@ -421,8 +429,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "Both cases have an amount. The tag selects the function.",
-                "es": "Los dos casos tienen un importe. La etiqueta elige la función."
+                "en": "Both kinds of payment have an amount, so it can't tell you which function to use. What does?",
+                "es": "Las dos clases de pago tienen un importe, así que no puede decirte qué función usar. ¿Qué te lo dice?"
               }
             },
             {
@@ -432,8 +440,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The tags are different, so the order changes nothing.",
-                "es": "Las etiquetas son distintas, así que el orden no cambia nada."
+                "en": "A payment has just one tag, so only one of the cases can match. You could write them in either order.",
+                "es": "Un pago tiene una sola etiqueta, así que solo puede coincidir uno de los casos. Podrías escribirlos en cualquier orden."
               }
             }
           ]
@@ -454,25 +462,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Four guards, four jobs",
+        "es": "Cuatro guardianes, cuatro tareas"
       },
       "paragraphs": [
         {
-          "en": "The compiler rejects an unknown tag, a monthly payment without `months` and an annual payment with `months`. It also rejects a `switch` that forgets a case.",
-          "es": "El compilador rechaza una etiqueta desconocida, un pago mensual sin `months` y un pago anual con `months`. También rechaza un `switch` que olvida un caso."
+          "en": "The compiler now knows both cases by heart. It refuses a tag it has never heard of, a monthly payment without `months`, and an annual payment that brings `months` along. It also refuses a `switch` that has forgotten a case.",
+          "es": "El compilador conoce ahora los dos casos de memoria. Rechaza una etiqueta que no ha visto nunca, un pago mensual sin `months` y un pago anual que trae `months`. También rechaza un `switch` que ha olvidado un caso."
         },
         {
-          "en": "The tests read each form of payment and calculate its total. One test shows the wrong total of the simple record.",
-          "es": "Las pruebas leen cada forma de pago y calculan su total. Una prueba muestra el total incorrecto del registro simple."
+          "en": "The tests read each kind of payment and work out its total. One of them keeps the wrong total from the record with the blank lines, as a reminder.",
+          "es": "Las pruebas leen cada clase de pago y calculan su total. Una de ellas guarda el total equivocado del registro con líneas en blanco, como recordatorio."
         },
         {
-          "en": "Why exactly one eliminator? Each value of `A + B` comes from one side. If it is `ιl(a)`, the first equation fixes the result as `f(a)`. If it is `ιr(b)`, the second fixes it as `g(b)`. No choice is left.",
-          "es": "¿Por qué exactamente un eliminador? Cada valor de `A + B` viene de un lado. Si es `ιl(a)`, la primera ecuación fija el resultado como `f(a)`. Si es `ιr(b)`, la segunda lo fija como `g(b)`. No queda ninguna elección."
+          "en": "And why is there exactly one eliminator? Take any value of `A + B`. It came in through one of the two doors. If it's `ιl(a)`, the first equation says that the answer is `f(a)`. If it's `ιr(b)`, the second says that it's `g(b)`. Either way the answer is fixed, so two different functions can't both obey the equations.",
+          "es": "¿Y por qué hay exactamente un eliminador? Toma un valor cualquiera de `A + B`. Entró por una de las dos puertas. Si es `ιl(a)`, la primera ecuación dice que la respuesta es `f(a)`. Si es `ιr(b)`, la segunda dice que es `g(b)`. En los dos casos la respuesta está fijada, así que dos funciones distintas no pueden cumplir las ecuaciones a la vez."
         },
         {
-          "en": "A text from outside can have an unknown tag, and `never` does not see it. `parsePensionPayment` checks the tag and the type of each field. It does not check that the amount or the year is reasonable.",
-          "es": "Un texto de fuera puede tener una etiqueta desconocida, y `never` no la ve. `parsePensionPayment` comprueba la etiqueta y el tipo de cada campo. No comprueba que el importe o el año sean razonables."
+          "en": "What `never` can't do is protect you from the outside world. It only knows the cases that you've written down. If a text arrives with a tag nobody has heard of, `parsePensionPayment` has to catch it: it checks the tag and then the type of each field. Whether the amount or the year makes sense, it doesn't know.",
+          "es": "Lo que `never` no puede hacer es protegerte del mundo exterior. Solo conoce los casos que has escrito. Si llega un texto con una etiqueta que nadie conoce, tiene que detectarlo `parsePensionPayment`: comprueba la etiqueta y después el tipo de cada campo. Si el importe o el año tienen sentido, no lo sabe."
         }
       ],
       "evidence": [
@@ -485,8 +493,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare optional fields with a union that has a tag.",
-      "es": "Continúa en pension-lab. Compara los campos opcionales con una unión que tiene una etiqueta."
+      "en": "In `pension-lab`, compare the record with blank lines with a union that has a tag.",
+      "es": "En `pension-lab`, compara el registro con líneas en blanco con una unión que tiene una etiqueta."
     },
     "steps": [
       {
@@ -494,7 +502,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -503,8 +511,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two fields are optional, so a payment can have neither.",
-          "es": "Los dos campos son opcionales, así que un pago puede no tener ninguno."
+          "en": "Both fields may be missing, so a payment can turn up without either. The function then quietly counts it as one month.",
+          "es": "Los dos campos pueden faltar, así que puede aparecer un pago sin ninguno. Entonces la función lo cuenta en silencio como un mes."
         }
       },
       {
@@ -512,8 +520,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two records, two injections, one eliminator and a parser for data from outside.",
-          "es": "Dos registros, dos inyecciones, un eliminador y un analizador para los datos de fuera."
+          "en": "Look for the pieces in this order: two records with a tag, two ways in (`monthlyPayment`, `annualPayment`), and one way out (`describePayment`). At the end there's a parser for texts from outside.",
+          "es": "Busca las piezas en este orden: dos registros con una etiqueta, dos entradas (`monthlyPayment`, `annualPayment`) y una salida (`describePayment`). Al final hay un lector para textos de fuera."
         }
       },
       {
@@ -521,8 +529,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Three records that are not valid, and one case that is missing.",
-          "es": "Tres registros que no son válidos, y un caso que falta."
+          "en": "Four errors on purpose: three payments that the rule doesn't allow, and a `switch` that has forgotten the annual case.",
+          "es": "Cuatro errores a propósito: tres pagos que la regla no permite y un `switch` que ha olvidado el caso anual."
         }
       },
       {
@@ -530,8 +538,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test shows the wrong total of the simple record.",
-          "es": "La primera prueba muestra el total incorrecto del registro simple."
+          "en": "The first test shows the wrong total. The next three try the two ways in and the way out. The last two are for the parser.",
+          "es": "La primera prueba muestra el total equivocado. Las tres siguientes ensayan las dos entradas y la salida. Las dos últimas son para el lector."
         }
       },
       {
@@ -539,8 +547,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -559,34 +567,34 @@
     {
       "id": "M11.L2.P1",
       "question": {
-        "en": "For sets A = { 'monthly', 'annual' } and B = { 'one-off' }, what is |A + B|? Name the two injections and state what the eliminator does for maps f: A → D and g: B → D.",
-        "es": "Para los conjuntos A = { 'monthly', 'annual' } y B = { 'one-off' }, ¿cuánto vale |A + B|? Nombra las dos inyecciones y di qué hace el eliminador para los mapas f: A → D y g: B → D."
+        "en": "Take A = { 'monthly', 'annual' } and B = { 'one-off' }. How many values does A + B have? Name the two injections. And if you have f: A → D and g: B → D, what does the eliminator do with them?",
+        "es": "Toma A = { 'monthly', 'annual' } y B = { 'one-off' }. ¿Cuántos valores tiene A + B? Nombra las dos inyecciones. Y si tienes f: A → D y g: B → D, ¿qué hace con ellas el eliminador?"
       },
       "answer": {
-        "en": "|A + B| = 2 + 1 = 3. The injections are ιl: A → A + B and ιr: B → A + B; each tags its side. For f and g, the eliminator is the unique map [f, g]: A + B → D with [f, g] ∘ ιl = f and [f, g] ∘ ιr = g.",
-        "es": "|A + B| = 2 + 1 = 3. Las inyecciones son ιl: A → A + B e ιr: B → A + B; cada una etiqueta su lado. Para f y g, el eliminador es el único mapa [f, g]: A + B → D con [f, g] ∘ ιl = f y [f, g] ∘ ιr = g."
+        "en": "A + B has 2 + 1 = 3 values. The injections are ιl: A → A + B and ιr: B → A + B, and each one puts its label on. The eliminator [f, g]: A + B → D looks at the label: it uses f for what came from A and g for what came from B. That's what the two equations [f, g] ∘ ιl = f and [f, g] ∘ ιr = g say, and no other function does the same.",
+        "es": "A + B tiene 2 + 1 = 3 valores. Las inyecciones son ιl: A → A + B e ιr: B → A + B, y cada una pone su etiqueta. El eliminador [f, g]: A + B → D mira la etiqueta: usa f para lo que vino de A y g para lo que vino de B. Es lo que dicen las dos ecuaciones [f, g] ∘ ιl = f y [f, g] ∘ ιr = g, y ninguna otra función hace lo mismo."
       }
     },
     {
       "id": "M11.L2.P2",
       "question": {
-        "en": "Why is `{ amount: number } | { amount: number }` not a discriminated union? What does a literal tag add, and what does the tag not prove at runtime?",
-        "es": "¿Por qué `{ amount: number } | { amount: number }` no es una unión discriminada? ¿Qué añade una etiqueta literal y qué no demuestra la etiqueta en ejecución?"
+        "en": "Why is `{ amount: number } | { amount: number }` of no use as a union with cases? What would a tag add? And what does a tag not prove when the program runs?",
+        "es": "¿Por qué `{ amount: number } | { amount: number }` no sirve como unión con casos? ¿Qué añadiría una etiqueta? ¿Y qué no demuestra una etiqueta cuando el programa se ejecuta?"
       },
       "answer": {
-        "en": "The two alternatives have the same shape, so the union adds no information and no value says which side it came from. A literal tag gives each alternative a different kind value and a different payload, so switch can narrow. The tag does not validate external data; the parser must check the runtime value.",
-        "es": "Las dos alternativas tienen la misma forma, así que la unión no añade información y ningún valor dice de qué lado viene. Una etiqueta literal da a cada alternativa un valor kind distinto y una carga útil distinta, así que switch puede estrechar. La etiqueta no valida datos externos; el analizador debe comprobar el valor en ejecución."
+        "en": "Both sides look the same, so if I hand you `{ amount: 300 }`, you can't tell which one it came from. With a tag on each side you can, and a `switch` can treat them differently. But a tag in a text from outside is only what somebody wrote there. You still have to check it, and the fields that should come with it.",
+        "es": "Los dos lados son iguales, así que si te doy `{ amount: 300 }`, no puedes saber de cuál viene. Con una etiqueta en cada lado sí puedes, y un `switch` puede tratarlos de forma distinta. Pero una etiqueta en un texto de fuera es solo lo que alguien ha escrito. Sigues teniendo que comprobarla, y también los campos que deberían acompañarla."
       }
     },
     {
       "id": "M11.L2.P3",
       "question": {
-        "en": "Write `PensionPayment` with a monthly alternative (`kind: 'monthly'`, `amount`, `months`) and an annual alternative (`kind: 'annual'`, `amount`, `year`). Write one valid monthly value with `monthlyPayment`, one invalid value with an unknown tag, and a `switch` that handles both tags with a `never` default. What does the `never` check prove, and what does it not prove?",
-        "es": "Escribe `PensionPayment` con una alternativa mensual (`kind: 'monthly'`, `amount`, `months`) y una anual (`kind: 'annual'`, `amount`, `year`). Escribe un valor mensual válido con `monthlyPayment`, un valor inválido con una etiqueta desconocida y un `switch` que maneje las dos etiquetas con un `default` de tipo `never`. ¿Qué demuestra la comprobación con `never` y qué no demuestra?"
+        "en": "Write `PensionPayment` yourself: a monthly case (`kind: 'monthly'`, `amount`, `months`) and an annual one (`kind: 'annual'`, `amount`, `year`). Make a valid monthly value with `monthlyPayment`, and an invalid one with an unknown tag. Then write a `switch` that handles both tags and ends with `never`. What does that last line prove, and what doesn't it?",
+        "es": "Escribe tú `PensionPayment`: un caso mensual (`kind: 'monthly'`, `amount`, `months`) y uno anual (`kind: 'annual'`, `amount`, `year`). Haz un valor mensual válido con `monthlyPayment` y uno no válido con una etiqueta desconocida. Después escribe un `switch` que trate las dos etiquetas y termine con `never`. ¿Qué demuestra esa última línea y qué no?"
       },
       "answer": {
-        "en": "`type PensionPayment = { readonly kind: 'monthly'; amount: number; months: number } | { readonly kind: 'annual'; amount: number; year: number };` `const valid = monthlyPayment(1200, 12);` `const invalid: PensionPayment = { kind: 'weekly', amount: 300 };` fails with TS2322. The switch: `case 'monthly': return payment.months; case 'annual': return payment.year; default: { const unreachable: never = payment; return unreachable; }`. The `never` check proves that every tag in the declared union has a case. It does not prove that a runtime value has a known tag or a valid payload; the parser checks that.",
-        "es": "`type PensionPayment = { readonly kind: 'monthly'; amount: number; months: number } | { readonly kind: 'annual'; amount: number; year: number };` `const valid = monthlyPayment(1200, 12);` `const invalid: PensionPayment = { kind: 'weekly', amount: 300 };` falla con TS2322. El switch: `case 'monthly': return payment.months; case 'annual': return payment.year; default: { const unreachable: never = payment; return unreachable; }`. La comprobación con `never` demuestra que cada etiqueta de la unión declarada tiene un caso. No demuestra que un valor en ejecución tenga una etiqueta conocida o una carga útil válida; el analizador lo comprueba."
+        "en": "The type is `type PensionPayment = { readonly kind: 'monthly'; amount: number; months: number } | { readonly kind: 'annual'; amount: number; year: number };`. A valid value is `const valid = monthlyPayment(1200, 12);`. The line `const invalid: PensionPayment = { kind: 'weekly', amount: 300 };` fails with TS2322. The cases are `case 'monthly': return payment.months; case 'annual': return payment.year; default: { const unreachable: never = payment; return unreachable; }`. The last line proves that you've dealt with every tag you declared. It doesn't prove that a payment from a file has one of those tags. That's the parser's job.",
+        "es": "El tipo es `type PensionPayment = { readonly kind: 'monthly'; amount: number; months: number } | { readonly kind: 'annual'; amount: number; year: number };`. Un valor válido es `const valid = monthlyPayment(1200, 12);`. La línea `const invalid: PensionPayment = { kind: 'weekly', amount: 300 };` falla con TS2322. Los casos son `case 'monthly': return payment.months; case 'annual': return payment.year; default: { const unreachable: never = payment; return unreachable; }`. La última línea demuestra que te has ocupado de todas las etiquetas que has declarado. No demuestra que un pago de un archivo tenga una de ellas. Esa es la tarea del lector."
       }
     }
   ]
