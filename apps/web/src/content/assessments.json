@@ -18979,12 +18979,12 @@
         {
           "id": "find-hidden-inputs",
           "title": {
-            "en": "Find the hidden inputs",
-            "es": "Encuentra las entradas ocultas"
+            "en": "What does this label know?",
+            "es": "¿Qué sabe esta etiqueta?"
           },
           "prompt": {
-            "en": "Fictional code: `let vat = 20; const label = (price: number): string => { const day = new Date().getDay(); return day === 0 ? 'closed' : String(price + (price * vat) / 100); }`. `getDay()` gives 0 on Sunday. Name the hidden inputs. Write `label` with all its inputs as parameters. Give the result for the price 200, on Monday (day 1) and on Sunday.",
-            "es": "Código ficticio: `let vat = 20; const label = (price: number): string => { const day = new Date().getDay(); return day === 0 ? 'closed' : String(price + (price * vat) / 100); }`. `getDay()` da 0 el domingo. Nombra las entradas ocultas. Escribe `label` con todas sus entradas como parámetros. Da el resultado con el precio 200, el lunes (día 1) y el domingo."
+            "en": "Fictional code: `let vat = 20; const label = (price: number): string => { const day = new Date().getDay(); return day === 0 ? 'closed' : String(price + (price * vat) / 100); }`. (`getDay()` gives 0 on a Sunday.) What does `label` use without telling you? Write it so that everything it needs comes in as a parameter. What does it give for the price 200, on a Monday (day 1) and on a Sunday?",
+            "es": "Código ficticio: `let vat = 20; const label = (price: number): string => { const day = new Date().getDay(); return day === 0 ? 'closed' : String(price + (price * vat) / 100); }`. (`getDay()` da 0 los domingos). ¿Qué usa `label` sin decírtelo? Escríbela de modo que todo lo que necesita entre como parámetro. ¿Qué da con el precio 200, un lunes (día 1) y un domingo?"
           },
           "bankItemIds": [
             "B-TS04-0005"
@@ -18994,32 +18994,32 @@
               "id": "clock",
               "points": 5,
               "text": {
-                "en": "Finds the clock.",
-                "es": "Encuentra el reloj."
+                "en": "You notice where the function looks at the time.",
+                "es": "Notas dónde mira la función el tiempo."
               }
             },
             {
               "id": "variable",
               "points": 5,
               "text": {
-                "en": "Finds the variable `vat`.",
-                "es": "Encuentra la variable `vat`."
+                "en": "You notice the variable from outside.",
+                "es": "Notas la variable de fuera."
               }
             },
             {
               "id": "parameters",
               "points": 5,
               "text": {
-                "en": "Gives all the inputs as parameters.",
-                "es": "Da todas las entradas como parámetros."
+                "en": "You put all of that into the brackets.",
+                "es": "Pones todo eso entre los paréntesis."
               }
             },
             {
               "id": "results",
               "points": 5,
               "text": {
-                "en": "Gives the two results.",
-                "es": "Da los dos resultados."
+                "en": "You can work out the result for any day you like.",
+                "es": "Puedes calcular el resultado de cualquier día."
               }
             }
           ],
@@ -19027,36 +19027,52 @@
             {
               "id": "hidden-input-count",
               "prompt": {
-                "en": "How many hidden inputs does the first version of `label` have? Give a number.",
-                "es": "¿Cuántas entradas ocultas tiene la primera versión de `label`? Da un número."
+                "en": "How many hidden inputs does the first version of `label` have?",
+                "es": "¿Cuántas entradas ocultas tiene la primera versión de `label`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "What does it read that isn't in the brackets?",
+                "es": "¿Qué lee que no esté entre los paréntesis?"
+              },
+              "why": {
+                "en": "The clock and the variable `vat`.",
+                "es": "El reloj y la variable `vat`."
+              }
             },
             {
               "id": "monday-label",
               "prompt": {
-                "en": "Give the text for the price 200 on Monday.",
-                "es": "Da el texto con el precio 200 el lunes."
+                "en": "Which text do you get for the price 200 on a Monday?",
+                "es": "¿Qué texto obtienes con el precio 200 un lunes?"
               },
               "answers": [
                 "240"
-              ]
+              ],
+              "hint": {
+                "en": "Work out 20 percent of 200 first.",
+                "es": "Calcula primero el 20 por ciento de 200."
+              },
+              "why": {
+                "en": "200 + 40 = 240, and on a Monday the shop is open.",
+                "es": "200 + 40 = 240, y los lunes la tienda está abierta."
+              }
             }
           ]
         },
         {
           "id": "keep-old-prices",
           "title": {
-            "en": "Keep the old price list",
-            "es": "Conserva la lista de precios antigua"
+            "en": "The invoice that changed overnight",
+            "es": "La factura que cambió de la noche a la mañana"
           },
           "prompt": {
-            "en": "A fictional shop has the price list `{ version: 1, prices: { bread: 200, milk: 150 } }`. The price of milk changes to 170. A person writes `list.prices.milk = 170; list.version = 2;`. An old invoice has a reference to `list`. What is the problem? Write `withPrice(list, name, cents)` that makes no change in the old list. Give the sum of the two prices in the old and in the new list.",
-            "es": "Una tienda ficticia tiene la lista de precios `{ version: 1, prices: { bread: 200, milk: 150 } }`. El precio de la leche cambia a 170. Una persona escribe `list.prices.milk = 170; list.version = 2;`. Una factura antigua tiene una referencia a `list`. ¿Cuál es el problema? Escribe `withPrice(list, name, cents)` sin cambiar la lista antigua. Da la suma de los dos precios en la lista antigua y en la nueva."
+            "en": "A fictional shop has the price list `{ version: 1, prices: { bread: 200, milk: 150 } }`. Now milk costs 170, and somebody writes `list.prices.milk = 170; list.version = 2;`. An old invoice still points at `list`. What happens to it? Write `withPrice(list, name, cents)`, which leaves the old list alone. What do bread and milk cost together, in the old list and in the new one?",
+            "es": "Una tienda ficticia tiene la lista de precios `{ version: 1, prices: { bread: 200, milk: 150 } }`. Ahora la leche cuesta 170, y alguien escribe `list.prices.milk = 170; list.version = 2;`. Una factura antigua sigue apuntando a `list`. ¿Qué le pasa? Escribe `withPrice(list, name, cents)`, que deje en paz la lista antigua. ¿Cuánto cuestan juntos el pan y la leche en la lista antigua y en la nueva?"
           },
           "bankItemIds": [
             "B-TS05-0004"
@@ -19066,32 +19082,32 @@
               "id": "problem",
               "points": 5,
               "text": {
-                "en": "Says that two names have the same object.",
-                "es": "Dice que dos nombres tienen el mismo objeto."
+                "en": "You notice that invoice and shop look at the same object.",
+                "es": "Notas que la factura y la tienda miran el mismo objeto."
               }
             },
             {
               "id": "copy",
               "points": 5,
               "text": {
-                "en": "Copies the two levels.",
-                "es": "Copia los dos niveles."
+                "en": "You copy the inner object as well as the outer one.",
+                "es": "Copias el objeto de dentro además del de fuera."
               }
             },
             {
               "id": "version",
               "points": 5,
               "text": {
-                "en": "Increases the version.",
-                "es": "Aumenta la versión."
+                "en": "You give the new list a new version number.",
+                "es": "Das a la lista nueva un número de versión nuevo."
               }
             },
             {
               "id": "sums",
               "points": 5,
               "text": {
-                "en": "Gives the two sums.",
-                "es": "Da las dos sumas."
+                "en": "You show that the old invoice is still right.",
+                "es": "Muestras que la factura antigua sigue siendo correcta."
               }
             }
           ],
@@ -19099,34 +19115,50 @@
             {
               "id": "new-list-sum",
               "prompt": {
-                "en": "Give the sum of the two prices in the new list.",
-                "es": "Da la suma de los dos precios en la lista nueva."
+                "en": "What do bread and milk cost together in the new list?",
+                "es": "¿Cuánto cuestan juntos el pan y la leche en la lista nueva?"
               },
               "answers": [
                 "370"
-              ]
+              ],
+              "hint": {
+                "en": "Only the milk has changed.",
+                "es": "Solo ha cambiado la leche."
+              },
+              "why": {
+                "en": "200 + 170 = 370. In the old list it's still 200 + 150 = 350.",
+                "es": "200 + 170 = 370. En la lista antigua siguen siendo 200 + 150 = 350."
+              }
             },
             {
               "id": "shallow-copy-old-milk",
               "prompt": {
-                "en": "A person writes `const next = { ...list }; next.prices.milk = 170;`. Which price of milk does the old list have now?",
-                "es": "Una persona escribe `const next = { ...list }; next.prices.milk = 170;`. ¿Qué precio de la leche tiene ahora la lista antigua?"
+                "en": "Somebody writes `const next = { ...list }; next.prices.milk = 170;`. What does milk cost in the old list now?",
+                "es": "Alguien escribe `const next = { ...list }; next.prices.milk = 170;`. ¿Cuánto cuesta ahora la leche en la lista antigua?"
               },
               "answers": [
                 "170"
-              ]
+              ],
+              "hint": {
+                "en": "How deep does `{ ...list }` copy?",
+                "es": "¿Hasta qué profundidad copia `{ ...list }`?"
+              },
+              "why": {
+                "en": "Only the outer object was copied. Both lists still share the same `prices`, so the old one has the new price as well.",
+                "es": "Solo se ha copiado el objeto de fuera. Las dos listas siguen compartiendo el mismo `prices`, así que la antigua también tiene el precio nuevo."
+              }
             }
           ]
         },
         {
           "id": "places-of-errors",
           "title": {
-            "en": "Say where each error is",
-            "es": "Di dónde está cada error"
+            "en": "An order from Eva",
+            "es": "Un pedido de Eva"
           },
           "prompt": {
-            "en": "Use `text`, `cents`, `list` and `record` of the lesson. A fictional order has a customer (a text) and a list of lines, and each line has a product (a text) and a price (cents). Write the reader. Give the places of the errors for `{ customer: 'Eva', lines: [{ product: 'tea', price: 300 }, { product: 5, price: '3' }] }`, when the start place is the empty text. Say if the reader stops at the first error.",
-            "es": "Usa `text`, `cents`, `list` y `record` de la lección. Un pedido ficticio tiene un cliente (un texto) y una lista de líneas, y cada línea tiene un producto (un texto) y un precio (céntimos). Escribe el lector. Da los lugares de los errores con `{ customer: 'Eva', lines: [{ product: 'tea', price: 300 }, { product: 5, price: '3' }] }`, cuando el lugar inicial es el texto vacío. Di si el lector para en el primer error."
+            "en": "You have `text`, `cents`, `list` and `record` from the lesson. A fictional order has a customer (a text) and a list of lines, and each line has a product (a text) and a price (in cents). Put the reader together. Then give it `{ customer: 'Eva', lines: [{ product: 'tea', price: 300 }, { product: 5, price: '3' }] }`, starting with the empty text as the place. At which places does it report errors? Does it stop at the first?",
+            "es": "Tienes `text`, `cents`, `list` y `record` de la lección. Un pedido ficticio tiene un cliente (un texto) y una lista de líneas, y cada línea tiene un producto (un texto) y un precio (en céntimos). Monta el lector. Dale después `{ customer: 'Eva', lines: [{ product: 'tea', price: 300 }, { product: 5, price: '3' }] }`, con el texto vacío como sitio inicial. ¿En qué sitios comunica errores? ¿Se para en el primero?"
           },
           "bankItemIds": [
             "B-TS18-0011"
@@ -19136,32 +19168,32 @@
               "id": "reader",
               "points": 5,
               "text": {
-                "en": "Builds the reader from the small readers.",
-                "es": "Construye el lector con los lectores pequeños."
+                "en": "You put the reader together from the small ones.",
+                "es": "Montas el lector con los pequeños."
               }
             },
             {
               "id": "nested",
               "points": 5,
               "text": {
-                "en": "Puts a record inside a list.",
-                "es": "Pone un registro dentro de una lista."
+                "en": "You put a record into a list.",
+                "es": "Metes un registro en una lista."
               }
             },
             {
               "id": "places",
               "points": 5,
               "text": {
-                "en": "Gives the two places.",
-                "es": "Da los dos lugares."
+                "en": "You follow the way to each mistake.",
+                "es": "Sigues el camino hasta cada fallo."
               }
             },
             {
               "id": "all",
               "points": 5,
               "text": {
-                "en": "Says that all the errors are in the result.",
-                "es": "Dice que todos los errores están en el resultado."
+                "en": "You notice whether the others are reported too.",
+                "es": "Notas si también se comunican los demás."
               }
             }
           ],
@@ -19169,39 +19201,55 @@
             {
               "id": "order-error-count",
               "prompt": {
-                "en": "How many errors does the reader give? Give a number.",
-                "es": "¿Cuántos errores da el lector? Da un número."
+                "en": "How many errors does the reader report?",
+                "es": "¿Cuántos errores comunica el lector?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Look at the second line of the order.",
+                "es": "Mira la segunda línea del pedido."
+              },
+              "why": {
+                "en": "The product 5 isn't a text, and the price '3' isn't a number. All the rest is fine.",
+                "es": "El producto 5 no es un texto, y el precio '3' no es un número. Todo lo demás está bien."
+              }
             },
             {
               "id": "order-price-place",
               "prompt": {
-                "en": "Give the place of the error in the price.",
-                "es": "Da el lugar del error en el precio."
+                "en": "At which place is the mistake in the price?",
+                "es": "¿En qué sitio está el fallo del precio?"
               },
               "answers": [
                 "lines.1.price",
                 "'lines.1.price'",
                 "\"lines.1.price\"",
                 "`lines.1.price`"
-              ]
+              ],
+              "hint": {
+                "en": "Field, number in the list, field, with dots in between. What does the counting start with?",
+                "es": "Campo, número en la lista, campo, con puntos en medio. ¿Con qué se empieza a contar?"
+              },
+              "why": {
+                "en": "The first line is number 0, so the second is `lines.1`, and in it there's the `price`.",
+                "es": "La primera línea es la número 0, así que la segunda es `lines.1`, y dentro está el `price`."
+              }
             }
           ]
         },
         {
           "id": "type-from-a-reader",
           "title": {
-            "en": "Get the type from the reader",
-            "es": "Obtén el tipo a partir del lector"
+            "en": "The type is already in there",
+            "es": "El tipo ya está ahí dentro"
           },
           "prompt": {
-            "en": "Fictional types: `type Reader<A> = (data: unknown) => A | undefined` and `declare const room: Reader<{ name: string; seats: number }>`. Write `Read<R>`, which gives the type of the value of a reader. Give the type `Read<typeof room>`. Say what `Read<string>` gives with your definition. Say what a person must change when the reader gets a new field, if the type comes from the reader and if it does not.",
-            "es": "Tipos ficticios: `type Reader<A> = (data: unknown) => A | undefined` y `declare const room: Reader<{ name: string; seats: number }>`. Escribe `Read<R>`, que da el tipo del valor de un lector. Da el tipo `Read<typeof room>`. Di qué da `Read<string>` con tu definición. Di qué debe cambiar una persona cuando el lector recibe un campo nuevo, si el tipo viene del lector y si no viene."
+            "en": "Fictional types: `type Reader<A> = (data: unknown) => A | undefined` and `declare const room: Reader<{ name: string; seats: number }>`. Write `Read<R>`, which gives you the type of what a reader reads. What's `Read<typeof room>`? And `Read<string>`? Now the reader gets another field. What does somebody have to change if the type comes from the reader? And if it doesn't?",
+            "es": "Tipos ficticios: `type Reader<A> = (data: unknown) => A | undefined` y `declare const room: Reader<{ name: string; seats: number }>`. Escribe `Read<R>`, que te dé el tipo de lo que lee un lector. ¿Qué es `Read<typeof room>`? ¿Y `Read<string>`? Ahora el lector recibe otro campo. ¿Qué hay que cambiar si el tipo sale del lector? ¿Y si no?"
           },
           "bankItemIds": [
             "B-TS13-0018"
@@ -19211,32 +19259,32 @@
               "id": "infer",
               "points": 5,
               "text": {
-                "en": "Uses `infer` in a conditional type.",
-                "es": "Usa `infer` en un tipo condicional."
+                "en": "You use `infer` to look inside a reader.",
+                "es": "Usas `infer` para mirar dentro de un lector."
               }
             },
             {
               "id": "room",
               "points": 5,
               "text": {
-                "en": "Gives the type of a room.",
-                "es": "Da el tipo de una sala."
+                "en": "You find the type of a room again.",
+                "es": "Vuelves a encontrar el tipo de una sala."
               }
             },
             {
               "id": "never",
               "points": 5,
               "text": {
-                "en": "Gives `never` for a type that is not a reader.",
-                "es": "Da `never` con un tipo que no es un lector."
+                "en": "You know what you get if it isn't a reader at all.",
+                "es": "Sabes qué obtienes con algo que no es un lector."
               }
             },
             {
               "id": "places",
               "points": 5,
               "text": {
-                "en": "Compares one place with two places.",
-                "es": "Compara un lugar con dos lugares."
+                "en": "You see how many places there are to forget.",
+                "es": "Ves cuántos sitios se pueden olvidar."
               }
             }
           ],
@@ -19244,39 +19292,55 @@
             {
               "id": "read-of-string",
               "prompt": {
-                "en": "Give the type `Read<string>`.",
-                "es": "Da el tipo `Read<string>`."
+                "en": "What type is `Read<string>`?",
+                "es": "¿Qué tipo es `Read<string>`?"
               },
               "answers": [
                 "never",
                 "'never'",
                 "\"never\"",
                 "`never`"
-              ]
+              ],
+              "hint": {
+                "en": "A text isn't a reader. Which type does your definition give then?",
+                "es": "Un texto no es un lector. ¿Qué tipo da entonces tu definición?"
+              },
+              "why": {
+                "en": "It falls into the other branch, and there we've written `never`: there's nothing to read.",
+                "es": "Cae en la otra rama, y ahí hemos escrito `never`: no hay nada que leer."
+              }
             },
             {
               "id": "room-has-seats",
               "prompt": {
-                "en": "Is `'seats'` a key of `Read<typeof room>`? Answer yes or no.",
-                "es": "¿Es `'seats'` una clave de `Read<typeof room>`? Responde sí o no."
+                "en": "Is `'seats'` a key of `Read<typeof room>`?",
+                "es": "¿Es `'seats'` una clave de `Read<typeof room>`?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "What does the reader `room` read?",
+                "es": "¿Qué lee el lector `room`?"
+              },
+              "why": {
+                "en": "`Read` gets out the record with `name` and `seats`, so both are keys.",
+                "es": "`Read` saca el registro con `name` y `seats`, así que los dos son claves."
+              }
             }
           ]
         },
         {
           "id": "door-and-office",
           "title": {
-            "en": "Connect a door and a calculation",
-            "es": "Conecta una puerta y un cálculo"
+            "en": "The book that came back late",
+            "es": "El libro que volvió tarde"
           },
           "prompt": {
-            "en": "Fictional rule: \"A file has the day of a loan as a whole number. A loan of more than 14 days costs 20 cents for each day after day 14.\" Write three parts: the reader for the file, the pure function `fine(loanDay, today)`, and the function that connects the two with a clock that you give. Give the fine for a loan on day 100 when today is day 120. Say which part you test with no clock and no file.",
-            "es": "Regla ficticia: «Un archivo tiene el día de un préstamo como un número entero. Un préstamo de más de 14 días cuesta 20 céntimos por cada día después del día 14». Escribe tres partes: el lector del archivo, la función pura `fine(loanDay, today)`, y la función que conecta las dos con un reloj que tú das. Da la multa de un préstamo del día 100 cuando hoy es el día 120. Di qué parte pruebas sin reloj y sin archivo."
+            "en": "A fictional rule says: \"A file has the day of a loan as a whole number. A loan of more than 14 days costs 20 cents for each day after day 14.\" You need three parts: a reader for the file, a pure function `fine(loanDay, today)`, and a function that connects the two and is given a clock. What's the fine for a loan on day 100 if today is day 120? And which of the parts can you test without any clock and without any file?",
+            "es": "Una regla ficticia dice: «Un archivo tiene el día de un préstamo como número entero. Un préstamo de más de 14 días cuesta 20 céntimos por cada día después del día 14». Necesitas tres piezas: un lector para el archivo, una función pura `fine(loanDay, today)` y una función que conecte las dos y a la que se le da un reloj. ¿Cuál es la multa de un préstamo del día 100 si hoy es el día 120? ¿Y cuál de las piezas puedes probar sin ningún reloj y sin ningún archivo?"
           },
           "bankItemIds": [
             "B-MA03-0037"
@@ -19286,32 +19350,32 @@
               "id": "reader",
               "points": 5,
               "text": {
-                "en": "Checks the file at the door.",
-                "es": "Comprueba el archivo en la puerta."
+                "en": "You check the file at the door, and only there.",
+                "es": "Compruebas el archivo en la puerta, y solo ahí."
               }
             },
             {
               "id": "pure",
               "points": 5,
               "text": {
-                "en": "Writes the fine as a pure function.",
-                "es": "Escribe la multa como una función pura."
+                "en": "You write the fine as a function of two numbers.",
+                "es": "Escribes la multa como función de dos números."
               }
             },
             {
               "id": "clock",
               "points": 5,
               "text": {
-                "en": "Gives the clock as a parameter.",
-                "es": "Da el reloj como un parámetro."
+                "en": "You hand over the clock instead of fetching it.",
+                "es": "Entregas el reloj en vez de ir a buscarlo."
               }
             },
             {
               "id": "fine",
               "points": 5,
               "text": {
-                "en": "Calculates the correct fine.",
-                "es": "Calcula la multa correcta."
+                "en": "You work out the late days correctly.",
+                "es": "Calculas bien los días de retraso."
               }
             }
           ],
@@ -19319,24 +19383,40 @@
             {
               "id": "loan-fine",
               "prompt": {
-                "en": "Give the fine, in cents, for the loan on day 100 when today is day 120.",
-                "es": "Da la multa, en céntimos, del préstamo del día 100 cuando hoy es el día 120."
+                "en": "What's the fine, in cents, for a loan on day 100 if today is day 120?",
+                "es": "¿Cuál es la multa, en céntimos, de un préstamo del día 100 si hoy es el día 120?"
               },
               "answers": [
                 "120"
-              ]
+              ],
+              "hint": {
+                "en": "How many days is that altogether, and how many of them are free?",
+                "es": "¿Cuántos días son en total, y cuántos son gratis?"
+              },
+              "why": {
+                "en": "20 days, of which 14 are free. That leaves 6, and 6 × 20 = 120.",
+                "es": "20 días, de los que 14 son gratis. Quedan 6, y 6 × 20 = 120."
+              }
             },
             {
               "id": "loan-fine-limit",
               "prompt": {
-                "en": "Give the fine, in cents, when today is day 114.",
-                "es": "Da la multa, en céntimos, cuando hoy es el día 114."
+                "en": "And if today is day 114?",
+                "es": "¿Y si hoy es el día 114?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "This is right at the limit. \"More than 14\" is what the rule says.",
+                "es": "Esto está justo en el límite. La regla dice «más de 14»."
+              },
+              "why": {
+                "en": "It's exactly 14 days, and that isn't more than 14.",
+                "es": "Son exactamente 14 días, y eso no es más de 14."
+              }
             }
           ]
         }

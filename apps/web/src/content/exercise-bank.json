@@ -6540,8 +6540,8 @@
         "es": "La regla `double = (cents: number) => cents * 2` solo sabe de céntimos. Una pantalla te da euros enteros como número y querría mostrar un texto como `600 cents`. Escribe `dimap(before, after)(rule)`. ¿Qué son aquí `before` y `after`? ¿Qué sale con 3 euros? ¿Y por qué `before` va en contra de la dirección de la flecha, mientras que `after` va a favor?"
       },
       "solution": {
-        "en": "`dimap(before, after)(rule)` is `(a) => after(rule(before(a)))`. Here `before` is `(euros) => euros * 100`, and `after` is `(cents) => `${cents} cents``. For 3 euros it goes 300, 600, `600 cents`. Why the two directions? What you want to put in has to be turned into what the rule takes, so `before` leads up to the rule. `after` leads away from it. In other words, a function is contravariant in its input and covariant in its output.",
-        "es": "`dimap(before, after)(rule)` es `(a) => after(rule(before(a)))`. Aquí `before` es `(euros) => euros * 100`, y `after` es `(cents) => `${cents} cents``. Con 3 euros va 300, 600, `600 cents`. ¿Por qué las dos direcciones? Lo que quieres meter hay que convertirlo en lo que acepta la regla, así que `before` lleva hasta la regla. `after` sale de ella. Dicho de otro modo, una función es contravariante en su entrada y covariante en su salida."
+        "en": "`dimap(before, after)(rule)` is `(a) => after(rule(before(a)))`. Here `before` is `(euros) => euros * 100`, and `after` is `(cents) => cents + ' cents'`. For 3 euros it goes 300, 600, `600 cents`. Why the two directions? What you want to put in has to be turned into what the rule takes, so `before` leads up to the rule. `after` leads away from it. In other words, a function is contravariant in its input and covariant in its output.",
+        "es": "`dimap(before, after)(rule)` es `(a) => after(rule(before(a)))`. Aquí `before` es `(euros) => euros * 100`, y `after` es `(cents) => cents + ' cents'`. Con 3 euros va 300, 600, `600 cents`. ¿Por qué las dos direcciones? Lo que quieres meter hay que convertirlo en lo que acepta la regla, así que `before` lleva hasta la regla. `after` sale de ella. Dicho de otro modo, una función es contravariante en su entrada y covariante en su salida."
       },
       "rubric": {
         "en": "A complete answer does four things. You call the three functions in the right order. You turn the euros into something the rule understands. You turn the result into what the screen would like. You explain why the two ends behave differently.",
@@ -8805,16 +8805,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional code: `let vat = 20; const label = (price: number): string => { const day = new Date().getDay(); return day === 0 ? 'closed' : String(price + (price * vat) / 100); }`. `getDay()` gives 0 on Sunday. Name the hidden inputs. Write `label` with all its inputs as parameters. Give the result for the price 200, on Monday (day 1) and on Sunday.",
-        "es": "Código ficticio: `let vat = 20; const label = (price: number): string => { const day = new Date().getDay(); return day === 0 ? 'closed' : String(price + (price * vat) / 100); }`. `getDay()` da 0 el domingo. Nombra las entradas ocultas. Escribe `label` con todas sus entradas como parámetros. Da el resultado con el precio 200, el lunes (día 1) y el domingo."
+        "en": "Fictional code: `let vat = 20; const label = (price: number): string => { const day = new Date().getDay(); return day === 0 ? 'closed' : String(price + (price * vat) / 100); }`. (`getDay()` gives 0 on a Sunday.) What does `label` use without telling you? Write it so that everything it needs comes in as a parameter. What does it give for the price 200, on a Monday (day 1) and on a Sunday?",
+        "es": "Código ficticio: `let vat = 20; const label = (price: number): string => { const day = new Date().getDay(); return day === 0 ? 'closed' : String(price + (price * vat) / 100); }`. (`getDay()` da 0 los domingos). ¿Qué usa `label` sin decírtelo? Escríbela de modo que todo lo que necesita entre como parámetro. ¿Qué da con el precio 200, un lunes (día 1) y un domingo?"
       },
       "solution": {
-        "en": "The hidden inputs are the clock and the variable `vat`. `const label = (price: number, vat: number, day: number): string => day === 0 ? 'closed' : String(price + (price * vat) / 100)`. On Monday the result is `240`, and on Sunday it is `closed`. The caller reads the clock one time and gives the day.",
-        "es": "Las entradas ocultas son el reloj y la variable `vat`. `const label = (price: number, vat: number, day: number): string => day === 0 ? 'closed' : String(price + (price * vat) / 100)`. El lunes el resultado es `240`, y el domingo es `closed`. Quien llama lee el reloj una vez y da el día."
+        "en": "There's the clock, and there's the variable `vat`. `const label = (price: number, vat: number, day: number): string => day === 0 ? 'closed' : String(price + (price * vat) / 100)`. On Monday you get `240`, and on Sunday `closed`. Somebody still has to look at the clock, but only once, right at the edge of the program, and from there the day is handed on.",
+        "es": "Está el reloj, y está la variable `vat`. `const label = (price: number, vat: number, day: number): string => day === 0 ? 'closed' : String(price + (price * vat) / 100)`. El lunes obtienes `240`, y el domingo, `closed`. Alguien tiene que seguir mirando el reloj, pero solo una vez, justo en el borde del programa, y desde ahí el día se va entregando."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the clock. Finds the variable `vat`. Gives all the inputs as parameters. Gives the two results.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el reloj. Encuentra la variable `vat`. Da todas las entradas como parámetros. Da los dos resultados."
+        "en": "A complete answer does four things. You notice where the function looks at the time. You notice the variable from outside. You put all of that into the brackets. You can work out the result for any day you like.",
+        "es": "Una respuesta completa hace cuatro cosas. Notas dónde mira la función el tiempo. Notas la variable de fuera. Pones todo eso entre los paréntesis. Puedes calcular el resultado de cualquier día."
       },
       "fixtures": [
         "M40-HIDDEN-INPUT-COUNT",
@@ -8822,8 +8822,8 @@
       ],
       "hints": [
         {
-          "en": "Which values does the function read that are not parameters?",
-          "es": "¿Qué valores lee la función que no son parámetros?"
+          "en": "Underline everything in the function that comes from neither the brackets nor the function itself.",
+          "es": "Subraya en la función todo lo que no viene ni de los paréntesis ni de la propia función."
         }
       ]
     },
@@ -8849,16 +8849,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional shop has the price list `{ version: 1, prices: { bread: 200, milk: 150 } }`. The price of milk changes to 170. A person writes `list.prices.milk = 170; list.version = 2;`. An old invoice has a reference to `list`. What is the problem? Write `withPrice(list, name, cents)` that makes no change in the old list. Give the sum of the two prices in the old and in the new list.",
-        "es": "Una tienda ficticia tiene la lista de precios `{ version: 1, prices: { bread: 200, milk: 150 } }`. El precio de la leche cambia a 170. Una persona escribe `list.prices.milk = 170; list.version = 2;`. Una factura antigua tiene una referencia a `list`. ¿Cuál es el problema? Escribe `withPrice(list, name, cents)` sin cambiar la lista antigua. Da la suma de los dos precios en la lista antigua y en la nueva."
+        "en": "A fictional shop has the price list `{ version: 1, prices: { bread: 200, milk: 150 } }`. Now milk costs 170, and somebody writes `list.prices.milk = 170; list.version = 2;`. An old invoice still points at `list`. What happens to it? Write `withPrice(list, name, cents)`, which leaves the old list alone. What do bread and milk cost together, in the old list and in the new one?",
+        "es": "Una tienda ficticia tiene la lista de precios `{ version: 1, prices: { bread: 200, milk: 150 } }`. Ahora la leche cuesta 170, y alguien escribe `list.prices.milk = 170; list.version = 2;`. Una factura antigua sigue apuntando a `list`. ¿Qué le pasa? Escribe `withPrice(list, name, cents)`, que deje en paz la lista antigua. ¿Cuánto cuestan juntos el pan y la leche en la lista antigua y en la nueva?"
       },
       "solution": {
-        "en": "The invoice and the shop have the same object, so the old invoice now shows the price 170. `const withPrice = (list: List, name: string, cents: number): List => ({ version: list.version + 1, prices: { ...list.prices, [name]: cents } })`. The two levels need a copy: `{ ...list }` alone keeps the same object `prices`. The old sum is 350, and the new sum is 370.",
-        "es": "La factura y la tienda tienen el mismo objeto, así que la factura antigua muestra ahora el precio 170. `const withPrice = (list: List, name: string, cents: number): List => ({ version: list.version + 1, prices: { ...list.prices, [name]: cents } })`. Los dos niveles necesitan una copia: `{ ...list }` solo conserva el mismo objeto `prices`. La suma antigua es 350, y la nueva es 370."
+        "en": "The invoice and the shop have one and the same object, so the old invoice suddenly shows 170, although the customer paid 150. `const withPrice = (list: List, name: string, cents: number): List => ({ version: list.version + 1, prices: { ...list.prices, [name]: cents } })`. Both levels need a copy. `{ ...list }` on its own would still share the inner object `prices`. Now it's 350 in the old list and 370 in the new one.",
+        "es": "La factura y la tienda tienen un mismo objeto, así que la factura antigua muestra de repente 170, aunque el cliente pagó 150. `const withPrice = (list: List, name: string, cents: number): List => ({ version: list.version + 1, prices: { ...list.prices, [name]: cents } })`. Los dos niveles necesitan una copia. `{ ...list }` por sí solo seguiría compartiendo el objeto de dentro, `prices`. Ahora son 350 en la lista antigua y 370 en la nueva."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that two names have the same object. Copies the two levels. Increases the version. Gives the two sums.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que dos nombres tienen el mismo objeto. Copia los dos niveles. Aumenta la versión. Da las dos sumas."
+        "en": "A complete answer does four things. You notice that invoice and shop look at the same object. You copy the inner object as well as the outer one. You give the new list a new version number. You show that the old invoice is still right.",
+        "es": "Una respuesta completa hace cuatro cosas. Notas que la factura y la tienda miran el mismo objeto. Copias el objeto de dentro además del de fuera. Das a la lista nueva un número de versión nuevo. Muestras que la factura antigua sigue siendo correcta."
       },
       "fixtures": [
         "M40-NEW-LIST-SUM",
@@ -8866,8 +8866,8 @@
       ],
       "hints": [
         {
-          "en": "Copy each object that changes.",
-          "es": "Copia cada objeto que cambia."
+          "en": "There's an object inside an object. Who else is holding on to it?",
+          "es": "Hay un objeto dentro de otro. ¿Quién más lo tiene en la mano?"
         }
       ]
     },
@@ -8893,16 +8893,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Use `text`, `cents`, `list` and `record` of the lesson. A fictional order has a customer (a text) and a list of lines, and each line has a product (a text) and a price (cents). Write the reader. Give the places of the errors for `{ customer: 'Eva', lines: [{ product: 'tea', price: 300 }, { product: 5, price: '3' }] }`, when the start place is the empty text. Say if the reader stops at the first error.",
-        "es": "Usa `text`, `cents`, `list` y `record` de la lección. Un pedido ficticio tiene un cliente (un texto) y una lista de líneas, y cada línea tiene un producto (un texto) y un precio (céntimos). Escribe el lector. Da los lugares de los errores con `{ customer: 'Eva', lines: [{ product: 'tea', price: 300 }, { product: 5, price: '3' }] }`, cuando el lugar inicial es el texto vacío. Di si el lector para en el primer error."
+        "en": "You have `text`, `cents`, `list` and `record` from the lesson. A fictional order has a customer (a text) and a list of lines, and each line has a product (a text) and a price (in cents). Put the reader together. Then give it `{ customer: 'Eva', lines: [{ product: 'tea', price: 300 }, { product: 5, price: '3' }] }`, starting with the empty text as the place. At which places does it report errors? Does it stop at the first?",
+        "es": "Tienes `text`, `cents`, `list` y `record` de la lección. Un pedido ficticio tiene un cliente (un texto) y una lista de líneas, y cada línea tiene un producto (un texto) y un precio (en céntimos). Monta el lector. Dale después `{ customer: 'Eva', lines: [{ product: 'tea', price: 300 }, { product: 5, price: '3' }] }`, con el texto vacío como sitio inicial. ¿En qué sitios comunica errores? ¿Se para en el primero?"
       },
       "solution": {
-        "en": "`const order = record({ customer: text, lines: list(record({ product: text, price: cents })) })`. The errors are at `lines.1.product` and `lines.1.price`. The first line has index 0 and is correct. The reader gives all the errors, and not only the first one.",
-        "es": "`const order = record({ customer: text, lines: list(record({ product: text, price: cents })) })`. Los errores están en `lines.1.product` y `lines.1.price`. La primera línea tiene el índice 0 y es correcta. El lector da todos los errores, y no solo el primero."
+        "en": "`const order = record({ customer: text, lines: list(record({ product: text, price: cents })) })`. It looks just like the order itself. The errors are at `lines.1.product` and `lines.1.price`, because the first line has the number 0 and is fine. And you get both at once. So Eva doesn't have to send the order again for each mistake.",
+        "es": "`const order = record({ customer: text, lines: list(record({ product: text, price: cents })) })`. Se parece al propio pedido. Los errores están en `lines.1.product` y `lines.1.price`, porque la primera línea tiene el número 0 y está bien. Y te llegan los dos de una vez. Así Eva no tiene que volver a enviar el pedido por cada fallo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Builds the reader from the small readers. Puts a record inside a list. Gives the two places. Says that all the errors are in the result.",
-        "es": "Una respuesta completa cumple cuatro criterios. Construye el lector con los lectores pequeños. Pone un registro dentro de una lista. Da los dos lugares. Dice que todos los errores están en el resultado."
+        "en": "A complete answer does four things. You put the reader together from the small ones. You put a record into a list. You follow the way to each mistake. You notice whether the others are reported too.",
+        "es": "Una respuesta completa hace cuatro cosas. Montas el lector con los pequeños. Metes un registro en una lista. Sigues el camino hasta cada fallo. Notas si también se comunican los demás."
       },
       "fixtures": [
         "M40-ORDER-ERROR-COUNT",
@@ -8910,8 +8910,8 @@
       ],
       "hints": [
         {
-          "en": "An index of a list starts at 0.",
-          "es": "El índice de una lista empieza en 0."
+          "en": "Describe the order from the outside in: a record, in it a list, and in that?",
+          "es": "Describe el pedido de fuera adentro: un registro, dentro una lista, ¿y dentro de esa?"
         }
       ]
     },
@@ -8937,16 +8937,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional types: `type Reader<A> = (data: unknown) => A | undefined` and `declare const room: Reader<{ name: string; seats: number }>`. Write `Read<R>`, which gives the type of the value of a reader. Give the type `Read<typeof room>`. Say what `Read<string>` gives with your definition. Say what a person must change when the reader gets a new field, if the type comes from the reader and if it does not.",
-        "es": "Tipos ficticios: `type Reader<A> = (data: unknown) => A | undefined` y `declare const room: Reader<{ name: string; seats: number }>`. Escribe `Read<R>`, que da el tipo del valor de un lector. Da el tipo `Read<typeof room>`. Di qué da `Read<string>` con tu definición. Di qué debe cambiar una persona cuando el lector recibe un campo nuevo, si el tipo viene del lector y si no viene."
+        "en": "Fictional types: `type Reader<A> = (data: unknown) => A | undefined` and `declare const room: Reader<{ name: string; seats: number }>`. Write `Read<R>`, which gives you the type of what a reader reads. What's `Read<typeof room>`? And `Read<string>`? Now the reader gets another field. What does somebody have to change if the type comes from the reader? And if it doesn't?",
+        "es": "Tipos ficticios: `type Reader<A> = (data: unknown) => A | undefined` y `declare const room: Reader<{ name: string; seats: number }>`. Escribe `Read<R>`, que te dé el tipo de lo que lee un lector. ¿Qué es `Read<typeof room>`? ¿Y `Read<string>`? Ahora el lector recibe otro campo. ¿Qué hay que cambiar si el tipo sale del lector? ¿Y si no?"
       },
       "solution": {
-        "en": "`type Read<R> = R extends Reader<infer A> ? A : never`. `Read<typeof room>` is `{ name: string; seats: number }`. `Read<string>` is `never`, because a text is not a reader. If the type comes from the reader, a person changes one place. If not, the person changes the reader and the interface, and the two can become different.",
-        "es": "`type Read<R> = R extends Reader<infer A> ? A : never`. `Read<typeof room>` es `{ name: string; seats: number }`. `Read<string>` es `never`, porque un texto no es un lector. Si el tipo viene del lector, una persona cambia un lugar. Si no, la persona cambia el lector y la interfaz, y los dos pueden llegar a ser distintos."
+        "en": "`type Read<R> = R extends Reader<infer A> ? A : never`. So `Read<typeof room>` is `{ name: string; seats: number }`, and `Read<string>` is `never`. If the type comes from the reader, you add the new field there, and that's it. If you've written the type by hand, there are two places. Sooner or later somebody changes only one of them.",
+        "es": "`type Read<R> = R extends Reader<infer A> ? A : never`. Así que `Read<typeof room>` es `{ name: string; seats: number }`, y `Read<string>` es `never`. Si el tipo sale del lector, añades ahí el campo nuevo, y ya está. Si has escrito el tipo a mano, hay dos sitios. Tarde o temprano, alguien cambia solo uno."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Uses `infer` in a conditional type. Gives the type of a room. Gives `never` for a type that is not a reader. Compares one place with two places.",
-        "es": "Una respuesta completa cumple cuatro criterios. Usa `infer` en un tipo condicional. Da el tipo de una sala. Da `never` con un tipo que no es un lector. Compara un lugar con dos lugares."
+        "en": "A complete answer does four things. You use `infer` to look inside a reader. You find the type of a room again. You know what you get if it isn't a reader at all. You see how many places there are to forget.",
+        "es": "Una respuesta completa hace cuatro cosas. Usas `infer` para mirar dentro de un lector. Vuelves a encontrar el tipo de una sala. Sabes qué obtienes con algo que no es un lector. Ves cuántos sitios se pueden olvidar."
       },
       "fixtures": [
         "M40-READ-OF-STRING",
@@ -8954,8 +8954,8 @@
       ],
       "hints": [
         {
-          "en": "Use `infer` at the place of the value.",
-          "es": "Usa `infer` en el lugar del valor."
+          "en": "Put `infer A` just where the `A` is in `Reader<A>`.",
+          "es": "Pon `infer A` justo donde está la `A` en `Reader<A>`."
         }
       ]
     },
@@ -8983,16 +8983,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Fictional rule: \"A file has the day of a loan as a whole number. A loan of more than 14 days costs 20 cents for each day after day 14.\" Write three parts: the reader for the file, the pure function `fine(loanDay, today)`, and the function that connects the two with a clock that you give. Give the fine for a loan on day 100 when today is day 120. Say which part you test with no clock and no file.",
-        "es": "Regla ficticia: «Un archivo tiene el día de un préstamo como un número entero. Un préstamo de más de 14 días cuesta 20 céntimos por cada día después del día 14». Escribe tres partes: el lector del archivo, la función pura `fine(loanDay, today)`, y la función que conecta las dos con un reloj que tú das. Da la multa de un préstamo del día 100 cuando hoy es el día 120. Di qué parte pruebas sin reloj y sin archivo."
+        "en": "A fictional rule says: \"A file has the day of a loan as a whole number. A loan of more than 14 days costs 20 cents for each day after day 14.\" You need three parts: a reader for the file, a pure function `fine(loanDay, today)`, and a function that connects the two and is given a clock. What's the fine for a loan on day 100 if today is day 120? And which of the parts can you test without any clock and without any file?",
+        "es": "Una regla ficticia dice: «Un archivo tiene el día de un préstamo como número entero. Un préstamo de más de 14 días cuesta 20 céntimos por cada día después del día 14». Necesitas tres piezas: un lector para el archivo, una función pura `fine(loanDay, today)` y una función que conecte las dos y a la que se le da un reloj. ¿Cuál es la multa de un préstamo del día 100 si hoy es el día 120? ¿Y cuál de las piezas puedes probar sin ningún reloj y sin ningún archivo?"
       },
       "solution": {
-        "en": "`const fine = (loanDay: number, today: number) => Math.max(0, today - loanDay - 14) * 20`. The reader is `record({ loanDay: cents })`, where `cents` checks a whole number; a better name for this use is `whole`. The connection is `const makeFine = (clock: () => number) => (data: unknown) => { const file = reader(data, ''); return file.ok ? { ok: true, value: fine(file.value.loanDay, clock()) } : file; }`. The fine is (120 − 100 − 14) × 20 = 120 cents. You test `fine` with numbers only.",
-        "es": "`const fine = (loanDay: number, today: number) => Math.max(0, today - loanDay - 14) * 20`. El lector es `record({ loanDay: cents })`, donde `cents` comprueba un número entero; un nombre mejor para este uso es `whole`. La conexión es `const makeFine = (clock: () => number) => (data: unknown) => { const file = reader(data, ''); return file.ok ? { ok: true, value: fine(file.value.loanDay, clock()) } : file; }`. La multa es (120 − 100 − 14) × 20 = 120 céntimos. Pruebas `fine` solo con números."
+        "en": "`const fine = (loanDay: number, today: number) => Math.max(0, today - loanDay - 14) * 20`. The reader is `record({ loanDay: cents })`. `cents` only checks for a whole number, so `whole` would really be a better name here. To connect them: `const makeFine = (clock: () => number) => (data: unknown) => { const file = reader(data, ''); return file.ok ? { ok: true, value: fine(file.value.loanDay, clock()) } : file; }`. The fine is (120 − 100 − 14) × 20 = 120 cents. You can test `fine` with nothing but two numbers.",
+        "es": "`const fine = (loanDay: number, today: number) => Math.max(0, today - loanDay - 14) * 20`. El lector es `record({ loanDay: cents })`. `cents` solo comprueba que sea un número entero, así que aquí `whole` sería en realidad un nombre mejor. Para conectarlos: `const makeFine = (clock: () => number) => (data: unknown) => { const file = reader(data, ''); return file.ok ? { ok: true, value: fine(file.value.loanDay, clock()) } : file; }`. La multa es (120 − 100 − 14) × 20 = 120 céntimos. `fine` la puedes probar con dos números y nada más."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Checks the file at the door. Writes the fine as a pure function. Gives the clock as a parameter. Calculates the correct fine.",
-        "es": "Una respuesta completa cumple cuatro criterios. Comprueba el archivo en la puerta. Escribe la multa como una función pura. Da el reloj como un parámetro. Calcula la multa correcta."
+        "en": "A complete answer does four things. You check the file at the door, and only there. You write the fine as a function of two numbers. You hand over the clock instead of fetching it. You work out the late days correctly.",
+        "es": "Una respuesta completa hace cuatro cosas. Compruebas el archivo en la puerta, y solo ahí. Escribes la multa como función de dos números. Entregas el reloj en vez de ir a buscarlo. Calculas bien los días de retraso."
       },
       "fixtures": [
         "M40-LOAN-FINE",
@@ -9000,8 +9000,8 @@
       ],
       "hints": [
         {
-          "en": "The calculation needs two numbers and nothing more.",
-          "es": "El cálculo necesita dos números y nada más."
+          "en": "Begin in the middle: what does the fine depend on, if you forget about files and clocks?",
+          "es": "Empieza por el centro: ¿de qué depende la multa, si te olvidas de archivos y relojes?"
         }
       ]
     },

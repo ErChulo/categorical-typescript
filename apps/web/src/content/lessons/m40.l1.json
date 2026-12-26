@@ -121,16 +121,16 @@
   },
   "objectives": [
     {
-      "en": "Find an input that the type of a function does not show.",
-      "es": "Encontrar una entrada que el tipo de una función no muestra."
+      "en": "Find out what a function uses without telling you.",
+      "es": "Descubrir qué usa una función sin decírtelo."
     },
     {
-      "en": "Give a function what it needs as a parameter.",
-      "es": "Dar a una función lo que necesita como un parámetro."
+      "en": "Hand it over as a parameter instead.",
+      "es": "Entregárselo mejor como parámetro."
     },
     {
-      "en": "Keep the old version of the data.",
-      "es": "Conservar la versión antigua de los datos."
+      "en": "Leave old data alone when something changes.",
+      "es": "Dejar en paz los datos antiguos cuando algo cambia."
     }
   ],
   "sections": [
@@ -141,38 +141,38 @@
       },
       "paragraphs": [
         {
-          "en": "Your test passes on Monday and fails on Tuesday, and nobody changed the code. The function looked at the clock.",
-          "es": "Tu prueba pasa el lunes y falla el martes, y nadie cambió el código. La función miró el reloj."
+          "en": "On Monday all the tests are green. On Tuesday one is red. Nobody has touched the code. You look for hours, and in the end it's this: one of your functions has looked at the calendar.",
+          "es": "El lunes todas las pruebas salen en verde. El martes hay una en rojo. Nadie ha tocado el código. Buscas durante horas, y al final es esto: una de tus funciones ha mirado el calendario."
         },
         {
           "en": "The rule (fictional): \"A member who pays after the due day pays a fee for each late day. The fee for one day comes from the table of the office, and the table can change. Show the fee of today, and keep the old table for old cases.\"",
-          "es": "La regla (ficticia): «Un miembro que paga después del día límite paga una comisión por cada día de retraso. La comisión de un día viene de la tabla de la oficina, y la tabla puede cambiar. Muestra la comisión de hoy y conserva la tabla antigua para los casos antiguos»."
+          "es": "La regla (ficticia): «Un miembro que paga después del día de vencimiento paga una tarifa por cada día de retraso. La tarifa de un día viene de la tabla de la oficina, y la tabla puede cambiar. Muestra la tarifa de hoy y conserva la tabla antigua para los casos antiguos»."
         },
         {
-          "en": "We write a day as a whole number: the number of days since 1 January 1970.",
-          "es": "Escribimos un día como un número entero: el número de días desde el 1 de enero de 1970."
+          "en": "To make it simple, we write a day as a whole number: how many days have gone by since 1 January 1970.",
+          "es": "Para que sea sencillo, escribimos un día como un número entero: cuántos días han pasado desde el 1 de enero de 1970."
         }
       ]
     },
     {
       "heading": {
-        "en": "Read the clock inside",
-        "es": "Lee el reloj dentro"
+        "en": "Quickly look at the clock",
+        "es": "Mirar un momento el reloj"
       },
       "paragraphs": [
         {
-          "en": "The simple solution reads the clock and a global table inside the function. For a program that runs one time, this is the shortest code.",
-          "es": "La solución simple lee el reloj y una tabla global dentro de la función. En un programa que se ejecuta una vez, es el código más corto."
+          "en": "What could be easier? The function needs today's date, so it asks the clock. It needs the fee, so it takes it from a variable at the top of the file. For a little program that you run once, that's the shortest way, and there's nothing wrong with it.",
+          "es": "¿Qué puede haber más fácil? La función necesita la fecha de hoy, así que pregunta al reloj. Necesita la tarifa, así que la toma de una variable al principio del archivo. Para un pequeño programa que ejecutas una vez es el camino más corto, y no tiene nada de malo."
         },
         {
-          "en": "The type is `(dueDay: number) => number`, but the function has two more inputs that nobody sees: today and the table. The same call can give a different result tomorrow. A test that passes today can fail next week.",
-          "es": "El tipo es `(dueDay: number) => number`, pero la función tiene dos entradas más que nadie ve: el día de hoy y la tabla. La misma llamada puede dar mañana un resultado distinto. Una prueba que pasa hoy puede fallar la próxima semana."
+          "en": "Now look at the type: `(dueDay: number) => number`. One number in, one number out. That's not the whole truth, because two more things go in through the back door: the day and the table. We call them **hidden inputs**. So the same call may give you something else tomorrow. And how do you want to test what happens in February? Wait?",
+          "es": "Mira ahora el tipo: `(dueDay: number) => number`. Entra un número, sale un número. No es toda la verdad, porque por la puerta de atrás entran dos cosas más: el día y la tabla. Las llamamos **entradas ocultas**. Así que la misma llamada puede darte otra cosa mañana. ¿Y cómo quieres probar qué pasa en febrero? ¿Esperando?"
         }
       ],
       "predict": {
         "question": {
-          "en": "On day 100, a test says that `simpleFeeToday(97)` is `150`, and it passes. What does the same call give on day 102?",
-          "es": "El día 100, una prueba dice que `simpleFeeToday(97)` es `150`, y pasa. ¿Qué da la misma llamada el día 102?"
+          "en": "On day 100, a test says that `simpleFeeToday(97)` is `150`, and it's green. What does the same call give on day 102?",
+          "es": "El día 100, una prueba dice que `simpleFeeToday(97)` es `150`, y sale en verde. ¿Qué da la misma llamada el día 102?"
         },
         "options": [
           {
@@ -182,8 +182,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The function reads the clock, so the late days increase.",
-              "es": "La función lee el reloj, así que los días de retraso aumentan."
+              "en": "It would, if the function only looked at 97. But it looks at the clock too, and time goes on.",
+              "es": "Sería así si la función solo mirara el 97. Pero mira también el reloj, y el tiempo pasa."
             }
           },
           {
@@ -193,8 +193,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "5 late days × 50 = 250. The test fails, and nobody changed the code.",
-              "es": "5 días de retraso × 50 = 250. La prueba falla, y nadie ha cambiado el código."
+              "en": "Right. Now it's 5 days, and 5 × 50 = 250. The test is red, and nobody has done anything.",
+              "es": "Eso es. Ahora son 5 días, y 5 × 50 = 250. La prueba sale en rojo, y nadie ha hecho nada."
             }
           },
           {
@@ -204,8 +204,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The call is correct. Only its hidden input is different.",
-              "es": "La llamada es correcta. Solo su entrada oculta es distinta."
+              "en": "There's nothing wrong with the call. Only something that you can't see has changed.",
+              "es": "A la llamada no le pasa nada. Solo ha cambiado algo que no se ve."
             }
           }
         ]
@@ -213,27 +213,27 @@
     },
     {
       "heading": {
-        "en": "Give what the function needs",
-        "es": "Da lo que la función necesita"
+        "en": "Don't fetch it, ask for it",
+        "es": "No vayas a buscarlo, pídelo"
       },
       "paragraphs": [
         {
-          "en": "First write the calculation as a pure function: `feeOn(today, dueDay, table)`. All its inputs are parameters.",
-          "es": "Primero escribe el cálculo como una función pura: `feeOn(today, dueDay, table)`. Todas sus entradas son parámetros."
+          "en": "First the calculation, and nothing else: `feeOn(today, dueDay, table)`. All that it needs is in the brackets. It has no idea that there are such things as clocks. That's a pure function, and you can ask it about February whenever you like.",
+          "es": "Primero el cálculo, y nada más: `feeOn(today, dueDay, table)`. Todo lo que necesita está entre los paréntesis. No tiene ni idea de que existan los relojes. Eso es una función pura, y puedes preguntarle por febrero cuando quieras."
         },
         {
-          "en": "Then write what the program needs from the outside as an interface: `Office` has `today()` and `table()`. `makeFee(office)` receives it and gives the function for the screen. The real program gives the real clock, and a test gives a fixed day. This is dependency injection. It is only a function that gives a function, and you need no library.",
-          "es": "Después escribe lo que el programa necesita del exterior como una interfaz: `Office` tiene `today()` y `table()`. `makeFee(office)` la recibe y da la función para la pantalla. El programa real da el reloj real, y una prueba da un día fijo. Esto es la inyección de dependencias. Es solo una función que da una función, y no necesitas ninguna biblioteca."
+          "en": "But somewhere, somebody has to look at the clock. So we write down what the program needs from outside: an `Office` can tell you `today()` and the `table()`. `makeFee(office)` takes such an office and gives you the function for the screen. The real program hands over the real clock, and a test hands over a day that stands still. This has a grand name, **dependency injection**, and people buy whole libraries for it. But you see what it is: a function that gives you a function.",
+          "es": "Pero en algún sitio alguien tiene que mirar el reloj. Así que escribimos qué necesita el programa de fuera: una `Office` sabe decirte `today()` y la `table()`. `makeFee(office)` toma una oficina así y te da la función para la pantalla. El programa real entrega el reloj real, y una prueba entrega un día que no se mueve. Esto tiene un nombre solemne, **inyección de dependencias**, y hay quien compra bibliotecas enteras para hacerlo. Pero ya ves lo que es: una función que te da una función."
         },
         {
-          "en": "The table does not change: `withFee(table, cents)` gives a new table with the next version number. Old cases can keep the old table. A value that never changes is safe to share.",
-          "es": "La tabla no cambia: `withFee(table, cents)` da una tabla nueva con el número de versión siguiente. Los casos antiguos pueden conservar la tabla antigua. Un valor que no cambia nunca se puede compartir con seguridad."
+          "en": "And the table? We never change it. `withFee(table, cents)` gives you a new one, with the next version number, and the old one stays just as it was. So an old case can go on using its old table, and nobody can take it away from it. What never changes, you can share with anybody.",
+          "es": "¿Y la tabla? No la cambiamos nunca. `withFee(table, cents)` te da una nueva, con el siguiente número de versión, y la antigua se queda tal como estaba. Así un caso antiguo puede seguir usando su tabla antigua, y nadie se la puede quitar. Lo que nunca cambia lo puedes compartir con cualquiera."
         }
       ],
       "figure": {
         "caption": {
-          "en": "`withFee` makes a second table and does not change the first. The old case and the new case use the same function with different tables. The second line of a table is its fee for one day.",
-          "es": "`withFee` crea una segunda tabla y no cambia la primera. El caso antiguo y el caso nuevo usan la misma función con tablas distintas. La segunda línea de una tabla es su comisión por un día."
+          "en": "`withFee` makes a second table and leaves the first alone. The old case and the new one use the same function, each with its own table. The second line in a table is the fee for one day.",
+          "es": "`withFee` hace una segunda tabla y deja en paz la primera. El caso antiguo y el nuevo usan la misma función, cada uno con su propia tabla. La segunda línea de una tabla es la tarifa de un día."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -322,8 +322,8 @@
         ],
         "check": {
           "question": {
-            "en": "The office makes a version 3 with 100 cents. An old case keeps version 1, with the due day 98. Which fee does it have on day 100?",
-            "es": "La oficina crea una versión 3 con 100 céntimos. Un caso antiguo conserva la versión 1, con el día límite 98. ¿Qué comisión tiene el día 100?"
+            "en": "The office brings out version 3, with 100 cents. An old case with the due day 98 still has version 1. What does it cost on day 100?",
+            "es": "La oficina saca la versión 3, con 100 céntimos. Un caso antiguo con vencimiento el día 98 sigue con la versión 1. ¿Cuánto cuesta el día 100?"
           },
           "options": [
             {
@@ -333,8 +333,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "2 late days × 50 = 100. No later version can change this result.",
-                "es": "2 días de retraso × 50 = 100. Ninguna versión posterior puede cambiar este resultado."
+                "en": "Right. 2 days at 50, and that's how it will stay, whatever versions there may be.",
+                "es": "Eso es. 2 días a 50, y así se quedará, haya las versiones que haya."
               }
             },
             {
@@ -344,8 +344,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the result with version 2.",
-                "es": "Este es el resultado con la versión 2."
+                "en": "You'd get that with version 2. But this case has its own table.",
+                "es": "Eso saldría con la versión 2. Pero este caso tiene su propia tabla."
               }
             },
             {
@@ -355,8 +355,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the result with version 3.",
-                "es": "Este es el resultado con la versión 3."
+                "en": "You'd get that with version 3. It's the newest one, but it's no business of an old case.",
+                "es": "Eso saldría con la versión 3. Es la más nueva, pero a un caso antiguo no le incumbe."
               }
             }
           ]
@@ -365,21 +365,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Green on every day of the year",
+        "es": "En verde todos los días del año"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that an `Office` has the two functions, and it refuses a direct write to a table. `readonly` exists only in the compiler: at run time another program can still write.",
-          "es": "El compilador comprueba que una `Office` tenga las dos funciones, y rechaza una escritura directa en una tabla. `readonly` existe solo en el compilador: durante la ejecución otro programa todavía puede escribir."
+          "en": "The compiler makes sure that an `Office` can do both things, and it won't let you write into a table. But `readonly` is only there while it's compiling. When the program runs, nobody stands guard any more.",
+          "es": "El compilador se asegura de que una `Office` sepa hacer las dos cosas y no te deja escribir en una tabla. Pero `readonly` solo existe mientras se compila. Cuando el programa se ejecuta, ya no hay nadie de guardia."
         },
         {
-          "en": "The tests give a fixed day and sample a day before the limit, the limit and a late day. They pass on each day of the year.",
-          "es": "Las pruebas dan un día fijo y muestrean un día antes del límite, el límite y un día con retraso. Pasan cualquier día del año."
+          "en": "The tests hand over a day that doesn't move: once before the due day, once on the day itself, once after. So they give the same result in August and at Christmas.",
+          "es": "Las pruebas entregan un día que no se mueve: una vez antes del vencimiento, una vez el mismo día, una vez después. Así dan lo mismo en agosto que en Navidad."
         },
         {
-          "en": "A proof that the result depends only on the parameters: `feeOn` calls only `Math.max` and reads only its three parameters. So two calls with equal parameters give equal results. You cannot say this about `simpleFeeToday`.",
-          "es": "Una demostración de que el resultado depende solo de los parámetros: `feeOn` llama solo a `Math.max` y lee solo sus tres parámetros. Por eso dos llamadas con parámetros iguales dan resultados iguales. No puedes decir esto de `simpleFeeToday`."
+          "en": "How do you know that `feeOn` has no back door? Read it. There's `Math.max`, and that always gives the same for the same numbers. Apart from that, it only touches its three parameters. So the same parameters always give the same result. Try to say that about `simpleFeeToday`!",
+          "es": "¿Cómo sabes que `feeOn` no tiene puerta de atrás? Léela. Está `Math.max`, que da siempre lo mismo con los mismos números. Aparte de eso, solo toca sus tres parámetros. Así que los mismos parámetros dan siempre el mismo resultado. ¡Intenta decir eso de `simpleFeeToday`!"
         }
       ],
       "evidence": [
@@ -391,8 +391,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a hidden clock with a day that you give.",
-      "es": "Continúa en pension-lab. Compara un reloj oculto con un día que tú das."
+      "en": "In `pension-lab`, make time stand still.",
+      "es": "En `pension-lab`, detén el tiempo."
     },
     "steps": [
       {
@@ -400,7 +400,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -409,8 +409,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`Date.now()` gives the milliseconds since 1 January 1970, and one day has 86 400 000. The clock and the table are hidden inputs.",
-          "es": "`Date.now()` da los milisegundos desde el 1 de enero de 1970, y un día tiene 86 400 000. El reloj y la tabla son entradas ocultas."
+          "en": "`Date.now()` gives the milliseconds since 1 January 1970, and a day has 86 400 000 of them. Neither the clock nor the fee is in the type.",
+          "es": "`Date.now()` da los milisegundos desde el 1 de enero de 1970, y un día tiene 86 400 000. En el tipo no aparecen ni el reloj ni la tarifa."
         }
       },
       {
@@ -418,8 +418,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`feeOn` has no hidden input. `makeFee` connects it to an office.",
-          "es": "`feeOn` no tiene ninguna entrada oculta. `makeFee` la conecta con una oficina."
+          "en": "`feeOn` works it out. `Office` says what's needed from outside. `makeFee` puts the two together.",
+          "es": "`feeOn` calcula. `Office` dice qué hace falta de fuera. `makeFee` junta las dos cosas."
         }
       },
       {
@@ -427,8 +427,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors. The last line is the only place with the real clock.",
-          "es": "Las dos líneas marcadas son errores esperados. La última línea es el único lugar con el reloj real."
+          "en": "Two errors on purpose. And in the last line, the only place in the whole program with a real clock.",
+          "es": "Dos errores a propósito. Y en la última línea, el único sitio de todo el programa con un reloj real."
         }
       },
       {
@@ -436,8 +436,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The second test changes the day by hand. No test waits for the real clock.",
-          "es": "La segunda prueba cambia el día a mano. Ninguna prueba espera el reloj real."
+          "en": "In the second test, we make it the next day by hand. Nobody has to wait until midnight.",
+          "es": "En la segunda prueba hacemos que sea el día siguiente a mano. Nadie tiene que esperar a medianoche."
         }
       },
       {
@@ -445,8 +445,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -465,34 +465,34 @@
     {
       "id": "M40.L1.P1",
       "question": {
-        "en": "Which of these functions have a hidden input? (a) `(a, b) => a + b`. (b) `() => Math.random()`. (c) `(id) => fetch(id)`. (d) `(list) => list.length`.",
-        "es": "¿Cuáles de estas funciones tienen una entrada oculta? (a) `(a, b) => a + b`. (b) `() => Math.random()`. (c) `(id) => fetch(id)`. (d) `(list) => list.length`."
+        "en": "Who has a back door? (a) `(a, b) => a + b`. (b) `() => Math.random()`. (c) `(id) => fetch(id)`. (d) `(list) => list.length`.",
+        "es": "¿Quién tiene puerta de atrás? (a) `(a, b) => a + b`. (b) `() => Math.random()`. (c) `(id) => fetch(id)`. (d) `(list) => list.length`."
       },
       "answer": {
-        "en": "(b) and (c). `Math.random()` gives a different number at each call. `fetch` asks another computer, and its answer can change. (a) and (d) depend only on their parameters.",
-        "es": "(b) y (c). `Math.random()` da un número distinto en cada llamada. `fetch` pregunta a otro ordenador, y su respuesta puede cambiar. (a) y (d) dependen solo de sus parámetros."
+        "en": "(b) and (c). `Math.random()` says something different each time, and `fetch` asks another computer, which may change its mind. (a) and (d) only look at what you give them.",
+        "es": "(b) y (c). `Math.random()` dice algo distinto cada vez, y `fetch` pregunta a otro ordenador, que puede cambiar de opinión. (a) y (d) solo miran lo que les das."
       }
     },
     {
       "id": "M40.L1.P2",
       "question": {
-        "en": "Must you also give `Math.floor` as a parameter? Give a rule for the decision.",
-        "es": "¿Debes dar también `Math.floor` como parámetro? Da una regla para la decisión."
+        "en": "Should `Math.floor` become a parameter too? Where would you draw the line?",
+        "es": "¿Debería ser un parámetro también `Math.floor`? ¿Dónde pondrías el límite?"
       },
       "answer": {
-        "en": "No. `Math.floor` always gives the same result for the same number, so it is not a hidden input. Give a thing as a parameter when its result can change, when it has an effect, or when a test needs a different version.",
-        "es": "No. `Math.floor` da siempre el mismo resultado con el mismo número, así que no es una entrada oculta. Da algo como parámetro cuando su resultado puede cambiar, cuando tiene un efecto, o cuando una prueba necesita otra versión."
+        "en": "No. `Math.floor` gives the same for the same number, today and in a hundred years, so nothing's hidden there. Hand something over if its answer can change, if it does something in the world, or if a test needs it to be different. For everything else, it only makes the code harder to read.",
+        "es": "No. `Math.floor` da lo mismo con el mismo número, hoy y dentro de cien años, así que ahí no hay nada oculto. Entrega algo como parámetro si su respuesta puede cambiar, si hace algo en el mundo o si una prueba lo necesita distinto. Con todo lo demás, solo se consigue que el código se lea peor."
       }
     },
     {
       "id": "M40.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The first 5 late days have no fee. The number 5 is also in the table.\" What do you change? Which tests change?",
-        "es": "Regla ficticia nueva: «Los 5 primeros días de retraso no tienen comisión. El número 5 está también en la tabla». ¿Qué cambias? ¿Qué pruebas cambian?"
+        "en": "A new fictional rule: \"The first 5 late days have no fee. The number 5 is also in the table.\" What do you change, and which tests change with it?",
+        "es": "Una nueva regla ficticia: «Los primeros 5 días de retraso no tienen tarifa. El número 5 también está en la tabla». ¿Qué cambias, y qué pruebas cambian con ello?"
       },
       "answer": {
-        "en": "Add `readonly freeDays: number` to `FeeTable`, and write `Math.max(0, today - dueDay - table.freeDays)` in `feeOn`. `withFee` must copy the field: `{ ...table, version: table.version + 1, centsForOneDay }`. The table in `clock-checks.ts` needs the field. In the tests, the table with `freeDays: 5` gives other fees, so new expected values are necessary. With `freeDays: 0` only the expected record of `withFee` changes.",
-        "es": "Añade `readonly freeDays: number` a `FeeTable` y escribe `Math.max(0, today - dueDay - table.freeDays)` en `feeOn`. `withFee` debe copiar el campo: `{ ...table, version: table.version + 1, centsForOneDay }`. La tabla de `clock-checks.ts` necesita el campo. En las pruebas, la tabla con `freeDays: 5` da otras comisiones, así que son necesarios valores esperados nuevos. Con `freeDays: 0` solo cambia el registro esperado de `withFee`."
+        "en": "`FeeTable` gets `readonly freeDays: number`, and in `feeOn` it's `Math.max(0, today - dueDay - table.freeDays)`. Don't forget `withFee`, or the new field gets lost there: `{ ...table, version: table.version + 1, centsForOneDay }`. The table in `clock-checks.ts` needs the field as well. In the tests, `freeDays: 5` gives other fees, so you have to work out the expected values anew. With `freeDays: 0` the fees stay the same, and only the record that `withFee` should give has a field more.",
+        "es": "`FeeTable` recibe `readonly freeDays: number`, y en `feeOn` queda `Math.max(0, today - dueDay - table.freeDays)`. No olvides `withFee`, o el campo nuevo se pierde ahí: `{ ...table, version: table.version + 1, centsForOneDay }`. La tabla de `clock-checks.ts` también necesita el campo. En las pruebas, `freeDays: 5` da otras tarifas, así que tienes que calcular de nuevo los valores esperados. Con `freeDays: 0` las tarifas siguen igual, y solo el registro que debe dar `withFee` tiene un campo más."
       }
     }
   ]

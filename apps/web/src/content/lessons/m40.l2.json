@@ -126,16 +126,16 @@
   },
   "objectives": [
     {
-      "en": "Check unknown data at one place.",
-      "es": "Comprobar datos desconocidos en un solo lugar."
+      "en": "Check data from outside once, right at the door.",
+      "es": "Comprobar los datos de fuera una sola vez, justo en la puerta."
     },
     {
-      "en": "Get the type and the check from one description.",
-      "es": "Obtener el tipo y la comprobación de una sola descripción."
+      "en": "Write down once what's expected, and get both the check and the type from it.",
+      "es": "Escribir una vez lo que se espera y sacar de ahí la comprobación y el tipo."
     },
     {
-      "en": "Say where the error is.",
-      "es": "Decir dónde está el error."
+      "en": "Tell the sender exactly where something is wrong.",
+      "es": "Decirle a quien envía los datos dónde está exactamente el fallo."
     }
   ],
   "sections": [
@@ -146,34 +146,34 @@
       },
       "paragraphs": [
         {
-          "en": "You check a visitor one time, at the door. After that, the visitor does not show the same card in each room.",
-          "es": "Compruebas a una visita una vez, en la puerta. Después, la visita no enseña la misma tarjeta en cada sala."
+          "en": "At a concert, somebody looks at your ticket at the entrance. Once. After that you can go to the bar, to the cloakroom, to your seat, and nobody asks you again. It works because there's no other way in.",
+          "es": "En un concierto, alguien mira tu entrada en la puerta. Una vez. Después puedes ir al bar, al guardarropa, a tu asiento, y nadie te vuelve a preguntar. Funciona porque no hay otra manera de entrar."
         },
         {
           "en": "The rule (fictional): \"Another office sends a file with the name of a member and a list of payments in cents. If something is wrong, tell the office the exact place, for example `payments.2`. After the check, the rest of the program must not check the data again.\"",
-          "es": "La regla (ficticia): «Otra oficina envía un archivo con el nombre de un miembro y una lista de pagos en céntimos. Si algo es incorrecto, di a la oficina el lugar exacto, por ejemplo `payments.2`. Después de la comprobación, el resto del programa no debe comprobar otra vez los datos»."
+          "es": "La regla (ficticia): «Otra oficina envía un archivo con el nombre de un miembro y una lista de pagos en céntimos. Si algo está mal, dile a la oficina el sitio exacto, por ejemplo `payments.2`. Después de la comprobación, el resto del programa no debe volver a comprobar los datos»."
         }
       ]
     },
     {
       "heading": {
-        "en": "An `if` for each field",
-        "es": "Un `if` para cada campo"
+        "en": "One `if` per field",
+        "es": "Un `if` por campo"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one function with an `if` for each field, as in lesson 38.1. For two fields it is good, and you need no more.",
-          "es": "La solución simple es una función con un `if` para cada campo, como en la lección 38.1. Con dos campos está bien, y no necesitas más."
+          "en": "You've already done this in lesson 38.1: a function with an `if` for each field. For two fields that's fine, so leave it at that.",
+          "es": "Esto ya lo has hecho en la lección 38.1: una función con un `if` para cada campo. Con dos campos está bien, así que déjalo así."
         },
         {
-          "en": "You write each field two times: one time in the interface and one time in the check. For 30 fields the two lists can become different. A new field in the interface with no check compiles, if the function uses an assertion.",
-          "es": "Escribes cada campo dos veces: una vez en la interfaz y otra en la comprobación. Con 30 campos las dos listas pueden llegar a ser distintas. Un campo nuevo en la interfaz sin comprobación compila, si la función usa una aserción."
+          "en": "But notice that you write down each field twice, once in the interface and once in the check. With two fields, you've got both in view. With 30, you haven't. One day somebody adds a field to the interface and forgets the check. Now, at the end of such a function there's usually an `as`, \"trust me, it's right\". So the compiler trusts you, and says nothing.",
+          "es": "Pero fíjate en que escribes cada campo dos veces, una en la interfaz y otra en la comprobación. Con dos campos tienes las dos a la vista. Con 30, no. Un día alguien añade un campo a la interfaz y olvida la comprobación. Y al final de una función así suele haber un `as`, «fíate, es correcto». Así que el compilador se fía y no dice nada."
         }
       ],
       "predict": {
         "question": {
-          "en": "The payments of a file are `[100, 1.5]`. What does `simpleRead` tell the other office?",
-          "es": "Los pagos de un archivo son `[100, 1.5]`. ¿Qué dice `simpleRead` a la otra oficina?"
+          "en": "A file comes with the payments `[100, 1.5]`. What does the other office learn from `simpleRead`?",
+          "es": "Llega un archivo con los pagos `[100, 1.5]`. ¿De qué se entera la otra oficina con `simpleRead`?"
         },
         "options": [
           {
@@ -183,8 +183,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The rule asks for this place, but the simple solution does not keep it.",
-              "es": "La regla pide este lugar, pero la solución simple no lo conserva."
+              "en": "That's just what the rule asks for. But the simple solution has forgotten the place by the time it's finished.",
+              "es": "Es justo lo que pide la regla. Pero la solución sencilla ya ha olvidado el sitio cuando termina."
             }
           },
           {
@@ -194,19 +194,19 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The office knows that something is wrong, and not where.",
-              "es": "La oficina sabe que algo está mal, pero no dónde."
+              "en": "Right. \"Something's wrong.\" And now they can look for it themselves.",
+              "es": "Eso es. «Hay algo mal». Y ahora que lo busquen ellos."
             }
           },
           {
             "text": {
-              "en": "The two payments",
+              "en": "Both payments",
               "es": "Los dos pagos"
             },
             "correct": false,
             "feedback": {
-              "en": "1.5 is not a whole number of cents, so the check fails.",
-              "es": "1.5 no es un número entero de céntimos, así que la comprobación falla."
+              "en": "There's no such thing as one and a half cents, so the file isn't let in.",
+              "es": "Un céntimo y medio no existe, así que el archivo no pasa."
             }
           }
         ]
@@ -214,27 +214,27 @@
     },
     {
       "heading": {
-        "en": "One description, two uses",
-        "es": "Una descripción, dos usos"
+        "en": "Small doorkeepers, put together",
+        "es": "Porteros pequeños, puestos juntos"
       },
       "paragraphs": [
         {
-          "en": "A `Reader<A>` is a function: it receives unknown data and its place, and gives a value `A` or a list of errors. `text` and `cents` are small readers. `list(reader)` and `record({ … })` make larger readers from smaller ones.",
-          "es": "Un `Reader<A>` es una función: recibe datos desconocidos y su lugar, y da un valor `A` o una lista de errores. `text` y `cents` son lectores pequeños. `list(reader)` y `record({ … })` crean lectores más grandes a partir de otros más pequeños."
+          "en": "Let's build a doorkeeper out of small ones. A `Reader<A>` gets some data that nobody knows anything about, and also the place where it was found. It gives you either a value of type `A` or a list of errors. `text` knows about texts, `cents` about whole numbers. That's all they can do. But `list(reader)` makes a reader for whole lists out of a reader for one element, and `record({ … })` does the same for records. So you can put together a reader for a file as large as you like.",
+          "es": "Construyamos un portero con porteros pequeños. Un `Reader<A>` recibe unos datos de los que nadie sabe nada, y además el sitio donde estaban. Te da un valor de tipo `A` o una lista de errores. `text` sabe de textos, `cents` de números enteros. No saben hacer nada más. Pero `list(reader)` hace un lector de listas enteras a partir de un lector de un elemento, y `record({ … })` hace lo mismo con registros. Así puedes montar un lector para un archivo tan grande como quieras."
         },
         {
-          "en": "The type comes from the reader: `type Delivery = Read<typeof delivery>`. `Read` uses `infer`, as in lesson 20.1. So a new field in the reader is immediately in the type.",
-          "es": "El tipo viene del lector: `type Delivery = Read<typeof delivery>`. `Read` usa `infer`, como en la lección 20.1. Por eso un campo nuevo en el lector está inmediatamente en el tipo."
+          "en": "And the type? You don't write it down, you ask for it: `type Delivery = Read<typeof delivery>`. `Read` looks inside with `infer`, as in lesson 20.1. If you add a field to the reader, it's in the type at once. You can't forget it any more, because it's only written in one place.",
+          "es": "¿Y el tipo? No lo escribes, lo pides: `type Delivery = Read<typeof delivery>`. `Read` mira dentro con `infer`, como en la lección 20.1. Si añades un campo al lector, está enseguida en el tipo. Ya no se te puede olvidar, porque solo está escrito en un sitio."
         },
         {
-          "en": "The reader builds a new value with only the known fields. So the sender cannot change it later, and unknown fields do not enter. For a deep copy with no check you can use `structuredClone(value)`, but a copy is not a check.",
-          "es": "El lector crea un valor nuevo con solo los campos conocidos. Por eso quien lo envía no puede cambiarlo más tarde, y los campos desconocidos no entran. Para una copia profunda sin comprobación puedes usar `structuredClone(value)`, pero una copia no es una comprobación."
+          "en": "One more thing, and people often overlook it. The reader doesn't hand on the original, it builds a new value with just the fields that it knows. So if the sender changes something in the file afterwards, we don't notice, and unknown fields stay outside. (There's also `structuredClone(value)` for copying things thoroughly. But that copies nonsense just as thoroughly. It isn't a check.)",
+          "es": "Y una cosa más, que se pasa por alto a menudo. El lector no entrega el original, sino que construye un valor nuevo solo con los campos que conoce. Así, si quien lo envió cambia después algo en el archivo, no lo notamos, y los campos desconocidos se quedan fuera. (También está `structuredClone(value)` para copiar a fondo. Pero copia los disparates igual de a fondo. No es una comprobación)."
         }
       ],
       "figure": {
         "caption": {
-          "en": "Each box is a reader, and below it is the place that it receives. `record` adds the name of a field, and `list` adds an index. So an error always knows its place.",
-          "es": "Cada caja es un lector, y debajo está el lugar que recibe. `record` añade el nombre de un campo, y `list` añade un índice. Por eso un error conoce siempre su lugar."
+          "en": "Each box is a reader, and below it is the place that it's told. `record` adds the name of the field, `list` the number in the list. So whoever finds a mistake also knows where they are.",
+          "es": "Cada caja es un lector, y debajo está el sitio que se le dice. `record` añade el nombre del campo, y `list`, el número en la lista. Así, quien encuentra un fallo sabe también dónde está."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -313,8 +313,8 @@
         },
         "check": {
           "question": {
-            "en": "The file has `payments: '100'`, a text and not a list. Which error does `delivery` give?",
-            "es": "El archivo tiene `payments: '100'`, un texto y no una lista. ¿Qué error da `delivery`?"
+            "en": "The file says `payments: '100'`, so there's a text where a list should be. What does `delivery` report?",
+            "es": "El archivo dice `payments: '100'`, así que hay un texto donde debería haber una lista. ¿Qué comunica `delivery`?"
           },
           "options": [
             {
@@ -324,8 +324,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "`list` checks its own part first, and it does not call `cents`.",
-                "es": "`list` comprueba primero su propia parte, y no llama a `cents`."
+                "en": "Right. `list` first looks at whether it's got a list at all. It hasn't, so `cents` isn't even asked.",
+                "es": "Eso es. `list` mira primero si tiene siquiera una lista. No la tiene, así que a `cents` ni se le pregunta."
               }
             },
             {
@@ -335,8 +335,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "There is no element 0, because `list` stops before it reads the elements.",
-                "es": "No hay elemento 0, porque `list` para antes de leer los elementos."
+                "en": "Nobody has got as far as an element 0. `list` gave up before that.",
+                "es": "Nadie ha llegado hasta un elemento 0. `list` se ha rendido antes."
               }
             },
             {
@@ -346,8 +346,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The value is a text. The reader at this place wants a list.",
-                "es": "El valor es un texto. El lector de este lugar quiere una lista."
+                "en": "But it is a text! At this place, somebody wanted a list.",
+                "es": "¡Pero si es un texto! En este sitio alguien quería una lista."
               }
             }
           ]
@@ -356,21 +356,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Good parts make a good whole",
+        "es": "Buenas piezas hacen un buen conjunto"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the rest of the program uses only fields of `Delivery`. It does not check each condition: if `cents` accepted 1.5, the type would still be `number`. It also trusts the assertion in `record`.",
-          "es": "El compilador comprueba que el resto del programa use solo campos de `Delivery`. No comprueba cada condición: si `cents` aceptara 1.5, el tipo seguiría siendo `number`. También confía en la aserción de `record`."
+          "en": "The compiler makes sure that the rest of the program only uses the fields in `Delivery`. But it can't judge the doorkeepers. If `cents` were to let 1.5 in, the type would still say `number`, and nobody would be any the wiser. And there's an `as` in `record` that it simply has to believe.",
+          "es": "El compilador se asegura de que el resto del programa use solo los campos de `Delivery`. Pero no puede juzgar a los porteros. Si `cents` dejara pasar 1.5, el tipo seguiría diciendo `number`, y nadie se enteraría. Y en `record` hay un `as` que sencillamente se tiene que creer."
         },
         {
-          "en": "The tests sample one correct file, a file with two errors, and a file that changes after the check.",
-          "es": "Las pruebas muestrean un archivo correcto, un archivo con dos errores, y un archivo que cambia después de la comprobación."
+          "en": "The tests have a good file, one with several mistakes, and one that's changed after the check.",
+          "es": "Las pruebas tienen un archivo bueno, otro con varios fallos y otro que cambia después de la comprobación."
         },
         {
-          "en": "A proof by structure: let the small readers be correct. A list is correct when each element is correct, and `list` checks each element. A record is correct when each field is correct, and `record` checks each field. So each reader that you build from these parts is correct.",
-          "es": "Una demostración por estructura: supón que los lectores pequeños son correctos. Una lista es correcta cuando cada elemento es correcto, y `list` comprueba cada elemento. Un registro es correcto cuando cada campo es correcto, y `record` comprueba cada campo. Por eso cada lector que construyes con estas partes es correcto."
+          "en": "And larger readers, which nobody has tested? Here the way they're built helps us. Say the small ones are right. A list is right if each element is, and `list` asks about each one. A record is right if each field is, and `record` asks about each one. So whatever you build out of right parts with these two is right as well, layer by layer, however deep it goes.",
+          "es": "¿Y los lectores más grandes, que nadie ha probado? Aquí nos ayuda la forma en que están hechos. Supón que los pequeños son correctos. Una lista es correcta si lo es cada elemento, y `list` pregunta por cada uno. Un registro es correcto si lo es cada campo, y `record` pregunta por cada uno. Así que todo lo que construyas con estas dos y con piezas correctas también es correcto, capa a capa, por muy profundo que sea."
         }
       ],
       "evidence": [
@@ -382,8 +382,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare one check for each field with small readers.",
-      "es": "Continúa en pension-lab. Compara una comprobación para cada campo con lectores pequeños."
+      "en": "In `pension-lab`, put a doorkeeper together from small parts.",
+      "es": "En `pension-lab`, monta un portero con piezas pequeñas."
     },
     "steps": [
       {
@@ -391,7 +391,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -400,8 +400,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`Array.isArray` asks if a value is a list. The assertion at the end is necessary, because the compiler cannot join the checks.",
-          "es": "`Array.isArray` pregunta si un valor es una lista. La aserción del final es necesaria, porque el compilador no puede unir las comprobaciones."
+          "en": "`Array.isArray` asks whether something is a list. And at the end there's the `as`, because the compiler can't put the single checks together by itself.",
+          "es": "`Array.isArray` pregunta si algo es una lista. Y al final está el `as`, porque el compilador no sabe juntar por sí solo las comprobaciones sueltas."
         }
       },
       {
@@ -409,8 +409,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`Object.entries` gives the pairs of a key and a value, and `Object.fromEntries` makes a record from pairs. `[, result]` skips the first element of the pair.",
-          "es": "`Object.entries` da los pares de una clave y un valor, y `Object.fromEntries` crea un registro a partir de pares. `[, result]` omite el primer elemento del par."
+          "en": "It's long, but look at the last two lines first: that's all you write for a new file. `Object.entries` takes a record apart into pairs, `Object.fromEntries` puts it together again, and `[, result]` skips the first half of a pair.",
+          "es": "Es largo, pero mira primero las dos últimas líneas: eso es todo lo que escribes para un archivo nuevo. `Object.entries` desmonta un registro en pares, `Object.fromEntries` lo vuelve a montar, y `[, result]` se salta la primera mitad de un par."
         }
       },
       {
@@ -418,8 +418,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`total` has no check: the data comes from the reader. The marked lines are expected errors.",
-          "es": "`total` no tiene ninguna comprobación: los datos vienen del lector. Las líneas marcadas son errores esperados."
+          "en": "`total` doesn't check anything any more. It can rely on the door. Below it, two errors on purpose.",
+          "es": "`total` ya no comprueba nada. Puede confiar en la puerta. Debajo, dos errores a propósito."
         }
       },
       {
@@ -427,8 +427,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test shows that the simple solution gives back the same list, not a copy.",
-          "es": "La última prueba muestra que la solución simple devuelve la misma lista, no una copia."
+          "en": "In the last test, somebody changes the file afterwards. The simple solution has handed on the same list, and now it has a -1 in it.",
+          "es": "En la última prueba, alguien cambia el archivo después. La solución sencilla ha entregado la misma lista, y ahora tiene un -1 dentro."
         }
       },
       {
@@ -436,8 +436,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -456,34 +456,34 @@
     {
       "id": "M40.L2.P1",
       "question": {
-        "en": "Give the errors of `delivery({ payments: 5 }, '')`.",
-        "es": "Da los errores de `delivery({ payments: 5 }, '')`."
+        "en": "Which errors does `delivery({ payments: 5 }, '')` give?",
+        "es": "¿Qué errores da `delivery({ payments: 5 }, '')`?"
       },
       "answer": {
-        "en": "`['name: not a text', 'payments: not a list']`. The missing name is `undefined`, and this is not a text.",
-        "es": "`['name: not a text', 'payments: not a list']`. El nombre que falta es `undefined`, y esto no es un texto."
+        "en": "`['name: not a text', 'payments: not a list']`. Nobody has given a name at all, so it's `undefined`, and that's no text either.",
+        "es": "`['name: not a text', 'payments: not a list']`. Nadie ha dado ningún nombre, así que es `undefined`, y eso tampoco es un texto."
       }
     },
     {
       "id": "M40.L2.P2",
       "question": {
-        "en": "Which other places in a program are a door for unknown data? Name three. Which place is not a door?",
-        "es": "¿Qué otros lugares de un programa son una puerta para datos desconocidos? Nombra tres. ¿Qué lugar no es una puerta?"
+        "en": "Where else does a program have doors like that? Think of three. And where do you not need a doorkeeper?",
+        "es": "¿Dónde más tiene un programa puertas así? Piensa en tres. ¿Y dónde no necesitas portero?"
       },
       "answer": {
-        "en": "A file, an answer from the network, the storage of the browser and a form are doors. A call from one function of your program to another is not a door: the compiler already checked its type.",
-        "es": "Un archivo, una respuesta de la red, el almacenamiento del navegador y un formulario son puertas. Una llamada de una función de tu programa a otra no es una puerta: el compilador ya comprobó su tipo."
+        "en": "Files, answers from the network, the storage of the browser, and forms that people fill in. You don't need one between two functions of your own program. The compiler has already looked there. If you check again there, you only show that you don't trust your own door.",
+        "es": "Archivos, respuestas de la red, el almacenamiento del navegador y formularios que rellena la gente. No lo necesitas entre dos funciones de tu propio programa. Ahí ya ha mirado el compilador. Si ahí vuelves a comprobar, solo demuestras que no te fías de tu propia puerta."
       }
     },
     {
       "id": "M40.L2.P3",
       "question": {
-        "en": "New fictional rule: \"The file can also have a note. The note can be absent.\" Write a reader `optional(reader)`. Which tests change?",
-        "es": "Regla ficticia nueva: «El archivo puede tener también una nota. La nota puede faltar». Escribe un lector `optional(reader)`. ¿Qué pruebas cambian?"
+        "en": "A new fictional rule: \"The file can also have a note. The note can be absent.\" Write a reader `optional(reader)`. Which tests change?",
+        "es": "Una nueva regla ficticia: «El archivo también puede tener una nota. La nota puede faltar». Escribe un lector `optional(reader)`. ¿Qué pruebas cambian?"
       },
       "answer": {
-        "en": "`const optional = <A>(reader: Reader<A>): Reader<A | undefined> => (data, place) => (data === undefined ? good(undefined) : reader(data, place))`. Then write `record({ name: text, payments: list(cents), note: optional(text) })`. The first test changes: the value now has the field `note: undefined`, and `assert.deepEqual` in strict mode sees this field. `boundary-checks.ts` still compiles, but add `note: undefined` to the marked record, so that the mark hides only the error of the payments.",
-        "es": "`const optional = <A>(reader: Reader<A>): Reader<A | undefined> => (data, place) => (data === undefined ? good(undefined) : reader(data, place))`. Después escribe `record({ name: text, payments: list(cents), note: optional(text) })`. La primera prueba cambia: el valor tiene ahora el campo `note: undefined`, y `assert.deepEqual` en modo estricto ve este campo. `boundary-checks.ts` todavía compila, pero añade `note: undefined` al registro marcado, para que la marca oculte solo el error de los pagos."
+        "en": "`const optional = <A>(reader: Reader<A>): Reader<A | undefined> => (data, place) => (data === undefined ? good(undefined) : reader(data, place))`, and then `record({ name: text, payments: list(cents), note: optional(text) })`. The first test changes, because the value now has a field `note: undefined`, and the strict `assert.deepEqual` is particular about that. `boundary-checks.ts` still compiles. But add `note: undefined` to the marked record all the same. Otherwise the mark hides two errors, and you'd no longer know which one you meant.",
+        "es": "`const optional = <A>(reader: Reader<A>): Reader<A | undefined> => (data, place) => (data === undefined ? good(undefined) : reader(data, place))`, y después `record({ name: text, payments: list(cents), note: optional(text) })`. Cambia la primera prueba, porque el valor tiene ahora un campo `note: undefined`, y el `assert.deepEqual` estricto se fija en eso. `boundary-checks.ts` sigue compilando. Pero añade igualmente `note: undefined` al registro marcado. Si no, la marca tapa dos errores, y ya no sabrías a cuál te referías."
       }
     }
   ]
