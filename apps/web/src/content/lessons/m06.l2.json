@@ -135,16 +135,16 @@
   },
   "objectives": [
     {
-      "en": "Explain why a value from outside the program starts as `unknown`.",
-      "es": "Explicar por qué un valor de fuera del programa empieza como `unknown`."
+      "en": "Explain why data from outside should start as `unknown` and not as `any`.",
+      "es": "Explicar por qué los datos de fuera deben empezar como `unknown` y no como `any`."
     },
     {
-      "en": "Write a check that turns an `unknown` value into a typed answer.",
-      "es": "Escribir una comprobación que convierta un valor `unknown` en una respuesta con tipo."
+      "en": "Check an unknown value step by step until you can safely use it.",
+      "es": "Comprobar un valor desconocido paso a paso hasta poder usarlo con seguridad."
     },
     {
-      "en": "Use `never` so that the compiler finds a forgotten case.",
-      "es": "Usar `never` para que el compilador encuentre un caso olvidado."
+      "en": "Use `never` so that the compiler tells you about a case you forgot.",
+      "es": "Usar `never` para que el compilador te avise de un caso que has olvidado."
     }
   ],
   "sections": [
@@ -155,38 +155,38 @@
       },
       "paragraphs": [
         {
-          "en": "Data from another office comes to your program. You did not write it, so you must look at it before you use it.",
-          "es": "A tu programa llegan datos de otra oficina. No los escribiste tú, así que debes mirarlos antes de usarlos."
+          "en": "When a parcel arrives and you don't know who sent it, you don't put your hand in without looking. Data from another office is that kind of parcel. The label says \"age\", but you didn't pack it.",
+          "es": "Cuando llega un paquete y no sabes quién lo envía, no metes la mano sin mirar. Los datos de otra oficina son un paquete de esos. La etiqueta dice «edad», pero no lo has preparado tú."
         },
         {
           "en": "The rule (fictional): \"An office sends the age of a member as JSON text. Accept the age when it is a whole number from 18 to 75. In every other case, give the reason.\"",
           "es": "La regla (ficticia): «Una oficina envía la edad de un miembro como texto JSON. Acepta la edad cuando es un número entero de 18 a 75. En cualquier otro caso, da el motivo»."
         },
         {
-          "en": "The text `{\"age\":40}` gives 40. The texts `{\"agee\":40}`, `{\"age\":\"40\"}` and `hello` are not acceptable, and `{\"age\":80}` is outside the range. The rule asks for a reason, so the answer is not only yes or no.",
-          "es": "El texto `{\"age\":40}` da 40. Los textos `{\"agee\":40}`, `{\"age\":\"40\"}` y `hello` no son aceptables, y `{\"age\":80}` está fuera del rango. La regla pide un motivo, así que la respuesta no es solo sí o no."
+          "en": "If the text is `{\"age\":40}`, the answer is 40. But the office might also send `{\"agee\":40}`, with a typing mistake, or `{\"age\":\"40\"}`, where the age is a text, or just `hello`. Even `{\"age\":80}`, which is well written, is outside the range. Notice that the rule wants more than a yes or a no: when something is wrong, it wants to know what.",
+          "es": "Si el texto es `{\"age\":40}`, la respuesta es 40. Pero la oficina también podría enviar `{\"agee\":40}`, con una errata, o `{\"age\":\"40\"}`, donde la edad es un texto, o simplemente `hello`. Incluso `{\"age\":80}`, que está bien escrito, queda fuera del rango. Fíjate en que la regla quiere algo más que un sí o un no: cuando algo está mal, quiere saber qué."
         }
       ]
     },
     {
       "heading": {
-        "en": "Believe the text",
-        "es": "Créete el texto"
+        "en": "Trust the label",
+        "es": "Fiarse de la etiqueta"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one line: `return JSON.parse(text).age`, with the return type `number`. It works for `{\"age\":40}`.",
-          "es": "La solución simple es una línea: `return JSON.parse(text).age`, con el tipo de retorno `number`. Funciona con `{\"age\":40}`."
+          "en": "You can do it in one line: `return JSON.parse(text).age`, with `number` as the return type. For `{\"age\":40}` it works, and the compiler has nothing against it.",
+          "es": "Puedes hacerlo en una línea: `return JSON.parse(text).age`, con `number` como tipo de retorno. Con `{\"age\":40}` funciona, y el compilador no tiene nada en contra."
         },
         {
-          "en": "For `{\"agee\":40}` the result is `undefined`, but the type says `number`. For `{\"age\":\"40\"}` it is a text. `JSON.parse` returns the type `any`. The compiler lets you do every operation with `any`, and it lets you use `any` where a `number` is expected. So `any` switches off the check at the place where you need it most.",
-          "es": "Con `{\"agee\":40}` el resultado es `undefined`, pero el tipo dice `number`. Con `{\"age\":\"40\"}` es un texto. `JSON.parse` devuelve el tipo `any`. El compilador permite cualquier operación con `any` y permite usar `any` donde se espera un `number`. Así, `any` apaga la comprobación en el lugar donde más la necesitas."
+          "en": "That should make you suspicious. With `{\"agee\":40}` you get `undefined`, and with `{\"age\":\"40\"}` you get a text, although the type swears that it's a number. How did that get past the compiler? `JSON.parse` returns `any`, and `any` isn't really a type. It's a request: \"stop checking this\". You may do anything with it, and you may hand it over as a `number` without proof. So the check is switched off in the one place where you needed it most.",
+          "es": "Eso debería hacerte sospechar. Con `{\"agee\":40}` obtienes `undefined`, y con `{\"age\":\"40\"}` obtienes un texto, aunque el tipo jura que es un número. ¿Cómo ha pasado eso por delante del compilador? `JSON.parse` devuelve `any`, y `any` no es realmente un tipo. Es una petición: «deja de comprobar esto». Puedes hacer lo que quieras con él, y puedes entregarlo como `number` sin ninguna prueba. Así que la comprobación está apagada justo donde más falta hacía."
         }
       ],
       "predict": {
         "question": {
-          "en": "The text is `{\"age\":\"40\"}`. What does `ageFrom(text) + 1` give?",
-          "es": "El texto es `{\"age\":\"40\"}`. ¿Qué da `ageFrom(text) + 1`?"
+          "en": "The text is `{\"age\":\"40\"}`. What do you get from `ageFrom(text) + 1`?",
+          "es": "El texto es `{\"age\":\"40\"}`. ¿Qué obtienes con `ageFrom(text) + 1`?"
         },
         "options": [
           {
@@ -196,8 +196,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The age is a text here, and `+` with a text joins the two.",
-              "es": "Aquí la edad es un texto, y `+` con un texto une los dos."
+              "en": "That's what you'd get if the age were a number. Here it's a text, and `+` with a text joins the two.",
+              "es": "Eso obtendrías si la edad fuera un número. Aquí es un texto, y `+` con un texto une los dos."
             }
           },
           {
@@ -207,8 +207,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The type says `number`, but the value is the text `'40'`. The member is now 401 years old, and no error appears.",
-              "es": "El tipo dice `number`, pero el valor es el texto `'40'`. El miembro tiene ahora 401 años, y no aparece ningún error."
+              "en": "Right. The type says `number`, but the value is the text `'40'`. The member has just turned 401, and nobody has complained.",
+              "es": "Eso es. El tipo dice `number`, pero el valor es el texto `'40'`. El miembro acaba de cumplir 401 años y nadie se ha quejado."
             }
           },
           {
@@ -218,8 +218,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "`JSON.parse` gives `any`, so the compiler does not check.",
-              "es": "`JSON.parse` da `any`, así que el compilador no comprueba."
+              "en": "The compiler could only object if it were checking. With `any`, you've asked it not to.",
+              "es": "El compilador solo podría protestar si estuviera comprobando. Con `any`, le has pedido que no lo haga."
             }
           }
         ]
@@ -227,28 +227,28 @@
     },
     {
       "heading": {
-        "en": "The edges of the sets",
-        "es": "Los bordes de los conjuntos"
+        "en": "From \"I know nothing\" to \"I know enough\"",
+        "es": "De «no sé nada» a «sé lo suficiente»"
       },
       "paragraphs": [
         {
-          "en": "`unknown` is the set of all values. Each value is in it, so it is the honest type for data from outside. You cannot do anything with an `unknown` value before you check it. Each check makes the set smaller: `typeof value === 'object'` leaves objects and `null`, `value !== null` removes `null`, and `'age' in value` leaves objects with that field.",
-          "es": "`unknown` es el conjunto de todos los valores. Cada valor está en él, así que es el tipo honesto para datos de fuera. No puedes hacer nada con un valor `unknown` antes de comprobarlo. Cada comprobación hace más pequeño el conjunto: `typeof value === 'object'` deja los objetos y `null`, `value !== null` quita `null`, y `'age' in value` deja los objetos con ese campo."
+          "en": "Let's go back to the bags of lesson 6.1. The biggest bag of all is `unknown`: every value is in it. If you say that something is `unknown`, you're being honest: it could be anything. The compiler takes you at your word and won't let you do anything with it until you've looked. Then each check you make takes you to a smaller bag. After `typeof value === 'object'`, it must be an object or `null` (JavaScript counts `null` as an object, for historical reasons, and it catches everybody once). After `value !== null`, it's an object. After `'age' in value`, it's an object with an `age`. This is called **narrowing**.",
+          "es": "Volvamos a las bolsas de la lección 6.1. La bolsa más grande de todas es `unknown`: todos los valores están en ella. Si dices que algo es `unknown`, estás siendo honesto: podría ser cualquier cosa. El compilador te toma la palabra y no te deja hacer nada con él hasta que hayas mirado. Después, cada comprobación te lleva a una bolsa más pequeña. Tras `typeof value === 'object'`, tiene que ser un objeto o `null` (JavaScript cuenta `null` como objeto, por razones históricas, y todo el mundo cae una vez). Tras `value !== null`, es un objeto. Tras `'age' in value`, es un objeto con un `age`. A esto se le llama **estrechamiento**."
         },
         {
-          "en": "`never` is the empty set. No value is in it. When a `switch` has treated every case, the type of the rest is `never`. The function `assertNever` accepts only `never`, so a forgotten case is a compile error.",
-          "es": "`never` es el conjunto vacío. Ningún valor está en él. Cuando un `switch` ha tratado todos los casos, el tipo del resto es `never`. La función `assertNever` acepta solo `never`, así que un caso olvidado es un error de compilación."
+          "en": "At the other end is the empty bag, `never`: no value is in it. What use is a bag with nothing in it? Imagine a `switch` that deals with one reason after another. With each case, the bag of what's left gets smaller. If you've dealt with them all, it's empty. So we write a function, `assertNever`, that only accepts `never`, and call it at the end. If you've forgotten a case, the bag isn't empty, and the compiler stops you.",
+          "es": "En el otro extremo está la bolsa vacía, `never`: no contiene ningún valor. ¿Para qué sirve una bolsa sin nada? Imagina un `switch` que se ocupa de un motivo tras otro. Con cada caso, la bolsa de lo que queda se hace más pequeña. Si te has ocupado de todos, está vacía. Por eso escribimos una función, `assertNever`, que solo acepta `never`, y la llamamos al final. Si has olvidado un caso, la bolsa no está vacía, y el compilador te frena."
         },
         {
-          "en": "`void` is not one of these sets. It is the return type of a function that does not return a value. `any` is not a set either. It is an instruction to stop the check.",
-          "es": "`void` no es uno de estos conjuntos. Es el tipo de retorno de una función que no devuelve ningún valor. `any` tampoco es un conjunto. Es una orden para detener la comprobación."
+          "en": "Two more words, so you don't confuse them. `void` isn't a bag of values: it's what we write when a function doesn't return anything useful. And `any` isn't a bag either, as you've just seen. It's the switch that turns the light off.",
+          "es": "Dos palabras más, para que no las confundas. `void` no es una bolsa de valores: es lo que escribimos cuando una función no devuelve nada útil. Y `any` tampoco es una bolsa, como acabas de ver. Es el interruptor que apaga la luz."
         }
       ],
       "chart": {
         "kind": "nested-sets",
         "caption": {
-          "en": "Four values start in `unknown`. Each check goes one box in: it leaves one value outside, and the compiler gives the rest a smaller type. The short form `{ age }` is an object with that field.",
-          "es": "Cuatro valores empiezan en `unknown`. Cada comprobación entra una caja: deja un valor fuera, y el compilador da al resto un tipo más pequeño. La forma corta `{ age }` es un objeto con ese campo."
+          "en": "Four values start together in the biggest box, `unknown`. Each check moves one box inwards and leaves one value behind, so the compiler knows a little more. The short form `{ age }` means \"an object with a field called age\".",
+          "es": "Cuatro valores empiezan juntos en la caja más grande, `unknown`. Cada comprobación avanza una caja hacia dentro y deja un valor atrás, así que el compilador sabe un poco más. La forma corta `{ age }` significa «un objeto con un campo llamado age»."
         },
         "input": {
           "en": "Type",
@@ -290,8 +290,8 @@
         ],
         "check": {
           "question": {
-            "en": "After the three checks, which type does `value.age` have?",
-            "es": "Después de las tres comprobaciones, ¿qué tipo tiene `value.age`?"
+            "en": "You've made all three checks. Which type does `value.age` have now?",
+            "es": "Has hecho las tres comprobaciones. ¿Qué tipo tiene ahora `value.age`?"
           },
           "options": [
             {
@@ -301,8 +301,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The field exists, but nobody looked at its value. It can be the text `'40'`.",
-                "es": "El campo existe, pero nadie ha mirado su valor. Puede ser el texto `'40'`."
+                "en": "You know that the field is there, but you haven't looked at what's in it. It could be the text `'40'`.",
+                "es": "Sabes que el campo está ahí, pero no has mirado qué contiene. Podría ser el texto `'40'`."
               }
             },
             {
@@ -312,8 +312,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The value started as `unknown`, so the check stays on.",
-                "es": "El valor empezó como `unknown`, así que la comprobación sigue activa."
+                "en": "You started from `unknown` and not from `any`, so the light is still on. The compiler won't stop checking by itself.",
+                "es": "Has partido de `unknown` y no de `any`, así que la luz sigue encendida. El compilador no deja de comprobar por su cuenta."
               }
             },
             {
@@ -323,8 +323,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "So `readAge` needs one more check, `typeof age !== 'number'`, before it can compare.",
-                "es": "Por eso `readAge` necesita una comprobación más, `typeof age !== 'number'`, antes de poder comparar."
+                "en": "Right. You've opened the parcel and found another one inside. `readAge` still has to ask `typeof age !== 'number'` before it can compare anything.",
+                "es": "Eso es. Has abierto el paquete y dentro había otro. `readAge` todavía tiene que preguntar `typeof age !== 'number'` antes de poder comparar nada."
               }
             }
           ]
@@ -333,21 +333,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "How much can you trust the answer?",
+        "es": "¿Cuánto puedes fiarte de la respuesta?"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that `readAge` tests the value before it uses it, and that `explain` treats each reason. It does not check the limits: `age >= 81` compiles too.",
-          "es": "El compilador comprueba que `readAge` examine el valor antes de usarlo y que `explain` trate cada motivo. No comprueba los límites: `age >= 81` también compila."
+          "en": "The compiler makes sure that `readAge` looks before it touches, and that `explain` has a sentence for each reason. It has no opinion about the limits. If you wrote 81 where the rule says 75, it would compile just the same.",
+          "es": "El compilador se asegura de que `readAge` mire antes de tocar y de que `explain` tenga una frase para cada motivo. Sobre los límites no opina. Si escribieras 81 donde la regla dice 75, compilaría igual."
         },
         {
-          "en": "The tests check the two limits, one step outside each limit and one text for each reason. They do not check every text.",
-          "es": "Las pruebas comprueban los dos límites, un paso fuera de cada límite y un texto para cada motivo. No comprueban todos los textos."
+          "en": "The tests go to the places where mistakes like to hide: the two limits, one step outside each of them, and at least one text for every reason. They can't try every text that an office might ever send.",
+          "es": "Las pruebas van a los sitios donde a los errores les gusta esconderse: los dos límites, un paso más allá de cada uno y al menos un texto para cada motivo. No pueden ensayar todos los textos que una oficina podría enviar algún día."
         },
         {
-          "en": "A proof reads the function. The only line that returns a number comes after the four conditions of the rule. So each number that `readAge` returns is a whole number from 18 to 75, for every input text.",
-          "es": "Una demostración lee la función. La única línea que devuelve un número viene después de las cuatro condiciones de la regla. Por tanto, cada número que devuelve `readAge` es un entero de 18 a 75, para cualquier texto de entrada."
+          "en": "But you can read the function and convince yourself. Look for the line that returns a number: there's only one, and it's at the end. To get there, the value has to pass every question in the rule. So whatever text comes in, if a number comes out, it's a whole number from 18 to 75. That's a proof, and you did it by reading.",
+          "es": "Pero puedes leer la función y convencerte. Busca la línea que devuelve un número: solo hay una, y está al final. Para llegar ahí, el valor tiene que superar todas las preguntas de la regla. Así que, entre el texto que entre, si sale un número, es un número entero de 18 a 75. Eso es una demostración, y la has hecho leyendo."
         }
       ],
       "evidence": [
@@ -359,8 +359,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare the one-line reader with a reader that starts from unknown.",
-      "es": "Continúa en pension-lab. Compara el lector de una línea con un lector que parte de unknown."
+      "en": "In `pension-lab`, compare the reader that trusts the label with the one that opens the parcel carefully.",
+      "es": "En `pension-lab`, compara el lector que se fía de la etiqueta con el que abre el paquete con cuidado."
     },
     "steps": [
       {
@@ -368,7 +368,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -377,8 +377,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "It compiles, but the return type is a promise without a check.",
-          "es": "Compila, pero el tipo de retorno es una promesa sin comprobación."
+          "en": "One line, and it compiles. But `number` is only a promise here: nobody has checked it.",
+          "es": "Una línea, y compila. Pero aquí `number` es solo una promesa: nadie la ha comprobado."
         }
       },
       {
@@ -386,8 +386,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Each check makes the set of possible values smaller.",
-          "es": "Cada comprobación hace más pequeño el conjunto de valores posibles."
+          "en": "The careful reader. Follow `value` from the top: with each `if`, there are fewer things it could be. At the bottom, `explain` uses `assertNever` to make sure that no reason is forgotten.",
+          "es": "El lector cuidadoso. Sigue a `value` desde arriba: con cada `if` hay menos cosas que podría ser. Abajo, `explain` usa `assertNever` para asegurarse de que no se olvida ningún motivo."
         }
       },
       {
@@ -395,8 +395,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors.",
-          "es": "Las dos líneas marcadas son errores esperados."
+          "en": "Two errors on purpose. The first uses a value before checking it. The second leaves out a reason, so what's left isn't `never`.",
+          "es": "Dos errores a propósito. El primero usa un valor antes de comprobarlo. El segundo se deja un motivo, así que lo que queda no es `never`."
         }
       },
       {
@@ -404,8 +404,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test shows what the type number hides in the simple reader.",
-          "es": "La primera prueba muestra lo que oculta el tipo number en el lector simple."
+          "en": "The first test shows what was hiding behind the word `number`. The others try the limits, the steps just outside, and every reason.",
+          "es": "La primera prueba enseña lo que se escondía detrás de la palabra `number`. Las demás ensayan los límites, los pasos justo fuera de ellos y todos los motivos."
         }
       },
       {
@@ -413,8 +413,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -433,34 +433,34 @@
     {
       "id": "M06.L2.P1",
       "question": {
-        "en": "Give the results of `readAge('[]')`, `readAge('{\"age\":18.0}')` and `readAge('')`.",
-        "es": "Da los resultados de `readAge('[]')`, `readAge('{\"age\":18.0}')` y `readAge('')`."
+        "en": "Three texts to think about. What do `readAge('[]')`, `readAge('{\"age\":18.0}')` and `readAge('')` give?",
+        "es": "Tres textos para pensar. ¿Qué dan `readAge('[]')`, `readAge('{\"age\":18.0}')` y `readAge('')`?"
       },
       "answer": {
-        "en": "`'no-age'`, `18` and `'not-json'`. An array is an object without the field `age`. `18.0` and `18` are the same number. An empty text is not JSON.",
-        "es": "`'no-age'`, `18` y `'not-json'`. Un array es un objeto sin el campo `age`. `18.0` y `18` son el mismo número. Un texto vacío no es JSON."
+        "en": "`'no-age'`, `18` and `'not-json'`. An array counts as an object in JavaScript, but it has no field called `age`. `18.0` is just another way to write `18`. And an empty text isn't valid JSON.",
+        "es": "`'no-age'`, `18` y `'not-json'`. Una lista cuenta como objeto en JavaScript, pero no tiene ningún campo llamado `age`. `18.0` es solo otra forma de escribir `18`. Y un texto vacío no es JSON válido."
       }
     },
     {
       "id": "M06.L2.P2",
       "question": {
-        "en": "Order these types from the smallest set to the largest: `unknown`, `'active'`, `never`, `string`. Which type is not a set in this model?",
-        "es": "Ordena estos tipos del conjunto más pequeño al más grande: `unknown`, `'active'`, `never`, `string`. ¿Qué tipo no es un conjunto en este modelo?"
+        "en": "Put these bags in order from the smallest to the biggest: `unknown`, `'active'`, `never`, `string`. And why didn't we ask you to place `any`?",
+        "es": "Ordena estas bolsas de la más pequeña a la más grande: `unknown`, `'active'`, `never`, `string`. ¿Y por qué no te hemos pedido que coloques `any`?"
       },
       "answer": {
-        "en": "`never` has 0 values, `'active'` has 1, `string` has all texts and `unknown` has all values. `any` is not a set in this model. The compiler accepts it in both directions, so it breaks the subset rule.",
-        "es": "`never` tiene 0 valores, `'active'` tiene 1, `string` tiene todos los textos y `unknown` tiene todos los valores. `any` no es un conjunto en este modelo. El compilador lo acepta en los dos sentidos, así que rompe la regla de los subconjuntos."
+        "en": "`never` is empty, `'active'` has one value, `string` has all the texts, and `unknown` has everything. `any` doesn't fit in the line. The compiler lets it go into a small bag and into a big one, and a real set can't do that. It's a way of not checking.",
+        "es": "`never` está vacía, `'active'` tiene un valor, `string` tiene todos los textos y `unknown` lo tiene todo. `any` no cabe en la fila. El compilador la deja entrar tanto en una bolsa pequeña como en una grande, y un conjunto de verdad no puede hacer eso. Es una forma de no comprobar."
       }
     },
     {
       "id": "M06.L2.P3",
       "question": {
-        "en": "New fictional rule: \"The office can send the age as a text of digits.\" Say which lines of `readAge` change. Then say which new question the owner of the rule must answer.",
-        "es": "Regla ficticia nueva: «La oficina puede enviar la edad como un texto de dígitos». Di qué líneas de `readAge` cambian. Después di qué pregunta nueva debe responder el dueño de la regla."
+        "en": "A new fictional rule: \"The office can send the age as a text of digits.\" Which lines of `readAge` change? And what would you have to ask the person who wrote the rule?",
+        "es": "Una regla ficticia nueva: «La oficina puede enviar la edad como un texto de cifras». ¿Qué líneas de `readAge` cambian? ¿Y qué tendrías que preguntarle a quien escribió la regla?"
       },
       "answer": {
-        "en": "The line that checks `typeof age !== 'number'` changes: it must accept a text that matches `/^\\d+$/`. The line `const age = value.age` changes too, because the check of the limits needs the converted number. The rule is not complete. For example, does it accept `\"040\"` or a text with spaces? The compiler cannot answer. Write the question, get the answer and add one test for each case.",
-        "es": "Cambia la línea que comprueba `typeof age !== 'number'`: debe aceptar un texto que cumpla `/^\\d+$/`. También cambia la línea `const age = value.age`, porque la comprobación de los límites necesita el número convertido. La regla no está completa. Por ejemplo, ¿acepta `\"040\"` o un texto con espacios? El compilador no puede responder. Escribe la pregunta, consigue la respuesta y añade una prueba para cada caso."
+        "en": "The line with `typeof age !== 'number'` has to let through a text that matches `/^\\d+$/`, which means \"only digits\". The line `const age = value.age` changes too, because you need the converted number to compare it with the limits. But the rule leaves something open: is `\"040\"` fine? And what about a text with spaces around the digits? The compiler can't tell you. Ask, write the answer down, and add a test for each case.",
+        "es": "La línea con `typeof age !== 'number'` tiene que dejar pasar un texto que cumpla `/^\\d+$/`, que significa «solo cifras». También cambia la línea `const age = value.age`, porque necesitas el número convertido para compararlo con los límites. Pero la regla deja algo abierto: ¿vale `\"040\"`? ¿Y un texto con espacios alrededor de las cifras? El compilador no puede decírtelo. Pregunta, anota la respuesta y añade una prueba para cada caso."
       }
     }
   ]

@@ -2448,12 +2448,12 @@
         {
           "id": "count-values",
           "title": {
-            "en": "Count the values of a type",
-            "es": "Cuenta los valores de un tipo"
+            "en": "What's in the bag?",
+            "es": "¿Qué hay en la bolsa?"
           },
           "prompt": {
-            "en": "`type Channel = 'post' | 'email' | 'phone'` and `type Digital = 'email' | 'app'`. Treat each type as a set. Write the values of the union `Channel | Digital` and of the intersection `Channel & Digital`. Explain why the size of the union is not `3 + 2`.",
-            "es": "`type Channel = 'post' | 'email' | 'phone'` y `type Digital = 'email' | 'app'`. Trata cada tipo como un conjunto. Escribe los valores de la unión `Channel | Digital` y de la intersección `Channel & Digital`. Explica por qué el tamaño de la unión no es `3 + 2`."
+            "en": "You have `type Channel = 'post' | 'email' | 'phone'` and `type Digital = 'email' | 'app'`. Think of each type as a bag of values. Which values are in the union `Channel | Digital`, and which are in the intersection `Channel & Digital`? Why doesn't the union have `3 + 2` values?",
+            "es": "Tienes `type Channel = 'post' | 'email' | 'phone'` y `type Digital = 'email' | 'app'`. Piensa en cada tipo como una bolsa de valores. ¿Qué valores hay en la unión `Channel | Digital` y cuáles en la intersección `Channel & Digital`? ¿Por qué la unión no tiene `3 + 2` valores?"
           },
           "bankItemIds": [
             "B-MA02-0025"
@@ -2463,32 +2463,32 @@
               "id": "union",
               "points": 5,
               "text": {
-                "en": "Lists the union.",
-                "es": "Enumera la unión."
+                "en": "You list the values of the union.",
+                "es": "Escribes los valores de la unión."
               }
             },
             {
               "id": "intersection",
               "points": 5,
               "text": {
-                "en": "Lists the intersection.",
-                "es": "Enumera la intersección."
+                "en": "You list the values of the intersection.",
+                "es": "Escribes los valores de la intersección."
               }
             },
             {
               "id": "common",
               "points": 5,
               "text": {
-                "en": "Names the common value.",
-                "es": "Nombra el valor común."
+                "en": "You find the value that's in both.",
+                "es": "Encuentras el valor que está en las dos."
               }
             },
             {
               "id": "size",
               "points": 5,
               "text": {
-                "en": "Explains the size of the union.",
-                "es": "Explica el tamaño de la unión."
+                "en": "You explain why it's counted once.",
+                "es": "Explicas por qué se cuenta una vez."
               }
             }
           ],
@@ -2503,31 +2503,47 @@
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Write down all the words from both types, and then cross out any word that appears twice.",
+                "es": "Escribe todas las palabras de los dos tipos y después tacha la que aparezca dos veces."
+              },
+              "why": {
+                "en": "They are `'post'`, `'email'`, `'phone'` and `'app'`. `'email'` is in both types, but a set holds each value once.",
+                "es": "Son `'post'`, `'email'`, `'phone'` y `'app'`. `'email'` está en los dos tipos, pero un conjunto tiene cada valor una sola vez."
+              }
             },
             {
               "id": "intersection-size-channel",
               "prompt": {
-                "en": "How many values does `Channel & Digital` have?",
-                "es": "¿Cuántos valores tiene `Channel & Digital`?"
+                "en": "And how many does `Channel & Digital` have?",
+                "es": "¿Y cuántos tiene `Channel & Digital`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno"
-              ]
+              ],
+              "hint": {
+                "en": "The sign `&` keeps only what's in both bags at the same time.",
+                "es": "El signo `&` se queda solo con lo que está en las dos bolsas a la vez."
+              },
+              "why": {
+                "en": "Only `'email'` is in both.",
+                "es": "Solo `'email'` está en las dos."
+              }
             }
           ]
         },
         {
           "id": "subset-direction",
           "title": {
-            "en": "Move a value between sets",
-            "es": "Mueve un valor entre conjuntos"
+            "en": "From the big bag to the small one",
+            "es": "De la bolsa grande a la pequeña"
           },
           "prompt": {
-            "en": "`type Plan = 'basic' | 'plus' | 'full'` and `type Paid = 'plus' | 'full'`. A function `invoice(plan: Paid)` prints an invoice. You have `const plan: Plan`. Say which direction of assignment the compiler accepts and why. Write the check that permits the call `invoice(plan)`.",
-            "es": "`type Plan = 'basic' | 'plus' | 'full'` y `type Paid = 'plus' | 'full'`. Una función `invoice(plan: Paid)` imprime una factura. Tienes `const plan: Plan`. Di qué dirección de asignación acepta el compilador y por qué. Escribe la comprobación que permite la llamada `invoice(plan)`."
+            "en": "You have `type Plan = 'basic' | 'plus' | 'full'` and `type Paid = 'plus' | 'full'`. A function `invoice(plan: Paid)` prints an invoice, and what you hold is a `const plan: Plan`. In which direction can you pass a value from one type to the other, and why only that one? Write the check that makes the call `invoice(plan)` possible.",
+            "es": "Tienes `type Plan = 'basic' | 'plus' | 'full'` y `type Paid = 'plus' | 'full'`. Una función `invoice(plan: Paid)` imprime una factura, y lo que tienes en la mano es un `const plan: Plan`. ¿En qué dirección puedes pasar un valor de un tipo al otro, y por qué solo en esa? Escribe la comprobación que hace posible la llamada `invoice(plan)`."
           },
           "bankItemIds": [
             "B-TS06-0003"
@@ -2537,32 +2553,32 @@
               "id": "subset",
               "points": 5,
               "text": {
-                "en": "Says that Paid is a subset of Plan.",
-                "es": "Dice que Paid es un subconjunto de Plan."
+                "en": "You say that Paid is a subset of Plan.",
+                "es": "Dices que Paid es un subconjunto de Plan."
               }
             },
             {
               "id": "accepted",
               "points": 5,
               "text": {
-                "en": "Names the accepted direction.",
-                "es": "Nombra la dirección aceptada."
+                "en": "You say which direction is safe.",
+                "es": "Dices qué dirección es segura."
               }
             },
             {
               "id": "rejected",
               "points": 5,
               "text": {
-                "en": "Names the value that blocks the other direction.",
-                "es": "Nombra el valor que impide la otra dirección."
+                "en": "You name the value that makes the other one unsafe.",
+                "es": "Nombras el valor que hace insegura la otra."
               }
             },
             {
               "id": "check",
               "points": 5,
               "text": {
-                "en": "Writes the check.",
-                "es": "Escribe la comprobación."
+                "en": "You write the check.",
+                "es": "Escribes la comprobación."
               }
             }
           ],
@@ -2570,36 +2586,52 @@
             {
               "id": "plan-to-paid-compiles",
               "prompt": {
-                "en": "Does `const paid: Paid = plan` compile when `plan` has the declared type `Plan` and an unknown value? Answer yes or no.",
-                "es": "¿Compila `const paid: Paid = plan` cuando `plan` tiene el tipo declarado `Plan` y un valor desconocido? Responde sí o no."
+                "en": "You know only that `plan` is some `Plan`. Does `const paid: Paid = plan` compile, yes or no?",
+                "es": "Solo sabes que `plan` es un `Plan` cualquiera. ¿Compila `const paid: Paid = plan`, sí o no?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "Look for a value that could be in `plan` and wouldn't fit in `paid`. If there's one, the compiler has to refuse.",
+                "es": "Busca un valor que podría estar en `plan` y no cabría en `paid`. Si hay uno, el compilador tiene que negarse."
+              },
+              "why": {
+                "en": "`plan` might be `'basic'`, and that isn't in the smaller set. One possible bad value is enough for the compiler.",
+                "es": "`plan` podría ser `'basic'`, y ese no está en el conjunto pequeño. Al compilador le basta con un posible valor malo."
+              }
             },
             {
               "id": "paid-to-plan-compiles",
               "prompt": {
-                "en": "Does `const plan: Plan = paid` compile when `paid` has the declared type `Paid`? Answer yes or no.",
-                "es": "¿Compila `const plan: Plan = paid` cuando `paid` tiene el tipo declarado `Paid`? Responde sí o no."
+                "en": "Now the other way: `paid` is some `Paid`. Does `const plan: Plan = paid` compile, yes or no?",
+                "es": "Ahora al revés: `paid` es un `Paid` cualquiera. ¿Compila `const plan: Plan = paid`, sí o no?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "Go through the values of `Paid`. Is there one that isn't in `Plan`?",
+                "es": "Recorre los valores de `Paid`. ¿Hay alguno que no esté en `Plan`?"
+              },
+              "why": {
+                "en": "Everything in the small set is also in the big one, so nothing can go wrong.",
+                "es": "Todo lo del conjunto pequeño está también en el grande, así que nada puede salir mal."
+              }
             }
           ]
         },
         {
           "id": "table-rule",
           "title": {
-            "en": "Write a rule as a table",
-            "es": "Escribe una regla como una tabla"
+            "en": "The rule as a table",
+            "es": "La regla en una tabla"
           },
           "prompt": {
-            "en": "Fictional rule: \"A pension is paid 12 times a year for a basic plan, 13 times for a plus plan and 14 times for a full plan.\" Write the table with the type `Readonly<Record<Plan, number>>`. Say which two defects the compiler finds in a table and which defect only a test finds. Calculate a year for a monthly payment of 1 500 cents.",
-            "es": "Regla ficticia: «Una pensión se paga 12 veces al año con un plan basic, 13 veces con un plan plus y 14 veces con un plan full». Escribe la tabla con el tipo `Readonly<Record<Plan, number>>`. Di qué dos defectos de una tabla encuentra el compilador y qué defecto encuentra solo una prueba. Calcula un año con un pago mensual de 1 500 céntimos."
+            "en": "Fictional rule: \"A pension is paid 12 times a year for a basic plan, 13 times for a plus plan and 14 times for a full plan.\" Write it as a table with the type `Readonly<Record<Plan, number>>`. Two kinds of mistake in such a table are caught by the compiler, and one is only caught by a test. Which ones? Then work out what a member receives in a year if each payment is 1 500 cents.",
+            "es": "Regla ficticia: «Una pensión se paga 12 veces al año con un plan básico, 13 veces con un plan plus y 14 veces con un plan completo». Escríbela como una tabla con el tipo `Readonly<Record<Plan, number>>`. En una tabla así, el compilador atrapa dos clases de error, y otra solo la atrapa una prueba. ¿Cuáles son? Después calcula lo que recibe un miembro en un año si cada pago es de 1 500 céntimos."
           },
           "bankItemIds": [
             "B-TS14-0003"
@@ -2609,32 +2641,32 @@
               "id": "table",
               "points": 5,
               "text": {
-                "en": "Writes the three rows.",
-                "es": "Escribe las tres filas."
+                "en": "You write the three rows.",
+                "es": "Escribes las tres filas."
               }
             },
             {
               "id": "compiler",
               "points": 5,
               "text": {
-                "en": "Names a missing row and a wrong type.",
-                "es": "Nombra una fila que falta y un tipo equivocado."
+                "en": "You say that the compiler catches a missing row and a value that isn't a number.",
+                "es": "Dices que el compilador atrapa una fila que falta y un valor que no es un número."
               }
             },
             {
               "id": "test",
               "points": 5,
               "text": {
-                "en": "Names a wrong number.",
-                "es": "Nombra un número equivocado."
+                "en": "You say that only a test catches a wrong number.",
+                "es": "Dices que solo una prueba atrapa un número equivocado."
               }
             },
             {
               "id": "year",
               "points": 5,
               "text": {
-                "en": "Calculates a year.",
-                "es": "Calcula un año."
+                "en": "You work out the amount for a year.",
+                "es": "Calculas el importe de un año."
               }
             }
           ],
@@ -2642,39 +2674,55 @@
             {
               "id": "plus-year-total",
               "prompt": {
-                "en": "Give the total for a year, in cents, for a plus plan and 1500 cents for each payment.",
-                "es": "Da el total de un año, en céntimos, con un plan plus y 1500 céntimos por cada pago."
+                "en": "How much does a member with a plus plan receive in a year, in cents, if each payment is 1500 cents?",
+                "es": "¿Cuánto recibe en un año un miembro con un plan plus, en céntimos, si cada pago es de 1500 céntimos?"
               },
               "answers": [
                 "19500",
                 "19,500",
                 "19 500",
                 "19.500"
-              ]
+              ],
+              "hint": {
+                "en": "Find the number of payments in the row for the plus plan. Don't assume that a year has twelve.",
+                "es": "Busca el número de pagos en la fila del plan plus. No des por hecho que un año tiene doce."
+              },
+              "why": {
+                "en": "A plus plan pays 13 times a year, and 13 × 1500 = 19500.",
+                "es": "Un plan plus paga 13 veces al año, y 13 × 1500 = 19500."
+              }
             },
             {
               "id": "wrong-number-compiles",
               "prompt": {
-                "en": "The table has `plus: 31` in place of `plus: 13`. Does it compile? Answer yes or no.",
-                "es": "La tabla tiene `plus: 31` en lugar de `plus: 13`. ¿Compila? Responde sí o no."
+                "en": "Somebody swaps two digits and writes `plus: 31` instead of `plus: 13`. Does the table still compile, yes or no?",
+                "es": "Alguien cambia dos cifras de sitio y escribe `plus: 31` en vez de `plus: 13`. ¿Sigue compilando la tabla, sí o no?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "What does the type ask for in each row: this exact value, or just a number?",
+                "es": "¿Qué pide el tipo en cada fila: ese valor exacto o simplemente un número?"
+              },
+              "why": {
+                "en": "31 is a number, and that's all the type asks for. Only a test that knows the rule would notice.",
+                "es": "31 es un número, y el tipo no pide más. Solo se daría cuenta una prueba que conozca la regla."
+              }
             }
           ]
         },
         {
           "id": "unknown-input",
           "title": {
-            "en": "Read a value from a file",
-            "es": "Lee un valor de un archivo"
+            "en": "Open the parcel carefully",
+            "es": "Abre el paquete con cuidado"
           },
           "prompt": {
-            "en": "Fictional rule: \"A file gives the number of dependants of a member as JSON. Accept a whole number from 0 to 10.\" Explain the difference between `const v: any = JSON.parse(text)` and `const v: unknown = JSON.parse(text)`. Write the predicate and give one text that it rejects for each condition.",
-            "es": "Regla ficticia: «Un archivo da el número de personas a cargo de un miembro como JSON. Acepta un número entero de 0 a 10». Explica la diferencia entre `const v: any = JSON.parse(text)` y `const v: unknown = JSON.parse(text)`. Escribe el predicado y da un texto que rechaza por cada condición."
+            "en": "Fictional rule: \"A file gives the number of dependants of a member as JSON. Accept a whole number from 0 to 10.\" You could write `const v: any = JSON.parse(text)` or `const v: unknown = JSON.parse(text)`. What can you do with `v` straight afterwards in each case, and which one protects you? Write the check for the rule, and for each of its conditions give a text that fails because of it.",
+            "es": "Regla ficticia: «Un archivo da el número de personas a cargo de un miembro como JSON. Acepta un número entero de 0 a 10». Podrías escribir `const v: any = JSON.parse(text)` o `const v: unknown = JSON.parse(text)`. ¿Qué puedes hacer con `v` inmediatamente después en cada caso, y cuál de los dos te protege? Escribe la comprobación de la regla y da, para cada una de sus condiciones, un texto que falle por ella."
           },
           "bankItemIds": [
             "B-TS08-0006"
@@ -2684,32 +2732,32 @@
               "id": "any",
               "points": 5,
               "text": {
-                "en": "Says that any stops the check.",
-                "es": "Dice que any detiene la comprobación."
+                "en": "You say that any turns the check off.",
+                "es": "Dices que any apaga la comprobación."
               }
             },
             {
               "id": "unknown",
               "points": 5,
               "text": {
-                "en": "Says that unknown needs a check first.",
-                "es": "Dice que unknown necesita antes una comprobación."
+                "en": "You say that unknown makes you look first.",
+                "es": "Dices que unknown te obliga a mirar antes."
               }
             },
             {
               "id": "predicate",
               "points": 5,
               "text": {
-                "en": "Writes the four conditions.",
-                "es": "Escribe las cuatro condiciones."
+                "en": "You write the four conditions.",
+                "es": "Escribes las cuatro condiciones."
               }
             },
             {
               "id": "examples",
               "points": 5,
               "text": {
-                "en": "Gives a rejected text for each condition.",
-                "es": "Da un texto rechazado por cada condición."
+                "en": "You give a failing text for each of them.",
+                "es": "Das un texto que falla para cada una."
               }
             }
           ],
@@ -2717,39 +2765,55 @@
             {
               "id": "typeof-quoted-three",
               "prompt": {
-                "en": "The file has the text `\"3\"` with the quotation marks. What does `typeof JSON.parse(text)` give?",
-                "es": "El archivo tiene el texto `\"3\"` con las comillas. ¿Qué da `typeof JSON.parse(text)`?"
+                "en": "The file contains `\"3\"`, with the quotation marks. What does `typeof JSON.parse(text)` give?",
+                "es": "El archivo contiene `\"3\"`, con las comillas. ¿Qué da `typeof JSON.parse(text)`?"
               },
               "answers": [
                 "string",
                 "'string'",
                 "\"string\"",
                 "`string`"
-              ]
+              ],
+              "hint": {
+                "en": "In JSON, what do quotation marks around a value mean?",
+                "es": "En JSON, ¿qué significan las comillas alrededor de un valor?"
+              },
+              "why": {
+                "en": "The quotation marks belong to the JSON, so what you get is the text \"3\" and not the number 3. That's why the rule has to check the type first.",
+                "es": "Las comillas forman parte del JSON, así que lo que obtienes es el texto \"3\" y no el número 3. Por eso la regla tiene que comprobar primero el tipo."
+              }
             },
             {
               "id": "dependants-accepted-count",
               "prompt": {
-                "en": "How many of the JSON texts `0`, `10`, `11`, `2.5` and `\"3\"` does the predicate accept?",
-                "es": "¿Cuántos de los textos JSON `0`, `10`, `11`, `2.5` y `\"3\"` acepta el predicado?"
+                "en": "How many of the JSON texts `0`, `10`, `11`, `2.5` and `\"3\"` does your check accept?",
+                "es": "¿Cuántos de los textos JSON `0`, `10`, `11`, `2.5` y `\"3\"` acepta tu comprobación?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Take them one at a time: is it a number? A whole one? Is it from 0 to 10, with both ends included?",
+                "es": "Tómalos de uno en uno: ¿es un número? ¿Es entero? ¿Está entre 0 y 10, con los dos extremos incluidos?"
+              },
+              "why": {
+                "en": "Only `0` and `10` pass, because the rule includes both ends. `11` is too big, `2.5` isn't whole, and `\"3\"` is a text.",
+                "es": "Solo pasan `0` y `10`, porque la regla incluye los dos extremos. `11` es demasiado grande, `2.5` no es entero y `\"3\"` es un texto."
+              }
             }
           ]
         },
         {
           "id": "never-case",
           "title": {
-            "en": "Let the compiler find a forgotten case",
-            "es": "Deja que el compilador encuentre un caso olvidado"
+            "en": "The case you forgot",
+            "es": "El caso que olvidaste"
           },
           "prompt": {
-            "en": "`type Leave = 'refund' | 'transfer' | 'keep'`. A `switch` returns the days of notice: 30 for a refund and 60 for a transfer. The `default` branch calls `assertNever(leave)`, whose parameter has the type `never`. Explain which value is left in the `default` branch and what the compiler reports. Say what changes after you add the case `'keep'`.",
-            "es": "`type Leave = 'refund' | 'transfer' | 'keep'`. Un `switch` devuelve los días de aviso: 30 para refund y 60 para transfer. La rama `default` llama a `assertNever(leave)`, cuyo parámetro tiene el tipo `never`. Explica qué valor queda en la rama `default` y qué informa el compilador. Di qué cambia después de añadir el caso `'keep'`."
+            "en": "You have `type Leave = 'refund' | 'transfer' | 'keep'`. A `switch` gives the days of notice: 30 for a refund and 60 for a transfer. In the `default` branch somebody calls `assertNever(leave)`, and its parameter has the type `never`. Which value can still get to that branch, and what does the compiler say about it? What changes when you add a case for `'keep'`?",
+            "es": "Tienes `type Leave = 'refund' | 'transfer' | 'keep'`. Un `switch` da los días de aviso: 30 para un reembolso y 60 para un traspaso. En la rama `default` alguien llama a `assertNever(leave)`, cuyo parámetro tiene el tipo `never`. ¿Qué valor puede llegar todavía a esa rama y qué dice el compilador? ¿Qué cambia cuando añades un caso para `'keep'`?"
           },
           "bankItemIds": [
             "B-TS09-0004"
@@ -2759,32 +2823,32 @@
               "id": "rest",
               "points": 5,
               "text": {
-                "en": "Names the value that is left.",
-                "es": "Nombra el valor que queda."
+                "en": "You find the value that's still left.",
+                "es": "Encuentras el valor que todavía queda."
               }
             },
             {
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Says that never is the empty set.",
-                "es": "Dice que never es el conjunto vacío."
+                "en": "You say that never is the empty set.",
+                "es": "Dices que never es el conjunto vacío."
               }
             },
             {
               "id": "error",
               "points": 5,
               "text": {
-                "en": "Says that the call does not compile.",
-                "es": "Dice que la llamada no compila."
+                "en": "You say that the call doesn't compile yet.",
+                "es": "Dices que la llamada todavía no compila."
               }
             },
             {
               "id": "added",
               "points": 5,
               "text": {
-                "en": "Explains the result after the third case.",
-                "es": "Explica el resultado después del tercer caso."
+                "en": "You explain why it compiles after the third case.",
+                "es": "Explicas por qué compila después del tercer caso."
               }
             }
           ],
@@ -2792,15 +2856,23 @@
             {
               "id": "leave-rest-value",
               "prompt": {
-                "en": "Which value of `Leave` is left in the `default` branch before you add the third case?",
-                "es": "¿Qué valor de `Leave` queda en la rama `default` antes de añadir el tercer caso?"
+                "en": "Before you add the third case, which value of `Leave` can still reach the `default` branch?",
+                "es": "Antes de añadir el tercer caso, ¿qué valor de `Leave` puede llegar todavía a la rama `default`?"
               },
               "answers": [
                 "keep",
                 "'keep'",
                 "\"keep\"",
                 "`keep`"
-              ]
+              ],
+              "hint": {
+                "en": "Start with the three values and cross out the ones that already have a case.",
+                "es": "Empieza con los tres valores y tacha los que ya tienen un caso."
+              },
+              "why": {
+                "en": "The refund and the transfer have their own cases, so only this one gets to the end of the `switch`.",
+                "es": "El reembolso y el traspaso tienen su propio caso, así que solo este llega al final del `switch`."
+              }
             },
             {
               "id": "never-size",
@@ -2814,7 +2886,15 @@
                 "cero",
                 "none",
                 "ninguno"
-              ]
+              ],
+              "hint": {
+                "en": "It's the smallest bag of them all.",
+                "es": "Es la bolsa más pequeña de todas."
+              },
+              "why": {
+                "en": "`never` is the empty set. That's why nothing can be passed to `assertNever`, and a forgotten case shows up as an error.",
+                "es": "`never` es el conjunto vacío. Por eso no se le puede pasar nada a `assertNever`, y un caso olvidado aparece como un error."
+              }
             }
           ]
         }

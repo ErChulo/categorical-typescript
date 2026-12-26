@@ -2807,16 +2807,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "`type Channel = 'post' | 'email' | 'phone'` and `type Digital = 'email' | 'app'`. Treat each type as a set. Write the values of the union `Channel | Digital` and of the intersection `Channel & Digital`. Explain why the size of the union is not `3 + 2`.",
-        "es": "`type Channel = 'post' | 'email' | 'phone'` y `type Digital = 'email' | 'app'`. Trata cada tipo como un conjunto. Escribe los valores de la unión `Channel | Digital` y de la intersección `Channel & Digital`. Explica por qué el tamaño de la unión no es `3 + 2`."
+        "en": "You have `type Channel = 'post' | 'email' | 'phone'` and `type Digital = 'email' | 'app'`. Think of each type as a bag of values. Which values are in the union `Channel | Digital`, and which are in the intersection `Channel & Digital`? Why doesn't the union have `3 + 2` values?",
+        "es": "Tienes `type Channel = 'post' | 'email' | 'phone'` y `type Digital = 'email' | 'app'`. Piensa en cada tipo como una bolsa de valores. ¿Qué valores hay en la unión `Channel | Digital` y cuáles en la intersección `Channel & Digital`? ¿Por qué la unión no tiene `3 + 2` valores?"
       },
       "solution": {
-        "en": "The union has the values `'post'`, `'email'`, `'phone'` and `'app'`. The intersection has only `'email'`. A union of sets counts a common value once, so the size is `3 + 2 - 1`.",
-        "es": "La unión tiene los valores `'post'`, `'email'`, `'phone'` y `'app'`. La intersección tiene solo `'email'`. Una unión de conjuntos cuenta una vez un valor común, así que el tamaño es `3 + 2 - 1`."
+        "en": "The union holds `'post'`, `'email'`, `'phone'` and `'app'`. The intersection holds only `'email'`, the one value that's in both. If you add 3 and 2, you count `'email'` twice, so you have to take one away: `3 + 2 - 1`.",
+        "es": "La unión contiene `'post'`, `'email'`, `'phone'` y `'app'`. La intersección contiene solo `'email'`, el único valor que está en las dos. Si sumas 3 y 2, cuentas `'email'` dos veces, así que tienes que quitar una: `3 + 2 - 1`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Lists the union. Lists the intersection. Names the common value. Explains the size of the union.",
-        "es": "Una respuesta completa cumple cuatro criterios. Enumera la unión. Enumera la intersección. Nombra el valor común. Explica el tamaño de la unión."
+        "en": "A complete answer does four things. You list the values of the union. You list the values of the intersection. You find the value that's in both. You explain why it's counted once.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes los valores de la unión. Escribes los valores de la intersección. Encuentras el valor que está en las dos. Explicas por qué se cuenta una vez."
       },
       "fixtures": [
         "M06-UNION-SIZE-CHANNEL",
@@ -2824,8 +2824,8 @@
       ],
       "hints": [
         {
-          "en": "Find the values that are in both sets.",
-          "es": "Encuentra los valores que están en los dos conjuntos."
+          "en": "Is there a word that appears in both types?",
+          "es": "¿Hay alguna palabra que aparezca en los dos tipos?"
         }
       ]
     },
@@ -2852,16 +2852,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "`type Plan = 'basic' | 'plus' | 'full'` and `type Paid = 'plus' | 'full'`. A function `invoice(plan: Paid)` prints an invoice. You have `const plan: Plan`. Say which direction of assignment the compiler accepts and why. Write the check that permits the call `invoice(plan)`.",
-        "es": "`type Plan = 'basic' | 'plus' | 'full'` y `type Paid = 'plus' | 'full'`. Una función `invoice(plan: Paid)` imprime una factura. Tienes `const plan: Plan`. Di qué dirección de asignación acepta el compilador y por qué. Escribe la comprobación que permite la llamada `invoice(plan)`."
+        "en": "You have `type Plan = 'basic' | 'plus' | 'full'` and `type Paid = 'plus' | 'full'`. A function `invoice(plan: Paid)` prints an invoice, and what you hold is a `const plan: Plan`. In which direction can you pass a value from one type to the other, and why only that one? Write the check that makes the call `invoice(plan)` possible.",
+        "es": "Tienes `type Plan = 'basic' | 'plus' | 'full'` y `type Paid = 'plus' | 'full'`. Una función `invoice(plan: Paid)` imprime una factura, y lo que tienes en la mano es un `const plan: Plan`. ¿En qué dirección puedes pasar un valor de un tipo al otro, y por qué solo en esa? Escribe la comprobación que hace posible la llamada `invoice(plan)`."
       },
       "solution": {
-        "en": "`Paid` is a subset of `Plan`, so a `Paid` value goes to a `Plan` variable. The other direction fails, because `'basic'` is in `Plan` and not in `Paid`. Write `if (plan !== 'basic') invoice(plan)`. In that branch the set is only `'plus' | 'full'`.",
-        "es": "`Paid` es un subconjunto de `Plan`, así que un valor `Paid` pasa a una variable `Plan`. La otra dirección falla, porque `'basic'` está en `Plan` y no en `Paid`. Escribe `if (plan !== 'basic') invoice(plan)`. En esa rama el conjunto es solo `'plus' | 'full'`."
+        "en": "Everything in `Paid` is also in `Plan`, so a `Paid` value can always go into a `Plan` variable. The other way isn't safe, because the `Plan` you hold might be `'basic'`, and `Paid` has no room for it. So ask first: `if (plan !== 'basic') invoice(plan)`. Inside that branch the compiler knows that only `'plus' | 'full'` is left, and it lets you call the function.",
+        "es": "Todo lo que hay en `Paid` está también en `Plan`, así que un valor de `Paid` siempre puede ir a una variable de tipo `Plan`. Al revés no es seguro, porque el `Plan` que tienes podría ser `'basic'`, y en `Paid` no hay sitio para él. Así que pregunta primero: `if (plan !== 'basic') invoice(plan)`. Dentro de esa rama el compilador sabe que solo queda `'plus' | 'full'`, y te deja llamar a la función."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that Paid is a subset of Plan. Names the accepted direction. Names the value that blocks the other direction. Writes the check.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que Paid es un subconjunto de Plan. Nombra la dirección aceptada. Nombra el valor que impide la otra dirección. Escribe la comprobación."
+        "en": "A complete answer does four things. You say that Paid is a subset of Plan. You say which direction is safe. You name the value that makes the other one unsafe. You write the check.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que Paid es un subconjunto de Plan. Dices qué dirección es segura. Nombras el valor que hace insegura la otra. Escribes la comprobación."
       },
       "fixtures": [
         "M06-PLAN-TO-PAID-COMPILES",
@@ -2869,8 +2869,8 @@
       ],
       "hints": [
         {
-          "en": "Which value is in the large set only?",
-          "es": "¿Qué valor está solo en el conjunto mayor?"
+          "en": "Which value is in the big set but not in the small one?",
+          "es": "¿Qué valor está en el conjunto grande pero no en el pequeño?"
         }
       ]
     },
@@ -2896,16 +2896,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A pension is paid 12 times a year for a basic plan, 13 times for a plus plan and 14 times for a full plan.\" Write the table with the type `Readonly<Record<Plan, number>>`. Say which two defects the compiler finds in a table and which defect only a test finds. Calculate a year for a monthly payment of 1 500 cents.",
-        "es": "Regla ficticia: «Una pensión se paga 12 veces al año con un plan basic, 13 veces con un plan plus y 14 veces con un plan full». Escribe la tabla con el tipo `Readonly<Record<Plan, number>>`. Di qué dos defectos de una tabla encuentra el compilador y qué defecto encuentra solo una prueba. Calcula un año con un pago mensual de 1 500 céntimos."
+        "en": "Fictional rule: \"A pension is paid 12 times a year for a basic plan, 13 times for a plus plan and 14 times for a full plan.\" Write it as a table with the type `Readonly<Record<Plan, number>>`. Two kinds of mistake in such a table are caught by the compiler, and one is only caught by a test. Which ones? Then work out what a member receives in a year if each payment is 1 500 cents.",
+        "es": "Regla ficticia: «Una pensión se paga 12 veces al año con un plan básico, 13 veces con un plan plus y 14 veces con un plan completo». Escríbela como una tabla con el tipo `Readonly<Record<Plan, number>>`. En una tabla así, el compilador atrapa dos clases de error, y otra solo la atrapa una prueba. ¿Cuáles son? Después calcula lo que recibe un miembro en un año si cada pago es de 1 500 céntimos."
       },
       "solution": {
-        "en": "`{ basic: 12, plus: 13, full: 14 }`. The compiler finds a missing row and a value of a wrong type. It does not find a wrong number, such as `plus: 31`. A test of the three rows covers the complete set. For the plus plan the year is `13 × 1500` cents.",
-        "es": "`{ basic: 12, plus: 13, full: 14 }`. El compilador encuentra una fila que falta y un valor de un tipo equivocado. No encuentra un número equivocado, como `plus: 31`. Una prueba de las tres filas cubre el conjunto completo. Con el plan plus el año es `13 × 1500` céntimos."
+        "en": "The table is `{ basic: 12, plus: 13, full: 14 }`. The compiler notices if a row is missing or if a value isn't a number. It doesn't notice a wrong number, so `plus: 31` slips through. A test of the three rows covers everything there is. And for a plus plan, a year is `13 × 1500` cents.",
+        "es": "La tabla es `{ basic: 12, plus: 13, full: 14 }`. El compilador se da cuenta si falta una fila o si un valor no es un número. No se da cuenta de un número equivocado, así que `plus: 31` se le escapa. Una prueba de las tres filas cubre todo lo que hay. Y con un plan plus, un año son `13 × 1500` céntimos."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the three rows. Names a missing row and a wrong type. Names a wrong number. Calculates a year.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe las tres filas. Nombra una fila que falta y un tipo equivocado. Nombra un número equivocado. Calcula un año."
+        "en": "A complete answer does four things. You write the three rows. You say that the compiler catches a missing row and a value that isn't a number. You say that only a test catches a wrong number. You work out the amount for a year.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes las tres filas. Dices que el compilador atrapa una fila que falta y un valor que no es un número. Dices que solo una prueba atrapa un número equivocado. Calculas el importe de un año."
       },
       "fixtures": [
         "M06-PLUS-YEAR-TOTAL",
@@ -2913,8 +2913,8 @@
       ],
       "hints": [
         {
-          "en": "Multiply the row by the monthly payment.",
-          "es": "Multiplica la fila por el pago mensual."
+          "en": "Find the row of the plan, and multiply it by the amount of one payment.",
+          "es": "Busca la fila del plan y multiplícala por el importe de un pago."
         }
       ]
     },
@@ -2941,16 +2941,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A file gives the number of dependants of a member as JSON. Accept a whole number from 0 to 10.\" Explain the difference between `const v: any = JSON.parse(text)` and `const v: unknown = JSON.parse(text)`. Write the predicate and give one text that it rejects for each condition.",
-        "es": "Regla ficticia: «Un archivo da el número de personas a cargo de un miembro como JSON. Acepta un número entero de 0 a 10». Explica la diferencia entre `const v: any = JSON.parse(text)` y `const v: unknown = JSON.parse(text)`. Escribe el predicado y da un texto que rechaza por cada condición."
+        "en": "Fictional rule: \"A file gives the number of dependants of a member as JSON. Accept a whole number from 0 to 10.\" You could write `const v: any = JSON.parse(text)` or `const v: unknown = JSON.parse(text)`. What can you do with `v` straight afterwards in each case, and which one protects you? Write the check for the rule, and for each of its conditions give a text that fails because of it.",
+        "es": "Regla ficticia: «Un archivo da el número de personas a cargo de un miembro como JSON. Acepta un número entero de 0 a 10». Podrías escribir `const v: any = JSON.parse(text)` o `const v: unknown = JSON.parse(text)`. ¿Qué puedes hacer con `v` inmediatamente después en cada caso, y cuál de los dos te protege? Escribe la comprobación de la regla y da, para cada una de sus condiciones, un texto que falle por ella."
       },
       "solution": {
-        "en": "With `any` the compiler accepts each use of `v`. With `unknown` it accepts no use before a check. The predicate is `typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 10`. It rejects `\"3\"` for the type, `2.5` for the integer test, `-1` for the lower limit and `11` for the upper limit.",
-        "es": "Con `any` el compilador acepta cualquier uso de `v`. Con `unknown` no acepta ningún uso antes de una comprobación. El predicado es `typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 10`. Rechaza `\"3\"` por el tipo, `2.5` por la comprobación de entero, `-1` por el límite inferior y `11` por el límite superior."
+        "en": "With `any` you can do whatever you like with `v`, and nobody warns you. With `unknown` you can't do anything until you've checked it, and that's the one that protects you. The check is `typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 10`. The text `\"3\"` fails the first condition, `2.5` the second, `-1` the third and `11` the last one.",
+        "es": "Con `any` puedes hacer lo que quieras con `v`, y nadie te avisa. Con `unknown` no puedes hacer nada hasta que lo hayas comprobado, y ese es el que te protege. La comprobación es `typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 10`. El texto `\"3\"` falla en la primera condición, `2.5` en la segunda, `-1` en la tercera y `11` en la última."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that any stops the check. Says that unknown needs a check first. Writes the four conditions. Gives a rejected text for each condition.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que any detiene la comprobación. Dice que unknown necesita antes una comprobación. Escribe las cuatro condiciones. Da un texto rechazado por cada condición."
+        "en": "A complete answer does four things. You say that any turns the check off. You say that unknown makes you look first. You write the four conditions. You give a failing text for each of them.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que any apaga la comprobación. Dices que unknown te obliga a mirar antes. Escribes las cuatro condiciones. Das un texto que falla para cada una."
       },
       "fixtures": [
         "M06-TYPEOF-QUOTED-THREE",
@@ -2958,8 +2958,8 @@
       ],
       "hints": [
         {
-          "en": "What does the compiler permit before the first check?",
-          "es": "¿Qué permite el compilador antes de la primera comprobación?"
+          "en": "Try to write `v + 1` straight after each of the two lines. In which case does the compiler object?",
+          "es": "Intenta escribir `v + 1` justo después de cada una de las dos líneas. ¿En qué caso protesta el compilador?"
         }
       ]
     },
@@ -2986,16 +2986,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`type Leave = 'refund' | 'transfer' | 'keep'`. A `switch` returns the days of notice: 30 for a refund and 60 for a transfer. The `default` branch calls `assertNever(leave)`, whose parameter has the type `never`. Explain which value is left in the `default` branch and what the compiler reports. Say what changes after you add the case `'keep'`.",
-        "es": "`type Leave = 'refund' | 'transfer' | 'keep'`. Un `switch` devuelve los días de aviso: 30 para refund y 60 para transfer. La rama `default` llama a `assertNever(leave)`, cuyo parámetro tiene el tipo `never`. Explica qué valor queda en la rama `default` y qué informa el compilador. Di qué cambia después de añadir el caso `'keep'`."
+        "en": "You have `type Leave = 'refund' | 'transfer' | 'keep'`. A `switch` gives the days of notice: 30 for a refund and 60 for a transfer. In the `default` branch somebody calls `assertNever(leave)`, and its parameter has the type `never`. Which value can still get to that branch, and what does the compiler say about it? What changes when you add a case for `'keep'`?",
+        "es": "Tienes `type Leave = 'refund' | 'transfer' | 'keep'`. Un `switch` da los días de aviso: 30 para un reembolso y 60 para un traspaso. En la rama `default` alguien llama a `assertNever(leave)`, cuyo parámetro tiene el tipo `never`. ¿Qué valor puede llegar todavía a esa rama y qué dice el compilador? ¿Qué cambia cuando añades un caso para `'keep'`?"
       },
       "solution": {
-        "en": "After the two cases, the type of `leave` is `'keep'`. This set has one value, and `never` has none, so the call is an error. With the third case the rest is the empty set `never`, and the call compiles. If the plan adds a new way to leave, the error returns at this line.",
-        "es": "Después de los dos casos, el tipo de `leave` es `'keep'`. Este conjunto tiene un valor, y `never` no tiene ninguno, así que la llamada es un error. Con el tercer caso, el resto es el conjunto vacío `never`, y la llamada compila. Si el plan añade una forma nueva de salir, el error vuelve en esta línea."
+        "en": "After the two cases, `leave` can only be `'keep'`. That's a set with one value, and `never` has none, so the value doesn't fit and the call is an error. Add the third case, and nothing is left: what remains is `never`, and the call compiles. The best part comes later. If the plan invents a fourth way to leave, the error comes back at this very line and reminds you.",
+        "es": "Después de los dos casos, `leave` solo puede ser `'keep'`. Es un conjunto con un valor, y `never` no tiene ninguno, así que el valor no cabe y la llamada es un error. Añade el tercer caso y no queda nada: lo que queda es `never`, y la llamada compila. Lo mejor viene después. Si el plan inventa una cuarta forma de salir, el error vuelve a aparecer justo en esta línea y te lo recuerda."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Names the value that is left. Says that never is the empty set. Says that the call does not compile. Explains the result after the third case.",
-        "es": "Una respuesta completa cumple cuatro criterios. Nombra el valor que queda. Dice que never es el conjunto vacío. Dice que la llamada no compila. Explica el resultado después del tercer caso."
+        "en": "A complete answer does four things. You find the value that's still left. You say that never is the empty set. You say that the call doesn't compile yet. You explain why it compiles after the third case.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras el valor que todavía queda. Dices que never es el conjunto vacío. Dices que la llamada todavía no compila. Explicas por qué compila después del tercer caso."
       },
       "fixtures": [
         "M06-LEAVE-REST-VALUE",
@@ -3003,8 +3003,8 @@
       ],
       "hints": [
         {
-          "en": "Remove the treated values from the set.",
-          "es": "Quita del conjunto los valores tratados."
+          "en": "Take the values that already have a case out of the set. What's left?",
+          "es": "Saca del conjunto los valores que ya tienen un caso. ¿Qué queda?"
         }
       ]
     },
