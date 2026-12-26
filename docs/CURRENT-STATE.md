@@ -99,9 +99,9 @@ test list. Do not edit the block by hand.
 | Chromium browser tests | 72 |
 
 - An agent wrote and reviewed each assessment. No human expert reviewed one.
-- One wrong answer costs a part of 20 points. 100 - 20 = 80 is below the limit of 90. So the rule is
-  10 of 10 exact answers. A part with no written evidence also stops a pass.
-- An attempt limit of three applies. The reference answers appear after a pass or three attempts.
+- Each question gives 10 points, and a pass needs 80. So the rule is 8 of 10. The learner checks and
+  corrects without a limit, and the page stores only the pass (ADR 0031).
+- The reference answers appear after a pass.
 - The engine does not grade the text of the learner. `docs/EXERCISE-BANK-REPORT.md` counts the bank.
 
 ## Path of the learner

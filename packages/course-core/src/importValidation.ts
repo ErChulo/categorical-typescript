@@ -20,7 +20,7 @@ import {
   type Capstone,
   type CourseModule,
 } from './curriculum.ts';
-import { nextVariant } from './grading.ts';
+import { EARLIER_ATTEMPTS } from './grading.ts';
 import type { ModuleProgress, ProgressRecord } from './progress.ts';
 import { PROGRESS_SCHEMA_VERSION, progressRecordSchema } from './schema.ts';
 
@@ -510,8 +510,8 @@ export function validateImportedProgress(
 
 /**
  * Reference answers stay hidden until the record passes integrity checks, the reviewed
- * assessment exists, the module is not locked by prerequisites, and no retry remains: the
- * history passed or used all three attempts. Invalid or forged records keep them hidden.
+ * assessment exists, the module is not locked by prerequisites, and the history passed or
+ * holds the three attempts of the earlier rule. Invalid or forged records keep them hidden.
  */
 export function referenceAnswersUnlocked(
   record: ProgressRecord,
@@ -528,5 +528,5 @@ export function referenceAnswersUnlocked(
   }
   if (!validateImportedProgress(record, context).ok) return false;
   const history = record.modules[module.id]?.attempts ?? [];
-  return history.length > 0 && nextVariant(history) === null;
+  return history.some((attempt) => attempt.passed) || history.length >= EARLIER_ATTEMPTS;
 }

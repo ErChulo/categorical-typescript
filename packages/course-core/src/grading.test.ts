@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ASSESSMENT_PARTS,
+  EARLIER_THRESHOLD,
   GRADING_THRESHOLD,
   MAX_ATTEMPTS,
   MAX_CRITICAL_ERROR_LENGTH,
@@ -59,12 +60,13 @@ const errorOf = (overrides: Partial<Parameters<typeof gradeAttempt>[0]> = {}): s
 };
 
 describe('grading constants', () => {
-  it('uses five parts of 20 points and a pass mark of 90', () => {
+  it('uses five parts of 20 points and a pass mark of 80', () => {
     expect(ASSESSMENT_PARTS).toBe(5);
     expect(POINTS_PER_PART).toBe(20);
     expect(MAX_SCORE).toBe(100);
-    expect(GRADING_THRESHOLD).toBe(90);
-    expect(VARIANTS).toEqual([1, 2, 3]);
+    expect(GRADING_THRESHOLD).toBe(80);
+    expect(EARLIER_THRESHOLD).toBe(90);
+    expect(VARIANTS).toEqual([1, 2, 3, 4]);
   });
 });
 
@@ -131,8 +133,8 @@ describe('gradeAttempt', () => {
     expect(errorOf({ scores: parts([7.5, 20, 20, 20, 20]) })).toContain('whole number');
   });
 
-  it('rejects a variant outside 1 to 3', () => {
-    expect(errorOf({ variant: 4 as Variant })).toContain('1, 2 or 3');
+  it('rejects a variant outside 1 to 4', () => {
+    expect(errorOf({ variant: 5 as Variant })).toContain('1 to 4');
   });
 
   it('rejects a negative hint count', () => {
@@ -172,17 +174,20 @@ describe('gradeAttempt', () => {
 });
 
 describe('retry rules', () => {
-  it('records three attempts and refuses a fourth', () => {
+  it('gives a learner with three failed attempts of the earlier rule one more place', () => {
     const first = grade({ variant: 1, scores: parts([10, 10, 10, 10, 10]) });
     const second = grade({ variant: 2, scores: parts([10, 10, 10, 10, 10]) });
     const third = grade({ variant: 3, scores: parts([10, 10, 10, 10, 10]) });
     expect(second.variant).toBe(2);
     expect(third.variant).toBe(3);
-    expect(MAX_ATTEMPTS).toBe(3);
-
-    const fourth = recordAttempt(input({ variant: 1 }), [first, second, third]);
-    expect(fourth.ok).toBe(false);
-    if (!fourth.ok) expect(fourth.error).toContain('limit is 3');
+    // ADR 0031: a new attempt is stored only when it passes, so one place is enough.
+    expect(MAX_ATTEMPTS).toBe(4);
+    expect(nextVariant([first, second, third])).toBe(4);
+    const fourth = recordAttempt(
+      input({ variant: 4, scores: parts([20, 20, 20, 20, 0]), missed: ['a', 'b'] }),
+      [first, second, third],
+    );
+    expect(fourth.ok && fourth.attempt.passed).toBe(true);
   });
 
   it('refuses a variant that was already used', () => {
@@ -203,7 +208,7 @@ describe('retry rules', () => {
     expect(nextVariant([failing(1)])).toBe(2);
     expect(nextVariant([failing(1), failing(2)])).toBe(3);
     expect(nextVariant([failing(1), failing(3)])).toBe(2);
-    expect(nextVariant([failing(1), failing(2), failing(3)])).toBeNull();
+    expect(nextVariant([failing(1), failing(2), failing(3)])).toBe(4);
     expect(nextVariant([grade()])).toBeNull();
   });
 
@@ -236,5 +241,33 @@ describe('summarizeAttempts', () => {
       hintsUsed: 0,
       lastStatus: null,
     });
+  });
+});
+
+describe('the rule of ADR 0031', () => {
+  const current = (points: readonly number[], extra = {}) =>
+    gradeAttempt(input({ scores: parts(points, ''), missed: [], ...extra }));
+
+  it('passes at 80 of 100 with no explanation, and not below', () => {
+    const at = current([20, 20, 20, 20, 0], { missed: ['a', 'b'], confirmed: ['c'] });
+    expect(at.ok && at.attempt).toMatchObject({ passed: true, score: 80, missed: ['a', 'b'], confirmed: ['c'] });
+    const below = current([20, 20, 20, 10, 0]);
+    expect(below.ok && below.attempt.status).toBe('BELOW_THRESHOLD');
+  });
+
+  it('does not store a new attempt that does not pass', () => {
+    const outcome = recordAttempt(input({ scores: parts([20, 20, 20, 10, 0]), missed: ['a', 'b', 'c'] }), []);
+    expect(outcome.ok).toBe(false);
+    if (!outcome.ok) expect(outcome.error).toContain('70 of 100');
+  });
+
+  it('refuses a mix of the two rules and a question listed twice', () => {
+    expect(errorOf({ missed: [], criticalErrors: ['x'] })).toContain('not critical errors');
+    expect(errorOf({ confirmed: ['a'] })).toContain('also needs');
+    expect(errorOf({ missed: ['a'], confirmed: ['a'] })).toContain('twice');
+  });
+
+  it('still fails an attempt of the earlier rule at 80', () => {
+    expect(grade({ scores: parts([20, 20, 20, 20, 0]) }).passed).toBe(false);
   });
 });

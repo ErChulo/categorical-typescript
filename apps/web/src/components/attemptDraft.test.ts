@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { afterAttempt, readAttemptDraft, writeAttemptDraft } from './attemptDraft.ts';
 
-const draft = { key: 'RUN-0001/A1', answers: { 'check-1': '42' }, evidence: ['Work.', ''] };
+const draft = { key: 'RUN-0001/A1', answers: { 'check-1': '42' }, evidence: ['Work.', ''], confirmed: ['check-1'] };
 
 describe('attempt draft', () => {
   it('returns the answers and explanations of the same attempt', () => {

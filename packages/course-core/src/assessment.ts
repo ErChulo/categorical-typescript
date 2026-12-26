@@ -2,13 +2,14 @@
  * Reviewed assessment definitions for the M13 and M14 assessments (AMD-009, AMD-012, R-J14).
  *
  * An assessment has five parts. Each part names one or more verified bank items, a rubric whose
- * points add up to 20 and short exact-answer checks for deterministic facts. The bank item holds
+ * points add up to 20 and short questions about facts, with their accepted answers. The bank item holds
  * the reference answer; the rubric holds self-check criteria. This module validates the shape
- * and the links, scores a reviewed part only from its exact-answer checks, and compares those
- * answers. It does not write questions, grade prose or read storage.
+ * and the links, scores a part only from its questions, and compares those answers
+ * with `answerMatch.ts`. It does not write questions, grade prose or read storage.
  */
 
 import { z } from 'zod';
+import { matchAnswer, type AnswerResult } from './answerMatch.ts';
 import type { BankItem } from './exerciseBank.ts';
 import type { AttemptInput } from './grading.ts';
 import { blueprintProblems, type AssessmentBlueprint } from './selector.ts';
@@ -50,8 +51,28 @@ const checkSchema = z
     id: z.string().regex(idPattern, 'Check id must look like ccc-first-count.'),
     prompt: localizedText,
     answers: z.array(nonBlank.max(FACT_ANSWER_MAX_LENGTH)).min(1).max(8),
+    /** A closed question: the learner selects one text, and `answers` holds the right value. */
+    options: z
+      .array(z.object({ value: nonBlank.max(FACT_ANSWER_MAX_LENGTH), text: localizedText }).strict())
+      .min(2)
+      .max(5)
+      .optional(),
+    /** What to look at again after a miss. It does not give the answer. */
+    hint: localizedText.optional(),
+    /** Why the answer is right. The page shows it with the answer. */
+    why: localizedText.optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((value, ctx) => {
+    if (value.options === undefined) return;
+    const values = value.options.map((option) => option.value);
+    if (new Set(values).size !== values.length) {
+      ctx.addIssue({ code: 'custom', path: ['options'], message: 'List each option once.' });
+    }
+    if (value.answers.length !== 1 || !values.includes(value.answers[0]!)) {
+      ctx.addIssue({ code: 'custom', path: ['answers'], message: 'Give the value of one option.' });
+    }
+  });
 
 const partId = (example: string) =>
   z.string().regex(idPattern, `Part id must look like ${example}.`);
@@ -332,8 +353,10 @@ export function normalizeFactAnswer(value: string): string {
 export interface FactCheckResult {
   readonly partId: string;
   readonly checkId: string;
+  readonly result: AnswerResult;
+  /** True for a match, and for an answer that the learner compared and confirmed. */
   readonly correct: boolean;
-  readonly blank: boolean;
+  readonly confirmed: boolean;
 }
 
 export interface GradedPart {
@@ -341,96 +364,91 @@ export interface GradedPart {
   readonly checks: readonly AssessmentCheck[];
 }
 
-/** Check every exact-answer question against its accepted answers, in assessment order. */
+/**
+ * Check every question, in assessment order. A confirmation counts only for an `unsure` answer: the
+ * learner cannot confirm a blank field or an answer that is clearly wrong.
+ */
 export function gradeFactChecks(
   parts: readonly GradedPart[],
   responses: Readonly<Record<string, string>>,
+  confirmed: readonly string[] = [],
 ): FactCheckResult[] {
-  const results: FactCheckResult[] = [];
-  for (const part of parts) {
-    for (const check of part.checks) {
-      const given = normalizeFactAnswer(responses[check.id] ?? '');
-      const correct = check.answers.some((answer) => normalizeFactAnswer(answer) === given);
-      results.push({ partId: part.id, checkId: check.id, correct, blank: given === '' });
-    }
-  }
-  return results;
-}
-
-function criticalErrorLines(checks: readonly FactCheckResult[]): string[] {
-  return checks
-    .filter((result) => !result.correct)
-    .map((result) =>
-      `Part ${result.partId}, check ${result.checkId}: ${result.blank ? 'no answer' : 'wrong answer'}.`,
-    );
-}
-
-/**
- * Critical-error lines for every blank or wrong exact answer. Passing these to `gradeAttempt`
- * blocks a pass.
- */
-export function factCheckErrors(
-  parts: readonly GradedPart[],
-  responses: Readonly<Record<string, string>>,
-): string[] {
-  return criticalErrorLines(gradeFactChecks(parts, responses));
+  return parts.flatMap((part) =>
+    part.checks.map((check): FactCheckResult => {
+      const result = matchAnswer(check, responses[check.id] ?? '');
+      const own = result === 'unsure' && confirmed.includes(check.id);
+      return {
+        partId: part.id,
+        checkId: check.id,
+        result,
+        correct: result === 'match' || own,
+        confirmed: own,
+      };
+    }),
+  );
 }
 
 export interface ReviewedPartGrade {
   readonly part: string;
-  /** 20 only when every exact-answer check in the part is correct; otherwise 0. */
+  /** Each question gives an equal share of the 20 points. */
   readonly points: number;
   readonly correctChecks: number;
   readonly totalChecks: number;
 }
 
 export interface ReviewedAssessmentGrade {
+  readonly results: readonly FactCheckResult[];
   readonly scores: readonly ReviewedPartGrade[];
-  readonly criticalErrors: readonly string[];
+  readonly missed: readonly string[];
+  readonly confirmed: readonly string[];
   /** Sum of the part scores, 0 to 100. */
   readonly score: number;
   readonly correctChecks: number;
   readonly totalChecks: number;
 }
 
-/**
- * Grade a reviewed assessment from its exact-answer checks only. A part scores 20 points only
- * when every check in that part is correct; otherwise it scores 0. Rubric checkboxes are a
- * self-check guide and never add points. A blank or wrong check also yields a critical error.
- */
+/** The points of one part: an equal share for each question. */
+export const partPoints = (correct: number, total: number): number =>
+  total === 0 ? 0 : Math.round((RUBRIC_POINTS * correct) / total);
+
+/** Grade an assessment from its questions only. Rubric marks and explanations add no points. */
 export function gradeReviewedAssessment(
   parts: readonly GradedPart[],
   responses: Readonly<Record<string, string>>,
+  confirmed: readonly string[] = [],
 ): ReviewedAssessmentGrade {
-  const checks = gradeFactChecks(parts, responses);
+  const results = gradeFactChecks(parts, responses, confirmed);
   const scores = parts.map((part): ReviewedPartGrade => {
-    const own = checks.filter((result) => result.partId === part.id);
+    const own = results.filter((result) => result.partId === part.id);
     const correctChecks = own.filter((result) => result.correct).length;
-    const totalChecks = own.length;
-    const points = totalChecks > 0 && correctChecks === totalChecks ? RUBRIC_POINTS : 0;
-    return { part: part.id, points, correctChecks, totalChecks };
+    return {
+      part: part.id,
+      points: partPoints(correctChecks, own.length),
+      correctChecks,
+      totalChecks: own.length,
+    };
   });
-  const criticalErrors = criticalErrorLines(checks);
   return {
+    results,
     scores,
-    criticalErrors,
+    missed: results.filter((result) => !result.correct).map((result) => result.checkId),
+    confirmed: results.filter((result) => result.confirmed).map((result) => result.checkId),
     score: scores.reduce((sum, part) => sum + part.points, 0),
-    correctChecks: checks.filter((result) => result.correct).length,
-    totalChecks: checks.length,
+    correctChecks: results.filter((result) => result.correct).length,
+    totalChecks: results.length,
   };
 }
 
 /**
- * Replace any caller-supplied reviewed scores and critical errors with a fresh grade from the
- * exact answers. Evidence stays with its part id; unknown or missing evidence stays empty so
- * the missing-evidence rule still blocks a pass.
+ * Replace the scores of the caller with a fresh grade of the answers. The explanation stays with
+ * its part id. The caller's `confirmed` list counts only where the comparison has a doubt.
  */
 export function reviewedAttemptInput(
   assessment: { readonly parts: readonly GradedPart[] },
   input: AttemptInput,
   responses: Readonly<Record<string, string>>,
 ): AttemptInput {
-  const grade = gradeReviewedAssessment(assessment.parts, responses);
+  const grade = gradeReviewedAssessment(assessment.parts, responses, input.confirmed);
   const evidence = new Map(input.scores.map((score) => [score.part, score.evidence] as const));
   return {
     ...input,
@@ -439,6 +457,8 @@ export function reviewedAttemptInput(
       points: grade.scores[index]?.points ?? 0,
       evidence: evidence.get(part.id) ?? '',
     })),
-    criticalErrors: grade.criticalErrors,
+    criticalErrors: [],
+    missed: grade.missed,
+    confirmed: grade.confirmed,
   };
 }

@@ -42,7 +42,9 @@ owner approval and an ADR.
   external service.
 - The specification and the amendments take precedence over the skill. Record a conflict instead of
   following the skill.
-- Do not claim human review or Spanish ASD-STE100 certification.
+- ADR 0031 replaces the controlled style of AMD-014 with a patient tutor voice in natural English and
+  natural Spanish. The rules are in `skills/categorical-pedagogy/references/writing-rules.md`.
+- Do not claim human review of the text or of the Spanish.
 
 ## Checks before you report
 

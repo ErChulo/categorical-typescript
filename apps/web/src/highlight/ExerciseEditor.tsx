@@ -71,6 +71,8 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
   const latest = useRef(draft(exercise.id)?.text ?? exercise.starter);
   const [saved, setSaved] = useState(true);
   const [check, setCheck] = useState<ExerciseCheck | null>(null);
+  /** The learner compared the two and said that they do the same job (ADR 0031). */
+  const [confirmed, setConfirmed] = useState(false);
   /** The text that "Clear my answer" removed, until the learner writes again. */
   const [cleared, setCleared] = useState<string | null>(null);
   const grading = exercise.grading;
@@ -97,6 +99,7 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
             if (!update.docChanged) return;
             latest.current = update.state.doc.toString();
             setCheck(null);
+            setConfirmed(false);
             // The undo offer ends when the learner writes something new.
             setCleared(null);
             setSaved(false);
@@ -182,13 +185,19 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
       </div>
       {check !== null && (
         <div
-          className={`exercise-result ${check.passed ? 'exercise-result-pass' : 'exercise-result-fail'}`}
+          className={`exercise-result ${check.passed || confirmed ? 'exercise-result-pass' : 'exercise-result-fail'}`}
           role="status"
         >
           <p className="exercise-result-head">
-            {check.passed ? t('exercise.check.passed') : t('exercise.check.failed')}
+            {t(
+              check.passed
+                ? 'exercise.check.passed'
+                : confirmed
+                  ? 'exercise.confirmed'
+                  : 'exercise.check.failed',
+            )}
           </p>
-          {!check.passed && (
+          {!check.passed && !confirmed && (
             <ul className="exercise-result-list">
               {check.findings
                 .filter((finding) => finding.code !== 'match')
@@ -216,6 +225,20 @@ function LoadedEditor({ exercise, headingId }: ExerciseProps) {
                 </li>
               ))}
             </ul>
+          )}
+          {!check.passed && !confirmed && grading !== undefined && (
+            <details>
+              <summary>{t('exercise.compare')}</summary>
+              <CodeBlock
+                text={grading.steps.map((step) => step.accepts[0]).join('\n')}
+                language={exercise.language}
+                kind={exercise.kind}
+              />
+              <p>{t('exercise.compareAsk')}</p>
+              <button type="button" className="button" onClick={() => setConfirmed(true)}>
+                {t('exercise.confirm')}
+              </button>
+            </details>
           )}
         </div>
       )}

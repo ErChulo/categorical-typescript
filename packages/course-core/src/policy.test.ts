@@ -51,7 +51,7 @@ describe('passing policy', () => {
     });
   });
 
-  it('holds a 90 point pass and an 89 point fail on the same threshold', () => {
+  it('holds an 80 point pass and a 79 point fail on the same threshold', () => {
     const attempt = (points: number) =>
       gradeAttempt({
         assessmentId: 'M01',
@@ -60,19 +60,20 @@ describe('passing policy', () => {
         hintsUsed: 0,
         scores: [0, 1, 2, 3, 4].map((index) => ({
           part: `p${index}`,
-          points: index < 4 ? 20 : points,
-          evidence: 'Shown.',
+          points: index < 3 ? 20 : index === 3 ? 10 : points,
+          evidence: '',
         })),
         criticalErrors: [],
+        missed: [],
       });
 
     const below = attempt(9);
     const at = attempt(10);
-    expect(below.ok && below.attempt.score).toBe(89);
+    expect(below.ok && below.attempt.score).toBe(79);
     expect(below.ok && below.attempt.passed).toBe(false);
-    expect(at.ok && at.attempt.score).toBe(90);
+    expect(at.ok && at.attempt.score).toBe(80);
     expect(at.ok && at.attempt.passed).toBe(true);
-    expect(passingPolicy().threshold).toBe(90);
+    expect(passingPolicy().threshold).toBe(80);
   });
 
   it('does not round a failing score into a pass', () => {

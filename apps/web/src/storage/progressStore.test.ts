@@ -7,7 +7,6 @@ import {
   addCapstoneAttempt,
   createEmptyRecord,
   gradeAttempt,
-  gradeReviewedAssessment,
   markCapstonePassed,
   withLanguage,
   type Attempt,
@@ -15,6 +14,7 @@ import {
   type ProgressImportContext,
   type ProgressRecord,
 } from '@ct/course-core';
+import { earlierGrade } from '@ct/course-core/earlier-grade';
 import { moduleAttemptForTest } from '../content/testAttempts.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import {
@@ -172,7 +172,7 @@ describe('progress storage', () => {
       ),
       capstoneAssessments: [capstoneAssessment],
     };
-    const grade = gradeReviewedAssessment(
+    const grade = earlierGrade(
       capstoneAssessment.parts,
       Object.fromEntries(
         capstoneAssessment.parts.map((part) => [part.checks[0]!.id, part.checks[0]!.answers[0] ?? '']),

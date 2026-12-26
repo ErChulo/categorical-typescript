@@ -21,7 +21,6 @@ import {
   buildExport,
   emptyCodeDrafts,
   gradeAttempt,
-  gradeReviewedAssessment,
   makeAttemptId,
   makeCycleId,
   makeRunId,
@@ -45,6 +44,7 @@ import {
   type ProgressImportContext,
   type ProgressRecord,
 } from '@ct/course-core';
+import { earlierGrade } from '@ct/course-core/earlier-grade';
 import { pilotLearner, pilotLearnerText } from './content/testAttempts.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from './content/progressContext.ts';
 import {
@@ -106,7 +106,7 @@ function reviewedAttempt(
   variant: 1 | 2 | 3,
   correct: boolean,
 ): Attempt {
-  const grade = gradeReviewedAssessment(assessment.parts, answersFor(assessment, correct));
+  const grade = earlierGrade(assessment.parts, answersFor(assessment, correct));
   const result = gradeAttempt({
     assessmentId: assessment.moduleId,
     at: NOW,
@@ -130,7 +130,7 @@ function capstoneAttempt(correct: boolean): Attempt {
       correct ? (part.checks[0]!.answers[0] ?? '') : 'wrong',
     ]),
   );
-  const grade = gradeReviewedAssessment(CAPSTONE_ASSESSMENT.parts, answers);
+  const grade = earlierGrade(CAPSTONE_ASSESSMENT.parts, answers);
   const result = gradeAttempt({
     assessmentId: 'C01',
     at: NOW,
@@ -688,56 +688,30 @@ describe('integrity entry points', () => {
         })),
         criticalErrors: [],
       };
-
-      let missing: unknown;
-      await act(async () => {
-        missing = api.submitAttempt('M13', forged);
-      });
-      expect(missing).toMatchObject({ ok: false });
-
-      let regraded: unknown;
-      await act(async () => {
-        regraded = api.submitAttempt('M13', forged, {});
-      });
-      expect(regraded).toMatchObject({ ok: true });
-      expect(current().record.modules['M13']?.attempts[0]).toMatchObject({
-        score: 0,
-        status: 'CRITICAL_ERROR',
-        passed: false,
-      });
-      expect(current().record.modules['M13']?.passedAt ?? null).toBeNull();
-
-      let duplicate: unknown;
-      await act(async () => {
-        duplicate = api.submitAttempt('M13', { ...forged, at: new Date().toISOString() }, {});
-      });
-      expect(duplicate).toMatchObject({ ok: false });
-      expect((duplicate as { error: string }).error).toContain('already used');
-
-      for (const [variant, offset] of [[2, 1000], [3, 2000]] as const) {
-        let stored: unknown;
+      // The input claims full marks. The app grades the answers again and stores only a pass.
+      for (const variant of [1, 2, 3, 4] as const) {
+        let refused: unknown;
         await act(async () => {
-          stored = api.submitAttempt(
-            'M13',
-            { ...forged, variant, at: new Date(Date.parse(stamp) + offset).toISOString() },
-            {},
-          );
+          refused = api.submitAttempt('M13', { ...forged, variant, missed: [] }, {});
         });
-        expect(stored).toMatchObject({ ok: true });
+        expect(refused).toMatchObject({ ok: false });
+        expect((refused as { error: string }).error).toContain('0 of 100');
       }
-      expect(current().record.modules['M13']?.attempts).toHaveLength(3);
-      expect(current().record.modules['M13']?.passedAt ?? null).toBeNull();
-      let exhausted: unknown;
+      let confirmed: unknown;
       await act(async () => {
-        exhausted = api.submitAttempt(
+        confirmed = api.submitAttempt(
           'M13',
-          { ...forged, variant: 1, at: new Date(Date.parse(stamp) + 3000).toISOString() },
+          {
+            ...forged,
+            missed: [],
+            confirmed: m13Assessment.parts.flatMap((part) => part.checks.map((check) => check.id)),
+          },
           {},
         );
       });
-      expect(exhausted).toMatchObject({ ok: false });
-      expect((exhausted as { error: string }).error).toContain('No attempts left');
-      expect(current().record.modules['M13']?.attempts).toHaveLength(3);
+      expect(confirmed).toMatchObject({ ok: false });
+      expect(current().record.modules['M13']?.attempts ?? []).toHaveLength(0);
+      expect(current().record.modules['M13']?.passedAt ?? null).toBeNull();
 
       const before = current().record;
       const forgedImport: ProgressRecord = {

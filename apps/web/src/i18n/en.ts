@@ -67,7 +67,7 @@ export const en = {
   'dash.capstonesLead':
     'Twelve larger projects that use the lessons. Six pension projects are required, and six from other domains are optional.',
   'dash.capstonesBody':
-    'You can read each brief now. The assessment of a project opens when you pass its prerequisites. The course checks your exact answers, but it does not check your project code.',
+    'You can read each brief now. The assessment of a project opens when you pass its prerequisites. The course checks your answers to the questions, but it cannot check your project code.',
   'dash.runsTitle': 'Course runs',
   'dash.runNone': 'No course run is stored yet.',
   'dash.runActiveLead': 'Active run {id}, started',
@@ -140,7 +140,7 @@ export const en = {
   'capstone.draftNotice':
     'This capstone has no assessment in this build. You can write and save work, but no pass can be recorded yet.',
   'capstone.reviewedNotice':
-    'To pass, give 10 of 10 exact answers, evidence in each part and notes. The course does not compile, run or verify your code. So run npx tsc --noEmit and your own tests in your terminal, and put the commands and the results in your notes. An agent wrote and reviewed this capstone. No human expert reviewed it.',
+    'To pass, get 8 of the 10 questions right and write a few notes about your project. The course cannot compile, run or check your code, so run npx tsc --noEmit and your own tests in your terminal, and put the commands and their results in your notes. An agent wrote and reviewed this capstone. No human expert reviewed it.',
   'capstone.runtimeNotice':
     'TypeScript does not run in this browser build. Run your code in your own terminal or editor.',
   'capstone.brief': 'Project brief',
@@ -164,13 +164,9 @@ export const en = {
   'capstone.assessmentTitle': 'Capstone assessment',
   'capstone.assessmentLead':
     'There are five parts with two questions each. This browser saves your answers while you write.',
-  'capstone.noAttempts':
-    'No attempts left. The limit is {max}. For three new attempts, reset chapter M13 or M14, or restart the course in Settings. Each of these actions also clears the module and the other capstone results that depend on it. The archive keeps them.',
-  'capstone.assessmentRule':
-    'To pass, give 10 of 10 exact answers. One wrong answer fails the attempt. If a field is blank, nothing is sent and no attempt is used. Each part also needs your explanation; the course does not grade that text. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234.',
-  'capstone.passEvidenceRule':
-    'These notes go with your attempt. If they are blank, nothing is sent and no attempt is used.',
-  'capstone.submitAttempt': 'Submit capstone attempt',
+  'capstone.assessmentRule': "Get 8 of the 10 right to pass. You can check your answers as many times as you like, and nothing counts against you. Write them in your own way; if the page can't tell whether an answer is right, it shows you the expected one and you decide.",
+  'capstone.passEvidenceRule': 'These notes are recorded with your result, so write something here before you finish.',
+  'capstone.submitAttempt': 'Finish and record my result',
   'capstone.attemptBlocked': 'The attempt was not recorded.',
   'capstone.tooLong':
     'This project draft is longer than the {max} character limit and was not saved.',
@@ -248,7 +244,7 @@ export const en = {
   'exercise.reason.missing-word': 'The command is right, but an option or a path is missing.',
   'exercise.reason.extra-word': 'The command is right, but it has one part too many.',
   'exercise.reason.word': 'The command is right, but an option or a path is different.',
-  'assessment.failedLead': 'Read these questions again. Your answer is under each one.',
+  'assessment.failedLead': 'These are the ones you missed, with the answer and the reason.',
   'assessment.failedParts': 'These parts have a wrong answer:',
   'assessment.readAgain': 'Lesson to read again:',
   'assessment.yourAnswer': 'Your answer:',
@@ -266,6 +262,10 @@ export const en = {
   'exercise.saved': 'Saved',
   'exercise.saving': 'Saving…',
   'exercise.restart': 'Clear my answer',
+  'exercise.compare': 'Show an accepted answer',
+  'exercise.confirm': 'Mine does the same thing',
+  'exercise.confirmed': 'Good. Your commands do the same job in another way.',
+  'exercise.compareAsk': 'If your commands do the same job in another way, they are fine too.',
   'exercise.check': 'Check my answer',
   'exercise.check.passed': 'Correct. Your commands match the accepted answer.',
   'exercise.check.failed': 'Not yet. Read these lines.',
@@ -487,68 +487,62 @@ export const en = {
 
   'assessment.rubricLead':
     'Read your text for each part again. Mark each line that your text meets.',
-  'assessment.blanks':
-    'Nothing was sent, and no attempt was used. {count} fields are blank:',
-  'assessment.blanksOne':
-    'Nothing was sent, and no attempt was used. One field is blank:',
-  'assessment.blankQuestion':
-    'Part {part}, question {question}',
-  'assessment.blankText':
-    'Part {part}, your explanation',
-  'assessment.confirm':
-    'This uses attempt {variant} of {max}. You cannot change these answers after that.',
-  'assessment.confirmYes':
-    'Yes, use attempt {variant}',
-  'assessment.confirmNo':
-    'Go back to my answers',
+  'assessment.blanksOne': 'One thing is still empty:',
   'assessment.draftTooLong':
     'These answers are too long to save. Make an explanation shorter.',
-  'capstone.openChapter':
-    'Open {module}',
   'chapter.incomplete':
     'Mark as not complete',
   'exercise.undoClear':
     'Bring back my answer',
   'preview.openModule':
     'Open this lesson in its module',
+  'question.match': "That's right.",
+  'question.wrong': 'Not quite. Have another go.',
+  'question.unsure': "I can't tell whether this is right.",
+  'question.blank': "You haven't answered this one yet.",
+  'question.genericHint': 'Go back to the example in the lesson and work through it once more, one step at a time.',
+  'question.compare': 'Compare with the expected answer',
+  'question.expected': 'Expected answer:',
+  'question.sameAsk': 'Does your answer say the same thing in other words?',
+  'question.same': 'Yes, mine means the same',
+  'question.different': 'No, mine was different',
+  'question.confirmed': 'Counted, because you said your answer means the same.',
+  'question.undo': 'Undo that',
+  'assessment.check': 'Check my answers',
+  'assessment.checkScore': '{correct} of {total} correct. You need {needed} to pass.',
+  'assessment.checkMore': 'Each question above now has a note. Change the ones that need work and check again, as often as you like.',
+  'assessment.checkEnough': "That's enough to pass. You can finish now, or fix the remaining questions first.",
+  'assessment.checkAll': 'Everything is right. Finish to record it.',
+  'assessment.confirmedCount': 'You confirmed {count} of them yourself.',
   'assessment.title': 'Assessment',
   'assessment.back': 'Back to the chapter',
-  'assessment.leadBank':
-    'There are five parts with two questions each. This browser saves your answers while you write. The reference answers appear after a pass or three attempts.',
+  'assessment.leadBank': 'There are five parts with two questions each. Your answers are saved in this browser as you type, so you can stop and come back.',
   'assessment.reviewedNotice':
     'An agent wrote and reviewed this assessment. No human expert reviewed it.',
-  'assessment.factCheckLegend': 'Exact answers',
-  'assessment.factCheckRule':
-    'To pass, give 10 of 10 exact answers. One wrong answer fails the attempt. If a field is blank, nothing is sent and no attempt is used. Each part also needs your explanation; the course does not grade that text. Write a number with digits only, such as 12000, and an error code with its letters, such as TS1234.',
-  'assessment.rubricCheck':
-    'Self-check: compare your explanations (not scored)',
+  'assessment.factCheckLegend': 'Questions',
+  'assessment.factCheckRule': "Get 8 of the 10 right to pass. You can check your answers as many times as you like, and nothing counts against you. Write them in your own way: `7`, `seven` and `7 files` are all fine. If the page can't tell whether your answer is right, it shows you the expected one and you decide.",
+  'assessment.rubricCheck': 'Look back at your explanations (not scored)',
   'assessment.referenceTitle': 'Reference answers',
-  'assessment.referenceLead':
-    'These answers appear only after a pass or three attempts. Compare your work with them; they are not a second grader.',
+  'assessment.referenceLead': 'These worked answers appear once you have passed. Compare them with your own reasoning.',
   'assessment.referenceAnswer': 'Reference answer:',
   'assessment.modulePassed':
     'You passed {module}',
   'assessment.nextModule': 'Go to {module} →',
-  'assessment.pendingPass':
-    'The attempt passed, but the module is not passed yet. Complete every lesson of this module and pass its prerequisite.',
+  'assessment.pendingPass': 'You passed the assessment. The module itself still needs its lessons marked complete and the module before it passed.',
   'assessment.locked':
     'Pass {module} first. This assessment opens after that pass. You can read the lessons of this module now.',
   'assessment.lessonsLabel': 'Lessons complete',
-  'assessment.variantLabel': 'Attempt',
   'assessment.bestLabel':
     'Best result',
   'assessment.lessonsFirst':
     'Complete all the lessons of this module too. The module pass needs them.',
-  'assessment.lastAttempt': 'Last attempt',
-  'assessment.carried':
-    'Your right answers and your explanations are still here. Write new answers in the blank fields.',
+  'assessment.lastAttempt': 'Your result',
+  'assessment.carried': 'The answers you got right last time are still here.',
   'assessment.score':
     '{correct} of {total} answers are correct.',
-  'assessment.noAttempts':
-    'No attempts left. The limit is {max}. Study the reference answers, then reset the chapter to start a new cycle with three new attempts.',
-  'assessment.formTitle': 'Attempt {variant} of {max}',
-  'assessment.evidence': 'Your explanation (not graded)',
-  'assessment.submit': 'Submit attempt',
+  'assessment.formTitle': 'Your answers',
+  'assessment.evidence': 'How did you work it out? (optional, just for you)',
+  'assessment.submit': 'Finish and record my result',
   'assessment.history': 'Attempt history',
   'assessment.none': 'No attempts yet.',
   'assessment.earlierPractice':
@@ -563,8 +557,7 @@ export const en = {
     'Not passed',
   'assessment.status.MISSING_EVIDENCE':
     'Not passed, explanation missing',
-  'assessment.entry.body':
-    'Do you want to start? There are 10 questions in five parts, and you need 10 of 10 exact answers. You have three attempts. After three failed attempts, you can reset the chapter and try again.',
+  'assessment.entry.body': 'There are 10 questions in five parts, and 8 right answers are enough to pass. Check your answers as often as you like and fix them as you go.',
   'assessment.entry.none': 'No attempts yet.',
   'assessment.entry.count': 'Attempts so far: {count}.',
   'assessment.entry.passed': 'An attempt passed.',
@@ -787,12 +780,10 @@ export const en = {
 
   'policy.title': 'How to pass',
   'policy.lead': 'The same rules apply to each module and each capstone.',
-  'policy.rule.score':
-    'Give 10 of 10 exact answers in each assessment. One wrong answer fails the attempt.',
+  'policy.rule.score': 'Get at least 8 of the 10 questions right in each assessment.',
   'policy.rule.all':
     'Pass all {modules} modules and the {capstones} required capstones.',
-  'policy.rule.critical':
-    'Write your explanation in each part. A blank field stops the submit, and it uses no attempt.',
+  'policy.rule.critical': 'Check and correct your answers as often as you like. There is no limit and no penalty.',
   'policy.rule.evidence':
     'Write notes for each required capstone. The course checks the answers, but it does not verify the code.',
   'policy.rule.excel':

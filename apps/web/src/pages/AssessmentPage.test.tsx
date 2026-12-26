@@ -7,7 +7,7 @@ import { COURSE_MODULES } from '@ct/course-core';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { I18nProvider } from '../i18n/index.tsx';
 import { STORAGE_KEY } from '../storage/progressStore.ts';
-import { pilotLearnerText } from '../content/testAttempts.ts';
+import { moduleAttemptForTest, pilotLearnerText } from '../content/testAttempts.ts';
 import { ProgressProvider, useProgress } from '../state/ProgressContext.tsx';
 import { CodeProvider } from '../state/CodeContext.tsx';
 import { AssessmentPage } from './AssessmentPage.tsx';
@@ -61,7 +61,7 @@ function factInputs(): HTMLInputElement[] {
 
 function partEvidenceInputs(): HTMLTextAreaElement[] {
   return Array.from(
-    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": Your explanation (not graded)"]'),
+    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": How did you work it out? (optional, just for you)"]'),
   );
 }
 
@@ -119,20 +119,15 @@ async function renderAssessmentPage(lang: 'en' | 'es' = 'en', drafts = false): P
   );
 }
 
-/** Send the attempt: the submit asks once, and the second button uses the attempt. */
-async function sendAttempt(label: string): Promise<void> {
+async function press(label: string): Promise<void> {
   await act(async () => {
     button(label).click();
   });
-  const confirm = Array.from(container.querySelectorAll('button')).find((item) =>
-    item.textContent?.trim().startsWith('Yes, use attempt'),
-  );
-  if (confirm === undefined) throw new Error('missing the attempt question');
-  await act(async () => {
-    confirm.click();
-    confirm.click();
-  });
 }
+
+/** What the page says about question `index`. */
+const feedback = (index: number): Element | null =>
+  container.querySelectorAll('.question')[index]!.querySelector('.question-feedback');
 
 /** No numeric part score, running total or per-criterion credit is rendered before storage. */
 function expectNoPreSubmitCredit(form: Element | null | undefined): void {
@@ -141,7 +136,7 @@ function expectNoPreSubmitCredit(form: Element | null | undefined): void {
   expect(text).not.toMatch(/\b\d+\s*(?:of|de|\/)\s*(?:20|100)\b/i);
   expect(text).not.toMatch(/Score:\s*\d+|Puntuación:\s*\d+/i);
   // The criteria say what a good answer contains, so they wait for the attempt.
-  expect(form?.querySelectorAll('.rubric-check') ?? []).toHaveLength(0);
+  expect(form?.querySelectorAll('.rubric-checks') ?? []).toHaveLength(0);
 }
 
 beforeEach(() => {
@@ -163,27 +158,30 @@ afterEach(async () => {
 });
 
 describe('AssessmentPage reviewed attempt form', () => {
-  it('hides every part score and total until the shared form stores the attempt', async () => {
+  it('stores one attempt when the learner finishes with all answers right', async () => {
     await renderAssessmentPage();
     expect(container.querySelectorAll('ol.assessment-parts > li')).toHaveLength(5);
     expect(factInputs()).toHaveLength(10);
     expect(partEvidenceInputs()).toHaveLength(5);
 
     fillCorrectAnswers();
-    fillPartEvidence();
-
     const form = container.querySelector('ol.assessment-parts')?.parentElement;
     expectNoPreSubmitCredit(form);
-    expect(container.querySelector('.attempt-result')).toBeNull();
-    expect(container.querySelector('.attempt-list')).toBeNull();
+    expect(findButton('Finish and record my result')).toBeUndefined();
 
-    await sendAttempt('Submit attempt');
+    await press('Check my answers');
+    expect(container.querySelector('.check-summary')?.textContent).toContain('10 of 10 correct');
+    expect(document.activeElement).toBe(container.querySelector('.check-summary'));
+    expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
 
+    // A double click must not store two attempts.
+    const finish = button('Finish and record my result');
+    await act(async () => {
+      finish.click();
+      finish.click();
+    });
     expect(container.querySelector('.attempt-result')?.textContent).toContain(
       'Passed: 10 of 10 answers are correct.',
-    );
-    expect(container.querySelector('.attempt-list')?.textContent).toContain(
-      'Attempt 1: 10 of 10 correct',
     );
     expect(latest!.record.modules['M13']?.attempts).toHaveLength(1);
     expect(latest!.record.modules['M13']?.attempts[0]).toMatchObject({
@@ -191,85 +189,68 @@ describe('AssessmentPage reviewed attempt form', () => {
       score: 100,
       status: 'PASSED',
       passed: true,
+      missed: [],
     });
   });
 
-  it('stores at most one attempt when submit is clicked twice within one second', async () => {
-    vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
-    await renderAssessmentPage();
-    for (let index = 0; index < 10; index += 1) {
-      setTextValue(factInputs()[index]!, 'wrong');
-    }
-    fillPartEvidence();
-
-    await sendAttempt('Submit attempt');
-    expect(latest!.record.modules['M13']?.attempts).toHaveLength(1);
-    expect(latest!.record.modules['M13']?.attempts[0]?.variant).toBe(1);
-    expect(container.textContent).toContain('Attempt 2 of 3');
-
-    // Each lesson has one link, with its wrong answers under it.
-    const links = () =>
-      Array.from(container.querySelectorAll('.failed-lesson > p > a')).map((item) =>
-        item.getAttribute('href'),
-      );
-    const lessons = ['/en/chapter/M13#lesson-M13.L1', '/en/chapter/M13#lesson-M13.L2'];
-    expect(links()).toEqual(lessons);
-    expect(container.querySelectorAll('.failed-checks > li')).toHaveLength(10);
-
-    // The answers are not stored, so a later visit names the five parts.
-    await act(async () => {
-      root.unmount();
-    });
-    root = createRoot(container);
-    await renderAssessmentPage();
-    expect(links()).toEqual(lessons);
-    expect(container.querySelectorAll('.failed-checks > li')).toHaveLength(5);
-  });
-
-  it('sends nothing while a field is blank, and names each blank field', async () => {
+  it('lets the learner check and correct without a limit, and passes with 8 of 10', async () => {
     await renderAssessmentPage();
     fillCorrectAnswers();
-    fillPartEvidence();
-    setTextValue(factInputs()[3]!, '  ');
-    setTextValue(partEvidenceInputs()[4]!, '');
-    await act(async () => {
-      button('Submit attempt').click();
-    });
-    const list = container.querySelector('.blank-list');
-    expect(Array.from(list?.querySelectorAll('a') ?? []).map((item) => item.textContent)).toEqual([
-      'Part 2, question 2',
-      'Part 5, your explanation',
-    ]);
-    expect(factInputs()[3]!.getAttribute('aria-invalid')).toBe('true');
+    const right = factInputs().map((input) => input.value);
+    setTextValue(factInputs()[0]!, '');
+    setTextValue(factInputs()[1]!, '');
+    setTextValue(factInputs()[2]!, '');
+    for (let time = 0; time < 5; time += 1) await press('Check my answers');
+    expect(container.querySelector('.check-summary')?.textContent).toContain('7 of 10 correct');
+    expect(findButton('Finish and record my result')).toBeUndefined();
+    expect(feedback(0)?.textContent).toContain("You haven't answered this one yet.");
+    expect(feedback(3)?.textContent).toContain("That's right.");
     expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
 
-    await act(async () => {
-      list!.querySelector('a')!.click();
-    });
-    expect(document.activeElement).toBe(factInputs()[3]);
-    setTextValue(factInputs()[3]!, 'a value');
-    setTextValue(partEvidenceInputs()[4]!, 'Work.');
-    expect(container.querySelector('.blank-list')).toBeNull();
+    // The result of a question goes away as soon as its text changes.
+    setTextValue(factInputs()[2]!, right[2]!);
+    expect(feedback(2)).toBeNull();
+    await press('Check my answers');
+    expect(container.querySelector('.check-summary')?.textContent).toContain('8 of 10 correct');
+    await press('Finish and record my result');
+    expect(latest!.record.modules['M13']?.attempts[0]).toMatchObject({ score: 80, passed: true });
+    expect(latest!.record.modules['M13']?.attempts[0]?.missed).toHaveLength(2);
+    // The result shows the two missed questions with their answers.
+    expect(container.querySelectorAll('.failed-checks > li')).toHaveLength(2);
+    expect(container.querySelector('.failed-checks')?.textContent).toContain('Expected answer:');
   });
 
-  it('asks before it uses an attempt, and the learner can go back', async () => {
+  it('shows the expected answer only for a doubt, and counts it when the learner confirms', async () => {
     await renderAssessmentPage();
     fillCorrectAnswers();
-    fillPartEvidence();
-    await act(async () => {
-      button('Submit attempt').click();
-    });
-    expect(container.textContent).toContain('This uses attempt 1 of 3.');
-    expect(document.activeElement).toBe(button('Yes, use attempt 1'));
-    await act(async () => {
-      button('Go back to my answers').click();
-    });
-    expect(document.activeElement).toBe(button('Submit attempt'));
-    expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
+    setTextValue(factInputs()[0]!, 'something I cannot type properly');
+    await press('Check my answers');
+    expect(feedback(0)?.textContent).toContain("I can't tell whether this is right.");
+    expect(feedback(0)?.textContent).not.toContain('Expected answer:');
+
+    await press('Compare with the expected answer');
+    expect(feedback(0)?.textContent).toContain('Expected answer:');
+    await press('Yes, mine means the same');
+    expect(container.querySelector('.check-summary')?.textContent).toContain('10 of 10 correct');
+    await press('Undo that');
+    expect(container.querySelector('.check-summary')?.textContent).toContain('9 of 10 correct');
+    // The learner has seen the answer, so the comparison stays open.
+    await press('Yes, mine means the same');
+    await press('Finish and record my result');
+    const attempt = latest!.record.modules['M13']?.attempts[0];
+    expect(attempt).toMatchObject({ score: 100, missed: [] });
+    expect(attempt?.confirmed).toEqual([M13_ASSESSMENT.parts[0]!.checks[0]!.id]);
+    expect(container.querySelector('.attempt-result')?.textContent).toContain(
+      'You confirmed 1 of them yourself.',
+    );
   });
 
-  it('keeps unsent answers after the page closes, and clears them after the attempt', async () => {
+  it('keeps the answers after the page closes, and clears them after the pass', async () => {
     await renderAssessmentPage('en', true);
+    // A module is passed only when its lessons are complete too.
+    act(() => {
+      for (const lesson of M13_LESSONS) latest!.markLesson('M13', lesson);
+    });
     setTextValue(factInputs()[0]!, '4');
     setTextValue(partEvidenceInputs()[0]!, 'Two choices for each argument.');
     await waitFor(
@@ -287,46 +268,10 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(factInputs()[0]!.value).toBe('4');
     expect(partEvidenceInputs()[0]!.value).toBe('Two choices for each argument.');
 
-    for (const input of factInputs()) setTextValue(input, 'wrong');
-    fillPartEvidence();
-    await sendAttempt('Submit attempt');
-    await waitFor(
-      () => (container.textContent?.includes('Attempt 2 of 3') ? true : null),
-      'the second attempt',
-    );
-    expect(factInputs().every((input) => input.value === '')).toBe(true);
-    // The criteria appear with the result, next to the text that the learner sent.
-    expect(container.querySelectorAll('.attempt-result .rubric-check')).toHaveLength(20);
-    expect(container.querySelector('.self-check-text')?.textContent).toBe(
-      'Work and derivation for part 1.',
-    );
-  });
-
-  it('keeps the right answers and the explanations after a failed attempt', async () => {
-    await renderAssessmentPage('en', true);
-    // A module is passed only when its lessons are complete too.
-    act(() => {
-      for (const lesson of M13_LESSONS) latest!.markLesson('M13', lesson);
-    });
     fillCorrectAnswers();
-    const right = factInputs().map((input) => input.value);
-    setTextValue(factInputs()[3]!, 'wrong');
     fillPartEvidence();
-    await sendAttempt('Submit attempt');
-    await waitFor(
-      () => (container.textContent?.includes('Attempt 2 of 3') ? true : null),
-      'the second attempt',
-    );
-    expect(factInputs().map((input) => input.value)).toEqual(
-      right.map((value, index) => (index === 3 ? '' : value)),
-    );
-    expect(partEvidenceInputs()[4]!.value).toBe('Work and derivation for part 5.');
-    expect(container.textContent).toContain('Your right answers and your explanations are still here.');
-
-    setTextValue(factInputs()[3]!, right[3]!);
-    // The page refuses two attempts in one second.
-    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 5_000);
-    await sendAttempt('Submit attempt');
+    await press('Check my answers');
+    await press('Finish and record my result');
     const heading = await waitFor(
       () => container.querySelector('.attempt-passed h2'),
       'the passed result',
@@ -334,51 +279,40 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(heading.textContent).toBe('You passed M13');
     expect(container.querySelectorAll('.course-path')).toHaveLength(1);
     expect(container.querySelectorAll('.is-fresh')).toHaveLength(1);
-  });
-
-  it('offers the chapter reset with its scope when no attempts are left', async () => {
-    let fakeNow = 1_000_000;
-    vi.spyOn(Date, 'now').mockImplementation(() => fakeNow);
-    await renderAssessmentPage();
-    for (let attempt = 1; attempt <= 3; attempt += 1) {
-      await waitFor(
-        () => (container.textContent?.includes(`Attempt ${attempt} of 3`) ? true : null),
-        `attempt ${attempt}`,
-      );
-      for (const input of factInputs()) setTextValue(input, 'wrong');
-      fillPartEvidence();
-      await sendAttempt('Submit attempt');
-      fakeNow += 2_000;
-    }
-    expect(container.textContent).toContain('No attempts left. The limit is 3.');
-    await act(async () => {
-      button('Reset chapter').click();
-    });
-    expect(container.querySelector('.reset-scope')?.textContent).toContain('This also clears');
-    await act(async () => {
-      button('Yes, reset chapter').click();
-    });
-    expect(container.textContent).toContain('M13 was reset. A new cycle started.');
-    await waitFor(
-      () => (container.textContent?.includes('Attempt 1 of 3') ? true : null),
-      'the new cycle',
+    // The criteria appear with the result, next to the text that the learner wrote.
+    expect(container.querySelectorAll('.attempt-result .rubric-check')).toHaveLength(20);
+    expect(container.querySelector('.self-check-text')?.textContent).toBe(
+      'Work and derivation for part 1.',
     );
   });
 
-  it('shows the Spanish reviewed rule and evidence warning without a pre-submit score', async () => {
+  it('keeps the form open for a learner with three failed attempts of the earlier rule', async () => {
+    const attempts = ([1, 2, 3] as const).map((variant) =>
+      moduleAttemptForTest('M13', `2026-12-16T1${variant}:00:00.000Z`, { wrongParts: 1, variant }),
+    );
+    const record = JSON.parse(pilotLearnerText('2026-12-16T10:00:00.000Z'));
+    record.modules = { M13: { lessonsCompleted: M13_LESSONS, passedAt: null, attempts } };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+    await renderAssessmentPage();
+    expect(latest!.record.modules['M13']?.attempts).toHaveLength(3);
+    fillCorrectAnswers();
+    await press('Check my answers');
+    await press('Finish and record my result');
+    expect(latest!.record.modules['M13']?.attempts).toHaveLength(4);
+    expect(latest!.record.modules['M13']?.passedAt).not.toBeNull();
+  });
+
+  it('shows the rule in Spanish and no score before the first check', async () => {
     await renderAssessmentPage('es');
     fillCorrectAnswers();
     const form = container.querySelector('ol.assessment-parts')?.parentElement;
-    expect(form?.textContent ?? '').toContain(
-      'Cada parte también necesita tu explicación; el curso no califica ese texto.',
-    );
-    expect(form?.textContent ?? '').toContain('Una respuesta incorrecta hace fallar el intento.');
+    expect(form?.textContent ?? '').toContain('Para aprobar te bastan 8 de las 10.');
     expectNoPreSubmitCredit(form);
-    expect(findButton('Enviar intento')).toBeDefined();
+    expect(findButton('Comprobar mis respuestas')).toBeDefined();
     expect(container.querySelector('.attempt-result')).toBeNull();
   });
 
-  it('stores a selector assignment before the form and opens a new one for the retry', async () => {
+  it('stores a selector assignment before the form and closes it with the pass', async () => {
     await renderAssessmentPage();
     const first = latest!.record.runAttempts[0];
     if (first === undefined) throw new Error('the assessment assignment was not stored');
@@ -394,26 +328,15 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(container.textContent).toContain('Assignment: 6 verified items selected from the run seed:');
     expect(container.textContent).toContain(first.assignment.itemIds.join(', '));
 
-    for (const input of factInputs()) setTextValue(input, 'wrong');
-    fillPartEvidence();
-    await sendAttempt('Submit attempt');
-    const second = await waitFor(
-      () => latest!.record.runAttempts.find((attempt) => attempt.attemptNumber === 2) ?? null,
-      'the retry assignment',
-    );
+    fillCorrectAnswers();
+    await press('Check my answers');
+    expect(latest!.record.runAttempts).toHaveLength(1);
+    await press('Finish and record my result');
+    expect(latest!.record.runAttempts).toHaveLength(1);
     expect(latest!.record.runAttempts[0]).toMatchObject({
       id: first.id,
       submittedAt: expect.any(String),
     });
-    expect(second).toMatchObject({
-      id: 'ATT-M13-001-02',
-      purpose: 'assessment',
-      attemptNumber: 2,
-      submittedAt: null,
-    });
-    expect(second.assignment.itemIds).toHaveLength(6);
-    expect(container.textContent).toContain(second.assignment.itemIds.join(', '));
-    expect(latest!.record.modules['M13']?.attempts).toHaveLength(1);
   });
 
   it('draws practice sets without storing a graded attempt or changing mastery', async () => {

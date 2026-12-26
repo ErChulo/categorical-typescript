@@ -10,7 +10,6 @@ import {
   addCapstoneAttempt,
   createEmptyRecord,
   gradeAttempt,
-  gradeReviewedAssessment,
   markCapstonePassed,
   markLessonComplete,
   markModulePassed,
@@ -20,6 +19,7 @@ import {
   type CapstoneAssessmentDefinition,
   type ProgressRecord,
 } from '@ct/course-core';
+import { earlierGrade } from '@ct/course-core/earlier-grade';
 import { I18nProvider } from '../i18n/index.tsx';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { STORAGE_KEY } from '../storage/progressStore.ts';
@@ -112,7 +112,7 @@ function passReviewedModule(record: ProgressRecord, moduleId: string, at: string
       part.checks.map((check) => [check.id, check.answers[0] ?? '']),
     ),
   );
-  const grade = gradeReviewedAssessment(assessment.parts, answers);
+  const grade = earlierGrade(assessment.parts, answers);
   const graded = gradeAttempt({
     assessmentId: moduleId,
     at,
@@ -147,7 +147,7 @@ function pilotRecord(): ProgressRecord {
 /** A valid pilot record with all three capstone variants already used and failed. */
 function exhaustedCapstoneRecord(): ProgressRecord {
   let record = pilotRecord();
-  const grade = gradeReviewedAssessment(TEST_CAPSTONE_ASSESSMENT.parts, responsesFor(false));
+  const grade = earlierGrade(TEST_CAPSTONE_ASSESSMENT.parts, responsesFor(false));
   for (const variant of [1, 2, 3] as const) {
     const at = C01_ATS[variant];
     const graded = gradeAttempt({
@@ -179,7 +179,7 @@ function exhaustedCapstoneRecord(): ProgressRecord {
 /** A valid pilot record with a passed C01, used to prove the unreviewed fallback commits. */
 function passedCapstoneRecord(): ProgressRecord {
   const record = pilotRecord();
-  const grade = gradeReviewedAssessment(TEST_CAPSTONE_ASSESSMENT.parts, responsesFor(true));
+  const grade = earlierGrade(TEST_CAPSTONE_ASSESSMENT.parts, responsesFor(true));
   const graded = gradeAttempt({
     assessmentId: 'C01',
     at: C01_PASS_AT,
@@ -290,7 +290,7 @@ function factInputs(): HTMLInputElement[] {
 
 function partEvidenceInputs(): HTMLTextAreaElement[] {
   return Array.from(
-    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": Your explanation (not graded)"]'),
+    container.querySelectorAll<HTMLTextAreaElement>('textarea[aria-label$=": How did you work it out? (optional, just for you)"]'),
   );
 }
 
@@ -331,18 +331,9 @@ function writePartEvidence(): void {
   }
 }
 
-/** Send the attempt: the submit asks once, and the second button uses the attempt. */
-async function sendAttempt(label: string): Promise<void> {
+async function press(label: string): Promise<void> {
   await act(async () => {
     button(label).click();
-  });
-  const confirm = Array.from(container.querySelectorAll('button')).find((item) =>
-    item.textContent?.trim().startsWith('Yes, use attempt'),
-  );
-  if (confirm === undefined) throw new Error('missing the attempt question');
-  await act(async () => {
-    confirm.click();
-    confirm.click();
   });
 }
 
@@ -353,7 +344,7 @@ function expectNoPreSubmitCredit(form: Element | null | undefined): void {
   expect(text).not.toMatch(/\b\d+\s*(?:of|de|\/)\s*(?:20|100)\b/i);
   expect(text).not.toMatch(/Score:\s*\d+|Puntuación:\s*\d+/i);
   // The criteria say what a good answer contains, so they wait for the attempt.
-  expect(form?.querySelectorAll('.rubric-check') ?? []).toHaveLength(0);
+  expect(form?.querySelectorAll('.rubric-checks') ?? []).toHaveLength(0);
 }
 
 async function renderCapstonePage(
@@ -406,7 +397,7 @@ afterEach(async () => {
 });
 
 describe('capstone attempt entry points', () => {
-  it('recomputes reviewed answers, records a failing attempt and refuses a reused variant', async () => {
+  it('recomputes the answers and stores nothing when they do not pass', async () => {
     const api = await renderProvider();
     await importPilot(api);
 
@@ -419,78 +410,14 @@ describe('capstone attempt entry points', () => {
     expect((withoutAnswers as { error: string }).error).toContain('needs its exact answers');
     expect(latest!.record).toBe(before);
 
+    // The input claims full marks, and the answers are wrong.
     let selfAwarded: unknown;
     await act(async () => {
       selfAwarded = api.submitCapstoneAttempt('C01', attemptInput(false), {}, 'Notes.');
     });
-    expect(selfAwarded).toMatchObject({ ok: true });
-    const stored = latest!.record.capstones['C01'];
-    expect(stored?.passedAt ?? null).toBeNull();
-    expect(stored?.attempts).toHaveLength(1);
-    expect(stored?.attempts[0]).toMatchObject({
-      score: 0,
-      status: 'CRITICAL_ERROR',
-      passed: false,
-    });
-    expect(stored?.attempts[0]?.criticalErrors).toHaveLength(5);
-    expect(validateImportedProgress(latest!.record, PROGRESS_VALIDATION_CONTEXT).ok).toBe(true);
-
-    const afterFirst = latest!.record;
-    let reused: unknown;
-    await act(async () => {
-      reused = api.submitCapstoneAttempt(
-        'C01',
-        attemptInput(true, 1),
-        responsesFor(true),
-        'Notes.',
-      );
-    });
-    expect(reused).toMatchObject({ ok: false });
-    expect((reused as { error: string }).error).toContain('Variant 1 was already used');
-    expect(latest!.record).toBe(afterFirst);
-  });
-
-  it('records a passing second variant after a failed first attempt', async () => {
-    const api = await renderProvider();
-    await importPilot(api);
-
-    let first: unknown;
-    await act(async () => {
-      first = api.submitCapstoneAttempt(
-        'C01',
-        attemptInput(false, 1),
-        responsesFor(false),
-        'First attempt notes.',
-      );
-    });
-    expect(first).toMatchObject({ ok: true });
-    expect(latest!.record.capstones['C01']?.passedAt ?? null).toBeNull();
-    expect(latest!.record.capstones['C01']?.attempts).toHaveLength(1);
-
-    let second: unknown;
-    await act(async () => {
-      second = api.submitCapstoneAttempt(
-        'C01',
-        attemptInput(true, 2),
-        responsesFor(true),
-        'Second attempt notes with local tests.',
-      );
-    });
-    expect(second).toMatchObject({ ok: true });
-    const stored = latest!.record.capstones['C01'];
-    expect(
-      stored?.attempts.map((attempt) => ({
-        variant: attempt.variant,
-        status: attempt.status,
-        passed: attempt.passed,
-      })),
-    ).toEqual([
-      { variant: 1, status: 'CRITICAL_ERROR', passed: false },
-      { variant: 2, status: 'PASSED', passed: true },
-    ]);
-    expect(stored?.passedAt).not.toBeNull();
-    expect(stored?.evidence).toBe('Second attempt notes with local tests.');
-    expect(validateImportedProgress(latest!.record, PROGRESS_VALIDATION_CONTEXT).ok).toBe(true);
+    expect(selfAwarded).toMatchObject({ ok: false });
+    expect((selfAwarded as { error: string }).error).toContain('0 of 100');
+    expect(latest!.record).toBe(before);
   });
 
   it('writes no attempt or pass when a passing attempt has blank notes, then passes with notes', async () => {
@@ -606,47 +533,34 @@ describe('capstone attempt entry points', () => {
 });
 
 describe('capstone attempt screen path', () => {
-  it('records a failed attempt from the workspace, shows its history and advances the variant', async () => {
+  it('stores nothing for a check that does not pass', async () => {
     await renderCapstonePage();
     expect(container.textContent).toContain('Capstone part 1');
     expect(factInputs()).toHaveLength(5);
     expect(partEvidenceInputs()).toHaveLength(5);
 
     answerAll(false);
-    writePartEvidence();
-    setTextValue(notesInput(), 'First attempt notes.');
-    const form = container.querySelector('ol.assessment-parts')?.parentElement;
-    expectNoPreSubmitCredit(form);
-    await sendAttempt('Submit capstone attempt');
-
-    const stored = latest!.record.capstones['C01'];
-    expect(stored?.passedAt ?? null).toBeNull();
-    expect(stored?.attempts).toHaveLength(1);
-    expect(stored?.attempts[0]).toMatchObject({ score: 0, passed: false });
-    expect(container.textContent).toContain('Attempt 2 of 3');
-    expect(container.textContent).toContain('Attempt 1: 0 of 5 correct');
-    expect(container.textContent).toContain('Not passed: 0 of 5 answers are correct.');
+    expectNoPreSubmitCredit(container.querySelector('ol.assessment-parts')?.parentElement);
+    await press('Check my answers');
+    expect(container.querySelector('.check-summary')?.textContent).toContain(
+      '0 of 5 correct. You need 4 to pass.',
+    );
+    expect(findButton('Finish and record my result')).toBeUndefined();
+    expect(latest!.record.capstones['C01']).toBeUndefined();
   });
 
-  it('keeps a passing attempt out when notes are blank, then records the attempt and pass once notes exist', async () => {
+  it('asks for the notes before it records the pass', async () => {
     await renderCapstonePage();
     answerAll(true);
-    writePartEvidence();
-    const form = container.querySelector('ol.assessment-parts')?.parentElement;
-    expectNoPreSubmitCredit(form);
-    expect(container.querySelector('.attempt-result')).toBeNull();
-
-    await act(async () => {
-      button('Submit capstone attempt').click();
-    });
+    await press('Check my answers');
+    await press('Finish and record my result');
     const alert = container.querySelector('[role="alert"]');
-    expect(alert?.textContent).toContain('Nothing was sent, and no attempt was used.');
+    expect(alert?.textContent).toContain('One thing is still empty:');
     expect(alert?.querySelector('a')?.textContent).toBe('Evidence and notes');
     expect(latest!.record.capstones['C01']).toBeUndefined();
-    expect(findButton('Submit capstone attempt')).toBeDefined();
 
     setTextValue(notesInput(), 'Local tests pass; the evidence file is in the notes.');
-    await sendAttempt('Submit capstone attempt');
+    await press('Finish and record my result');
 
     const stored = latest!.record.capstones['C01'];
     expect(stored?.passedAt).not.toBeNull();
@@ -654,75 +568,31 @@ describe('capstone attempt screen path', () => {
     expect(stored?.attempts).toHaveLength(1);
     expect(stored?.attempts[0]).toMatchObject({ score: 100, passed: true });
     expect(container.textContent).toContain('Capstone C01 is passed: answers checked, code not verified.');
-    expect(findButton('Submit capstone attempt')).toBeUndefined();
+    expect(findButton('Check my answers')).toBeUndefined();
   });
 
-  it('records the passing second variant after a failed first attempt', async () => {
-    let fakeNow = 1_000_000;
-    vi.spyOn(Date, 'now').mockImplementation(() => fakeNow);
-    await renderCapstonePage();
-
-    answerAll(false);
-    writePartEvidence();
-    setTextValue(notesInput(), 'First attempt notes.');
-    await sendAttempt('Submit capstone attempt');
-    expect(latest!.record.capstones['C01']?.attempts).toHaveLength(1);
-    expect(container.textContent).toContain('Attempt 2 of 3');
-
-    fakeNow += 2_000;
+  it('keeps the form open after three failed attempts of the earlier rule', async () => {
+    await renderCapstonePage({ record: exhaustedCapstoneRecord() });
+    expect(container.querySelectorAll('.attempt-list li')).toHaveLength(3);
     answerAll(true);
-    writePartEvidence();
-    setTextValue(notesInput(), 'Second attempt notes with local tests.');
-    await sendAttempt('Submit capstone attempt');
+    setTextValue(notesInput(), 'Local tests pass.');
+    await press('Check my answers');
+    await press('Finish and record my result');
     const stored = latest!.record.capstones['C01'];
-    expect(
-      stored?.attempts.map((attempt) => [attempt.variant, attempt.status]),
-    ).toEqual([
+    expect(stored?.attempts.map((attempt) => [attempt.variant, attempt.status])).toEqual([
       [1, 'CRITICAL_ERROR'],
-      [2, 'PASSED'],
+      [2, 'CRITICAL_ERROR'],
+      [3, 'CRITICAL_ERROR'],
+      [4, 'PASSED'],
     ]);
     expect(stored?.passedAt).not.toBeNull();
-    expect(stored?.evidence).toBe('Second attempt notes with local tests.');
-    expect(container.textContent).toContain('Capstone C01 is passed: answers checked, code not verified.');
   });
 
-  it('stores at most one attempt when submit is clicked twice within one second', async () => {
-    vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
-    await renderCapstonePage();
-
-    answerAll(false);
-    writePartEvidence();
-    setTextValue(notesInput(), 'Attempt notes.');
-    await sendAttempt('Submit capstone attempt');
-    const stored = latest!.record.capstones['C01'];
-    expect(stored?.attempts).toHaveLength(1);
-    expect(stored?.attempts[0]?.variant).toBe(1);
-    expect(container.textContent).toContain('Attempt 2 of 3');
-  });
-
-  it('shows the exhausted state and offers no attempt form after three stored attempts', async () => {
-    await renderCapstonePage({ record: exhaustedCapstoneRecord() });
-    expect(container.textContent).toContain('No attempts left. The limit is 3.');
-    // A capstone page has no reference answers and no chapter, so the text names the real way out.
-    expect(container.textContent).toContain('reset chapter M13 or M14, or restart the course');
-    expect(container.textContent).not.toContain('Study the reference answers');
-    expect(findButton('Submit capstone attempt')).toBeUndefined();
-    expect(container.querySelectorAll('.fact-check-input')).toHaveLength(0);
-    expect(container.querySelectorAll('.attempt-list li')).toHaveLength(3);
-    expect(container.textContent).toContain('0/5');
-  });
-
-  it('shows the reviewed form rule and evidence warning in Spanish', async () => {
+  it('shows the rule and the reason for the notes in Spanish', async () => {
     await renderCapstonePage({ lang: 'es' });
     expect(container.textContent).toContain('Evaluación del proyecto final');
-    expect(container.textContent).toContain(
-      'Cada parte también necesita tu explicación; el curso no califica ese texto.',
-    );
-    expect(container.textContent).toContain(
-      'Estas notas van con tu intento.',
-    );
-    expect(button('Enviar intento del proyecto final')).toBeDefined();
-    answerAll(true);
-    expectNoPreSubmitCredit(container.querySelector('ol.assessment-parts')?.parentElement);
+    expect(container.textContent).toContain('Para aprobar te bastan 8 de las 10.');
+    expect(container.textContent).toContain('Estas notas se registran con tu resultado');
+    expect(button('Comprobar mis respuestas')).toBeDefined();
   });
 });

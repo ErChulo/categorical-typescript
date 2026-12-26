@@ -104,7 +104,7 @@ export const es: Dictionary = {
   'dash.capstonesLead':
     'Doce proyectos más grandes que usan las lecciones. Seis proyectos de pensiones son obligatorios y seis de otros dominios son opcionales.',
   'dash.capstonesBody':
-    'Puedes leer cada guía ahora. La evaluación de un proyecto se abre cuando apruebas sus requisitos previos. El curso comprueba tus respuestas exactas, pero no comprueba el código de tu proyecto.',
+    'Puedes leer cada guía ahora. La evaluación de un proyecto se abre cuando apruebas sus requisitos previos. El curso comprueba tus respuestas a las preguntas, pero no puede comprobar el código de tu proyecto.',
 
   'curriculum.title': 'Plan de estudios',
   'curriculum.lead':
@@ -142,7 +142,7 @@ export const es: Dictionary = {
   'capstone.draftNotice':
     'Este proyecto final no tiene evaluación en esta versión. Puedes escribir y guardar tu trabajo, pero todavía no se puede registrar un aprobado.',
   'capstone.reviewedNotice':
-    'Para aprobar, da 10 de 10 respuestas exactas, evidencia en cada parte y notas. El curso no compila, ejecuta ni verifica tu código. Por eso, ejecuta npx tsc --noEmit y tus propias pruebas en tu terminal, y pon los comandos y los resultados en tus notas. Un agente escribió y revisó este proyecto final. Ninguna persona experta lo revisó.',
+    'Para aprobar, acierta 8 de las 10 preguntas y escribe unas notas sobre tu proyecto. El curso no puede compilar, ejecutar ni comprobar tu código, así que ejecuta npx tsc --noEmit y tus propias pruebas en tu terminal, y pon en las notas los comandos y sus resultados. Un agente escribió y revisó este proyecto final. Ninguna persona experta lo revisó.',
   'capstone.runtimeNotice':
     'TypeScript no se ejecuta en esta versión del navegador. Ejecuta tu código en tu propia terminal o editor.',
   'capstone.brief': 'Guía del proyecto',
@@ -166,13 +166,9 @@ export const es: Dictionary = {
   'capstone.assessmentTitle': 'Evaluación del proyecto final',
   'capstone.assessmentLead':
     'Hay cinco partes con dos preguntas cada una. Este navegador guarda tus respuestas mientras escribes.',
-  'capstone.noAttempts':
-    'No quedan intentos. El límite es {max}. Para tener tres intentos nuevos, reinicia el capítulo M13 o M14, o reinicia el curso en Ajustes. Cada una de estas acciones también borra el módulo y los demás resultados de proyectos que dependen de él. El archivo los conserva.',
-  'capstone.assessmentRule':
-    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta incorrecta hace fallar el intento. Si un campo está vacío, no se envía nada y no se usa ningún intento. Cada parte también necesita tu explicación; el curso no califica ese texto. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234.',
-  'capstone.passEvidenceRule':
-    'Estas notas van con tu intento. Si están vacías, no se envía nada y no se usa ningún intento.',
-  'capstone.submitAttempt': 'Enviar intento del proyecto final',
+  'capstone.assessmentRule': 'Para aprobar te bastan 8 de las 10. Puedes comprobar tus respuestas todas las veces que quieras y nada te penaliza. Escríbelas a tu manera; si la página no puede saber si una respuesta es correcta, te enseña la esperada y decides tú.',
+  'capstone.passEvidenceRule': 'Estas notas se registran con tu resultado, así que escribe algo aquí antes de terminar.',
+  'capstone.submitAttempt': 'Terminar y registrar mi resultado',
   'capstone.attemptBlocked': 'No se registró el intento.',
   'capstone.tooLong':
     'Este borrador del proyecto supera el límite de {max} caracteres y no se guardó.',
@@ -250,7 +246,7 @@ export const es: Dictionary = {
   'exercise.reason.missing-word': 'El comando es correcto, pero falta una opción o una ruta.',
   'exercise.reason.extra-word': 'El comando es correcto, pero le sobra una parte.',
   'exercise.reason.word': 'El comando es correcto, pero una opción o una ruta es distinta.',
-  'assessment.failedLead': 'Lee otra vez estas preguntas. Tu respuesta está debajo de cada una.',
+  'assessment.failedLead': 'Estas son las que fallaste, con la respuesta y el motivo.',
   'assessment.failedParts': 'Estas partes tienen una respuesta incorrecta:',
   'assessment.readAgain': 'Lección para leer otra vez:',
   'assessment.yourAnswer': 'Tu respuesta:',
@@ -268,6 +264,10 @@ export const es: Dictionary = {
   'exercise.saved': 'Guardado',
   'exercise.saving': 'Guardando…',
   'exercise.restart': 'Borrar mi respuesta',
+  'exercise.compare': 'Ver una respuesta aceptada',
+  'exercise.confirm': 'La mía hace lo mismo',
+  'exercise.confirmed': 'Bien. Tus comandos hacen lo mismo de otra manera.',
+  'exercise.compareAsk': 'Si tus comandos hacen lo mismo de otra manera, también valen.',
   'exercise.check': 'Comprobar mi respuesta',
   'exercise.check.passed': 'Correcto. Tus comandos coinciden con la respuesta aceptada.',
   'exercise.check.failed': 'Todavía no. Lee estas líneas.',
@@ -491,68 +491,62 @@ export const es: Dictionary = {
 
   'assessment.rubricLead':
     'Lee otra vez tu texto de cada parte. Marca cada línea que tu texto cumple.',
-  'assessment.blanks':
-    'No se envió nada y no se usó ningún intento. Hay {count} campos vacíos:',
-  'assessment.blanksOne':
-    'No se envió nada y no se usó ningún intento. Hay un campo vacío:',
-  'assessment.blankQuestion':
-    'Parte {part}, pregunta {question}',
-  'assessment.blankText':
-    'Parte {part}, tu explicación',
-  'assessment.confirm':
-    'Esto usa el intento {variant} de {max}. Después no puedes cambiar estas respuestas.',
-  'assessment.confirmYes':
-    'Sí, usar el intento {variant}',
-  'assessment.confirmNo':
-    'Volver a mis respuestas',
+  'assessment.blanksOne': 'Falta algo por rellenar:',
   'assessment.draftTooLong':
     'Estas respuestas son demasiado largas para guardarlas. Acorta una explicación.',
-  'capstone.openChapter':
-    'Abrir {module}',
   'chapter.incomplete':
     'Marcar como no completa',
   'exercise.undoClear':
     'Recuperar mi respuesta',
   'preview.openModule':
     'Abrir esta lección en su módulo',
+  'question.match': 'Correcto.',
+  'question.wrong': 'Todavía no. Inténtalo otra vez.',
+  'question.unsure': 'No puedo saber si esto es correcto.',
+  'question.blank': 'Aún no has respondido a esta pregunta.',
+  'question.genericHint': 'Vuelve al ejemplo de la lección y recórrelo otra vez, paso a paso.',
+  'question.compare': 'Comparar con la respuesta esperada',
+  'question.expected': 'Respuesta esperada:',
+  'question.sameAsk': '¿Tu respuesta dice lo mismo con otras palabras?',
+  'question.same': 'Sí, la mía significa lo mismo',
+  'question.different': 'No, la mía era distinta',
+  'question.confirmed': 'Cuenta como correcta, porque dijiste que significa lo mismo.',
+  'question.undo': 'Deshacer',
+  'assessment.check': 'Comprobar mis respuestas',
+  'assessment.checkScore': '{correct} de {total} correctas. Necesitas {needed} para aprobar.',
+  'assessment.checkMore': 'Ahora cada pregunta tiene una nota. Cambia las que lo necesiten y comprueba de nuevo, todas las veces que quieras.',
+  'assessment.checkEnough': 'Con esto ya apruebas. Puedes terminar ahora o corregir antes las preguntas que faltan.',
+  'assessment.checkAll': 'Todo está bien. Termina para registrarlo.',
+  'assessment.confirmedCount': 'De ellas, {count} las confirmaste tú.',
   'assessment.title': 'Evaluación',
   'assessment.back': 'Volver al capítulo',
-  'assessment.leadBank':
-    'Hay cinco partes con dos preguntas cada una. Este navegador guarda tus respuestas mientras escribes. Las respuestas de referencia aparecen después de un aprobado o de tres intentos.',
+  'assessment.leadBank': 'Hay cinco partes con dos preguntas cada una. Este navegador guarda tus respuestas mientras escribes, así que puedes parar y volver más tarde.',
   'assessment.reviewedNotice':
     'Un agente escribió y revisó esta evaluación. Ninguna persona experta la revisó.',
-  'assessment.factCheckLegend': 'Respuestas exactas',
-  'assessment.factCheckRule':
-    'Para aprobar, da 10 de 10 respuestas exactas. Una respuesta incorrecta hace fallar el intento. Si un campo está vacío, no se envía nada y no se usa ningún intento. Cada parte también necesita tu explicación; el curso no califica ese texto. Escribe un número solo con dígitos, como 12000, y un código de error con sus letras, como TS1234.',
-  'assessment.rubricCheck':
-    'Autoevaluación: compara tus explicaciones (no puntúa)',
+  'assessment.factCheckLegend': 'Preguntas',
+  'assessment.factCheckRule': 'Para aprobar te bastan 8 de las 10. Puedes comprobar tus respuestas todas las veces que quieras y nada te penaliza. Escríbelas a tu manera: `7`, `siete` y `7 archivos` valen igual. Si la página no puede saber si tu respuesta es correcta, te enseña la esperada y decides tú.',
+  'assessment.rubricCheck': 'Repasa tus explicaciones (no puntúa)',
   'assessment.referenceTitle': 'Respuestas de referencia',
-  'assessment.referenceLead':
-    'Estas respuestas aparecen solo tras aprobar o agotar los tres intentos. Compara tu trabajo con ellas; no son un segundo calificador.',
+  'assessment.referenceLead': 'Estas respuestas desarrolladas aparecen cuando apruebas. Compáralas con tu propio razonamiento.',
   'assessment.referenceAnswer': 'Respuesta de referencia:',
   'assessment.modulePassed':
     'Aprobaste {module}',
   'assessment.nextModule': 'Ir a {module} →',
-  'assessment.pendingPass':
-    'El intento aprobó, pero el módulo aún no está aprobado. Completa todas las lecciones de este módulo y aprueba su requisito previo.',
+  'assessment.pendingPass': 'Has aprobado la evaluación. Al módulo todavía le falta que marques sus lecciones como completas y que apruebes el módulo anterior.',
   'assessment.locked':
     'Aprueba primero {module}. Esta evaluación se abre después de ese aprobado. Puedes leer las lecciones de este módulo ahora.',
   'assessment.lessonsLabel': 'Lecciones completas',
-  'assessment.variantLabel': 'Intento',
   'assessment.bestLabel':
     'Mejor resultado',
   'assessment.lessonsFirst':
     'Completa también todas las lecciones de este módulo. El aprobado del módulo las necesita.',
-  'assessment.lastAttempt': 'Último intento',
-  'assessment.carried':
-    'Tus respuestas correctas y tus explicaciones siguen aquí. Escribe respuestas nuevas en los campos en blanco.',
+  'assessment.lastAttempt': 'Tu resultado',
+  'assessment.carried': 'Las respuestas que acertaste la última vez siguen aquí.',
   'assessment.score':
     '{correct} de {total} respuestas son correctas.',
-  'assessment.noAttempts':
-    'No quedan intentos. El límite es {max}. Estudia las respuestas de referencia y luego reinicia el capítulo para empezar un ciclo nuevo con tres intentos nuevos.',
-  'assessment.formTitle': 'Intento {variant} de {max}',
-  'assessment.evidence': 'Tu explicación (no puntúa)',
-  'assessment.submit': 'Enviar intento',
+  'assessment.formTitle': 'Tus respuestas',
+  'assessment.evidence': '¿Cómo lo has pensado? (opcional, solo para ti)',
+  'assessment.submit': 'Terminar y registrar mi resultado',
   'assessment.history': 'Historial de intentos',
   'assessment.none': 'Aún no hay intentos.',
   'assessment.earlierPractice':
@@ -567,8 +561,7 @@ export const es: Dictionary = {
     'No aprobado',
   'assessment.status.MISSING_EVIDENCE':
     'No aprobado, falta una explicación',
-  'assessment.entry.body':
-    '¿Quieres empezar? Hay 10 preguntas en cinco partes, y necesitas 10 de 10 respuestas exactas. Tienes tres intentos. Después de tres intentos fallidos, puedes reiniciar el capítulo y probar otra vez.',
+  'assessment.entry.body': 'Hay 10 preguntas en cinco partes, y con 8 respuestas correctas apruebas. Comprueba tus respuestas cuando quieras y corrígelas sobre la marcha.',
   'assessment.entry.none': 'Aún no hay intentos.',
   'assessment.entry.count': 'Intentos hasta ahora: {count}.',
   'assessment.entry.passed': 'Un intento aprobó.',
@@ -794,12 +787,10 @@ export const es: Dictionary = {
   'policy.title': 'Cómo aprobar',
   'policy.lead':
     'Las mismas reglas valen para cada módulo y cada proyecto final.',
-  'policy.rule.score':
-    'Da 10 de 10 respuestas exactas en cada evaluación. Una respuesta incorrecta hace fallar el intento.',
+  'policy.rule.score': 'Acierta al menos 8 de las 10 preguntas de cada evaluación.',
   'policy.rule.all':
     'Aprueba los {modules} módulos y los {capstones} proyectos finales obligatorios.',
-  'policy.rule.critical':
-    'Escribe tu explicación en cada parte. Un campo vacío detiene el envío y no usa ningún intento.',
+  'policy.rule.critical': 'Comprueba y corrige tus respuestas cuando quieras. No hay límite ni penalización.',
   'policy.rule.evidence':
     'Escribe notas para cada proyecto final obligatorio. El curso comprueba las respuestas, pero no verifica el código.',
   'policy.rule.excel':

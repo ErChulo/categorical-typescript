@@ -10,7 +10,8 @@
  * attempt history and nullable capstone passes; schema version 5 adds archived module and
  * capstone progress for chapter resets and course restarts; schema version 6 adds explicit
  * chapter and run ids to archived progress entries; schema version 7 adds waived prerequisites
- * and earlier practice; schema version 8 adds the theme `system` (ADR 0028). A version 1 to 7
+ * and earlier practice; schema version 8 adds the theme `system` (ADR 0028); schema version 9
+ * adds the missed and confirmed questions of an attempt (ADR 0031). A version 1 to 8
  * file migrates on read, so older progress still loads. A version 5 archive derives its chapter or
  * run id from the stored cycle or run dates once; later links read the explicit id. A legacy
  * capstone pass migrates with no attempts and is then rejected by the capstone gate, so a forged
@@ -35,13 +36,13 @@ import { CAPSTONE_EVIDENCE_MAX, COURSE_REVISION, EARLIER_REVISIONS } from './cur
 import type { Attempt } from './grading.ts';
 import type { ArchivedProgress, ModuleProgress, ProgressRecord } from './progress.ts';
 
-export const PROGRESS_SCHEMA_VERSION = 8;
+export const PROGRESS_SCHEMA_VERSION = 9;
 export const MAX_IMPORT_BYTES = 1_000_000;
 /** Archived progress entries kept for chapter resets and course restarts. */
 export const MAX_ARCHIVED_PROGRESS = 2;
 /** Practice attempts kept for one module: the current and both archived histories. */
 export const MAX_EARLIER_PRACTICE = MAX_ATTEMPTS * (1 + MAX_ARCHIVED_PROGRESS);
-/** The engine allows three attempts, so a record with a fourth is not a record this app writes. */
+/** Three attempts of the earlier rule and the attempt that passes. */
 export const MAX_ATTEMPTS_PER_MODULE = MAX_ATTEMPTS;
 
 const GRADING_STATUSES = [
@@ -63,10 +64,12 @@ const attemptSchema = z
   .object({
     assessmentId: z.string().min(1).max(16),
     at: z.string().min(1).max(40),
-    variant: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+    variant: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
     hintsUsed: z.number().int().min(0).max(999),
     scores: z.array(partScoreSchema).length(5),
     criticalErrors: z.array(z.string().max(MAX_CRITICAL_ERROR_LENGTH)).max(20),
+    missed: z.array(z.string().min(1).max(64)).max(20).optional(),
+    confirmed: z.array(z.string().min(1).max(64)).max(20).optional(),
     score: z.number().int().min(0).max(100),
     maxScore: z.number().int().min(0).max(100),
     status: z.enum(GRADING_STATUSES),
@@ -539,6 +542,16 @@ function parseSchemaVersions(text: string): ParseResult {
     const parsed = versionSevenRecordSchema.safeParse(raw);
     if (!parsed.success) return rejected(parsed.error);
     return { ok: true, record: { ...parsed.data, schemaVersion: PROGRESS_SCHEMA_VERSION } };
+  }
+
+  if (version === 8) {
+    // Version 9 only adds two optional lists, so a version 8 record has the current shape.
+    const parsed = progressRecordSchema.safeParse({
+      ...(raw as Record<string, unknown>),
+      schemaVersion: PROGRESS_SCHEMA_VERSION,
+    });
+    if (!parsed.success) return rejected(parsed.error);
+    return { ok: true, record: parsed.data };
   }
 
   const parsed = progressRecordSchema.safeParse(raw);

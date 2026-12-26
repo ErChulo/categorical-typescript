@@ -6,8 +6,8 @@
  * reviewed assessment. Pure: no storage, no clock.
  */
 
-import { RUBRIC_POINTS, type AssessmentCheck } from './assessment.ts';
-import { MAX_SCORE, gradeAttempt, type Attempt } from './grading.ts';
+import { RUBRIC_POINTS, partPoints, type AssessmentCheck } from './assessment.ts';
+import { EARLIER_ATTEMPTS, MAX_SCORE, gradeAttempt, type Attempt } from './grading.ts';
 
 export interface AttemptAssessment {
   readonly status: 'draft' | 'reviewed' | 'blocked';
@@ -25,6 +25,28 @@ const sameStrings = (left: readonly string[], right: readonly string[]): boolean
 
 const reviewedErrorPattern =
   /^Part ([a-z][a-z0-9]*(?:-[a-z0-9]+)*), check ([a-z][a-z0-9]*(?:-[a-z0-9]+)*): (?:no answer|wrong answer)\.$/;
+
+/** The rule of ADR 0031: the points follow from the missed questions, and the attempt passed. */
+function newAttemptProblems(
+  at: string,
+  attempt: Attempt,
+  assessment: AttemptAssessment,
+  problems: string[],
+): void {
+  const missed = new Set(attempt.missed);
+  const known = new Set(assessment.parts.flatMap((part) => part.checks.map((check) => check.id)));
+  for (const id of [...missed, ...(attempt.confirmed ?? [])]) {
+    if (!known.has(id)) problems.push(`${at} names unknown question ${id}.`);
+  }
+  for (const part of assessment.parts) {
+    const correct = part.checks.filter((check) => !missed.has(check.id)).length;
+    const stored = attempt.scores.find((score) => score.part === part.id);
+    if (stored !== undefined && stored.points !== partPoints(correct, part.checks.length)) {
+      problems.push(`${at} scores part ${part.id} at ${stored.points}, but its questions differ.`);
+    }
+  }
+  if (!attempt.passed) problems.push(`${at} did not pass, so the app does not store it.`);
+}
 
 export type AttemptOwner = 'module' | 'capstone';
 
@@ -76,6 +98,8 @@ export function attemptProblems(
     hintsUsed: attempt.hintsUsed,
     scores: attempt.scores,
     criticalErrors: attempt.criticalErrors,
+    missed: attempt.missed,
+    confirmed: attempt.confirmed,
   });
   if (!graded.ok) {
     problems.push(`${at} is not a valid graded attempt: ${graded.error}`);
@@ -105,6 +129,11 @@ export function attemptProblems(
       `${at} does not score the five parts of the reviewed ${ownerId}${owner === 'capstone' ? ' capstone' : ''} assessment.`,
     );
   }
+  if (attempt.missed !== undefined) {
+    newAttemptProblems(at, attempt, assessment, problems);
+    return;
+  }
+  if (index >= EARLIER_ATTEMPTS) problems.push(`${at} is one attempt too many for the earlier rule.`);
   if (attempt.scores.some((part) => part.points !== 0 && part.points !== RUBRIC_POINTS)) {
     problems.push(`${at} scores a reviewed part at a value other than 0 or ${RUBRIC_POINTS}.`);
   }

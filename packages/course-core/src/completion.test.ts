@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { earlierGrade } from './earlierGrade.ts';
 import {
-  gradeReviewedAssessment,
   type AssessmentDefinition,
   type CapstoneAssessmentDefinition,
 } from './assessment.ts';
@@ -153,7 +153,7 @@ function capstoneAttempt(
     readonly assessmentId?: string;
   } = {},
 ): Attempt {
-  const grade = gradeReviewedAssessment(
+  const grade = earlierGrade(
     CAPSTONE_ASSESSMENT.parts,
     answersFor(CAPSTONE_ASSESSMENT.parts, options.correct !== false),
   );
@@ -174,7 +174,7 @@ function capstoneAttempt(
 }
 
 function moduleAttempt(at = ATTEMPT_AT): Attempt {
-  const grade = gradeReviewedAssessment(
+  const grade = earlierGrade(
     MODULE_ASSESSMENT.parts,
     answersFor(MODULE_ASSESSMENT.parts, true),
   );

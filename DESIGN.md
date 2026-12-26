@@ -81,9 +81,11 @@ Space and shape
   and its lesson. It has no overlay and no shortcut key.
 - The assessment page shows the questions first. The self-check criteria appear only with a result,
   because they say what a good answer contains.
-- A submit has two steps. A blank field stops it: a danger-edge box lists each blank field as a
-  link. A complete form gets one question that names the attempt.
-- After a failed attempt, the right answers and the explanations stay. Only the wrong answers are blank.
+- "Check my answers" puts one box under each question: the ok edge for a right answer, the warn edge for
+  a hint. The box goes away when the learner changes the answer. The danger edge is not for an answer.
+- "Finish" appears next to it with 8 right answers. Nothing is stored before that.
+- When the page cannot judge an answer, one button opens the expected answer and two buttons let the
+  learner decide.
 - A result has one heading. After a pass, the card holds the path and the next module.
 - A checklist never says "Met" about work that nobody did.
 - The sources page shows one closed row for each document. The first document is open. A link to a
@@ -192,8 +194,11 @@ state, and the learner can reach the same result.
 
 ## Voice
 
-- ASD-STE100 rules apply: short sentences, active verbs, one meaning for each word.
-- Speak to one learner. Use "you". Join two related facts with "but", "so" or "because".
+- A patient tutor speaks to one learner (ADR 0031). Start with a problem that the learner knows, give the
+  idea in everyday words with a small example, and only then give its technical name.
+- Join the sentences with "because", "so" and "but". Say what usually confuses people.
+- A button and a message stay short. The rules are in
+  `skills/categorical-pedagogy/references/writing-rules.md`.
 - Each lesson opens with a different situation or question. Then the quoted rule follows, with the
   label "The rule (fictional)".
 - Do not show internal codes, such as an ADR or an open-item number, on a page.

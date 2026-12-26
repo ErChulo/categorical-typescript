@@ -77,7 +77,7 @@ async function waitForStoredRecord(page: Page): Promise<void> {
           const raw = localStorage.getItem('ct.progress.v1');
           if (raw === null) return false;
           const record = JSON.parse(raw) as { schemaVersion?: unknown; activeRunId?: unknown };
-          return record.schemaVersion === 8 && typeof record.activeRunId === 'string';
+          return record.schemaVersion === 9 && typeof record.activeRunId === 'string';
         } catch {
           return false;
         }
@@ -880,7 +880,7 @@ test('editor drafts, workbench entries and assessment answers survive viewport r
   );
 
   await page.goto('/en/assessment/M13');
-  await expect(page.getByRole('button', { name: 'Submit attempt' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Check my answers' })).toBeVisible();
   const evidence = page.locator('.assessment-parts textarea').first();
   const fact = page.locator('.fact-check-input').first();
   await evidence.fill('Evidence kept across resize.');

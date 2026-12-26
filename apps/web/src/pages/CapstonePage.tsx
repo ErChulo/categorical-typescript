@@ -8,7 +8,6 @@ import { javascript } from '@codemirror/lang-javascript';
 import {
   CAPSTONES,
   CAPSTONE_EVIDENCE_MAX,
-  MAX_ATTEMPTS,
   MAX_CAPSTONE_PROJECT_LENGTH,
   capstoneMissingPrerequisites,
   nextVariant,
@@ -302,10 +301,6 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
           <p className="muted">{t('capstone.assessmentLead')}</p>
           <dl className="facts">
             <div>
-              <dt>{t('assessment.variantLabel')}</dt>
-              <dd className="mono">{variant === null ? '—' : `${variant}/${MAX_ATTEMPTS}`}</dd>
-            </div>
-            <div>
               <dt>{t('assessment.bestLabel')}</dt>
               <dd className="mono">
                 {history.length === 0 ? '—' : `${best}/${total}`}
@@ -322,28 +317,12 @@ function LoadedCapstoneWorkspace({ capstone }: { capstone: Capstone }) {
             />
           )}
 
-          {variant === null ? (
-            <div className="stack">
-              <p className="banner banner-warn" role="status">
-                {t('capstone.noAttempts', { max: MAX_ATTEMPTS })}
-              </p>
-              <p className="row-gap">
-                {['M13', 'M14'].map((id) => (
-                  <Link key={id} className="button button-ghost" to={`/${lang}/chapter/${id}`}>
-                    {t('capstone.openChapter', { module: id })}
-                  </Link>
-                ))}
-                <Link className="button button-ghost" to={`/${lang}/settings`}>
-                  {t('nav.settings')}
-                </Link>
-              </p>
-            </div>
-          ) : (
+          {variant !== null && (
             <ReviewedAttemptForm
               assessmentId={capstone.id}
               parts={reviewedAssessment.parts}
               variant={variant}
-              title={t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}
+              title={t('assessment.formTitle')}
               rule={t('capstone.assessmentRule')}
               submitLabel={t('capstone.submitAttempt')}
               headingLevel="h3"

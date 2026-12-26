@@ -4,6 +4,16 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ## [Unreleased]
 
+### Changed
+
+- An assessment accepts an answer in your own form: `7`, `seven`, `siete` and `7 cents` are the same. When
+  the page cannot judge an answer, it shows the expected one and you decide (ADR 0031).
+- A pass needs 8 of 10 correct answers. You check and correct as often as you like, with a hint for each
+  wrong answer. Earlier passes stay valid, and three earlier failures no longer block a module.
+- An exercise with commands accepts the options in another order, and you can compare your commands with
+  an accepted answer.
+- The explanation in each part is optional. The progress file is now version 9; versions 1 to 8 load.
+
 ### Added
 
 - The workbench has its four last stages: model, types, functions and tests. You add objects, arrows and

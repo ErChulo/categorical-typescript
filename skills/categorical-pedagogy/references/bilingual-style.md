@@ -1,12 +1,22 @@
 # Bilingual style
 
-Write natural controlled English and concise idiomatic Spanish. Translate meaning, not sentence structure. Use a shared glossary and stable concept identifiers. Preserve TypeScript keywords, code identifiers, equations, units, diagnostics and grading semantics. Localize explanatory comments where appropriate without changing behavior.
+English and Spanish teach the same thing. They are not the same sentences. Write each one as a teacher
+who thinks in that language.
+
+- Keep the meaning, the order of the ideas, the numbers, the code and the ids. Change the sentence freely.
+- In Spanish use "tú", and expressions that work in Spain and in Latin America. Avoid "vosotros".
+- Read the Spanish alone, without the English next to it. If a sentence sounds translated, write it again.
+- Use the terms of the glossary: funtor, morfismo, coproducto, composición. Keep an English term when the
+  learner will meet it in the official documentation, and explain it once.
+- Leave TypeScript keywords, identifiers and diagnostics as they are.
+- Do not use an English calque when Spanish has a normal word: "comprobar", not "chequear".
 
 Example:
-EN: “If the input is absent, return Absent. Do not call f.”
-ES: “Si falta el dato de entrada, devuelve Absent. No llames a f.”
 
-EN: “The type constructor alone does not define a functor.”
-ES: “El constructor de tipos por sí solo no define un funtor.”
+EN: "The type constructor on its own isn't a functor yet. You also have to say what happens to the
+functions, and that's the part people forget."
 
-Choose consistent terminology through the project glossary (e.g. funtor, morfismo, coproducto, composición). Review regional clarity and avoid unnecessary anglicisms; keep standard technical terms when they help the learner use official documentation. Check labels, captions, hints, error messages and screen fit in both languages. Do not claim semantic parity from matching key counts alone. Do not claim Spanish ASD-STE100 certification.
+ES: "El constructor de tipos por sí solo todavía no es un funtor. Falta decir qué pasa con las funciones,
+y justo eso es lo que se suele olvidar."
+
+Do not claim that a person reviewed the Spanish, and do not claim equal meaning from matching keys alone.

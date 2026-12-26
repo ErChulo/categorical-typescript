@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { earlierGrade } from './earlierGrade.ts';
 import {
-  gradeReviewedAssessment,
   type AssessmentDefinition,
   type CapstoneAssessmentDefinition,
 } from './assessment.ts';
@@ -158,7 +158,7 @@ function reviewedAttempt(
     const firstCheck = current.parts[0]?.checks[0];
     if (firstCheck !== undefined) responses[firstCheck.id] = 'wrong';
   }
-  const grade = gradeReviewedAssessment(current.parts, responses);
+  const grade = earlierGrade(current.parts, responses);
   const outcome = gradeAttempt({
     assessmentId: moduleId,
     at: options.at ?? NOW,
@@ -195,7 +195,7 @@ function capstoneAttempt(
       ]),
     ),
   );
-  const grade = gradeReviewedAssessment(current.parts, responses);
+  const grade = earlierGrade(current.parts, responses);
   const outcome = gradeAttempt({
     assessmentId: options.assessmentId ?? current.capstoneId,
     at: options.at ?? NOW,
@@ -643,7 +643,7 @@ describe('progress import validation', () => {
       'part-1-a': 'wrong',
       'part-2-a': 'wrong',
     };
-    const grade = gradeReviewedAssessment(M01.parts, responses);
+    const grade = earlierGrade(M01.parts, responses);
     const outcome = gradeAttempt({
       assessmentId: 'M01',
       at: NOW,

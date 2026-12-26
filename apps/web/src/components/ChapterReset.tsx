@@ -10,8 +10,7 @@ import { useI18n } from '../i18n/index.tsx';
 import { useProgress } from '../state/ProgressContext.tsx';
 
 /**
- * The chapter reset with its scope and its question. The chapter page shows it at the end; the
- * assessment page shows it when no attempts are left. The result notice stays after the offer goes.
+ * The chapter reset with its scope and its question. The chapter page shows it at the end. The result notice stays after the offer goes.
  */
 export function ChapterReset({
   module,

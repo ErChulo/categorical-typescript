@@ -41,8 +41,8 @@ describe('PassingPolicy', () => {
   it('shows the real pass rule and the counts from the core policy', () => {
     const html = render(EMPTY, 'en');
     expect(html).toContain('How to pass');
-    // One wrong answer costs a part of 20 points: 100 - 20 = 80 < 90. So 10 of 10 is the rule.
-    expect(html).toContain('Give 10 of 10 exact answers');
+    // ADR 0031: the pass mark is 80 of 100, and each of the ten questions gives 10.
+    expect(html).toContain('Get at least 8 of the 10 questions right');
     expect(html).not.toContain('90');
     expect(html).toContain('all 43 modules and the 6 required capstones');
     expect(html).toContain('0 of 43');
@@ -86,7 +86,7 @@ describe('PassingPolicy', () => {
   it('renders the Spanish policy with the same numbers', () => {
     const html = render(EMPTY, 'es');
     expect(html).toContain('Cómo aprobar');
-    expect(html).toContain('Da 10 de 10 respuestas exactas');
+    expect(html).toContain('Acierta al menos 8 de las 10 preguntas');
     expect(html).toContain('Pendiente');
     expect(html).toContain('Lista de finalización del curso');
     expect(html).toContain('El curso no da ningún certificado.');

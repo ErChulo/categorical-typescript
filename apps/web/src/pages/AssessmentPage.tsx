@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   COURSE_MODULES,
-  MAX_ATTEMPTS,
-  VARIANTS,
   deriveModuleStatus,
   lessonProgress,
   missingPrerequisites,
@@ -16,7 +14,6 @@ import {
 import { useI18n } from '../i18n/index.tsx';
 import type { MessageKey } from '../i18n/en.ts';
 import { useProgress } from '../state/ProgressContext.tsx';
-import { ChapterReset } from '../components/ChapterReset.tsx';
 import { PassingPolicy } from '../components/PassingPolicy.tsx';
 import { CoursePath } from '../components/CoursePath.tsx';
 import {
@@ -248,10 +245,6 @@ export function AssessmentPage() {
           </dd>
         </div>
         <div>
-          <dt>{t('assessment.variantLabel')}</dt>
-          <dd className="mono">{variant === null ? '—' : `${variant}/${VARIANTS.length}`}</dd>
-        </div>
-        <div>
           <dt>{t('assessment.bestLabel')}</dt>
           <dd className="mono">
             {history.length === 0 ? '—' : `${best}/${total}`}
@@ -284,22 +277,18 @@ export function AssessmentPage() {
         <p className="banner" role="status">
           {t('assessment.pendingPass')}
         </p>
-      ) : variant === null ? (
-        <p className="banner banner-warn" role="status">
-          {t('assessment.noAttempts', { max: MAX_ATTEMPTS })}
-        </p>
       ) : assignmentError !== null ? (
         <p className="banner banner-warn" role="alert">
           {describeFailure(assignmentError)}
         </p>
-      ) : assignment === null ? (
+      ) : assignment === null || variant === null ? (
         <p className="loading">…</p>
       ) : (
         <ReviewedAttemptForm
           assessmentId={module.id}
           parts={assessment.parts}
           variant={variant}
-          title={t('assessment.formTitle', { variant, max: MAX_ATTEMPTS })}
+          title={t('assessment.formTitle')}
           lead={t('assessment.leadBank')}
           rule={t('assessment.factCheckRule')}
           submitLabel={t('assessment.submit')}
@@ -312,10 +301,6 @@ export function AssessmentPage() {
             return outcome;
           }}
         />
-      )}
-
-      {needed.length === 0 && state !== 'PASSED' && (
-        <ChapterReset module={module} offer={variant === null && !summary.passed} />
       )}
 
       {referencesUnlocked && last !== undefined && (

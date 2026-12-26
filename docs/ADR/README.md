@@ -32,6 +32,7 @@
 | [0028](0028-system-theme.md) | The theme can follow the device; progress schema 8 | Accepted |
 | [0029](0029-load-by-page.md) | Each page loads its own files; one HTML file for each address | Accepted |
 | [0030](0030-compiler-and-sandbox-in-the-page.md) | The workbench checks and runs TypeScript in the page | Accepted |
+| [0031](0031-tutor-voice-and-flexible-answers.md) | A patient tutor voice; answers in the learner's own form; 8 of 10 with free checks | Accepted |
 
 New decisions go in this folder as `NNNN-short-name.md`. A material deviation from the owner
 specification needs owner approval and a line in the decision.

@@ -10,12 +10,12 @@ import {
   createEmptyRecord,
   ensureCourseRun,
   gradeAttempt,
-  gradeReviewedAssessment,
   markLessonComplete,
   markModulePassed,
   serializeProgress,
   type ProgressRecord,
 } from '@ct/course-core';
+import { earlierGrade } from '@ct/course-core/earlier-grade';
 import { I18nProvider } from '../i18n/index.tsx';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { STORAGE_KEY } from '../storage/progressStore.ts';
@@ -60,7 +60,7 @@ function passReviewedModule(record: ProgressRecord, moduleId: string, at: string
       part.checks.map((check) => [check.id, check.answers[0] ?? '']),
     ),
   );
-  const grade = gradeReviewedAssessment(assessment.parts, answers);
+  const grade = earlierGrade(assessment.parts, answers);
   const graded = gradeAttempt({
     assessmentId: moduleId,
     at,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { gradeReviewedAssessment, type AssessmentDefinition } from './assessment.ts';
+import { earlierGrade } from './earlierGrade.ts';
+import { type AssessmentDefinition } from './assessment.ts';
 import {
   CAPSTONES,
   COURSE_MODULES,
@@ -116,7 +117,7 @@ function reviewedAttempt(
       ]),
     ),
   );
-  const grade = gradeReviewedAssessment(assessment.parts, responses);
+  const grade = earlierGrade(assessment.parts, responses);
   const result = gradeAttempt({
     assessmentId: moduleId,
     at: NOW,
@@ -989,7 +990,7 @@ describe('progress schema', () => {
     const tampered = JSON.parse(serializeProgress(added.record)) as {
       modules: { M01: { attempts: { variant: number }[] } };
     };
-    tampered.modules.M01.attempts[0]!.variant = 4;
+    tampered.modules.M01.attempts[0]!.variant = 5;
     expect(parseProgressText(JSON.stringify(tampered)).ok).toBe(false);
   });
 });

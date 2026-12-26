@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   COURSE_MODULES,
-  FACT_ANSWER_MAX_LENGTH,
-  MAX_ATTEMPTS,
+  GRADING_THRESHOLD,
   MAX_EVIDENCE_LENGTH,
+  MAX_SCORE,
   RUBRIC_POINTS,
   gradeFactChecks,
   gradeReviewedAssessment,
@@ -21,6 +21,7 @@ import type { MessageKey } from '../i18n/en.ts';
 import { useOptionalCode } from '../state/CodeContext.tsx';
 import { afterAttempt, readAttemptDraft, writeAttemptDraft, type AttemptDraft } from './attemptDraft.ts';
 import { InlineText } from './InlineText.tsx';
+import { ExpectedAnswer, QuestionField } from './QuestionField.tsx';
 
 type HeadingLevel = 'h2' | 'h3';
 
@@ -40,9 +41,9 @@ export function questionCount(parts: readonly ReviewedAttemptPart[]): number {
   return parts.reduce((sum, part) => sum + part.checks.length, 0);
 }
 
-/** Correct exact answers of a stored attempt. Each wrong or blank answer is one stored error. */
+/** Correct answers of a stored attempt. An attempt from before ADR 0031 has critical errors. */
 export function correctAnswers(attempt: Attempt, total: number): number {
-  return Math.max(0, total - attempt.criticalErrors.length);
+  return Math.max(0, total - (attempt.missed ?? attempt.criticalErrors).length);
 }
 
 function Heading({ level, children }: { level: HeadingLevel; children: ReactNode }) {
@@ -80,9 +81,9 @@ export interface ReviewedAttemptFormProps {
   /** The draft store id, such as `M13.ANSWERS`, and the attempt that the draft belongs to. */
   readonly draftId: string;
   readonly draftKey: string;
-  /** The time of the attempt before this one. Its right answers and explanations stay in the form. */
+  /** The time of the attempt before this one. A draft that it left stays in the form. */
   readonly previousAt?: string | undefined;
-  /** Fields outside this form that also must not be blank. */
+  /** Fields outside this form that must not be blank at the end. */
   readonly otherBlanks?: readonly BlankField[];
   readonly onSubmit: (
     input: AttemptInput,
@@ -124,7 +125,9 @@ export function AttemptResultCard({
   const failed =
     review === null
       ? []
-      : gradeFactChecks(review.parts, review.responses).filter((result) => !result.correct);
+      : gradeFactChecks(review.parts, review.responses, attempt.confirmed).filter(
+          (result) => !result.correct,
+        );
 
   // A stored attempt keeps the points of each part, but not the answers.
   const weak: readonly ReviewedAttemptPart[] =
@@ -154,6 +157,8 @@ export function AttemptResultCard({
       <p>
         <strong>{t(STATUS_KEY[attempt.status])}:</strong>{' '}
         {t('assessment.score', { correct: correctAnswers(attempt, total), total })}
+        {(attempt.confirmed ?? []).length > 0 &&
+          ` ${t('assessment.confirmedCount', { count: attempt.confirmed?.length ?? 0 })}`}
       </p>
       {weak.length > 0 && (
         <>
@@ -188,6 +193,7 @@ export function AttemptResultCard({
                                   {t('assessment.yourAnswer')}{' '}
                                   {given === '' ? t('assessment.blankAnswer') : <code>{given}</code>}
                                 </span>
+                                {attempt.passed && <ExpectedAnswer check={check} />}
                               </li>
                             );
                           }),
@@ -282,10 +288,9 @@ export function AttemptHistory({
 }
 
 /**
- * The one reviewed five-part attempt form. Exact answers are graded only after the learner
- * confirms, and no part score, running total or criterion credit is rendered before the provider
- * stores the attempt. This keeps candidate answers from being probed without spending a variant.
- * A form with a blank field sends nothing and uses no attempt.
+ * The one five-part assessment form (ADR 0031). The learner checks the answers as often as they
+ * like; each question then says what to look at again. Nothing is stored in the attempt history
+ * until enough answers are correct and the learner finishes.
  */
 export function ReviewedAttemptForm(props: ReviewedAttemptFormProps) {
   const code = useOptionalCode();
@@ -321,26 +326,25 @@ function LoadedAttemptForm({
   const [evidence, setEvidence] = useState<readonly string[]>(
     () => stored?.evidence ?? parts.map(() => ''),
   );
-  const [factAnswers, setFactAnswers] = useState<Readonly<Record<string, string>>>(
+  const [answers, setAnswers] = useState<Readonly<Record<string, string>>>(
     () => stored?.answers ?? {},
   );
+  const [confirmed, setConfirmed] = useState<readonly string[]>(() => stored?.confirmed ?? []);
+  /** The answers at the last check. A question shows its result until its text changes. */
+  const [checked, setChecked] = useState<Readonly<Record<string, string>> | null>(null);
+  /** Counts the checks, so each one moves the focus to the result. */
+  const [checks, setChecks] = useState(0);
   const [saveState, setSaveState] = useState<'none' | 'saving' | 'saved' | 'toolong'>(
     stored === null ? 'none' : 'saved',
   );
   const [carried] = useState(() => stored !== null && stored.key !== draftKey);
   const [showBlanks, setShowBlanks] = useState(false);
-  /** Counts the stopped submits, so each one moves the focus to the list. */
-  const [blankStops, setBlankStops] = useState(0);
-  const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // A double click must not store two attempts or use up two variants.
+  // A double click must not store two attempts.
   const lastSubmit = useRef(0);
   const unsaved = useRef<AttemptDraft | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const blankList = useRef<HTMLDivElement>(null);
-  const confirmButton = useRef<HTMLButtonElement>(null);
-  const submitButton = useRef<HTMLButtonElement>(null);
-  const returnFocus = useRef(false);
+  const summary = useRef<HTMLDivElement>(null);
 
   function flush(): void {
     clearTimeout(timer.current);
@@ -369,89 +373,63 @@ function LoadedAttemptForm({
   }, []);
 
   useEffect(() => {
-    if (confirming) confirmButton.current?.focus();
-    else if (returnFocus.current) submitButton.current?.focus();
-    returnFocus.current = false;
-  }, [confirming]);
+    if (checks === 0) return;
+    summary.current?.focus({ preventScroll: true });
+    summary.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [checks]);
 
-  useEffect(() => {
-    if (blankStops > 0) blankList.current?.focus();
-  }, [blankStops]);
-
-  function changed(
-    answers: Readonly<Record<string, string>>,
-    explanations: readonly string[],
-  ): void {
-    setFactAnswers(answers);
-    setEvidence(explanations);
-    setConfirming(false);
+  function changed(next: Partial<Pick<AttemptDraft, 'answers' | 'evidence' | 'confirmed'>>): void {
+    const draft: AttemptDraft = { key: draftKey, answers, evidence, confirmed, ...next };
+    setAnswers(draft.answers);
+    setEvidence(draft.evidence);
+    setConfirmed(draft.confirmed ?? []);
     if (saveDraft === undefined) return;
-    unsaved.current = { key: draftKey, answers, evidence: explanations };
+    unsaved.current = draft;
     setSaveState('saving');
     clearTimeout(timer.current);
     timer.current = setTimeout(() => latestFlush.current(), SAVE_DELAY_MS);
   }
 
   const factId = (checkId: string): string => `${assessmentId}-answer-${checkId}`;
-  const evidenceId = (partId: string): string => `${assessmentId}-text-${partId}`;
 
-  const blanks: readonly BlankField[] = [
-    ...parts.flatMap((part, index) => [
-      ...part.checks.flatMap((check, at) =>
-        isBlank(factAnswers[check.id])
-          ? [
-              {
-                id: factId(check.id),
-                label: t('assessment.blankQuestion', { part: index + 1, question: at + 1 }),
-              },
-            ]
-          : [],
-      ),
-      ...(isBlank(evidence[index])
-        ? [{ id: evidenceId(part.id), label: t('assessment.blankText', { part: index + 1 }) }]
-        : []),
-    ]),
-    ...otherBlanks,
-  ];
-  const blankShown = showBlanks && blanks.length > 0;
+  // Only answers that were checked count here, so an unchecked text gives nothing away.
+  const seen = Object.fromEntries(
+    Object.entries(answers).filter(([id, text]) => checked?.[id] === text),
+  );
+  const grade = gradeReviewedAssessment(parts, seen, confirmed);
+  const needed = Math.ceil((grade.totalChecks * GRADING_THRESHOLD) / MAX_SCORE);
+  const enough = checked !== null && grade.score >= GRADING_THRESHOLD;
 
-  function ask(): void {
+  function check(): void {
     setError(null);
-    if (blanks.length > 0) {
-      setShowBlanks(true);
-      setConfirming(false);
-      setBlankStops((count) => count + 1);
-      return;
-    }
     setShowBlanks(false);
-    setConfirming(true);
+    setChecked(answers);
+    setChecks((count) => count + 1);
   }
 
-  function cancel(): void {
-    returnFocus.current = true;
-    setConfirming(false);
-  }
-
-  function submit(): void {
+  function finish(): void {
     const at = Date.now();
     if (at - lastSubmit.current < 1000) return;
-    // Grade only here. The form never renders the live grade or the sum before storage.
-    const grade = gradeReviewedAssessment(parts, factAnswers);
+    if (otherBlanks.length > 0) {
+      setShowBlanks(true);
+      return;
+    }
     const input: AttemptInput = {
       assessmentId,
       at: new Date().toISOString(),
       variant,
-      // This form has no hints. The stored format keeps the field for older attempts.
+      // The stored format keeps this field for older attempts.
       hintsUsed: 0,
-      scores: parts.map((part, index) => ({
-        part: part.id,
-        points: grade.scores[index]?.points ?? 0,
+      scores: grade.scores.map((score, index) => ({
+        part: score.part,
+        points: score.points,
         evidence: evidence[index] ?? '',
       })),
-      criticalErrors: grade.criticalErrors,
+      criticalErrors: [],
+      missed: grade.missed,
+      confirmed: grade.confirmed,
     };
-    const outcome = onSubmit(input, factAnswers);
-    setConfirming(false);
+    const outcome = onSubmit(input, seen);
     if (!outcome.ok) {
       setError(outcome.error);
       return;
@@ -459,35 +437,16 @@ function LoadedAttemptForm({
     lastSubmit.current = at;
     clearTimeout(timer.current);
     unsaved.current = null;
-    setSaveState('none');
-    setError(null);
-    setShowBlanks(false);
-    // After a failed attempt only the wrong answers become blank. The learner corrects those, and
-    // does not write the other answers and the explanations again.
-    const wrong = new Set(
-      gradeFactChecks(parts, factAnswers)
-        .filter((result) => !result.correct)
-        .map((result) => result.checkId),
-    );
-    const kept = {
-      answers: Object.fromEntries(Object.entries(factAnswers).filter(([id]) => !wrong.has(id))),
-      evidence,
-    };
-    const text =
-      wrong.size === 0 || variant === MAX_ATTEMPTS
-        ? null
-        : writeAttemptDraft({ key: afterAttempt(input.at), ...kept });
-    if (text === null) code?.reset(draftId);
-    else saveDraft?.(draftId, text, 'text', 'output');
-    setEvidence(kept.evidence);
-    setFactAnswers(kept.answers);
+    code?.reset(draftId);
   }
 
   return (
     <section>
       <Heading level={headingLevel}>{title}</Heading>
       {lead !== undefined && <p>{lead}</p>}
-      <p>{rule}</p>
+      <p>
+        <InlineText text={rule} />
+      </p>
       {carried && <p className="banner">{t('assessment.carried')}</p>}
       <ol className="assessment-parts">
         {parts.map((part, index) => {
@@ -502,43 +461,50 @@ function LoadedAttemptForm({
               </p>
               <fieldset className="fact-checks">
                 <legend>{t('assessment.factCheckLegend')}</legend>
-                {part.checks.map((check) => (
-                  <label className="form-field" key={check.id}>
-                    <span>
-                      <InlineText text={pick(check.prompt)} />
-                    </span>
-                    <input
-                      id={factId(check.id)}
-                      className="input fact-check-input"
-                      type="text"
-                      autoComplete="off"
-                      autoCapitalize="off"
-                      spellCheck={false}
-                      maxLength={FACT_ANSWER_MAX_LENGTH}
-                      aria-invalid={(showBlanks && isBlank(factAnswers[check.id])) || undefined}
-                      value={factAnswers[check.id] ?? ''}
-                      onChange={(event) =>
-                        changed({ ...factAnswers, [check.id]: event.target.value }, evidence)
+                {part.checks.map((item) => {
+                  const value = answers[item.id] ?? '';
+                  const fresh = checked !== null && (checked[item.id] ?? '') === value;
+                  const result = grade.results.find((entry) => entry.checkId === item.id);
+                  return (
+                    <QuestionField
+                      key={item.id}
+                      id={factId(item.id)}
+                      check={item}
+                      value={value}
+                      result={fresh ? (result?.result ?? null) : null}
+                      confirmed={fresh && result?.confirmed === true}
+                      onChange={(text) =>
+                        changed({
+                          answers: { ...answers, [item.id]: text },
+                          confirmed: confirmed.filter((id) => id !== item.id),
+                        })
+                      }
+                      onConfirm={(same) =>
+                        changed({
+                          confirmed: same
+                            ? [...confirmed, item.id]
+                            : confirmed.filter((id) => id !== item.id),
+                        })
                       }
                     />
-                  </label>
-                ))}
+                  );
+                })}
               </fieldset>
               <label className="form-field">
                 <span>{t('assessment.evidence')}</span>
                 <textarea
-                  id={evidenceId(part.id)}
+                  id={`${assessmentId}-text-${part.id}`}
                   className="textarea"
-                  rows={4}
+                  rows={3}
                   maxLength={MAX_EVIDENCE_LENGTH}
                   aria-label={`${partTitle}: ${t('assessment.evidence')}`}
-                  aria-invalid={(showBlanks && isBlank(evidence[index])) || undefined}
                   value={evidence[index] ?? ''}
                   onChange={(event) =>
-                    changed(
-                      factAnswers,
-                      evidence.map((item, at) => (at === index ? event.target.value : item)),
-                    )
+                    changed({
+                      evidence: evidence.map((text, at) =>
+                        at === index ? event.target.value : text,
+                      ),
+                    })
                   }
                 />
               </label>
@@ -547,15 +513,37 @@ function LoadedAttemptForm({
         })}
       </ol>
 
-      {blankShown && (
-        <div className="blank-list" ref={blankList} tabIndex={-1} role="alert">
-          <p>
-            {t(blanks.length === 1 ? 'assessment.blanksOne' : 'assessment.blanks', {
-              count: blanks.length,
+      {checked !== null && (
+        <div
+          ref={summary}
+          tabIndex={-1}
+          role="status"
+          className={`check-summary ${enough ? 'question-right' : 'question-open'}`}
+        >
+          <p className="question-verdict">
+            {t('assessment.checkScore', {
+              correct: grade.correctChecks,
+              total: grade.totalChecks,
+              needed,
             })}
           </p>
+          <p>
+            {t(
+              !enough
+                ? 'assessment.checkMore'
+                : grade.missed.length === 0
+                  ? 'assessment.checkAll'
+                  : 'assessment.checkEnough',
+            )}
+          </p>
+        </div>
+      )}
+
+      {showBlanks && otherBlanks.length > 0 && (
+        <div className="blank-list" role="alert">
+          <p>{t('assessment.blanksOne')}</p>
           <ul>
-            {blanks.map((blank) => (
+            {otherBlanks.map((blank) => (
               <li key={blank.id}>
                 {/* The offline build keeps its route in the hash, so the link must not change it. */}
                 <a
@@ -581,39 +569,23 @@ function LoadedAttemptForm({
         </p>
       )}
 
-      {confirming ? (
-        <div
-          className="row-gap exercise-actions"
-          role="group"
-          aria-labelledby={`${assessmentId}-confirm`}
-          onKeyDown={(event) => {
-            if (event.key === 'Escape') cancel();
-          }}
-        >
-          <p id={`${assessmentId}-confirm`}>
-            {t('assessment.confirm', { variant, max: MAX_ATTEMPTS })}
-          </p>
-          <button ref={confirmButton} type="button" className="button" onClick={submit}>
-            {t('assessment.confirmYes', { variant })}
-          </button>
-          <button type="button" className="button button-ghost" onClick={cancel}>
-            {t('assessment.confirmNo')}
-          </button>
-        </div>
-      ) : (
-        <div className="row-gap exercise-actions">
-          <button ref={submitButton} type="button" className="button" onClick={ask}>
+      <div className="row-gap exercise-actions">
+        <button type="button" className={enough ? 'button button-ghost' : 'button'} onClick={check}>
+          {t('assessment.check')}
+        </button>
+        {enough && (
+          <button type="button" className="button" onClick={finish}>
             {submitLabel}
           </button>
-          <span className="section-count mono" role="status">
-            {saveState === 'none'
-              ? ''
-              : saveState === 'toolong'
-                ? t('assessment.draftTooLong')
-                : t(saveState === 'saved' ? 'exercise.saved' : 'exercise.saving')}
-          </span>
-        </div>
-      )}
+        )}
+        <span className="section-count mono" role="status">
+          {saveState === 'none'
+            ? ''
+            : saveState === 'toolong'
+              ? t('assessment.draftTooLong')
+              : t(saveState === 'saved' ? 'exercise.saved' : 'exercise.saving')}
+        </span>
+      </div>
     </section>
   );
 }

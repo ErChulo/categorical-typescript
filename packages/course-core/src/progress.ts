@@ -49,7 +49,7 @@ import {
 } from './schema.ts';
 
 /**
- * Version 8 adds the theme `system`. Version 7 adds waived prerequisites and earlier practice, so progress from before ADR 0027
+ * Version 9 adds the missed and confirmed questions of an attempt (ADR 0031). Version 8 adds the theme `system`. Version 7 adds waived prerequisites and earlier practice, so progress from before ADR 0027
  * still loads. Version 6 adds explicit chapter and run ids to archived progress entries. Version 5 added
  * archived module and capstone progress for chapter resets and course restarts. Version 4 added
  * capstone attempt history and nullable capstone passes. A capstone pass needs a reviewed
@@ -454,6 +454,9 @@ function sameAttempt(left: Attempt, right: Attempt): boolean {
   ) {
     return false;
   }
+  const sameList = (a: readonly string[] | undefined, b: readonly string[] | undefined): boolean =>
+    JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+  if (!sameList(left.missed, right.missed) || !sameList(left.confirmed, right.confirmed)) return false;
   if (
     left.criticalErrors.length !== right.criticalErrors.length ||
     left.reasons.length !== right.reasons.length ||

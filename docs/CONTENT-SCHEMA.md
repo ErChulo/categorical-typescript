@@ -268,3 +268,18 @@ production build too, so a broken course never shows a blank page.
 4. Add the concept ids and all sixteen IC elements. Mark an element `planned` until its evidence
 exists.
 5. Run `npm run validate:content`.
+
+## Questions of an assessment
+
+Each item of `checks` in `assessments.json` and `capstone-assessments.json` (ADR 0031):
+
+| Field | Meaning |
+|---|---|
+| `id` | Stable. Stored records name it |
+| `prompt` | The question in both languages |
+| `answers` | The accepted answers. The first one is the answer that the page shows |
+| `options` | Optional. A closed question: a list of `value` and `text`. `answers` holds one of the values |
+| `hint` | Optional. After a wrong answer. It never gives the answer |
+| `why` | Optional. After a right answer, and next to the expected answer |
+
+Do not list spellings of the same number or word. `answerMatch.ts` already accepts them.

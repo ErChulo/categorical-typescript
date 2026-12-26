@@ -12,11 +12,15 @@ Example: after teaching union syntax, ask why a leading `|` is permitted and whe
 
 ## Exercise
 
-State the objective, inputs, assumptions, units, constraints, expected artifact and applicable grading rules. Ask the learner to decide before revealing the solution. For a complete applied exercise retain S01–S08. For optional Excel labs retain self-checks without grades.
+Say what the learner will do and why it helps. Then give the inputs, assumptions, units and constraints, and what a finished answer looks like. Ask the learner to decide before revealing the solution. For a complete applied exercise retain S01–S08. For optional Excel labs retain self-checks without grades.
 
 ## Feedback
 
-Use observation → violated rule → next action. Example: “Your function reads data before checking the tag. The Absent branch has no declared data property. Narrow the union before accessing data.” Do not reveal the full answer in a first hint. Distinguish compiler errors, runtime errors and business-rule errors.
+Say what happened, why, and what to try next. Example: “Your function reads `data` before it knows which case it has. An absent record has no `data`, so there's nothing to read. Check the tag first, and TypeScript will let you in.” Distinguish compiler errors, runtime errors and business-rule errors.
+
+An assessment question has two texts. The `hint` appears after a wrong answer: it points at the step that usually goes wrong and never gives the answer. The `why` appears after a right one, or next to the expected answer: it gives the reasoning in one to three sentences, so that a learner who was wrong now understands.
+
+Ask about understanding, not about memory. A question about a compiler error asks what the compiler rejects and gives the choices; it does not ask for the number of the error.
 
 ## Dynamic visuals
 

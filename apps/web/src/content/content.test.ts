@@ -7,10 +7,10 @@ import {
   INSTRUCTIONAL_ELEMENTS,
   createEmptyRecord,
   evaluateExerciseBank,
-  factCheckErrors,
   gradeAttempt,
   gradeFactChecks,
   gradeReviewedAssessment,
+  matchAnswer,
   normalizeFactAnswer,
   parseAssessmentRegistry,
   parseCapstoneAssessmentRegistry,
@@ -21,6 +21,7 @@ import {
   validateCapstoneAssessments,
   validateConceptRegistry,
 } from '@ct/course-core';
+import { earlierGrade } from '@ct/course-core/earlier-grade';
 import manifestJson from '../../../../version.json';
 import featuresJson from '../../../../docs/typescript-features.json';
 import { pilotLearner } from './testAttempts.ts';
@@ -360,7 +361,7 @@ describe('reviewed pilot import contract', () => {
       if (assessment === undefined || testCase === undefined) {
         throw new Error(`the ${moduleId} assessment case must exist`);
       }
-      const grade = gradeReviewedAssessment(assessment.parts, testCase.exactAnswers);
+      const grade = earlierGrade(assessment.parts, testCase.exactAnswers);
       const result = gradeAttempt({
         assessmentId: moduleId,
         at: NOW,
@@ -725,20 +726,18 @@ for (const testCase of REVIEWED_ASSESSMENT_CASES) {
       ).toBe(true);
     });
 
-    it('scores a part at 20 only when both exact answers are correct', () => {
+    it('scores 100 with the ten answers and 90 with one wrong answer', () => {
       const current = requireAssessment();
       const full = gradeReviewedAssessment(current.parts, testCase.exactAnswers);
-      expect(full.score).toBe(100);
-      expect(full.scores.every((part) => part.points === 20)).toBe(true);
-      expect(full.criticalErrors).toEqual([]);
+      expect(full).toMatchObject({ score: 100, missed: [], confirmed: [] });
 
       const wrong = gradeReviewedAssessment(current.parts, {
         ...testCase.exactAnswers,
         [testCase.wrongAnswer.key]: testCase.wrongAnswer.value,
       });
-      expect(wrong.score).toBe(80);
-      expect(wrong.scores.filter((part) => part.points === 0)).toHaveLength(1);
-      expect(wrong.criticalErrors).toEqual([testCase.wrongAnswer.error]);
+      // ADR 0031: one of ten questions costs 10 points.
+      expect(wrong.score).toBe(90);
+      expect(wrong.missed).toEqual([testCase.wrongAnswer.key]);
     });
 
     it('does not print a part exact answer in that part rubric before an attempt', () => {
@@ -757,48 +756,47 @@ for (const testCase of REVIEWED_ASSESSMENT_CASES) {
 
     it('pins ten exact answers to the deterministic facts', () => {
       const current = requireAssessment();
-      expect(factCheckErrors(current.parts, testCase.exactAnswers)).toEqual([]);
-      expect(
-        gradeFactChecks(current.parts, testCase.exactAnswers).every((result) => result.correct),
-      ).toBe(true);
+      const missed = (answers: Record<string, string>) =>
+        gradeReviewedAssessment(current.parts, answers).missed;
+      expect(missed(testCase.exactAnswers)).toEqual([]);
       for (const alternative of testCase.acceptedVariants) {
-        expect(
-          factCheckErrors(current.parts, { ...testCase.exactAnswers, ...alternative }),
-        ).toEqual([]);
+        expect(missed({ ...testCase.exactAnswers, ...alternative })).toEqual([]);
       }
-      expect(
-        factCheckErrors(current.parts, {
-          ...testCase.exactAnswers,
-          [testCase.wrongAnswer.key]: testCase.wrongAnswer.value,
-        }),
-      ).toEqual([testCase.wrongAnswer.error]);
-    });
-
-    it('cannot pass with a wrong exact answer even when every rubric box is checked', () => {
-      const current = requireAssessment();
-      const grade = gradeReviewedAssessment(current.parts, {
-        ...testCase.exactAnswers,
-        ...testCase.blockedExactAnswer,
-      });
-      const scores = current.parts.map((part, index) => ({
-        part: part.id,
-        points: grade.scores[index]?.points ?? 0,
-        evidence: 'Work shown.',
-      }));
-      const result = gradeAttempt({
-        assessmentId: testCase.moduleId,
-        at: '2026-12-15T00:00:00.000Z',
-        variant: 1,
-        hintsUsed: 0,
-        scores,
-        criticalErrors: grade.criticalErrors,
-      });
-      expect(result.ok && result.attempt.score).toBe(80);
-      expect(result.ok && result.attempt.status).toBe('CRITICAL_ERROR');
-      expect(result.ok && result.attempt.passed).toBe(false);
     });
   });
 }
+
+describe('answers of all assessments (ADR 0031)', () => {
+  const all = [...ASSESSMENTS.values(), ...CAPSTONE_ASSESSMENTS.values()].flatMap((assessment) =>
+    assessment.parts.flatMap((part) => part.checks),
+  );
+
+  it('accepts each listed answer', () => {
+    const refused = all.flatMap((check) =>
+      check.answers
+        .filter((answer) => matchAnswer(check, answer) !== 'match')
+        .map((answer) => `${check.id}: ${answer}`),
+    );
+    expect(all.length).toBeGreaterThan(500);
+    expect(refused).toEqual([]);
+  });
+
+  it('refuses the next number and the opposite word', () => {
+    const accepted = all.flatMap((check) => {
+      if (check.options !== undefined) return [];
+      const first = check.answers[0]!;
+      const other = /^\d+$/.test(first)
+        ? String(Number(first) + 1)
+        : /^yes$/i.test(first)
+          ? 'no'
+          : /^no$/i.test(first)
+            ? 'yes'
+            : null;
+      return other !== null && matchAnswer(check, other) !== 'wrong' ? [`${check.id}: ${other}`] : [];
+    });
+    expect(accepted).toEqual([]);
+  });
+});
 
 describe('numbers of four digits or more', () => {
   it('accepts the English and the Spanish thousands separators', () => {

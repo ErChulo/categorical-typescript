@@ -88,7 +88,7 @@ docs/                     # requirements, architecture, ADRs, coverage, open ite
   portable. See ADR 0006.
 - Every written lesson is open. Start at M01. Prerequisites are advice for lessons, and they gate the
   pass of a module or a capstone.
-- To pass an assessment, give 10 of 10 exact answers and written evidence in each part. The course
+- To pass an assessment, get 8 of the 10 questions right. You can check and correct your answers as often as you like. The course
   does not grade the text.
 - Course completion = all written modules + C01 to C06. The course gives no certificate.
 - A capstone pass means: answers checked, code not verified. The page does not compile or run

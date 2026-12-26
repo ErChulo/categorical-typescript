@@ -112,3 +112,23 @@ describe('mismatchReason', () => {
     expect(mismatchReason(grading, text, finding)).toBe(reason);
   });
 });
+
+describe('equivalent commands (ADR 0031)', () => {
+  const passes = (accepted: string, given: string): boolean =>
+    checkExerciseAnswers({ steps: [{ accepts: [accepted] }] }, given).passed;
+
+  it('accepts options in another order, joined or apart, and an equal path', () => {
+    expect(passes('rm -r -f old', 'rm -fr ./old/')).toBe(true);
+    expect(passes('mkdir -p rules/2026', 'mkdir rules/2026 -p')).toBe(true);
+    expect(passes('ls -la', 'ls -a -l')).toBe(true);
+  });
+
+  it('keeps each difference that changes the work', () => {
+    expect(passes('rm -r old', 'rm -rf old')).toBe(false);
+    expect(passes('cp a b', 'cp b a')).toBe(false);
+    expect(passes('ls *.ts', 'ls "*.ts"')).toBe(false);
+    expect(passes('cd ~', 'cd "~"')).toBe(false);
+    expect(passes('rm -- -x', 'rm ./-x')).toBe(false);
+    expect(passes('rm -- -x', 'rm -x')).toBe(false);
+  });
+});

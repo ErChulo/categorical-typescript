@@ -6,11 +6,11 @@ import {
   COURSE_MODULES,
   addAttempt,
   gradeAttempt,
-  gradeReviewedAssessment,
   markLessonComplete,
   markModulePassed,
   type ProgressRecord,
 } from '@ct/course-core';
+import { earlierGrade } from '@ct/course-core/earlier-grade';
 import { PROGRESS_VALIDATION_CONTEXT } from '../content/progressContext.ts';
 import { STORAGE_KEY } from '../storage/progressStore.ts';
 import { pilotLearnerText } from '../content/testAttempts.ts';
@@ -48,7 +48,7 @@ function passReviewedModule(record: ProgressRecord, moduleId: string, at: string
       part.checks.map((check) => [check.id, check.answers[0] ?? '']),
     ),
   );
-  const grade = gradeReviewedAssessment(assessment.parts, answers);
+  const grade = earlierGrade(assessment.parts, answers);
   const graded = gradeAttempt({
     assessmentId: moduleId,
     at,
@@ -144,32 +144,10 @@ describe('ProgressProvider entry points', () => {
     await act(async () => {
       withWrongAnswers = api.submitAttempt('M13', forgedInput, {});
     });
-    expect(withWrongAnswers).toMatchObject({ ok: true });
-    const stored = latest?.record.modules['M13'];
-    expect(stored?.attempts).toHaveLength(1);
-    expect(stored?.attempts[0]).toMatchObject({
-      score: 0,
-      status: 'CRITICAL_ERROR',
-      passed: false,
-    });
-    expect(stored?.passedAt ?? null).toBeNull();
-
-    // A later variant with an earlier time passes grading but fails the stored-order gate.
-    let outOfOrder: unknown;
-    await act(async () => {
-      outOfOrder = api.submitAttempt(
-        'M13',
-        {
-          ...forgedInput,
-          at: '2000-01-01T00:00:00.000Z',
-          variant: 2,
-        },
-        {},
-      );
-    });
-    expect(outOfOrder).toMatchObject({ ok: false });
-    expect((outOfOrder as { error: string }).error).toContain('out of time order');
-    expect(latest?.record.modules['M13']?.attempts).toHaveLength(1);
+    // ADR 0031: the app grades the answers again and stores only a pass.
+    expect(withWrongAnswers).toMatchObject({ ok: false });
+    expect((withWrongAnswers as { error: string }).error).toContain('0 of 100');
+    expect(latest?.record.modules['M13']?.attempts ?? []).toHaveLength(0);
 
     let locked: unknown;
     await act(async () => {

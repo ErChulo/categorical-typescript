@@ -3,7 +3,7 @@
 For every learner-facing content item record ID, revision, language, classification, prerequisite IDs, sources, reviewer type, date, findings, disposition and evidence paths. Mark each applicable check PASS, FAIL or BLOCKED; justify non-applicability. A second pass by the same agent is not independent human review.
 
 - Objective is clear; entry assumptions and required prerequisites are taught.
-- Prose uses direct verbs, clear referents and stable terms; no filler or forced excitement.
+- The text follows `writing-rules.md`: a known problem first, the idea before its name, connected sentences, no filler or forced excitement.
 - Major abstraction follows a genuine need, alternatives, formal definition and practical benefit.
 - Symbols, equations, types, diagrams, units and code agree.
 - Mathematical assumptions, limitations and counterexamples are explicit.

@@ -21,7 +21,7 @@ Teach TypeScript, functional programming, type theory and applied category theor
 the learner can turn a written business rule into typed, tested code. The path starts at the
 terminal and ends with a working actuarial software project.
 
-Success: the learner completes the modules, passes the module assessments (10 of 10
+Success: the learner completes the modules, passes the module assessments (8 of 10
 exact answers) and builds the capstone projects. Nothing reaches PASSED without assessment evidence.
 Capabilities and Constraints lists what exists today.
 
@@ -69,8 +69,8 @@ offline.
 - Authored content: 87 draft lessons across modules 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42 and 43.
   Each of these modules has one assessment. Agents wrote all of it. A second agent
   reviewed it. No human review or Spanish certification is claimed.
-- An assessment has five parts and 10 exact answers. A pass needs 10 of 10 and written evidence in
-  each part. A learner has three attempts for each cycle. Practice sets store no grades.
+- An assessment has five parts and 10 questions. A pass needs 8 of 10, and the learner checks and corrects
+  the answers without a limit (ADR 0031). Practice sets store no grades.
 - Course completion = all written modules + C01 to C06, and it is reachable. No certificate exists.
 - All 12 capstones have a brief in both languages on their page, also offline, and an assessment. A
   pass means: answers checked, code not verified. C01 has a test file for download.
@@ -125,8 +125,7 @@ current counts.
 4. The product works offline, keeps data local, and never hides a failure behind a blank screen.
 5. Bilingual parity is a requirement of the content model, not a translation pass at the end.
 6. Progress is earned. Reviewed assessment evidence, complete authored lessons and passed
-   prerequisites gate a module pass. Reference answers stay locked until a pass or
-   three attempts. Lessons and previews are open. Local checks reject forged or inconsistent records, and the product states
+   prerequisites gate a module pass. Reference answers stay locked until a pass. Lessons and previews are open. Local checks reject forged or inconsistent records, and the product states
    their client-side limits plainly.
 
 ## Accessibility & Inclusion

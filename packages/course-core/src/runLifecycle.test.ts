@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { earlierGrade } from './earlierGrade.ts';
 import {
-  gradeReviewedAssessment,
   type AssessmentDefinition,
   type CapstoneAssessmentDefinition,
 } from './assessment.ts';
@@ -142,7 +142,7 @@ function passModule(record: ProgressRecord, moduleId: 'M13' | 'M14', at: string)
       part.checks.map((check) => [check.id, check.answers[0] ?? '']),
     ),
   );
-  const grade = gradeReviewedAssessment(assessment.parts, responses);
+  const grade = earlierGrade(assessment.parts, responses);
   const graded = gradeAttempt({
     assessmentId: moduleId,
     at,
@@ -169,7 +169,7 @@ function passCapstone(record: ProgressRecord, at: string): ProgressRecord {
       part.checks.map((check) => [check.id, check.answers[0] ?? '']),
     ),
   );
-  const grade = gradeReviewedAssessment(CAPSTONE_ASSESSMENT.parts, responses);
+  const grade = earlierGrade(CAPSTONE_ASSESSMENT.parts, responses);
   const graded = gradeAttempt({
     assessmentId: 'C01',
     at,

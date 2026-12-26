@@ -37,9 +37,13 @@ const WRITTEN = writtenModules(COURSE_MODULES).map((module) => ({
 async function answerEverything(page: Page, id: string): Promise<void> {
   const answers = ANSWERS.get(id) ?? [];
   expect(answers, `${id} answers`).toHaveLength(10);
-  const inputs = page.locator('.fact-check-input');
-  await expect(inputs).toHaveCount(10);
-  for (const [index, answer] of answers.entries()) await inputs.nth(index).fill(answer);
+  const questions = page.locator('.question');
+  await expect(questions).toHaveCount(10);
+  for (const [index, answer] of answers.entries()) {
+    const typed = questions.nth(index).locator('.fact-check-input');
+    if ((await typed.count()) === 1) await typed.fill(answer);
+    else await questions.nth(index).locator(`input[type="radio"][value="${answer}"]`).check();
+  }
   const evidence = page.locator('.assessment-part textarea, .assessment-parts textarea');
   await expect(evidence).toHaveCount(5);
   for (let index = 0; index < 5; index += 1) await evidence.nth(index).fill('Work shown.');
@@ -82,8 +86,8 @@ test('a new learner follows the dashboard from M01 to course completion', async 
     await page.goto('/en/dashboard');
     await page.getByRole('link', { name: `${module.id} assessment →` }).click();
     await answerEverything(page, module.id);
-    await page.getByRole('button', { name: 'Submit attempt' }).click();
-    await page.getByRole('button', { name: /^Yes, use attempt/ }).click();
+    await page.getByRole('button', { name: 'Check my answers' }).click();
+    await page.getByRole('button', { name: 'Finish and record my result' }).click();
     await expect(page.getByRole('heading', { name: `You passed ${module.id}` })).toBeVisible();
     path.push(module.id);
   }
@@ -100,8 +104,8 @@ test('a new learner follows the dashboard from M01 to course completion', async 
     await answerEverything(page, id);
     await page.getByLabel('Evidence and notes').fill('Ran npx tsc --noEmit and my tests.');
     await expect(page.getByRole('status').filter({ hasText: /^Saved$/ }).first()).toBeVisible();
-    await page.getByRole('button', { name: 'Submit capstone attempt' }).click();
-    await page.getByRole('button', { name: /^Yes, use attempt/ }).click();
+    await page.getByRole('button', { name: 'Check my answers' }).click();
+    await page.getByRole('button', { name: 'Finish and record my result' }).click();
     await expect(
       page.getByText(`Capstone ${id} is passed: answers checked, code not verified.`),
     ).toBeVisible();

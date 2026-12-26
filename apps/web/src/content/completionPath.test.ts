@@ -7,7 +7,6 @@ import {
   completionState,
   createEmptyRecord,
   gradeAttempt,
-  gradeReviewedAssessment,
   markCapstonePassed,
   markLessonComplete,
   markModulePassed,
@@ -19,6 +18,7 @@ import {
   type ProgressImportContext,
   type ProgressRecord,
 } from '@ct/course-core';
+import { earlierGrade } from '@ct/course-core/earlier-grade';
 import { describe, expect, it } from 'vitest';
 import { CAPSTONE_ASSESSMENTS } from './index.ts';
 import { PROGRESS_VALIDATION_CONTEXT } from './progressContext.ts';
@@ -67,7 +67,7 @@ function finishCourse(context: ProgressImportContext): ProgressRecord {
   for (const capstone of requiredCapstones(CAPSTONES)) {
     const assessment = CAPSTONE_ASSESSMENTS.get(capstone.id);
     if (assessment === undefined) throw new Error(`missing ${capstone.id} assessment`);
-    const grade = gradeReviewedAssessment(
+    const grade = earlierGrade(
       assessment.parts,
       Object.fromEntries(
         assessment.parts.flatMap((part) =>

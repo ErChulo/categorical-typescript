@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  factCheckErrors,
   gradeFactChecks,
   gradeReviewedAssessment,
   parseAssessmentRegistry,
@@ -203,29 +202,30 @@ const rightAnswers = (parts: readonly AssessmentPart[]): Record<string, string> 
     ),
   );
 
-describe('reviewed scoring', () => {
-  it('gives each part 20 points only when every exact answer in it is correct', () => {
-    const parts = Array.from({ length: 5 }, (_, index) => part(index + 1));
-    const answers = rightAnswers(parts);
+describe('assessment scoring', () => {
+  const parts = Array.from({ length: 5 }, (_, index) => part(index + 1));
+  const answers = rightAnswers(parts);
+
+  it('gives each question 10 points', () => {
     const allRight = gradeReviewedAssessment(parts, answers);
     expect(allRight.score).toBe(100);
-    expect(allRight.scores.map((item) => item.points)).toEqual([20, 20, 20, 20, 20]);
-    expect(allRight.criticalErrors).toEqual([]);
+    expect(allRight.missed).toEqual([]);
 
-    const oneWrong = gradeReviewedAssessment(parts, { ...answers, 'check-2-a': '0' });
-    expect(oneWrong.score).toBe(80);
-    expect(oneWrong.scores.map((item) => item.points)).toEqual([20, 0, 20, 20, 20]);
-    expect(oneWrong.criticalErrors).toEqual([
-      'Part part-2, check check-2-a: wrong answer.',
-    ]);
-
-    const oneBlank = gradeReviewedAssessment(parts, { ...answers, 'check-4-b': '' });
-    expect(oneBlank.score).toBe(80);
-    expect(oneBlank.scores[3]).toMatchObject({ points: 0, correctChecks: 1, totalChecks: 2 });
-    expect(oneBlank.criticalErrors).toEqual(['Part part-4, check check-4-b: no answer.']);
+    // Two questions share the 20 points of a part, so one miss costs 10 points.
+    const twoMissed = gradeReviewedAssessment(parts, { ...answers, 'check-2-a': '0', 'check-4-b': '' });
+    expect(twoMissed.scores.map((item) => item.points)).toEqual([20, 10, 20, 10, 20]);
+    expect(twoMissed).toMatchObject({ score: 80, correctChecks: 8, totalChecks: 10 });
+    expect(twoMissed.missed).toEqual(['check-2-a', 'check-4-b']);
   });
 
-  it('recomputes reviewed scores from exact answers and ignores self-awarded points', () => {
+  it('counts a confirmation only for an answer with a doubt', () => {
+    const given = { ...answers, 'check-1-a': 'about 15625', 'check-1-b': '99', 'check-2-a': '' };
+    const grade = gradeReviewedAssessment(parts, given, ['check-1-a', 'check-1-b', 'check-2-a']);
+    expect(grade.confirmed).toEqual(['check-1-a']);
+    expect(grade.missed).toEqual(['check-1-b', 'check-2-a']);
+  });
+
+  it('recomputes the scores from the answers and ignores self-awarded points', () => {
     const parsed = parseAssessmentRegistry(registry());
     if (!parsed.ok) throw new Error('fixture assessment did not parse');
     const current = parsed.assessments[0]!;
@@ -234,113 +234,40 @@ describe('reviewed scoring', () => {
       at: '2026-12-15T00:00:00.000Z',
       variant: 1 as const,
       hintsUsed: 0,
-      scores: current.parts.map((item) => ({
-        part: item.id,
-        points: 20,
-        evidence: `Evidence for ${item.id}.`,
-      })),
-      criticalErrors: [] as string[],
+      scores: current.parts.map((item) => ({ part: item.id, points: 20, evidence: '' })),
+      criticalErrors: ['Made up.'],
+      confirmed: ['check-1-a'],
     };
-    const answers = rightAnswers(current.parts);
     const rebuilt = reviewedAttemptInput(current, selfAwarded, {
-      ...answers,
+      ...rightAnswers(current.parts),
       'check-1-a': '0',
     });
-    expect(rebuilt.scores.map((item) => item.points)).toEqual([0, 20, 20, 20, 20]);
-    expect(rebuilt.criticalErrors).toEqual(['Part part-1, check check-1-a: wrong answer.']);
+    expect(rebuilt.scores.map((item) => item.points)).toEqual([10, 20, 20, 20, 20]);
+    expect(rebuilt).toMatchObject({ criticalErrors: [], missed: ['check-1-a'], confirmed: [] });
     const graded = gradeAttempt(rebuilt);
-    expect(graded.ok && graded.attempt.score).toBe(80);
-    expect(graded.ok && graded.attempt.passed).toBe(false);
-    expect(graded.ok && graded.attempt.status).toBe('CRITICAL_ERROR');
-
-    const tamperedEvidence = reviewedAttemptInput(
-      current,
-      { ...selfAwarded, scores: selfAwarded.scores.map((item) => ({ ...item, part: 'fake' })) },
-      answers,
-    );
-    const missing = gradeAttempt(tamperedEvidence);
-    expect(missing.ok && missing.attempt.status).toBe('MISSING_EVIDENCE');
-  });
-
-  it('scores a wrong answer below the pass mark even when all rubric points exist', () => {
-    const parts = Array.from({ length: 5 }, (_, index) => part(index + 1));
-    const answers = rightAnswers(parts);
-    const grade = gradeReviewedAssessment(parts, { ...answers, 'check-1-a': '0' });
-    const scores = grade.scores.map((item) => ({
-      part: item.part,
-      points: item.points,
-      evidence: 'Work shown.',
-    }));
-    const result = gradeAttempt({
-      assessmentId: 'M14',
-      at: '2026-12-15T00:00:00.000Z',
-      variant: 1,
-      hintsUsed: 0,
-      scores,
-      criticalErrors: grade.criticalErrors,
-    });
-    expect(result.ok && result.attempt.score).toBe(80);
-    expect(result.ok && result.attempt.status).toBe('CRITICAL_ERROR');
-    expect(result.ok && result.attempt.passed).toBe(false);
+    expect(graded.ok && graded.attempt).toMatchObject({ score: 90, passed: true });
   });
 });
 
-describe('exact-answer checks', () => {
-  it('compares normalized short answers and accepts listed forms', () => {
-    const results = gradeFactChecks([part(1)], { 'check-1-a': ' 15,625 ', 'check-1-b': '100' });
+describe('question checks', () => {
+  it('accepts listed forms and reports the kind of each result', () => {
+    const results = gradeFactChecks([part(1)], { 'check-1-a': ' 15,625 ', 'check-1-b': 'one hundred' });
     expect(results).toEqual([
-      { partId: 'part-1', checkId: 'check-1-a', correct: true, blank: false },
-      { partId: 'part-1', checkId: 'check-1-b', correct: true, blank: false },
-    ]);
-    const upper = gradeFactChecks(
-      [{ ...part(1), checks: [{ id: 'code', prompt: text, answers: ['TS2345'] }] }],
-      { code: ' ts2345 ' },
-    );
-    expect(upper[0]?.correct).toBe(true);
-  });
-
-  it('lists one critical error for a blank answer and one for a wrong answer', () => {
-    expect(factCheckErrors([part(1)], { 'check-1-a': '', 'check-1-b': '99' })).toEqual([
-      'Part part-1, check check-1-a: no answer.',
-      'Part part-1, check check-1-b: wrong answer.',
+      { partId: 'part-1', checkId: 'check-1-a', result: 'match', correct: true, confirmed: false },
+      { partId: 'part-1', checkId: 'check-1-b', result: 'unsure', correct: false, confirmed: false },
     ]);
   });
 
-  it('blocks a pass when an exact answer is wrong or blank', () => {
-    const parts = Array.from({ length: 5 }, (_, index) => part(index + 1));
-    const right = rightAnswers(parts);
-    const scoresFor = (grade: ReturnType<typeof gradeReviewedAssessment>) =>
-      grade.scores.map((item) => ({
-        part: item.part,
-        points: item.points,
-        evidence: 'Work shown.',
-      }));
-    const base = {
-      assessmentId: 'M14',
-      at: '2026-12-15T00:00:00.000Z',
-      variant: 1 as const,
-      hintsUsed: 0,
+  it('requires a closed question to hold its own answer', () => {
+    const raw = registry() as { assessments: { parts: { checks: unknown[] }[] }[] };
+    const option = (value: string) => ({ value, text });
+    const withCheck = (answers: string[], options: unknown[]) => {
+      const copy = JSON.parse(JSON.stringify(raw)) as typeof raw;
+      copy.assessments[0]!.parts[0]!.checks[0] = { id: 'closed', prompt: text, answers, options };
+      return parseAssessmentRegistry(copy).ok;
     };
-    const rightGrade = gradeReviewedAssessment(parts, right);
-    const passed = gradeAttempt({
-      ...base,
-      scores: scoresFor(rightGrade),
-      criticalErrors: rightGrade.criticalErrors,
-    });
-    expect(passed.ok && passed.attempt.score).toBe(100);
-    expect(passed.ok && passed.attempt.status).toBe('PASSED');
-
-    const blockedGrade = gradeReviewedAssessment(parts, { ...right, 'check-1-a': '0' });
-    const blocked = gradeAttempt({
-      ...base,
-      scores: scoresFor(blockedGrade),
-      criticalErrors: blockedGrade.criticalErrors,
-    });
-    expect(blocked.ok && blocked.attempt.score).toBe(80);
-    expect(blocked.ok && blocked.attempt.status).toBe('CRITICAL_ERROR');
-    expect(blocked.ok && blocked.attempt.passed).toBe(false);
-    expect(factCheckErrors(parts, { ...right, 'check-1-b': '' })).toEqual([
-      'Part part-1, check check-1-b: no answer.',
-    ]);
+    expect(withCheck(['a'], [option('a'), option('b')])).toBe(true);
+    expect(withCheck(['c'], [option('a'), option('b')])).toBe(false);
+    expect(withCheck(['a'], [option('a'), option('a')])).toBe(false);
   });
 });

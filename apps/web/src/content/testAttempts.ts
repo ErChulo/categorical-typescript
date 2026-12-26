@@ -2,11 +2,11 @@ import {
   COURSE_REVISION,
   createEmptyRecord,
   gradeAttempt,
-  gradeReviewedAssessment,
   serializeProgress,
   type Attempt,
   type ProgressRecord,
 } from '@ct/course-core';
+import { earlierGrade } from '@ct/course-core/earlier-grade';
 import { getAssessment } from './index.ts';
 
 /**
@@ -40,7 +40,7 @@ export function moduleAttemptForTest(
       part.checks.map((check) => [check.id, index < wrongParts ? '' : (check.answers[0] ?? '')]),
     ),
   );
-  const grade = gradeReviewedAssessment(assessment.parts, answers);
+  const grade = earlierGrade(assessment.parts, answers);
   const result = gradeAttempt({
     assessmentId: moduleId,
     at,

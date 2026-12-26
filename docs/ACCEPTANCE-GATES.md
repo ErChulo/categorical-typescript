@@ -126,7 +126,7 @@ AMD-003 supersedes the exercise-origin rules of AMD-002. Read them together:
 | G23.07 | Domain formulas, rules and results validated | No domain formula exists in the app | NOT VERIFIED |
 | G23.08 | Compiler and execution tests pass under the pinned version | The workbench loads the pinned 7.1.2 compiler, shows its diagnostics with part and line, and runs the output in the sandbox (ADR 0030). `tests/e2e/compiler.spec.ts` and `apps/web/src/lab/compilerSession.test.mjs`. The course exercises do not run code | PARTIAL: workbench only |
 | G23.09 | Both languages have equivalent content, provenance and assessment | Every authored lesson carries a provenance record in both languages; provenance is per lesson, not per exercise, and no graded assessment is published | NOT VERIFIED |
-| G23.10 | Prerequisite and grading regression tests pass | Tests cover module, capstone and assessment prerequisites, roadmap modules that the gate skips, 10 of 10 grading, import checks and progress migration (`progress.test.ts`, `importValidation.test.ts`, `completionPath.test.ts`) | PARTIAL |
+| G23.10 | Prerequisite and grading regression tests pass | Tests cover module, capstone and assessment prerequisites, roadmap modules that the gate skips, 8 of 10 grading (ADR 0031), import checks and progress migration (`progress.test.ts`, `importValidation.test.ts`, `completionPath.test.ts`) | PARTIAL |
 
 ## G24 — Visual-first modeling (AMD-004)
 
