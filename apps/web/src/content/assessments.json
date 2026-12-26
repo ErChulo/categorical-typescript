@@ -8574,12 +8574,12 @@
         {
           "id": "direction-of-export",
           "title": {
-            "en": "Find the direction of three types",
-            "es": "Encuentra la dirección de tres tipos"
+            "en": "Machine, bin or store?",
+            "es": "¿Máquina, cubo o almacén?"
           },
           "prompt": {
-            "en": "Let `Manager` extend `Employee` with one more field. Let `Load<A> = () => A`, `Print<A> = (value: A) => string` and `Change<A> = (value: A) => A`. With `strict`, say for each type if it is covariant, contravariant or invariant in `A`. Give one correct assignment for each type that has a direction.",
-            "es": "Sea `Manager` una extensión de `Employee` con un campo más. Sean `Load<A> = () => A`, `Print<A> = (value: A) => string` y `Change<A> = (value: A) => A`. Con `strict`, di si cada tipo es covariante, contravariante o invariante en `A`. Da una asignación correcta de cada tipo que tiene una dirección."
+            "en": "A `Manager` is an `Employee` with one field more. Look at three types: `Load<A> = () => A`, `Print<A> = (value: A) => string` and `Change<A> = (value: A) => A`. We use `strict`. For each of them, does the arrow from `Manager` to `Employee` keep its direction, turn round or disappear? Use the words covariant, contravariant and invariant. Where there is an arrow, write down an assignment that's allowed.",
+            "es": "Un `Manager` es un `Employee` con un campo más. Mira tres tipos: `Load<A> = () => A`, `Print<A> = (value: A) => string` y `Change<A> = (value: A) => A`. Usamos `strict`. En cada uno, ¿la flecha de `Manager` a `Employee` conserva su dirección, se da la vuelta o desaparece? Usa las palabras covariante, contravariante e invariante. Donde haya una flecha, escribe una asignación permitida."
           },
           "bankItemIds": [
             "B-TS11-0006"
@@ -8589,32 +8589,32 @@
               "id": "load",
               "points": 5,
               "text": {
-                "en": "Finds the direction of `Load`.",
-                "es": "Encuentra la dirección de `Load`."
+                "en": "You see that `Load` only hands values out, and name its direction.",
+                "es": "Ves que `Load` solo entrega valores y nombras su dirección."
               }
             },
             {
               "id": "print",
               "points": 5,
               "text": {
-                "en": "Finds the direction of `Print`.",
-                "es": "Encuentra la dirección de `Print`."
+                "en": "You see that `Print` only takes values in, and name its direction.",
+                "es": "Ves que `Print` solo recibe valores y nombras su dirección."
               }
             },
             {
               "id": "change",
               "points": 5,
               "text": {
-                "en": "Says that `Change` is invariant.",
-                "es": "Dice que `Change` es invariante."
+                "en": "You explain why `Change` has neither direction.",
+                "es": "Explicas por qué `Change` se queda sin dirección."
               }
             },
             {
               "id": "examples",
               "points": 5,
               "text": {
-                "en": "Gives two correct assignments.",
-                "es": "Da dos asignaciones correctas."
+                "en": "You write an allowed assignment for each of the first two types.",
+                "es": "Escribes una asignación permitida para cada uno de los primeros tipos."
               }
             }
           ],
@@ -8622,36 +8622,52 @@
             {
               "id": "print-manager-for-employee",
               "prompt": {
-                "en": "Is `Print<Manager>` assignable to `Print<Employee>`? Answer yes or no.",
-                "es": "¿Es `Print<Manager>` asignable a `Print<Employee>`? Responde sí o no."
+                "en": "Can a `Print<Manager>` stand in for a `Print<Employee>`?",
+                "es": "¿Puede un `Print<Manager>` ocupar el lugar de un `Print<Employee>`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "Whoever wants a `Print<Employee>` will hand it any employee. Can this printer cope with all of them?",
+                "es": "Quien quiere un `Print<Employee>` le entregará cualquier empleado. ¿Puede esta impresora con todos?"
+              },
+              "why": {
+                "en": "It may want to print the extra field of a manager, and an ordinary employee doesn't have it.",
+                "es": "Quizá quiera imprimir el campo de más de un `Manager`, y un empleado corriente no lo tiene."
+              }
             },
             {
               "id": "load-manager-for-employee",
               "prompt": {
-                "en": "Is `Load<Manager>` assignable to `Load<Employee>`? Answer yes or no.",
-                "es": "¿Es `Load<Manager>` asignable a `Load<Employee>`? Responde sí o no."
+                "en": "Can a `Load<Manager>` stand in for a `Load<Employee>`?",
+                "es": "¿Puede un `Load<Manager>` ocupar el lugar de un `Load<Employee>`?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "Whoever wants an employee gets a manager. Will they miss anything?",
+                "es": "Quien quiere un empleado recibe un `Manager`. ¿Echará algo de menos?"
+              },
+              "why": {
+                "en": "Every manager is an employee, so whatever comes out is good enough.",
+                "es": "Todo `Manager` es un `Employee`, así que lo que sale siempre vale."
+              }
             }
           ]
         },
         {
           "id": "sign-rule",
           "title": {
-            "en": "Multiply the signs",
-            "es": "Multiplica los signos"
+            "en": "Minus times minus",
+            "es": "Menos por menos"
           },
           "prompt": {
-            "en": "Give an output position the sign + and an input position the sign −. For a function in a function, multiply the signs. Find the sign of `A` in these types, with `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` and `F3<A> = (make: () => A) => void`. Say which types are covariant.",
-            "es": "Da a una posición de salida el signo + y a una posición de entrada el signo −. En una función dentro de una función, multiplica los signos. Encuentra el signo de `A` en estos tipos, con `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` y `F3<A> = (make: () => A) => void`. Di qué tipos son covariantes."
+            "en": "Values that come out get a plus, and values that go in get a minus. When a function sits inside another one, multiply the signs. Which sign does `A` have in `F1<A> = (done: (value: A) => void) => void`, in `F2<A> = () => (value: A) => void` and in `F3<A> = (make: () => A) => void`, with `strict`? Which of the three types keep the direction of the arrow, and which turn it round?",
+            "es": "Los valores que salen llevan un más, y los que entran, un menos. Cuando una función está dentro de otra, multiplica los signos. ¿Qué signo tiene `A` en `F1<A> = (done: (value: A) => void) => void`, en `F2<A> = () => (value: A) => void` y en `F3<A> = (make: () => A) => void`, con `strict`? ¿Cuáles de los tres tipos conservan la dirección de la flecha y cuáles le dan la vuelta?"
           },
           "bankItemIds": [
             "B-MA02-0036"
@@ -8661,32 +8677,32 @@
               "id": "f1",
               "points": 5,
               "text": {
-                "en": "Multiplies two negative signs in `F1`.",
-                "es": "Multiplica dos signos negativos en `F1`."
+                "en": "You multiply the two signs in the first type.",
+                "es": "Multiplicas los signos en el primer tipo."
               }
             },
             {
               "id": "f2",
               "points": 5,
               "text": {
-                "en": "Finds − in `F2`.",
-                "es": "Encuentra − en `F2`."
+                "en": "You find the sign in `F2`.",
+                "es": "Encuentras el signo en `F2`."
               }
             },
             {
               "id": "f3",
               "points": 5,
               "text": {
-                "en": "Finds − in `F3`.",
-                "es": "Encuentra − en `F3`."
+                "en": "You find the sign in `F3`.",
+                "es": "Encuentras el signo en `F3`."
               }
             },
             {
               "id": "names",
               "points": 5,
               "text": {
-                "en": "Uses the words covariant and contravariant correctly.",
-                "es": "Usa bien las palabras covariante y contravariante."
+                "en": "You translate each sign into the right word, covariant or contravariant.",
+                "es": "Traduces cada signo a la palabra correcta, covariante o contravariante."
               }
             }
           ],
@@ -8694,39 +8710,55 @@
             {
               "id": "covariant-type-count",
               "prompt": {
-                "en": "How many of the three types are covariant in `A`? Give a number.",
-                "es": "¿Cuántos de los tres tipos son covariantes en `A`? Da un número."
+                "en": "How many of the three types are covariant in `A`?",
+                "es": "¿Cuántos de los tres tipos son covariantes en `A`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Covariant means that the product is a plus. When do two signs give a plus?",
+                "es": "Covariante significa que el producto es un más. ¿Cuándo dan un más dos signos?"
+              },
+              "why": {
+                "en": "Only `F1`: in, and in again, gives (−)(−) = +. In the other two there's exactly one minus, and it stays.",
+                "es": "Solo `F1`: entra, y vuelve a entrar, da (−)(−) = +. En los otros dos hay exactamente un menos, y se queda."
+              }
             },
             {
               "id": "callback-direction-correct",
               "prompt": {
-                "en": "`Manager` extends `Employee` with one more field. Is `F1<Manager>` assignable to `F1<Employee>`? Answer yes or no.",
-                "es": "`Manager` extiende `Employee` con un campo más. ¿Es `F1<Manager>` asignable a `F1<Employee>`? Responde sí o no."
+                "en": "A `Manager` is an `Employee` with one field more. Can an `F1<Manager>` stand in for an `F1<Employee>`?",
+                "es": "Un `Manager` es un `Employee` con un campo más. ¿Puede un `F1<Manager>` ocupar el lugar de un `F1<Employee>`?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "What does a plus say about the direction of the arrow?",
+                "es": "¿Qué dice un más sobre la dirección de la flecha?"
+              },
+              "why": {
+                "en": "With a plus, the arrow keeps its direction. `F1<Manager>` will show managers to your function, and it can handle any employee.",
+                "es": "Con un más, la flecha conserva su dirección. `F1<Manager>` le enseñará a tu función un `Manager`, y ella puede con cualquier `Employee`."
+              }
             }
           ]
         },
         {
           "id": "reuse-claim-check",
           "title": {
-            "en": "Use a general check again",
-            "es": "Usa otra vez una comprobación general"
+            "en": "A check for every claim, used on travel claims",
+            "es": "Una comprobación para todas, usada con las de viaje"
           },
           "prompt": {
-            "en": "Fictional rule: \"Each claim has an amount of more than 0 cents. A travel claim also has a distance of more than 0 km.\" Let `Check<A> = (value: A) => readonly string[]`. Write the two checks and a function that gives all the problems of a travel claim. Say why the check for all claims is permitted there.",
-            "es": "Regla ficticia: «Cada reclamación tiene un importe de más de 0 céntimos. Una reclamación de viaje tiene además una distancia de más de 0 km». Sea `Check<A> = (value: A) => readonly string[]`. Escribe las dos comprobaciones y una función que dé todos los problemas de una reclamación de viaje. Di por qué la comprobación de todas las reclamaciones está permitida ahí."
+            "en": "A fictional rule says: \"Each claim has an amount of more than 0 cents. A travel claim also has a distance of more than 0 km.\" With `Check<A> = (value: A) => readonly string[]`, write one check for the amount and one for the distance. Then write a function that gives all the problems of a travel claim. Why may you use the check for all claims there?",
+            "es": "Una regla ficticia dice: «Cada reclamación tiene un importe de más de 0 céntimos. Una reclamación de viaje tiene además una distancia de más de 0 km». Con `Check<A> = (value: A) => readonly string[]`, escribe una comprobación para el importe y otra para la distancia. Escribe después una función que dé todos los problemas de una reclamación de viaje. ¿Por qué puedes usar ahí la comprobación para todas las reclamaciones?"
           },
           "bankItemIds": [
             "B-TS10-0007"
@@ -8736,32 +8768,32 @@
               "id": "checks",
               "points": 5,
               "text": {
-                "en": "Writes one check for each sentence.",
-                "es": "Escribe una comprobación para cada frase."
+                "en": "You write a check for each sentence of the rule.",
+                "es": "Escribes una comprobación para cada frase de la regla."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Rejects 0 in the two checks.",
-                "es": "Rechaza 0 en las dos comprobaciones."
+                "en": "You make sure that zero is a problem in either check.",
+                "es": "Te aseguras de que el cero sea un problema en cualquiera de ellas."
               }
             },
             {
               "id": "join",
               "points": 5,
               "text": {
-                "en": "Joins the problems in one list.",
-                "es": "Une los problemas en una lista."
+                "en": "You collect all the problems in a single list.",
+                "es": "Reúnes todos los problemas en una sola lista."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Gives the reason with the smaller type.",
-                "es": "Da la razón con el tipo más pequeño."
+                "en": "You explain that every travel claim is a claim, so the general check can handle it.",
+                "es": "Explicas que toda reclamación de viaje es una reclamación, así que la comprobación general puede con ella."
               }
             }
           ],
@@ -8769,36 +8801,52 @@
             {
               "id": "travel-problem-count",
               "prompt": {
-                "en": "How many problems does your function give for a travel claim with an amount of 0 and a distance of 0? Give a number.",
-                "es": "¿Cuántos problemas da tu función con una reclamación de viaje con importe 0 y distancia 0? Da un número."
+                "en": "A travel claim has the amount 0 and the distance 0. How many problems does your function find?",
+                "es": "Una reclamación de viaje tiene importe 0 y distancia 0. ¿Cuántos problemas encuentra tu función?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "The rule says \"more than 0\" in each sentence. Go through them one at a time.",
+                "es": "La regla dice «más de 0» en cada frase. Repásalas de una en una."
+              },
+              "why": {
+                "en": "0 isn't more than 0, so both checks report a problem, and `flatMap` puts them in one list.",
+                "es": "0 no es más que 0, así que las dos comprobaciones informan de un problema, y `flatMap` los reúne en una lista."
+              }
             },
             {
               "id": "travel-check-on-all-claims",
               "prompt": {
-                "en": "With `strict`, does a list of type `Check<Claim>[]` accept the check of the distance? Answer yes or no.",
-                "es": "Con `strict`, ¿acepta una lista de tipo `Check<Claim>[]` la comprobación de la distancia? Responde sí o no."
+                "en": "With `strict`, may the check for the distance go into a list of type `Check<Claim>[]`?",
+                "es": "Con `strict`, ¿puede entrar la comprobación de la distancia en una lista de tipo `Check<Claim>[]`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "A `Check<Claim>` has to cope with every claim. Does every claim have a distance?",
+                "es": "Un `Check<Claim>` tiene que poder con cualquier reclamación. ¿Tienen todas una distancia?"
+              },
+              "why": {
+                "en": "It reads a distance, and an ordinary claim hasn't got one. The arrow only goes from the general check to the special one.",
+                "es": "Lee una distancia, y una reclamación corriente no la tiene. La flecha solo va de la comprobación general a la especial."
+              }
             }
           ]
         },
         {
           "id": "wide-list-push",
           "title": {
-            "en": "Follow a value into the wrong list",
-            "es": "Sigue un valor hasta la lista incorrecta"
+            "en": "Two names for one list",
+            "es": "Dos nombres para una lista"
           },
           "prompt": {
-            "en": "The code is `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Say if it compiles with `strict`. Give the length of `paid`, and the result of `paid[0].cents + paid[1].cents`. Then change one type so that the compiler finds the error.",
-            "es": "El código es `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Di si compila con `strict`. Da la longitud de `paid` y el resultado de `paid[0].cents + paid[1].cents`. Después cambia un tipo para que el compilador encuentre el error."
+            "en": "Follow this code: `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Does it compile with `strict`? How long is `paid` afterwards, and what's `paid[0].cents + paid[1].cents`? Which single type would you change so that the compiler finds the mistake?",
+            "es": "Sigue este código: `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. ¿Compila con `strict`? ¿Qué longitud tiene `paid` después y cuánto es `paid[0].cents + paid[1].cents`? ¿Qué único tipo cambiarías para que el compilador encuentre el error?"
           },
           "bankItemIds": [
             "B-TS11-0007"
@@ -8808,32 +8856,32 @@
               "id": "compiles",
               "points": 5,
               "text": {
-                "en": "Says that the code compiles.",
-                "es": "Dice que el código compila."
+                "en": "You say what the compiler thinks of this code.",
+                "es": "Dices qué opina el compilador de este código."
               }
             },
             {
               "id": "same",
               "points": 5,
               "text": {
-                "en": "Says that the two names are one array.",
-                "es": "Dice que los dos nombres son un solo array."
+                "en": "You notice that `all` and `paid` are the same array.",
+                "es": "Te das cuenta de que `all` y `paid` son el mismo array."
               }
             },
             {
               "id": "nan",
               "points": 5,
               "text": {
-                "en": "Gives `NaN` for the sum.",
-                "es": "Da `NaN` en la suma."
+                "en": "You follow the missing amount into the sum.",
+                "es": "Sigues el importe que falta hasta la suma."
               }
             },
             {
               "id": "readonly",
               "points": 5,
               "text": {
-                "en": "Uses a readonly list.",
-                "es": "Usa una lista de solo lectura."
+                "en": "You lock the door with a list that can only be read.",
+                "es": "Cierras la puerta con una lista de solo lectura."
               }
             }
           ],
@@ -8841,36 +8889,52 @@
             {
               "id": "shared-list-length",
               "prompt": {
-                "en": "Give the length of `paid` after the code runs.",
-                "es": "Da la longitud de `paid` después de ejecutar el código."
+                "en": "How long is `paid` after this code has run?",
+                "es": "¿Qué longitud tiene `paid` después de ejecutar este código?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Has anybody made a copy of the list?",
+                "es": "¿Ha hecho alguien una copia de la lista?"
+              },
+              "why": {
+                "en": "`all` is just another name for the same array. What you push into one is in the other.",
+                "es": "`all` es solo otro nombre del mismo array. Lo que metes en uno está en el otro."
+              }
             },
             {
               "id": "shared-list-sum",
               "prompt": {
-                "en": "What does JavaScript give for `paid[0].cents + paid[1].cents` after the code runs?",
-                "es": "¿Qué da JavaScript para `paid[0].cents + paid[1].cents` después de ejecutar el código?"
+                "en": "And what does JavaScript give for `paid[0].cents + paid[1].cents` then?",
+                "es": "¿Y qué da entonces JavaScript con `paid[0].cents + paid[1].cents`?"
               },
               "answers": [
                 "NaN"
-              ]
+              ],
+              "hint": {
+                "en": "What did the second element bring with it, and what didn't it?",
+                "es": "¿Qué trajo consigo el segundo elemento y qué no?"
+              },
+              "why": {
+                "en": "The second element has no `cents`, so you add 100 and `undefined`, and that gives `NaN`.",
+                "es": "El segundo elemento no tiene `cents`, así que sumas 100 y `undefined`, y eso da `NaN`."
+              }
             }
           ]
         },
         {
           "id": "three-claims",
           "title": {
-            "en": "Compare a type with a value",
-            "es": "Compara un tipo con un valor"
+            "en": "What the type says and what's really there",
+            "es": "Lo que dice el tipo y lo que hay de verdad"
           },
           "prompt": {
-            "en": "The project uses `strict` and no other check option. Let `type Fee = { cents: number }`. Look at (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` and (3) `const c: Fee | undefined = undefined`. For each one, say if it compiles and if the value agrees with its type. Then write a safe function for the first fee of a list.",
-            "es": "El proyecto usa `strict` y ninguna otra opción de comprobación. Sea `type Fee = { cents: number }`. Mira (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` y (3) `const c: Fee | undefined = undefined`. Di si cada una compila y si el valor concuerda con su tipo. Después escribe una función segura para la primera comisión de una lista."
+            "en": "The project uses `strict` and no other option for checking. You have `type Fee = { cents: number }` and three lines: (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` and (3) `const c: Fee | undefined = undefined`. All right, which of them compile? And in which of them is the value something that the type doesn't admit? Then write a function that gives the first fee of a list and is honest about it.",
+            "es": "El proyecto usa `strict` y ninguna otra opción de comprobación. Tienes `type Fee = { cents: number }` y tres líneas: (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` y (3) `const c: Fee | undefined = undefined`. A ver, ¿cuáles compilan? ¿Y en cuáles el valor es algo que el tipo no reconoce? Escribe después una función que dé la primera tarifa de una lista y sea honesta."
           },
           "bankItemIds": [
             "B-TS08-0007"
@@ -8880,32 +8944,32 @@
               "id": "index",
               "points": 5,
               "text": {
-                "en": "Finds the wrong claim of the index.",
-                "es": "Encuentra la afirmación falsa del índice."
+                "en": "You find what's really in `a`.",
+                "es": "Encuentras lo que hay de verdad en `a`."
               }
             },
             {
               "id": "assertion",
               "points": 5,
               "text": {
-                "en": "Finds the wrong claim of the assertion.",
-                "es": "Encuentra la afirmación falsa de la aserción."
+                "en": "You find what's really in `b`.",
+                "es": "Encuentras lo que hay de verdad en `b`."
               }
             },
             {
               "id": "honest",
               "points": 5,
               "text": {
-                "en": "Says that (3) is correct.",
-                "es": "Dice que (3) es correcta."
+                "en": "You say that `c` is honest.",
+                "es": "Dices que `c` es honesta."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Puts `undefined` in the return type.",
-                "es": "Pone `undefined` en el tipo de retorno."
+                "en": "You write a function whose type admits that there may be no fee.",
+                "es": "Escribes una función cuyo tipo reconoce que puede no haber tarifa."
               }
             }
           ],
@@ -8913,24 +8977,40 @@
             {
               "id": "wrong-claim-count",
               "prompt": {
-                "en": "In how many of the three declarations does the value not agree with its type? Give a number.",
-                "es": "¿En cuántas de las tres declaraciones no concuerda el valor con su tipo? Da un número."
+                "en": "In how many of the three lines does the value not agree with its type?",
+                "es": "¿En cuántas de las tres líneas el valor no concuerda con su tipo?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "For each line, write the type on the left and the real value on the right.",
+                "es": "Para cada línea, escribe el tipo a la izquierda y el valor real a la derecha."
+              },
+              "why": {
+                "en": "In (1) the type says `Fee`, and there's nothing there. In (2) it says `Fee`, and the object is empty. Only (3) tells the truth.",
+                "es": "En (1) el tipo dice `Fee`, y ahí no hay nada. En (2) dice `Fee`, y el objeto está vacío. Solo (3) dice la verdad."
+              }
             },
             {
               "id": "claimed-fee-cents",
               "prompt": {
-                "en": "What is the value of `b.cents` at run time?",
-                "es": "¿Cuál es el valor de `b.cents` en ejecución?"
+                "en": "What do you find in `b.cents` when the program runs?",
+                "es": "¿Qué encuentras en `b.cents` cuando el programa se ejecuta?"
               },
               "answers": [
                 "undefined"
-              ]
+              ],
+              "hint": {
+                "en": "The text was `{}`. Which fields does that object have?",
+                "es": "El texto era `{}`. ¿Qué campos tiene ese objeto?"
+              },
+              "why": {
+                "en": "The object is empty. `as Fee` made the compiler believe in a field that was never there.",
+                "es": "El objeto está vacío. `as Fee` hizo creer al compilador en un campo que nunca estuvo ahí."
+              }
             }
           ]
         }

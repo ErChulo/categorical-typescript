@@ -128,16 +128,16 @@
   },
   "objectives": [
     {
-      "en": "Say if a type variable is an output, an input or both.",
-      "es": "Decir si una variable de tipo es una salida, una entrada o las dos cosas."
+      "en": "See whether a generic type hands values out, takes them in, or does both.",
+      "es": "Ver si un tipo genérico entrega valores, los recibe o hace las dos cosas."
     },
     {
-      "en": "Predict the direction of an assignment between generic types.",
-      "es": "Predecir la dirección de una asignación entre tipos genéricos."
+      "en": "Predict from that which of two generic types can stand in for the other.",
+      "es": "Predecir a partir de eso cuál de dos tipos genéricos puede ocupar el lugar del otro."
     },
     {
-      "en": "Reuse a check for all members on a list of retired members.",
-      "es": "Reutilizar una comprobación de todos los miembros en una lista de jubilados."
+      "en": "Use a check for all members on retired members, without writing it twice.",
+      "es": "Usar con los miembros jubilados una comprobación para todos los miembros, sin escribirla dos veces."
     }
   ],
   "sections": [
@@ -148,67 +148,67 @@
       },
       "paragraphs": [
         {
-          "en": "You already have a check that works for all members. Can you use it for retired members without a copy?",
-          "es": "Ya tienes una comprobación que sirve para todos los miembros. ¿Puedes usarla para los jubilados sin copiarla?"
+          "en": "A vending machine that sells only apples can stand in for a machine that sells fruit: whoever wants fruit will be happy with an apple. And a bin? A bin for fruit can stand in for a bin for apples, because it takes apples too. But not the other way round. Isn't it odd that with the machine it's the narrower thing that will do, and with the bin the wider one? In this lesson you'll find out why.",
+          "es": "Una máquina que solo vende manzanas puede ocupar el lugar de una máquina que vende fruta: quien quiera fruta se conformará con una manzana. ¿Y un cubo de basura? Un cubo para fruta puede ocupar el lugar de un cubo para manzanas, porque también admite manzanas. Pero no al revés. ¿No es curioso que con la máquina sirva lo más estrecho y con el cubo lo más ancho? En esta lección descubrirás por qué."
         },
         {
           "en": "The rule (fictional): \"Each member number starts with P-. Each retired member also has a pension of more than 0 cents. Give the office a list of all problems of the retired members.\"",
-          "es": "La regla (ficticia): «Cada número de miembro empieza con P-. Cada jubilado tiene además una pensión de más de 0 céntimos. Da a la oficina una lista de todos los problemas de los jubilados»."
+          "es": "La regla (ficticia): «Cada número de miembro empieza por P-. Cada miembro jubilado tiene además una pensión de más de 0 céntimos. Entrega a la oficina una lista con todos los problemas de los miembros jubilados»."
         },
         {
-          "en": "The first sentence is about all members. The second is about retired members only.",
-          "es": "La primera frase habla de todos los miembros. La segunda habla solo de los jubilados."
+          "en": "The first sentence is about every member. The second is only about those who have retired. You already have a check for the first one, written for all members. May you use it on a list of retired members, or do you need a copy?",
+          "es": "La primera frase habla de todos los miembros. La segunda, solo de los que se han jubilado. Ya tienes una comprobación para la primera, escrita para todos los miembros. ¿Puedes usarla con una lista de miembros jubilados o necesitas una copia?"
         }
       ]
     },
     {
       "heading": {
-        "en": "Put the two checks together",
-        "es": "Junta las dos comprobaciones"
+        "en": "Both checks in one function",
+        "es": "Las dos comprobaciones en una función"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one function for retired members with the two checks in it. It is correct. The office also has a list of active members, and that list needs the first check again. So you copy it.",
-          "es": "La solución simple es una función para jubilados con las dos comprobaciones dentro. Es correcta. La oficina tiene también una lista de miembros activos, y esa lista necesita otra vez la primera comprobación. Entonces la copias."
+          "en": "The obvious thing is a function for retired members that makes both checks. It's correct, and it's easy to read. But the office has another list too, with the active members, and their numbers must start with P- as well. So you copy the first check into a second function, and now the same rule lives in two places.",
+          "es": "Lo más evidente es una función para miembros jubilados que haga las dos comprobaciones. Es correcta y fácil de leer. Pero la oficina tiene además otra lista, la de los miembros activos, y sus números también tienen que empezar por P-. Así que copias la primera comprobación en otra función, y ahora la misma regla vive en dos sitios."
         }
       ],
       "predict": {
         "question": {
-          "en": "The check of the number is now in two functions. The numbers change from `P-` to `Q-`, and somebody corrects only one function. What does the compiler show?",
-          "es": "La comprobación del número está ahora en dos funciones. Los números cambian de `P-` a `Q-`, y alguien corrige solo una función. ¿Qué muestra el compilador?"
+          "en": "The numbers change from `P-` to `Q-`, and somebody corrects one of the two functions and forgets the other. What does the compiler tell them?",
+          "es": "Los números cambian de `P-` a `Q-`, y alguien corrige una de las dos funciones y olvida la otra. ¿Qué le dice el compilador?"
         },
         "options": [
           {
             "text": {
-              "en": "An error in the old copy",
-              "es": "Un error en la copia antigua"
+              "en": "There's an error in the old copy.",
+              "es": "Hay un error en la copia antigua."
             },
             "correct": false,
             "feedback": {
-              "en": "The old copy is a correct program. It only has an old rule.",
-              "es": "La copia antigua es un programa correcto. Solo tiene una regla antigua."
+              "en": "The old copy is a perfectly good program. It just follows a rule that isn't valid any more, and the compiler doesn't know the rule.",
+              "es": "La copia antigua es un programa perfectamente válido. Solo que sigue una regla que ya no vale, y el compilador no conoce la regla."
             }
           },
           {
             "text": {
-              "en": "Nothing",
-              "es": "Nada"
+              "en": "Nothing at all.",
+              "es": "Nada en absoluto."
             },
             "correct": true,
             "feedback": {
-              "en": "The two functions have correct types. Now one list accepts a number that the other list rejects.",
-              "es": "Las dos funciones tienen tipos correctos. Ahora una lista acepta un número que la otra lista rechaza."
+              "en": "Right. All the types are fine. From now on, one list accepts a number that the other one refuses, and nobody has been told.",
+              "es": "Eso es. Todos los tipos están bien. A partir de ahora, una lista acepta un número que la otra rechaza, y nadie se ha enterado."
             }
           },
           {
             "text": {
-              "en": "A warning about two equal functions",
-              "es": "Un aviso sobre dos funciones iguales"
+              "en": "It warns about two functions that do the same.",
+              "es": "Avisa de que hay dos funciones que hacen lo mismo."
             },
             "correct": false,
             "feedback": {
-              "en": "The compiler does not look for copies.",
-              "es": "El compilador no busca copias."
+              "en": "That would be nice, but the compiler doesn't look for copies.",
+              "es": "Estaría bien, pero el compilador no busca copias."
             }
           }
         ]
@@ -216,25 +216,25 @@
     },
     {
       "heading": {
-        "en": "Variance",
-        "es": "Varianza"
+        "en": "Vending machines and bins",
+        "es": "Máquinas de vender y cubos de basura"
       },
       "paragraphs": [
         {
-          "en": "`Retired` has all the fields of `Member`, so each `Retired` is a `Member`. Write this as `Retired ≤ Member`. Variance tells you what occurs to the arrow `≤` when you put the types in a generic type.",
-          "es": "`Retired` tiene todos los campos de `Member`, así que cada `Retired` es un `Member`. Escríbelo como `Retired ≤ Member`. La varianza te dice qué le ocurre a la flecha `≤` cuando pones los tipos en un tipo genérico."
+          "en": "Every retired member is a member, with one field more. Let's write that with an arrow, `Retired ≤ Member`, and read it as \"can stand in for\". The question is what becomes of this arrow when you put both types inside another type, such as \"a source of …\" or \"a check for …\". The answer is called **variance**.",
+          "es": "Todo miembro jubilado es un miembro, con un campo más. Escribámoslo con una flecha, `Retired ≤ Member`, y leámosla como «puede ocupar el lugar de». La pregunta es qué pasa con esa flecha cuando metes los dos tipos dentro de otro tipo, como «una fuente de…» o «una comprobación para…». La respuesta se llama **varianza**."
         },
         {
-          "en": "`Source<A> = () => readonly A[]` gives values of `A`. The arrow keeps its direction: `Source<Retired> ≤ Source<Member>`. This is covariance. A source of retired members is a source of members.",
-          "es": "`Source<A> = () => readonly A[]` da valores de `A`. La flecha conserva su dirección: `Source<Retired> ≤ Source<Member>`. Esto es covarianza. Una fuente de jubilados es una fuente de miembros."
+          "en": "First the vending machine. `Source<A> = () => readonly A[]` only hands out values. If somebody wants members and you give them a source of retired members, they're fine, because everything that comes out is a member. So the arrow keeps its direction: `Source<Retired> ≤ Source<Member>`. The name for that is covariant, \"it varies along\".",
+          "es": "Primero, la máquina de vender. `Source<A> = () => readonly A[]` solo entrega valores. Si alguien quiere miembros y le das una fuente de miembros jubilados, no hay problema, porque todo lo que sale es un miembro. Así que la flecha conserva su dirección: `Source<Retired> ≤ Source<Member>`. A eso se le llama covariante, «varía en el mismo sentido»."
         },
         {
-          "en": "`Check<A> = (value: A) => readonly string[]` receives values of `A`. The arrow turns: `Check<Member> ≤ Check<Retired>`. This is contravariance. A check for each member can check a retired member. The opposite is false, because an active member has no pension to read.",
-          "es": "`Check<A> = (value: A) => readonly string[]` recibe valores de `A`. La flecha se invierte: `Check<Member> ≤ Check<Retired>`. Esto es contravarianza. Una comprobación de cualquier miembro puede comprobar un jubilado. Lo contrario es falso, porque un miembro activo no tiene una pensión que leer."
+          "en": "Now the bin. `Check<A> = (value: A) => readonly string[]` takes values in. A check for any member at all will certainly cope with a retired one. A check for retired members won't cope with everybody, though, because it wants to read a pension, and an active member hasn't got one. So the arrow turns round: `Check<Member> ≤ Check<Retired>`. That's contravariant, \"it varies the other way\". And this is the good news for our rule: you may use the general check on the special list.",
+          "es": "Ahora, el cubo. `Check<A> = (value: A) => readonly string[]` recibe valores. Una comprobación para cualquier miembro se las arreglará sin duda con uno jubilado. En cambio, una comprobación para miembros jubilados no se las arreglará con todos, porque quiere leer una pensión, y un miembro activo no la tiene. Así que la flecha se da la vuelta: `Check<Member> ≤ Check<Retired>`. Eso es contravariante, «varía en sentido contrario». Y esta es la buena noticia para nuestra regla: puedes usar la comprobación general con la lista especial."
         },
         {
-          "en": "`Store<A>` gives and receives values of `A`. It needs the two directions, so no arrow is left. This is invariance.",
-          "es": "`Store<A>` da y recibe valores de `A`. Necesita las dos direcciones, así que no queda ninguna flecha. Esto es invarianza."
+          "en": "What about something that does both? A `Store<A>` lets you put values in and take them out. For taking out, the arrow would have to go one way, and for putting in, the other way. Both at once is impossible, so there's no arrow at all. It's invariant.",
+          "es": "¿Y algo que hace las dos cosas? Un `Store<A>` te deja meter valores y sacarlos. Para sacar, la flecha tendría que ir en un sentido, y para meter, en el otro. Las dos cosas a la vez son imposibles, así que no hay ninguna flecha. Es invariante."
         }
       ],
       "table": {
@@ -319,8 +319,8 @@
       },
       "figure": {
         "caption": {
-          "en": "An arrow `≤` says: you can use the first type in the place of the second. `Source` keeps the direction of the top arrow, and `Check` turns it.",
-          "es": "Una flecha `≤` dice: puedes usar el primer tipo en el lugar del segundo. `Source` conserva la dirección de la flecha de arriba, y `Check` la invierte."
+          "en": "Read `≤` as \"can stand in for\". `Source` keeps the direction of the arrow at the top. `Check` turns it round.",
+          "es": "Lee `≤` como «puede ocupar el lugar de». `Source` conserva la dirección de la flecha de arriba. `Check` le da la vuelta."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -411,8 +411,8 @@
         },
         "check": {
           "question": {
-            "en": "A function needs a `Check<Retired>`. Which check can you give it?",
-            "es": "Una función necesita un `Check<Retired>`. ¿Qué comprobación puedes darle?"
+            "en": "A function asks you for a `Check<Retired>`. Which of your checks can you give it?",
+            "es": "Una función te pide un `Check<Retired>`. ¿Cuál de tus comprobaciones le puedes dar?"
           },
           "options": [
             {
@@ -422,8 +422,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "It reads only fields that each member has, and a retired member has them.",
-                "es": "Lee solo campos que tiene cada miembro, y un jubilado los tiene."
+                "en": "Right. It only reads what every member has, and a retired member has that too. It's the bin for all kinds of fruit.",
+                "es": "Eso es. Solo lee lo que tienen todos los miembros, y uno jubilado también lo tiene. Es el cubo para toda clase de fruta."
               }
             },
             {
@@ -433,8 +433,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "Follow the lowest arrow: `Check<Member>` also fits.",
-                "es": "Sigue la flecha de abajo: `Check<Member>` también sirve."
+                "en": "That one fits too, of course. But look at the lowest arrow: is there another?",
+                "es": "Esa también vale, claro. Pero mira la flecha de más abajo: ¿hay alguna otra?"
               }
             }
           ]
@@ -443,21 +443,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Which way does the arrow go?",
+        "es": "¿Hacia dónde va la flecha?"
       },
       "paragraphs": [
         {
-          "en": "The compiler accepts `numberCheck` in a list of checks for retired members. It rejects `pensionCheck` in a list of checks for members. You do not write a conversion.",
-          "es": "El compilador acepta `numberCheck` en una lista de comprobaciones de jubilados. Rechaza `pensionCheck` en una lista de comprobaciones de miembros. No escribes ninguna conversión."
+          "en": "The compiler agrees with you. It lets `numberCheck` into a list of checks for retired members, without any conversion. And it keeps `pensionCheck` out of a list of checks for all members.",
+          "es": "El compilador está de acuerdo contigo. Deja entrar a `numberCheck` en una lista de comprobaciones para miembros jubilados, sin ninguna conversión. Y no deja entrar a `pensionCheck` en una lista de comprobaciones para todos los miembros."
         },
         {
-          "en": "The tests sample a correct member, one problem, two problems and an empty list.",
-          "es": "Las pruebas muestrean un miembro correcto, un problema, dos problemas y una lista vacía."
+          "en": "The tests try a member with no problems, one with a single problem, one with two, and an empty list. The last one uses the general check on active members, which was the whole point.",
+          "es": "Las pruebas usan un miembro sin problemas, uno con un problema, uno con dos y una lista vacía. La última usa la comprobación general con miembros activos, que era de lo que se trataba."
         },
         {
-          "en": "The proof is short. Let `check` accept each `Member`, and let `r` be a `Retired`. Each `Retired` is a `Member`, so `check` accepts `r`. This is true for each `r`, so `check` is a `Check<Retired>`. The proof uses only `Retired ≤ Member`, so it is correct for each pair of types with this relation.",
-          "es": "La demostración es corta. Sea `check` una comprobación que acepta cada `Member`, y sea `r` un `Retired`. Cada `Retired` es un `Member`, así que `check` acepta `r`. Es verdad para cada `r`, así que `check` es un `Check<Retired>`. La demostración usa solo `Retired ≤ Member`, así que es correcta con cada par de tipos que tenga esta relación."
+          "en": "The proof takes only a moment. Say `check` can handle every `Member`, and take any `Retired`, call it `r`. Since every `Retired` is a `Member`, `check` can handle `r`. We didn't say which `r`, so it can handle them all, and that's exactly what a `Check<Retired>` has to do. Notice that we never mentioned pensions. The argument works for any two types where one can stand in for the other.",
+          "es": "La demostración es cosa de un momento. Supón que `check` puede con cualquier `Member`, y toma un `Retired` cualquiera, llamémoslo `r`. Como todo `Retired` es un `Member`, `check` puede con `r`. No hemos dicho qué `r`, así que puede con todos, y eso es exactamente lo que tiene que hacer un `Check<Retired>`. Fíjate en que no hemos mencionado las pensiones. El razonamiento vale para dos tipos cualesquiera en los que uno puede ocupar el lugar del otro."
         }
       ],
       "evidence": [
@@ -469,8 +469,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a copied check with a check that you use again.",
-      "es": "Continúa en pension-lab. Compara una comprobación copiada con una comprobación que usas otra vez."
+      "en": "In `pension-lab`, compare a check that was copied with a check that's simply used again.",
+      "es": "En `pension-lab`, compara una comprobación copiada con una que simplemente se vuelve a usar."
     },
     "steps": [
       {
@@ -478,7 +478,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -487,8 +487,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two checks are in one function for retired members.",
-          "es": "Las dos comprobaciones están en una función para jubilados."
+          "en": "Both checks sit inside one function, and only retired members can use it.",
+          "es": "Las dos comprobaciones están dentro de una función, y solo pueden usarla los miembros jubilados."
         }
       },
       {
@@ -496,8 +496,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`flatMap` calls a function for each element and joins the lists that it returns in one list. retiredReport uses the check for all members with no conversion.",
-          "es": "`flatMap` llama a una función con cada elemento y une en una sola lista las listas que devuelve. retiredReport usa la comprobación de todos los miembros sin conversión."
+          "en": "Look at the last function: `numberCheck` was written for all members, and it goes straight into a list for retired ones. The method `flatMap` calls a function for each element and pours all the lists that come back into one.",
+          "es": "Mira la última función: `numberCheck` se escribió para todos los miembros, y entra directamente en una lista para jubilados. El método `flatMap` llama a una función con cada elemento y echa todas las listas que recibe en una sola."
         }
       },
       {
@@ -505,8 +505,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The four marked lines are expected errors.",
-          "es": "Las cuatro líneas marcadas son errores esperados."
+          "en": "Four errors on purpose: the machine the wrong way round, the bin the wrong way round, and the store in both directions.",
+          "es": "Cuatro errores a propósito: la máquina al revés, el cubo al revés y el almacén en las dos direcciones."
         }
       },
       {
@@ -514,8 +514,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test uses the first check with other members.",
-          "es": "La última prueba usa la primera comprobación con otros miembros."
+          "en": "In the last test, the same check works for members who aren't retired.",
+          "es": "En la última prueba, la misma comprobación sirve para miembros que no están jubilados."
         }
       },
       {
@@ -523,8 +523,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -543,34 +543,34 @@
     {
       "id": "M18.L1.P1",
       "question": {
-        "en": "`Sort<A> = (first: A, second: A) => number` compares two values. Is it covariant or contravariant? Which assignment is correct: `Sort<Member>` to `Sort<Retired>`, or the opposite?",
-        "es": "`Sort<A> = (first: A, second: A) => number` compara dos valores. ¿Es covariante o contravariante? ¿Qué asignación es correcta: `Sort<Member>` a `Sort<Retired>`, o la contraria?"
+        "en": "`Sort<A> = (first: A, second: A) => number` compares two values. Is it more like the vending machine or more like the bin? You have a `Sort<Member>` and somebody wants a `Sort<Retired>`. Will it do?",
+        "es": "`Sort<A> = (first: A, second: A) => number` compara dos valores. ¿Se parece más a la máquina de vender o al cubo? Tienes un `Sort<Member>` y alguien quiere un `Sort<Retired>`. ¿Le sirve?"
       },
       "answer": {
-        "en": "It is contravariant, because `A` is only an input. `Sort<Member>` is assignable to `Sort<Retired>`. A comparison of member numbers can also sort retired members.",
-        "es": "Es contravariante, porque `A` es solo una entrada. `Sort<Member>` es asignable a `Sort<Retired>`. Una comparación de números de miembro puede ordenar también jubilados."
+        "en": "It's like the bin, because values of `A` only go in. So it's contravariant, and yes, a `Sort<Member>` can stand in for a `Sort<Retired>`. If you can sort all members by their number, you can sort the retired ones by their number too.",
+        "es": "Es como el cubo, porque los valores de `A` solo entran. Así que es contravariante, y sí, un `Sort<Member>` puede ocupar el lugar de un `Sort<Retired>`. Si sabes ordenar a todos los miembros por su número, también sabes ordenar por su número a los jubilados."
       }
     },
     {
       "id": "M18.L1.P2",
       "question": {
-        "en": "Let `Runner<A> = (check: Check<A>) => void`. The type `A` is the input of an input. Which direction does `Runner` have? Use signs: + for an output and − for an input.",
-        "es": "Sea `Runner<A> = (check: Check<A>) => void`. El tipo `A` es la entrada de una entrada. ¿Qué dirección tiene `Runner`? Usa signos: + para una salida y − para una entrada."
+        "en": "Here's a brain-teaser: `Runner<A> = (check: Check<A>) => void`. It takes in something that itself takes in an `A`. In which direction does the arrow go now? A hint: write + for \"out\" and − for \"in\", and multiply.",
+        "es": "Un pequeño rompecabezas: `Runner<A> = (check: Check<A>) => void`. Recibe algo que a su vez recibe una `A`. ¿En qué dirección va ahora la flecha? Una pista: escribe + para «sale» y − para «entra», y multiplica."
       },
       "answer": {
-        "en": "It is covariant, because (−)(−) = +. A runner for `Retired` gives a retired member to the check. A check for members accepts it. So `Runner<Retired>` is assignable to `Runner<Member>`.",
-        "es": "Es covariante, porque (−)(−) = +. Un `Runner` de `Retired` da un jubilado a la comprobación. Una comprobación de miembros lo acepta. Así, `Runner<Retired>` es asignable a `Runner<Member>`."
+        "en": "It turns round twice, and so it's back where it started: (−)(−) = +, covariant. You can see it with an example too. A runner for `Retired` has retired members in its pocket and will show them to your check. If your check can handle any member, that's fine. So a `Runner<Retired>` can stand in for a `Runner<Member>`.",
+        "es": "Se da la vuelta dos veces, así que acaba donde empezó: (−)(−) = +, covariante. También se ve con un ejemplo. Un runner para `Retired` lleva miembros jubilados en el bolsillo y se los enseñará a tu comprobación. Si tu comprobación puede con cualquier miembro, perfecto. Así que un `Runner<Retired>` puede ocupar el lugar de un `Runner<Member>`."
       }
     },
     {
       "id": "M18.L1.P3",
       "question": {
-        "en": "New fictional rule: \"A disabled retired member also has a review day of more than 0.\" Add the type and the check. Which of the three checks can you use for a list of these members, and why?",
-        "es": "Regla ficticia nueva: «Un jubilado por incapacidad tiene además un día de revisión mayor que 0». Añade el tipo y la comprobación. ¿Cuáles de las tres comprobaciones puedes usar en una lista de estos miembros, y por qué?"
+        "en": "A new fictional rule: \"A disabled retired member also has a review day of more than 0.\" Write the type and the check. You now have three checks. Which of them may you use on a list of these members, and why?",
+        "es": "Una nueva regla ficticia: «Un miembro jubilado con incapacidad tiene además un día de revisión mayor que 0». Escribe el tipo y la comprobación. Ahora tienes tres comprobaciones. ¿Cuáles puedes usar con una lista de estos miembros y por qué?"
       },
       "answer": {
-        "en": "Write `interface DisabledRetired extends Retired { readonly reviewDay: number }` and a `Check<DisabledRetired>`. You can use all three. `DisabledRetired ≤ Retired ≤ Member`, and `Check` turns each arrow, so `numberCheck` and `pensionCheck` are also checks for the new type.",
-        "es": "Escribe `interface DisabledRetired extends Retired { readonly reviewDay: number }` y un `Check<DisabledRetired>`. Puedes usar las tres. `DisabledRetired ≤ Retired ≤ Member`, y `Check` invierte cada flecha, así que `numberCheck` y `pensionCheck` son también comprobaciones del tipo nuevo."
+        "en": "Write `interface DisabledRetired extends Retired { readonly reviewDay: number }` and a `Check<DisabledRetired>` for the day. You may use all three. We have `DisabledRetired ≤ Retired ≤ Member`, and `Check` turns every one of these arrows round. So `numberCheck` and `pensionCheck`, both written for wider groups, can handle the new members as well.",
+        "es": "Escribe `interface DisabledRetired extends Retired { readonly reviewDay: number }` y un `Check<DisabledRetired>` para el día. Puedes usar las tres. Tenemos `DisabledRetired ≤ Retired ≤ Member`, y `Check` le da la vuelta a cada una de esas flechas. Así que `numberCheck` y `pensionCheck`, escritas para grupos más amplios, también pueden con los nuevos miembros."
       }
     }
   ]

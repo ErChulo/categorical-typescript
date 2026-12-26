@@ -4806,16 +4806,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `Manager` extend `Employee` with one more field. Let `Load<A> = () => A`, `Print<A> = (value: A) => string` and `Change<A> = (value: A) => A`. With `strict`, say for each type if it is covariant, contravariant or invariant in `A`. Give one correct assignment for each type that has a direction.",
-        "es": "Sea `Manager` una extensión de `Employee` con un campo más. Sean `Load<A> = () => A`, `Print<A> = (value: A) => string` y `Change<A> = (value: A) => A`. Con `strict`, di si cada tipo es covariante, contravariante o invariante en `A`. Da una asignación correcta de cada tipo que tiene una dirección."
+        "en": "A `Manager` is an `Employee` with one field more. Look at three types: `Load<A> = () => A`, `Print<A> = (value: A) => string` and `Change<A> = (value: A) => A`. We use `strict`. For each of them, does the arrow from `Manager` to `Employee` keep its direction, turn round or disappear? Use the words covariant, contravariant and invariant. Where there is an arrow, write down an assignment that's allowed.",
+        "es": "Un `Manager` es un `Employee` con un campo más. Mira tres tipos: `Load<A> = () => A`, `Print<A> = (value: A) => string` y `Change<A> = (value: A) => A`. Usamos `strict`. En cada uno, ¿la flecha de `Manager` a `Employee` conserva su dirección, se da la vuelta o desaparece? Usa las palabras covariante, contravariante e invariante. Donde haya una flecha, escribe una asignación permitida."
       },
       "solution": {
-        "en": "`Load` is covariant: `Load<Manager>` is assignable to `Load<Employee>`. `Print` is contravariant: `Print<Employee>` is assignable to `Print<Manager>`. In `Change`, `A` is an input and an output, so it is invariant and no direction is correct.",
-        "es": "`Load` es covariante: `Load<Manager>` es asignable a `Load<Employee>`. `Print` es contravariante: `Print<Employee>` es asignable a `Print<Manager>`. En `Change`, `A` es una entrada y una salida, así que es invariante y ninguna dirección es correcta."
+        "en": "`Load` only hands values out, so it's covariant: a `Load<Manager>` can stand in for a `Load<Employee>`. `Print` only takes them in, so it's contravariant: a `Print<Employee>` can stand in for a `Print<Manager>`, because it copes with every employee. `Change` does both. For what goes in the arrow would have to go one way, and for what comes out the other. So it's invariant, and neither assignment is allowed.",
+        "es": "`Load` solo entrega valores, así que es covariante: un `Load<Manager>` puede ocupar el lugar de un `Load<Employee>`. `Print` solo los recibe, así que es contravariante: un `Print<Employee>` puede ocupar el lugar de un `Print<Manager>`, porque puede con cualquier empleado. `Change` hace las dos cosas. Para lo que entra, la flecha tendría que ir en un sentido, y para lo que sale, en el otro. Así que es invariante, y no se permite ninguna de las dos asignaciones."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the direction of `Load`. Finds the direction of `Print`. Says that `Change` is invariant. Gives two correct assignments.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra la dirección de `Load`. Encuentra la dirección de `Print`. Dice que `Change` es invariante. Da dos asignaciones correctas."
+        "en": "A complete answer does four things. You see that `Load` only hands values out, and name its direction. You see that `Print` only takes values in, and name its direction. You explain why `Change` has neither direction. You write an allowed assignment for each of the first two types.",
+        "es": "Una respuesta completa hace cuatro cosas. Ves que `Load` solo entrega valores y nombras su dirección. Ves que `Print` solo recibe valores y nombras su dirección. Explicas por qué `Change` se queda sin dirección. Escribes una asignación permitida para cada uno de los primeros tipos."
       },
       "fixtures": [
         "M18-PRINT-MANAGER-FOR-EMPLOYEE",
@@ -4823,8 +4823,8 @@
       ],
       "hints": [
         {
-          "en": "Mark each `A` as an input or an output.",
-          "es": "Marca cada `A` como una entrada o una salida."
+          "en": "For each `A`, ask: does it go in, or does it come out?",
+          "es": "Pregúntate por cada `A`: ¿entra o sale?"
         }
       ]
     },
@@ -4850,16 +4850,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Give an output position the sign + and an input position the sign −. For a function in a function, multiply the signs. Find the sign of `A` in these types, with `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` and `F3<A> = (make: () => A) => void`. Say which types are covariant.",
-        "es": "Da a una posición de salida el signo + y a una posición de entrada el signo −. En una función dentro de una función, multiplica los signos. Encuentra el signo de `A` en estos tipos, con `strict`: `F1<A> = (done: (value: A) => void) => void`, `F2<A> = () => (value: A) => void` y `F3<A> = (make: () => A) => void`. Di qué tipos son covariantes."
+        "en": "Values that come out get a plus, and values that go in get a minus. When a function sits inside another one, multiply the signs. Which sign does `A` have in `F1<A> = (done: (value: A) => void) => void`, in `F2<A> = () => (value: A) => void` and in `F3<A> = (make: () => A) => void`, with `strict`? Which of the three types keep the direction of the arrow, and which turn it round?",
+        "es": "Los valores que salen llevan un más, y los que entran, un menos. Cuando una función está dentro de otra, multiplica los signos. ¿Qué signo tiene `A` en `F1<A> = (done: (value: A) => void) => void`, en `F2<A> = () => (value: A) => void` y en `F3<A> = (make: () => A) => void`, con `strict`? ¿Cuáles de los tres tipos conservan la dirección de la flecha y cuáles le dan la vuelta?"
       },
       "solution": {
-        "en": "In `F1`, `A` is the input of an input: (−)(−) = +, so it is covariant. In `F2`, `A` is the input of an output: (+)(−) = −, so it is contravariant. In `F3`, `A` is the output of an input: (−)(+) = −, so it is contravariant.",
-        "es": "En `F1`, `A` es la entrada de una entrada: (−)(−) = +, así que es covariante. En `F2`, `A` es la entrada de una salida: (+)(−) = −, así que es contravariante. En `F3`, `A` es la salida de una entrada: (−)(+) = −, así que es contravariante."
+        "en": "In `F1`, the `A` goes into a function that itself goes in: (−)(−) = +, so it's covariant. In `F2`, it goes into a function that comes out: (+)(−) = −, contravariant. In `F3`, it comes out of a function that goes in: (−)(+) = −, contravariant again. Two turns bring the arrow back to its old direction, and one turn doesn't.",
+        "es": "En `F1`, la `A` entra en una función que a su vez entra: (−)(−) = +, así que es covariante. En `F2`, entra en una función que sale: (+)(−) = −, contravariante. En `F3`, sale de una función que entra: (−)(+) = −, otra vez contravariante. Dos vueltas devuelven la flecha a su dirección original, y una sola, no."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Multiplies two negative signs in `F1`. Finds − in `F2`. Finds − in `F3`. Uses the words covariant and contravariant correctly.",
-        "es": "Una respuesta completa cumple cuatro criterios. Multiplica dos signos negativos en `F1`. Encuentra − en `F2`. Encuentra − en `F3`. Usa bien las palabras covariante y contravariante."
+        "en": "A complete answer does four things. You multiply the two signs in the first type. You find the sign in `F2`. You find the sign in `F3`. You translate each sign into the right word, covariant or contravariant.",
+        "es": "Una respuesta completa hace cuatro cosas. Multiplicas los signos en el primer tipo. Encuentras el signo en `F2`. Encuentras el signo en `F3`. Traduces cada signo a la palabra correcta, covariante o contravariante."
       },
       "fixtures": [
         "M18-COVARIANT-TYPE-COUNT",
@@ -4867,8 +4867,8 @@
       ],
       "hints": [
         {
-          "en": "Go from the outer function to `A`, and write one sign for each step.",
-          "es": "Ve de la función exterior a `A` y escribe un signo en cada paso."
+          "en": "Start outside and walk in towards the `A`. Write down one sign at each step.",
+          "es": "Empieza por fuera y avanza hacia la `A`. Apunta un signo en cada paso."
         }
       ]
     },
@@ -4894,16 +4894,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"Each claim has an amount of more than 0 cents. A travel claim also has a distance of more than 0 km.\" Let `Check<A> = (value: A) => readonly string[]`. Write the two checks and a function that gives all the problems of a travel claim. Say why the check for all claims is permitted there.",
-        "es": "Regla ficticia: «Cada reclamación tiene un importe de más de 0 céntimos. Una reclamación de viaje tiene además una distancia de más de 0 km». Sea `Check<A> = (value: A) => readonly string[]`. Escribe las dos comprobaciones y una función que dé todos los problemas de una reclamación de viaje. Di por qué la comprobación de todas las reclamaciones está permitida ahí."
+        "en": "A fictional rule says: \"Each claim has an amount of more than 0 cents. A travel claim also has a distance of more than 0 km.\" With `Check<A> = (value: A) => readonly string[]`, write one check for the amount and one for the distance. Then write a function that gives all the problems of a travel claim. Why may you use the check for all claims there?",
+        "es": "Una regla ficticia dice: «Cada reclamación tiene un importe de más de 0 céntimos. Una reclamación de viaje tiene además una distancia de más de 0 km». Con `Check<A> = (value: A) => readonly string[]`, escribe una comprobación para el importe y otra para la distancia. Escribe después una función que dé todos los problemas de una reclamación de viaje. ¿Por qué puedes usar ahí la comprobación para todas las reclamaciones?"
       },
       "solution": {
-        "en": "`amountCheck: Check<Claim>` gives `['no amount']` or `[]`, and `distanceCheck: Check<TravelClaim>` gives `['no distance']` or `[]`. The function is `(claim: TravelClaim) => [amountCheck, distanceCheck].flatMap((check) => check(claim))`, with the list annotated as `readonly Check<TravelClaim>[]`. Each travel claim is a claim, so `Check<Claim>` is assignable to `Check<TravelClaim>`.",
-        "es": "`amountCheck: Check<Claim>` da `['no amount']` o `[]`, y `distanceCheck: Check<TravelClaim>` da `['no distance']` o `[]`. La función es `(claim: TravelClaim) => [amountCheck, distanceCheck].flatMap((check) => check(claim))`, con la lista anotada como `readonly Check<TravelClaim>[]`. Cada reclamación de viaje es una reclamación, así que `Check<Claim>` es asignable a `Check<TravelClaim>`."
+        "en": "`amountCheck: Check<Claim>` gives `['no amount']` or `[]`, and `distanceCheck: Check<TravelClaim>` gives `['no distance']` or `[]`. Put them together: `(claim: TravelClaim) => [amountCheck, distanceCheck].flatMap((check) => check(claim))`, where the list has the type `readonly Check<TravelClaim>[]`. The general check may go into that list because every travel claim is a claim. It'll never be asked about something it can't read. So a `Check<Claim>` can stand in for a `Check<TravelClaim>`.",
+        "es": "`amountCheck: Check<Claim>` da `['no amount']` o `[]`, y `distanceCheck: Check<TravelClaim>` da `['no distance']` o `[]`. Júntalas: `(claim: TravelClaim) => [amountCheck, distanceCheck].flatMap((check) => check(claim))`, donde la lista tiene el tipo `readonly Check<TravelClaim>[]`. La comprobación general puede entrar en esa lista porque toda reclamación de viaje es una reclamación. Nunca le preguntarán por algo que no pueda leer. Así que un `Check<Claim>` puede ocupar el lugar de un `Check<TravelClaim>`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes one check for each sentence. Rejects 0 in the two checks. Joins the problems in one list. Gives the reason with the smaller type.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe una comprobación para cada frase. Rechaza 0 en las dos comprobaciones. Une los problemas en una lista. Da la razón con el tipo más pequeño."
+        "en": "A complete answer does four things. You write a check for each sentence of the rule. You make sure that zero is a problem in either check. You collect all the problems in a single list. You explain that every travel claim is a claim, so the general check can handle it.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una comprobación para cada frase de la regla. Te aseguras de que el cero sea un problema en cualquiera de ellas. Reúnes todos los problemas en una sola lista. Explicas que toda reclamación de viaje es una reclamación, así que la comprobación general puede con ella."
       },
       "fixtures": [
         "M18-TRAVEL-PROBLEM-COUNT",
@@ -4911,8 +4911,8 @@
       ],
       "hints": [
         {
-          "en": "Which check asks for fewer fields?",
-          "es": "¿Qué comprobación pide menos campos?"
+          "en": "Which of your checks needs less from the claim?",
+          "es": "¿Cuál de tus comprobaciones necesita menos de la reclamación?"
         }
       ]
     },
@@ -4939,16 +4939,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The code is `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Say if it compiles with `strict`. Give the length of `paid`, and the result of `paid[0].cents + paid[1].cents`. Then change one type so that the compiler finds the error.",
-        "es": "El código es `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Di si compila con `strict`. Da la longitud de `paid` y el resultado de `paid[0].cents + paid[1].cents`. Después cambia un tipo para que el compilador encuentre el error."
+        "en": "Follow this code: `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. Does it compile with `strict`? How long is `paid` afterwards, and what's `paid[0].cents + paid[1].cents`? Which single type would you change so that the compiler finds the mistake?",
+        "es": "Sigue este código: `const paid: { id: string; cents: number }[] = [{ id: 'a', cents: 100 }]; const all: { id: string }[] = paid; all.push({ id: 'b' });`. ¿Compila con `strict`? ¿Qué longitud tiene `paid` después y cuánto es `paid[0].cents + paid[1].cents`? ¿Qué único tipo cambiarías para que el compilador encuentre el error?"
       },
       "solution": {
-        "en": "It compiles, because the compiler treats arrays as covariant. `all` and `paid` are the same array, so its length is 2. The second element has no `cents`, so the sum is 100 + `undefined` = `NaN`. Give `all` the type `readonly { id: string }[]`. Then `all.push` is an error.",
-        "es": "Compila, porque el compilador trata los arrays como covariantes. `all` y `paid` son el mismo array, así que su longitud es 2. El segundo elemento no tiene `cents`, así que la suma es 100 + `undefined` = `NaN`. Da a `all` el tipo `readonly { id: string }[]`. Entonces `all.push` es un error."
+        "en": "It compiles, because TypeScript lets an array of the smaller type stand in for an array of the wider one. But `all` and `paid` are two names for one array, so after the `push` its length is 2. The new element has no `cents`, and 100 + `undefined` is `NaN`. Give `all` the type `readonly { id: string }[]`. Then there's no `push`, and the compiler stops you at exactly the right line.",
+        "es": "Compila, porque TypeScript deja que un array del tipo pequeño ocupe el lugar de uno del tipo más amplio. Pero `all` y `paid` son dos nombres para un solo array, así que después del `push` su longitud es 2. El elemento nuevo no tiene `cents`, y 100 + `undefined` es `NaN`. Dale a `all` el tipo `readonly { id: string }[]`. Entonces no hay `push`, y el compilador te para justo en la línea correcta."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the code compiles. Says that the two names are one array. Gives `NaN` for the sum. Uses a readonly list.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que el código compila. Dice que los dos nombres son un solo array. Da `NaN` en la suma. Usa una lista de solo lectura."
+        "en": "A complete answer does four things. You say what the compiler thinks of this code. You notice that `all` and `paid` are the same array. You follow the missing amount into the sum. You lock the door with a list that can only be read.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué opina el compilador de este código. Te das cuenta de que `all` y `paid` son el mismo array. Sigues el importe que falta hasta la suma. Cierras la puerta con una lista de solo lectura."
       },
       "fixtures": [
         "M18-SHARED-LIST-LENGTH",
@@ -4956,8 +4956,8 @@
       ],
       "hints": [
         {
-          "en": "The assignment does not make a copy.",
-          "es": "La asignación no crea una copia."
+          "en": "Is `all` a copy, or just another name?",
+          "es": "¿`all` es una copia o solo otro nombre?"
         }
       ]
     },
@@ -4983,16 +4983,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The project uses `strict` and no other check option. Let `type Fee = { cents: number }`. Look at (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` and (3) `const c: Fee | undefined = undefined`. For each one, say if it compiles and if the value agrees with its type. Then write a safe function for the first fee of a list.",
-        "es": "El proyecto usa `strict` y ninguna otra opción de comprobación. Sea `type Fee = { cents: number }`. Mira (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` y (3) `const c: Fee | undefined = undefined`. Di si cada una compila y si el valor concuerda con su tipo. Después escribe una función segura para la primera comisión de una lista."
+        "en": "The project uses `strict` and no other option for checking. You have `type Fee = { cents: number }` and three lines: (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` and (3) `const c: Fee | undefined = undefined`. All right, which of them compile? And in which of them is the value something that the type doesn't admit? Then write a function that gives the first fee of a list and is honest about it.",
+        "es": "El proyecto usa `strict` y ninguna otra opción de comprobación. Tienes `type Fee = { cents: number }` y tres líneas: (1) `const a = ([] as Fee[])[0]`, (2) `const b = JSON.parse('{}') as Fee` y (3) `const c: Fee | undefined = undefined`. A ver, ¿cuáles compilan? ¿Y en cuáles el valor es algo que el tipo no reconoce? Escribe después una función que dé la primera tarifa de una lista y sea honesta."
       },
       "solution": {
-        "en": "All three compile. In (1) the type is `Fee` and the value is `undefined`. In (2) the type is `Fee` and the object has no `cents`. In (3) the value agrees with its type. A safe function is `(fees: readonly Fee[]): Fee | undefined => fees[0]`. The return type says that a fee can be absent.",
-        "es": "Las tres compilan. En (1) el tipo es `Fee` y el valor es `undefined`. En (2) el tipo es `Fee` y el objeto no tiene `cents`. En (3) el valor concuerda con su tipo. Una función segura es `(fees: readonly Fee[]): Fee | undefined => fees[0]`. El tipo de retorno dice que puede faltar la comisión."
+        "en": "All three compile. In (1) the type says `Fee`, but the list is empty, so the value is `undefined`. In (2) the type says `Fee` because you insisted on it, but the object has no `cents`. In (3) the type admits that there may be nothing, and there is nothing, so that one is honest. For the first fee of a list, write `(fees: readonly Fee[]): Fee | undefined => fees[0]`. It's the same access as in (1), but now the type tells the caller what may happen.",
+        "es": "Compilan las tres. En (1) el tipo dice `Fee`, pero la lista está vacía, así que el valor es `undefined`. En (2) el tipo dice `Fee` porque te has empeñado tú, pero el objeto no tiene `cents`. En (3) el tipo reconoce que puede no haber nada, y no hay nada, así que esa es honesta. Para la primera tarifa de una lista, escribe `(fees: readonly Fee[]): Fee | undefined => fees[0]`. Es el mismo acceso que en (1), pero ahora el tipo le dice a quien la llama lo que puede pasar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the wrong claim of the index. Finds the wrong claim of the assertion. Says that (3) is correct. Puts `undefined` in the return type.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra la afirmación falsa del índice. Encuentra la afirmación falsa de la aserción. Dice que (3) es correcta. Pone `undefined` en el tipo de retorno."
+        "en": "A complete answer does four things. You find what's really in `a`. You find what's really in `b`. You say that `c` is honest. You write a function whose type admits that there may be no fee.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras lo que hay de verdad en `a`. Encuentras lo que hay de verdad en `b`. Dices que `c` es honesta. Escribes una función cuyo tipo reconoce que puede no haber tarifa."
       },
       "fixtures": [
         "M18-WRONG-CLAIM-COUNT",
@@ -5000,8 +5000,8 @@
       ],
       "hints": [
         {
-          "en": "Write the value at run time next to its type.",
-          "es": "Escribe el valor en ejecución al lado de su tipo."
+          "en": "Forget the types for a moment. What's really there in each line?",
+          "es": "Olvida los tipos por un momento. ¿Qué hay de verdad en cada línea?"
         }
       ]
     },

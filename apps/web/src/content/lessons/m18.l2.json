@@ -124,16 +124,16 @@
   },
   "objectives": [
     {
-      "en": "Say what a sound type system promises.",
-      "es": "Decir qué promete un sistema de tipos sólido."
+      "en": "Say what a sound type system would promise you.",
+      "es": "Decir qué te prometería un sistema de tipos sólido."
     },
     {
-      "en": "Find three places where TypeScript accepts a program with a wrong value.",
-      "es": "Encontrar tres lugares donde TypeScript acepta un programa con un valor incorrecto."
+      "en": "Recognise three places where TypeScript lets a wrong value through.",
+      "es": "Reconocer tres sitios donde TypeScript deja pasar un valor equivocado."
     },
     {
-      "en": "Remove one of these errors with a readonly list.",
-      "es": "Eliminar uno de estos errores con una lista de solo lectura."
+      "en": "Close one of these gaps with a list that can only be read.",
+      "es": "Cerrar uno de esos huecos con una lista que solo se puede leer."
     }
   ],
   "sections": [
@@ -144,38 +144,38 @@
       },
       "paragraphs": [
         {
-          "en": "All the types are correct, the compiler is quiet, and the monthly sum is wrong. This lesson shows how that can occur.",
-          "es": "Todos los tipos son correctos, el compilador no dice nada y la suma mensual está mal. Esta lección muestra cómo puede ocurrir."
+          "en": "A guest list at the door, a strict doorman, and yet there's a stranger at the bar. Somebody must have let them in through the kitchen. Today we look for the kitchen door in TypeScript: every type is right, the compiler is silent, and the sum at the end of the month is wrong.",
+          "es": "Una lista de invitados en la puerta, un portero estricto y, sin embargo, hay un desconocido en la barra. Alguien tiene que haberlo colado por la cocina. Hoy buscamos la puerta de la cocina de TypeScript: todos los tipos son correctos, el compilador calla, y la suma de fin de mes está mal."
         },
         {
           "en": "The rule (fictional): \"The office keeps a list of retired members and pays the sum of their pensions each month. A clerk can register a new member in a list of members.\"",
-          "es": "La regla (ficticia): «La oficina guarda una lista de jubilados y paga cada mes la suma de sus pensiones. Una persona de la oficina puede registrar un miembro nuevo en una lista de miembros»."
+          "es": "La regla (ficticia): «La oficina mantiene una lista de miembros jubilados y paga cada mes la suma de sus pensiones. Un empleado puede registrar un nuevo miembro en una lista de miembros»."
         },
         {
-          "en": "A new member has no pension. So this member must not be in the list of retired members.",
-          "es": "Un miembro nuevo no tiene pensión. Por eso no debe estar en la lista de jubilados."
+          "en": "A new member has no pension yet. So whatever else happens, they mustn't end up in the list of retired members.",
+          "es": "Un miembro nuevo todavía no tiene pensión. Así que, pase lo que pase, no debe acabar en la lista de miembros jubilados."
         }
       ]
     },
     {
       "heading": {
-        "en": "Add the member to the list",
-        "es": "Añade el miembro a la lista"
+        "en": "Just push them onto the list",
+        "es": "Un `push` a la lista y listo"
       },
       "paragraphs": [
         {
-          "en": "The simple solution registers a member with `list.push(member)`. This is normal JavaScript, it is fast, and it is correct for a list of members.",
-          "es": "La solución simple registra un miembro con `list.push(member)`. Es JavaScript normal, es rápido y es correcto con una lista de miembros."
+          "en": "How do you register a member? With `list.push(member)`, as everybody does in JavaScript. The function takes a list of members, and a list of members is what it's for.",
+          "es": "¿Cómo registras a un miembro? Con `list.push(member)`, como hace todo el mundo en JavaScript. La función recibe una lista de miembros, y para eso está."
         },
         {
-          "en": "Now give it the list of retired members. The program compiles with `strict`, the list contains a member with no pension, and the sum is `NaN`.",
-          "es": "Ahora dale la lista de jubilados. El programa compila con `strict`, la lista contiene un miembro sin pensión, y la suma es `NaN`."
+          "en": "Then somebody hands it the list of retired members. After all, retired members are members. The program compiles, even with `strict`. The new member walks in without a pension, and when the program adds up the pensions, it gets `NaN`.",
+          "es": "Entonces alguien le entrega la lista de miembros jubilados. Al fin y al cabo, los jubilados son miembros. El programa compila, incluso con `strict`. El miembro nuevo entra sin pensión, y cuando el programa suma las pensiones, obtiene `NaN`."
         }
       ],
       "predict": {
         "question": {
-          "en": "The office adds a guard before the payment: `if (sum <= 0) stop()`. The sum is `NaN`. Does the guard stop the payment?",
-          "es": "La oficina añade una guarda antes del pago: `if (sum <= 0) stop()`. La suma es `NaN`. ¿Detiene la guarda el pago?"
+          "en": "To be on the safe side, the office adds a guard before paying: `if (sum <= 0) stop()`. The sum is `NaN`. Does the guard stop it?",
+          "es": "Para ir sobre seguro, la oficina añade una barrera antes de pagar: `if (sum <= 0) stop()`. La suma es `NaN`. ¿La detiene la barrera?"
         },
         "options": [
           {
@@ -185,8 +185,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "`NaN <= 0` is `false`. Each comparison of size with `NaN` is false.",
-              "es": "`NaN <= 0` es `false`. Cada comparación de tamaño con `NaN` es falsa."
+              "en": "You'd think so. But `NaN <= 0` is `false`. `NaN` isn't smaller, or larger, or equal to anything, not even to itself.",
+              "es": "Eso parecería. Pero `NaN <= 0` es `false`. `NaN` no es menor, ni mayor, ni igual que nada, ni siquiera que sí mismo."
             }
           },
           {
@@ -196,8 +196,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "`NaN <= 0` is `false`, so the program continues. The wrong value goes through a check that looks safe.",
-              "es": "`NaN <= 0` es `false`, así que el programa continúa. El valor incorrecto pasa por una comprobación que parece segura."
+              "en": "Right. `NaN <= 0` is `false`, so the program carries on. The wrong value walks straight through a guard that looked perfectly safe.",
+              "es": "Eso es. `NaN <= 0` es `false`, así que el programa sigue adelante. El valor equivocado atraviesa una barrera que parecía totalmente segura."
             }
           }
         ]
@@ -205,31 +205,31 @@
     },
     {
       "heading": {
-        "en": "Soundness and its limits",
-        "es": "La solidez y sus límites"
+        "en": "Three kitchen doors",
+        "es": "Tres puertas de cocina"
       },
       "paragraphs": [
         {
-          "en": "A type system is sound when each value at run time agrees with its type. TypeScript does not promise this. It permits some operations that are useful in JavaScript, although they can fail.",
-          "es": "Un sistema de tipos es sólido cuando cada valor en ejecución concuerda con su tipo. TypeScript no promete esto. Permite algunas operaciones que son útiles en JavaScript, aunque pueden fallar."
+          "en": "If a type system never lets a value through that doesn't agree with its type, it's called **sound**. TypeScript isn't, and its makers know it. JavaScript people do certain things all the time, and forbidding them would have made the language a pain to use. So they left a few doors open. If you know where they are, you can keep an eye on them.",
+          "es": "Si un sistema de tipos no deja pasar nunca un valor que no concuerde con su tipo, se dice que es **sólido** (en inglés, «sound»). TypeScript no lo es, y quienes lo hicieron lo saben. En JavaScript se hacen ciertas cosas continuamente, y prohibirlas habría convertido el lenguaje en un tormento. Así que dejaron unas cuantas puertas abiertas. Si sabes dónde están, puedes vigilarlas."
         },
         {
-          "en": "The first limit is in our rule. A mutable array gives and receives values, so it must be invariant, as the store in lesson 18.1. But the compiler treats `Retired[]` as assignable to `Member[]`. The reason is that `push` is a method, and the strict check of parameters does not include methods.",
-          "es": "El primer límite está en nuestra regla. Un array mutable da y recibe valores, así que debe ser invariante, como el `Store` de la lección 18.1. Pero el compilador trata `Retired[]` como asignable a `Member[]`. La razón es que `push` es un método, y la comprobación estricta de parámetros no incluye los métodos."
+          "en": "The first door is the one in our story. An array lets you take values out and put values in, so by the last lesson it should be invariant, like the store. But TypeScript treats `Retired[]` as something that can stand in for `Member[]`. Why? Because `push` is a method, and the strict check for what goes in leaves methods out.",
+          "es": "La primera puerta es la de nuestra historia. Un array te deja sacar valores y meterlos, así que, según la lección anterior, debería ser invariante, como el almacén. Pero TypeScript trata `Retired[]` como algo que puede ocupar el lugar de `Member[]`. ¿Por qué? Porque `push` es un método, y la comprobación estricta de lo que entra no se aplica a los métodos."
         },
         {
-          "en": "The second limit is an index: `list[0]` has the type `Retired`, also when the list is empty. The third is an assertion: with `as Retired`, the compiler believes you.",
-          "es": "El segundo límite es un índice: `list[0]` tiene el tipo `Retired`, también cuando la lista está vacía. El tercero es una aserción: con `as Retired`, el compilador te cree."
+          "en": "The second door is an index. `list[0]` has the type `Retired`, even if the list is empty and there's nothing there. The third is an assertion. If you write `as Retired`, you're telling the compiler not to worry, and it won't.",
+          "es": "La segunda puerta es un índice. `list[0]` tiene el tipo `Retired`, aunque la lista esté vacía y ahí no haya nada. La tercera es una aserción. Si escribes `as Retired`, le dices al compilador que no se preocupe, y no se preocupará."
         },
         {
-          "en": "The solution for the first limit is a list that only gives values: `readonly A[]`. It has no `push`, so covariance is safe. The function `register` returns a new list, and its type says which members are in it.",
-          "es": "La solución del primer límite es una lista que solo da valores: `readonly A[]`. No tiene `push`, así que la covarianza es segura. La función `register` devuelve una lista nueva, y su tipo dice qué miembros contiene."
+          "en": "How do we lock the first door? We use a list from which you can only take things out: `readonly A[]`. It has no `push`, so it's a vending machine, and the arrow may safely go one way. Our function `register` doesn't change the old list. It gives you a new one, and the type of the new one says honestly that there are members in it, not only retired ones.",
+          "es": "¿Cómo cerramos la primera puerta? Con una lista de la que solo se pueden sacar cosas: `readonly A[]`. No tiene `push`, así que es una máquina de vender, y la flecha puede ir sin peligro en un sentido. Nuestra función `register` no cambia la lista antigua. Te da una nueva, y el tipo de la nueva dice honestamente que dentro hay miembros, no solo jubilados."
         }
       ],
       "figure": {
         "caption": {
-          "en": "There is only one array, and two types describe it. `Member[]` permits the `push` of P-2. `Retired[]` promises a pension for each value, and P-2 has none.",
-          "es": "Hay un solo array, y dos tipos lo describen. `Member[]` permite el `push` de P-2. `Retired[]` promete una pensión para cada valor, y P-2 no tiene ninguna."
+          "en": "There's a single array here, and two types talk about it. `Member[]` allows the `push` of P-2. `Retired[]` promises a pension for everybody in the list, and P-2 hasn't got one.",
+          "es": "Aquí hay un solo array, y dos tipos hablan de él. `Member[]` permite el `push` de P-2. `Retired[]` promete una pensión para todos los de la lista, y P-2 no la tiene."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -306,8 +306,8 @@
         },
         "check": {
           "question": {
-            "en": "You change only the type of the parameter in `pushMember` to `readonly Member[]`. Which line does the compiler reject now?",
-            "es": "Cambias solo el tipo del parámetro de `pushMember` a `readonly Member[]`. ¿Qué línea rechaza ahora el compilador?"
+            "en": "You change one thing: the parameter of `pushMember` becomes `readonly Member[]`. Which line does the compiler refuse now?",
+            "es": "Cambias una sola cosa: el parámetro de `pushMember` pasa a ser `readonly Member[]`. ¿Qué línea rechaza ahora el compilador?"
           },
           "options": [
             {
@@ -317,8 +317,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The readonly type has no `push`. The first arrow is gone, so the array keeps its promise.",
-                "es": "El tipo de solo lectura no tiene `push`. La primera flecha ya no está, así que el array cumple su promesa."
+                "en": "Right. A list that's only for reading has no `push`. The door is locked where the stranger came in.",
+                "es": "Eso es. Una lista solo para leer no tiene `push`. La puerta queda cerrada justo por donde entró el desconocido."
               }
             },
             {
@@ -328,8 +328,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This call is still permitted, and it is safe now: the function can only read.",
-                "es": "Esta llamada todavía está permitida, y ahora es segura: la función solo puede leer."
+                "en": "That's still allowed, and now it's harmless, because the function can only look.",
+                "es": "Eso sigue permitido, y ahora es inofensivo, porque la función solo puede mirar."
               }
             },
             {
@@ -339,8 +339,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The sum reads a `Retired[]`, and its type did not change.",
-                "es": "La suma lee un `Retired[]`, y su tipo no ha cambiado."
+                "en": "The sum reads a `Retired[]`, as before. Nothing has changed there.",
+                "es": "La suma lee un `Retired[]`, igual que antes. Ahí no ha cambiado nada."
               }
             }
           ]
@@ -349,21 +349,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Three programs are enough",
+        "es": "Con tres programas basta"
       },
       "paragraphs": [
         {
-          "en": "With the readonly list, the compiler rejects the sum of a list that contains a new member. It accepts the three limits, so you must know them.",
-          "es": "Con la lista de solo lectura, el compilador rechaza la suma de una lista que contiene un miembro nuevo. Acepta los tres límites, así que debes conocerlos."
+          "en": "With the list that can only be read, the compiler finally speaks up: it won't add up pensions in a list that may contain somebody without one. The three doors, though, it still accepts. You have to know about them.",
+          "es": "Con la lista de solo lectura, el compilador por fin protesta: no suma pensiones en una lista donde puede haber alguien que no la tenga. Las tres puertas, en cambio, las sigue aceptando. Tienes que conocerlas tú."
         },
         {
-          "en": "The tests run each limit and show its result: `NaN`, an exception and `undefined`. A test shows one case where a claim of the type is false. One case is sufficient, because the claim is about all the values.",
-          "es": "Las pruebas ejecutan cada límite y muestran su resultado: `NaN`, una excepción y `undefined`. Una prueba muestra un caso donde una afirmación del tipo es falsa. Un caso es suficiente, porque la afirmación habla de todos los valores."
+          "en": "The tests go through each of them and look at what comes out: `NaN`, an error that stops the program, and `undefined`. Usually we say that a test proves little. Here it's different. A type makes a claim about every value, so a single value that breaks the claim is enough to refute it.",
+          "es": "Las pruebas pasan por cada una y miran qué sale: `NaN`, un error que detiene el programa y `undefined`. Normalmente decimos que una prueba demuestra poco. Aquí es distinto. Un tipo afirma algo sobre todos los valores, así que basta un solo valor que no lo cumpla para refutarlo."
         },
         {
-          "en": "A proof of soundness would show that no program has a wrong value. Our three programs are counterexamples, so there is no such proof for TypeScript. A clean result from `tsc` is useful evidence and not a proof.",
-          "es": "Una demostración de solidez mostraría que ningún programa tiene un valor incorrecto. Nuestros tres programas son contraejemplos, así que esa demostración no existe para TypeScript. Un resultado limpio de `tsc` es una evidencia útil y no una demostración."
+          "en": "Could somebody prove that TypeScript is sound? They'd have to show that no program ever has a wrong value, and you've just run three that do. So no such proof exists. That doesn't make the compiler useless. When `tsc` finds nothing, that's a good sign. It just isn't a guarantee.",
+          "es": "¿Podría demostrar alguien que TypeScript es sólido? Tendría que mostrar que ningún programa tiene nunca un valor equivocado, y tú acabas de ejecutar tres que lo tienen. Así que no existe tal demostración. Eso no hace inútil al compilador. Que `tsc` no encuentre nada es una buena señal. Solo que no es una garantía."
         }
       ],
       "evidence": [
@@ -375,8 +375,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Run three programs that compile and give a wrong value.",
-      "es": "Continúa en pension-lab. Ejecuta tres programas que compilan y dan un valor incorrecto."
+      "en": "In `pension-lab`, run three programs that the compiler likes and that still go wrong.",
+      "es": "En `pension-lab`, ejecuta tres programas que al compilador le gustan y que aun así salen mal."
     },
     "steps": [
       {
@@ -384,7 +384,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -393,8 +393,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two types are the same as in lesson 18.1. This file compiles, and its sum is wrong.",
-          "es": "Los dos tipos son iguales que en la lección 18.1. Este archivo compila, y su suma es incorrecta."
+          "en": "The types are the ones from lesson 18.1. Every line compiles, and the sum is wrong.",
+          "es": "Los tipos son los de la lección 18.1. Todas las líneas compilan, y la suma está mal."
         }
       },
       {
@@ -402,8 +402,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "register returns a new list of members and does not change the first list.",
-          "es": "register devuelve una lista nueva de miembros y no cambia la primera lista."
+          "en": "`register` leaves the old list alone and gives you a new one. Look at its result: a list of members, not of retired members.",
+          "es": "`register` no toca la lista antigua y te da una nueva. Fíjate en su resultado: una lista de miembros, no de miembros jubilados."
         }
       },
       {
@@ -411,8 +411,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two lines are expected errors. The last two functions show limits of the compiler.",
-          "es": "Dos líneas son errores esperados. Las dos últimas funciones muestran límites del compilador."
+          "en": "The first two lines are errors on purpose: now the compiler helps you. The last two functions are the other two doors, and there it says nothing.",
+          "es": "Las dos primeras líneas son errores a propósito: ahora el compilador te ayuda. Las dos últimas funciones son las otras dos puertas, y ahí no dice nada."
         }
       },
       {
@@ -420,8 +420,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "Three tests show a wrong value that the types do not show.",
-          "es": "Tres pruebas muestran un valor incorrecto que los tipos no muestran."
+          "en": "Three of the tests end with a value that its type would never have led you to expect.",
+          "es": "Tres de las pruebas acaban con un valor que, por su tipo, nunca te habrías esperado."
         }
       },
       {
@@ -429,8 +429,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -449,34 +449,34 @@
     {
       "id": "M18.L2.P1",
       "question": {
-        "en": "Which of these lines can give a value that does not agree with its type: `retired.map((r) => r.pension)`, `retired[5]`, `JSON.parse(text) as Retired`?",
-        "es": "¿Cuáles de estas líneas pueden dar un valor que no concuerda con su tipo: `retired.map((r) => r.pension)`, `retired[5]`, `JSON.parse(text) as Retired`?"
+        "en": "Three lines: `retired.map((r) => r.pension)`, `retired[5]` and `JSON.parse(text) as Retired`. Which of them may give you something that isn't what its type says?",
+        "es": "Tres líneas: `retired.map((r) => r.pension)`, `retired[5]` y `JSON.parse(text) as Retired`. ¿Cuáles pueden darte algo que no es lo que dice su tipo?"
       },
       "answer": {
-        "en": "The second and the third. `retired[5]` is `undefined` in a list with one member, and its type is `Retired`. The assertion does not check the data. The first line is safe if the list contains only retired members.",
-        "es": "La segunda y la tercera. `retired[5]` es `undefined` en una lista con un miembro, y su tipo es `Retired`. La aserción no comprueba los datos. La primera línea es segura si la lista contiene solo jubilados."
+        "en": "The second and the third. If the list has only one member, `retired[5]` is `undefined`, while its type says `Retired`. And the assertion doesn't look at the data at all. The first line is fine, as long as nobody has let a stranger into the list.",
+        "es": "La segunda y la tercera. Si la lista tiene un solo miembro, `retired[5]` es `undefined`, mientras que su tipo dice `Retired`. Y la aserción ni siquiera mira los datos. La primera línea está bien, siempre que nadie haya colado a un desconocido en la lista."
       }
     },
     {
       "id": "M18.L2.P2",
       "question": {
-        "en": "Write `firstPension` so that an empty list has a type of its own. What must the caller do?",
-        "es": "Escribe `firstPension` de modo que una lista vacía tenga su propio tipo. ¿Qué debe hacer quien llama a la función?"
+        "en": "Rewrite `firstPension` so that its type admits that the list may be empty. What does that ask of the people who call it?",
+        "es": "Reescribe `firstPension` de modo que su tipo reconozca que la lista puede estar vacía. ¿Qué exige eso a quien la llama?"
       },
       "answer": {
-        "en": "Return `number | undefined`: `list.length === 0 ? undefined : list[0].pension`. The caller must then narrow the result before a sum. The type now says what can occur.",
-        "es": "Devuelve `number | undefined`: `list.length === 0 ? undefined : list[0].pension`. Entonces quien llama debe estrechar el resultado antes de una suma. Ahora el tipo dice lo que puede ocurrir."
+        "en": "Let it give `number | undefined`: `list.length === 0 ? undefined : list[0].pension`. Now whoever calls it has to check before calculating with the result, and the compiler will remind them. The empty list used to be a surprise. Now it's in the type.",
+        "es": "Que dé `number | undefined`: `list.length === 0 ? undefined : list[0].pension`. Ahora quien la llama tiene que comprobar el resultado antes de calcular con él, y el compilador se lo recordará. Antes la lista vacía era una sorpresa. Ahora está en el tipo."
       }
     },
     {
       "id": "M18.L2.P3",
       "question": {
-        "en": "New fictional rule: \"The list of retired members comes from a file as JSON.\" Write the plan of a function that reads one member with no assertion. Which check does the program make at run time?",
-        "es": "Regla ficticia nueva: «La lista de jubilados viene de un archivo como JSON». Escribe el plan de una función que lea un miembro sin aserción. ¿Qué comprobación hace el programa en ejecución?"
+        "en": "A new fictional rule: \"The list of retired members comes from a file as JSON.\" How would you read one member without an assertion? Describe the steps in words. When do these checks take place?",
+        "es": "Una nueva regla ficticia: «La lista de miembros jubilados llega de un archivo en JSON». ¿Cómo leerías un miembro sin usar una aserción? Describe los pasos con palabras. ¿Cuándo se hacen estas comprobaciones?"
       },
       "answer": {
-        "en": "Give the parsed value the type `unknown`. Check that it is an object and not `null`, that `memberId` is a text, and that `pension` is a number. If all are true, build and return a `Retired`. If not, return `undefined`. Now the type follows from the checks. The program makes them at run time, where the data arrives.",
-        "es": "Da al valor leído el tipo `unknown`. Comprueba que sea un objeto y no `null`, que `memberId` sea un texto y que `pension` sea un número. Si todo es verdad, construye y devuelve un `Retired`. Si no, devuelve `undefined`. Ahora el tipo sale de las comprobaciones. El programa las hace en ejecución, donde llegan los datos."
+        "en": "Take the parsed value as `unknown`, \"something, I don't know what yet\". Then ask: is it an object, and not `null`? Is `memberId` a text? Is `pension` a number? If all the answers are yes, build a `Retired` out of the pieces and return it. If not, return `undefined`. Now you've earned the type, where before you only claimed it. The checks take place while the program runs, because that's when the data arrives.",
+        "es": "Toma el valor leído como `unknown`, «algo, todavía no sé qué». Después pregunta: ¿es un objeto y no `null`? ¿Es `memberId` un texto? ¿Es `pension` un número? Si todas las respuestas son sí, construye un `Retired` con las piezas y devuélvelo. Si no, devuelve `undefined`. Ahora te has ganado el tipo; antes solo lo afirmabas. Las comprobaciones se hacen mientras el programa se ejecuta, porque es entonces cuando llegan los datos."
       }
     }
   ]
