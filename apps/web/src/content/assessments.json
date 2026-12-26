@@ -17078,12 +17078,12 @@
         {
           "id": "prove-an-invariant",
           "title": {
-            "en": "Prove an invariant with a start and a step",
-            "es": "Demuestra un invariante con un inicio y un paso"
+            "en": "A counter with a habit",
+            "es": "Un contador con una costumbre"
           },
           "prompt": {
-            "en": "A counter of a form starts at 0. The operation `add` adds 6, and the operation `remove` subtracts 4 when the counter is 4 or more. Prove the invariant: \"The counter is an even number from 0.\" Say if \"The counter is a multiple of 4\" is an invariant, and give a list of operations as evidence.",
-            "es": "Un contador de un formulario empieza en 0. La operación `add` suma 6, y la operación `remove` resta 4 cuando el contador es 4 o más. Demuestra el invariante: «El contador es un número par desde 0». Di si «El contador es múltiplo de 4» es un invariante y da una lista de operaciones como evidencia."
+            "en": "A counter starts at 0. `add` adds 6 to it. `remove` takes 4 away, but only if the counter is 4 or more. Prove the invariant: \"The counter is an even number, 0 or more.\" And what about \"The counter is a multiple of 4\"? Is that an invariant too? Back up your answer with a few operations.",
+            "es": "Un contador empieza en 0. `add` le suma 6. `remove` le quita 4, pero solo si el contador es 4 o más. Demuestra el invariante: «El contador es un número par, 0 o más». ¿Y «El contador es múltiplo de 4»? ¿Es también un invariante? Apoya tu respuesta en unas pocas operaciones."
           },
           "bankItemIds": [
             "B-MA04-0056"
@@ -17093,32 +17093,32 @@
               "id": "start",
               "points": 5,
               "text": {
-                "en": "Shows the fact for the start.",
-                "es": "Muestra el hecho en el inicio."
+                "en": "You begin at the start and show that the fact is true there.",
+                "es": "Empiezas por el comienzo y muestras que ahí el hecho es verdad."
               }
             },
             {
               "id": "even",
               "points": 5,
               "text": {
-                "en": "Shows that each step keeps an even number.",
-                "es": "Muestra que cada paso conserva un número par."
+                "en": "You show that every operation leaves an even number even.",
+                "es": "Muestras que toda operación deja par un número par."
               }
             },
             {
               "id": "zero",
               "points": 5,
               "text": {
-                "en": "Uses the condition of `remove`.",
-                "es": "Usa la condición de `remove`."
+                "en": "You use the condition in `remove`.",
+                "es": "Usas la condición de `remove`."
               }
             },
             {
               "id": "counterexample",
               "points": 5,
               "text": {
-                "en": "Gives one `add` as a counterexample.",
-                "es": "Da un `add` como contraejemplo."
+                "en": "You bring down the other claim with a counterexample.",
+                "es": "Derribas la otra afirmación con un contraejemplo."
               }
             }
           ],
@@ -17126,36 +17126,52 @@
             {
               "id": "counter-after-operations",
               "prompt": {
-                "en": "Give the counter after `add`, `add`, `remove`.",
-                "es": "Da el contador después de `add`, `add`, `remove`."
+                "en": "What's the counter after `add`, `add`, `remove`?",
+                "es": "¿Cuánto vale el contador después de `add`, `add`, `remove`?"
               },
               "answers": [
                 "8",
                 "eight",
                 "ocho"
-              ]
+              ],
+              "hint": {
+                "en": "Go step by step, from 0.",
+                "es": "Ve paso a paso, desde 0."
+              },
+              "why": {
+                "en": "0, then 6, then 12, then 8.",
+                "es": "0, después 6, después 12, después 8."
+              }
             },
             {
               "id": "counter-can-be-seven",
               "prompt": {
-                "en": "Can the counter be 7 after some list of operations? Answer yes or no.",
-                "es": "¿Puede ser 7 el contador después de alguna lista de operaciones? Responde sí o no."
+                "en": "Is there a list of operations after which the counter is 7?",
+                "es": "¿Hay alguna lista de operaciones después de la cual el contador valga 7?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "You don't have to try them all. What have you just proved?",
+                "es": "No hace falta que las pruebes todas. ¿Qué acabas de demostrar?"
+              },
+              "why": {
+                "en": "The counter is always even, and 7 is odd. With an invariant you know that without trying anything.",
+                "es": "El contador es siempre par, y 7 es impar. Con un invariante lo sabes sin probar nada."
+              }
             }
           ]
         },
         {
           "id": "close-the-doors",
           "title": {
-            "en": "Close the doors that break a fact",
-            "es": "Cierra las puertas que rompen un hecho"
+            "en": "Which door is open?",
+            "es": "¿Qué puerta está abierta?"
           },
           "prompt": {
-            "en": "A `Range` is `{ from: number; to: number }`, and `from <= to` must always be true. The program has four functions: `make(from, to)` checks the numbers; `move(range, days)` adds the same number to both; `widen(range, days)` adds `days` only to `to`; `setFrom(range, from)` writes a new `from`. The numbers of days are whole numbers and can be negative. Say which functions can break the fact. Correct them.",
-            "es": "Un `Range` es `{ from: number; to: number }`, y `from <= to` debe ser siempre verdad. El programa tiene cuatro funciones: `make(from, to)` comprueba los números; `move(range, days)` suma el mismo número a los dos; `widen(range, days)` suma `days` solo a `to`; `setFrom(range, from)` escribe un `from` nuevo. Los números de días son enteros y pueden ser negativos. Di qué funciones pueden romper el hecho. Corrígelas."
+            "en": "A `Range` is `{ from: number; to: number }`, and `from <= to` should always be true. There are four functions. `make(from, to)` checks the numbers. `move(range, days)` adds the same number to both. `widen(range, days)` adds `days` to `to` only. `setFrom(range, from)` puts in a new `from`. The days are whole numbers and may be negative. Which of the functions can break the fact? Repair them.",
+            "es": "Un `Range` es `{ from: number; to: number }`, y `from <= to` debe ser siempre verdad. Hay cuatro funciones. `make(from, to)` comprueba los números. `move(range, days)` suma el mismo número a los dos. `widen(range, days)` suma `days` solo a `to`. `setFrom(range, from)` pone un `from` nuevo. Los días son números enteros y pueden ser negativos. ¿Cuáles de las funciones pueden romper el hecho? Arréglalas."
           },
           "bankItemIds": [
             "B-TS17-0001"
@@ -17165,32 +17181,32 @@
               "id": "move",
               "points": 5,
               "text": {
-                "en": "Proves that `move` is safe.",
-                "es": "Demuestra que `move` es segura."
+                "en": "You show why `move` can't do any harm.",
+                "es": "Muestras por qué `move` no puede hacer daño."
               }
             },
             {
               "id": "widen",
               "points": 5,
               "text": {
-                "en": "Finds a negative counterexample.",
-                "es": "Encuentra un contraejemplo negativo."
+                "en": "You find a number of days that makes `widen` go wrong.",
+                "es": "Encuentras un número de días con el que `widen` falla."
               }
             },
             {
               "id": "set",
               "points": 5,
               "text": {
-                "en": "Finds a counterexample for `setFrom`.",
-                "es": "Encuentra un contraejemplo de `setFrom`."
+                "en": "You find a value that makes `setFrom` go wrong.",
+                "es": "Encuentras un valor con el que `setFrom` falla."
               }
             },
             {
               "id": "make",
               "points": 5,
               "text": {
-                "en": "Sends the new numbers through `make`.",
-                "es": "Pasa los números nuevos por `make`."
+                "en": "You lead the new numbers through a door that checks.",
+                "es": "Haces pasar los números nuevos por una puerta que comprueba."
               }
             }
           ],
@@ -17198,36 +17214,52 @@
             {
               "id": "unsafe-function-count",
               "prompt": {
-                "en": "How many of the four functions can break the fact? Give a number.",
-                "es": "¿Cuántas de las cuatro funciones pueden romper el hecho? Da un número."
+                "en": "How many of the four functions can break the fact?",
+                "es": "¿Cuántas de las cuatro funciones pueden romper el hecho?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Which of them change only one of the numbers and don't check anything?",
+                "es": "¿Cuáles cambian solo uno de los números y no comprueban nada?"
+              },
+              "why": {
+                "en": "`widen` and `setFrom`. `make` checks, and `move` shifts both by the same.",
+                "es": "`widen` y `setFrom`. `make` comprueba, y `move` desplaza los dos lo mismo."
+              }
             },
             {
               "id": "largest-safe-reduction",
               "prompt": {
-                "en": "For the range from 10 to 25, give the smallest value of `to` that `widen` can write with the correction.",
-                "es": "Con el rango de 10 a 25, da el menor valor de `to` que puede escribir `widen` con la corrección."
+                "en": "You've repaired `widen`. The range goes from 10 to 25. What's the smallest `to` that it can still give you?",
+                "es": "Has arreglado `widen`. El rango va de 10 a 25. ¿Cuál es el `to` más pequeño que todavía puede darte?"
               },
               "answers": [
                 "10"
-              ]
+              ],
+              "hint": {
+                "en": "May `from` and `to` be equal?",
+                "es": "¿Pueden ser iguales `from` y `to`?"
+              },
+              "why": {
+                "en": "`from <= to` also allows them to be equal, so `to` can go down as far as 10.",
+                "es": "`from <= to` permite también que sean iguales, así que `to` puede bajar hasta 10."
+              }
             }
           ]
         },
         {
           "id": "claim-states",
           "title": {
-            "en": "Write the states of a claim",
-            "es": "Escribe los estados de una reclamación"
+            "en": "The life of a claim",
+            "es": "La vida de una reclamación"
           },
           "prompt": {
-            "en": "Fictional rule: \"A claim is open. An expert checks an open claim and writes an amount. The office pays a checked claim on a day. The office can close an open claim or a checked claim without payment. A paid claim and a closed claim do not change.\" Write the type `State` with four tags and their data, and the function `next`. Count the pairs of a state and an event that give a new state.",
-            "es": "Regla ficticia: «Una reclamación está abierta. Un perito comprueba una reclamación abierta y escribe un importe. La oficina paga un día una reclamación comprobada. La oficina puede cerrar sin pago una reclamación abierta o comprobada. Una reclamación pagada y una reclamación cerrada no cambian». Escribe el tipo `State` con cuatro etiquetas y sus datos, y la función `next`. Cuenta los pares de un estado y un evento que dan un estado nuevo."
+            "en": "A fictional rule says: \"A claim is open. An expert checks an open claim and writes an amount. The office pays a checked claim on a day. The office can close an open claim or a checked claim without payment. A paid claim and a closed claim do not change.\" Write the type `State`, with four tags and the data that belongs to each. Then write `next`. For how many pairs of a state and an event is there a new state?",
+            "es": "Una regla ficticia dice: «Una reclamación está abierta. Una persona experta revisa una reclamación abierta y escribe un importe. La oficina paga una reclamación revisada un día. La oficina puede cerrar sin pago una reclamación abierta o una revisada. Una reclamación pagada y una cerrada no cambian». Escribe el tipo `State`, con cuatro etiquetas y los datos de cada una. Escribe después `next`. ¿Para cuántos pares de un estado y un suceso hay un estado nuevo?"
           },
           "bankItemIds": [
             "B-TS09-0012"
@@ -17237,32 +17269,32 @@
               "id": "states",
               "points": 5,
               "text": {
-                "en": "Gives each state its own data.",
-                "es": "Da a cada estado sus datos."
+                "en": "You give every state just the data that it needs.",
+                "es": "Das a cada estado solo los datos que necesita."
               }
             },
             {
               "id": "next",
               "points": 5,
               "text": {
-                "en": "Writes the four permitted steps.",
-                "es": "Escribe los cuatro pasos permitidos."
+                "en": "You write down all the steps that the rule allows.",
+                "es": "Escribes todos los pasos que permite la regla."
               }
             },
             {
               "id": "end",
               "points": 5,
               "text": {
-                "en": "Finds the two end states.",
-                "es": "Encuentra los dos estados finales."
+                "en": "You find the states that nothing leads away from.",
+                "es": "Encuentras los estados de los que no sale nada."
               }
             },
             {
               "id": "amount",
               "points": 5,
               "text": {
-                "en": "Keeps the amount in `paid`.",
-                "es": "Conserva el importe en `paid`."
+                "en": "You don't lose the amount when a claim is paid.",
+                "es": "No pierdes el importe cuando se paga una reclamación."
               }
             }
           ],
@@ -17270,38 +17302,54 @@
             {
               "id": "claim-permitted-pairs",
               "prompt": {
-                "en": "How many pairs give a new state? Give a number.",
-                "es": "¿Cuántos pares dan un estado nuevo? Da un número."
+                "en": "For how many pairs is there a new state?",
+                "es": "¿Para cuántos pares hay un estado nuevo?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Draw the states and count the arrows.",
+                "es": "Dibuja los estados y cuenta las flechas."
+              },
+              "why": {
+                "en": "Open: check and close. Checked: pay and close. That makes 4.",
+                "es": "Abierta: revisar y cerrar. Revisada: pagar y cerrar. Son 4."
+              }
             },
             {
               "id": "claim-end-states",
               "prompt": {
-                "en": "How many states are end states? Give a number.",
-                "es": "¿Cuántos estados son finales? Da un número."
+                "en": "How many end states are there?",
+                "es": "¿Cuántos estados finales hay?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "The last sentence of the rule tells you.",
+                "es": "Te lo dice la última frase de la regla."
+              },
+              "why": {
+                "en": "Paid and closed. Nothing leads away from them.",
+                "es": "Pagada y cerrada. De ellas no sale nada."
+              }
             }
           ]
         },
         {
           "id": "impossible-records",
           "title": {
-            "en": "Count the records with no meaning",
-            "es": "Cuenta los registros sin significado"
+            "en": "Records that mean nothing",
+            "es": "Registros que no significan nada"
           },
           "prompt": {
-            "en": "A record has `sent: boolean`, `paid: boolean` and `cancelled: boolean`. In the fictional rule, an order is new, sent, paid (and then also sent) or cancelled (and then neither sent nor paid). Count the records that the type permits and the records that have a meaning. Write a union with one tag for each state. Say which test is then not necessary.",
-            "es": "Un registro tiene `sent: boolean`, `paid: boolean` y `cancelled: boolean`. En la regla ficticia, un pedido es nuevo, enviado, pagado (y entonces también enviado) o cancelado (y entonces ni enviado ni pagado). Cuenta los registros que permite el tipo y los registros que tienen un significado. Escribe una unión con una etiqueta para cada estado. Di qué prueba ya no es necesaria."
+            "en": "A record has `sent: boolean`, `paid: boolean` and `cancelled: boolean`. By the fictional rule, an order is new, or sent, or paid (and then it has been sent too), or cancelled (and then it's neither sent nor paid). How many records does the type allow? How many of them mean something? Write a union with a tag for each state. Which test can you throw away then?",
+            "es": "Un registro tiene `sent: boolean`, `paid: boolean` y `cancelled: boolean`. Según la regla ficticia, un pedido es nuevo, o está enviado, o está pagado (y entonces también enviado), o está cancelado (y entonces ni enviado ni pagado). ¿Cuántos registros permite el tipo? ¿Cuántos significan algo? Escribe una unión con una etiqueta para cada estado. ¿Qué prueba puedes tirar entonces?"
           },
           "bankItemIds": [
             "B-MA05-0048"
@@ -17311,32 +17359,32 @@
               "id": "all",
               "points": 5,
               "text": {
-                "en": "Counts 8 records.",
-                "es": "Cuenta 8 registros."
+                "en": "You count all the records that the type allows.",
+                "es": "Cuentas todos los registros que permite el tipo."
               }
             },
             {
               "id": "meaning",
               "points": 5,
               "text": {
-                "en": "Counts 4 correct records.",
-                "es": "Cuenta 4 registros correctos."
+                "en": "You count the ones that the rule knows.",
+                "es": "Cuentas los que conoce la regla."
               }
             },
             {
               "id": "union",
               "points": 5,
               "text": {
-                "en": "Writes one tag for each state.",
-                "es": "Escribe una etiqueta para cada estado."
+                "en": "You give each state a tag of its own.",
+                "es": "Das a cada estado su propia etiqueta."
               }
             },
             {
               "id": "test",
               "points": 5,
               "text": {
-                "en": "Names a test that is not necessary.",
-                "es": "Nombra una prueba que no es necesaria."
+                "en": "You name a test that has nothing left to do.",
+                "es": "Nombras una prueba que ya no tiene nada que hacer."
               }
             }
           ],
@@ -17344,38 +17392,54 @@
             {
               "id": "records-permitted",
               "prompt": {
-                "en": "How many records does the first type permit? Give a number.",
-                "es": "¿Cuántos registros permite el primer tipo? Da un número."
+                "en": "How many records does the first type allow?",
+                "es": "¿Cuántos registros permite el primer tipo?"
               },
               "answers": [
                 "8",
                 "eight",
                 "ocho"
-              ]
+              ],
+              "hint": {
+                "en": "Three fields, and each is one of two things.",
+                "es": "Tres campos, y cada uno es una de dos cosas."
+              },
+              "why": {
+                "en": "2 × 2 × 2 = 8.",
+                "es": "2 × 2 × 2 = 8."
+              }
             },
             {
               "id": "records-without-meaning",
               "prompt": {
-                "en": "How many of these records have no meaning in the rule? Give a number.",
-                "es": "¿Cuántos de estos registros no tienen significado en la regla? Da un número."
+                "en": "And how many of them mean nothing at all by the rule?",
+                "es": "¿Y cuántos no significan nada según la regla?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Take the good ones away from all of them.",
+                "es": "Quita los buenos de todos los que hay."
+              },
+              "why": {
+                "en": "New, sent, paid and cancelled are fine. That leaves 8 − 4 = 4, for example \"paid but never sent\".",
+                "es": "Nuevo, enviado, pagado y cancelado están bien. Quedan 8 − 4 = 4, por ejemplo «pagado pero nunca enviado»."
+              }
             }
           ]
         },
         {
           "id": "reachable-states",
           "title": {
-            "en": "Find the states that you can reach",
-            "es": "Encuentra los estados a los que puedes llegar"
+            "en": "Where can you get to?",
+            "es": "¿Adónde se puede llegar?"
           },
           "prompt": {
-            "en": "A machine starts in `A`. Its transitions are A→B, B→C, C→A, D→C and B→E. Find all the states that you can reach from `A`. Say which state you cannot reach, and why. Say if the sentence \"Each path to `E` goes through `B`\" is true. Then say what one new transition A→E changes.",
-            "es": "Una máquina empieza en `A`. Sus transiciones son A→B, B→C, C→A, D→C y B→E. Encuentra todos los estados a los que puedes llegar desde `A`. Di a qué estado no puedes llegar y por qué. Di si es verdad la frase «Cada camino a `E` pasa por `B`». Después di qué cambia una transición nueva A→E."
+            "en": "A machine starts in `A`, and its arrows are A→B, B→C, C→A, D→C and B→E. Which states can you get to from `A`? Which one can you never get to, and why? Is it true that \"Each path to `E` goes through `B`\"? And what changes if somebody adds an arrow A→E?",
+            "es": "Una máquina empieza en `A`, y sus flechas son A→B, B→C, C→A, D→C y B→E. ¿A qué estados puedes llegar desde `A`? ¿A cuál no puedes llegar nunca y por qué? ¿Es verdad que «Todo camino a `E` pasa por `B`»? ¿Y qué cambia si alguien añade una flecha A→E?"
           },
           "bankItemIds": [
             "B-MA04-0057"
@@ -17385,32 +17449,32 @@
               "id": "reach",
               "points": 5,
               "text": {
-                "en": "Finds A, B, C and E.",
-                "es": "Encuentra A, B, C y E."
+                "en": "You follow the arrows until nothing new turns up.",
+                "es": "Sigues las flechas hasta que no aparece nada nuevo."
               }
             },
             {
               "id": "not",
               "points": 5,
               "text": {
-                "en": "Explains why `D` cannot be reached.",
-                "es": "Explica por qué no se puede llegar a `D`."
+                "en": "You explain why one state stays out of reach.",
+                "es": "Explicas por qué un estado queda fuera de tu alcance."
               }
             },
             {
               "id": "true",
               "points": 5,
               "text": {
-                "en": "Uses the only transition to `E`.",
-                "es": "Usa la única transición a `E`."
+                "en": "You look at every arrow that ends in `E`.",
+                "es": "Miras todas las flechas que acaban en `E`."
               }
             },
             {
               "id": "new",
               "points": 5,
               "text": {
-                "en": "Finds the effect of A→E.",
-                "es": "Encuentra el efecto de A→E."
+                "en": "You say which sentence the new arrow makes false.",
+                "es": "Dices qué frase deja de ser verdad con la flecha nueva."
               }
             }
           ],
@@ -17418,27 +17482,43 @@
             {
               "id": "reachable-state-count",
               "prompt": {
-                "en": "How many states can the machine be in, with `A` included? Give a number.",
-                "es": "¿En cuántos estados puede estar la máquina, incluido `A`? Da un número."
+                "en": "In how many states can the machine be, if you count `A` too?",
+                "es": "¿En cuántos estados puede estar la máquina, si cuentas también `A`?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Start in `A` and make a mark on every state you get to.",
+                "es": "Empieza en `A` y pon una marca en cada estado al que llegues."
+              },
+              "why": {
+                "en": "A, then B, and from there C and E. That's 4.",
+                "es": "A, después B, y desde ahí C y E. Son 4."
+              }
             },
             {
               "id": "unreachable-state",
               "prompt": {
-                "en": "Give the name of the state that you cannot reach.",
-                "es": "Da el nombre del estado al que no puedes llegar."
+                "en": "Which state can you never get to?",
+                "es": "¿A qué estado no puedes llegar nunca?"
               },
               "answers": [
                 "D",
                 "'D'",
                 "\"D\"",
                 "`D`"
-              ]
+              ],
+              "hint": {
+                "en": "Is there an arrow that ends there?",
+                "es": "¿Hay alguna flecha que acabe ahí?"
+              },
+              "why": {
+                "en": "D→C begins at D, but no arrow ends there. So nobody gets to D.",
+                "es": "D→C empieza en D, pero ahí no acaba ninguna flecha. Así que a D no llega nadie."
+              }
             }
           ]
         }

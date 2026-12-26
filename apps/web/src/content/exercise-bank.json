@@ -7913,16 +7913,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A counter of a form starts at 0. The operation `add` adds 6, and the operation `remove` subtracts 4 when the counter is 4 or more. Prove the invariant: \"The counter is an even number from 0.\" Say if \"The counter is a multiple of 4\" is an invariant, and give a list of operations as evidence.",
-        "es": "Un contador de un formulario empieza en 0. La operación `add` suma 6, y la operación `remove` resta 4 cuando el contador es 4 o más. Demuestra el invariante: «El contador es un número par desde 0». Di si «El contador es múltiplo de 4» es un invariante y da una lista de operaciones como evidencia."
+        "en": "A counter starts at 0. `add` adds 6 to it. `remove` takes 4 away, but only if the counter is 4 or more. Prove the invariant: \"The counter is an even number, 0 or more.\" And what about \"The counter is a multiple of 4\"? Is that an invariant too? Back up your answer with a few operations.",
+        "es": "Un contador empieza en 0. `add` le suma 6. `remove` le quita 4, pero solo si el contador es 4 o más. Demuestra el invariante: «El contador es un número par, 0 o más». ¿Y «El contador es múltiplo de 4»? ¿Es también un invariante? Apoya tu respuesta en unas pocas operaciones."
       },
       "solution": {
-        "en": "Start: 0 is even and is not negative. Step: let the counter be even and not negative. 6 and 4 are even, so the new counter is even. `add` makes it larger, and `remove` starts from 4 or more, so it does not go under 0. So the fact is always true. The second fact is not an invariant: after one `add` the counter is 6.",
-        "es": "Inicio: 0 es par y no es negativo. Paso: supón que el contador es par y no negativo. 6 y 4 son pares, así que el contador nuevo es par. `add` lo aumenta, y `remove` empieza desde 4 o más, así que no baja de 0. Por eso el hecho es siempre verdad. El segundo hecho no es un invariante: después de un `add` el contador es 6."
+        "en": "The start: 0 is even, and it isn't negative. The step: suppose the counter is even and not negative. 6 and 4 are even, so it stays even. `add` only makes it larger. `remove` is only allowed from 4 on, so it never goes below 0. That's the whole proof. The other claim is brought down by a single `add`: 6 isn't a multiple of 4.",
+        "es": "El comienzo: 0 es par y no es negativo. El paso: supón que el contador es par y no negativo. 6 y 4 son pares, así que sigue siendo par. `add` solo lo hace más grande. `remove` solo se permite a partir de 4, así que nunca baja de 0. Esa es toda la demostración. A la otra afirmación la derriba un solo `add`: 6 no es múltiplo de 4."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Shows the fact for the start. Shows that each step keeps an even number. Uses the condition of `remove`. Gives one `add` as a counterexample.",
-        "es": "Una respuesta completa cumple cuatro criterios. Muestra el hecho en el inicio. Muestra que cada paso conserva un número par. Usa la condición de `remove`. Da un `add` como contraejemplo."
+        "en": "A complete answer does four things. You begin at the start and show that the fact is true there. You show that every operation leaves an even number even. You use the condition in `remove`. You bring down the other claim with a counterexample.",
+        "es": "Una respuesta completa hace cuatro cosas. Empiezas por el comienzo y muestras que ahí el hecho es verdad. Muestras que toda operación deja par un número par. Usas la condición de `remove`. Derribas la otra afirmación con un contraejemplo."
       },
       "fixtures": [
         "M36-COUNTER-AFTER-OPERATIONS",
@@ -7930,8 +7930,8 @@
       ],
       "hints": [
         {
-          "en": "Prove the two halves of the fact.",
-          "es": "Demuestra las dos mitades del hecho."
+          "en": "There are two promises in one sentence, \"even\" and \"0 or more\". Take them one at a time.",
+          "es": "En una sola frase hay dos promesas, «par» y «0 o más». Ve una por una."
         }
       ]
     },
@@ -7957,16 +7957,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A `Range` is `{ from: number; to: number }`, and `from <= to` must always be true. The program has four functions: `make(from, to)` checks the numbers; `move(range, days)` adds the same number to both; `widen(range, days)` adds `days` only to `to`; `setFrom(range, from)` writes a new `from`. The numbers of days are whole numbers and can be negative. Say which functions can break the fact. Correct them.",
-        "es": "Un `Range` es `{ from: number; to: number }`, y `from <= to` debe ser siempre verdad. El programa tiene cuatro funciones: `make(from, to)` comprueba los números; `move(range, days)` suma el mismo número a los dos; `widen(range, days)` suma `days` solo a `to`; `setFrom(range, from)` escribe un `from` nuevo. Los números de días son enteros y pueden ser negativos. Di qué funciones pueden romper el hecho. Corrígelas."
+        "en": "A `Range` is `{ from: number; to: number }`, and `from <= to` should always be true. There are four functions. `make(from, to)` checks the numbers. `move(range, days)` adds the same number to both. `widen(range, days)` adds `days` to `to` only. `setFrom(range, from)` puts in a new `from`. The days are whole numbers and may be negative. Which of the functions can break the fact? Repair them.",
+        "es": "Un `Range` es `{ from: number; to: number }`, y `from <= to` debe ser siempre verdad. Hay cuatro funciones. `make(from, to)` comprueba los números. `move(range, days)` suma el mismo número a los dos. `widen(range, days)` suma `days` solo a `to`. `setFrom(range, from)` pone un `from` nuevo. Los días son números enteros y pueden ser negativos. ¿Cuáles de las funciones pueden romper el hecho? Arréglalas."
       },
       "solution": {
-        "en": "`make` is safe, because it checks. `move` is safe: `from + d <= to + d` follows from `from <= to`. `widen` breaks the fact for a negative number that is too large, and `setFrom` breaks it for a value after `to`. The two must call `make` with the new numbers, and give `undefined` when the numbers are wrong. A brand on `Range` then prevents an object that somebody writes by hand.",
-        "es": "`make` es segura, porque comprueba. `move` es segura: `from + d <= to + d` se deduce de `from <= to`. `widen` rompe el hecho con un número negativo demasiado grande, y `setFrom` lo rompe con un valor posterior a `to`. Las dos deben llamar a `make` con los números nuevos y dar `undefined` cuando los números son incorrectos. Después, una marca en `Range` impide un objeto que alguien escribe a mano."
+        "en": "`make` checks, so it's safe. So is `move`: if `from <= to`, then `from + d <= to + d`. But with `widen` and -20 days, `to` can end up before `from`, and with `setFrom` you can put in a value that's after `to`. Let both of them call `make` with the new numbers, and give `undefined` if it says no. With a brand on `Range`, nobody can get past `make` by writing the object by hand.",
+        "es": "`make` comprueba, así que es segura. También `move`: si `from <= to`, entonces `from + d <= to + d`. Pero con `widen` y -20 días, `to` puede acabar antes que `from`, y con `setFrom` puedes poner un valor que vaya después de `to`. Haz que las dos llamen a `make` con los números nuevos y den `undefined` si dice que no. Con una marca en `Range`, nadie puede saltarse `make` escribiendo el objeto a mano."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Proves that `move` is safe. Finds a negative counterexample. Finds a counterexample for `setFrom`. Sends the new numbers through `make`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Demuestra que `move` es segura. Encuentra un contraejemplo negativo. Encuentra un contraejemplo de `setFrom`. Pasa los números nuevos por `make`."
+        "en": "A complete answer does four things. You show why `move` can't do any harm. You find a number of days that makes `widen` go wrong. You find a value that makes `setFrom` go wrong. You lead the new numbers through a door that checks.",
+        "es": "Una respuesta completa hace cuatro cosas. Muestras por qué `move` no puede hacer daño. Encuentras un número de días con el que `widen` falla. Encuentras un valor con el que `setFrom` falla. Haces pasar los números nuevos por una puerta que comprueba."
       },
       "fixtures": [
         "M36-UNSAFE-FUNCTION-COUNT",
@@ -7974,8 +7974,8 @@
       ],
       "hints": [
         {
-          "en": "Try a negative number of days.",
-          "es": "Prueba un número negativo de días."
+          "en": "The number of days may be negative. What does that do to each of them?",
+          "es": "El número de días puede ser negativo. ¿Qué le hace eso a cada una?"
         }
       ]
     },
@@ -8001,16 +8001,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A claim is open. An expert checks an open claim and writes an amount. The office pays a checked claim on a day. The office can close an open claim or a checked claim without payment. A paid claim and a closed claim do not change.\" Write the type `State` with four tags and their data, and the function `next`. Count the pairs of a state and an event that give a new state.",
-        "es": "Regla ficticia: «Una reclamación está abierta. Un perito comprueba una reclamación abierta y escribe un importe. La oficina paga un día una reclamación comprobada. La oficina puede cerrar sin pago una reclamación abierta o comprobada. Una reclamación pagada y una reclamación cerrada no cambian». Escribe el tipo `State` con cuatro etiquetas y sus datos, y la función `next`. Cuenta los pares de un estado y un evento que dan un estado nuevo."
+        "en": "A fictional rule says: \"A claim is open. An expert checks an open claim and writes an amount. The office pays a checked claim on a day. The office can close an open claim or a checked claim without payment. A paid claim and a closed claim do not change.\" Write the type `State`, with four tags and the data that belongs to each. Then write `next`. For how many pairs of a state and an event is there a new state?",
+        "es": "Una regla ficticia dice: «Una reclamación está abierta. Una persona experta revisa una reclamación abierta y escribe un importe. La oficina paga una reclamación revisada un día. La oficina puede cerrar sin pago una reclamación abierta o una revisada. Una reclamación pagada y una cerrada no cambian». Escribe el tipo `State`, con cuatro etiquetas y los datos de cada una. Escribe después `next`. ¿Para cuántos pares de un estado y un suceso hay un estado nuevo?"
       },
       "solution": {
-        "en": "States: `open`, `checked` with `cents`, `paid` with `cents` and `day`, and `closed`. Events: `check` with `cents`, `pay` with `day`, and `close`. `next` permits: open and check, open and close, checked and pay, checked and close. There are 4 of 12 pairs. `paid` keeps the amount from `checked`, because the event `pay` has only the day.",
-        "es": "Estados: `open`, `checked` con `cents`, `paid` con `cents` y `day`, y `closed`. Eventos: `check` con `cents`, `pay` con `day`, y `close`. `next` permite: abierta y comprobar, abierta y cerrar, comprobada y pagar, comprobada y cerrar. Son 4 de 12 pares. `paid` conserva el importe de `checked`, porque el evento `pay` tiene solo el día."
+        "en": "The states are `open`, `checked` with `cents`, `paid` with `cents` and `day`, and `closed`. The events are `check` with `cents`, `pay` with `day`, and `close`. Allowed are: open and check, open and close, checked and pay, checked and close, so 4 of 12. One trap: the event `pay` only brings the day along. The amount has to be taken over from `checked`, or it's gone.",
+        "es": "Los estados son `open`, `checked` con `cents`, `paid` con `cents` y `day`, y `closed`. Los sucesos son `check` con `cents`, `pay` con `day`, y `close`. Se permiten: abierta y revisar, abierta y cerrar, revisada y pagar, revisada y cerrar, así que 4 de 12. Hay una trampa: el suceso `pay` solo trae el día. El importe hay que tomarlo de `checked`, o se pierde."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives each state its own data. Writes the four permitted steps. Finds the two end states. Keeps the amount in `paid`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da a cada estado sus datos. Escribe los cuatro pasos permitidos. Encuentra los dos estados finales. Conserva el importe en `paid`."
+        "en": "A complete answer does four things. You give every state just the data that it needs. You write down all the steps that the rule allows. You find the states that nothing leads away from. You don't lose the amount when a claim is paid.",
+        "es": "Una respuesta completa hace cuatro cosas. Das a cada estado solo los datos que necesita. Escribes todos los pasos que permite la regla. Encuentras los estados de los que no sale nada. No pierdes el importe cuando se paga una reclamación."
       },
       "fixtures": [
         "M36-CLAIM-PERMITTED-PAIRS",
@@ -8018,8 +8018,8 @@
       ],
       "hints": [
         {
-          "en": "Give each state only the data that it needs.",
-          "es": "Da a cada estado solo los datos que necesita."
+          "en": "What does the office have to know about a claim in each of the states?",
+          "es": "¿Qué tiene que saber la oficina de una reclamación en cada uno de los estados?"
         }
       ]
     },
@@ -8045,16 +8045,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A record has `sent: boolean`, `paid: boolean` and `cancelled: boolean`. In the fictional rule, an order is new, sent, paid (and then also sent) or cancelled (and then neither sent nor paid). Count the records that the type permits and the records that have a meaning. Write a union with one tag for each state. Say which test is then not necessary.",
-        "es": "Un registro tiene `sent: boolean`, `paid: boolean` y `cancelled: boolean`. En la regla ficticia, un pedido es nuevo, enviado, pagado (y entonces también enviado) o cancelado (y entonces ni enviado ni pagado). Cuenta los registros que permite el tipo y los registros que tienen un significado. Escribe una unión con una etiqueta para cada estado. Di qué prueba ya no es necesaria."
+        "en": "A record has `sent: boolean`, `paid: boolean` and `cancelled: boolean`. By the fictional rule, an order is new, or sent, or paid (and then it has been sent too), or cancelled (and then it's neither sent nor paid). How many records does the type allow? How many of them mean something? Write a union with a tag for each state. Which test can you throw away then?",
+        "es": "Un registro tiene `sent: boolean`, `paid: boolean` y `cancelled: boolean`. Según la regla ficticia, un pedido es nuevo, o está enviado, o está pagado (y entonces también enviado), o está cancelado (y entonces ni enviado ni pagado). ¿Cuántos registros permite el tipo? ¿Cuántos significan algo? Escribe una unión con una etiqueta para cada estado. ¿Qué prueba puedes tirar entonces?"
       },
       "solution": {
-        "en": "The type permits 2 × 2 × 2 = 8 records. Only 4 have a meaning: new, sent, sent and paid, cancelled. The other 4 are wrong, for example paid and cancelled. The union `{ tag: 'new' } | { tag: 'sent' } | { tag: 'paid' } | { tag: 'cancelled' }` has exactly 4 values. A test that a function refuses a paid and cancelled order is not necessary, because this value does not exist.",
-        "es": "El tipo permite 2 × 2 × 2 = 8 registros. Solo 4 tienen un significado: nuevo, enviado, enviado y pagado, cancelado. Los otros 4 son incorrectos, por ejemplo pagado y cancelado. La unión `{ tag: 'new' } | { tag: 'sent' } | { tag: 'paid' } | { tag: 'cancelled' }` tiene exactamente 4 valores. No es necesaria una prueba de que una función rechaza un pedido pagado y cancelado, porque ese valor no existe."
+        "en": "2 × 2 × 2 = 8 records are allowed, but only 4 mean something: new, sent, sent and paid, cancelled. The others are nonsense, such as \"paid and cancelled\". The union `{ tag: 'new' } | { tag: 'sent' } | { tag: 'paid' } | { tag: 'cancelled' }` has exactly 4 values, and each means something. Nobody needs to test any more whether a function refuses an order that's both paid and cancelled. You can't even write such an order down.",
+        "es": "Se permiten 2 × 2 × 2 = 8 registros, pero solo 4 significan algo: nuevo, enviado, enviado y pagado, cancelado. Los demás son un disparate, como «pagado y cancelado». La unión `{ tag: 'new' } | { tag: 'sent' } | { tag: 'paid' } | { tag: 'cancelled' }` tiene exactamente 4 valores, y cada uno significa algo. Ya nadie tiene que probar si una función rechaza un pedido pagado y cancelado a la vez. Un pedido así ni siquiera se puede escribir."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Counts 8 records. Counts 4 correct records. Writes one tag for each state. Names a test that is not necessary.",
-        "es": "Una respuesta completa cumple cuatro criterios. Cuenta 8 registros. Cuenta 4 registros correctos. Escribe una etiqueta para cada estado. Nombra una prueba que no es necesaria."
+        "en": "A complete answer does four things. You count all the records that the type allows. You count the ones that the rule knows. You give each state a tag of its own. You name a test that has nothing left to do.",
+        "es": "Una respuesta completa hace cuatro cosas. Cuentas todos los registros que permite el tipo. Cuentas los que conoce la regla. Das a cada estado su propia etiqueta. Nombras una prueba que ya no tiene nada que hacer."
       },
       "fixtures": [
         "M36-RECORDS-PERMITTED",
@@ -8062,8 +8062,8 @@
       ],
       "hints": [
         {
-          "en": "Write the 8 records in a table.",
-          "es": "Escribe los 8 registros en una tabla."
+          "en": "Write down all the records with yes and no, and cross out the ones that make no sense.",
+          "es": "Escribe todos los registros con síes y noes, y tacha los que no tienen sentido."
         }
       ]
     },
@@ -8091,16 +8091,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "A machine starts in `A`. Its transitions are A→B, B→C, C→A, D→C and B→E. Find all the states that you can reach from `A`. Say which state you cannot reach, and why. Say if the sentence \"Each path to `E` goes through `B`\" is true. Then say what one new transition A→E changes.",
-        "es": "Una máquina empieza en `A`. Sus transiciones son A→B, B→C, C→A, D→C y B→E. Encuentra todos los estados a los que puedes llegar desde `A`. Di a qué estado no puedes llegar y por qué. Di si es verdad la frase «Cada camino a `E` pasa por `B`». Después di qué cambia una transición nueva A→E."
+        "en": "A machine starts in `A`, and its arrows are A→B, B→C, C→A, D→C and B→E. Which states can you get to from `A`? Which one can you never get to, and why? Is it true that \"Each path to `E` goes through `B`\"? And what changes if somebody adds an arrow A→E?",
+        "es": "Una máquina empieza en `A`, y sus flechas son A→B, B→C, C→A, D→C y B→E. ¿A qué estados puedes llegar desde `A`? ¿A cuál no puedes llegar nunca y por qué? ¿Es verdad que «Todo camino a `E` pasa por `B`»? ¿Y qué cambia si alguien añade una flecha A→E?"
       },
       "solution": {
-        "en": "From `A` you can reach B, C and E, and `A` again. No transition goes to `D`, so you cannot reach it. The sentence is true, because only B→E goes to `E`. With A→E the same states can be reached, but the sentence is false: the path A→E does not contain `B`.",
-        "es": "Desde `A` puedes llegar a B, C y E, y otra vez a `A`. Ninguna transición va a `D`, así que no puedes llegar a él. La frase es verdad, porque solo B→E va a `E`. Con A→E puedes llegar a los mismos estados, pero la frase es falsa: el camino A→E no contiene `B`."
+        "en": "From `A` you get to B, from there to C and E, and from C back to A. No arrow ends in `D`, so nobody gets there. The sentence is true, because B→E is the only arrow that ends in `E`. With A→E you can get to just the same states as before. But the sentence is false now, because there's a way that avoids `B`. A single new arrow can break a promise without anything looking different.",
+        "es": "Desde `A` llegas a B, de ahí a C y a E, y de C vuelves a A. En `D` no acaba ninguna flecha, así que nadie llega. La frase es verdad, porque B→E es la única flecha que acaba en `E`. Con A→E puedes llegar exactamente a los mismos estados que antes. Pero la frase ya es falsa, porque hay un camino que evita `B`. Una sola flecha nueva puede romper una promesa sin que nada parezca distinto."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds A, B, C and E. Explains why `D` cannot be reached. Uses the only transition to `E`. Finds the effect of A→E.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra A, B, C y E. Explica por qué no se puede llegar a `D`. Usa la única transición a `E`. Encuentra el efecto de A→E."
+        "en": "A complete answer does four things. You follow the arrows until nothing new turns up. You explain why one state stays out of reach. You look at every arrow that ends in `E`. You say which sentence the new arrow makes false.",
+        "es": "Una respuesta completa hace cuatro cosas. Sigues las flechas hasta que no aparece nada nuevo. Explicas por qué un estado queda fuera de tu alcance. Miras todas las flechas que acaban en `E`. Dices qué frase deja de ser verdad con la flecha nueva."
       },
       "fixtures": [
         "M36-REACHABLE-STATE-COUNT",
@@ -8108,8 +8108,8 @@
       ],
       "hints": [
         {
-          "en": "Which transitions end in `E`? Which end in `D`?",
-          "es": "¿Qué transiciones terminan en `E`? ¿Cuáles terminan en `D`?"
+          "en": "To find out what must have come before, follow the arrows backwards.",
+          "es": "Para saber qué tuvo que pasar antes, sigue las flechas hacia atrás."
         }
       ]
     },

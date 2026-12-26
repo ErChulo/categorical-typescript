@@ -122,16 +122,16 @@
   },
   "objectives": [
     {
-      "en": "Write an invariant as a function.",
-      "es": "Escribir un invariante como una función."
+      "en": "Write down a fact that should always be true, as a function.",
+      "es": "Escribir como función un hecho que debe ser siempre verdad."
     },
     {
-      "en": "Permit only operations that keep the invariant.",
-      "es": "Permitir solo operaciones que conservan el invariante."
+      "en": "Let the outside world in only through a few doors that keep it true.",
+      "es": "Dejar entrar al mundo de fuera solo por unas pocas puertas que lo conservan."
     },
     {
-      "en": "Prove an invariant with a start and a step.",
-      "es": "Demostrar un invariante con un inicio y un paso."
+      "en": "Prove it with a start and a step.",
+      "es": "Demostrarlo con un comienzo y un paso."
     }
   ],
   "sections": [
@@ -142,38 +142,38 @@
       },
       "paragraphs": [
         {
-          "en": "You open an account, and the balance does not agree with the entries. Which one do you believe?",
-          "es": "Abres una cuenta y el saldo no coincide con los movimientos. ¿Cuál de los dos crees?"
+          "en": "Your savings book says 500 at the bottom. You add up all the entries, for fun, and get 480. Which of the two is true? There's no good answer to that. The question should never have come up.",
+          "es": "En tu libreta de ahorros pone 500 al final. Sumas todos los apuntes, por gusto, y te salen 480. ¿Cuál de los dos es verdad? No hay buena respuesta. La pregunta no tendría que haber surgido nunca."
         },
         {
           "en": "The rule (fictional): \"An account has a list of entries and a balance. A deposit adds cents, and a payment subtracts cents. The balance is always the sum of the entries, and it is never negative.\"",
-          "es": "La regla (ficticia): «Una cuenta tiene una lista de movimientos y un saldo. Un ingreso suma céntimos, y un pago resta céntimos. El saldo es siempre la suma de los movimientos, y nunca es negativo»."
+          "es": "La regla (ficticia): «Una cuenta tiene una lista de apuntes y un saldo. Un ingreso suma céntimos, y un pago resta céntimos. El saldo es siempre la suma de los apuntes y nunca es negativo»."
         },
         {
-          "en": "\"Always\" and \"never\" are strong words. They speak about each account at each moment, and not about one calculation.",
-          "es": "«Siempre» y «nunca» son palabras fuertes. Hablan de cada cuenta en cada momento, y no de un solo cálculo."
+          "en": "\"Always\" and \"never\": those are big words. They don't speak of one calculation. They speak of every account, at every moment, whatever anybody does with it.",
+          "es": "«Siempre» y «nunca»: son palabras mayores. No hablan de un cálculo. Hablan de toda cuenta, en todo momento, haga lo que haga cualquiera con ella."
         }
       ]
     },
     {
       "heading": {
-        "en": "Two fields that anyone can change",
-        "es": "Dos campos que cualquiera puede cambiar"
+        "en": "A house with no walls",
+        "es": "Una casa sin paredes"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is an object with two fields that the program changes: `account.entries.push(cents)` and `account.balance += cents`. In one small file this is good.",
-          "es": "La solución simple es un objeto con dos campos que el programa cambia: `account.entries.push(cents)` y `account.balance += cents`. En un archivo pequeño está bien."
+          "en": "`account.entries.push(cents)` and `account.balance += cents`. Two lines, and the account is up to date. In a small program that's quite all right.",
+          "es": "`account.entries.push(cents)` y `account.balance += cents`. Dos líneas, y la cuenta está al día. En un programa pequeño está muy bien."
         },
         {
-          "en": "Each place that changes the account must do the two steps and check the limit. If one place forgets one step, the balance is wrong, and nobody knows which place made the mistake.",
-          "es": "Cada lugar que cambia la cuenta debe hacer los dos pasos y comprobar el límite. Si un lugar olvida un paso, el saldo es incorrecto, y nadie sabe qué lugar cometió el error."
+          "en": "But wherever somebody changes an account, they have to think of both lines, and of the limit. There are ten such places by now. One of them forgets the second line, and some weeks later a balance doesn't add up. Which of the ten was it? The account can't tell you.",
+          "es": "Pero en cada sitio donde alguien cambia una cuenta hay que acordarse de las dos líneas y del límite. Ya son diez sitios. Uno olvida la segunda línea, y unas semanas después un saldo no cuadra. ¿Cuál de los diez fue? La cuenta no te lo puede decir."
         }
       ],
       "predict": {
         "question": {
-          "en": "The balance is 500. Somebody pays 600 with no check, and then deposits 200. You compare the balance and the sum of the entries only at the end of the day. Do you find the problem?",
-          "es": "El saldo es 500. Alguien paga 600 sin comprobación, y después ingresa 200. Comparas el saldo y la suma de los movimientos solo al final del día. ¿Encuentras el problema?"
+          "en": "There are 500 in the account. Somebody takes out 600, without any check, and puts in 200 later on. In the evening you compare the balance with the sum of the entries. Do you notice anything?",
+          "es": "En la cuenta hay 500. Alguien saca 600, sin ninguna comprobación, y más tarde ingresa 200. Por la noche comparas el saldo con la suma de los apuntes. ¿Notas algo?"
         },
         "options": [
           {
@@ -183,8 +183,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "At the end, the balance is 100 and the sum is 100. The two agree, and they are not negative.",
-              "es": "Al final, el saldo es 100 y la suma es 100. Los dos coinciden, y no son negativos."
+              "en": "In the evening, both are 100. They agree, and neither is negative.",
+              "es": "Por la noche, los dos son 100. Coinciden, y ninguno es negativo."
             }
           },
           {
@@ -194,8 +194,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "500 - 600 + 200 = 100 looks correct. The balance was -100 between the two operations. \"Never\" needs a check after each step.",
-              "es": "500 - 600 + 200 = 100 parece correcto. El saldo fue -100 entre las dos operaciones. «Nunca» necesita una comprobación después de cada paso."
+              "en": "Right. 500 - 600 + 200 = 100, and all looks well. But for a while it was -100. \"Never\" means at every step, not just in the evening.",
+              "es": "Eso es. 500 - 600 + 200 = 100, y todo parece en orden. Pero durante un rato fue -100. «Nunca» quiere decir en cada paso, no solo por la noche."
             }
           }
         ]
@@ -203,27 +203,27 @@
     },
     {
       "heading": {
-        "en": "Few doors, one invariant",
-        "es": "Pocas puertas, un invariante"
+        "en": "Three doors, and somebody at each",
+        "es": "Tres puertas, y alguien en cada una"
       },
       "paragraphs": [
         {
-          "en": "Write the invariant as a function: `isValid(account)`. Then make the type `Account` with a brand. In this program only three functions make it: `open`, `deposit` and `pay`. These are the only doors.",
-          "es": "Escribe el invariante como una función: `isValid(account)`. Después crea el tipo `Account` con una marca. En este programa solo tres funciones lo crean: `open`, `deposit` y `pay`. Estas son las únicas puertas."
+          "en": "A fact that's always true is called an **invariant**. The first step is to write it down, as a function: `isValid(account)`. Then we build walls. `Account` gets a brand, and in this program there are just three functions that make one: `open`, `deposit` and `pay`. Whoever wants an account has to come through one of these doors.",
+          "es": "Un hecho que es siempre verdad se llama **invariante**. El primer paso es escribirlo, como función: `isValid(account)`. Después levantamos paredes. `Account` recibe una marca, y en este programa hay solo tres funciones que hacen una: `open`, `deposit` y `pay`. Quien quiera una cuenta tiene que entrar por una de esas puertas."
         },
         {
-          "en": "Each function gives a new account or `undefined`. The old account does not change. `pay` refuses a payment that is larger than the balance.",
-          "es": "Cada función da una cuenta nueva o `undefined`. La cuenta antigua no cambia. `pay` rechaza un pago mayor que el saldo."
+          "en": "What do the doors do? They never change an account, they give you a new one. And if they can't keep the promise, they give you nothing at all: whoever tries to pay out more than there is gets `undefined`.",
+          "es": "¿Qué hacen las puertas? Nunca cambian una cuenta: te dan una nueva. Y si no pueden cumplir la promesa, no te dan nada: quien intenta pagar más de lo que hay recibe `undefined`."
         },
         {
-          "en": "The private function `add` does the two steps together. It is not exported, so no other file can use it.",
-          "es": "La función privada `add` hace los dos pasos juntos. No se exporta, así que ningún otro archivo puede usarla."
+          "en": "The work itself is done by `add`, and it does both things at once, the entry and the balance. Nobody outside can call it, because it isn't exported. So there's just one place left where the two lines belong together, and there they're next to each other.",
+          "es": "El trabajo en sí lo hace `add`, y hace las dos cosas a la vez, el apunte y el saldo. Nadie de fuera puede llamarla, porque no se exporta. Así que queda un solo sitio donde las dos líneas tienen que ir juntas, y ahí están una al lado de la otra."
         }
       ],
       "figure": {
         "caption": {
-          "en": "Each box shows the sum of the entries and the balance, and the two are equal. A step makes a new account that keeps this fact. If a step cannot keep it, the result is `undefined` and not an account.",
-          "es": "Cada caja muestra la suma de los movimientos y el saldo, y los dos son iguales. Un paso crea una cuenta nueva que conserva este hecho. Si un paso no puede conservarlo, el resultado es `undefined` y no una cuenta."
+          "en": "In each box, the sum of the entries is on the left and the balance on the right. Every step makes a new account in which the two are equal again. If that can't be done, you get `undefined`, and no account.",
+          "es": "En cada caja, la suma de los apuntes está a la izquierda y el saldo a la derecha. Cada paso hace una cuenta nueva en la que los dos vuelven a ser iguales. Si no se puede, obtienes `undefined` y ninguna cuenta."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -301,7 +301,7 @@
         },
         "unit": {
           "en": "Entries and balance in cents (fictional).",
-          "es": "Movimientos y saldo en céntimos (ficticios)."
+          "es": "Apuntes y saldo en céntimos (ficticios)."
         },
         "money": [
           "a",
@@ -310,41 +310,41 @@
         ],
         "check": {
           "question": {
-            "en": "You add a fourth function, `correct`, that changes one old entry. What must you prove?",
-            "es": "Añades una cuarta función, `correct`, que cambia un movimiento antiguo. ¿Qué debes demostrar?"
+            "en": "You cut a fourth door, `correct`, that changes an old entry. What do you have to prove?",
+            "es": "Abres una cuarta puerta, `correct`, que cambia un apunte antiguo. ¿Qué tienes que demostrar?"
           },
           "options": [
             {
               "text": {
-                "en": "If the fact is true before `correct`, it is true after it.",
-                "es": "Si el hecho es cierto antes de `correct`, es cierto después."
+                "en": "If the fact was true before `correct`, it's still true afterwards.",
+                "es": "Si el hecho era verdad antes de `correct`, lo sigue siendo después."
               },
               "correct": true,
               "feedback": {
-                "en": "The proof for the other functions stays correct. You add only one step to it.",
-                "es": "La demostración de las otras funciones sigue siendo correcta. Solo le añades un paso."
+                "en": "Right. The rest of the proof stands as it is. You only put in one more step.",
+                "es": "Eso es. El resto de la demostración queda como está. Solo añades un paso más."
               }
             },
             {
               "text": {
-                "en": "The complete proof again, for each function",
-                "es": "La demostración completa otra vez, para cada función"
+                "en": "Everything again, for all the doors",
+                "es": "Todo otra vez, para todas las puertas"
               },
               "correct": false,
               "feedback": {
-                "en": "The other functions did not change, so their steps are still correct.",
-                "es": "Las otras funciones no han cambiado, así que sus pasos son todavía correctos."
+                "en": "Nobody has touched the other doors, so what we know about them still holds.",
+                "es": "Nadie ha tocado las otras puertas, así que lo que sabemos de ellas sigue valiendo."
               }
             },
             {
               "text": {
-                "en": "Nothing, because the type is `Account`",
-                "es": "Nada, porque el tipo es `Account`"
+                "en": "Nothing, the type `Account` sees to that",
+                "es": "Nada, de eso se ocupa el tipo `Account`"
               },
               "correct": false,
               "feedback": {
-                "en": "The type only says which functions made the value. It does not calculate the sum.",
-                "es": "El tipo solo dice qué funciones crearon el valor. No calcula la suma."
+                "en": "The type only tells you by which door a value came in. It can't add up.",
+                "es": "El tipo solo te dice por qué puerta ha entrado un valor. Sumar no sabe."
               }
             }
           ]
@@ -353,21 +353,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "A start and a step",
+        "es": "Un comienzo y un paso"
       },
       "paragraphs": [
         {
-          "en": "The compiler refuses an `Account` that you write by hand and a direct change of a field. It does not close each door: `{ ...account, balance: 0 }` keeps the brand and compiles with no assertion. So the proof needs one more rule: no other file makes an account from a copy. The compiler does not calculate the sum.",
-          "es": "El compilador rechaza una `Account` que escribes a mano y un cambio directo de un campo. No cierra todas las puertas: `{ ...account, balance: 0 }` conserva la marca y compila sin una aserción. Por eso la demostración necesita una regla más: ningún otro archivo crea una cuenta a partir de una copia. El compilador no calcula la suma."
+          "en": "The compiler won't let you write an `Account` by hand or change a field. But there's a hole in the wall, and I'd rather tell you: `{ ...account, balance: 0 }` keeps the brand, and it compiles. So we need an agreement as well: nobody outside this file makes accounts by copying. And of course the compiler doesn't add up any entries.",
+          "es": "El compilador no te deja escribir una `Account` a mano ni cambiar un campo. Pero hay un agujero en la pared, y prefiero contártelo: `{ ...account, balance: 0 }` conserva la marca, y compila. Así que necesitamos además un acuerdo: nadie fuera de este archivo hace cuentas copiando. Y, claro, el compilador no suma ningún apunte."
         },
         {
-          "en": "The tests do 200 operations and call `isValid` after each one. This is a sample of the possible lists of operations.",
-          "es": "Las pruebas hacen 200 operaciones y llaman a `isValid` después de cada una. Es una muestra de las listas de operaciones posibles."
+          "en": "The tests carry out 200 operations and ask `isValid` after every single one. That's a lot, but there are infinitely many ways to use an account.",
+          "es": "Las pruebas hacen 200 operaciones y preguntan a `isValid` después de cada una. Son muchas, pero hay infinitas maneras de usar una cuenta."
         },
         {
-          "en": "The proof has two parts. Start: the new account has no entries and the balance 0, so the fact is true. Step: let the fact be true for an account. `deposit` adds the same positive number to the sum and to the balance. `pay` subtracts the same number from the two, and only when the balance is sufficient. So the fact is true for the new account. All the accounts come from the start and these steps, so the fact is always true.",
-          "es": "La demostración tiene dos partes. Inicio: la cuenta nueva no tiene movimientos y tiene el saldo 0, así que el hecho es verdad. Paso: supón que el hecho es verdad en una cuenta. `deposit` suma el mismo número positivo a la suma y al saldo. `pay` resta el mismo número a los dos, y solo cuando el saldo es suficiente. Por eso el hecho es verdad en la cuenta nueva. Todas las cuentas vienen del inicio y de estos pasos, así que el hecho es siempre verdad."
+          "en": "How can you prove something about all of them? You need only two things. The start: a new account has no entries and a balance of 0, so the fact is true. The step: if it's true for an account, it's true after every door as well. `deposit` adds the same positive number to both sides. `pay` takes the same number away from both, and only if there's enough. Every account in this program came about like that, from the start, step by step. So the fact is true for each of them, always.",
+          "es": "¿Cómo se demuestra algo sobre todas? Solo hacen falta dos cosas. El comienzo: una cuenta nueva no tiene apuntes y tiene un saldo de 0, así que el hecho es verdad. El paso: si es verdad para una cuenta, lo es también después de cada puerta. `deposit` suma el mismo número positivo a los dos lados. `pay` quita el mismo número de los dos, y solo si hay bastante. Toda cuenta de este programa ha surgido así, desde el comienzo, paso a paso. Así que el hecho es verdad para cada una de ellas, siempre."
         }
       ],
       "evidence": [
@@ -379,8 +379,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare an object that each place can change with a type with three doors.",
-      "es": "Continúa en pension-lab. Compara un objeto que cada lugar puede cambiar con un tipo con tres puertas."
+      "en": "In `pension-lab`, build walls around an account.",
+      "es": "En `pension-lab`, levanta paredes alrededor de una cuenta."
     },
     "steps": [
       {
@@ -388,7 +388,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -397,8 +397,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The fields have no `readonly`, so each place can change them.",
-          "es": "Los campos no tienen `readonly`, así que cada lugar puede cambiarlos."
+          "en": "There's no `readonly` here, so anybody can come in from anywhere.",
+          "es": "Aquí no hay ningún `readonly`, así que cualquiera puede entrar por cualquier parte."
         }
       },
       {
@@ -406,8 +406,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`isValid` is the invariant. Only this file has the assertion `as Account`.",
-          "es": "`isValid` es el invariante. Solo este archivo tiene la aserción `as Account`."
+          "en": "`isValid` is the promise. Look for `as Account`: it's only in this file. And `add` has no `export`.",
+          "es": "`isValid` es la promesa. Busca `as Account`: solo está en este archivo. Y `add` no lleva `export`."
         }
       },
       {
@@ -415,8 +415,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three marked lines are expected errors.",
-          "es": "Las tres líneas marcadas son errores esperados."
+          "en": "Three errors on purpose: three ways in that aren't doors.",
+          "es": "Tres errores a propósito: tres maneras de entrar que no son puertas."
         }
       },
       {
@@ -424,8 +424,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The second test does many operations. `assert.ok` passes for a true value.",
-          "es": "La segunda prueba hace muchas operaciones. `assert.ok` pasa con un valor verdadero."
+          "en": "In the second test, 200 operations in a row. `assert.ok` just wants something true.",
+          "es": "En la segunda prueba, 200 operaciones seguidas. `assert.ok` solo quiere algo verdadero."
         }
       },
       {
@@ -433,8 +433,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -453,34 +453,34 @@
     {
       "id": "M36.L1.P1",
       "question": {
-        "en": "Which part of the proof fails if `pay` does not check the balance? Give a list of operations that shows it.",
-        "es": "¿Qué parte de la demostración falla si `pay` no comprueba el saldo? Da una lista de operaciones que lo muestre."
+        "en": "Say `pay` no longer looks at the balance. Where does the proof break? Show it with a few operations.",
+        "es": "Digamos que `pay` ya no mira el saldo. ¿Dónde se rompe la demostración? Muéstralo con unas pocas operaciones."
       },
       "answer": {
-        "en": "The step fails for `pay`: the balance can go under 0. Example: open an account, deposit 100 and pay 200. The sum and the balance are both −100, so the first half of the fact is still true, but the second half is false.",
-        "es": "Falla el paso de `pay`: el saldo puede bajar de 0. Ejemplo: abre una cuenta, ingresa 100 y paga 200. La suma y el saldo son los dos −100, así que la primera mitad del hecho sigue siendo verdad, pero la segunda mitad es falsa."
+        "en": "In the step for `pay`. Open an account, put in 100, and take out 200. The sum is −100, and so is the balance: they still agree, so the first half of the promise holds. The second half, \"never negative\", is broken. It pays to look at both halves separately.",
+        "es": "En el paso de `pay`. Abre una cuenta, ingresa 100 y saca 200. La suma es −100, y el saldo también: siguen coincidiendo, así que la primera mitad de la promesa se cumple. La segunda, «nunca negativo», está rota. Merece la pena mirar las dos mitades por separado."
       }
     },
     {
       "id": "M36.L1.P2",
       "question": {
-        "en": "The balance is always the sum of the entries. Why do you keep it as a field? What is the solution with no such invariant?",
-        "es": "El saldo es siempre la suma de los movimientos. ¿Por qué lo guardas como un campo? ¿Cuál es la solución sin este invariante?"
+        "en": "The balance is always the sum of the entries, so why do we store it at all? What would happen if we didn't?",
+        "es": "El saldo es siempre la suma de los apuntes, así que ¿para qué lo guardamos? ¿Qué pasaría si no lo hiciéramos?"
       },
       "answer": {
-        "en": "With the field, you read the balance with no loop. Without it, `balanceOf(account)` adds the entries each time. Then the two can never be different, and you need no invariant for the sum. If the lists are short, this simpler solution is better.",
-        "es": "Con el campo, lees el saldo sin un bucle. Sin él, `balanceOf(account)` suma los movimientos cada vez. Entonces los dos no pueden ser nunca distintos, y no necesitas un invariante de la suma. Si las listas son cortas, esta solución más simple es mejor."
+        "en": "Then `balanceOf(account)` would add up the entries each time. That takes a moment longer, but the two could never disagree, because there'd be only one of them. The best invariant is the one you don't need. As long as the lists are short, do that.",
+        "es": "Entonces `balanceOf(account)` sumaría los apuntes cada vez. Tarda un poco más, pero los dos no podrían discrepar nunca, porque solo habría uno. El mejor invariante es el que no te hace falta. Mientras las listas sean cortas, hazlo así."
       }
     },
     {
       "id": "M36.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The office can correct the last entry.\" Which new door do you write? What must the proof show again?",
-        "es": "Regla ficticia nueva: «La oficina puede corregir el último movimiento». ¿Qué puerta nueva escribes? ¿Qué debe mostrar otra vez la demostración?"
+        "en": "A new fictional rule: \"The office can correct the last entry.\" Write the new door. What do you have to show about it?",
+        "es": "Una nueva regla ficticia: «La oficina puede corregir el último apunte». Escribe la puerta nueva. ¿Qué tienes que mostrar de ella?"
       },
       "answer": {
-        "en": "Write `correctLast(account, cents)`. It takes the last entry `old` from the list, puts `cents` there, and gives the balance `balance - old + cents`. It gives `undefined` for an empty list, for a number that is not a safe integer, or if the new balance is negative or is not a safe integer. The proof needs one new step: the sum and the balance change by the same number, and the check keeps the balance from 0. The other steps stay the same.",
-        "es": "Escribe `correctLast(account, cents)`. Toma el último movimiento `old` de la lista, pone `cents` ahí y da el saldo `balance - old + cents`. Da `undefined` con una lista vacía, con un número que no es un entero seguro, o si el saldo nuevo es negativo o no es un entero seguro. La demostración necesita un paso nuevo: la suma y el saldo cambian en el mismo número, y la comprobación mantiene el saldo desde 0. Los demás pasos quedan igual."
+        "en": "`correctLast(account, cents)` takes out the last entry, `old`, puts `cents` in its place, and makes the balance `balance - old + cents`. If there's no entry, if the number isn't a safe integer, or if the new balance is negative or not a safe integer, it gives `undefined`. Now for the step: sum and balance change by the same amount, so they still agree, and the check keeps the balance from going below 0. You don't have to look at the other doors again.",
+        "es": "`correctLast(account, cents)` saca el último apunte, `old`, pone `cents` en su lugar y deja el saldo en `balance - old + cents`. Si no hay apuntes, si el número no es un entero seguro, o si el saldo nuevo es negativo o no es un entero seguro, da `undefined`. Ahora el paso: la suma y el saldo cambian en la misma cantidad, así que siguen coincidiendo, y la comprobación impide que el saldo baje de 0. Las otras puertas no tienes que volver a mirarlas."
       }
     }
   ]
