@@ -130,16 +130,16 @@
   },
   "objectives": [
     {
-      "en": "Replace a special case in a rule with the identity function.",
-      "es": "Sustituir un caso especial de una regla por la función identidad."
+      "en": "Replace a special case in a rule with a step that does nothing.",
+      "es": "Cambiar un caso especial de una regla por un paso que no hace nada."
     },
     {
-      "en": "Test the identity laws and associativity with samples.",
-      "es": "Probar las leyes de identidad y la asociatividad con muestras."
+      "en": "Test the laws of composition with a few values.",
+      "es": "Probar las leyes de la composición con unos cuantos valores."
     },
     {
-      "en": "Name a mistake that the law tests do not find.",
-      "es": "Nombrar un error que las pruebas de las leyes no encuentran."
+      "en": "Name a mistake that the tests of the laws will never notice.",
+      "es": "Nombrar un error que las pruebas de las leyes no notarán nunca."
     }
   ],
   "sections": [
@@ -150,38 +150,38 @@
       },
       "paragraphs": [
         {
-          "en": "Two people calculate the same pension with the same numbers, but they get different results. They used a different order.",
-          "es": "Dos personas calculan la misma pensión con los mismos números, pero obtienen resultados distintos. Usaron un orden distinto."
+          "en": "Socks first, then shoes. You can do it the other way round, and every single movement will be right, but the result will be odd. Two people in an office can have the same trouble: same member, same numbers, different pension. Neither has made a mistake in the arithmetic. They've done the steps in a different order.",
+          "es": "Primero los calcetines, después los zapatos. Puedes hacerlo al revés, y cada movimiento estará bien hecho, pero el resultado será raro. A dos personas de una oficina les puede pasar lo mismo: el mismo miembro, los mismos números y una pensión distinta. Ninguna se ha equivocado en las cuentas. Han hecho los pasos en otro orden."
         },
         {
           "en": "The rule (fictional): \"Start with the monthly benefit in cents. Take off a fee of 500 cents. Plan B then adds a supplement of 1000 cents, and plan A adds nothing. The yearly amount is 12 of these months.\"",
-          "es": "La regla (ficticia): «Empieza con la prestación mensual en céntimos. Resta una comisión de 500 céntimos. El plan B añade después un suplemento de 1000 céntimos, y el plan A no añade nada. El importe anual son 12 de estos meses»."
+          "es": "La regla (ficticia): «Empieza con la prestación mensual en céntimos. Resta una comisión de 500 céntimos. Después, el plan B suma un suplemento de 1000 céntimos, y el plan A no suma nada. El importe anual son 12 de estos meses»."
         },
         {
-          "en": "The rule is a sequence of steps, and the order matters. For 2000 cents, plan A gives (2000 - 500) × 12 = 18000 cents. If you multiply first and take off the fee last, you get 23500 cents.",
-          "es": "La regla es una secuencia de pasos, y el orden importa. Con 2000 céntimos, el plan A da (2000 - 500) × 12 = 18000 céntimos. Si multiplicas primero y restas la comisión al final, obtienes 23500 céntimos."
+          "en": "Read it as a list of steps. With 2000 cents, plan A gives (2000 - 500) × 12 = 18000 cents. If you multiply first and take off the fee at the end, you get 23500, because now the fee is charged once and not twelve times. So the words \"then\" and \"start with\" in the rule are part of the calculation.",
+          "es": "Léela como una lista de pasos. Con 2000 céntimos, el plan A da (2000 - 500) × 12 = 18000 céntimos. Si multiplicas primero y restas la comisión al final, obtienes 23500, porque ahora la comisión se cobra una vez y no doce. Así que las palabras «después» y «empieza con» de la regla forman parte del cálculo."
         }
       ]
     },
     {
       "heading": {
-        "en": "One function with a condition",
-        "es": "Una función con una condición"
+        "en": "One function and an if for plan B",
+        "es": "Una función y un if para el plan B"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one function with a condition for plan B. For two plans it is short and correct. Keep it if the rule does not grow.",
-          "es": "La solución simple es una función con una condición para el plan B. Con dos planes es corta y correcta. Consérvala si la regla no crece."
+          "en": "The straightforward version is one function: take off the fee, ask whether it's plan B, multiply. For two plans it's short, it's right, and if you know that there will never be a third plan, keep it. There's nothing wrong with simple code.",
+          "es": "La versión directa es una función: resta la comisión, pregunta si es el plan B, multiplica. Para dos planes es corta, es correcta, y si sabes que nunca habrá un tercer plan, quédate con ella. El código sencillo no tiene nada de malo."
         },
         {
-          "en": "Each new plan adds a condition in the middle of the calculation. You cannot test the supplement alone, and you cannot use it in a different calculation.",
-          "es": "Cada plan nuevo añade una condición en medio del cálculo. No puedes probar el suplemento por separado ni usarlo en otro cálculo."
+          "en": "But plans tend to multiply. Each new one adds another `if` in the middle of the calculation, and soon the steps of the rule are hard to find between them. And you can't pick up a single step any more. Would you like to test the supplement alone, or use it in another report? You can't, because it only exists inside this function.",
+          "es": "Pero los planes suelen multiplicarse. Cada uno añade otro `if` en medio del cálculo, y pronto cuesta encontrar entre ellos los pasos de la regla. Además, ya no puedes tomar un paso suelto. ¿Te gustaría probar solo el suplemento, o usarlo en otro informe? No puedes, porque solo existe dentro de esta función."
         }
       ],
       "predict": {
         "question": {
-          "en": "A member of plan A has a monthly benefit of 400 cents. What does the simple function give for the year?",
-          "es": "Un miembro del plan A tiene una prestación mensual de 400 céntimos. ¿Qué da la función simple para el año?"
+          "en": "A member of plan A has a monthly benefit of 400 cents, less than the fee. What does the simple function give for the year?",
+          "es": "Un miembro del plan A tiene una prestación mensual de 400 céntimos, menos que la comisión. ¿Qué da la función sencilla para el año?"
         },
         "options": [
           {
@@ -191,8 +191,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "Nothing in the function stops at 0. The rule does not speak about this case.",
-              "es": "Nada en la función se detiene en 0. La regla no habla de este caso."
+              "en": "You might well want it to stop at 0. But nothing in the function does that, and the rule doesn't mention this case.",
+              "es": "Es posible que quieras que se detenga en 0. Pero en la función nada lo hace, y la regla no menciona este caso."
             }
           },
           {
@@ -202,8 +202,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "(400 - 500) × 12 = -1200. The member must now pay the office. Ask the owner of the rule what is correct.",
-              "es": "(400 - 500) × 12 = -1200. Ahora el miembro debe pagar a la oficina. Pregunta al responsable de la regla qué es correcto."
+              "en": "Right: (400 - 500) × 12 = -1200. The member would have to pay the office! The code has done what the rule says. Whoever wrote the rule has to say what they really want.",
+              "es": "Eso es: (400 - 500) × 12 = -1200. ¡El miembro tendría que pagarle a la oficina! El código ha hecho lo que dice la regla. Quien la escribió tiene que decir qué quiere de verdad."
             }
           },
           {
@@ -213,8 +213,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The type is `number`, and a negative number is also a number.",
-              "es": "El tipo es `number`, y un número negativo es también un número."
+              "en": "It would be handy if it complained. But the type is `number`, and negative numbers are numbers too.",
+              "es": "Vendría bien que protestara. Pero el tipo es `number`, y los números negativos también son números."
             }
           }
         ]
@@ -222,21 +222,21 @@
     },
     {
       "heading": {
-        "en": "Identity and associativity",
-        "es": "Identidad y asociatividad"
+        "en": "A step that does nothing is still a step",
+        "es": "Un paso que no hace nada sigue siendo un paso"
       },
       "paragraphs": [
         {
-          "en": "Now each step is a function from cents to cents. Lesson 8.1 gave the notation: `g ∘ f` runs `f` first. In the code, `compose(after, before)` is `after ∘ before`, so the second argument runs first.",
-          "es": "Ahora cada paso es una función de céntimos a céntimos. La lección 8.1 dio la notación: `g ∘ f` ejecuta `f` primero. En el código, `compose(after, before)` es `after ∘ before`, así que el segundo argumento se ejecuta primero."
+          "en": "Let's turn every step into a small function from cents to cents. To join them you'll use `compose(after, before)`, which is `after ∘ before` from lesson 8.1. The names of the parameters are there to help you: the second one runs first.",
+          "es": "Convirtamos cada paso en una función pequeña de céntimos a céntimos. Para unirlas usarás `compose(after, before)`, que es `after ∘ before`, de la lección 8.1. Los nombres de los parámetros están para ayudarte (`after` es «después» y `before` es «antes»): la segunda función se ejecuta primero."
         },
         {
-          "en": "\"Plan A adds nothing\" becomes the function `identity`, which returns its input. The two identity laws say that this step changes nothing. So plan A has a step in the same place as plan B. The pipeline needs no condition.",
-          "es": "«El plan A no añade nada» se convierte en la función `identity`, que devuelve su entrada. Las dos leyes de identidad dicen que este paso no cambia nada. Así, el plan A tiene un paso en el mismo lugar que el plan B. La secuencia no necesita ninguna condición."
+          "en": "Now, what does plan A do where plan B adds the supplement? Nothing. Instead of an `if` that skips the step, let's give it a step that does nothing: `identity`, the function that gives back what it receives. The two identity laws promise that it won't disturb anything. And suddenly the two plans have the same shape, fee, supplement, year, and they differ only in which function goes in the middle. The `if` is gone. You've seen something like this before: adding 0 is a perfectly good way of adding nothing, and nobody writes an `if` for it.",
+          "es": "Ahora bien, ¿qué hace el plan A donde el plan B suma el suplemento? Nada. En vez de un `if` que se salte el paso, démosle un paso que no hace nada: `identity`, la función que devuelve lo que recibe. Las dos leyes de la identidad te prometen que no estropeará nada. Y de pronto los dos planes tienen la misma forma, comisión, suplemento, año, y solo se diferencian en la función que va en el medio. El `if` ha desaparecido. Ya conoces algo parecido: sumar 0 es una manera perfectamente buena de no sumar nada, y nadie escribe un `if` para eso."
         },
         {
-          "en": "With associativity you can give a name to any two adjacent steps, for example `monthlyNet`, and use that name in a second report.",
-          "es": "Con la asociatividad puedes dar un nombre a dos pasos contiguos cualesquiera, por ejemplo `monthlyNet`, y usar ese nombre en un segundo informe."
+          "en": "Associativity helps as well. Since the grouping doesn't matter, you may take any two neighbouring steps and give them a name of their own. Here the fee and the supplement become `monthlyNet`, and another report can use it.",
+          "es": "La asociatividad también ayuda. Como da igual cómo agrupes, puedes tomar dos pasos vecinos cualesquiera y darles un nombre propio. Aquí la comisión y el suplemento se convierten en `monthlyNet`, y otro informe puede usarlo."
         }
       ],
       "statements": [
@@ -248,8 +248,8 @@
           },
           "formula": "f ∘ identity = f",
           "meaning": {
-            "en": "Do nothing first, and the result is the result of `f`.",
-            "es": "No hagas nada primero, y el resultado es el de `f`."
+            "en": "Do nothing first, then `f`. You get what `f` gives.",
+            "es": "Primero no hagas nada, después `f`. Obtienes lo que da `f`."
           }
         },
         {
@@ -260,8 +260,8 @@
           },
           "formula": "identity ∘ f = f",
           "meaning": {
-            "en": "Do nothing last, and the result is the result of `f`.",
-            "es": "No hagas nada al final, y el resultado es el de `f`."
+            "en": "First `f`, then do nothing. Again, you get what `f` gives.",
+            "es": "Primero `f`, después no hagas nada. Otra vez obtienes lo que da `f`."
           }
         },
         {
@@ -272,15 +272,15 @@
           },
           "formula": "r ∘ (q ∘ p) = (r ∘ q) ∘ p",
           "meaning": {
-            "en": "The order of the steps stays the same. Only the groups change.",
-            "es": "El orden de los pasos no cambia. Solo cambian los grupos."
+            "en": "Join the first two or the last two, as you like. The steps still happen in the same order.",
+            "es": "Une los dos primeros o los dos últimos, como quieras. Los pasos siguen ocurriendo en el mismo orden."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "Plan B with 2000 cents. All the objects are the same type, so the compiler accepts the steps in any order. Only the rule tells you the correct order.",
-          "es": "El plan B con 2000 céntimos. Todos los objetos son el mismo tipo, así que el compilador acepta los pasos en cualquier orden. Solo la regla te dice el orden correcto."
+          "en": "Plan B, step by step, with 2000 cents. All the points have the same type, so the compiler would accept these steps in any order. Only the rule knows the right one.",
+          "es": "El plan B, paso a paso, con 2000 céntimos. Todos los puntos tienen el mismo tipo, así que el compilador aceptaría estos pasos en cualquier orden. Solo la regla sabe cuál es el correcto."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -359,8 +359,8 @@
         },
         "check": {
           "question": {
-            "en": "Plan A puts `identity` in the place of `addSupplement`. What is the last number?",
-            "es": "El plan A pone `identity` en el lugar de `addSupplement`. ¿Cuál es el último número?"
+            "en": "For plan A, `identity` takes the place of `addSupplement`. What's the last number now?",
+            "es": "En el plan A, `identity` ocupa el lugar de `addSupplement`. ¿Cuál es ahora el último número?"
           },
           "options": [
             {
@@ -370,8 +370,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "1500 stays 1500, and 1500 × 12 is 18000.",
-                "es": "1500 sigue siendo 1500, y 1500 × 12 es 18000."
+                "en": "Right. The 1500 goes through the middle step untouched, and 1500 × 12 is 18000.",
+                "es": "Eso es. El 1500 atraviesa el paso del medio sin cambiar, y 1500 × 12 son 18000."
               }
             },
             {
@@ -381,8 +381,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "That is 2000 × 12. The fee comes off first.",
-                "es": "Eso es 2000 × 12. Primero se resta la comisión."
+                "en": "That's 2000 × 12, so you've skipped the fee. `identity` replaces the supplement only.",
+                "es": "Eso es 2000 × 12, así que te has saltado la comisión. `identity` solo sustituye al suplemento."
               }
             },
             {
@@ -392,8 +392,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "That is plan B. `identity` adds nothing.",
-                "es": "Ese es el plan B. `identity` no suma nada."
+                "en": "That's plan B, with the supplement. For plan A the middle step adds nothing.",
+                "es": "Ese es el plan B, con el suplemento. En el plan A, el paso del medio no suma nada."
               }
             }
           ]
@@ -406,21 +406,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Two kinds of tests, two kinds of mistakes",
+        "es": "Dos clases de pruebas, dos clases de errores"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that each step takes a number and gives a number. It accepts the steps in the wrong order, because all the steps have the same type.",
-          "es": "El compilador comprueba que cada paso reciba un número y dé un número. Acepta los pasos en el orden equivocado, porque todos los pasos tienen el mismo tipo."
+          "en": "The compiler checks that every step takes a number and gives a number. Since they all do, it accepts them in any order you like, even a wrong one.",
+          "es": "El compilador comprueba que cada paso reciba un número y dé un número. Como todos lo hacen, los acepta en el orden que quieras, incluso en uno equivocado."
         },
         {
-          "en": "The tests sample the amounts of the rule and the three laws. The two kinds of test find different mistakes. If you write 11 in place of 12 in `toYear`, the law tests still pass, because the laws hold for each function. The first two tests and the last test fail, because they check amounts.",
-          "es": "Las pruebas muestrean los importes de la regla y las tres leyes. Las dos clases de prueba encuentran errores distintos. Si escribes 11 en lugar de 12 en `toYear`, las pruebas de las leyes siguen pasando, porque las leyes valen para cada función. Fallan las dos primeras pruebas y la última, porque comprueban importes."
+          "en": "The tests come in two kinds here, and it pays to know which is which. Some check amounts: 2000 cents must become 18000. Others check the laws. Suppose you type 11 instead of 12 in `toYear`. The tests of the laws go on passing! Of course they do: the laws are true for every function, and a wrong function is still a function. Only the tests with amounts notice. So passing the laws doesn't mean that your pension is right.",
+          "es": "Aquí las pruebas son de dos clases, y conviene saber cuál es cuál. Unas comprueban importes: 2000 céntimos tienen que convertirse en 18000. Otras comprueban las leyes. Supón que escribes 11 en vez de 12 en `toYear`. ¡Las pruebas de las leyes siguen pasando! Claro que sí: las leyes son ciertas para cualquier función, y una función equivocada sigue siendo una función. Solo lo notan las pruebas con importes. Así que cumplir las leyes no significa que tu pensión sea correcta."
         },
         {
-          "en": "The proof uses the definition of `compose`. For each `x`, both sides of associativity are `r(q(p(x)))`. For identity, both sides are `f(x)`. This is true for all steps, and the tests sample only some. So a new step needs tests of its amounts, but no new tests of the laws.",
-          "es": "La demostración usa la definición de `compose`. Para cada `x`, los dos lados de la asociatividad son `r(q(p(x)))`. En la identidad, los dos lados son `f(x)`. Esto vale para todos los pasos, y las pruebas solo muestrean algunos. Por eso un paso nuevo necesita pruebas de sus importes, pero no pruebas nuevas de las leyes."
+          "en": "The laws themselves you can prove once and forget about. By the definition of `compose`, both groupings end up as `r(q(p(x)))`, whatever `x` is, and both identity laws end up as `f(x)`. That's true for any steps, including the ones you haven't written yet. So for a new step you'll write new tests of its amounts, but no new tests of the laws.",
+          "es": "Las leyes, en cambio, puedes demostrarlas una vez y olvidarte. Por la definición de `compose`, las dos agrupaciones acaban siendo `r(q(p(x)))`, sea cual sea `x`, y las dos leyes de la identidad acaban siendo `f(x)`. Es cierto para cualquier paso, incluidos los que aún no has escrito. Así que para un paso nuevo escribirás pruebas nuevas de sus importes, pero no de las leyes."
         }
       ],
       "evidence": [
@@ -432,8 +432,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare the function with a condition and the pipeline of steps.",
-      "es": "Continúa en pension-lab. Compara la función con una condición y la secuencia de pasos."
+      "en": "In `pension-lab`, put the function with the `if` next to the line of small steps, and see that they agree.",
+      "es": "En `pension-lab`, pon la función con el `if` al lado de la cadena de pasos pequeños y comprueba que coinciden."
     },
     "steps": [
       {
@@ -441,7 +441,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -450,8 +450,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "It has a condition in the middle of the calculation.",
-          "es": "Tiene una condición en medio del cálculo."
+          "en": "The direct version. Plan B gets its own condition in the middle of the calculation.",
+          "es": "La versión directa. El plan B tiene su propia condición en medio del cálculo."
         }
       },
       {
@@ -459,8 +459,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Plan A uses identity in the place of the supplement.",
-          "es": "El plan A usa identity en el lugar del suplemento."
+          "en": "Each step is one short line. The table `supplement` says which step goes in the middle: for plan A it's `identity`, which does nothing. After that, both plans go the same way.",
+          "es": "Cada paso es una línea corta. La tabla `supplement` dice qué paso va en el medio: para el plan A es `identity`, que no hace nada. A partir de ahí, los dos planes siguen el mismo camino."
         }
       },
       {
@@ -468,8 +468,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The marked line is an expected error. The last line shows a limit of the compiler.",
-          "es": "La línea marcada es un error esperado. La última línea muestra un límite del compilador."
+          "en": "The marked line is an error on purpose: a step has to take a number. The last line is wrong as well, because the fee comes after the multiplication, but the compiler can't see that.",
+          "es": "La línea marcada es un error a propósito: un paso tiene que recibir un número. La última línea también está mal, porque la comisión va después de la multiplicación, pero el compilador no puede verlo."
         }
       },
       {
@@ -477,8 +477,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first two tests are about the rule. The next two are about the laws. The last one is about the order.",
-          "es": "Las dos primeras pruebas son sobre la regla. Las dos siguientes son sobre las leyes. La última es sobre el orden."
+          "en": "The first two tests are about the rule, and the next two about the laws. The last one shows that the order really matters.",
+          "es": "Las dos primeras pruebas tratan de la regla, y las dos siguientes de las leyes. La última muestra que el orden importa de verdad."
         }
       },
       {
@@ -486,8 +486,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -506,34 +506,34 @@
     {
       "id": "M08.L2.P1",
       "question": {
-        "en": "Give `yearly('B')(500)`. Write the value after each step.",
-        "es": "Da `yearly('B')(500)`. Escribe el valor después de cada paso."
+        "en": "Follow `yearly('B')(500)` step by step and write down the value after each one. What comes out at the end?",
+        "es": "Sigue `yearly('B')(500)` paso a paso y anota el valor después de cada uno. ¿Qué sale al final?"
       },
       "answer": {
-        "en": "After the fee: 0. After the supplement: 1000. After the multiplication: 12000 cents.",
-        "es": "Después de la comisión: 0. Después del suplemento: 1000. Después de la multiplicación: 12000 céntimos."
+        "en": "After the fee there's 0, after the supplement 1000, and after the multiplication 12000 cents.",
+        "es": "Después de la comisión queda 0, después del suplemento 1000, y después de la multiplicación 12000 céntimos."
       }
     },
     {
       "id": "M08.L2.P2",
       "question": {
-        "en": "A colleague writes `compose` with the calls exchanged: `(cents) => before(after(cents))`. Do the tests of the laws still pass? Which tests fail?",
-        "es": "Una persona del equipo escribe `compose` con las llamadas intercambiadas: `(cents) => before(after(cents))`. ¿Siguen pasando las pruebas de las leyes? ¿Qué pruebas fallan?"
+        "en": "A colleague writes `compose` with the calls the wrong way round: `(cents) => before(after(cents))`. Do the tests of the laws notice? Which tests do?",
+        "es": "Alguien de tu equipo escribe `compose` con las llamadas al revés: `(cents) => before(after(cents))`. ¿Lo notan las pruebas de las leyes? ¿Qué pruebas lo notan?"
       },
       "answer": {
-        "en": "The law tests pass. The exchanged composition is also associative, and `identity` is also neutral for it. The first two tests and the last test fail, because they check amounts, and the order is now wrong. The laws do not tell you which function runs first.",
-        "es": "Las pruebas de las leyes pasan. La composición intercambiada también es asociativa, e `identity` también es neutra para ella. Fallan las dos primeras pruebas y la última, porque comprueban importes, y ahora el orden es incorrecto. Las leyes no te dicen qué función se ejecuta primero."
+        "en": "The tests of the laws pass, which surprises most people. The reversed composition is associative too, and `identity` does nothing in it either. What fails are the first two tests and the last one, because they check amounts, and the steps now run in the wrong order. The laws don't say which function goes first. Only the rule does.",
+        "es": "Las pruebas de las leyes pasan, y eso sorprende a casi todo el mundo. La composición al revés también es asociativa, y en ella `identity` tampoco hace nada. Las que fallan son las dos primeras y la última, porque comprueban importes, y ahora los pasos van en el orden equivocado. Las leyes no dicen qué función va primero. Solo lo dice la regla."
       }
     },
     {
       "id": "M08.L2.P3",
       "question": {
-        "en": "New fictional rule: \"Plan C has no fee, and it adds the supplement two times.\" Write its yearly calculation with the functions of this lesson. Say which tests you add and which tests you do not need.",
-        "es": "Regla ficticia nueva: «El plan C no tiene comisión y añade el suplemento dos veces». Escribe su cálculo anual con las funciones de esta lección. Di qué pruebas añades y cuáles no necesitas."
+        "en": "A new fictional rule: \"Plan C has no fee, and it adds the supplement two times.\" Write its yearly calculation with the functions you already have. Which tests would you add, and which ones don't you need?",
+        "es": "Una regla ficticia nueva: «El plan C no tiene comisión y suma el suplemento dos veces». Escribe su cálculo anual con las funciones que ya tienes. ¿Qué pruebas añadirías y cuáles no necesitas?"
       },
       "answer": {
-        "en": "`compose(toYear, compose(addSupplement, addSupplement))`. For 2000 cents it gives (2000 + 2000) × 12 = 48000. Add a test of one or two amounts for plan C. You do not need new law tests, because the proof is for all steps. Ask the owner of the rule if the result can be below zero in plan A, because a benefit below 500 cents gives a negative amount.",
-        "es": "`compose(toYear, compose(addSupplement, addSupplement))`. Con 2000 céntimos da (2000 + 2000) × 12 = 48000. Añade una prueba de uno o dos importes para el plan C. No necesitas pruebas nuevas de las leyes, porque la demostración vale para todos los pasos. Pregunta al dueño de la regla si el resultado puede ser menor que cero en el plan A, porque una prestación menor que 500 céntimos da un importe negativo."
+        "en": "`compose(toYear, compose(addSupplement, addSupplement))`. With 2000 cents that's (2000 + 2000) × 12 = 48000. Add a test with one or two amounts for plan C. You don't need new tests of the laws, because you've proved them for all steps. While you're talking to the person who wrote the rule, ask about plan A too: with a benefit below 500 cents, the result is negative.",
+        "es": "`compose(toYear, compose(addSupplement, addSupplement))`. Con 2000 céntimos son (2000 + 2000) × 12 = 48000. Añade una prueba con uno o dos importes para el plan C. No necesitas pruebas nuevas de las leyes, porque las has demostrado para todos los pasos. Ya que hablas con quien escribió la regla, pregunta también por el plan A: con una prestación menor que 500 céntimos, el resultado es negativo."
       }
     }
   ]

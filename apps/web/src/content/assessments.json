@@ -3393,12 +3393,12 @@
         {
           "id": "order-of-steps",
           "title": {
-            "en": "The order of two steps",
-            "es": "El orden de dos pasos"
+            "en": "Before or after the year?",
+            "es": "¿Antes o después del año?"
           },
           "prompt": {
-            "en": "A fictional rule says: subtract a monthly deduction of 100, then change the monthly amount to an annual amount. Let `d(x) = x - 100` and `a(x) = 12 * x`. Write the composition that follows the rule. Compute it for 1100. Then compute the other order and say what that second rule means in words.",
-            "es": "Una regla ficticia dice: resta un descuento mensual de 100 y luego cambia el monto mensual a un monto anual. Sean `d(x) = x - 100` y `a(x) = 12 * x`. Escribe la composición que sigue la regla. Calcúlala para 1100. Luego calcula el otro orden y di qué significa esa segunda regla en palabras."
+            "en": "A fictional rule says: first take 100 off the monthly amount, and then turn it into a yearly amount. You have `d(x) = x - 100` and `a(x) = 12 * x`. Write the composition that follows the rule and work it out for 1100. Then work out the other order. That one is a rule too, just a different one: what does it say in words?",
+            "es": "Una regla ficticia dice: primero resta 100 al importe mensual y después conviértelo en un importe anual. Tienes `d(x) = x - 100` y `a(x) = 12 * x`. Escribe la composición que sigue la regla y calcúlala para 1100. Después calcula el otro orden. También es una regla, solo que distinta: ¿qué dice en palabras?"
           },
           "bankItemIds": [
             "B-MA04-0001"
@@ -3408,32 +3408,32 @@
               "id": "composition",
               "points": 5,
               "text": {
-                "en": "Writes `a ∘ d` for the rule.",
-                "es": "Escribe `a ∘ d` para la regla."
+                "en": "You write `a ∘ d` for the rule.",
+                "es": "Escribes `a ∘ d` para la regla."
               }
             },
             {
               "id": "order",
               "points": 5,
               "text": {
-                "en": "Says that the right function runs first.",
-                "es": "Dice que la función de la derecha se ejecuta primero."
+                "en": "You know that the function on the right goes first.",
+                "es": "Sabes que la función de la derecha va primero."
               }
             },
             {
               "id": "meaning",
               "points": 5,
               "text": {
-                "en": "Says in words what the other order computes.",
-                "es": "Dice en palabras qué calcula el otro orden."
+                "en": "You say in words what the other order means.",
+                "es": "Dices en palabras qué significa el otro orden."
               }
             },
             {
               "id": "compiler",
               "points": 5,
               "text": {
-                "en": "Says that the compiler accepts both orders.",
-                "es": "Dice que el compilador acepta los dos órdenes."
+                "en": "You notice that the compiler accepts both.",
+                "es": "Te das cuenta de que el compilador acepta los dos."
               }
             }
           ],
@@ -3441,40 +3441,56 @@
             {
               "id": "deduct-then-annual",
               "prompt": {
-                "en": "Give `(a ∘ d)(1100)`.",
-                "es": "Da `(a ∘ d)(1100)`."
+                "en": "What does `(a ∘ d)(1100)` give?",
+                "es": "¿Qué da `(a ∘ d)(1100)`?"
               },
               "answers": [
                 "12000",
                 "12,000",
                 "12.000",
                 "12 000"
-              ]
+              ],
+              "hint": {
+                "en": "Read it as \"a after d\". Take off the 100 first, and then think about the year.",
+                "es": "Léelo como «a después de d». Resta primero los 100 y después piensa en el año."
+              },
+              "why": {
+                "en": "1100 - 100 = 1000, and then 12 × 1000 = 12000. The deduction is taken off every month.",
+                "es": "1100 - 100 = 1000, y después 12 × 1000 = 12000. La deducción se resta cada mes."
+              }
             },
             {
               "id": "annual-then-deduct",
               "prompt": {
-                "en": "Give `(d ∘ a)(1100)`.",
-                "es": "Da `(d ∘ a)(1100)`."
+                "en": "And what does `(d ∘ a)(1100)` give?",
+                "es": "¿Y qué da `(d ∘ a)(1100)`?"
               },
               "answers": [
                 "13100",
                 "13,100",
                 "13.100",
                 "13 100"
-              ]
+              ],
+              "hint": {
+                "en": "Now the year comes first. What's 12 × 1100, before you take anything off?",
+                "es": "Ahora el año va primero. ¿Cuánto es 12 × 1100, antes de restar nada?"
+              },
+              "why": {
+                "en": "12 × 1100 = 13200, and then 13200 - 100 = 13100. Here the deduction is taken off once a year.",
+                "es": "12 × 1100 = 13200, y después 13200 - 100 = 13100. Aquí la deducción se resta una vez al año."
+              }
             }
           ]
         },
         {
           "id": "types-that-meet",
           "title": {
-            "en": "The middle type must agree",
-            "es": "El tipo del medio debe coincidir"
+            "en": "Do the pieces fit?",
+            "es": "¿Encajan las piezas?"
           },
           "prompt": {
-            "en": "Let `type Member = { monthly: number }`, `annual: (member: Member) => number` and `label: (amount: number) => string`. Write the composition of the two functions with its type. Say which type is in the middle. Explain why `label(member)` does not compile.",
-            "es": "Sean `type Member = { monthly: number }`, `annual: (member: Member) => number` y `label: (amount: number) => string`. Escribe la composición de las dos funciones con su tipo. Di qué tipo está en el medio. Explica por qué `label(member)` no compila."
+            "en": "You have `type Member = { monthly: number }`, `annual: (member: Member) => number` and `label: (amount: number) => string`. Join the two functions and write the type of the result. Which type is at the joint? And why doesn't `label(member)` compile?",
+            "es": "Tienes `type Member = { monthly: number }`, `annual: (member: Member) => number` y `label: (amount: number) => string`. Une las dos funciones y escribe el tipo del resultado. ¿Qué tipo hay en la junta? ¿Y por qué no compila `label(member)`?"
           },
           "bankItemIds": [
             "B-TS04-0001"
@@ -3484,32 +3500,32 @@
               "id": "typed-composition",
               "points": 5,
               "text": {
-                "en": "Writes the composition with input and output types.",
-                "es": "Escribe la composición con tipos de entrada y salida."
+                "en": "You write the composition and say what goes in and what comes out.",
+                "es": "Escribes la composición y dices qué entra y qué sale."
               }
             },
             {
               "id": "middle",
               "points": 5,
               "text": {
-                "en": "Names `number` as the middle type.",
-                "es": "Nombra `number` como el tipo del medio."
+                "en": "You name `number` as the type in the middle.",
+                "es": "Nombras `number` como el tipo del medio."
               }
             },
             {
               "id": "mismatch",
               "points": 5,
               "text": {
-                "en": "Explains the parameter mismatch.",
-                "es": "Explica la diferencia del parámetro."
+                "en": "You explain what `label` expected and what it got.",
+                "es": "Explicas qué esperaba `label` y qué recibió."
               }
             },
             {
               "id": "skipped-step",
               "points": 5,
               "text": {
-                "en": "Says that the wrong call skips a step.",
-                "es": "Dice que la llamada incorrecta omite un paso."
+                "en": "You see that the wrong call skips a step.",
+                "es": "Ves que la llamada equivocada se salta un paso."
               }
             }
           ],
@@ -3517,34 +3533,80 @@
             {
               "id": "composition-output-type",
               "prompt": {
-                "en": "Which type does `label ∘ annual` return?",
-                "es": "¿Qué tipo devuelve `label ∘ annual`?"
+                "en": "Which type comes out of `label ∘ annual`?",
+                "es": "¿Qué tipo sale de `label ∘ annual`?"
               },
               "answers": [
                 "string"
-              ]
+              ],
+              "hint": {
+                "en": "The last function to run decides what comes out. Which of the two is last?",
+                "es": "La última función que se ejecuta decide lo que sale. ¿Cuál de las dos es la última?"
+              },
+              "why": {
+                "en": "`annual` goes first and gives a number. `label` goes last and turns it into a `string`.",
+                "es": "`annual` va primero y da un número. `label` va la última y lo convierte en un `string`."
+              }
             },
             {
               "id": "composition-type-code",
               "prompt": {
-                "en": "Give the error code for `label(member)`.",
-                "es": "Da el código de error de `label(member)`."
+                "en": "What does the compiler say about `label(member)`?",
+                "es": "¿Qué dice el compilador sobre `label(member)`?"
               },
               "answers": [
                 "TS2345"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2345",
+                  "text": {
+                    "en": "A `Member` was passed where `label` needs a number. (`TS2345`)",
+                    "es": "Se ha pasado un `Member` donde `label` necesita un número. (`TS2345`)"
+                  }
+                },
+                {
+                  "value": "TS2339",
+                  "text": {
+                    "en": "The member has no field called `label`. (`TS2339`)",
+                    "es": "El miembro no tiene un campo llamado `label`. (`TS2339`)"
+                  }
+                },
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "The result of `label` can't be stored as a text. (`TS2322`)",
+                    "es": "El resultado de `label` no se puede guardar como texto. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. `monthly` is a number, so it's accepted.",
+                    "es": "Nada. `monthly` es un número, así que lo acepta."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Look at what's between the brackets, and then at what `label` asks for.",
+                "es": "Mira lo que hay entre los paréntesis y después lo que pide `label`."
+              },
+              "why": {
+                "en": "`label` wants a number, and it was handed the whole member. The step that turns a member into a number was skipped, so the two pieces don't fit.",
+                "es": "`label` quiere un número, y se le ha dado el miembro entero. Alguien se ha saltado el paso que convierte un miembro en un número, así que las dos piezas no encajan."
+              }
             }
           ]
         },
         {
           "id": "group-the-steps",
           "title": {
-            "en": "Group three steps",
-            "es": "Agrupa tres pasos"
+            "en": "Where do the brackets go?",
+            "es": "¿Dónde van los paréntesis?"
           },
           "prompt": {
-            "en": "Let `p(x) = x + 5`, `q(x) = 2 * x` and `r(x) = x - 3`. Compute `(r ∘ (q ∘ p))(10)` and `((r ∘ q) ∘ p)(10)` with all steps. State the associative law. Say why the law lets you name `q ∘ p` as one function in a program. Say what one example does not prove.",
-            "es": "Sean `p(x) = x + 5`, `q(x) = 2 * x` y `r(x) = x - 3`. Calcula `(r ∘ (q ∘ p))(10)` y `((r ∘ q) ∘ p)(10)` con todos los pasos. Enuncia la ley asociativa. Di por qué la ley te permite nombrar `q ∘ p` como una función en un programa. Di qué no demuestra un ejemplo."
+            "en": "Take `p(x) = x + 5`, `q(x) = 2 * x` and `r(x) = x - 3`. Work out `(r ∘ (q ∘ p))(10)` and `((r ∘ q) ∘ p)(10)`, writing down every step. What does the associative law say about them? How does it allow you to give `q ∘ p` a name of its own in a program? And what doesn't your one example prove?",
+            "es": "Toma `p(x) = x + 5`, `q(x) = 2 * x` y `r(x) = x - 3`. Calcula `(r ∘ (q ∘ p))(10)` y `((r ∘ q) ∘ p)(10)`, anotando todos los pasos. ¿Qué dice sobre ellos la ley asociativa? ¿Cómo te permite darle a `q ∘ p` un nombre propio en un programa? ¿Y qué no demuestra tu único ejemplo?"
           },
           "bankItemIds": [
             "B-MA04-0002"
@@ -3554,32 +3616,32 @@
               "id": "steps",
               "points": 5,
               "text": {
-                "en": "Shows the three intermediate values.",
-                "es": "Muestra los tres valores intermedios."
+                "en": "You write down the three values along the way.",
+                "es": "Anotas los tres valores del camino."
               }
             },
             {
               "id": "law",
               "points": 5,
               "text": {
-                "en": "States the associative law.",
-                "es": "Enuncia la ley asociativa."
+                "en": "You say what the associative law promises.",
+                "es": "Dices qué promete la ley asociativa."
               }
             },
             {
               "id": "naming",
               "points": 5,
               "text": {
-                "en": "Says that a group of steps can become one named function.",
-                "es": "Dice que un grupo de pasos puede ser una función con nombre."
+                "en": "You say that a group of steps may become one function with a name.",
+                "es": "Dices que un grupo de pasos puede convertirse en una función con nombre."
               }
             },
             {
               "id": "proof",
               "points": 5,
               "text": {
-                "en": "Separates one example from the proof for each `x`.",
-                "es": "Separa un ejemplo de la demostración para cada `x`."
+                "en": "You see that one example isn't a proof for every `x`.",
+                "es": "Ves que un ejemplo no es una demostración para cada `x`."
               }
             }
           ],
@@ -3587,34 +3649,50 @@
             {
               "id": "inner-group-value",
               "prompt": {
-                "en": "Give `(q ∘ p)(10)`.",
-                "es": "Da `(q ∘ p)(10)`."
+                "en": "What does `(q ∘ p)(10)` give?",
+                "es": "¿Qué da `(q ∘ p)(10)`?"
               },
               "answers": [
                 "30"
-              ]
+              ],
+              "hint": {
+                "en": "Start on the right: `p` adds 5. Only then does `q` double.",
+                "es": "Empieza por la derecha: `p` suma 5. Solo después `q` duplica."
+              },
+              "why": {
+                "en": "10 + 5 = 15, and 2 × 15 = 30.",
+                "es": "10 + 5 = 15, y 2 × 15 = 30."
+              }
             },
             {
               "id": "three-step-value",
               "prompt": {
-                "en": "Give `((r ∘ q) ∘ p)(10)`.",
-                "es": "Da `((r ∘ q) ∘ p)(10)`."
+                "en": "What does `((r ∘ q) ∘ p)(10)` give?",
+                "es": "¿Qué da `((r ∘ q) ∘ p)(10)`?"
               },
               "answers": [
                 "27"
-              ]
+              ],
+              "hint": {
+                "en": "Don't let the brackets worry you. Which three things happen to the 10, and in which order?",
+                "es": "Que no te asusten los paréntesis. ¿Qué tres cosas le pasan al 10, y en qué orden?"
+              },
+              "why": {
+                "en": "Add 5, double, take away 3: 15, 30, 27. The other brackets give the same 27.",
+                "es": "Suma 5, duplica, resta 3: 15, 30, 27. Con los otros paréntesis sale el mismo 27."
+              }
             }
           ]
         },
         {
           "id": "neutral-step",
           "title": {
-            "en": "A step that changes nothing",
-            "es": "Un paso que no cambia nada"
+            "en": "The step that does nothing",
+            "es": "El paso que no hace nada"
           },
           "prompt": {
-            "en": "A plan has an optional adjustment step before the annual step `a(x) = 12 * x`. Some members have no adjustment. Write `id` in TypeScript and use it as the adjustment for those members. State the two identity laws. Say why `id` is better than an `if` around the pipeline, and why `x => x + 1` is not an identity.",
-            "es": "Un plan tiene un paso de ajuste opcional antes del paso anual `a(x) = 12 * x`. Algunas personas no tienen ajuste. Escribe `id` en TypeScript y úsala como ajuste para esas personas. Enuncia las dos leyes de identidad. Di por qué `id` es mejor que un `if` alrededor del flujo y por qué `x => x + 1` no es una identidad."
+            "en": "A plan has an adjustment step before the yearly step `a(x) = 12 * x`, but some members have no adjustment. Write `id` in TypeScript and use it as the adjustment for those members. What do the two identity laws promise you? Why is this nicer than an `if` around the calculation? And why can't you use `x => x + 1` as an identity, although its type is the same?",
+            "es": "Un plan tiene un paso de ajuste antes del paso anual `a(x) = 12 * x`, pero algunos miembros no tienen ajuste. Escribe `id` en TypeScript y úsala como ajuste para esos miembros. ¿Qué te prometen las dos leyes de la identidad? ¿Por qué es mejor que un `if` alrededor del cálculo? ¿Y por qué no puedes usar `x => x + 1` como identidad, aunque tenga el mismo tipo?"
           },
           "bankItemIds": [
             "B-MA04-0003"
@@ -3624,32 +3702,32 @@
               "id": "id-code",
               "points": 5,
               "text": {
-                "en": "Writes `id` with its type.",
-                "es": "Escribe `id` con su tipo."
+                "en": "You write `id` with its type.",
+                "es": "Escribes `id` con su tipo."
               }
             },
             {
               "id": "two-laws",
               "points": 5,
               "text": {
-                "en": "States both identity laws.",
-                "es": "Enuncia las dos leyes de identidad."
+                "en": "You give both identity laws.",
+                "es": "Das las dos leyes de la identidad."
               }
             },
             {
               "id": "one-pipeline",
               "points": 5,
               "text": {
-                "en": "Says that all members use one pipeline.",
-                "es": "Dice que todas las personas usan un solo flujo."
+                "en": "You say that all the members can now follow the same path.",
+                "es": "Dices que ahora todos los miembros pueden seguir el mismo camino."
               }
             },
             {
               "id": "counterexample",
               "points": 5,
               "text": {
-                "en": "Shows that `x + 1` changes a value.",
-                "es": "Muestra que `x + 1` cambia un valor."
+                "en": "You show that `x + 1` does change a value.",
+                "es": "Muestras que `x + 1` sí cambia un valor."
               }
             }
           ],
@@ -3657,40 +3735,56 @@
             {
               "id": "annual-after-id",
               "prompt": {
-                "en": "Give `a(id(250))`.",
-                "es": "Da `a(id(250))`."
+                "en": "What does `a(id(250))` give?",
+                "es": "¿Qué da `a(id(250))`?"
               },
               "answers": [
                 "3000",
                 "3,000",
                 "3.000",
                 "3 000"
-              ]
+              ],
+              "hint": {
+                "en": "What does `id` do to the 250? And what's left for `a`?",
+                "es": "¿Qué le hace `id` al 250? ¿Y qué le queda a `a`?"
+              },
+              "why": {
+                "en": "`id` gives back 250, and 12 × 250 = 3000. It's the same as `a(250)`.",
+                "es": "`id` devuelve 250, y 12 × 250 = 3000. Es lo mismo que `a(250)`."
+              }
             },
             {
               "id": "not-neutral-value",
               "prompt": {
-                "en": "With the adjustment `x => x + 1`, what does the pipeline return for 250?",
-                "es": "Con el ajuste `x => x + 1`, ¿qué devuelve el flujo para 250?"
+                "en": "Now somebody uses `x => x + 1` as the adjustment. What comes out for 250?",
+                "es": "Ahora alguien usa `x => x + 1` como ajuste. ¿Qué sale para 250?"
               },
               "answers": [
                 "3012",
                 "3,012",
                 "3.012",
                 "3 012"
-              ]
+              ],
+              "hint": {
+                "en": "The adjustment comes before the yearly step, so its 1 gets multiplied as well.",
+                "es": "El ajuste va antes del paso anual, así que su 1 también se multiplica."
+              },
+              "why": {
+                "en": "250 + 1 = 251, and 12 × 251 = 3012. That small 1 has become 12, so this step isn't neutral at all.",
+                "es": "250 + 1 = 251, y 12 × 251 = 3012. Ese pequeño 1 se ha convertido en 12, así que este paso no es nada neutro."
+              }
             }
           ]
         },
         {
           "id": "change-one-step",
           "title": {
-            "en": "Change one step of the rule",
-            "es": "Cambia un paso de la regla"
+            "en": "Eight years become ten",
+            "es": "Ocho años pasan a ser diez"
           },
           "prompt": {
-            "en": "A fictional rule says: the liability is the annual amount times 8 years, and the annual amount is 12 monthly amounts. Write two typed functions and their composition. Then the plan changes 8 years to 10 years. Say which function changes, which test values change for a monthly amount of 250, and what the compiler cannot see.",
-            "es": "Una regla ficticia dice: el pasivo es el monto anual por 8 años, y el monto anual son 12 montos mensuales. Escribe dos funciones con tipos y su composición. Luego el plan cambia 8 años a 10 años. Di qué función cambia, qué valores de prueba cambian para un monto mensual de 250 y qué no puede ver el compilador."
+            "en": "A fictional rule says: the liability is the yearly amount times 8 years, and the yearly amount is 12 monthly amounts. Write two functions with their types, and join them. Then the plan changes 8 years to 10. Which function do you change? Which expected values in the tests change for a monthly amount of 250, and which don't? And what would the compiler miss if you forgot?",
+            "es": "Una regla ficticia dice: el pasivo es el importe anual por 8 años, y el importe anual son 12 importes mensuales. Escribe dos funciones con sus tipos y únelas. Después el plan cambia de 8 años a 10. ¿Qué función cambias? ¿Qué valores esperados de las pruebas cambian para un importe mensual de 250, y cuáles no? ¿Y qué no vería el compilador si se te olvidara?"
           },
           "bankItemIds": [
             "B-MA03-0001"
@@ -3700,32 +3794,32 @@
               "id": "two-functions",
               "points": 5,
               "text": {
-                "en": "Writes one function for each sentence part.",
-                "es": "Escribe una función para cada parte de la oración."
+                "en": "You write one function for each part of the sentence.",
+                "es": "Escribes una función para cada parte de la frase."
               }
             },
             {
               "id": "one-change",
               "points": 5,
               "text": {
-                "en": "Says that only `toLiability` changes.",
-                "es": "Dice que solo cambia `toLiability`."
+                "en": "You say that only `toLiability` changes.",
+                "es": "Dices que solo cambia `toLiability`."
               }
             },
             {
               "id": "tests",
               "points": 5,
               "text": {
-                "en": "Says which test stays and which test changes.",
-                "es": "Dice qué prueba se conserva y cuál cambia."
+                "en": "You say which expected value stays and which one changes.",
+                "es": "Dices qué valor esperado se queda y cuál cambia."
               }
             },
             {
               "id": "invisible",
               "points": 5,
               "text": {
-                "en": "Says that the type does not show the multiplier.",
-                "es": "Dice que el tipo no muestra el multiplicador."
+                "en": "You notice that the type says nothing about the number of years.",
+                "es": "Te das cuenta de que el tipo no dice nada del número de años."
               }
             }
           ],
@@ -3733,28 +3827,44 @@
             {
               "id": "liability-eight-years",
               "prompt": {
-                "en": "Give the liability for a monthly amount of 250 and 8 years.",
-                "es": "Da el pasivo para un monto mensual de 250 y 8 años."
+                "en": "What's the liability for a monthly amount of 250 and 8 years?",
+                "es": "¿Cuál es el pasivo para un importe mensual de 250 y 8 años?"
               },
               "answers": [
                 "24000",
                 "24,000",
                 "24.000",
                 "24 000"
-              ]
+              ],
+              "hint": {
+                "en": "Go in two steps: how much is it in a year? And then?",
+                "es": "Ve en dos pasos: ¿cuánto es en un año? ¿Y después?"
+              },
+              "why": {
+                "en": "250 × 12 = 3000 a year, and 3000 × 8 = 24000.",
+                "es": "250 × 12 = 3000 al año, y 3000 × 8 = 24000."
+              }
             },
             {
               "id": "liability-ten-years",
               "prompt": {
-                "en": "Give the liability for a monthly amount of 250 and 10 years.",
-                "es": "Da el pasivo para un monto mensual de 250 y 10 años."
+                "en": "And for a monthly amount of 250 and 10 years?",
+                "es": "¿Y para un importe mensual de 250 y 10 años?"
               },
               "answers": [
                 "30000",
                 "30,000",
                 "30.000",
                 "30 000"
-              ]
+              ],
+              "hint": {
+                "en": "The yearly amount is still the same. Only the second step is different.",
+                "es": "El importe anual sigue siendo el mismo. Solo cambia el segundo paso."
+              },
+              "why": {
+                "en": "3000 × 10 = 30000. The first function wasn't touched.",
+                "es": "3000 × 10 = 30000. La primera función no se ha tocado."
+              }
             }
           ]
         }
@@ -3785,12 +3895,12 @@
         {
           "id": "sentence-to-boolean",
           "title": {
-            "en": "From a sentence to a Boolean expression",
-            "es": "De una oración a una expresión booleana"
+            "en": "From a sentence to a condition",
+            "es": "De una frase a una condición"
           },
           "prompt": {
-            "en": "A fictional rule says: a member can retire at age 60 or older with 20 or more service years, or at any age with 40 or more service years. Name each proposition. Write one typed predicate with parentheses. Test it at 58 years of age with 40 service years and at 60 with 19. Say which words of the sentence gave `&&` and `||`.",
-            "es": "Una regla ficticia dice: una persona puede jubilarse a los 60 años o más con 20 o más años de servicio, o a cualquier edad con 40 o más años de servicio. Nombra cada proposición. Escribe un predicado con tipos y paréntesis. Pruébalo con 58 años de edad y 40 de servicio, y con 60 y 19. Di qué palabras de la oración dieron `&&` y `||`."
+            "en": "A fictional rule says: a member can retire at age 60 or older with 20 or more service years, or at any age with 40 or more service years. Find the separate propositions in this sentence and give each one a name. Write a function that answers yes or no, and put the brackets where they belong. Try it with 58 years of age and 40 of service, and with 60 and 19. Which words of the sentence became `&&`, and which became `||`?",
+            "es": "Una regla ficticia dice: un miembro puede jubilarse con 60 años o más y 20 o más años de servicio, o a cualquier edad con 40 o más años de servicio. Encuentra las proposiciones que hay en esta frase y ponle un nombre a cada una. Escribe una función que responda sí o no, y pon los paréntesis donde van. Pruébala con 58 años de edad y 40 de servicio, y con 60 y 19. ¿Qué palabras de la frase se han convertido en `&&` y cuáles en `||`?"
           },
           "bankItemIds": [
             "B-MA02-0013"
@@ -3800,32 +3910,32 @@
               "id": "propositions",
               "points": 5,
               "text": {
-                "en": "Names three propositions.",
-                "es": "Nombra tres proposiciones."
+                "en": "You find the three propositions.",
+                "es": "Encuentras las tres proposiciones."
               }
             },
             {
               "id": "expression",
               "points": 5,
               "text": {
-                "en": "Writes `(p && q) || r` with parentheses.",
-                "es": "Escribe `(p && q) || r` con paréntesis."
+                "en": "You write `(p && q) || r`, with the brackets.",
+                "es": "Escribes `(p && q) || r`, con los paréntesis."
               }
             },
             {
               "id": "typed",
               "points": 5,
               "text": {
-                "en": "Writes a typed function that returns `boolean`.",
-                "es": "Escribe una función con tipos que devuelve `boolean`."
+                "en": "You write a function that gives a `boolean`.",
+                "es": "Escribes una función que da un `boolean`."
               }
             },
             {
               "id": "words",
               "points": 5,
               "text": {
-                "en": "Relates the words to the connectives.",
-                "es": "Relaciona las palabras con los conectores."
+                "en": "You connect the words of the rule with the signs.",
+                "es": "Relacionas las palabras de la regla con los signos."
               }
             }
           ],
@@ -3833,38 +3943,54 @@
             {
               "id": "retire-58-40",
               "prompt": {
-                "en": "Is the rule true or false for age 58 and 40 service years?",
-                "es": "¿Es la regla verdadera o falsa para 58 años de edad y 40 de servicio?"
+                "en": "Age 58, with 40 service years. Is the rule true or false for this member?",
+                "es": "58 años de edad y 40 de servicio. ¿La regla es verdadera o falsa para este miembro?"
               },
               "answers": [
                 "true",
                 "verdadero",
                 "verdadera"
-              ]
+              ],
+              "hint": {
+                "en": "There are two ways to retire in this rule. Does the member need both, or is one enough?",
+                "es": "En esta regla hay dos formas de jubilarse. ¿El miembro necesita las dos o le basta con una?"
+              },
+              "why": {
+                "en": "The first way fails, because 58 is under 60. But the second way needs only 40 service years, and with \"or\" one way is enough.",
+                "es": "La primera forma falla, porque 58 es menos de 60. Pero la segunda solo pide 40 años de servicio, y con «o» basta una forma."
+              }
             },
             {
               "id": "retire-60-19",
               "prompt": {
-                "en": "Is the rule true or false for age 60 and 19 service years?",
-                "es": "¿Es la regla verdadera o falsa para 60 años de edad y 19 de servicio?"
+                "en": "Age 60, with 19 service years. True or false?",
+                "es": "60 años de edad y 19 de servicio. ¿Verdadera o falsa?"
               },
               "answers": [
                 "false",
                 "falso",
                 "falsa"
-              ]
+              ],
+              "hint": {
+                "en": "Take each way to retire and look for the number that isn't enough.",
+                "es": "Toma cada forma de jubilarse y busca el número que no llega."
+              },
+              "why": {
+                "en": "The age is fine, but 19 is one year short of 20, and a long way from 40. Both ways fail.",
+                "es": "La edad está bien, pero 19 se queda a un año de 20, y muy lejos de 40. Fallan las dos formas."
+              }
             }
           ]
         },
         {
           "id": "negate-the-rule",
           "title": {
-            "en": "Negate the rule correctly",
-            "es": "Niega la regla correctamente"
+            "en": "Who gets a no?",
+            "es": "¿A quién se le dice que no?"
           },
           "prompt": {
-            "en": "The rule `age >= 60 && service >= 20` accepts a member. Write the rule that rejects a member, without `!` in front of parentheses. Name the law that you use. Show with one row why `age < 60 && service < 20` is wrong. State the domain that you assume for the two numbers.",
-            "es": "La regla `age >= 60 && service >= 20` acepta a una persona. Escribe la regla que la rechaza, sin `!` delante de paréntesis. Nombra la ley que usas. Muestra con una fila por qué `age < 60 && service < 20` es incorrecta. Indica el dominio que supones para los dos números."
+            "en": "The rule `age >= 60 && service >= 20` accepts a member. Write the rule that turns a member down, without putting a `!` in front of brackets. Which law are you using? Somebody proposes `age < 60 && service < 20` instead. Find a member who shows that it's wrong. And what do you have to assume about the two numbers for all this to work?",
+            "es": "La regla `age >= 60 && service >= 20` acepta a un miembro. Escribe la regla que lo rechaza, sin poner un `!` delante de unos paréntesis. ¿Qué ley estás usando? Alguien propone `age < 60 && service < 20` en su lugar. Encuentra un miembro que demuestre que está mal. ¿Y qué tienes que suponer de los dos números para que todo esto funcione?"
           },
           "bankItemIds": [
             "B-MA02-0014"
@@ -3874,32 +4000,32 @@
               "id": "reject-rule",
               "points": 5,
               "text": {
-                "en": "Writes the reject rule with `||`.",
-                "es": "Escribe la regla de rechazo con `||`."
+                "en": "You write the rule for a no with `||`.",
+                "es": "Escribes con `||` la regla para decir que no."
               }
             },
             {
               "id": "law",
               "points": 5,
               "text": {
-                "en": "Names and states De Morgan.",
-                "es": "Nombra y enuncia De Morgan."
+                "en": "You name De Morgan and say what the law does.",
+                "es": "Nombras a De Morgan y dices qué hace la ley."
               }
             },
             {
               "id": "row",
               "points": 5,
               "text": {
-                "en": "Gives a row that shows the error.",
-                "es": "Da una fila que muestra el error."
+                "en": "You find a member who shows the mistake.",
+                "es": "Encuentras un miembro que muestra el error."
               }
             },
             {
               "id": "domain",
               "points": 5,
               "text": {
-                "en": "States a domain without `NaN`.",
-                "es": "Indica un dominio sin `NaN`."
+                "en": "You leave `NaN` out of the numbers you allow.",
+                "es": "Dejas `NaN` fuera de los números que admites."
               }
             }
           ],
@@ -3907,38 +4033,54 @@
             {
               "id": "not-and-true-rows",
               "prompt": {
-                "en": "In how many of the four rows of `p` and `q` is `!(p && q)` true?",
-                "es": "¿En cuántas de las cuatro filas de `p` y `q` es verdadero `!(p && q)`?"
+                "en": "`p` and `q` give four rows. In how many of them is `!(p && q)` true?",
+                "es": "`p` y `q` dan cuatro filas. ¿En cuántas de ellas es verdadera `!(p && q)`?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "First count the rows in which `p && q` is true. The negation is true in all the others.",
+                "es": "Cuenta primero las filas en las que `p && q` es verdadera. La negación es verdadera en todas las demás."
+              },
+              "why": {
+                "en": "\"And\" is true in just one row, when both are true. So its negation is true in the remaining 3.",
+                "es": "La «y» es verdadera en una sola fila, cuando lo son las dos. Así que su negación es verdadera en las 3 que quedan."
+              }
             },
             {
               "id": "reject-60-19",
               "prompt": {
-                "en": "Is `age < 60 || service < 20` true or false for age 60 and service 19?",
-                "es": "¿Es `age < 60 || service < 20` verdadero o falso para edad 60 y servicio 19?"
+                "en": "A member is 60 and has 19 service years. Is `age < 60 || service < 20` true or false?",
+                "es": "Un miembro tiene 60 años de edad y 19 de servicio. ¿Es verdadera o falsa `age < 60 || service < 20`?"
               },
               "answers": [
                 "true",
                 "verdadero",
                 "verdadera"
-              ]
+              ],
+              "hint": {
+                "en": "Work out each half. With `||`, how many halves have to be true?",
+                "es": "Calcula cada mitad. Con `||`, ¿cuántas mitades tienen que ser verdaderas?"
+              },
+              "why": {
+                "en": "60 isn't less than 60, but 19 is less than 20, and one half is enough. So this member is turned down, as they should be.",
+                "es": "60 no es menor que 60, pero 19 sí es menor que 20, y basta con una mitad. Así que a este miembro se le dice que no, como debe ser."
+              }
             }
           ]
         },
         {
           "id": "rule-over-a-list",
           "title": {
-            "en": "One rule, many members",
-            "es": "Una regla, muchas personas"
+            "en": "Does everybody meet the rule?",
+            "es": "¿Cumplen todos la regla?"
           },
           "prompt": {
-            "en": "A fictional rule says: a member meets the plan at age 65 or older with 30 or more contribution years. The list holds 66/35, 64/35, 66/29 and 70/30 (age/years). Write the predicate for one member. Write a loop that returns true only when all members meet the rule. Say at which member the loop stops. Say what the result means for a person who is not in the list.",
-            "es": "Una regla ficticia dice: una persona cumple el plan a los 65 años o más con 30 o más años de aporte. La lista contiene 66/35, 64/35, 66/29 y 70/30 (edad/años). Escribe el predicado para una persona. Escribe un ciclo que devuelva verdadero solo cuando todas cumplen la regla. Di en qué persona se detiene el ciclo. Di qué significa el resultado para una persona que no está en la lista."
+            "en": "A fictional rule says: a member meets the plan at age 65 or older with 30 or more contribution years. The list holds four members, 66/35, 64/35, 66/29 and 70/30 (age/years). Write the question for one member, and then a loop that says yes only if all of them meet the rule. At which member does the loop stop? And what does the answer tell you about somebody who isn't in the list?",
+            "es": "Una regla ficticia dice: un miembro cumple el plan con 65 años o más y 30 o más años de aportación. La lista tiene cuatro miembros, 66/35, 64/35, 66/29 y 70/30 (edad/años). Escribe la pregunta para un miembro y después un bucle que diga que sí solo si la cumplen todos. ¿En qué miembro se detiene el bucle? ¿Y qué te dice la respuesta sobre alguien que no está en la lista?"
           },
           "bankItemIds": [
             "B-MA03-0002"
@@ -3948,32 +4090,32 @@
               "id": "predicate",
               "points": 5,
               "text": {
-                "en": "Writes the predicate for one member.",
-                "es": "Escribe el predicado para una persona."
+                "en": "You write the question for one member.",
+                "es": "Escribes la pregunta para un miembro."
               }
             },
             {
               "id": "loop",
               "points": 5,
               "text": {
-                "en": "Writes a loop that returns false at the first failure.",
-                "es": "Escribe un ciclo que devuelve falso en el primer fallo."
+                "en": "You write a loop that stops with false at the first failure.",
+                "es": "Escribes un bucle que se detiene con false en el primer fallo."
               }
             },
             {
               "id": "stop",
               "points": 5,
               "text": {
-                "en": "Names the member where the loop stops.",
-                "es": "Nombra la persona donde se detiene el ciclo."
+                "en": "You find the member where it stops.",
+                "es": "Encuentras el miembro en el que se detiene."
               }
             },
             {
               "id": "domain",
               "points": 5,
               "text": {
-                "en": "Says that the list is the domain.",
-                "es": "Dice que la lista es el dominio."
+                "en": "You say that the answer is only about this list.",
+                "es": "Dices que la respuesta solo habla de esta lista."
               }
             }
           ],
@@ -3981,20 +4123,28 @@
             {
               "id": "members-that-meet",
               "prompt": {
-                "en": "How many members of the list meet the rule?",
-                "es": "¿Cuántas personas de la lista cumplen la regla?"
+                "en": "How many of the four members meet the rule?",
+                "es": "¿Cuántos de los cuatro miembros cumplen la regla?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Check both numbers for each member. \"Or more\" includes the limit itself.",
+                "es": "Comprueba los dos números de cada miembro. «O más» incluye el propio límite."
+              },
+              "why": {
+                "en": "66/35 and 70/30 meet it. 64 is too young, and 29 years aren't enough.",
+                "es": "La cumplen 66/35 y 70/30. 64 es demasiado joven, y 29 años no son suficientes."
+              }
             },
             {
               "id": "loop-stop-position",
               "prompt": {
-                "en": "At which position of the list does the loop stop? Count from 1.",
-                "es": "¿En qué posición de la lista se detiene el ciclo? Cuenta desde 1."
+                "en": "At which position does the loop stop, if you count from 1?",
+                "es": "¿En qué posición se detiene el bucle, si cuentas desde 1?"
               },
               "answers": [
                 "2",
@@ -4002,19 +4152,27 @@
                 "dos",
                 "second",
                 "segunda"
-              ]
+              ],
+              "hint": {
+                "en": "Go along the list from the beginning until somebody fails.",
+                "es": "Recorre la lista desde el principio hasta que alguien falle."
+              },
+              "why": {
+                "en": "The first member is fine. The second, 64/35, fails, and then the loop knows that the answer is no.",
+                "es": "El primer miembro está bien. El segundo, 64/35, falla, y entonces el bucle ya sabe que la respuesta es no."
+              }
             }
           ]
         },
         {
           "id": "empty-list",
           "title": {
-            "en": "The empty list",
-            "es": "La lista vacía"
+            "en": "A plan without members",
+            "es": "Un plan sin miembros"
           },
           "prompt": {
-            "en": "A report says: all members of the plan meet the rule. The plan has no members yet. Say what `allMeetRule([])` and `anyMeetRule([])` return and why the loops give these values. Say why a first-order quantifier needs a non-empty domain. Write a guard line for the report so that an empty plan gives a clear message.",
-            "es": "Un informe dice: todas las personas del plan cumplen la regla. El plan todavía no tiene personas. Di qué devuelven `allMeetRule([])` y `anyMeetRule([])` y por qué los ciclos dan estos valores. Di por qué un cuantificador de primer orden necesita un dominio no vacío. Escribe una línea de guarda para el informe, de modo que un plan vacío dé un mensaje claro."
+            "en": "A report says: all members of the plan meet the rule. But the plan is new and has no members yet. What do `allMeetRule([])` and `anyMeetRule([])` give, and why do the loops arrive at that? Why doesn't the logic book help you here? Write one line that lets the report say something sensible about an empty plan.",
+            "es": "Un informe dice: todos los miembros del plan cumplen la regla. Pero el plan es nuevo y todavía no tiene miembros. ¿Qué dan `allMeetRule([])` y `anyMeetRule([])`, y por qué llegan a eso los bucles? ¿Por qué no te ayuda aquí el libro de lógica? Escribe una línea que permita al informe decir algo sensato sobre un plan vacío."
           },
           "bankItemIds": [
             "B-MA02-0015"
@@ -4024,32 +4182,32 @@
               "id": "two-values",
               "points": 5,
               "text": {
-                "en": "Gives both results.",
-                "es": "Da los dos resultados."
+                "en": "You give both results.",
+                "es": "Das los dos resultados."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Explains the results from the loops.",
-                "es": "Explica los resultados a partir de los ciclos."
+                "en": "You explain them by following the loops.",
+                "es": "Los explicas siguiendo los bucles."
               }
             },
             {
               "id": "domain",
               "points": 5,
               "text": {
-                "en": "Says that a first-order domain has at least one member.",
-                "es": "Dice que un dominio de primer orden tiene al menos un miembro."
+                "en": "You say that the book asks for a domain with at least one member.",
+                "es": "Dices que el libro pide un dominio con al menos un miembro."
               }
             },
             {
               "id": "guard",
               "points": 5,
               "text": {
-                "en": "Writes a guard for the empty list.",
-                "es": "Escribe una guarda para la lista vacía."
+                "en": "You write a line for the empty list.",
+                "es": "Escribes una línea para la lista vacía."
               }
             }
           ],
@@ -4057,36 +4215,52 @@
             {
               "id": "all-on-empty",
               "prompt": {
-                "en": "What does `allMeetRule([])` return?",
-                "es": "¿Qué devuelve `allMeetRule([])`?"
+                "en": "What does `allMeetRule([])` give?",
+                "es": "¿Qué da `allMeetRule([])`?"
               },
               "answers": [
                 "true",
                 "verdadero"
-              ]
+              ],
+              "hint": {
+                "en": "The loop looks for somebody who fails. Can it find anybody in an empty list? What does the function give after the loop?",
+                "es": "El bucle busca a alguien que falle. ¿Puede encontrar a alguien en una lista vacía? ¿Qué da la función después del bucle?"
+              },
+              "why": {
+                "en": "Nobody fails, so the loop ends without stopping and the last line, `return true`, gives the answer.",
+                "es": "No falla nadie, así que el bucle termina sin detenerse y la última línea, `return true`, da la respuesta."
+              }
             },
             {
               "id": "any-on-empty",
               "prompt": {
-                "en": "What does `anyMeetRule([])` return?",
-                "es": "¿Qué devuelve `anyMeetRule([])`?"
+                "en": "And what does `anyMeetRule([])` give?",
+                "es": "¿Y qué da `anyMeetRule([])`?"
               },
               "answers": [
                 "false",
                 "falso"
-              ]
+              ],
+              "hint": {
+                "en": "This loop looks for somebody who succeeds.",
+                "es": "Este bucle busca a alguien que cumpla."
+              },
+              "why": {
+                "en": "There's nobody who could succeed, so it reaches its last line, `return false`.",
+                "es": "No hay nadie que pueda cumplir, así que llega a su última línea, `return false`."
+              }
             }
           ]
         },
         {
           "id": "guard-a-case",
           "title": {
-            "en": "Guard a case before you read it",
-            "es": "Protege un caso antes de leerlo"
+            "en": "Ask before you read",
+            "es": "Pregunta antes de leer"
           },
           "prompt": {
-            "en": "Let `type PaidCase = { status: 'paid'; monthlyAmount: number }` and `type OpenCase = { status: 'active'; age: number }`. Write `isPaid` as a type predicate for `PaidCase | OpenCase`. Explain why the code cannot read `monthlyAmount` before the guard. Then say what `isPaid` returns for untrusted data `{ status: 'paid' }` with no amount, and how you make the guard safe.",
-            "es": "Sean `type PaidCase = { status: 'paid'; monthlyAmount: number }` y `type OpenCase = { status: 'active'; age: number }`. Escribe `isPaid` como predicado de tipo para `PaidCase | OpenCase`. Explica por qué el código no puede leer `monthlyAmount` antes de la guarda. Luego di qué devuelve `isPaid` para datos no confiables `{ status: 'paid' }` sin monto, y cómo haces segura la guarda."
+            "en": "You have `type PaidCase = { status: 'paid'; monthlyAmount: number }` and `type OpenCase = { status: 'active'; age: number }`. Write `isPaid` as a type predicate for `PaidCase | OpenCase`. Why can't the code read `monthlyAmount` before you've asked? Now a record arrives from outside, `{ status: 'paid' }`, with no amount. What does your `isPaid` say about it, and how would you make the guard safer?",
+            "es": "Tienes `type PaidCase = { status: 'paid'; monthlyAmount: number }` y `type OpenCase = { status: 'active'; age: number }`. Escribe `isPaid` como un predicado de tipo para `PaidCase | OpenCase`. ¿Por qué el código no puede leer `monthlyAmount` antes de que hayas preguntado? Ahora llega de fuera un registro, `{ status: 'paid' }`, sin importe. ¿Qué dice de él tu `isPaid`, y cómo harías más segura la guarda?"
           },
           "bankItemIds": [
             "B-TS09-0001"
@@ -4096,32 +4270,32 @@
               "id": "predicate-type",
               "points": 5,
               "text": {
-                "en": "Writes the return type `c is PaidCase`.",
-                "es": "Escribe el tipo de resultado `c is PaidCase`."
+                "en": "You write the return type `c is PaidCase`.",
+                "es": "Escribes el tipo de retorno `c is PaidCase`."
               }
             },
             {
               "id": "before-guard",
               "points": 5,
               "text": {
-                "en": "Says that the field is absent in one alternative.",
-                "es": "Dice que el campo no existe en una alternativa."
+                "en": "You say that one of the two cases has no such field.",
+                "es": "Dices que uno de los dos casos no tiene ese campo."
               }
             },
             {
               "id": "promise",
               "points": 5,
               "text": {
-                "en": "Says that the predicate is a promise, not a proof.",
-                "es": "Dice que el predicado es una promesa, no una demostración."
+                "en": "You say that a type predicate is a promise and not a proof.",
+                "es": "Dices que un predicado de tipo es una promesa y no una demostración."
               }
             },
             {
               "id": "safe-guard",
               "points": 5,
               "text": {
-                "en": "Adds a check of the amount.",
-                "es": "Agrega una comprobación del monto."
+                "en": "You add a check of the amount.",
+                "es": "Añades una comprobación del importe."
               }
             }
           ],
@@ -4129,23 +4303,69 @@
             {
               "id": "read-before-guard-code",
               "prompt": {
-                "en": "Give the error code when the code reads `monthlyAmount` before the guard.",
-                "es": "Da el código de error cuando el código lee `monthlyAmount` antes de la guarda."
+                "en": "The code reads `monthlyAmount` before the guard. What does the compiler say?",
+                "es": "El código lee `monthlyAmount` antes de la guarda. ¿Qué dice el compilador?"
               },
               "answers": [
                 "TS2339"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2339",
+                  "text": {
+                    "en": "The field doesn't exist in every case of the union. (`TS2339`)",
+                    "es": "El campo no existe en todos los casos de la unión. (`TS2339`)"
+                  }
+                },
+                {
+                  "value": "TS2345",
+                  "text": {
+                    "en": "An argument has the wrong type. (`TS2345`)",
+                    "es": "Un argumento tiene el tipo equivocado. (`TS2345`)"
+                  }
+                },
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "A value can't be assigned to this type. (`TS2322`)",
+                    "es": "Un valor no se puede asignar a este tipo. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. A missing amount just gives `undefined`.",
+                    "es": "Nada. Un importe que falta da `undefined` y ya está."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Nothing is being passed or stored here. The code only reads a field, and one of the two cases doesn't have it.",
+                "es": "Aquí no se pasa ni se guarda nada. El código solo lee un campo, y uno de los dos casos no lo tiene."
+              },
+              "why": {
+                "en": "The value might be an `OpenCase`, and that one has no `monthlyAmount`. You may only read what both cases have, until you've found out which one it is.",
+                "es": "El valor podría ser un `OpenCase`, y ese no tiene `monthlyAmount`. Solo puedes leer lo que tienen los dos casos, hasta que averigües cuál es."
+              }
             },
             {
               "id": "guard-on-missing-amount",
               "prompt": {
-                "en": "What does the first `isPaid` return for `{ status: 'paid' }`?",
-                "es": "¿Qué devuelve el primer `isPaid` para `{ status: 'paid' }`?"
+                "en": "What does your first `isPaid` give for `{ status: 'paid' }`?",
+                "es": "¿Qué da tu primer `isPaid` para `{ status: 'paid' }`?"
               },
               "answers": [
                 "true",
                 "verdadero"
-              ]
+              ],
+              "hint": {
+                "en": "Which field does it look at? And which one doesn't it look at?",
+                "es": "¿Qué campo mira? ¿Y cuál no mira?"
+              },
+              "why": {
+                "en": "It only compares the status, and the status is right. It never notices that the amount is missing.",
+                "es": "Solo compara el estado, y el estado es correcto. No se da cuenta de que falta el importe."
+              }
             }
           ]
         }
@@ -4178,12 +4398,12 @@
         {
           "id": "count-a-product",
           "title": {
-            "en": "Count and project a product",
-            "es": "Cuenta y proyecta un producto"
+            "en": "One level and one schedule",
+            "es": "Un nivel y un calendario"
           },
           "prompt": {
-            "en": "A fictional plan has 3 benefit levels and 4 payment schedules. Each member has one level and one schedule. Write the type of the pair as a record. Give the number of possible values. Name the two projections in mathematics and in TypeScript. Say why this rule needs a product and not a choice.",
-            "es": "Un plan ficticio tiene 3 niveles de beneficio y 4 calendarios de pago. Cada persona tiene un nivel y un calendario. Escribe el tipo del par como registro. Da la cantidad de valores posibles. Nombra las dos proyecciones en matemáticas y en TypeScript. Di por qué esta regla necesita un producto y no una elección."
+            "en": "A fictional plan has 3 benefit levels and 4 payment schedules, and each member has one level and one schedule. Write a record type for this pair. How many different values can it have? Name the two projections, in mathematics and in TypeScript. And how can you tell from the words of the rule that this is a product and not a choice between two things?",
+            "es": "Un plan ficticio tiene 3 niveles de prestación y 4 calendarios de pago, y cada miembro tiene un nivel y un calendario. Escribe un tipo de registro para este par. ¿Cuántos valores distintos puede tener? Nombra las dos proyecciones, en matemáticas y en TypeScript. ¿Y cómo sabes por las palabras de la regla que esto es un producto y no una elección entre dos cosas?"
           },
           "bankItemIds": [
             "B-MA02-0016"
@@ -4193,32 +4413,32 @@
               "id": "record",
               "points": 5,
               "text": {
-                "en": "Writes a record with two literal unions.",
-                "es": "Escribe un registro con dos uniones literales."
+                "en": "You write a record whose two parts have a few allowed values.",
+                "es": "Escribes un registro cuyas dos partes tienen unos pocos valores permitidos."
               }
             },
             {
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Multiplies the two sizes.",
-                "es": "Multiplica los dos tamaños."
+                "en": "You multiply the two numbers of values.",
+                "es": "Multiplicas los dos números de valores."
               }
             },
             {
               "id": "projections",
               "points": 5,
               "text": {
-                "en": "Names both projections in both notations.",
-                "es": "Nombra las dos proyecciones en las dos notaciones."
+                "en": "You name both projections, on paper and in code.",
+                "es": "Nombras las dos proyecciones, en el papel y en el código."
               }
             },
             {
               "id": "and",
               "points": 5,
               "text": {
-                "en": "Says that both parts are always present.",
-                "es": "Dice que las dos partes siempre están presentes."
+                "en": "You say that a member always has both parts.",
+                "es": "Dices que un miembro siempre tiene las dos partes."
               }
             }
           ],
@@ -4226,36 +4446,52 @@
             {
               "id": "selection-count",
               "prompt": {
-                "en": "How many values does the product have?",
-                "es": "¿Cuántos valores tiene el producto?"
+                "en": "How many different values does this product have?",
+                "es": "¿Cuántos valores distintos tiene este producto?"
               },
               "answers": [
                 "12",
                 "twelve",
                 "doce"
-              ]
+              ],
+              "hint": {
+                "en": "For each level you can still choose any of the schedules. Think of a table with rows and columns.",
+                "es": "Para cada nivel puedes elegir todavía cualquiera de los calendarios. Piensa en una tabla con filas y columnas."
+              },
+              "why": {
+                "en": "3 levels, each with 4 schedules: 3 × 4 = 12.",
+                "es": "3 niveles, cada uno con 4 calendarios: 3 × 4 = 12."
+              }
             },
             {
               "id": "second-projection",
               "prompt": {
-                "en": "Give `π2(\"L2\", \"S4\")`. Write the value without quotes.",
-                "es": "Da `π2(\"L2\", \"S4\")`. Escribe el valor sin comillas."
+                "en": "What does `π2(\"L2\", \"S4\")` give? Write it without quotation marks.",
+                "es": "¿Qué da `π2(\"L2\", \"S4\")`? Escríbelo sin comillas."
               },
               "answers": [
                 "S4"
-              ]
+              ],
+              "hint": {
+                "en": "The small number after `π` tells you which compartment to look into.",
+                "es": "El número pequeño que va después de `π` te dice en qué compartimento mirar."
+              },
+              "why": {
+                "en": "`π2` gives back the second part of the pair and ignores the first.",
+                "es": "`π2` devuelve la segunda parte del par y no hace caso de la primera."
+              }
             }
           ]
         },
         {
           "id": "one-map-into-a-product",
           "title": {
-            "en": "The one map into a product",
-            "es": "El único morfismo hacia un producto"
+            "en": "Two answers in one box",
+            "es": "Dos respuestas en una caja"
           },
           "prompt": {
-            "en": "A report needs two numbers from one monthly amount `c`: the annual amount `q(c) = 12 * c` and the amount after tax `r(c) = c - 50`. Write the function `h` that returns both as a pair. State the two equations that `h` must satisfy. Explain why there is exactly one such `h`. Say what the compiler checks and what it does not check.",
-            "es": "Un informe necesita dos números a partir de un monto mensual `c`: el monto anual `q(c) = 12 * c` y el monto después de impuesto `r(c) = c - 50`. Escribe la función `h` que devuelve los dos como un par. Enuncia las dos ecuaciones que debe cumplir `h`. Explica por qué existe exactamente una `h` así. Di qué comprueba el compilador y qué no comprueba."
+            "en": "A report starts from a monthly amount `c` and needs two numbers: the yearly amount `q(c) = 12 * c`, and what's left after tax, `r(c) = c - 50`. Write a function `h` that gives both as a pair. Which two equations does `h` have to satisfy? Why can't there be a second function that satisfies them? And which mistake in `h` would the compiler accept without a word?",
+            "es": "Un informe parte de un importe mensual `c` y necesita dos números: el importe anual `q(c) = 12 * c` y lo que queda después de impuestos, `r(c) = c - 50`. Escribe una función `h` que dé los dos como un par. ¿Qué dos ecuaciones tiene que cumplir `h`? ¿Por qué no puede haber una segunda función que las cumpla? ¿Y qué error en `h` aceptaría el compilador sin decir nada?"
           },
           "bankItemIds": [
             "B-MA04-0004"
@@ -4265,32 +4501,32 @@
               "id": "pairing",
               "points": 5,
               "text": {
-                "en": "Writes `h` as the pair of `q(c)` and `r(c)`.",
-                "es": "Escribe `h` como el par de `q(c)` y `r(c)`."
+                "en": "You write `h` as the pair of `q(c)` and `r(c)`.",
+                "es": "Escribes `h` como el par de `q(c)` y `r(c)`."
               }
             },
             {
               "id": "equations",
               "points": 5,
               "text": {
-                "en": "States both projection equations.",
-                "es": "Enuncia las dos ecuaciones de proyección."
+                "en": "You write both equations with the projections.",
+                "es": "Escribes las dos ecuaciones con las proyecciones."
               }
             },
             {
               "id": "unique",
               "points": 5,
               "text": {
-                "en": "Says that the equations fix both parts.",
-                "es": "Dice que las ecuaciones fijan las dos partes."
+                "en": "You say that together they decide both parts.",
+                "es": "Dices que juntas deciden las dos partes."
               }
             },
             {
               "id": "swap",
               "points": 5,
               "text": {
-                "en": "Says that the compiler accepts swapped parts.",
-                "es": "Dice que el compilador acepta las partes intercambiadas."
+                "en": "You notice that swapped parts would compile.",
+                "es": "Te das cuenta de que las partes cambiadas de orden compilarían."
               }
             }
           ],
@@ -4298,37 +4534,53 @@
             {
               "id": "pairing-first",
               "prompt": {
-                "en": "Give the first part of `h(100)`.",
-                "es": "Da la primera parte de `h(100)`."
+                "en": "What's the first part of `h(100)`?",
+                "es": "¿Cuál es la primera parte de `h(100)`?"
               },
               "answers": [
                 "1200",
                 "1,200",
                 "1.200",
                 "1 200"
-              ]
+              ],
+              "hint": {
+                "en": "The first compartment holds the answer of `q`.",
+                "es": "El primer compartimento contiene la respuesta de `q`."
+              },
+              "why": {
+                "en": "`q(100)` is 12 × 100 = 1200, the amount for the year.",
+                "es": "`q(100)` es 12 × 100 = 1200, el importe del año."
+              }
             },
             {
               "id": "pairing-second",
               "prompt": {
-                "en": "Give the second part of `h(100)`.",
-                "es": "Da la segunda parte de `h(100)`."
+                "en": "And the second part of `h(100)`?",
+                "es": "¿Y la segunda parte de `h(100)`?"
               },
               "answers": [
                 "50"
-              ]
+              ],
+              "hint": {
+                "en": "Now ask `r` about the same 100. It doesn't look at the result of `q`.",
+                "es": "Pregúntale ahora a `r` por el mismo 100. No mira el resultado de `q`."
+              },
+              "why": {
+                "en": "`r(100)` is 100 - 50 = 50. Both questions start from the same monthly amount.",
+                "es": "`r(100)` es 100 - 50 = 50. Las dos preguntas parten del mismo importe mensual."
+              }
             }
           ]
         },
         {
           "id": "shape-errors",
           "title": {
-            "en": "What the shape check rejects",
-            "es": "Qué rechaza la comprobación de forma"
+            "en": "A field too many, a position too far",
+            "es": "Un campo de más, una posición que no hay"
           },
           "prompt": {
-            "en": "Let `type Member = { age: number; contributionYears: number }` and `type Pair = [number, number]`. Say what the compiler reports for `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };` and for `pair[2]` when `pair` is a `Pair`. Explain each error. Say why a variable with an extra field can still pass, and why a record is safer than a pair for these two numbers.",
-            "es": "Sean `type Member = { age: number; contributionYears: number }` y `type Pair = [number, number]`. Di qué informa el compilador para `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };` y para `pair[2]` cuando `pair` es un `Pair`. Explica cada error. Di por qué una variable con un campo extra todavía puede pasar y por qué un registro es más seguro que un par para estos dos números."
+            "en": "You have `type Member = { age: number; contributionYears: number }` and `type Pair = [number, number]`. What does the compiler object to in `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };`, and what in `pair[2]`, when `pair` is a `Pair`? Why can a variable with an extra field get through all the same? And for these two numbers, why is a record safer than a pair?",
+            "es": "Tienes `type Member = { age: number; contributionYears: number }` y `type Pair = [number, number]`. ¿Qué le molesta al compilador en `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };`, y qué en `pair[2]`, cuando `pair` es un `Pair`? ¿Por qué una variable con un campo de más puede pasar de todos modos? ¿Y por qué para estos dos números un registro es más seguro que un par?"
           },
           "bankItemIds": [
             "B-TS05-0001"
@@ -4338,32 +4590,32 @@
               "id": "excess",
               "points": 5,
               "text": {
-                "en": "Explains the excess-property check.",
-                "es": "Explica la comprobación de propiedades sobrantes."
+                "en": "You explain that a new record may not bring an extra field.",
+                "es": "Explicas que un registro nuevo no puede traer un campo de más."
               }
             },
             {
               "id": "length",
               "points": 5,
               "text": {
-                "en": "Says that a tuple knows its length.",
-                "es": "Dice que una tupla conoce su longitud."
+                "en": "You say that a tuple knows how many parts it has.",
+                "es": "Dices que una tupla sabe cuántas partes tiene."
               }
             },
             {
               "id": "structural",
               "points": 5,
               "text": {
-                "en": "Explains why a variable can pass.",
-                "es": "Explica por qué una variable puede pasar."
+                "en": "You explain why a variable gets through.",
+                "es": "Explicas por qué una variable pasa."
               }
             },
             {
               "id": "names",
               "points": 5,
               "text": {
-                "en": "Says that names prevent a swap.",
-                "es": "Dice que los nombres evitan un intercambio."
+                "en": "You say that names stop you from swapping the numbers.",
+                "es": "Dices que los nombres te impiden cambiar de orden los números."
               }
             }
           ],
@@ -4371,34 +4623,110 @@
             {
               "id": "extra-field-code",
               "prompt": {
-                "en": "Give the error code for the literal with `name`.",
-                "es": "Da el código de error del literal con `name`."
+                "en": "What does the compiler say about the new record with the extra `name`?",
+                "es": "¿Qué dice el compilador del registro nuevo que trae `name` de más?"
               },
               "answers": [
                 "TS2353"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2353",
+                  "text": {
+                    "en": "The type `Member` has no field called `name`. (`TS2353`)",
+                    "es": "El tipo `Member` no tiene un campo llamado `name`. (`TS2353`)"
+                  }
+                },
+                {
+                  "value": "TS2741",
+                  "text": {
+                    "en": "A field that `Member` needs is missing. (`TS2741`)",
+                    "es": "Falta un campo que `Member` necesita. (`TS2741`)"
+                  }
+                },
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "One of the fields has the wrong type. (`TS2322`)",
+                    "es": "Uno de los campos tiene el tipo equivocado. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. An extra field never matters.",
+                    "es": "Nada. Un campo de más no importa nunca."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Nothing is missing here, and `66` and `35` are numbers. So what's left to object to?",
+                "es": "Aquí no falta nada, y `66` y `35` son números. Entonces, ¿de qué puede quejarse?"
+              },
+              "why": {
+                "en": "When you write a record on the spot, a field that the type doesn't know is probably a mistake, so the compiler checks for it. With a variable it only asks whether everything it needs is there.",
+                "es": "Cuando escribes un registro en el momento, un campo que el tipo no conoce es probablemente un error, así que el compilador lo comprueba. Con una variable solo pregunta si está todo lo que necesita."
+              }
             },
             {
               "id": "tuple-index-code",
               "prompt": {
-                "en": "Give the error code for `pair[2]`.",
-                "es": "Da el código de error de `pair[2]`."
+                "en": "And what does it say about `pair[2]`?",
+                "es": "¿Y qué dice de `pair[2]`?"
               },
               "answers": [
                 "TS2493"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2493",
+                  "text": {
+                    "en": "A tuple of length 2 has nothing at position 2. (`TS2493`)",
+                    "es": "Una tupla de longitud 2 no tiene nada en la posición 2. (`TS2493`)"
+                  }
+                },
+                {
+                  "value": "TS2339",
+                  "text": {
+                    "en": "A tuple can't be read with a number. (`TS2339`)",
+                    "es": "Una tupla no se puede leer con un número. (`TS2339`)"
+                  }
+                },
+                {
+                  "value": "TS18048",
+                  "text": {
+                    "en": "The value might be `undefined`. (`TS18048`)",
+                    "es": "El valor podría ser `undefined`. (`TS18048`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. You get the second number.",
+                    "es": "Nada. Obtienes el segundo número."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Positions start at 0. Which positions does a pair have?",
+                "es": "Las posiciones empiezan en 0. ¿Qué posiciones tiene un par?"
+              },
+              "why": {
+                "en": "A pair has only the positions 0 and 1. The length is part of the type, so the compiler knows that there's no third one.",
+                "es": "Un par solo tiene las posiciones 0 y 1. La longitud forma parte del tipo, así que el compilador sabe que no hay una tercera."
+              }
             }
           ]
         },
         {
           "id": "absent-end-date",
           "title": {
-            "en": "A date that can be absent",
-            "es": "Una fecha que puede faltar"
+            "en": "No date yet",
+            "es": "Todavía sin fecha"
           },
           "prompt": {
-            "en": "A fictional rule says: a contribution is open until it has an end date. Let `type Contribution = { readonly id: string; endDate?: string }`. Write `isOpen` and `describe`, which returns the date or the word `open`. Explain what `contribution.endDate.length` gives in the compiler. Say why an empty string is a bad mark for an open contribution.",
-            "es": "Una regla ficticia dice: un aporte está abierto hasta que tiene fecha de cierre. Sea `type Contribution = { readonly id: string; endDate?: string }`. Escribe `isOpen` y `describe`, que devuelve la fecha o la palabra `open`. Explica qué da `contribution.endDate.length` en el compilador. Di por qué una cadena vacía es una mala marca para un aporte abierto."
+            "en": "A fictional rule says: a contribution is open until it has an end date. You have `type Contribution = { readonly id: string; endDate?: string }`. Write `isOpen`, and `describe`, which gives the date or the word `open`. Why does the compiler object to `contribution.endDate.length`? And why would an empty text be a poor way to say \"still open\"?",
+            "es": "Una regla ficticia dice: una aportación está abierta hasta que tiene una fecha de fin. Tienes `type Contribution = { readonly id: string; endDate?: string }`. Escribe `isOpen`, y `describe`, que da la fecha o la palabra `open`. ¿Por qué protesta el compilador con `contribution.endDate.length`? ¿Y por qué un texto vacío sería una mala forma de decir «sigue abierta»?"
           },
           "bankItemIds": [
             "B-TS08-0001"
@@ -4408,32 +4736,32 @@
               "id": "is-open",
               "points": 5,
               "text": {
-                "en": "Compares the date with `undefined`.",
-                "es": "Compara la fecha con `undefined`."
+                "en": "You compare the date with `undefined`.",
+                "es": "Comparas la fecha con `undefined`."
               }
             },
             {
               "id": "default",
               "points": 5,
               "text": {
-                "en": "Uses `??` or a check for the default word.",
-                "es": "Usa `??` o una comprobación para la palabra predeterminada."
+                "en": "You use `??` or a check for the word to show.",
+                "es": "Usas `??` o una comprobación para la palabra que se muestra."
               }
             },
             {
               "id": "possible-undefined",
               "points": 5,
               "text": {
-                "en": "Explains the type `string | undefined`.",
-                "es": "Explica el tipo `string | undefined`."
+                "en": "You explain what the type `string | undefined` asks of you.",
+                "es": "Explicas qué te pide el tipo `string | undefined`."
               }
             },
             {
               "id": "magic-value",
               "points": 5,
               "text": {
-                "en": "Says why an empty string hides the rule.",
-                "es": "Dice por qué una cadena vacía oculta la regla."
+                "en": "You say why an empty text hides the open case.",
+                "es": "Dices por qué un texto vacío oculta el caso abierto."
               }
             }
           ],
@@ -4441,36 +4769,82 @@
             {
               "id": "optional-read-code",
               "prompt": {
-                "en": "Give the error code for `contribution.endDate.length`.",
-                "es": "Da el código de error de `contribution.endDate.length`."
+                "en": "What does the compiler say about `contribution.endDate.length`?",
+                "es": "¿Qué dice el compilador de `contribution.endDate.length`?"
               },
               "answers": [
                 "TS18048"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS18048",
+                  "text": {
+                    "en": "The date might be `undefined`. (`TS18048`)",
+                    "es": "La fecha podría ser `undefined`. (`TS18048`)"
+                  }
+                },
+                {
+                  "value": "TS2339",
+                  "text": {
+                    "en": "A contribution has no field `endDate`. (`TS2339`)",
+                    "es": "Una aportación no tiene ningún campo `endDate`. (`TS2339`)"
+                  }
+                },
+                {
+                  "value": "TS2540",
+                  "text": {
+                    "en": "The date can only be read. (`TS2540`)",
+                    "es": "La fecha solo se puede leer. (`TS2540`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. A missing date has length 0.",
+                    "es": "Nada. Una fecha que falta tiene longitud 0."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "What does the question mark in `endDate?` tell you about the value you get?",
+                "es": "¿Qué te dice el signo de interrogación de `endDate?` sobre el valor que obtienes?"
+              },
+              "why": {
+                "en": "The date may be missing, and `undefined` has no length. Check first, or say with `??` what to use instead.",
+                "es": "La fecha puede faltar, y `undefined` no tiene longitud. Comprueba primero, o di con `??` qué usar en su lugar."
+              }
             },
             {
               "id": "describe-open",
               "prompt": {
-                "en": "What does `describe({ id: 'C1' })` return?",
-                "es": "¿Qué devuelve `describe({ id: 'C1' })`?"
+                "en": "What does `describe({ id: 'C1' })` give?",
+                "es": "¿Qué da `describe({ id: 'C1' })`?"
               },
               "answers": [
                 "open",
                 "'open'",
                 "\"open\""
-              ]
+              ],
+              "hint": {
+                "en": "Has this contribution got an end date? Then read the task again to see what `describe` gives in that case.",
+                "es": "¿Tiene esta aportación una fecha de fin? Lee otra vez la tarea para ver qué da `describe` en ese caso."
+              },
+              "why": {
+                "en": "There's no date, so `??` takes the word on its right.",
+                "es": "No hay fecha, así que `??` toma la palabra que tiene a su derecha."
+              }
             }
           ]
         },
         {
           "id": "close-a-record",
           "title": {
-            "en": "Close a record without a write",
-            "es": "Cierra un registro sin escribir en él"
+            "en": "Close it without touching it",
+            "es": "Ciérrala sin tocarla"
           },
           "prompt": {
-            "en": "Use the `Contribution` type with `readonly id`. Write `close(contribution, endDate)` that returns a new record and does not change the old one. Say what the compiler reports for `contribution.id = 'C2'` and what `readonly` does at runtime. Give the JSON text for `{ id: 'C1', endDate: undefined }`. Say why you validate the value after `JSON.parse`.",
-            "es": "Usa el tipo `Contribution` con `readonly id`. Escribe `close(contribution, endDate)` que devuelve un registro nuevo y no cambia el anterior. Di qué informa el compilador para `contribution.id = 'C2'` y qué hace `readonly` en ejecución. Da el texto JSON de `{ id: 'C1', endDate: undefined }`. Di por qué validas el valor después de `JSON.parse`."
+            "en": "Use the `Contribution` type with its `readonly id`. Write `close(contribution, endDate)` so that it gives a new record and leaves the old one as it was. What does the compiler say about `contribution.id = 'C2'`, and does `readonly` still protect the id when the program runs? Write down the JSON text for `{ id: 'C1', endDate: undefined }`. And why do you have to check what `JSON.parse` gives you?",
+            "es": "Usa el tipo `Contribution` con su `readonly id`. Escribe `close(contribution, endDate)` de modo que dé un registro nuevo y deje el anterior como estaba. ¿Qué dice el compilador de `contribution.id = 'C2'`, y sigue protegiendo `readonly` el id cuando el programa se ejecuta? Escribe el texto JSON de `{ id: 'C1', endDate: undefined }`. ¿Y por qué tienes que comprobar lo que te da `JSON.parse`?"
           },
           "bankItemIds": [
             "B-TS08-0002"
@@ -4480,32 +4854,32 @@
               "id": "new-record",
               "points": 5,
               "text": {
-                "en": "Returns a new record with the date.",
-                "es": "Devuelve un registro nuevo con la fecha."
+                "en": "You give back a new record with the date in it.",
+                "es": "Devuelves un registro nuevo con la fecha."
               }
             },
             {
               "id": "compile-only",
               "points": 5,
               "text": {
-                "en": "Says that `readonly` is only a compile-time check.",
-                "es": "Dice que `readonly` es solo una comprobación de compilación."
+                "en": "You say that only the compiler respects `readonly`.",
+                "es": "Dices que solo el compilador respeta `readonly`."
               }
             },
             {
               "id": "json-omits",
               "points": 5,
               "text": {
-                "en": "Says that JSON omits an undefined field.",
-                "es": "Dice que JSON omite un campo undefined."
+                "en": "You say that JSON leaves out a field with `undefined`.",
+                "es": "Dices que JSON deja fuera un campo con `undefined`."
               }
             },
             {
               "id": "validate",
               "points": 5,
               "text": {
-                "en": "Says that parsed data has no checked type.",
-                "es": "Dice que los datos leídos no tienen un tipo comprobado."
+                "en": "You say that nobody has checked the type of what you parse.",
+                "es": "Dices que nadie ha comprobado el tipo de lo que lees."
               }
             }
           ],
@@ -4513,24 +4887,70 @@
             {
               "id": "readonly-write-code",
               "prompt": {
-                "en": "Give the error code for `contribution.id = 'C2'`.",
-                "es": "Da el código de error de `contribution.id = 'C2'`."
+                "en": "What does the compiler say about `contribution.id = 'C2'`?",
+                "es": "¿Qué dice el compilador de `contribution.id = 'C2'`?"
               },
               "answers": [
                 "TS2540"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2540",
+                  "text": {
+                    "en": "The field `id` can only be read. (`TS2540`)",
+                    "es": "El campo `id` solo se puede leer. (`TS2540`)"
+                  }
+                },
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "A text doesn't fit in the field `id`. (`TS2322`)",
+                    "es": "Un texto no cabe en el campo `id`. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "TS2339",
+                  "text": {
+                    "en": "A contribution has no field `id`. (`TS2339`)",
+                    "es": "Una aportación no tiene ningún campo `id`. (`TS2339`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. `readonly` only matters when the program runs.",
+                    "es": "Nada. `readonly` solo importa cuando el programa se ejecuta."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "The value has the right type, and the field exists. Look at the word in front of `id`.",
+                "es": "El valor tiene el tipo correcto, y el campo existe. Mira la palabra que va delante de `id`."
+              },
+              "why": {
+                "en": "`readonly` is a sign for the compiler, and it stops the write. Once the program runs, the sign is gone.",
+                "es": "`readonly` es un cartel para el compilador, y frena la escritura. Cuando el programa se ejecuta, el cartel ya no está."
+              }
             },
             {
               "id": "json-of-open",
               "prompt": {
-                "en": "Give the text of `JSON.stringify({ id: 'C1', endDate: undefined })`.",
-                "es": "Da el texto de `JSON.stringify({ id: 'C1', endDate: undefined })`."
+                "en": "Which text does `JSON.stringify({ id: 'C1', endDate: undefined })` give?",
+                "es": "¿Qué texto da `JSON.stringify({ id: 'C1', endDate: undefined })`?"
               },
               "answers": [
                 "{\"id\":\"C1\"}",
                 "{\"id\": \"C1\"}",
                 "{ \"id\": \"C1\" }"
-              ]
+              ],
+              "hint": {
+                "en": "JSON has no word for `undefined`. So what happens to that field? And remember how JSON writes the names.",
+                "es": "JSON no tiene ninguna palabra para `undefined`. Entonces, ¿qué pasa con ese campo? Y recuerda cómo escribe JSON los nombres."
+              },
+              "why": {
+                "en": "The field with `undefined` is left out, and the names and texts go between double quotation marks.",
+                "es": "El campo con `undefined` se queda fuera, y los nombres y los textos van entre comillas dobles."
+              }
             }
           ]
         }

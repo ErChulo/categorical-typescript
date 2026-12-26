@@ -1468,16 +1468,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A fictional rule says: subtract a monthly deduction of 100, then change the monthly amount to an annual amount. Let `d(x) = x - 100` and `a(x) = 12 * x`. Write the composition that follows the rule. Compute it for 1100. Then compute the other order and say what that second rule means in words.",
-        "es": "Una regla ficticia dice: resta un descuento mensual de 100 y luego cambia el monto mensual a un monto anual. Sean `d(x) = x - 100` y `a(x) = 12 * x`. Escribe la composición que sigue la regla. Calcúlala para 1100. Luego calcula el otro orden y di qué significa esa segunda regla en palabras."
+        "en": "A fictional rule says: first take 100 off the monthly amount, and then turn it into a yearly amount. You have `d(x) = x - 100` and `a(x) = 12 * x`. Write the composition that follows the rule and work it out for 1100. Then work out the other order. That one is a rule too, just a different one: what does it say in words?",
+        "es": "Una regla ficticia dice: primero resta 100 al importe mensual y después conviértelo en un importe anual. Tienes `d(x) = x - 100` y `a(x) = 12 * x`. Escribe la composición que sigue la regla y calcúlala para 1100. Después calcula el otro orden. También es una regla, solo que distinta: ¿qué dice en palabras?"
       },
       "solution": {
-        "en": "The rule is `a ∘ d`: `d` runs first. `a(d(1100)) = 12 * 1000 = 12000`. The other order is `d(a(1100)) = 13200 - 100 = 13100`. That rule subtracts the deduction once for the year, not once for each month. Both compositions have type `number → number`, so the compiler accepts both.",
-        "es": "La regla es `a ∘ d`: `d` se ejecuta primero. `a(d(1100)) = 12 * 1000 = 12000`. El otro orden es `d(a(1100)) = 13200 - 100 = 13100`. Esa regla resta el descuento una vez al año, no una vez cada mes. Las dos composiciones tienen tipo `number → number`, así que el compilador acepta las dos."
+        "en": "The rule is `a ∘ d`, because `d` has to go first: `a(d(1100)) = 12 * 1000 = 12000`. The other order gives `d(a(1100)) = 13200 - 100 = 13100`. In words, that rule takes the deduction off once a year instead of every month. Both have the type `number → number`, so the compiler has no way to tell you which one you wanted.",
+        "es": "La regla es `a ∘ d`, porque `d` tiene que ir primero: `a(d(1100)) = 12 * 1000 = 12000`. El otro orden da `d(a(1100)) = 13200 - 100 = 13100`. En palabras, esa regla resta la deducción una vez al año en vez de cada mes. Las dos tienen el tipo `number → number`, así que el compilador no tiene forma de decirte cuál querías."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes `a ∘ d` for the rule. Says that the right function runs first. Says in words what the other order computes. Says that the compiler accepts both orders.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe `a ∘ d` para la regla. Dice que la función de la derecha se ejecuta primero. Dice en palabras qué calcula el otro orden. Dice que el compilador acepta los dos órdenes."
+        "en": "A complete answer does four things. You write `a ∘ d` for the rule. You know that the function on the right goes first. You say in words what the other order means. You notice that the compiler accepts both.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes `a ∘ d` para la regla. Sabes que la función de la derecha va primero. Dices en palabras qué significa el otro orden. Te das cuenta de que el compilador acepta los dos."
       },
       "fixtures": [
         "M08-DEDUCT-THEN-ANNUAL",
@@ -1485,8 +1485,8 @@
       ],
       "hints": [
         {
-          "en": "In `a ∘ d` the right function runs first.",
-          "es": "En `a ∘ d` la función de la derecha se ejecuta primero."
+          "en": "In `a ∘ d`, the function on the right goes first.",
+          "es": "En `a ∘ d`, la función de la derecha va primero."
         }
       ]
     },
@@ -1514,16 +1514,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `type Member = { monthly: number }`, `annual: (member: Member) => number` and `label: (amount: number) => string`. Write the composition of the two functions with its type. Say which type is in the middle. Explain why `label(member)` does not compile.",
-        "es": "Sean `type Member = { monthly: number }`, `annual: (member: Member) => number` y `label: (amount: number) => string`. Escribe la composición de las dos funciones con su tipo. Di qué tipo está en el medio. Explica por qué `label(member)` no compila."
+        "en": "You have `type Member = { monthly: number }`, `annual: (member: Member) => number` and `label: (amount: number) => string`. Join the two functions and write the type of the result. Which type is at the joint? And why doesn't `label(member)` compile?",
+        "es": "Tienes `type Member = { monthly: number }`, `annual: (member: Member) => number` y `label: (amount: number) => string`. Une las dos funciones y escribe el tipo del resultado. ¿Qué tipo hay en la junta? ¿Y por qué no compila `label(member)`?"
       },
       "solution": {
-        "en": "`const report = (member: Member): string => label(annual(member));` has type `Member → string`. The middle type is `number`: it is the output of `annual` and the input of `label`. `label(member)` skips the first step and gives a `Member` where the parameter needs a number, so the compiler reports TS2345.",
-        "es": "`const report = (member: Member): string => label(annual(member));` tiene tipo `Member → string`. El tipo del medio es `number`: es la salida de `annual` y la entrada de `label`. `label(member)` omite el primer paso y da un `Member` donde el parámetro necesita un número, así que el compilador informa TS2345."
+        "en": "Joined together it's `const report = (member: Member): string => label(annual(member));`, which goes from `Member → string`. The type at the joint is `number`: it comes out of `annual` and goes into `label`. `label(member)` skips the first piece. It hands over a whole `Member` where a number should be, and the compiler answers with TS2345.",
+        "es": "Unidas quedan así: `const report = (member: Member): string => label(annual(member));`, que va de `Member → string`. El tipo de la junta es `number`: sale de `annual` y entra en `label`. `label(member)` se salta la primera pieza. Entrega un `Member` entero donde debería haber un número, y el compilador responde con TS2345."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the composition with input and output types. Names `number` as the middle type. Explains the parameter mismatch. Says that the wrong call skips a step.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la composición con tipos de entrada y salida. Nombra `number` como el tipo del medio. Explica la diferencia del parámetro. Dice que la llamada incorrecta omite un paso."
+        "en": "A complete answer does four things. You write the composition and say what goes in and what comes out. You name `number` as the type in the middle. You explain what `label` expected and what it got. You see that the wrong call skips a step.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes la composición y dices qué entra y qué sale. Nombras `number` como el tipo del medio. Explicas qué esperaba `label` y qué recibió. Ves que la llamada equivocada se salta un paso."
       },
       "fixtures": [
         "M08-COMPOSITION-OUTPUT-TYPE",
@@ -1531,8 +1531,8 @@
       ],
       "hints": [
         {
-          "en": "Write the arrows with their types: Member → number → string.",
-          "es": "Escribe las flechas con sus tipos: Member → number → string."
+          "en": "Draw the path with the types on it: Member → number → string.",
+          "es": "Dibuja el camino con los tipos: Member → number → string."
         }
       ]
     },
@@ -1558,16 +1558,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `p(x) = x + 5`, `q(x) = 2 * x` and `r(x) = x - 3`. Compute `(r ∘ (q ∘ p))(10)` and `((r ∘ q) ∘ p)(10)` with all steps. State the associative law. Say why the law lets you name `q ∘ p` as one function in a program. Say what one example does not prove.",
-        "es": "Sean `p(x) = x + 5`, `q(x) = 2 * x` y `r(x) = x - 3`. Calcula `(r ∘ (q ∘ p))(10)` y `((r ∘ q) ∘ p)(10)` con todos los pasos. Enuncia la ley asociativa. Di por qué la ley te permite nombrar `q ∘ p` como una función en un programa. Di qué no demuestra un ejemplo."
+        "en": "Take `p(x) = x + 5`, `q(x) = 2 * x` and `r(x) = x - 3`. Work out `(r ∘ (q ∘ p))(10)` and `((r ∘ q) ∘ p)(10)`, writing down every step. What does the associative law say about them? How does it allow you to give `q ∘ p` a name of its own in a program? And what doesn't your one example prove?",
+        "es": "Toma `p(x) = x + 5`, `q(x) = 2 * x` y `r(x) = x - 3`. Calcula `(r ∘ (q ∘ p))(10)` y `((r ∘ q) ∘ p)(10)`, anotando todos los pasos. ¿Qué dice sobre ellos la ley asociativa? ¿Cómo te permite darle a `q ∘ p` un nombre propio en un programa? ¿Y qué no demuestra tu único ejemplo?"
       },
       "solution": {
-        "en": "`p(10) = 15`, `q(15) = 30`, `r(30) = 27`. Both groupings run the same three calls in the same order, so both give 27. The law is `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. You can put `q ∘ p` in one named function and the result does not change. One example checks one input. The proof expands both sides to `r(q(p(x)))` for each `x`.",
-        "es": "`p(10) = 15`, `q(15) = 30`, `r(30) = 27`. Las dos agrupaciones hacen las mismas tres llamadas en el mismo orden, así que las dos dan 27. La ley es `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. Puedes poner `q ∘ p` en una función con nombre y el resultado no cambia. Un ejemplo comprueba una entrada. La demostración expande los dos lados a `r(q(p(x)))` para cada `x`."
+        "en": "`p(10) = 15`, `q(15) = 30`, `r(30) = 27`. With either brackets, the same three calls happen in the same order, so both give 27. The law says `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. That's why you can put `q ∘ p` into a function with its own name, and nothing changes. Your example has checked one input. The proof writes out both sides, gets `r(q(p(x)))` twice, and so covers each `x`.",
+        "es": "`p(10) = 15`, `q(15) = 30`, `r(30) = 27`. Con unos paréntesis o con otros, ocurren las mismas tres llamadas en el mismo orden, así que los dos dan 27. La ley dice `r ∘ (q ∘ p) = (r ∘ q) ∘ p`. Por eso puedes meter `q ∘ p` en una función con su propio nombre sin que cambie nada. Tu ejemplo ha comprobado una entrada. La demostración desarrolla los dos lados, obtiene dos veces `r(q(p(x)))` y así cubre cada `x`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Shows the three intermediate values. States the associative law. Says that a group of steps can become one named function. Separates one example from the proof for each `x`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Muestra los tres valores intermedios. Enuncia la ley asociativa. Dice que un grupo de pasos puede ser una función con nombre. Separa un ejemplo de la demostración para cada `x`."
+        "en": "A complete answer does four things. You write down the three values along the way. You say what the associative law promises. You say that a group of steps may become one function with a name. You see that one example isn't a proof for every `x`.",
+        "es": "Una respuesta completa hace cuatro cosas. Anotas los tres valores del camino. Dices qué promete la ley asociativa. Dices que un grupo de pasos puede convertirse en una función con nombre. Ves que un ejemplo no es una demostración para cada `x`."
       },
       "fixtures": [
         "M08-INNER-GROUP-VALUE",
@@ -1575,8 +1575,8 @@
       ],
       "hints": [
         {
-          "en": "Associativity changes the brackets, not the order.",
-          "es": "La asociatividad cambia los paréntesis, no el orden."
+          "en": "Associativity moves the brackets, never the steps.",
+          "es": "La asociatividad mueve los paréntesis, nunca los pasos."
         }
       ]
     },
@@ -1602,16 +1602,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A plan has an optional adjustment step before the annual step `a(x) = 12 * x`. Some members have no adjustment. Write `id` in TypeScript and use it as the adjustment for those members. State the two identity laws. Say why `id` is better than an `if` around the pipeline, and why `x => x + 1` is not an identity.",
-        "es": "Un plan tiene un paso de ajuste opcional antes del paso anual `a(x) = 12 * x`. Algunas personas no tienen ajuste. Escribe `id` en TypeScript y úsala como ajuste para esas personas. Enuncia las dos leyes de identidad. Di por qué `id` es mejor que un `if` alrededor del flujo y por qué `x => x + 1` no es una identidad."
+        "en": "A plan has an adjustment step before the yearly step `a(x) = 12 * x`, but some members have no adjustment. Write `id` in TypeScript and use it as the adjustment for those members. What do the two identity laws promise you? Why is this nicer than an `if` around the calculation? And why can't you use `x => x + 1` as an identity, although its type is the same?",
+        "es": "Un plan tiene un paso de ajuste antes del paso anual `a(x) = 12 * x`, pero algunos miembros no tienen ajuste. Escribe `id` en TypeScript y úsala como ajuste para esos miembros. ¿Qué te prometen las dos leyes de la identidad? ¿Por qué es mejor que un `if` alrededor del cálculo? ¿Y por qué no puedes usar `x => x + 1` como identidad, aunque tenga el mismo tipo?"
       },
       "solution": {
-        "en": "`const id = (x: number): number => x;`. For a member with no adjustment the pipeline is `a ∘ id`, and `a(id(250)) = 3000 = a(250)`. The laws are `f ∘ id = f` and `id ∘ f = f`. With `id`, each member uses the same pipeline and only the adjustment function differs. `x => x + 1` has the same type, but it changes 250 to 251, so it is not neutral.",
-        "es": "`const id = (x: number): number => x;`. Para una persona sin ajuste el flujo es `a ∘ id`, y `a(id(250)) = 3000 = a(250)`. Las leyes son `f ∘ id = f` y `id ∘ f = f`. Con `id`, cada persona usa el mismo flujo y solo cambia la función de ajuste. `x => x + 1` tiene el mismo tipo, pero cambia 250 a 251, así que no es neutra."
+        "en": "It's `const id = (x: number): number => x;`. For a member with no adjustment the path is `a ∘ id`, and `a(id(250)) = 3000 = a(250)`. The laws are `f ∘ id = f` and `id ∘ f = f`. With `id`, every member goes the same way and only the adjustment differs, so there's no special case to forget. `x => x + 1` has the right type, but it turns 250 into 251. The type tells you what kind of thing comes out, and not that it's the same one.",
+        "es": "Es `const id = (x: number): number => x;`. Para un miembro sin ajuste el camino es `a ∘ id`, y `a(id(250)) = 3000 = a(250)`. Las leyes son `f ∘ id = f` e `id ∘ f = f`. Con `id`, todos los miembros siguen el mismo camino y solo cambia el ajuste, así que no hay ningún caso especial que olvidar. `x => x + 1` tiene el tipo correcto, pero convierte 250 en 251. El tipo te dice qué clase de cosa sale, no que sea la misma."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes `id` with its type. States both identity laws. Says that all members use one pipeline. Shows that `x + 1` changes a value.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe `id` con su tipo. Enuncia las dos leyes de identidad. Dice que todas las personas usan un solo flujo. Muestra que `x + 1` cambia un valor."
+        "en": "A complete answer does four things. You write `id` with its type. You give both identity laws. You say that all the members can now follow the same path. You show that `x + 1` does change a value.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes `id` con su tipo. Das las dos leyes de la identidad. Dices que ahora todos los miembros pueden seguir el mismo camino. Muestras que `x + 1` sí cambia un valor."
       },
       "fixtures": [
         "M08-ANNUAL-AFTER-ID",
@@ -1619,8 +1619,8 @@
       ],
       "hints": [
         {
-          "en": "A neutral step returns its input.",
-          "es": "Un paso neutro devuelve su entrada."
+          "en": "A neutral step gives back exactly what it receives.",
+          "es": "Un paso neutro devuelve exactamente lo que recibe."
         }
       ]
     },
@@ -1647,16 +1647,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional rule says: the liability is the annual amount times 8 years, and the annual amount is 12 monthly amounts. Write two typed functions and their composition. Then the plan changes 8 years to 10 years. Say which function changes, which test values change for a monthly amount of 250, and what the compiler cannot see.",
-        "es": "Una regla ficticia dice: el pasivo es el monto anual por 8 años, y el monto anual son 12 montos mensuales. Escribe dos funciones con tipos y su composición. Luego el plan cambia 8 años a 10 años. Di qué función cambia, qué valores de prueba cambian para un monto mensual de 250 y qué no puede ver el compilador."
+        "en": "A fictional rule says: the liability is the yearly amount times 8 years, and the yearly amount is 12 monthly amounts. Write two functions with their types, and join them. Then the plan changes 8 years to 10. Which function do you change? Which expected values in the tests change for a monthly amount of 250, and which don't? And what would the compiler miss if you forgot?",
+        "es": "Una regla ficticia dice: el pasivo es el importe anual por 8 años, y el importe anual son 12 importes mensuales. Escribe dos funciones con sus tipos y únelas. Después el plan cambia de 8 años a 10. ¿Qué función cambias? ¿Qué valores esperados de las pruebas cambian para un importe mensual de 250, y cuáles no? ¿Y qué no vería el compilador si se te olvidara?"
       },
       "solution": {
-        "en": "`const toAnnual = (monthly: number): number => monthly * 12;` and `const toLiability = (annual: number): number => annual * 8;`. The composition is `toLiability(toAnnual(monthly))`: 250 gives 3000 and then 24000. With 10 years only `toLiability` changes, and the result is 30000. The test of `toAnnual` stays. The compiler sees `number → number` before and after, so only a test can find a wrong multiplier.",
-        "es": "`const toAnnual = (monthly: number): number => monthly * 12;` y `const toLiability = (annual: number): number => annual * 8;`. La composición es `toLiability(toAnnual(monthly))`: 250 da 3000 y luego 24000. Con 10 años solo cambia `toLiability`, y el resultado es 30000. La prueba de `toAnnual` se conserva. El compilador ve `number → number` antes y después, así que solo una prueba puede encontrar un multiplicador incorrecto."
+        "en": "You write `const toAnnual = (monthly: number): number => monthly * 12;` and `const toLiability = (annual: number): number => annual * 8;`, and join them as `toLiability(toAnnual(monthly))`. So 250 becomes 3000 and then 24000. With 10 years you change only `toLiability`, and the end result is 30000. The test for `toAnnual` stays as it is. To the compiler it's `number → number` before and after the change, so if you forget, only a test can tell you.",
+        "es": "Escribes `const toAnnual = (monthly: number): number => monthly * 12;` y `const toLiability = (annual: number): number => annual * 8;`, y las unes como `toLiability(toAnnual(monthly))`. Así, 250 se convierte en 3000 y después en 24000. Con 10 años solo cambias `toLiability`, y el resultado final es 30000. La prueba de `toAnnual` se queda como está. Para el compilador es `number → number` antes y después del cambio, así que, si se te olvida, solo una prueba puede avisarte."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes one function for each sentence part. Says that only `toLiability` changes. Says which test stays and which test changes. Says that the type does not show the multiplier.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe una función para cada parte de la oración. Dice que solo cambia `toLiability`. Dice qué prueba se conserva y cuál cambia. Dice que el tipo no muestra el multiplicador."
+        "en": "A complete answer does four things. You write one function for each part of the sentence. You say that only `toLiability` changes. You say which expected value stays and which one changes. You notice that the type says nothing about the number of years.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una función para cada parte de la frase. Dices que solo cambia `toLiability`. Dices qué valor esperado se queda y cuál cambia. Te das cuenta de que el tipo no dice nada del número de años."
       },
       "fixtures": [
         "M08-LIABILITY-EIGHT-YEARS",
@@ -1664,8 +1664,8 @@
       ],
       "hints": [
         {
-          "en": "Find the one function that holds the number 8.",
-          "es": "Encuentra la única función que contiene el número 8."
+          "en": "Which function has the number 8 in it?",
+          "es": "¿Qué función tiene dentro el número 8?"
         }
       ]
     },
@@ -1691,16 +1691,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional rule says: a member can retire at age 60 or older with 20 or more service years, or at any age with 40 or more service years. Name each proposition. Write one typed predicate with parentheses. Test it at 58 years of age with 40 service years and at 60 with 19. Say which words of the sentence gave `&&` and `||`.",
-        "es": "Una regla ficticia dice: una persona puede jubilarse a los 60 años o más con 20 o más años de servicio, o a cualquier edad con 40 o más años de servicio. Nombra cada proposición. Escribe un predicado con tipos y paréntesis. Pruébalo con 58 años de edad y 40 de servicio, y con 60 y 19. Di qué palabras de la oración dieron `&&` y `||`."
+        "en": "A fictional rule says: a member can retire at age 60 or older with 20 or more service years, or at any age with 40 or more service years. Find the separate propositions in this sentence and give each one a name. Write a function that answers yes or no, and put the brackets where they belong. Try it with 58 years of age and 40 of service, and with 60 and 19. Which words of the sentence became `&&`, and which became `||`?",
+        "es": "Una regla ficticia dice: un miembro puede jubilarse con 60 años o más y 20 o más años de servicio, o a cualquier edad con 40 o más años de servicio. Encuentra las proposiciones que hay en esta frase y ponle un nombre a cada una. Escribe una función que responda sí o no, y pon los paréntesis donde van. Pruébala con 58 años de edad y 40 de servicio, y con 60 y 19. ¿Qué palabras de la frase se han convertido en `&&` y cuáles en `||`?"
       },
       "solution": {
-        "en": "Let `p` be `age >= 60`, `q` be `service >= 20` and `r` be `service >= 40`. The rule is `(p && q) || r`. In code: `const canRetire = (age: number, service: number): boolean => (age >= 60 && service >= 20) || service >= 40;`. 58/40 is true because of `r`. 60/19 is false because `q` and `r` are false. \"with\" gives `&&` and \"or at any age\" gives `||`.",
-        "es": "Sean `p` `age >= 60`, `q` `service >= 20` y `r` `service >= 40`. La regla es `(p && q) || r`. En código: `const canRetire = (age: number, service: number): boolean => (age >= 60 && service >= 20) || service >= 40;`. 58/40 es verdadero por `r`. 60/19 es falso porque `q` y `r` son falsas. \"con\" da `&&` y \"o a cualquier edad\" da `||`."
+        "en": "Call them `p` for `age >= 60`, `q` for `service >= 20` and `r` for `service >= 40`. Then the rule is `(p && q) || r`, or in code `const canRetire = (age: number, service: number): boolean => (age >= 60 && service >= 20) || service >= 40;`. For 58/40 it's true, thanks to `r`. For 60/19 it's false, because `q` and `r` both fail. The word \"with\" became `&&`, and \"or at any age\" became `||`.",
+        "es": "Llámalas `p` a `age >= 60`, `q` a `service >= 20` y `r` a `service >= 40`. Entonces la regla es `(p && q) || r`, o en código `const canRetire = (age: number, service: number): boolean => (age >= 60 && service >= 20) || service >= 40;`. Para 58/40 es verdadera, gracias a `r`. Para 60/19 es falsa, porque fallan `q` y `r`. La «y» se ha convertido en `&&`, y «o a cualquier edad» en `||`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Names three propositions. Writes `(p && q) || r` with parentheses. Writes a typed function that returns `boolean`. Relates the words to the connectives.",
-        "es": "Una respuesta completa cumple cuatro criterios. Nombra tres proposiciones. Escribe `(p && q) || r` con paréntesis. Escribe una función con tipos que devuelve `boolean`. Relaciona las palabras con los conectores."
+        "en": "A complete answer does four things. You find the three propositions. You write `(p && q) || r`, with the brackets. You write a function that gives a `boolean`. You connect the words of the rule with the signs.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras las tres proposiciones. Escribes `(p && q) || r`, con los paréntesis. Escribes una función que da un `boolean`. Relacionas las palabras de la regla con los signos."
       },
       "fixtures": [
         "M09-RETIRE-58-40",
@@ -1708,8 +1708,8 @@
       ],
       "hints": [
         {
-          "en": "Each comparison is one proposition.",
-          "es": "Cada comparación es una proposición."
+          "en": "Every comparison with a number is a proposition of its own.",
+          "es": "Cada comparación con un número es una proposición por sí misma."
         }
       ]
     },
@@ -1736,16 +1736,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The rule `age >= 60 && service >= 20` accepts a member. Write the rule that rejects a member, without `!` in front of parentheses. Name the law that you use. Show with one row why `age < 60 && service < 20` is wrong. State the domain that you assume for the two numbers.",
-        "es": "La regla `age >= 60 && service >= 20` acepta a una persona. Escribe la regla que la rechaza, sin `!` delante de paréntesis. Nombra la ley que usas. Muestra con una fila por qué `age < 60 && service < 20` es incorrecta. Indica el dominio que supones para los dos números."
+        "en": "The rule `age >= 60 && service >= 20` accepts a member. Write the rule that turns a member down, without putting a `!` in front of brackets. Which law are you using? Somebody proposes `age < 60 && service < 20` instead. Find a member who shows that it's wrong. And what do you have to assume about the two numbers for all this to work?",
+        "es": "La regla `age >= 60 && service >= 20` acepta a un miembro. Escribe la regla que lo rechaza, sin poner un `!` delante de unos paréntesis. ¿Qué ley estás usando? Alguien propone `age < 60 && service < 20` en su lugar. Encuentra un miembro que demuestre que está mal. ¿Y qué tienes que suponer de los dos números para que todo esto funcione?"
       },
       "solution": {
-        "en": "De Morgan: `!(p && q)` equals `!p || !q`. The reject rule is `age < 60 || service < 20`. For age 60 and service 19 the accept rule is false, so the reject rule must be true. The version with `&&` gives false there, so it is wrong. The domain is finite whole numbers. For `NaN` each comparison is false, and `age < 60` is not the negation of `age >= 60`.",
-        "es": "De Morgan: `!(p && q)` es igual a `!p || !q`. La regla de rechazo es `age < 60 || service < 20`. Para edad 60 y servicio 19 la regla de aceptación es falsa, así que la de rechazo debe ser verdadera. La versión con `&&` da falso ahí, así que es incorrecta. El dominio es números enteros finitos. Para `NaN` cada comparación es falsa, y `age < 60` no es la negación de `age >= 60`."
+        "en": "De Morgan says that `!(p && q)` is the same as `!p || !q`, so the rule for a no is `age < 60 || service < 20`. Take a member aged 60 with 19 years: the plan doesn't accept them, so they have to be turned down. The version with `&&` says false, and the member falls between the two rules. We assume ordinary whole numbers. With `NaN` every comparison is false, so there `age < 60` isn't the opposite of `age >= 60`.",
+        "es": "De Morgan dice que `!(p && q)` es lo mismo que `!p || !q`, así que la regla para decir que no es `age < 60 || service < 20`. Toma un miembro de 60 años con 19 de servicio: el plan no lo acepta, así que hay que decirle que no. La versión con `&&` da false, y el miembro se cae entre las dos reglas. Suponemos números enteros normales. Con `NaN` todas las comparaciones son falsas, así que ahí `age < 60` no es lo contrario de `age >= 60`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the reject rule with `||`. Names and states De Morgan. Gives a row that shows the error. States a domain without `NaN`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la regla de rechazo con `||`. Nombra y enuncia De Morgan. Da una fila que muestra el error. Indica un dominio sin `NaN`."
+        "en": "A complete answer does four things. You write the rule for a no with `||`. You name De Morgan and say what the law does. You find a member who shows the mistake. You leave `NaN` out of the numbers you allow.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes con `||` la regla para decir que no. Nombras a De Morgan y dices qué hace la ley. Encuentras un miembro que muestra el error. Dejas `NaN` fuera de los números que admites."
       },
       "fixtures": [
         "M09-NOT-AND-TRUE-ROWS",
@@ -1753,8 +1753,8 @@
       ],
       "hints": [
         {
-          "en": "Negate each part and change the connective.",
-          "es": "Niega cada parte y cambia el conector."
+          "en": "Turn each part round, and then the sign between them.",
+          "es": "Dale la vuelta a cada parte y después al signo que hay entre ellas."
         }
       ]
     },
@@ -1781,16 +1781,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional rule says: a member meets the plan at age 65 or older with 30 or more contribution years. The list holds 66/35, 64/35, 66/29 and 70/30 (age/years). Write the predicate for one member. Write a loop that returns true only when all members meet the rule. Say at which member the loop stops. Say what the result means for a person who is not in the list.",
-        "es": "Una regla ficticia dice: una persona cumple el plan a los 65 años o más con 30 o más años de aporte. La lista contiene 66/35, 64/35, 66/29 y 70/30 (edad/años). Escribe el predicado para una persona. Escribe un ciclo que devuelva verdadero solo cuando todas cumplen la regla. Di en qué persona se detiene el ciclo. Di qué significa el resultado para una persona que no está en la lista."
+        "en": "A fictional rule says: a member meets the plan at age 65 or older with 30 or more contribution years. The list holds four members, 66/35, 64/35, 66/29 and 70/30 (age/years). Write the question for one member, and then a loop that says yes only if all of them meet the rule. At which member does the loop stop? And what does the answer tell you about somebody who isn't in the list?",
+        "es": "Una regla ficticia dice: un miembro cumple el plan con 65 años o más y 30 o más años de aportación. La lista tiene cuatro miembros, 66/35, 64/35, 66/29 y 70/30 (edad/años). Escribe la pregunta para un miembro y después un bucle que diga que sí solo si la cumplen todos. ¿En qué miembro se detiene el bucle? ¿Y qué te dice la respuesta sobre alguien que no está en la lista?"
       },
       "solution": {
-        "en": "`const meetsRule = (member: Member): boolean => member.age >= 65 && member.contributionYears >= 30;`. The loop is `for (const member of members) { if (!meetsRule(member)) return false; } return true;`. 66/35 and 70/30 meet the rule. The loop stops at the second member, 64/35, and returns false. The list is the domain, so the result says nothing about another person.",
-        "es": "`const meetsRule = (member: Member): boolean => member.age >= 65 && member.contributionYears >= 30;`. El ciclo es `for (const member of members) { if (!meetsRule(member)) return false; } return true;`. 66/35 y 70/30 cumplen la regla. El ciclo se detiene en la segunda persona, 64/35, y devuelve falso. La lista es el dominio, así que el resultado no dice nada sobre otra persona."
+        "en": "The question for one member is `const meetsRule = (member: Member): boolean => member.age >= 65 && member.contributionYears >= 30;`. The loop is `for (const member of members) { if (!meetsRule(member)) return false; } return true;`. 66/35 and 70/30 meet the rule. The loop stops at the second member, 64/35, and says false. All of this is about the people in the list. About anybody else it says nothing.",
+        "es": "La pregunta para un miembro es `const meetsRule = (member: Member): boolean => member.age >= 65 && member.contributionYears >= 30;`. El bucle es `for (const member of members) { if (!meetsRule(member)) return false; } return true;`. 66/35 y 70/30 cumplen la regla. El bucle se detiene en el segundo miembro, 64/35, y dice false. Todo esto habla de las personas de la lista. De cualquier otra no dice nada."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the predicate for one member. Writes a loop that returns false at the first failure. Names the member where the loop stops. Says that the list is the domain.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el predicado para una persona. Escribe un ciclo que devuelve falso en el primer fallo. Nombra la persona donde se detiene el ciclo. Dice que la lista es el dominio."
+        "en": "A complete answer does four things. You write the question for one member. You write a loop that stops with false at the first failure. You find the member where it stops. You say that the answer is only about this list.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes la pregunta para un miembro. Escribes un bucle que se detiene con false en el primer fallo. Encuentras el miembro en el que se detiene. Dices que la respuesta solo habla de esta lista."
       },
       "fixtures": [
         "M09-MEMBERS-THAT-MEET",
@@ -1798,8 +1798,8 @@
       ],
       "hints": [
         {
-          "en": "Apply the predicate to each member first.",
-          "es": "Aplica primero el predicado a cada persona."
+          "en": "Begin by asking each member separately.",
+          "es": "Empieza preguntando a cada miembro por separado."
         }
       ]
     },
@@ -1825,16 +1825,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A report says: all members of the plan meet the rule. The plan has no members yet. Say what `allMeetRule([])` and `anyMeetRule([])` return and why the loops give these values. Say why a first-order quantifier needs a non-empty domain. Write a guard line for the report so that an empty plan gives a clear message.",
-        "es": "Un informe dice: todas las personas del plan cumplen la regla. El plan todavía no tiene personas. Di qué devuelven `allMeetRule([])` y `anyMeetRule([])` y por qué los ciclos dan estos valores. Di por qué un cuantificador de primer orden necesita un dominio no vacío. Escribe una línea de guarda para el informe, de modo que un plan vacío dé un mensaje claro."
+        "en": "A report says: all members of the plan meet the rule. But the plan is new and has no members yet. What do `allMeetRule([])` and `anyMeetRule([])` give, and why do the loops arrive at that? Why doesn't the logic book help you here? Write one line that lets the report say something sensible about an empty plan.",
+        "es": "Un informe dice: todos los miembros del plan cumplen la regla. Pero el plan es nuevo y todavía no tiene miembros. ¿Qué dan `allMeetRule([])` y `anyMeetRule([])`, y por qué llegan a eso los bucles? ¿Por qué no te ayuda aquí el libro de lógica? Escribe una línea que permita al informe decir algo sensato sobre un plan vacío."
       },
       "solution": {
-        "en": "`allMeetRule([])` returns true, because no member fails. `anyMeetRule([])` returns false, because no member passes. The course book requires a first-order domain with at least one member, so these values are a loop boundary and not a statement about members. A guard is `if (members.length === 0) return 'no members';` before the report.",
-        "es": "`allMeetRule([])` devuelve verdadero, porque ninguna persona falla. `anyMeetRule([])` devuelve falso, porque ninguna persona pasa. El libro del curso exige un dominio de primer orden con al menos un miembro, así que estos valores son un límite del ciclo y no una afirmación sobre personas. Una guarda es `if (members.length === 0) return 'no members';` antes del informe."
+        "en": "`allMeetRule([])` gives true, because nobody fails. `anyMeetRule([])` gives false, because nobody succeeds. The logic book wants a domain with at least one member, so it doesn't cover this. The values come from how the loops are written, and they aren't news about any member. If you want the report to be clear, put `if (members.length === 0) return 'no members';` before everything else.",
+        "es": "`allMeetRule([])` da true, porque nadie falla. `anyMeetRule([])` da false, porque nadie cumple. El libro de lógica pide un dominio con al menos un miembro, así que no cubre este caso. Los valores salen de cómo están escritos los bucles, y no dicen nada de ningún miembro. Si quieres que el informe sea claro, pon `if (members.length === 0) return 'no members';` antes de todo lo demás."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives both results. Explains the results from the loops. Says that a first-order domain has at least one member. Writes a guard for the empty list.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los dos resultados. Explica los resultados a partir de los ciclos. Dice que un dominio de primer orden tiene al menos un miembro. Escribe una guarda para la lista vacía."
+        "en": "A complete answer does four things. You give both results. You explain them by following the loops. You say that the book asks for a domain with at least one member. You write a line for the empty list.",
+        "es": "Una respuesta completa hace cuatro cosas. Das los dos resultados. Los explicas siguiendo los bucles. Dices que el libro pide un dominio con al menos un miembro. Escribes una línea para la lista vacía."
       },
       "fixtures": [
         "M09-ALL-ON-EMPTY",
@@ -1842,8 +1842,8 @@
       ],
       "hints": [
         {
-          "en": "The body of the loop never runs.",
-          "es": "El cuerpo del ciclo nunca se ejecuta."
+          "en": "With an empty list, what's inside the loop never runs. What's left?",
+          "es": "Con una lista vacía, lo que hay dentro del bucle no se ejecuta nunca. ¿Qué queda?"
         }
       ]
     },
@@ -1869,16 +1869,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `type PaidCase = { status: 'paid'; monthlyAmount: number }` and `type OpenCase = { status: 'active'; age: number }`. Write `isPaid` as a type predicate for `PaidCase | OpenCase`. Explain why the code cannot read `monthlyAmount` before the guard. Then say what `isPaid` returns for untrusted data `{ status: 'paid' }` with no amount, and how you make the guard safe.",
-        "es": "Sean `type PaidCase = { status: 'paid'; monthlyAmount: number }` y `type OpenCase = { status: 'active'; age: number }`. Escribe `isPaid` como predicado de tipo para `PaidCase | OpenCase`. Explica por qué el código no puede leer `monthlyAmount` antes de la guarda. Luego di qué devuelve `isPaid` para datos no confiables `{ status: 'paid' }` sin monto, y cómo haces segura la guarda."
+        "en": "You have `type PaidCase = { status: 'paid'; monthlyAmount: number }` and `type OpenCase = { status: 'active'; age: number }`. Write `isPaid` as a type predicate for `PaidCase | OpenCase`. Why can't the code read `monthlyAmount` before you've asked? Now a record arrives from outside, `{ status: 'paid' }`, with no amount. What does your `isPaid` say about it, and how would you make the guard safer?",
+        "es": "Tienes `type PaidCase = { status: 'paid'; monthlyAmount: number }` y `type OpenCase = { status: 'active'; age: number }`. Escribe `isPaid` como un predicado de tipo para `PaidCase | OpenCase`. ¿Por qué el código no puede leer `monthlyAmount` antes de que hayas preguntado? Ahora llega de fuera un registro, `{ status: 'paid' }`, sin importe. ¿Qué dice de él tu `isPaid`, y cómo harías más segura la guarda?"
       },
       "solution": {
-        "en": "`const isPaid = (c: PaidCase | OpenCase): c is PaidCase => c.status === 'paid';`. Before the guard the value can be an `OpenCase`, which has no `monthlyAmount`, so the compiler reports TS2339. For `{ status: 'paid' }` the guard returns true, because it checks only the status. A type predicate is a promise by the programmer. A safe guard also checks `typeof c.monthlyAmount === 'number'`.",
-        "es": "`const isPaid = (c: PaidCase | OpenCase): c is PaidCase => c.status === 'paid';`. Antes de la guarda el valor puede ser un `OpenCase`, que no tiene `monthlyAmount`, así que el compilador informa TS2339. Para `{ status: 'paid' }` la guarda devuelve verdadero, porque comprueba solo el estado. Un predicado de tipo es una promesa de quien programa. Una guarda segura también comprueba `typeof c.monthlyAmount === 'number'`."
+        "en": "It's `const isPaid = (c: PaidCase | OpenCase): c is PaidCase => c.status === 'paid';`. Before you've asked, the value might be an `OpenCase`, and that one has no `monthlyAmount`, so the compiler reports TS2339. For `{ status: 'paid' }` the guard says true, because it only looks at the status. A type predicate is a promise you make, and the compiler believes it. To make it safer, check `typeof c.monthlyAmount === 'number'` as well.",
+        "es": "Es `const isPaid = (c: PaidCase | OpenCase): c is PaidCase => c.status === 'paid';`. Antes de preguntar, el valor podría ser un `OpenCase`, y ese no tiene `monthlyAmount`, así que el compilador informa de TS2339. Para `{ status: 'paid' }` la guarda dice true, porque solo mira el estado. Un predicado de tipo es una promesa que haces tú, y el compilador se la cree. Para hacerla más segura, comprueba también `typeof c.monthlyAmount === 'number'`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the return type `c is PaidCase`. Says that the field is absent in one alternative. Says that the predicate is a promise, not a proof. Adds a check of the amount.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el tipo de resultado `c is PaidCase`. Dice que el campo no existe en una alternativa. Dice que el predicado es una promesa, no una demostración. Agrega una comprobación del monto."
+        "en": "A complete answer does four things. You write the return type `c is PaidCase`. You say that one of the two cases has no such field. You say that a type predicate is a promise and not a proof. You add a check of the amount.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes el tipo de retorno `c is PaidCase`. Dices que uno de los dos casos no tiene ese campo. Dices que un predicado de tipo es una promesa y no una demostración. Añades una comprobación del importe."
       },
       "fixtures": [
         "M09-READ-BEFORE-GUARD-CODE",
@@ -1886,8 +1886,8 @@
       ],
       "hints": [
         {
-          "en": "Which fields do both alternatives have?",
-          "es": "¿Qué campos tienen las dos alternativas?"
+          "en": "Which fields can you find in both cases?",
+          "es": "¿Qué campos encuentras en los dos casos?"
         }
       ]
     },
@@ -1913,16 +1913,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A fictional plan has 3 benefit levels and 4 payment schedules. Each member has one level and one schedule. Write the type of the pair as a record. Give the number of possible values. Name the two projections in mathematics and in TypeScript. Say why this rule needs a product and not a choice.",
-        "es": "Un plan ficticio tiene 3 niveles de beneficio y 4 calendarios de pago. Cada persona tiene un nivel y un calendario. Escribe el tipo del par como registro. Da la cantidad de valores posibles. Nombra las dos proyecciones en matemáticas y en TypeScript. Di por qué esta regla necesita un producto y no una elección."
+        "en": "A fictional plan has 3 benefit levels and 4 payment schedules, and each member has one level and one schedule. Write a record type for this pair. How many different values can it have? Name the two projections, in mathematics and in TypeScript. And how can you tell from the words of the rule that this is a product and not a choice between two things?",
+        "es": "Un plan ficticio tiene 3 niveles de prestación y 4 calendarios de pago, y cada miembro tiene un nivel y un calendario. Escribe un tipo de registro para este par. ¿Cuántos valores distintos puede tener? Nombra las dos proyecciones, en matemáticas y en TypeScript. ¿Y cómo sabes por las palabras de la regla que esto es un producto y no una elección entre dos cosas?"
       },
       "solution": {
-        "en": "`type Selection = { level: 'L1' | 'L2' | 'L3'; schedule: 'S1' | 'S2' | 'S3' | 'S4' };`. `|A × B| = 3 · 4 = 12`. The projections are `π1` and `π2`, in code `selection.level` and `selection.schedule`. The sentence says one level and one schedule, so both parts are present in each value. That is a product.",
-        "es": "`type Selection = { level: 'L1' | 'L2' | 'L3'; schedule: 'S1' | 'S2' | 'S3' | 'S4' };`. `|A × B| = 3 · 4 = 12`. Las proyecciones son `π1` y `π2`, en código `selection.level` y `selection.schedule`. La oración dice un nivel y un calendario, así que las dos partes están en cada valor. Eso es un producto."
+        "en": "The type is `type Selection = { level: 'L1' | 'L2' | 'L3'; schedule: 'S1' | 'S2' | 'S3' | 'S4' };`. Each of the 3 levels can go with each of the 4 schedules, so `|A × B| = 3 · 4 = 12`. On paper the projections are `π1` and `π2`, and in code they're `selection.level` and `selection.schedule`. The rule says that a member has one level and one schedule. Both parts are always there, and that makes it a product.",
+        "es": "El tipo es `type Selection = { level: 'L1' | 'L2' | 'L3'; schedule: 'S1' | 'S2' | 'S3' | 'S4' };`. Cada uno de los 3 niveles puede ir con cada uno de los 4 calendarios, así que `|A × B| = 3 · 4 = 12`. En el papel las proyecciones son `π1` y `π2`, y en el código son `selection.level` y `selection.schedule`. La regla dice que un miembro tiene un nivel y un calendario. Las dos partes están siempre, y eso lo convierte en un producto."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes a record with two literal unions. Multiplies the two sizes. Names both projections in both notations. Says that both parts are always present.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe un registro con dos uniones literales. Multiplica los dos tamaños. Nombra las dos proyecciones en las dos notaciones. Dice que las dos partes siempre están presentes."
+        "en": "A complete answer does four things. You write a record whose two parts have a few allowed values. You multiply the two numbers of values. You name both projections, on paper and in code. You say that a member always has both parts.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un registro cuyas dos partes tienen unos pocos valores permitidos. Multiplicas los dos números de valores. Nombras las dos proyecciones, en el papel y en el código. Dices que un miembro siempre tiene las dos partes."
       },
       "fixtures": [
         "M10-SELECTION-COUNT",
@@ -1930,8 +1930,8 @@
       ],
       "hints": [
         {
-          "en": "The word \"and\" joins two parts of one value.",
-          "es": "La palabra \"y\" une dos partes de un valor."
+          "en": "The little word \"and\" is a good sign: it joins two parts of one value.",
+          "es": "La palabrita «y» es una buena pista: une dos partes de un mismo valor."
         }
       ]
     },
@@ -1957,16 +1957,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A report needs two numbers from one monthly amount `c`: the annual amount `q(c) = 12 * c` and the amount after tax `r(c) = c - 50`. Write the function `h` that returns both as a pair. State the two equations that `h` must satisfy. Explain why there is exactly one such `h`. Say what the compiler checks and what it does not check.",
-        "es": "Un informe necesita dos números a partir de un monto mensual `c`: el monto anual `q(c) = 12 * c` y el monto después de impuesto `r(c) = c - 50`. Escribe la función `h` que devuelve los dos como un par. Enuncia las dos ecuaciones que debe cumplir `h`. Explica por qué existe exactamente una `h` así. Di qué comprueba el compilador y qué no comprueba."
+        "en": "A report starts from a monthly amount `c` and needs two numbers: the yearly amount `q(c) = 12 * c`, and what's left after tax, `r(c) = c - 50`. Write a function `h` that gives both as a pair. Which two equations does `h` have to satisfy? Why can't there be a second function that satisfies them? And which mistake in `h` would the compiler accept without a word?",
+        "es": "Un informe parte de un importe mensual `c` y necesita dos números: el importe anual `q(c) = 12 * c` y lo que queda después de impuestos, `r(c) = c - 50`. Escribe una función `h` que dé los dos como un par. ¿Qué dos ecuaciones tiene que cumplir `h`? ¿Por qué no puede haber una segunda función que las cumpla? ¿Y qué error en `h` aceptaría el compilador sin decir nada?"
       },
       "solution": {
-        "en": "`const h = (c: number): readonly [number, number] => [q(c), r(c)];`. The equations are `π1 ∘ h = q` and `π2 ∘ h = r`. For each `c` they fix both parts of the pair, so no second function can satisfy them. `h(100) = [1200, 50]`. The compiler checks that `h` returns two numbers. It accepts `[r(c), q(c)]` too, so a test must check the equations.",
-        "es": "`const h = (c: number): readonly [number, number] => [q(c), r(c)];`. Las ecuaciones son `π1 ∘ h = q` y `π2 ∘ h = r`. Para cada `c` fijan las dos partes del par, así que ninguna segunda función puede cumplirlas. `h(100) = [1200, 50]`. El compilador comprueba que `h` devuelve dos números. También acepta `[r(c), q(c)]`, así que una prueba debe comprobar las ecuaciones."
+        "en": "It's `const h = (c: number): readonly [number, number] => [q(c), r(c)];`, and the equations are `π1 ∘ h = q` and `π2 ∘ h = r`. For any `c`, the first equation fixes the first part and the second fixes the other, so there's no room for a different function. For example, `h(100) = [1200, 50]`. The compiler only sees that two numbers come out, so it would accept `[r(c), q(c)]` just as gladly. A test of the two equations wouldn't.",
+        "es": "Es `const h = (c: number): readonly [number, number] => [q(c), r(c)];`, y las ecuaciones son `π1 ∘ h = q` y `π2 ∘ h = r`. Para cualquier `c`, la primera ecuación fija la primera parte y la segunda fija la otra, así que no hay sitio para una función distinta. Por ejemplo, `h(100) = [1200, 50]`. El compilador solo ve que salen dos números, así que aceptaría `[r(c), q(c)]` con el mismo gusto. Una prueba de las dos ecuaciones, no."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes `h` as the pair of `q(c)` and `r(c)`. States both projection equations. Says that the equations fix both parts. Says that the compiler accepts swapped parts.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe `h` como el par de `q(c)` y `r(c)`. Enuncia las dos ecuaciones de proyección. Dice que las ecuaciones fijan las dos partes. Dice que el compilador acepta las partes intercambiadas."
+        "en": "A complete answer does four things. You write `h` as the pair of `q(c)` and `r(c)`. You write both equations with the projections. You say that together they decide both parts. You notice that swapped parts would compile.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes `h` como el par de `q(c)` y `r(c)`. Escribes las dos ecuaciones con las proyecciones. Dices que juntas deciden las dos partes. Te das cuenta de que las partes cambiadas de orden compilarían."
       },
       "fixtures": [
         "M10-PAIRING-FIRST",
@@ -1974,8 +1974,8 @@
       ],
       "hints": [
         {
-          "en": "Apply each projection to h(c).",
-          "es": "Aplica cada proyección a h(c)."
+          "en": "Look into each compartment of h(c). What should you find there?",
+          "es": "Mira en cada compartimento de h(c). ¿Qué deberías encontrar?"
         }
       ]
     },
@@ -2001,16 +2001,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `type Member = { age: number; contributionYears: number }` and `type Pair = [number, number]`. Say what the compiler reports for `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };` and for `pair[2]` when `pair` is a `Pair`. Explain each error. Say why a variable with an extra field can still pass, and why a record is safer than a pair for these two numbers.",
-        "es": "Sean `type Member = { age: number; contributionYears: number }` y `type Pair = [number, number]`. Di qué informa el compilador para `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };` y para `pair[2]` cuando `pair` es un `Pair`. Explica cada error. Di por qué una variable con un campo extra todavía puede pasar y por qué un registro es más seguro que un par para estos dos números."
+        "en": "You have `type Member = { age: number; contributionYears: number }` and `type Pair = [number, number]`. What does the compiler object to in `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };`, and what in `pair[2]`, when `pair` is a `Pair`? Why can a variable with an extra field get through all the same? And for these two numbers, why is a record safer than a pair?",
+        "es": "Tienes `type Member = { age: number; contributionYears: number }` y `type Pair = [number, number]`. ¿Qué le molesta al compilador en `const m: Member = { age: 66, contributionYears: 35, name: 'Ada' };`, y qué en `pair[2]`, cuando `pair` es un `Pair`? ¿Por qué una variable con un campo de más puede pasar de todos modos? ¿Y por qué para estos dos números un registro es más seguro que un par?"
       },
       "solution": {
-        "en": "A fresh literal with an extra field gives TS2353, the excess-property check. `pair[2]` gives TS2493, because the tuple has length 2. A variable with an extra field passes, because the structural check needs only the required fields. In a pair, `[35, 66]` compiles with the parts swapped. In a record the names show which number is the age.",
-        "es": "Un literal nuevo con un campo extra da TS2353, la comprobación de propiedades sobrantes. `pair[2]` da TS2493, porque la tupla tiene longitud 2. Una variable con un campo extra pasa, porque la comprobación estructural necesita solo los campos obligatorios. En un par, `[35, 66]` compila con las partes intercambiadas. En un registro los nombres muestran qué número es la edad."
+        "en": "The record you've just written with an extra field gives TS2353: the compiler takes an unknown field in a new record for a mistake. `pair[2]` gives TS2493, because the tuple has only two positions. A variable with an extra field does get through, because there the compiler only asks whether everything it needs is present. As for the pair, `[35, 66]` compiles with the numbers swapped, and nobody notices. In a record, the names say which number is the age.",
+        "es": "El registro que acabas de escribir con un campo de más da TS2353: el compilador toma por un error un campo desconocido en un registro nuevo. `pair[2]` da TS2493, porque la tupla solo tiene dos posiciones. Una variable con un campo de más sí pasa, porque ahí el compilador solo pregunta si está todo lo que necesita. En cuanto al par, `[35, 66]` compila con los números cambiados de orden, y nadie se da cuenta. En un registro, los nombres dicen qué número es la edad."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Explains the excess-property check. Says that a tuple knows its length. Explains why a variable can pass. Says that names prevent a swap.",
-        "es": "Una respuesta completa cumple cuatro criterios. Explica la comprobación de propiedades sobrantes. Dice que una tupla conoce su longitud. Explica por qué una variable puede pasar. Dice que los nombres evitan un intercambio."
+        "en": "A complete answer does four things. You explain that a new record may not bring an extra field. You say that a tuple knows how many parts it has. You explain why a variable gets through. You say that names stop you from swapping the numbers.",
+        "es": "Una respuesta completa hace cuatro cosas. Explicas que un registro nuevo no puede traer un campo de más. Dices que una tupla sabe cuántas partes tiene. Explicas por qué una variable pasa. Dices que los nombres te impiden cambiar de orden los números."
       },
       "fixtures": [
         "M10-EXTRA-FIELD-CODE",
@@ -2018,8 +2018,8 @@
       ],
       "hints": [
         {
-          "en": "Compile the two lines, or remember the two checks from the lesson.",
-          "es": "Compila las dos líneas o recuerda las dos comprobaciones de la lección."
+          "en": "Try both lines in the compiler, or think back to the errors on purpose in the lesson.",
+          "es": "Prueba las dos líneas en el compilador, o recuerda los errores a propósito de la lección."
         }
       ]
     },
@@ -2046,16 +2046,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional rule says: a contribution is open until it has an end date. Let `type Contribution = { readonly id: string; endDate?: string }`. Write `isOpen` and `describe`, which returns the date or the word `open`. Explain what `contribution.endDate.length` gives in the compiler. Say why an empty string is a bad mark for an open contribution.",
-        "es": "Una regla ficticia dice: un aporte está abierto hasta que tiene fecha de cierre. Sea `type Contribution = { readonly id: string; endDate?: string }`. Escribe `isOpen` y `describe`, que devuelve la fecha o la palabra `open`. Explica qué da `contribution.endDate.length` en el compilador. Di por qué una cadena vacía es una mala marca para un aporte abierto."
+        "en": "A fictional rule says: a contribution is open until it has an end date. You have `type Contribution = { readonly id: string; endDate?: string }`. Write `isOpen`, and `describe`, which gives the date or the word `open`. Why does the compiler object to `contribution.endDate.length`? And why would an empty text be a poor way to say \"still open\"?",
+        "es": "Una regla ficticia dice: una aportación está abierta hasta que tiene una fecha de fin. Tienes `type Contribution = { readonly id: string; endDate?: string }`. Escribe `isOpen`, y `describe`, que da la fecha o la palabra `open`. ¿Por qué protesta el compilador con `contribution.endDate.length`? ¿Y por qué un texto vacío sería una mala forma de decir «sigue abierta»?"
       },
       "solution": {
-        "en": "`const isOpen = (c: Contribution): boolean => c.endDate === undefined;` and `const describe = (c: Contribution): string => c.endDate ?? 'open';`. The field has type `string | undefined`, so a direct read of `.length` gives TS18048. An empty string has type `string`, so the compiler cannot tell it from a date, and each reader must remember the special value.",
-        "es": "`const isOpen = (c: Contribution): boolean => c.endDate === undefined;` y `const describe = (c: Contribution): string => c.endDate ?? 'open';`. El campo tiene tipo `string | undefined`, así que una lectura directa de `.length` da TS18048. Una cadena vacía tiene tipo `string`, así que el compilador no puede distinguirla de una fecha, y cada lector debe recordar el valor especial."
+        "en": "You can write `const isOpen = (c: Contribution): boolean => c.endDate === undefined;` and `const describe = (c: Contribution): string => c.endDate ?? 'open';`. The date has the type `string | undefined`, so reading `.length` straight away gives TS18048. If you used an empty text for \"still open\", the type would be plain `string`. Then the compiler couldn't tell it from a real date, and everybody would have to remember what it means.",
+        "es": "Puedes escribir `const isOpen = (c: Contribution): boolean => c.endDate === undefined;` y `const describe = (c: Contribution): string => c.endDate ?? 'open';`. La fecha tiene el tipo `string | undefined`, así que leer `.length` directamente da TS18048. Si usaras un texto vacío para «sigue abierta», el tipo sería un simple `string`. Entonces el compilador no podría distinguirlo de una fecha de verdad, y todo el mundo tendría que recordar qué significa."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Compares the date with `undefined`. Uses `??` or a check for the default word. Explains the type `string | undefined`. Says why an empty string hides the rule.",
-        "es": "Una respuesta completa cumple cuatro criterios. Compara la fecha con `undefined`. Usa `??` o una comprobación para la palabra predeterminada. Explica el tipo `string | undefined`. Dice por qué una cadena vacía oculta la regla."
+        "en": "A complete answer does four things. You compare the date with `undefined`. You use `??` or a check for the word to show. You explain what the type `string | undefined` asks of you. You say why an empty text hides the open case.",
+        "es": "Una respuesta completa hace cuatro cosas. Comparas la fecha con `undefined`. Usas `??` o una comprobación para la palabra que se muestra. Explicas qué te pide el tipo `string | undefined`. Dices por qué un texto vacío oculta el caso abierto."
       },
       "fixtures": [
         "M10-OPTIONAL-READ-CODE",
@@ -2063,8 +2063,8 @@
       ],
       "hints": [
         {
-          "en": "The question mark adds undefined to the type.",
-          "es": "El signo de interrogación agrega undefined al tipo."
+          "en": "The question mark in the type adds undefined to what you may get.",
+          "es": "El signo de interrogación del tipo añade undefined a lo que puedes obtener."
         }
       ]
     },
@@ -2092,16 +2092,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Use the `Contribution` type with `readonly id`. Write `close(contribution, endDate)` that returns a new record and does not change the old one. Say what the compiler reports for `contribution.id = 'C2'` and what `readonly` does at runtime. Give the JSON text for `{ id: 'C1', endDate: undefined }`. Say why you validate the value after `JSON.parse`.",
-        "es": "Usa el tipo `Contribution` con `readonly id`. Escribe `close(contribution, endDate)` que devuelve un registro nuevo y no cambia el anterior. Di qué informa el compilador para `contribution.id = 'C2'` y qué hace `readonly` en ejecución. Da el texto JSON de `{ id: 'C1', endDate: undefined }`. Di por qué validas el valor después de `JSON.parse`."
+        "en": "Use the `Contribution` type with its `readonly id`. Write `close(contribution, endDate)` so that it gives a new record and leaves the old one as it was. What does the compiler say about `contribution.id = 'C2'`, and does `readonly` still protect the id when the program runs? Write down the JSON text for `{ id: 'C1', endDate: undefined }`. And why do you have to check what `JSON.parse` gives you?",
+        "es": "Usa el tipo `Contribution` con su `readonly id`. Escribe `close(contribution, endDate)` de modo que dé un registro nuevo y deje el anterior como estaba. ¿Qué dice el compilador de `contribution.id = 'C2'`, y sigue protegiendo `readonly` el id cuando el programa se ejecuta? Escribe el texto JSON de `{ id: 'C1', endDate: undefined }`. ¿Y por qué tienes que comprobar lo que te da `JSON.parse`?"
       },
       "solution": {
-        "en": "`const close = (c: Contribution, endDate: string): Contribution => ({ ...c, endDate });`. The assignment gives TS2540. `readonly` is a compile-time check and does nothing at runtime. The text is `{\"id\":\"C1\"}`, because JSON omits an undefined field. `JSON.parse` does not check a TypeScript type, so a field can be absent or can have a wrong type.",
-        "es": "`const close = (c: Contribution, endDate: string): Contribution => ({ ...c, endDate });`. La asignación da TS2540. `readonly` es una comprobación de compilación y no hace nada en ejecución. El texto es `{\"id\":\"C1\"}`, porque JSON omite un campo undefined. `JSON.parse` no comprueba un tipo de TypeScript, así que un campo puede faltar o tener un tipo incorrecto."
+        "en": "It's `const close = (c: Contribution, endDate: string): Contribution => ({ ...c, endDate });`. Writing to the id gives TS2540, but only when you compile. When the program runs, `readonly` does nothing. The text is `{\"id\":\"C1\"}`, because JSON leaves out a field with `undefined`. And `JSON.parse` doesn't know your types, so a field may be missing or may hold something unexpected. Check it before you use it.",
+        "es": "Es `const close = (c: Contribution, endDate: string): Contribution => ({ ...c, endDate });`. Escribir en el id da TS2540, pero solo al compilar. Cuando el programa se ejecuta, `readonly` no hace nada. El texto es `{\"id\":\"C1\"}`, porque JSON deja fuera un campo con `undefined`. Y `JSON.parse` no conoce tus tipos, así que un campo puede faltar o contener algo inesperado. Compruébalo antes de usarlo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Returns a new record with the date. Says that `readonly` is only a compile-time check. Says that JSON omits an undefined field. Says that parsed data has no checked type.",
-        "es": "Una respuesta completa cumple cuatro criterios. Devuelve un registro nuevo con la fecha. Dice que `readonly` es solo una comprobación de compilación. Dice que JSON omite un campo undefined. Dice que los datos leídos no tienen un tipo comprobado."
+        "en": "A complete answer does four things. You give back a new record with the date in it. You say that only the compiler respects `readonly`. You say that JSON leaves out a field with `undefined`. You say that nobody has checked the type of what you parse.",
+        "es": "Una respuesta completa hace cuatro cosas. Devuelves un registro nuevo con la fecha. Dices que solo el compilador respeta `readonly`. Dices que JSON deja fuera un campo con `undefined`. Dices que nadie ha comprobado el tipo de lo que lees."
       },
       "fixtures": [
         "M10-READONLY-WRITE-CODE",
@@ -2109,8 +2109,8 @@
       ],
       "hints": [
         {
-          "en": "Spread copies the fields into a new record.",
-          "es": "El operador spread copia los campos en un registro nuevo."
+          "en": "The three dots copy the old fields into a new record.",
+          "es": "Los tres puntos copian los campos anteriores en un registro nuevo."
         }
       ]
     },

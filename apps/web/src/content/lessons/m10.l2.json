@@ -130,16 +130,16 @@
   },
   "objectives": [
     {
-      "en": "Read an optional property as a value or undefined, and narrow it before use.",
-      "es": "Leer una propiedad opcional como un valor o undefined, y estrecharla antes de usarla."
+      "en": "Say in the type that something may be missing, and deal with it before you use it.",
+      "es": "Decir en el tipo que algo puede faltar y ocuparte de ello antes de usarlo."
     },
     {
-      "en": "Explain readonly as a compile-time restriction, and use a new record instead of a write.",
-      "es": "Explicar readonly como una restricción de compilación y usar un registro nuevo en lugar de una escritura."
+      "en": "Change a record by making a new one, and know what `readonly` protects and what it doesn't.",
+      "es": "Cambiar un registro haciendo uno nuevo, y saber qué protege `readonly` y qué no."
     },
     {
-      "en": "Round-trip a record through JSON, validate the parsed value, and state what JSON loses.",
-      "es": "Hacer un viaje de ida y vuelta por JSON, validar el valor analizado y decir qué pierde JSON."
+      "en": "Send a record out as JSON and check it when it comes back.",
+      "es": "Enviar un registro como JSON y comprobarlo cuando vuelve."
     }
   ],
   "sections": [
@@ -150,34 +150,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"A contribution record keeps its id. It gets an end date only when the contribution closes.\"",
-          "es": "La regla (ficticia): «Un registro de cotización conserva su id. Recibe una fecha de fin solo cuando la cotización se cierra.»"
+          "en": "On some forms there's a line that says \"Date of departure (leave empty if you still work here)\". An empty line means something: nothing has happened yet. A person understands that at once. A program only does if you tell it.",
+          "es": "En algunos formularios hay una línea que dice «Fecha de salida (déjala en blanco si todavía trabajas aquí)». Una línea en blanco significa algo: todavía no ha pasado nada. Una persona lo entiende enseguida. Un programa, solo si se lo dices."
         },
         {
-          "en": "Lesson 10.1 put values together in a record. Here one part can be absent, and one part must not change.",
-          "es": "La lección 10.1 unió valores en un registro. Aquí una parte puede faltar, y otra parte no debe cambiar."
+          "en": "The rule (fictional): \"A contribution record keeps its id. It gets an end date only when the contribution closes.\"",
+          "es": "La regla (ficticia): «Un registro de aportación conserva su id. Recibe una fecha de fin solo cuando la aportación se cierra»."
+        },
+        {
+          "en": "In lesson 10.1 every part of a record was always there. Here one part may be missing, and that's normal. And another part, the id, must never change. Both facts are in the rule, and we'd like to see both in the type.",
+          "es": "En la lección 10.1 todas las partes de un registro estaban siempre. Aquí una parte puede faltar, y es normal. Y otra parte, el id, no debe cambiar nunca. Los dos hechos están en la regla, y nos gustaría ver los dos en el tipo."
         }
       ]
     },
     {
       "heading": {
-        "en": "Write an empty text",
-        "es": "Escribir un texto vacío"
+        "en": "Leave the line blank",
+        "es": "Dejar la línea en blanco"
       },
       "paragraphs": [
         {
-          "en": "The simple record always has an end date, and an open contribution has the empty text: `endDate: ''`.",
-          "es": "El registro simple tiene siempre una fecha de fin, y una cotización abierta tiene el texto vacío: `endDate: ''`."
+          "en": "The simplest thing is to copy the paper form: every record has an end date, and if there isn't one yet, you put an empty text, `endDate: ''`. That feels natural, and it works, as long as everybody remembers what an empty text means.",
+          "es": "Lo más sencillo es copiar el formulario en papel: todos los registros tienen una fecha de fin y, si todavía no la hay, pones un texto vacío, `endDate: ''`. Parece natural, y funciona mientras todo el mundo recuerde qué significa un texto vacío."
         },
         {
-          "en": "The type is `string`, so the compiler cannot remind you of the open case. `endDate.slice(0, 4)` reads the year of a closed contribution. For an open one, it gives the empty text, and the report shows a blank year. Also, each function can write a new `id`.",
-          "es": "El tipo es `string`, así que el compilador no puede recordarte el caso abierto. `endDate.slice(0, 4)` lee el año de una cotización cerrada. Con una abierta, da el texto vacío, y el informe muestra un año en blanco. Además, cada función puede escribir un `id` nuevo."
+          "en": "But the type says only `string`, so nobody is reminded. Suppose a report takes the first four characters to get the year, `endDate.slice(0, 4)`. For a closed contribution you get `2026`. For an open one you get nothing at all, and a blank space gets printed where a year should be. No error tells you. And while we're looking at problems: any function can write a new `id`, although the rule says that it stays.",
+          "es": "Pero el tipo solo dice `string`, así que a nadie se le recuerda. Supón que un informe toma los cuatro primeros caracteres para obtener el año, `endDate.slice(0, 4)`. Con una aportación cerrada obtienes `2026`. Con una abierta no obtienes nada, y se imprime un hueco donde debería haber un año. Ningún error te avisa. Y ya que miramos problemas: cualquier función puede escribir un `id` nuevo, aunque la regla dice que se conserva."
         }
       ],
       "predict": {
         "question": {
-          "en": "The report sorts the end dates as texts, from small to large. Where does it put an open contribution, with the date `''`?",
-          "es": "El informe ordena las fechas de fin como textos, de menor a mayor. ¿Dónde pone una contribución abierta, con la fecha `''`?"
+          "en": "The report sorts the end dates as texts, from smallest to largest. Where does an open contribution end up, with its date `''`?",
+          "es": "El informe ordena las fechas de fin como textos, de menor a mayor. ¿Dónde acaba una aportación abierta, con su fecha `''`?"
         },
         "options": [
           {
@@ -187,8 +191,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The empty text is smaller than each other text. The contribution that is still open looks like the oldest one.",
-              "es": "El texto vacío es menor que cualquier otro texto. La contribución que todavía está abierta parece la más antigua."
+              "en": "Right. An empty text comes before every other text. So the contribution that's still open looks like the oldest of them all.",
+              "es": "Eso es. Un texto vacío va antes que cualquier otro. Así que la aportación que sigue abierta parece la más antigua de todas."
             }
           },
           {
@@ -198,8 +202,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This is the correct place, because it has not closed yet. But the program compares only texts.",
-              "es": "Este es el lugar correcto, porque todavía no se ha cerrado. Pero el programa compara solo textos."
+              "en": "That's where it belongs, since it hasn't closed yet. But the program doesn't know about contributions. It compares texts.",
+              "es": "Ahí es donde le corresponde, porque todavía no se ha cerrado. Pero el programa no sabe nada de aportaciones. Compara textos."
             }
           },
           {
@@ -209,8 +213,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The empty text is a `string`, so the comparison is permitted.",
-              "es": "El texto vacío es un `string`, así que la comparación está permitida."
+              "en": "An empty text is a perfectly good `string`, so there's nothing to complain about. That's exactly the trouble.",
+              "es": "Un texto vacío es un `string` perfectamente válido, así que no hay de qué quejarse. Ese es justo el problema."
             }
           }
         ]
@@ -218,21 +222,21 @@
     },
     {
       "heading": {
-        "en": "Optional, readonly and a new copy",
-        "es": "Opcional, de solo lectura y una copia nueva"
+        "en": "Say what may be missing and what may not change",
+        "es": "Decir qué puede faltar y qué no puede cambiar"
       },
       "paragraphs": [
         {
-          "en": "With `endDate?: string`, a read gives `string | undefined`. The compiler then asks for a check before you use the text. The operator `??` gives a second value when the first is `undefined` or `null`: `endDate ?? 'open'`.",
-          "es": "Con `endDate?: string`, una lectura da `string | undefined`. El compilador pide entonces una comprobación antes de usar el texto. El operador `??` da un segundo valor cuando el primero es `undefined` o `null`: `endDate ?? 'open'`."
+          "en": "Put a question mark after the name: `endDate?: string`. That means \"this part may be missing\", and it's called an **optional property**. Now when you read it you get `string | undefined`, and the compiler won't let you slice it until you've dealt with the second possibility. Often you just want to say what to use instead, and there's a short way to do it: `endDate ?? 'open'` gives the date if there is one, and `'open'` if it's `undefined` or `null`.",
+          "es": "Pon un signo de interrogación después del nombre: `endDate?: string`. Significa «esta parte puede faltar», y se llama **propiedad opcional**. Ahora, cuando la lees, obtienes `string | undefined`, y el compilador no te deja cortarla hasta que te hayas ocupado de la segunda posibilidad. Muchas veces solo quieres decir qué usar en su lugar, y hay una forma corta: `endDate ?? 'open'` da la fecha si la hay, y `'open'` si es `undefined` o `null`."
         },
         {
-          "en": "With `readonly id`, the compiler rejects a write. To close a contribution, make a new record: `{ ...contribution, endDate }`. The old record stays the same.",
-          "es": "Con `readonly id`, el compilador rechaza una escritura. Para cerrar una cotización, forma un registro nuevo: `{ ...contribution, endDate }`. El registro anterior queda igual."
+          "en": "For the id, write `readonly id`. From then on the compiler refuses every attempt to write to it. But how do you close a contribution, if you'd rather not write to records? You make a new one. `{ ...contribution, endDate }` means \"everything that was in the old record, plus this end date\". The three dots copy the fields. The old record is still there, unchanged, and that's handy if somebody else is using it.",
+          "es": "Para el id, escribe `readonly id`. Desde ese momento el compilador rechaza cualquier intento de escribir en él. Pero ¿cómo cierras una aportación si prefieres no escribir en los registros? Haces uno nuevo. `{ ...contribution, endDate }` significa «todo lo que había en el registro anterior, más esta fecha de fin». Los tres puntos copian los campos. El registro anterior sigue ahí, sin cambios, y eso viene bien si alguien más lo está usando."
         },
         {
-          "en": "A record can also leave the program as JSON text. JSON has no `undefined`, so the text does not have the optional field. `JSON.parse` makes a value from the text, but it does not check a type. Read the result as `unknown`, and check each field.",
-          "es": "Un registro también puede salir del programa como texto JSON. JSON no tiene `undefined`, así que el texto no tiene el campo opcional. `JSON.parse` forma un valor a partir del texto, pero no comprueba un tipo. Lee el resultado como `unknown`, y comprueba cada campo."
+          "en": "Sometimes a record has to leave the program, to a file or to another office. Then it becomes a text in the format **JSON**. JSON has no word for `undefined`, so a missing field simply doesn't appear in the text. When a text comes back, `JSON.parse` turns it into a value, but it can't know what type you're hoping for. So you treat it as `unknown`, like the parcel in lesson 6.2, and check it field by field.",
+          "es": "A veces un registro tiene que salir del programa, a un archivo o a otra oficina. Entonces se convierte en un texto en formato **JSON**. JSON no tiene ninguna palabra para `undefined`, así que un campo que falta simplemente no aparece en el texto. Cuando vuelve un texto, `JSON.parse` lo convierte en un valor, pero no puede saber qué tipo esperas. Así que lo tratas como `unknown`, igual que el paquete de la lección 6.2, y lo compruebas campo por campo."
         }
       ],
       "statements": [
@@ -243,8 +247,8 @@
             "es": "Propiedad opcional"
           },
           "meaning": {
-            "en": "The mark `?` in `endDate?: string` means that the property can be absent.",
-            "es": "La marca `?` en `endDate?: string` significa que la propiedad puede faltar."
+            "en": "The mark `?` in `endDate?: string` says that this part may be missing.",
+            "es": "El signo `?` de `endDate?: string` dice que esta parte puede faltar."
           }
         },
         {
@@ -254,8 +258,8 @@
             "es": "Propiedad de solo lectura"
           },
           "meaning": {
-            "en": "The word `readonly` in `readonly id: string` means that the compiler rejects a write through this type.",
-            "es": "La palabra `readonly` en `readonly id: string` significa que el compilador rechaza una escritura por este tipo."
+            "en": "The word `readonly` in `readonly id: string` tells the compiler to refuse any write through this type.",
+            "es": "La palabra `readonly` de `readonly id: string` le dice al compilador que rechace cualquier escritura a través de este tipo."
           }
         }
       ],
@@ -299,8 +303,8 @@
       },
       "figure": {
         "caption": {
-          "en": "`closeContribution` does not change the record `open`. It makes the record `closed` with the same id. So `describe` still gives the old answer for the old record.",
-          "es": "`closeContribution` no cambia el registro `open`. Hace el registro `closed` con el mismo id. Por eso `describe` da todavía la respuesta antigua para el registro antiguo."
+          "en": "`closeContribution` leaves the record `open` alone. It makes a second one, `closed`, with the same id. Ask `describe` about each of them, and each one gives its own answer.",
+          "es": "`closeContribution` no toca el registro `open`. Hace otro, `closed`, con el mismo id. Pregúntale a `describe` por cada uno, y cada uno da su propia respuesta."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -379,8 +383,8 @@
         },
         "check": {
           "question": {
-            "en": "The member in `open` is 66. The program closes the record and then writes `closed.member.age = 67`. What is `open.member.age` now?",
-            "es": "El miembro de `open` tiene 66 años. El programa cierra el registro y después escribe `closed.member.age = 67`. ¿Cuánto vale ahora `open.member.age`?"
+            "en": "The member in `open` is 66. The program closes the record and afterwards writes `closed.member.age = 67`. What's `open.member.age` now?",
+            "es": "El miembro de `open` tiene 66 años. El programa cierra el registro y después escribe `closed.member.age = 67`. ¿Cuánto es ahora `open.member.age`?"
           },
           "options": [
             {
@@ -390,8 +394,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The copy has a new `endDate`, but `...contribution` copies only the first level.",
-                "es": "La copia tiene un `endDate` nuevo, pero `...contribution` copia solo el primer nivel."
+                "en": "You'd expect a copy to be independent. But the three dots only copy the first level, and `member` is on the second.",
+                "es": "Esperarías que una copia fuera independiente. Pero los tres puntos solo copian el primer nivel, y `member` está en el segundo."
               }
             },
             {
@@ -401,8 +405,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The two records hold the same `member`. A copy of the record is not a copy of the values in it.",
-                "es": "Los dos registros guardan el mismo `member`. Una copia del registro no es una copia de los valores que contiene."
+                "en": "Right, and it catches a lot of people out. Both records point to the same `member`. Copying the record doesn't copy what's inside it.",
+                "es": "Eso es, y mucha gente cae aquí. Los dos registros apuntan al mismo `member`. Copiar el registro no copia lo que tiene dentro."
               }
             },
             {
@@ -412,8 +416,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The field is still there. Only its value can change.",
-                "es": "El campo está todavía ahí. Solo puede cambiar su valor."
+                "en": "The field hasn't gone anywhere. The question is whether its value has changed.",
+                "es": "El campo no se ha ido a ninguna parte. La pregunta es si su valor ha cambiado."
               }
             }
           ]
@@ -422,25 +426,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "A sign on the door isn't a lock",
+        "es": "Un cartel en la puerta no es una cerradura"
       },
       "paragraphs": [
         {
-          "en": "The compiler rejects a new value for `id`, and it rejects `endDate.slice` without a check.",
-          "es": "El compilador rechaza un valor nuevo para `id`, y rechaza `endDate.slice` sin una comprobación."
+          "en": "The compiler now refuses to let you write a new `id`, and it refuses `endDate.slice` until you've checked that there's a date.",
+          "es": "El compilador ya no te deja escribir un `id` nuevo, y rechaza `endDate.slice` hasta que hayas comprobado que hay una fecha."
         },
         {
-          "en": "The tests close a record and see that the old one is still open. They send a record through JSON, and they reject a text with no member.",
-          "es": "Las pruebas cierran un registro y ven que el anterior sigue abierto. Pasan un registro por JSON, y rechazan un texto sin miembro."
+          "en": "The tests close a record and make sure that the old one is still open. They send a record out as JSON and read it back, and they try a text without a member, which has to be refused.",
+          "es": "Las pruebas cierran un registro y se aseguran de que el anterior siga abierto. Envían un registro como JSON y lo leen de vuelta, y prueban un texto sin miembro, que hay que rechazar."
         },
         {
-          "en": "`readonly` is a check of the compiler. It does not freeze the object. A write through another type can still change it, and the fields inside `member` are not protected.",
-          "es": "`readonly` es una comprobación del compilador. No congela el objeto. Una escritura por otro tipo todavía puede cambiarlo, y los campos dentro de `member` no están protegidos."
+          "en": "Don't take `readonly` for more than it is. It's a sign on the door that the compiler respects. When the program runs, there's no lock. Code that gets at the same object through a different type can write to it, and the fields inside `member` have no sign on them at all.",
+          "es": "No tomes `readonly` por más de lo que es. Es un cartel en la puerta que el compilador respeta. Cuando el programa se ejecuta, no hay cerradura. Un código que llegue al mismo objeto a través de otro tipo puede escribir en él, y los campos de dentro de `member` no tienen ningún cartel."
         },
         {
-          "en": "`parseContribution` checks that each field has the correct type. It does not check that the id exists or that the date is correct.",
-          "es": "`parseContribution` comprueba que cada campo tiene el tipo correcto. No comprueba que el id exista ni que la fecha sea correcta."
+          "en": "`parseContribution` has its limits too. It makes sure that each field has the right type. Whether that id really exists, or whether `2026-02-31` is a date that you'll find in a calendar, it doesn't ask.",
+          "es": "`parseContribution` también tiene sus límites. Se asegura de que cada campo tenga el tipo correcto. Si ese id existe de verdad, o si `2026-02-31` es una fecha que vayas a encontrar en un calendario, no lo pregunta."
         }
       ],
       "evidence": [
@@ -453,8 +457,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare an empty text with an optional field, and read a record from JSON.",
-      "es": "Continúa en pension-lab. Compara un texto vacío con un campo opcional, y lee un registro desde JSON."
+      "en": "In `pension-lab`, compare the blank line with an honest \"this may be missing\", and then read a record from a text.",
+      "es": "En `pension-lab`, compara la línea en blanco con un honesto «esto puede faltar», y después lee un registro desde un texto."
     },
     "steps": [
       {
@@ -462,7 +466,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -471,8 +475,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "An open contribution has the empty text, and nothing marks it.",
-          "es": "Una cotización abierta tiene el texto vacío, y nada la marca."
+          "en": "An empty text stands for \"still open\", but only in somebody's head. The type doesn't mention it.",
+          "es": "Un texto vacío significa «sigue abierta», pero solo en la cabeza de alguien. El tipo no lo menciona."
         }
       },
       {
@@ -480,8 +484,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The parser checks each field before it returns a `Contribution`.",
-          "es": "El analizador comprueba cada campo antes de devolver un `Contribution`."
+          "en": "`closeContribution` makes a new record. `describe` says what to show when there's no date. `parseContribution` starts from `unknown` and asks about every field before it trusts the record.",
+          "es": "`closeContribution` hace un registro nuevo. `describe` dice qué mostrar cuando no hay fecha. `parseContribution` parte de `unknown` y pregunta por cada campo antes de fiarse del registro."
         }
       },
       {
@@ -489,8 +493,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The compiler finds the write and the read without a check.",
-          "es": "El compilador encuentra la escritura y la lectura sin comprobación."
+          "en": "Two errors on purpose: writing to the id, and using the date without checking that it's there.",
+          "es": "Dos errores a propósito: escribir en el id y usar la fecha sin comprobar que está."
         }
       },
       {
@@ -498,8 +502,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test shows the blank year of the simple record.",
-          "es": "La primera prueba muestra el año en blanco del registro simple."
+          "en": "The first test shows the blank year. The third makes sure that closing a record doesn't touch the old one. The last one hands over a text without a member.",
+          "es": "La primera prueba muestra el año en blanco. La tercera se asegura de que cerrar un registro no toque el anterior. La última entrega un texto sin miembro."
         }
       },
       {
@@ -507,8 +511,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -527,34 +531,34 @@
     {
       "id": "M10.L2.P1",
       "question": {
-        "en": "For `type Row = { id: string; note?: string }`, what does `row.note` read as, and how do you return an uppercase note safely?",
-        "es": "Para `type Row = { id: string; note?: string }`, ¿qué tipo tiene `row.note` al leerla y cómo devuelves una nota en mayúsculas de forma segura?"
+        "en": "You have `type Row = { id: string; note?: string }`. Which type do you get when you read `row.note`? How would you give back the note in capital letters without risking an error?",
+        "es": "Tienes `type Row = { id: string; note?: string }`. ¿Qué tipo obtienes al leer `row.note`? ¿Cómo devolverías la nota en mayúsculas sin arriesgarte a un error?"
       },
       "answer": {
-        "en": "`row.note` reads as `string | undefined`. Check it first: `return row.note === undefined ? \"\" : row.note.toUpperCase();` or use `row.note?.toUpperCase() ?? \"\"`.",
-        "es": "`row.note` se lee como `string | undefined`. Compruébala primero: `return row.note === undefined ? \"\" : row.note.toUpperCase();` o usa `row.note?.toUpperCase() ?? \"\"`."
+        "en": "You get `string | undefined`, so deal with the missing note first: `return row.note === undefined ? \"\" : row.note.toUpperCase();`. A shorter way is `row.note?.toUpperCase() ?? \"\"`, where `?.` means \"only if it's there\".",
+        "es": "Obtienes `string | undefined`, así que ocúpate primero de la nota que falta: `return row.note === undefined ? \"\" : row.note.toUpperCase();`. Una forma más corta es `row.note?.toUpperCase() ?? \"\"`, donde `?.` significa «solo si está»."
       }
     },
     {
       "id": "M10.L2.P2",
       "question": {
-        "en": "Can code assign to a `readonly` id? What happens at runtime, and how do you change the record instead?",
-        "es": "¿El código puede asignar a un id de solo lectura? ¿Qué ocurre en ejecución y cómo cambias el registro en su lugar?"
+        "en": "Can you write to a `readonly` id? What happens when the program runs? And what should you do if you really need another id?",
+        "es": "¿Puedes escribir en un id `readonly`? ¿Qué pasa cuando el programa se ejecuta? ¿Y qué deberías hacer si de verdad necesitas otro id?"
       },
       "answer": {
-        "en": "The compiler rejects `contribution.id = \"C2\"`; `readonly` is checked at compile time. It is not a runtime freeze, so the assignment can run through an alias. Return a new record with the new id instead.",
-        "es": "El compilador rechaza `contribution.id = \"C2\"`; `readonly` se comprueba en compilación. No es un congelamiento en ejecución, así que la asignación puede ejecutarse por un alias. Devuelve un registro nuevo con el id nuevo."
+        "en": "The compiler refuses `contribution.id = \"C2\"`. When the program runs, nothing protects the object, so code that reaches it through another type can still write to it. If you need another id, make a new record with the new id and leave the old one alone.",
+        "es": "El compilador rechaza `contribution.id = \"C2\"`. Cuando el programa se ejecuta, nada protege el objeto, así que un código que llegue a él a través de otro tipo sí puede escribir. Si necesitas otro id, haz un registro nuevo con el id nuevo y deja en paz el anterior."
       }
     },
     {
       "id": "M10.L2.P3",
       "question": {
-        "en": "What does `JSON.stringify({ id: \"C1\", endDate: undefined })` return? What is missing after `JSON.parse`, and why must you validate?",
-        "es": "¿Qué devuelve `JSON.stringify({ id: \"C1\", endDate: undefined })`? ¿Qué falta después de `JSON.parse` y por qué debes validar?"
+        "en": "What does `JSON.stringify({ id: \"C1\", endDate: undefined })` give? What's no longer there when you read it back, and why do you have to check the value?",
+        "es": "¿Qué da `JSON.stringify({ id: \"C1\", endDate: undefined })`? ¿Qué ya no está cuando lo vuelves a leer, y por qué tienes que comprobar el valor?"
       },
       "answer": {
-        "en": "It returns `{\"id\":\"C1\"}`; the `undefined` field is omitted. `JSON.parse` gives a JavaScript value without an `endDate`, and it does not check the TypeScript type. Validate the id, member and optional date before you use the value.",
-        "es": "Devuelve `{\"id\":\"C1\"}`; el campo `undefined` se omite. `JSON.parse` da un valor de JavaScript sin `endDate` y no comprueba el tipo de TypeScript. Valida el id, el miembro y la fecha opcional antes de usar el valor."
+        "en": "It gives `{\"id\":\"C1\"}`. The field with `undefined` isn't in the text, so it isn't in the value you read back either. `JSON.parse` knows nothing about your types: it gives you whatever the text says. So ask about the id, the member and the date before you rely on them.",
+        "es": "Da `{\"id\":\"C1\"}`. El campo con `undefined` no está en el texto, así que tampoco está en el valor que lees de vuelta. `JSON.parse` no sabe nada de tus tipos: te da lo que diga el texto. Así que pregunta por el id, el miembro y la fecha antes de confiar en ellos."
       }
     }
   ]

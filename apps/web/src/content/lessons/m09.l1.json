@@ -132,16 +132,16 @@
   },
   "objectives": [
     {
-      "en": "State what a proposition is, and read &&, || and ! with their truth tables.",
-      "es": "Decir qué es una proposición y leer &&, || y ! con sus tablas de verdad."
+      "en": "Recognise a statement that is either true or false, and join two of them with `&&`, `||` and `!`.",
+      "es": "Reconocer una frase que es verdadera o falsa, y unir dos de ellas con `&&`, `||` y `!`."
     },
     {
-      "en": "Apply De Morgan to rewrite a negated condition and test both forms.",
-      "es": "Aplicar De Morgan para reescribir una condición negada y probar ambas formas."
+      "en": "Turn a rule into its opposite without losing anybody on the way.",
+      "es": "Convertir una regla en su contraria sin perder a nadie por el camino."
     },
     {
-      "en": "Separate a Boolean type from a correct fictional pension rule.",
-      "es": "Separar un tipo booleano de una regla ficticia de pensión correcta."
+      "en": "Explain why a function with the right type can still hold the wrong rule.",
+      "es": "Explicar por qué una función con el tipo correcto puede contener la regla equivocada."
     }
   ],
   "sections": [
@@ -152,38 +152,42 @@
       },
       "paragraphs": [
         {
+          "en": "\"You can come in if you have a ticket and you're over 18.\" So who can't come in? Think for a second before you go on. Is it only the people who have no ticket and are also under 18? Of course not: one of the two is enough to keep you out. In everyday life we get this right without thinking. In code, it's one of the most common mistakes there is.",
+          "es": "«Puedes entrar si tienes entrada y eres mayor de 18 años». Entonces, ¿quién no puede entrar? Piénsalo un segundo antes de seguir. ¿Solo quien no tiene entrada y además es menor de 18? Claro que no: basta con una de las dos cosas para quedarse fuera. En la vida diaria lo hacemos bien sin pensar. En el código, es uno de los errores más frecuentes que hay."
+        },
+        {
           "en": "The rule (fictional): \"A member can retire at age 65 or more, with 30 or more contribution years.\"",
-          "es": "La regla (ficticia): «Un miembro puede jubilarse con 65 años o más, y con 30 o más años de cotización.»"
+          "es": "La regla (ficticia): «Un miembro puede jubilarse con 65 años o más y 30 o más años de aportación»."
         },
         {
-          "en": "A proposition is a sentence that is true or false, and not both. For one member, \"the age is 65 or more\" is a proposition. The rule joins two propositions into one answer.",
-          "es": "Una proposición es una oración que es verdadera o falsa, y no las dos cosas. Para un miembro, «la edad es 65 o más» es una proposición. La regla une dos proposiciones en una respuesta."
+          "en": "A sentence that's either true or false, and never both, is called a **proposition**. For one particular member, \"the age is 65 or more\" is a proposition, and so is \"there are 30 or more contribution years\". The rule joins the two into a single answer.",
+          "es": "A una frase que es verdadera o falsa, y nunca las dos cosas, se la llama **proposición**. Para un miembro concreto, «la edad es 65 o más» es una proposición, y «hay 30 o más años de aportación» también. La regla une las dos en una sola respuesta."
         },
         {
-          "en": "The office also needs the opposite list: the members who cannot retire. So the program must negate the rule.",
-          "es": "La oficina necesita también la lista opuesta: los miembros que no pueden jubilarse. Así que el programa debe negar la regla."
+          "en": "The office wants two lists: the people who can retire, and all the others. The second list is the opposite of the rule, and that's where we have to be careful. Nobody should end up in both lists, or in neither.",
+          "es": "La oficina quiere dos listas: quienes pueden jubilarse y todos los demás. La segunda lista es la contraria de la regla, y ahí hay que tener cuidado. Nadie debería acabar en las dos listas, ni en ninguna."
         }
       ]
     },
     {
       "heading": {
-        "en": "Negate each part",
-        "es": "Negar cada parte"
+        "en": "Turn everything round",
+        "es": "Darle la vuelta a todo"
       },
       "paragraphs": [
         {
-          "en": "The first idea is to negate each condition and to keep the word \"and\": `age < 65 && years < 30`. It is short, and it compiles.",
-          "es": "La primera idea es negar cada condición y conservar la palabra «y»: `age < 65 && years < 30`. Es corta, y compila."
+          "en": "The idea that comes first is to turn each condition round and leave the rest as it was. \"65 or more, and 30 or more\" becomes \"under 65, and under 30\": `age < 65 && years < 30`. It looks tidy, and it compiles.",
+          "es": "Lo primero que se ocurre es darle la vuelta a cada condición y dejar el resto como estaba. «65 o más, y 30 o más» se convierte en «menos de 65, y menos de 30»: `age < 65 && years < 30`. Queda bien, y compila."
         },
         {
-          "en": "Try a member of 64 with 35 years. The rule says that this member cannot retire. The new function returns `false`, so the member is in neither list. The connective is wrong.",
-          "es": "Prueba con un miembro de 64 años con 35 años de cotización. La regla dice que este miembro no puede jubilarse. La función nueva devuelve `false`, así que el miembro no está en ninguna lista. El conector es incorrecto."
+          "en": "Let's try it on somebody. A member is 64 and has 35 years of contributions. They're too young, so they can't retire. But the new function asks \"are you under 65 and do you have fewer than 30 years?\", and they have 35, so it says `false`. The member is in neither list, and nobody will write to them. We turned the two parts round and forgot the little word between them.",
+          "es": "Probémoslo con alguien. Un miembro tiene 64 años de edad y 35 de aportación. Es demasiado joven, así que no puede jubilarse. Pero la función nueva pregunta «¿tienes menos de 65 y menos de 30 años de aportación?», y tiene 35, así que dice `false`. El miembro no está en ninguna de las dos listas, y nadie le escribirá. Le dimos la vuelta a las dos partes y olvidamos la palabrita que hay entre ellas."
         }
       ],
       "predict": {
         "question": {
-          "en": "Four members have the age and the years 66 and 35, 66 and 29, 64 and 35, 64 and 29. For how many does the first idea give `true`?",
-          "es": "Cuatro miembros tienen la edad y los años 66 y 35, 66 y 29, 64 y 35, 64 y 29. ¿Para cuántos da `true` la primera idea?"
+          "en": "Four members have these ages and contribution years: 66 and 35, 66 and 29, 64 and 35, 64 and 29. For how many of them does this first idea give `true`?",
+          "es": "Cuatro miembros tienen estas edades y años de aportación: 66 y 35, 66 y 29, 64 y 35, 64 y 29. ¿Para cuántos de ellos da `true` esta primera idea?"
         },
         "options": [
           {
@@ -193,8 +197,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "Only 64 and 29 fails the two conditions. The rule refuses three members, so two are lost.",
-              "es": "Solo 64 y 29 falla en las dos condiciones. La regla rechaza a tres miembros, así que se pierden dos."
+              "en": "Right, just the last one, who fails on both counts. But three of the four can't retire, so two people have got lost.",
+              "es": "Eso es, solo el último, que falla en las dos cosas. Pero tres de los cuatro no pueden jubilarse, así que se han perdido dos personas."
             }
           },
           {
@@ -204,8 +208,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The word \"and\" needs the two parts. A member with only one failure does not count.",
-              "es": "La palabra «y» necesita las dos partes. Un miembro con un solo fallo no cuenta."
+              "en": "Check them one by one. The word \"and\" asks for both parts to be true, so somebody who fails on just one count doesn't get through.",
+              "es": "Compruébalos uno por uno. La palabra «y» exige que las dos partes sean ciertas, así que quien falla en una sola cosa no pasa."
             }
           },
           {
@@ -215,8 +219,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This is the correct number of members who cannot retire. The first idea does not find them all.",
-              "es": "Este es el número correcto de miembros que no pueden jubilarse. La primera idea no los encuentra a todos."
+              "en": "Three is how many can't retire, so that's what it should find. It doesn't find them all, though.",
+              "es": "Tres son los que no pueden jubilarse, así que es lo que debería encontrar. Pero no los encuentra a todos."
             }
           }
         ]
@@ -224,21 +228,21 @@
     },
     {
       "heading": {
-        "en": "Three connectives and De Morgan",
-        "es": "Tres conectores y De Morgan"
+        "en": "The little word has to change too",
+        "es": "La palabrita también tiene que cambiar"
       },
       "paragraphs": [
         {
-          "en": "`p && q` means \"and\": the two parts are true. `p || q` means \"or\": one part or more is true. `!p` means \"not\": it has the opposite value.",
-          "es": "`p && q` significa «y»: las dos partes son verdaderas. `p || q` significa «o»: una parte o más es verdadera. `!p` significa «no»: tiene el valor opuesto."
+          "en": "First, the three signs. `p && q` is \"and\": both have to be true. `p || q` is \"or\": at least one of them has to be true, and both is fine too. In everyday speech \"or\" sometimes means \"one or the other but not both\", but in code it never does. And `!p` is \"not\": it turns true into false and false into true. In logic books you'll see them as `∧`, `∨` and `¬`.",
+          "es": "Primero, los tres signos. `p && q` es «y»: las dos tienen que ser ciertas. `p || q` es «o»: al menos una tiene que ser cierta, y si lo son las dos también vale. Al hablar, «o» a veces significa «una u otra, pero no las dos», pero en el código nunca. Y `!p` es «no»: convierte verdadero en falso y falso en verdadero. En los libros de lógica los verás como `∧`, `∨` y `¬`."
         },
         {
-          "en": "The book \"forall x\" writes the same connectives as `∧`, `∨` and `¬`. A truth table lists each case. With two propositions there are four cases.",
-          "es": "El libro «forall x» escribe los mismos conectores como `∧`, `∨` y `¬`. Una tabla de verdad enumera cada caso. Con dos proposiciones hay cuatro casos."
+          "en": "How can we be sure about the opposite of a rule? With two propositions there are only four possible situations, so let's write them all down. That's called a **truth table**. In the table below, look at the last two columns. They're the same in every row.",
+          "es": "¿Cómo podemos estar seguros de cuál es la contraria de una regla? Con dos proposiciones solo hay cuatro situaciones posibles, así que escribámoslas todas. Eso se llama **tabla de verdad**. En la tabla de abajo, mira las dos últimas columnas. Son iguales en todas las filas."
         },
         {
-          "en": "Compare the last two columns: they are equal in each row. So a negated \"and\" becomes an \"or\" of the negated parts. The correct opposite of the rule is `age < 65 || years < 30`.",
-          "es": "Compara las dos últimas columnas: son iguales en cada fila. Así que un «y» negado se convierte en un «o» de las partes negadas. El opuesto correcto de la regla es `age < 65 || years < 30`."
+          "en": "So when you negate an \"and\", you get an \"or\" of the negated parts. It's what you already knew at the door: you stay out if you have no ticket or if you're too young. The opposite of our rule is `age < 65 || years < 30`. This is one of the two **De Morgan laws**, and the other one is its mirror image.",
+          "es": "Así que, cuando niegas una «y», obtienes una «o» de las partes negadas. Es lo que ya sabías en la puerta: te quedas fuera si no tienes entrada o si eres demasiado joven. La contraria de nuestra regla es `age < 65 || years < 30`. Esta es una de las dos **leyes de De Morgan**, y la otra es su imagen en el espejo."
         }
       ],
       "statements": [
@@ -250,8 +254,8 @@
           },
           "formula": "!(p && q) = !p || !q",
           "meaning": {
-            "en": "To negate an \"and\", negate each part and change `&&` to `||`.",
-            "es": "Para negar un «y», niega cada parte y cambia `&&` por `||`."
+            "en": "To negate an \"and\", negate each part and turn `&&` into `||`.",
+            "es": "Para negar una «y», niega cada parte y cambia `&&` por `||`."
           }
         },
         {
@@ -262,8 +266,8 @@
           },
           "formula": "!(p || q) = !p && !q",
           "meaning": {
-            "en": "To negate an \"or\", negate each part and change `||` to `&&`.",
-            "es": "Para negar un «o», niega cada parte y cambia `||` por `&&`."
+            "en": "To negate an \"or\", negate each part and turn `||` into `&&`.",
+            "es": "Para negar una «o», niega cada parte y cambia `||` por `&&`."
           }
         }
       ],
@@ -408,8 +412,8 @@
       "chart": {
         "kind": "truth-grid",
         "caption": {
-          "en": "Each cell is one kind of member. Select a rule to see the members for which it says yes. `!(p && q)` and `!p || !q` give the same cells: this is the first law.",
-          "es": "Cada celda es una clase de miembro. Selecciona una regla para ver los miembros a los que dice que sí. `!(p && q)` y `!p || !q` dan las mismas celdas: esta es la primera ley."
+          "en": "Each cell is one kind of member. Choose a rule and see which members it says yes to. Try `!(p && q)` and then `!p || !q`: the same cells light up, and that's the first law.",
+          "es": "Cada casilla es una clase de miembro. Elige una regla y mira a qué miembros les dice que sí. Prueba `!(p && q)` y después `!p || !q`: se marcan las mismas casillas, y esa es la primera ley."
         },
         "input": {
           "en": "Rule",
@@ -478,8 +482,8 @@
         ],
         "check": {
           "question": {
-            "en": "A program uses `!p && !q` for the members who cannot retire. How many of the four cells does it find?",
-            "es": "Un programa usa `!p && !q` para los miembros que no pueden jubilarse. ¿Cuántas de las cuatro celdas encuentra?"
+            "en": "A program looks for the members who can't retire with `!p && !q`. How many of the four cells does it find?",
+            "es": "Un programa busca con `!p && !q` a los miembros que no pueden jubilarse. ¿Cuántas de las cuatro casillas encuentra?"
           },
           "options": [
             {
@@ -489,8 +493,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Only the cell with two times \"no\". The program loses two cells, so it uses the wrong opposite.",
-                "es": "Solo la celda con dos veces «no». El programa pierde dos celdas, así que usa un opuesto incorrecto."
+                "en": "Right, only the cell with \"no\" twice. The other two members who can't retire have been lost, just as before.",
+                "es": "Eso es, solo la casilla con dos veces «no». Los otros dos miembros que no pueden jubilarse se han perdido, igual que antes."
               }
             },
             {
@@ -500,8 +504,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "In each of the two cells with one \"yes\", one part of `!p && !q` is false.",
-                "es": "En cada una de las dos celdas con un «sí», una parte de `!p && !q` es falsa."
+                "en": "Look at a cell with one \"yes\". There, one half of `!p && !q` is false, and \"and\" needs both.",
+                "es": "Mira una casilla con un solo «sí». Ahí, una mitad de `!p && !q` es falsa, y la «y» necesita las dos."
               }
             },
             {
@@ -511,8 +515,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is `!p || !q`, the correct opposite. With `&&` the two parts must be true.",
-                "es": "Eso es `!p || !q`, el opuesto correcto. Con `&&` las dos partes deben ser verdaderas."
+                "en": "That's what `!p || !q` finds, and it's what we want. With `&&` in the middle, both parts have to be true at once.",
+                "es": "Eso es lo que encuentra `!p || !q`, y es lo que queremos. Con `&&` en medio, las dos partes tienen que ser ciertas a la vez."
               }
             }
           ]
@@ -521,25 +525,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Same type, different rule",
+        "es": "El mismo tipo, otra regla"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that each function returns a `boolean`. The rule with `||` has the same type as the rule with `&&`. The type cannot tell you which rule the plan needs.",
-          "es": "El compilador comprueba que cada función devuelve un `boolean`. La regla con `||` tiene el mismo tipo que la regla con `&&`. El tipo no puede decirte qué regla necesita el plan."
+          "en": "The compiler checks that each function gives a `boolean`, and that's where its interest ends. The version with `&&` and the version with `||` have exactly the same type. It can't tell you which of them the plan needs.",
+          "es": "El compilador comprueba que cada función dé un `boolean`, y ahí termina su interés. La versión con `&&` y la versión con `||` tienen exactamente el mismo tipo. No puede decirte cuál de las dos necesita el plan."
         },
         {
-          "en": "The tests run the four rows of the two laws and the four cases of the rule. One test shows the member that the first idea loses.",
-          "es": "Las pruebas ejecutan las cuatro filas de las dos leyes y los cuatro casos de la regla. Una prueba muestra el miembro que pierde la primera idea."
+          "en": "The tests go through the four rows for both laws and the four kinds of member for the rule. One of them remembers the person that our first idea lost, so that it doesn't happen again.",
+          "es": "Las pruebas recorren las cuatro filas de las dos leyes y las cuatro clases de miembro de la regla. Una de ellas recuerda a la persona que perdió nuestra primera idea, para que no vuelva a pasar."
         },
         {
-          "en": "The table is a proof of the first law. `p` and `q` have only four cases, and the two sides are equal in each one.",
-          "es": "La tabla es una demostración de la primera ley. `p` y `q` tienen solo cuatro casos, y los dos lados son iguales en cada uno."
+          "en": "And the law itself? The truth table proves it. `p` and `q` have no other possibilities than those four, and in each one the two sides agree. It's rare to get a proof so cheaply.",
+          "es": "¿Y la propia ley? La tabla de verdad la demuestra. `p` y `q` no tienen más posibilidades que esas cuatro, y en cada una coinciden los dos lados. Pocas veces sale tan barata una demostración."
         },
         {
-          "en": "The rewrite `!(age >= 65) = age < 65` needs a real number. For `NaN`, each comparison is `false`, so the two sides are different.",
-          "es": "La reescritura `!(age >= 65) = age < 65` necesita un número real. Para `NaN`, cada comparación es `false`, así que los dos lados son distintos."
+          "en": "There's one small trap left. We replaced \"not 65 or more\" with \"under 65\", as if `!(age >= 65) = age < 65`. For real numbers that's right. For `NaN` it isn't: every comparison with it is `false`, so a member whose age is `NaN` can't retire and isn't in the other list either.",
+          "es": "Queda una pequeña trampa. Hemos cambiado «no 65 o más» por «menos de 65», como si `!(age >= 65) = age < 65`. Con números de verdad es correcto. Con `NaN` no: cualquier comparación con él es `false`, así que un miembro cuya edad es `NaN` no puede jubilarse y tampoco está en la otra lista."
         }
       ],
       "evidence": [
@@ -550,8 +554,8 @@
       ],
       "figure": {
         "caption": {
-          "en": "The member is 64 with 35 years, so `p` is false and `q` is true. Path 1 joins with \"and\" and then negates. Path 2 negates each part and then joins with \"or\". The two paths agree in each of the four cases.",
-          "es": "El miembro tiene 64 años de edad y 35 de cotización, así que `p` es falsa y `q` es verdadera. El camino 1 une con «y» y después niega. El camino 2 niega cada parte y después une con «o». Los dos caminos coinciden en cada uno de los cuatro casos."
+          "en": "This member is 64 and has 35 years, so `p` is false and `q` is true. Path 1 joins them with \"and\" and then negates. Path 2 negates each one and then joins them with \"or\". Both paths end at the same answer, and they do so in all four cases.",
+          "es": "Este miembro tiene 64 años de edad y 35 de aportación, así que `p` es falsa y `q` es verdadera. El camino 1 las une con «y» y después niega. El camino 2 niega cada una y después las une con «o». Los dos caminos acaban en la misma respuesta, y lo hacen en los cuatro casos."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -649,8 +653,8 @@
         },
         "check": {
           "question": {
-            "en": "A different plan says: \"age 65 or more, or 30 years or more\". Who cannot retire?",
-            "es": "Un plan distinto dice: «65 años o más, o 30 años de cotización o más». ¿Quién no puede jubilarse?"
+            "en": "Another plan is more generous: \"age 65 or more, or 30 years or more\". Who can't retire there?",
+            "es": "Otro plan es más generoso: «65 años de edad o más, o bien 30 de aportación o más». ¿Quién no puede jubilarse ahí?"
           },
           "options": [
             {
@@ -660,8 +664,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "A member of 66 with 29 years can retire in this plan, but this condition says no.",
-                "es": "Un miembro de 66 con 29 años de cotización puede jubilarse en este plan, pero esta condición dice que no."
+                "en": "Think of somebody who is 66 and has 29 years. In this plan the age is enough, but your condition turns them away.",
+                "es": "Piensa en alguien de 66 años con 29 de aportación. En este plan basta con la edad, pero tu condición lo rechaza."
               }
             },
             {
@@ -671,8 +675,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The second law changes `||` to `&&`. The first idea of this lesson is the correct opposite of this other rule.",
-                "es": "La segunda ley cambia `||` por `&&`. La primera idea de esta lección es el opuesto correcto de esta otra regla."
+                "en": "Right. Negating an \"or\" gives an \"and\". The idea that was wrong for our rule is exactly right for this one.",
+                "es": "Eso es. Negar una «o» da una «y». La idea que era errónea para nuestra regla es justo la correcta para esta."
               }
             },
             {
@@ -682,8 +686,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The opposite of \"65 or more\" is \"less than 65\". A member of exactly 65 can retire.",
-                "es": "El opuesto de «65 o más» es «menos de 65». Un miembro de 65 exactos puede jubilarse."
+                "en": "Watch the limit. Somebody who is exactly 65 can retire, so the opposite of \"65 or more\" is \"under 65\", without the 65.",
+                "es": "Cuidado con el límite. Quien tiene exactamente 65 años puede jubilarse, así que lo contrario de «65 o más» es «menos de 65», sin el 65."
               }
             }
           ]
@@ -705,8 +709,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare the first idea with De Morgan.",
-      "es": "Continúa en pension-lab. Compara la primera idea con De Morgan."
+      "en": "In `pension-lab`, keep the first idea next to the correct opposite, so that the tests can show you who gets lost.",
+      "es": "En `pension-lab`, guarda la primera idea al lado de la contraria correcta, para que las pruebas te enseñen a quién se pierde."
     },
     "steps": [
       {
@@ -714,7 +718,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -723,8 +727,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The negated parts keep the word \"and\". This is the error.",
-          "es": "Las partes negadas conservan la palabra «y». Este es el error."
+          "en": "Both parts were turned round, but the \"and\" stayed. That's the mistake.",
+          "es": "Se les ha dado la vuelta a las dos partes, pero la «y» se ha quedado. Ese es el error."
         }
       },
       {
@@ -732,8 +736,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The second function is the first one after De Morgan.",
-          "es": "La segunda función es la primera después de De Morgan."
+          "en": "The rule, and its opposite. Compare the two lines: both comparisons have changed, and so has the sign between them.",
+          "es": "La regla y su contraria. Compara las dos líneas: han cambiado las dos comparaciones y también el signo que hay entre ellas."
         }
       },
       {
@@ -741,8 +745,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The second and the last test show the two limits.",
-          "es": "La segunda y la última prueba muestran los dos límites."
+          "en": "The second test finds the member that the first idea lost. The third goes through all four rows, so it's as good as the proof. The last one shows what happens with `NaN`.",
+          "es": "La segunda prueba encuentra al miembro que perdió la primera idea. La tercera recorre las cuatro filas, así que vale tanto como la demostración. La última muestra qué pasa con `NaN`."
         }
       },
       {
@@ -750,8 +754,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -770,34 +774,34 @@
     {
       "id": "M09.L1.P1",
       "question": {
-        "en": "A member is 64 years old and has 35 contribution years. The rule is `age >= 65 && contributionYears >= 30`. What does `canRetire` return, and what does the result show about the rule with `||`?",
-        "es": "Un miembro tiene 64 años y 35 años de cotización. La regla es `age >= 65 && contributionYears >= 30`. ¿Qué devuelve `canRetire` y qué muestra el resultado sobre la regla con `||`?"
+        "en": "A member is 64 years old and has 35 contribution years. The rule is `age >= 65 && contributionYears >= 30`. What does `canRetire` give? And what would it give if somebody had written `||` by mistake?",
+        "es": "Un miembro tiene 64 años de edad y 35 de aportación. La regla es `age >= 65 && contributionYears >= 30`. ¿Qué da `canRetire`? ¿Y qué daría si alguien hubiera escrito `||` por error?"
       },
       "answer": {
-        "en": "false. The member is not old enough. The rule with `||` returns true, because the member has 35 years. Both return a boolean, so the type does not choose the rule.",
-        "es": "false. El miembro no tiene la edad suficiente. La regla con `||` devuelve true, porque el miembro tiene 35 años. Las dos devuelven un boolean, así que el tipo no elige la regla."
+        "en": "With `&&` it's false, because the member is too young, and one failure is enough. With `||` it would be true, because of the 35 years. Both versions give a boolean, so the type wouldn't have warned you.",
+        "es": "Con `&&` es falso, porque el miembro es demasiado joven, y basta con un fallo. Con `||` sería verdadero, gracias a los 35 años. Las dos versiones dan un booleano, así que el tipo no te habría avisado."
       }
     },
     {
       "id": "M09.L1.P2",
       "question": {
-        "en": "Apply De Morgan to !(`age >= 65 && contributionYears >= 30`) for finite whole years. Which expression is equivalent, and how do you check it?",
-        "es": "Aplica De Morgan a !(`age >= 65 && contributionYears >= 30`) para años enteros finitos. ¿Qué expresión es equivalente y cómo la compruebas?"
+        "en": "Use De Morgan on `!(age >= 65 && contributionYears >= 30)`, for ordinary whole numbers. What do you get, and how can you check it?",
+        "es": "Usa De Morgan con `!(age >= 65 && contributionYears >= 30)`, para números enteros normales. ¿Qué obtienes y cómo puedes comprobarlo?"
       },
       "answer": {
-        "en": "`age < 65 || contributionYears < 30`. Negate each comparison and change `&&` to `||`. The test checks the four cases and compares the result with `!canRetire`.",
-        "es": "`age < 65 || contributionYears < 30`. Niega cada comparación y cambia `&&` por `||`. La prueba comprueba los cuatro casos y compara el resultado con `!canRetire`."
+        "en": "`age < 65 || contributionYears < 30`. Each comparison is turned round, and `&&` becomes `||`. To check it, take one member of each of the four kinds and compare your result with `!canRetire`.",
+        "es": "`age < 65 || contributionYears < 30`. Se le da la vuelta a cada comparación, y `&&` pasa a ser `||`. Para comprobarlo, toma un miembro de cada una de las cuatro clases y compara tu resultado con `!canRetire`."
       }
     },
     {
       "id": "M09.L1.P3",
       "question": {
-        "en": "A learner rewrites `!(p || q)` as `!p || !q`. Which row disproves the rewrite, and what is the correct form?",
-        "es": "Un estudiante reescribe `!(p || q)` como `!p || !q`. ¿Qué fila refuta la reescritura y cuál es la forma correcta?"
+        "en": "Somebody rewrites `!(p || q)` as `!p || !q`. Find a row that proves them wrong. What should it have been?",
+        "es": "Alguien reescribe `!(p || q)` como `!p || !q`. Encuentra una fila que demuestre que se equivoca. ¿Qué tendría que haber escrito?"
       },
       "answer": {
-        "en": "`p = true`, `q = false`. The left side is false and the right side is true. The correct form is `!p && !q`.",
-        "es": "`p = true`, `q = false`. El lado izquierdo es falso y el derecho es verdadero. La forma correcta es `!p && !q`."
+        "en": "Take `p = true` and `q = false`. On the left, `p || q` is true, so its negation is false. On the right, `!q` is true, so the whole thing is true. One row is enough to refute it. The right form is `!p && !q`.",
+        "es": "Toma `p = true` y `q = false`. A la izquierda, `p || q` es verdadera, así que su negación es falsa. A la derecha, `!q` es verdadera, así que todo es verdadero. Basta una fila para refutarlo. La forma correcta es `!p && !q`."
       }
     }
   ]

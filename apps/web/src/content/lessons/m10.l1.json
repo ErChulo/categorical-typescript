@@ -124,16 +124,16 @@
   },
   "objectives": [
     {
-      "en": "Read a product type A × B and its two projections, and build a pair from two values.",
-      "es": "Leer un tipo producto A × B y sus dos proyecciones, y construir un par a partir de dos valores."
+      "en": "Put two values together in one, and take either of them out again.",
+      "es": "Juntar dos valores en uno y volver a sacar cualquiera de los dos."
     },
     {
-      "en": "Explain why a record and a fixed-length tuple are products, and why number[] is not a fixed binary product.",
-      "es": "Explicar por qué un registro y una tupla de longitud fija son productos, y por qué number[] no es un producto binario fijo."
+      "en": "Explain why a record and a pair hold a fixed number of values, and why a list doesn't.",
+      "es": "Explicar por qué un registro y un par contienen un número fijo de valores, y por qué una lista no."
     },
     {
-      "en": "Use a product record for the pension rule, and state what structural typing does not guarantee.",
-      "es": "Usar un registro producto para la regla de pensión y decir qué no garantiza el tipado estructural."
+      "en": "Say what a shape check lets through, even when you'd expect it not to.",
+      "es": "Decir qué deja pasar una comprobación de la forma, aunque no te lo esperes."
     }
   ],
   "sections": [
@@ -144,34 +144,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"The office reads the age and the contribution years of a member. Each step of the program gets the two values.\"",
-          "es": "La regla (ficticia): «La oficina lee la edad y los años de cotización de un miembro. Cada paso del programa recibe los dos valores.»"
+          "en": "You write a phone number on one piece of paper and the name that goes with it on another. Then you drop the papers. Both are still there, and yet you've lost something: which one belongs to which. Things that belong together should travel together.",
+          "es": "Escribes un número de teléfono en un papel y el nombre que le corresponde en otro. Se te caen los papeles. Los dos siguen ahí y, sin embargo, has perdido algo: cuál va con cuál. Las cosas que van juntas deberían viajar juntas."
         },
         {
-          "en": "The retirement rule of lesson 9.1 needs the two numbers: 65 or more for the age, and 30 or more for the years. The program must carry them as one thing.",
-          "es": "La regla de jubilación de la lección 9.1 necesita los dos números: 65 o más para la edad, y 30 o más para los años. El programa debe llevarlos como una sola cosa."
+          "en": "The rule (fictional): \"The office reads the age and the contribution years of a member. Each step of the program gets the two values.\"",
+          "es": "La regla (ficticia): «La oficina lee la edad y los años de aportación de un miembro. Cada paso del programa recibe los dos valores»."
+        },
+        {
+          "en": "You know the retirement rule from lesson 9.1: 65 or more for the age, and 30 or more for the years. It needs both numbers, and they have to belong to the same person. So we want to carry them through the program as one thing.",
+          "es": "Ya conoces la regla de jubilación de la lección 9.1: 65 o más para la edad y 30 o más para los años. Necesita los dos números, y tienen que ser de la misma persona. Así que queremos llevarlos por el programa como una sola cosa."
         }
       ]
     },
     {
       "heading": {
-        "en": "Pass two separate numbers",
-        "es": "Pasar dos números separados"
+        "en": "Two loose numbers",
+        "es": "Dos números sueltos"
       },
       "paragraphs": [
         {
-          "en": "The simple function has two parameters: `canRetire(age, years)`. The two have the type `number`.",
-          "es": "La función simple tiene dos parámetros: `canRetire(age, years)`. Los dos tienen el tipo `number`."
+          "en": "The simple function takes them one after the other: `canRetire(age, years)`. Both have the type `number`. What could go wrong with that?",
+          "es": "La función sencilla los recibe uno detrás de otro: `canRetire(age, years)`. Los dos tienen el tipo `number`. ¿Qué podría salir mal?"
         },
         {
-          "en": "The call `canRetire(35, 66)` compiles, although the values are in the wrong order. The result is `false` for a member who can retire. A function also returns only one value, so it cannot give the two numbers back.",
-          "es": "La llamada `canRetire(35, 66)` compila, aunque los valores están en el orden incorrecto. El resultado es `false` para un miembro que puede jubilarse. Además, una función devuelve un solo valor, así que no puede devolver los dos números."
+          "en": "Well, somebody writes `canRetire(35, 66)`. The compiler sees two numbers, and two numbers is what it asked for. But now the function thinks that the member is 35 years old, and it says `false` to a person who could retire tomorrow. Two loose numbers have only their order to tell them apart, and an order is easy to mix up. There's a second problem too: if you want a function to give you both numbers back, it can't, because a function returns one thing.",
+          "es": "Pues que alguien escriba `canRetire(35, 66)`. El compilador ve dos números, y dos números es lo que había pedido. Pero ahora la función cree que el miembro tiene 35 años, y le dice `false` a una persona que podría jubilarse mañana. A dos números sueltos solo los distingue su orden, y un orden se confunde con facilidad. Hay además un segundo problema: si quieres que una función te devuelva los dos números, no puede, porque una función devuelve una sola cosa."
         }
       ],
       "predict": {
         "question": {
-          "en": "A test uses a member of 64 with 35 years. The rule is 65 or more and 30 years or more, so the correct answer is `false`. Somebody changes the order of the two numbers in the call. Does this test find the mistake?",
-          "es": "Una prueba usa un miembro de 64 años con 35 de cotización. La regla es 65 años o más y 30 de cotización o más, así que la respuesta correcta es `false`. Alguien cambia el orden de los dos números en la llamada. ¿Encuentra esta prueba el error?"
+          "en": "A test uses a member aged 64 with 35 years. The rule wants 65 or more and 30 or more, so the right answer is `false`. Now somebody swaps the two numbers in the call. Does this test notice?",
+          "es": "Una prueba usa un miembro de 64 años con 35 de aportación. La regla pide 65 o más y 30 o más, así que la respuesta correcta es `false`. Ahora alguien cambia de orden los dos números en la llamada. ¿Lo nota esta prueba?"
         },
         "options": [
           {
@@ -181,8 +185,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The function reads 35 as the age, and 35 is less than 65. The answer is `false` again.",
-              "es": "La función lee 35 como la edad, y 35 es menor que 65. La respuesta es otra vez `false`."
+              "en": "Work it out: the function now takes 35 for the age, and 35 is under 65. So it says `false` again, and that's what the test expects.",
+              "es": "Calcúlalo: ahora la función toma 35 como edad, y 35 es menos de 65. Así que vuelve a decir `false`, y eso es lo que espera la prueba."
             }
           },
           {
@@ -192,8 +196,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The two orders give `false`, so the test passes. The member of 66 shows the mistake, but this one hides it.",
-              "es": "Los dos órdenes dan `false`, así que la prueba pasa. El miembro de 66 muestra el error, pero este lo oculta."
+              "en": "Right. It says `false` in either order, so the test passes and you feel safe. The member aged 66 would have shown the mistake. A test only helps if the wrong program gives a different answer.",
+              "es": "Eso es. Dice `false` en cualquier orden, así que la prueba pasa y te quedas tranquilo. El miembro de 66 años habría mostrado el error. Una prueba solo ayuda si el programa equivocado da otra respuesta."
             }
           }
         ]
@@ -201,21 +205,25 @@
     },
     {
       "heading": {
-        "en": "The product and its projections",
-        "es": "El producto y sus proyecciones"
+        "en": "One box, two compartments",
+        "es": "Una caja con dos compartimentos"
       },
       "paragraphs": [
         {
-          "en": "A product keeps one value of `A` and one value of `B` in one value. It has one way in and two ways out. In the drawing, `h` is the way in, and `π1` and `π2` are the ways out.",
-          "es": "Un producto guarda un valor de `A` y un valor de `B` en un solo valor. Tiene un camino de entrada y dos de salida. En el dibujo, `h` es el camino de entrada, y `π1` y `π2` son los de salida."
+          "en": "Think of a lunch box with two compartments. You put something in each one, close it and carry one box. Later you can look into the left compartment or into the right one. In mathematics that box is called the **product** of `A` and `B`, written `A × B`, and the two ways of looking inside are its **projections**, `π1` and `π2`.",
+          "es": "Piensa en una fiambrera con dos compartimentos. Metes algo en cada uno, la cierras y llevas una sola caja. Más tarde puedes mirar en el compartimento de la izquierda o en el de la derecha. En matemáticas esa caja se llama **producto** de `A` y `B`, se escribe `A × B`, y las dos formas de mirar dentro son sus **proyecciones**, `π1` y `π2`."
         },
         {
-          "en": "A record is a product with names: `member.age` and `member.contributionYears` are its projections. A tuple `[number, number]` is a product with positions: `pair[0]` and `pair[1]`. Names prevent the wrong order.",
-          "es": "Un registro es un producto con nombres: `member.age` y `member.contributionYears` son sus proyecciones. Una tupla `[number, number]` es un producto con posiciones: `pair[0]` y `pair[1]`. Los nombres impiden el orden incorrecto."
+          "en": "You've been using products all along. A record is a box whose compartments have names: `member.age` and `member.contributionYears` are its projections. A **tuple** such as `[number, number]` is a box whose compartments have numbers: `pair[0]` and `pair[1]`. Which should you choose? With names you can't swap the age and the years by accident, so for our member a record is safer.",
+          "es": "Llevas usando productos todo el tiempo. Un registro es una caja cuyos compartimentos tienen nombre: `member.age` y `member.contributionYears` son sus proyecciones. Una **tupla** como `[number, number]` es una caja cuyos compartimentos tienen número: `pair[0]` y `pair[1]`. ¿Cuál deberías elegir? Con nombres no puedes cambiar por accidente la edad por los años, así que para nuestro miembro es más seguro un registro."
         },
         {
-          "en": "An array `number[]` can have any length, so it is not a product of two types.",
-          "es": "Un arreglo `number[]` puede tener cualquier longitud, así que no es un producto de dos tipos."
+          "en": "A list, `number[]`, isn't one of these boxes. It may hold no numbers at all, or a thousand, so you never know whether there's something at a given position.",
+          "es": "Una lista, `number[]`, no es una de estas cajas. Puede no tener ningún número, o tener mil, así que nunca sabes si hay algo en una posición dada."
+        },
+        {
+          "en": "The drawing shows what makes this box special. Suppose you have two questions that you can ask of the same thing: `q` gives the age written on an application form, and `r` gives the years. Then there's exactly one way, `h`, to turn a form into a box so that each compartment holds what its question answers. Not two ways, and not zero. \"There's exactly one way\" is a pattern that will come back again and again in this course, and it's called a **universal property**.",
+          "es": "El dibujo muestra lo que hace especial a esta caja. Supón que tienes dos preguntas que puedes hacerle a la misma cosa: `q` da la edad escrita en un formulario de solicitud, y `r` da los años. Entonces hay exactamente una forma, `h`, de convertir un formulario en una caja de modo que cada compartimento contenga lo que responde su pregunta. Ni dos formas ni ninguna. «Hay exactamente una forma» es un patrón que volverá una y otra vez en este curso, y se llama **propiedad universal**."
         }
       ],
       "statements": [
@@ -227,8 +235,8 @@
           },
           "formula": "A × B",
           "meaning": {
-            "en": "The type of the pairs `(a, b)`, with `π1(a, b) = a` and `π2(a, b) = b`.",
-            "es": "El tipo de los pares `(a, b)`, con `π1(a, b) = a` y `π2(a, b) = b`."
+            "en": "The type of all pairs `(a, b)`. You get the parts back with `π1(a, b) = a` and `π2(a, b) = b`.",
+            "es": "El tipo de todos los pares `(a, b)`. Recuperas las partes con `π1(a, b) = a` y `π2(a, b) = b`."
           }
         },
         {
@@ -239,8 +247,8 @@
           },
           "formula": "π1 ∘ h = q,  π2 ∘ h = r",
           "meaning": {
-            "en": "For each `q : C → A` and each `r : C → B`, exactly one `h : C → A × B` obeys the two equations.",
-            "es": "Para cada `q : C → A` y cada `r : C → B`, exactamente un `h : C → A × B` cumple las dos ecuaciones."
+            "en": "Whatever `q : C → A` and `r : C → B` you have, there's exactly one `h : C → A × B` that makes both equations true.",
+            "es": "Sean cuales sean `q : C → A` y `r : C → B`, hay exactamente una `h : C → A × B` que cumple las dos ecuaciones."
           }
         },
         {
@@ -251,15 +259,15 @@
           },
           "formula": "|A × B| = |A| × |B|",
           "meaning": {
-            "en": "For finite types, multiply the two numbers. Each value of `A` can go with each value of `B`.",
-            "es": "Con tipos finitos, multiplica los dos números. Cada valor de `A` puede ir con cada valor de `B`."
+            "en": "With finite types you multiply, because each value of `A` can go together with each value of `B`. That's where the name \"product\" comes from.",
+            "es": "Con tipos finitos se multiplica, porque cada valor de `A` puede ir con cada valor de `B`. De ahí viene el nombre «producto»."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "Example: `C` is an application form, `q` reads the age and `r` reads the years. There is exactly one `h`: it makes the pair. Then each projection gives back what `q` or `r` gave.",
-          "es": "Ejemplo: `C` es un formulario de solicitud, `q` lee la edad y `r` lee los años. Existe exactamente un `h`: forma el par. Después cada proyección devuelve lo que dio `q` o `r`."
+          "en": "`C` is an application form. `q` reads the age from it and `r` reads the years. There's exactly one `h`: it puts the two answers in a pair. If you then look into each compartment, you find what `q` and `r` said.",
+          "es": "`C` es un formulario de solicitud. `q` lee la edad y `r` lee los años. Hay exactamente una `h`: mete las dos respuestas en un par. Si después miras en cada compartimento, encuentras lo que dijeron `q` y `r`."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -372,8 +380,8 @@
         },
         "check": {
           "question": {
-            "en": "`q(c)` is 66 and `r(c)` is 35. What can `h(c)` be?",
-            "es": "`q(c)` es 66 y `r(c)` es 35. ¿Qué puede ser `h(c)`?"
+            "en": "For one form, `q(c)` is 66 and `r(c)` is 35. What can `h(c)` be?",
+            "es": "Para un formulario, `q(c)` es 66 y `r(c)` es 35. ¿Qué puede ser `h(c)`?"
           },
           "options": [
             {
@@ -383,8 +391,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The two projections fix the two parts, so there is one `h`.",
-                "es": "Las dos proyecciones fijan las dos partes, así que hay una sola `h`."
+                "en": "Right. The first compartment has to hold what `q` says, and the second what `r` says. There's nothing left to choose.",
+                "es": "Eso es. El primer compartimento tiene que contener lo que dice `q`, y el segundo lo que dice `r`. No queda nada que elegir."
               }
             },
             {
@@ -394,8 +402,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "For `(35, 66)`, `π1` gives 35 and not 66.",
-                "es": "Con `(35, 66)`, `π1` da 35 y no 66."
+                "en": "The numbers are the right ones, but the order counts. With `(35, 66)`, `π1` would give 35, and `q` said 66.",
+                "es": "Los números son los correctos, pero el orden cuenta. Con `(35, 66)`, `π1` daría 35, y `q` dijo 66."
               }
             },
             {
@@ -405,8 +413,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The two equations permit one pair only.",
-                "es": "Las dos ecuaciones permiten un solo par."
+                "en": "The type would allow any pair of numbers. The two equations are stricter: they fix both compartments.",
+                "es": "El tipo admitiría cualquier par de números. Las dos ecuaciones son más exigentes: fijan los dos compartimentos."
               }
             }
           ]
@@ -415,25 +423,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "What the compiler lets through",
+        "es": "Lo que el compilador deja pasar"
       },
       "paragraphs": [
         {
-          "en": "The compiler rejects `pair[2]`, because a pair has two positions. It also rejects a new record that has an extra field.",
-          "es": "El compilador rechaza `pair[2]`, porque un par tiene dos posiciones. También rechaza un registro nuevo que tiene un campo de más."
+          "en": "The compiler knows how big the box is. It refuses `pair[2]`, because there are only two compartments. If you write a new record with a field too many, it refuses that as well.",
+          "es": "El compilador sabe cómo de grande es la caja. Rechaza `pair[2]`, porque solo hay dos compartimentos. Si escribes un registro nuevo con un campo de más, también lo rechaza."
         },
         {
-          "en": "The tests make a record and a tuple and read the two parts. One test shows the call with the two numbers in the wrong order.",
-          "es": "Las pruebas forman un registro y una tupla y leen las dos partes. Una prueba muestra la llamada con los dos números en el orden incorrecto."
+          "en": "The tests put values in a record and in a tuple and take them out again. One of them shows the call with the two loose numbers swapped, to remind you why we're doing this.",
+          "es": "Las pruebas meten valores en un registro y en una tupla y los vuelven a sacar. Una de ellas muestra la llamada con los dos números sueltos cambiados de orden, para recordarte por qué hacemos esto."
         },
         {
-          "en": "Why exactly one `h`? The two equations fix the first part of `h(c)` as `q(c)` and the second part as `r(c)`. A pair has no other part, so no choice is left.",
-          "es": "¿Por qué exactamente un `h`? Las dos ecuaciones fijan la primera parte de `h(c)` como `q(c)` y la segunda como `r(c)`. Un par no tiene otra parte, así que no queda ninguna elección."
+          "en": "Why is there exactly one `h`? Take any form `c`. The first equation says that the first compartment of `h(c)` is `q(c)`. The second says that the other compartment is `r(c)`. A pair has nothing else in it. So both compartments are decided, and two different `h` can't exist.",
+          "es": "¿Por qué hay exactamente una `h`? Toma un formulario `c` cualquiera. La primera ecuación dice que el primer compartimento de `h(c)` es `q(c)`. La segunda dice que el otro compartimento es `r(c)`. En un par no hay nada más. Así que los dos compartimentos están decididos, y no pueden existir dos `h` distintas."
         },
         {
-          "en": "A variable with an extra `name` field is also a `Member` for the compiler. If you build the member again from its two projections, the name is lost. The law is about the two parts, not about the full object.",
-          "es": "Una variable con un campo `name` de más también es un `Member` para el compilador. Si formas de nuevo el miembro con sus dos proyecciones, el nombre se pierde. La ley trata de las dos partes, no del objeto completo."
+          "en": "There's one surprise. If you have a variable with an extra field, say a `name`, the compiler does accept it as a `Member`. It checks that what it needs is there, and it doesn't mind what else you bring along. This is called **structural typing**. But if you take out the age and the years and build a new member from them, the name is gone. The projections only know about the two parts.",
+          "es": "Hay una sorpresa. Si tienes una variable con un campo de más, por ejemplo un `name`, el compilador sí la acepta como `Member`. Comprueba que esté lo que necesita, y no le importa qué más traigas. A esto se le llama **tipado estructural**. Pero si sacas la edad y los años y construyes con ellos un miembro nuevo, el nombre se ha perdido. Las proyecciones solo saben de las dos partes."
         }
       ],
       "evidence": [
@@ -446,8 +454,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare two loose numbers with a record and a tuple.",
-      "es": "Continúa en pension-lab. Compara dos números sueltos con un registro y una tupla."
+      "en": "In `pension-lab`, compare two loose numbers with a record and with a tuple.",
+      "es": "En `pension-lab`, compara dos números sueltos con un registro y con una tupla."
     },
     "steps": [
       {
@@ -455,7 +463,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -464,8 +472,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The compiler cannot see a call with the two numbers in the wrong order.",
-          "es": "El compilador no puede ver una llamada con los dos números en el orden incorrecto."
+          "en": "Two numbers, one after the other. If somebody swaps them, nothing warns you.",
+          "es": "Dos números, uno detrás de otro. Si alguien los cambia de orden, nada te avisa."
         }
       },
       {
@@ -473,8 +481,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two products. Each one has one way in and two projections.",
-          "es": "Dos productos. Cada uno tiene un camino de entrada y dos proyecciones."
+          "en": "Two boxes. The record has names, and the tuple has positions. For each one there's a way to look into each compartment.",
+          "es": "Dos cajas. El registro tiene nombres y la tupla tiene posiciones. Para cada una hay una forma de mirar en cada compartimento."
         }
       },
       {
@@ -482,8 +490,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two errors, and one extra field that the compiler accepts.",
-          "es": "Dos errores, y un campo de más que el compilador acepta."
+          "en": "Two errors on purpose: a third compartment that doesn't exist, and a new record with a field too many. The last two lines do the same with a variable, and there the compiler lets the extra field through.",
+          "es": "Dos errores a propósito: un tercer compartimento que no existe y un registro nuevo con un campo de más. Las dos últimas líneas hacen lo mismo con una variable, y ahí el compilador deja pasar el campo de más."
         }
       },
       {
@@ -491,8 +499,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test shows the limit of two loose numbers.",
-          "es": "La primera prueba muestra el límite de dos números sueltos."
+          "en": "The first test shows the swapped numbers. The next two put values in and take them out again. The last one shows that the extra name gets lost.",
+          "es": "La primera prueba muestra los números cambiados de orden. Las dos siguientes meten valores y los vuelven a sacar. La última muestra que el nombre de más se pierde."
         }
       },
       {
@@ -500,8 +508,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -520,34 +528,34 @@
     {
       "id": "M10.L1.P1",
       "question": {
-        "en": "For `type Point = { x: number; y: number }`, name the two projections and state the two equations that recover a pair.",
-        "es": "Para `type Point = { x: number; y: number }`, nombra las dos proyecciones y escribe las dos ecuaciones que recuperan un par."
+        "en": "Take `type Point = { x: number; y: number }`. What are its two projections? And which two equations say that you get out what you put in?",
+        "es": "Toma `type Point = { x: number; y: number }`. ¿Cuáles son sus dos proyecciones? ¿Y qué dos ecuaciones dicen que sacas lo que metiste?"
       },
       "answer": {
-        "en": "The projections are `p.x` and `p.y`. For `makePoint(a, b) = { x: a, y: b }`, `makePoint(a, b).x = a` and `makePoint(a, b).y = b`.",
-        "es": "Las proyecciones son `p.x` y `p.y`. Para `makePoint(a, b) = { x: a, y: b }`, `makePoint(a, b).x = a` y `makePoint(a, b).y = b`."
+        "en": "The projections are `p.x` and `p.y`. If `makePoint(a, b) = { x: a, y: b }`, the equations are `makePoint(a, b).x = a` and `makePoint(a, b).y = b`.",
+        "es": "Las proyecciones son `p.x` y `p.y`. Si `makePoint(a, b) = { x: a, y: b }`, las ecuaciones son `makePoint(a, b).x = a` y `makePoint(a, b).y = b`."
       }
     },
     {
       "id": "M10.L1.P2",
       "question": {
-        "en": "Is `number[]` a fixed binary product? Explain with a tuple and an array of different lengths.",
-        "es": "¿`number[]` es un producto binario fijo? Explica con una tupla y un arreglo de longitudes distintas."
+        "en": "Is `number[]` a product of two types? Explain it with a list of one number and a list of three.",
+        "es": "¿Es `number[]` un producto de dos tipos? Explícalo con una lista de un número y una lista de tres."
       },
       "answer": {
-        "en": "No. `number[]` can hold any length, so its length is not part of the element type. `[number, number]` is a fixed binary product; `[number, number, number]` is a different product. Use a tuple when the number of positions is part of the contract.",
-        "es": "No. `number[]` puede tener cualquier longitud, así que su longitud no forma parte del tipo de los elementos. `[number, number]` es un producto binario fijo; `[number, number, number]` es otro producto. Usa una tupla cuando el número de posiciones forma parte del contrato."
+        "en": "No. Both lists have the type `number[]`, but one has nothing at the second position and the other has something left over. `[number, number]` always has exactly two parts, and `[number, number, number]` is a different product with three. If the number of parts matters to you, use a tuple or a record.",
+        "es": "No. Las dos listas tienen el tipo `number[]`, pero a una le falta la segunda posición y a la otra le sobra algo. `[number, number]` tiene siempre exactamente dos partes, y `[number, number, number]` es otro producto, con tres. Si te importa el número de partes, usa una tupla o un registro."
       }
     },
     {
       "id": "M10.L1.P3",
       "question": {
-        "en": "What do `ageOf(makeMember(66, 35))`, `yearsOf(makeMember(66, 35))` and `canRetireMember(makeMember(66, 35))` return? What does the extra-field test show about structural typing?",
-        "es": "¿Qué devuelven `ageOf(makeMember(66, 35))`, `yearsOf(makeMember(66, 35))` y `canRetireMember(makeMember(66, 35))`? ¿Qué muestra la prueba del campo extra sobre el tipado estructural?"
+        "en": "What do `ageOf(makeMember(66, 35))`, `yearsOf(makeMember(66, 35))` and `canRetireMember(makeMember(66, 35))` give? And what did you learn from the test with the extra field?",
+        "es": "¿Qué dan `ageOf(makeMember(66, 35))`, `yearsOf(makeMember(66, 35))` y `canRetireMember(makeMember(66, 35))`? ¿Y qué has aprendido de la prueba con el campo de más?"
       },
       "answer": {
-        "en": "`66, 35` and `true`. The first two are projections; the third calls the fictional rule. The extra-field test shows that TypeScript checks the required shape, not exact object identity, and the projections ignore fields they do not read.",
-        "es": "`66, 35` y `true`. Las dos primeras son proyecciones; la tercera llama a la regla ficticia. La prueba del campo extra muestra que TypeScript comprueba la forma requerida, no la identidad exacta del objeto, y las proyecciones ignoran los campos que no leen."
+        "en": "They give `66`, `35` and `true`. The first two take out what you put in, and the third applies the fictional rule. The extra field shows that TypeScript asks \"is everything I need here?\" and not \"is this exactly a member?\". Whatever a function doesn't read, it ignores.",
+        "es": "Dan `66`, `35` y `true`. Las dos primeras sacan lo que metiste, y la tercera aplica la regla ficticia. El campo de más muestra que TypeScript pregunta «¿está aquí todo lo que necesito?» y no «¿es esto exactamente un miembro?». Lo que una función no lee, no lo tiene en cuenta."
       }
     }
   ]

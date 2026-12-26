@@ -125,16 +125,16 @@
   },
   "objectives": [
     {
-      "en": "Say what a predicate is, and apply one to a member.",
-      "es": "Decir qué es un predicado y aplicar uno a un miembro."
+      "en": "Ask the same yes-or-no question of every member with a predicate.",
+      "es": "Hacerle la misma pregunta de sí o no a cada miembro con un predicado."
     },
     {
-      "en": "Read a loop over a list as \"for all\" or \"there exists\", and give the result for an empty list.",
-      "es": "Leer un bucle sobre una lista como «para todo» o «existe», y dar el resultado con una lista vacía."
+      "en": "Answer \"all of them?\" and \"at least one?\" for a list, even for an empty one.",
+      "es": "Responder «¿todos?» y «¿al menos uno?» para una lista, incluso para una vacía."
     },
     {
-      "en": "Use a type predicate to narrow a union, and say what the guard does not prove.",
-      "es": "Usar un predicado de tipo para estrechar una unión, y decir qué no demuestra la guarda."
+      "en": "Teach the compiler what your check has found out, and know what it takes on trust.",
+      "es": "Enseñarle al compilador lo que ha averiguado tu comprobación, y saber qué da por bueno sin mirar."
     }
   ],
   "sections": [
@@ -145,34 +145,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"A paid case has a monthly amount. An open case has no amount. The office reports if all the members of a list, or one or more of them, can retire.\"",
-          "es": "La regla (ficticia): «Un caso pagado tiene un importe mensual. Un caso abierto no tiene importe. La oficina informa si todos los miembros de una lista, o uno o más de ellos, pueden jubilarse.»"
+          "en": "Before a school trip, somebody asks \"Has everybody got their lunch?\". To answer yes, you have to look in every bag. To answer no, one empty bag is enough. And if they ask \"Has anybody got a plaster?\", it's the other way round: one yes settles it, and only looking in every bag can give you a no.",
+          "es": "Antes de una excursión del colegio, alguien pregunta: «¿Lleváis todos la comida?». Para responder que sí, hay que mirar en todas las mochilas. Para responder que no, basta con una vacía. Y si pregunta «¿Alguien lleva una tirita?», es al revés: un sí lo resuelve, y solo mirando en todas las mochilas puedes llegar a un no."
         },
         {
-          "en": "Lesson 9.1 gave an answer for one member. Now the program needs an answer for a list, and it must read an amount that only some cases have.",
-          "es": "La lección 9.1 dio una respuesta para un miembro. Ahora el programa necesita una respuesta para una lista, y debe leer un importe que solo tienen algunos casos."
+          "en": "The rule (fictional): \"A paid case has a monthly amount. An open case has no amount. The office reports if all the members of a list, or one or more of them, can retire.\"",
+          "es": "La regla (ficticia): «Un caso pagado tiene un importe mensual. Un caso abierto no tiene importe. La oficina informa de si pueden jubilarse todos los miembros de una lista, o uno o más de ellos»."
+        },
+        {
+          "en": "In lesson 9.1 you had the answer for one member. Now you need one answer for a whole list. And there's a second problem in the rule: some cases have an amount and others don't, so before you read it you'd better check that it's there.",
+          "es": "En la lección 9.1 tenías la respuesta para un miembro. Ahora necesitas una sola respuesta para toda una lista. Y en la regla hay un segundo problema: unos casos tienen importe y otros no, así que antes de leerlo más vale comprobar que está."
         }
       ]
     },
     {
       "heading": {
-        "en": "Tell the compiler to trust you",
-        "es": "Decir al compilador que confíe en ti"
+        "en": "\"Trust me, it's there\"",
+        "es": "«Créeme, está ahí»"
       },
       "paragraphs": [
         {
-          "en": "The shortest way to the amount is a type assertion: `(pensionCase as PaidCase).monthlyAmount`. It compiles, because `as` asks for no check.",
-          "es": "El camino más corto al importe es una aserción de tipo: `(pensionCase as PaidCase).monthlyAmount`. Compila, porque `as` no pide ninguna comprobación."
+          "en": "Let's begin with the amount. The compiler won't let you read `monthlyAmount`, because an open case hasn't got one. The quickest way to silence it is `(pensionCase as PaidCase).monthlyAmount`. The word `as` says \"I know better, treat this as a paid case\". The compiler believes you and asks no questions.",
+          "es": "Empecemos por el importe. El compilador no te deja leer `monthlyAmount`, porque un caso abierto no lo tiene. La forma más rápida de hacerlo callar es `(pensionCase as PaidCase).monthlyAmount`. La palabra `as` dice «yo sé más que tú, trata esto como un caso pagado». El compilador te cree y no hace preguntas."
         },
         {
-          "en": "With an open case, the function returns `undefined`. Its type says `number`. The error then appears far from its cause, in the first addition that uses the value.",
-          "es": "Con un caso abierto, la función devuelve `undefined`. Su tipo dice `number`. El error aparece después lejos de su causa, en la primera suma que usa el valor."
+          "en": "What if you're wrong? With an open case, you read a field that isn't there and get `undefined`, while the type goes on saying `number`. Nothing breaks at that moment. It breaks later, in some sum on another page, and then you'll spend an afternoon looking for it in the wrong place.",
+          "es": "¿Y si te equivocas? Con un caso abierto, lees un campo que no está y obtienes `undefined`, mientras el tipo sigue diciendo `number`. En ese momento no se rompe nada. Se rompe más tarde, en alguna suma de otra página, y entonces pasarás una tarde buscándolo donde no está."
         }
       ],
       "predict": {
         "question": {
-          "en": "An open case has no amount. What does `assumedIncome(openCase) + 100` give?",
-          "es": "Un caso abierto no tiene importe. ¿Qué da `assumedIncome(openCase) + 100`?"
+          "en": "An open case has no amount. What do you get from `assumedIncome(openCase) + 100`?",
+          "es": "Un caso abierto no tiene importe. ¿Qué obtienes con `assumedIncome(openCase) + 100`?"
         },
         "options": [
           {
@@ -182,8 +186,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "A missing amount is `undefined`, and JavaScript does not read it as 0 in an addition.",
-              "es": "Un importe que falta es `undefined`, y JavaScript no lo lee como 0 en una suma."
+              "en": "That would be reasonable if \"nothing there\" counted as 0. But it's `undefined`, and JavaScript doesn't turn that into a 0 when you add.",
+              "es": "Sería razonable si «no hay nada» contara como 0. Pero es `undefined`, y JavaScript no lo convierte en 0 al sumar."
             }
           },
           {
@@ -193,8 +197,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The type says `number`, and the value is `undefined`. From here, each sum with this result is also `NaN`.",
-              "es": "El tipo dice `number`, y el valor es `undefined`. Desde aquí, cada suma con este resultado es también `NaN`."
+              "en": "Right. The type promised a `number`, and what came was `undefined`. From here on, every sum that touches this result turns into `NaN` as well.",
+              "es": "Eso es. El tipo prometía un `number`, y lo que llegó fue `undefined`. A partir de aquí, toda suma que toque este resultado se convierte también en `NaN`."
             }
           },
           {
@@ -204,8 +208,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The program continues with no message, so the mistake is difficult to find.",
-              "es": "El programa continúa sin mensaje, así que el error es difícil de encontrar."
+              "en": "If only it did! An error here would show you the place. The program just carries on, and that's what makes this so hard to find.",
+              "es": "¡Ojalá! Un error aquí te enseñaría el sitio. El programa simplemente sigue, y por eso cuesta tanto encontrarlo."
             }
           }
         ]
@@ -213,21 +217,25 @@
     },
     {
       "heading": {
-        "en": "Predicates, quantifiers and guards",
-        "es": "Predicados, cuantificadores y guardas"
+        "en": "One question, many members",
+        "es": "Una pregunta, muchos miembros"
       },
       "paragraphs": [
         {
-          "en": "A proposition has one truth value. A predicate waits for a value first: `meetsRule(member)` is true for some members and false for others. \"All\" and \"one or more\" then join the answers for each value of a domain `D`. They are quantifiers. Here `D` is the list.",
-          "es": "Una proposición tiene un valor de verdad. Un predicado espera primero un valor: `meetsRule(member)` es verdadero para unos miembros y falso para otros. «Todos» y «uno o más» unen después las respuestas de cada valor de un dominio `D`. Son cuantificadores. Aquí `D` es la lista."
+          "en": "\"The age is 65 or more\" isn't true or false until you say whose age. A question that waits for a value and then answers yes or no is a **predicate**. `meetsRule(member)` is one: true for some members, false for others.",
+          "es": "«La edad es 65 o más» no es verdadero ni falso hasta que dices la edad de quién. Una pregunta que espera un valor y entonces responde sí o no es un **predicado**. `meetsRule(member)` es uno: verdadero para unos miembros y falso para otros."
         },
         {
-          "en": "A loop makes each quantifier. `allMeetRule` stops at the first failure and returns `false`. `anyMeetRule` stops at the first success and returns `true`.",
-          "es": "Un bucle hace cada cuantificador. `allMeetRule` termina en el primer fallo y devuelve `false`. `anyMeetRule` termina en el primer éxito y devuelve `true`."
+          "en": "To get one answer for the whole list, you put the question to each member and join the answers. If you want to know about all of them, that's \"for all\", written `∀`. If at least one will do, that's \"there exists\", written `∃`. The two are called **quantifiers**, and the list you go through is their **domain**, `D`.",
+          "es": "Para obtener una sola respuesta para toda la lista, le haces la pregunta a cada miembro y unes las respuestas. Si quieres saberlo de todos, eso es «para todo», que se escribe `∀`. Si te basta con uno, eso es «existe», que se escribe `∃`. Los dos se llaman **cuantificadores**, y la lista que recorres es su **dominio**, `D`."
         },
         {
-          "en": "A type predicate is a predicate that also informs the compiler. After `if (isPaid(pensionCase))`, the compiler narrows the union to `PaidCase` and permits `monthlyAmount`.",
-          "es": "Un predicado de tipo es un predicado que también informa al compilador. Después de `if (isPaid(pensionCase))`, el compilador estrecha la unión a `PaidCase` y permite `monthlyAmount`."
+          "en": "The code does what you did with the bags. `allMeetRule` goes through the list and stops at the first member who fails, because then the answer is no. If it reaches the end, nobody has failed, so it's yes. `anyMeetRule` is its mirror image: it stops at the first success.",
+          "es": "El código hace lo mismo que tú con las mochilas. `allMeetRule` recorre la lista y se detiene en el primer miembro que falla, porque entonces la respuesta es no. Si llega al final, no ha fallado nadie, así que es sí. `anyMeetRule` es su imagen en el espejo: se detiene en el primero que cumple."
+        },
+        {
+          "en": "Now back to the amount. Instead of telling the compiler to trust you, you can ask first and let it listen to the answer. `isPaid` is an ordinary yes-or-no question, but its return type is special: `pensionCase is PaidCase`. That's called a **type predicate**. After `if (isPaid(pensionCase))`, the compiler knows that it's a paid case, and it lets you read `monthlyAmount`. A function used in this way is a **guard**.",
+          "es": "Volvamos al importe. En vez de decirle al compilador que se fíe de ti, puedes preguntar primero y dejar que escuche la respuesta. `isPaid` es una pregunta normal de sí o no, pero su tipo de retorno es especial: `pensionCase is PaidCase`. Eso se llama **predicado de tipo**. Después de `if (isPaid(pensionCase))`, el compilador sabe que es un caso pagado y te deja leer `monthlyAmount`. Una función que se usa así es una **guarda**."
         }
       ],
       "statements": [
@@ -239,8 +247,8 @@
           },
           "formula": "P : D → {true, false}",
           "meaning": {
-            "en": "A function from a value to a truth value.",
-            "es": "Una función de un valor a un valor de verdad."
+            "en": "A question that takes a value and answers yes or no.",
+            "es": "Una pregunta que recibe un valor y responde sí o no."
           }
         },
         {
@@ -251,8 +259,8 @@
           },
           "formula": "∀x ∈ D. P(x)",
           "meaning": {
-            "en": "`P` is true for each value of `D`. One failure refutes it.",
-            "es": "`P` es verdadero para cada valor de `D`. Un fallo lo refuta."
+            "en": "`P` is true for every value in `D`. A single failure is enough to refute it.",
+            "es": "`P` es verdadero para todos los valores de `D`. Basta un solo fallo para refutarlo."
           }
         },
         {
@@ -263,8 +271,8 @@
           },
           "formula": "∃x ∈ D. P(x)",
           "meaning": {
-            "en": "`P` is true for one value of `D` or more. One success proves it.",
-            "es": "`P` es verdadero para un valor de `D` o más. Un éxito lo demuestra."
+            "en": "`P` is true for at least one value in `D`. A single success is enough to prove it.",
+            "es": "`P` es verdadero para al menos un valor de `D`. Basta un solo acierto para demostrarlo."
           }
         },
         {
@@ -274,15 +282,15 @@
             "es": "Predicado de tipo"
           },
           "meaning": {
-            "en": "The return type `pensionCase is PaidCase`. If the function returns `true`, the compiler reads the argument as a `PaidCase`.",
-            "es": "El tipo de retorno `pensionCase is PaidCase`. Si la función devuelve `true`, el compilador lee el argumento como un `PaidCase`."
+            "en": "The return type `pensionCase is PaidCase`. When the function says `true`, the compiler treats the argument as a `PaidCase` from then on.",
+            "es": "El tipo de retorno `pensionCase is PaidCase`. Cuando la función dice `true`, el compilador trata el argumento como un `PaidCase` a partir de ahí."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "The list has a member of 66 and a member of 64, and the two have 35 years. The predicate gives one truth value for each. \"All\" joins them with `&&`, and \"one or more\" joins them with `||`.",
-          "es": "La lista tiene un miembro de 66 y un miembro de 64, y los dos tienen 35 años de cotización. El predicado da un valor de verdad para cada uno. «Todos» los une con `&&`, y «uno o más» los une con `||`."
+          "en": "Two members, aged 66 and 64, both with 35 years. The predicate gives one answer for each. \"All\" joins the answers with `&&`, and \"at least one\" joins them with `||`.",
+          "es": "Dos miembros, de 66 y 64 años, los dos con 35 años de aportación. El predicado da una respuesta para cada uno. «Todos» une las respuestas con `&&`, y «al menos uno» las une con `||`."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -361,8 +369,8 @@
         },
         "check": {
           "question": {
-            "en": "The list has the ages 64, 66 and 67, all with 35 years. How many members does `allMeetRule` read before it stops?",
-            "es": "La lista tiene las edades 64, 66 y 67, todas con 35 años de cotización. ¿Cuántos miembros lee `allMeetRule` antes de parar?"
+            "en": "The list has members aged 64, 66 and 67, all with 35 years. How many of them does `allMeetRule` look at before it stops?",
+            "es": "La lista tiene miembros de 64, 66 y 67 años, todos con 35 años de aportación. ¿A cuántos mira `allMeetRule` antes de detenerse?"
           },
           "options": [
             {
@@ -372,8 +380,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The first member fails, and one failure is sufficient to refute \"all\".",
-                "es": "El primer miembro falla, y un fallo es suficiente para refutar «todos»."
+                "en": "Right. The first one already fails, and after that no other member can turn the answer back into a yes.",
+                "es": "Eso es. El primero ya falla, y después ningún otro miembro puede volver a convertir la respuesta en un sí."
               }
             },
             {
@@ -383,8 +391,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the number for `anyMeetRule`, which stops at the first success.",
-                "es": "Este es el número para `anyMeetRule`, que para en el primer éxito."
+                "en": "That's where `anyMeetRule` would stop, because the second member is its first success. `allMeetRule` is looking for a failure.",
+                "es": "Ahí se detendría `anyMeetRule`, porque el segundo miembro es su primer acierto. `allMeetRule` busca un fallo."
               }
             },
             {
@@ -394,8 +402,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The loop reads all the members only when each one meets the rule, or when only the last fails.",
-                "es": "El bucle lee todos los miembros solo cuando cada uno cumple la regla, o cuando solo falla el último."
+                "en": "It would go right through if everybody met the rule, or if only the last one failed. Here it finds a failure much earlier.",
+                "es": "La recorrería entera si todos cumplieran la regla, o si solo fallara el último. Aquí encuentra un fallo mucho antes."
               }
             }
           ]
@@ -404,25 +412,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "What the guard doesn't see",
+        "es": "Lo que la guarda no ve"
       },
       "paragraphs": [
         {
-          "en": "The compiler rejects `pensionCase.monthlyAmount` before the guard. After the guard, it accepts the same code.",
-          "es": "El compilador rechaza `pensionCase.monthlyAmount` antes de la guarda. Después de la guarda, acepta el mismo código."
+          "en": "Before the guard, the compiler refuses `pensionCase.monthlyAmount`. After it, it accepts the very same words. That's the compiler listening to your question.",
+          "es": "Antes de la guarda, el compilador rechaza `pensionCase.monthlyAmount`. Después de ella, acepta exactamente las mismas palabras. Es el compilador escuchando tu pregunta."
         },
         {
-          "en": "The tests run the two quantifiers with a list that passes, a list that fails and an empty list. They run the guard with a paid case and an open case.",
-          "es": "Las pruebas ejecutan los dos cuantificadores con una lista que cumple, una lista que falla y una lista vacía. Ejecutan la guarda con un caso pagado y un caso abierto."
+          "en": "The tests try both quantifiers with a list that passes, a list that fails and an empty one. They try the guard with a paid case and with an open one.",
+          "es": "Las pruebas ensayan los dos cuantificadores con una lista que cumple, una que falla y una vacía. Ensayan la guarda con un caso pagado y con uno abierto."
         },
         {
-          "en": "The guard reads only `status`. A record with `status: 'paid'` and no amount passes, and the result is `undefined`. A type predicate is your promise, not a proof. Check each field of data that comes from outside.",
-          "es": "La guarda lee solo `status`. Un registro con `status: 'paid'` y sin importe pasa, y el resultado es `undefined`. Un predicado de tipo es tu promesa, no una demostración. Comprueba cada campo de los datos que vienen de fuera."
+          "en": "But the guard only looks at `status`. If a record arrives with `status: 'paid'` and no amount, it gets through, and you're back to `undefined`. The compiler doesn't check whether your question really proves what you say it proves. A type predicate is a promise that you make. For data from outside, check every field you're going to use, as in lesson 6.2.",
+          "es": "Pero la guarda solo mira `status`. Si llega un registro con `status: 'paid'` y sin importe, pasa, y vuelves a tener `undefined`. El compilador no comprueba si tu pregunta demuestra de verdad lo que tú dices que demuestra. Un predicado de tipo es una promesa que haces tú. Con datos de fuera, comprueba todos los campos que vayas a usar, como en la lección 6.2."
         },
         {
-          "en": "For an empty list, `allMeetRule` gives `true` and `anyMeetRule` gives `false`. This is the result of the loops. The book \"forall x\" requires a domain with one member or more, so it does not define this case.",
-          "es": "Para una lista vacía, `allMeetRule` da `true` y `anyMeetRule` da `false`. Este es el resultado de los bucles. El libro «forall x» exige un dominio con un miembro o más, así que no define este caso."
+          "en": "And what about an empty list? `allMeetRule([])` gives `true`, which feels strange at first. But who has failed? Nobody. And `anyMeetRule([])` gives `false`, because nobody has succeeded either. That's simply how the loops behave. The logic book we use, \"forall x\", avoids the question: it asks for a domain with at least one member.",
+          "es": "¿Y una lista vacía? `allMeetRule([])` da `true`, y al principio resulta extraño. Pero ¿quién ha fallado? Nadie. Y `anyMeetRule([])` da `false`, porque tampoco ha cumplido nadie. Así se comportan los bucles, sin más. El libro de lógica que usamos, «forall x», evita la pregunta: pide un dominio con al menos un miembro."
         }
       ],
       "evidence": [
@@ -435,8 +443,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a type assertion with a guard, and write the two quantifiers.",
-      "es": "Continúa en pension-lab. Compara una aserción de tipo con una guarda, y escribe los dos cuantificadores."
+      "en": "In `pension-lab`, compare \"trust me\" with a real question, and write the two loops.",
+      "es": "En `pension-lab`, compara el «créeme» con una pregunta de verdad y escribe los dos bucles."
     },
     "steps": [
       {
@@ -444,7 +452,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -453,8 +461,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The word `as` stops the check of the compiler.",
-          "es": "La palabra `as` detiene la comprobación del compilador."
+          "en": "The word `as` tells the compiler to stop asking.",
+          "es": "La palabra `as` le dice al compilador que deje de preguntar."
         }
       },
       {
@@ -462,8 +470,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "One predicate for a member, two quantifiers for a list, one guard for a case.",
-          "es": "Un predicado para un miembro, dos cuantificadores para una lista, una guarda para un caso."
+          "en": "Read it in three parts. `meetsRule` is the question for one member. The two loops ask it of a whole list, and each one stops as soon as it knows the answer. `isPaid` is the guard, and `monthlyIncome` uses it before it touches the amount.",
+          "es": "Léelo en tres partes. `meetsRule` es la pregunta para un miembro. Los dos bucles se la hacen a una lista entera, y cada uno se detiene en cuanto sabe la respuesta. `isPaid` es la guarda, y `monthlyIncome` la usa antes de tocar el importe."
         }
       },
       {
@@ -471,8 +479,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Without the guard, the compiler rejects the amount.",
-          "es": "Sin la guarda, el compilador rechaza el importe."
+          "en": "An error on purpose: here nobody has asked, so the compiler doesn't let you read the amount.",
+          "es": "Un error a propósito: aquí nadie ha preguntado, así que el compilador no te deja leer el importe."
         }
       },
       {
@@ -480,8 +488,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first and the last test show the two unsafe reads.",
-          "es": "La primera y la última prueba muestran las dos lecturas inseguras."
+          "en": "The first and the last test show the two ways to end up with `undefined`: not asking at all, and asking about too little.",
+          "es": "La primera y la última prueba muestran las dos formas de acabar con `undefined`: no preguntar nada y preguntar demasiado poco."
         }
       },
       {
@@ -489,8 +497,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -509,34 +517,34 @@
     {
       "id": "M09.L2.P1",
       "question": {
-        "en": "The array is `[{ age: 66, contributionYears: 35 }, { age: 64, contributionYears: 35 }, { age: 66, contributionYears: 29 }]`. What do `allMeetRule` and `anyMeetRule` return, and why?",
-        "es": "El arreglo es `[{ age: 66, contributionYears: 35 }, { age: 64, contributionYears: 35 }, { age: 66, contributionYears: 29 }]`. ¿Qué devuelven `allMeetRule` y `anyMeetRule`, y por qué?"
+        "en": "The list is `[{ age: 66, contributionYears: 35 }, { age: 64, contributionYears: 35 }, { age: 66, contributionYears: 29 }]`. What do `allMeetRule` and `anyMeetRule` give, and after which member do they know?",
+        "es": "La lista es `[{ age: 66, contributionYears: 35 }, { age: 64, contributionYears: 35 }, { age: 66, contributionYears: 29 }]`. ¿Qué dan `allMeetRule` y `anyMeetRule`, y después de qué miembro lo saben?"
       },
       "answer": {
-        "en": "`allMeetRule` returns `false`: two members fail. `anyMeetRule` returns `true`: the first member passes. One failure refutes the for-all claim; one success proves the there-exists claim.",
-        "es": "`allMeetRule` devuelve `false`: dos miembros fallan. `anyMeetRule` devuelve `true`: el primer miembro cumple. Un fallo refuta la afirmación «para todo»; un éxito demuestra la afirmación «existe»."
+        "en": "`allMeetRule` gives `false`, and it knows after the second member, who is too young. `anyMeetRule` gives `true`, and it knows at once, because the first member meets the rule.",
+        "es": "`allMeetRule` da `false`, y lo sabe después del segundo miembro, que es demasiado joven. `anyMeetRule` da `true`, y lo sabe enseguida, porque el primer miembro cumple la regla."
       }
     },
     {
       "id": "M09.L2.P2",
       "question": {
-        "en": "What do `allMeetRule([])` and `anyMeetRule([])` return? Is the empty array a first-order domain in the cited book?",
-        "es": "¿Qué devuelven `allMeetRule([])` y `anyMeetRule([])`? ¿El arreglo vacío es un dominio de primer orden en el libro citado?"
+        "en": "What do `allMeetRule([])` and `anyMeetRule([])` give? Can you use the logic book to justify it?",
+        "es": "¿Qué dan `allMeetRule([])` y `anyMeetRule([])`? ¿Puedes usar el libro de lógica para justificarlo?"
       },
       "answer": {
-        "en": "`true` and `false`: no member fails and no member passes. The empty array is a programming boundary. The book requires a first-order domain to have at least one member, so the loop result does not define a quantifier over an empty domain.",
-        "es": "`true` y `false`: ningún miembro falla y ningún miembro cumple. El arreglo vacío es un límite de programación. El libro exige que un dominio de primer orden tenga al menos un miembro, así que el resultado del bucle no define un cuantificador sobre un dominio vacío."
+        "en": "`true` and `false`: nobody fails, and nobody succeeds. You can't use the book, though, because it wants a domain with at least one member. The result comes from how the loops are written, so if an empty list can turn up in your report, decide what it should say.",
+        "es": "`true` y `false`: nadie falla y nadie cumple. Pero no puedes usar el libro, porque pide un dominio con al menos un miembro. El resultado sale de cómo están escritos los bucles, así que, si en tu informe puede aparecer una lista vacía, decide qué debe decir."
       }
     },
     {
       "id": "M09.L2.P3",
       "question": {
-        "en": "An untrusted record has `status: \"paid\"` but no `monthlyAmount`. `isPaid` returns `true`. What does `monthlyIncome` return, and what does this show about the type predicate?",
-        "es": "Un registro no confiable tiene `status: \"paid\"` pero no tiene `monthlyAmount`. `isPaid` devuelve `true`. ¿Qué devuelve `monthlyIncome` y qué muestra esto sobre el predicado de tipo?"
+        "en": "A record from another office has `status: \"paid\"` but no `monthlyAmount`, and `isPaid` gives `true`. What does `monthlyIncome` give? What have you learned about type predicates?",
+        "es": "Un registro de otra oficina tiene `status: \"paid\"` pero no tiene `monthlyAmount`, e `isPaid` da `true`. ¿Qué da `monthlyIncome`? ¿Qué has aprendido sobre los predicados de tipo?"
       },
       "answer": {
-        "en": "`monthlyIncome` reads the missing property and returns `undefined` at runtime, although its declared type is `number`. `isPaid` checks only the tag. A type predicate is a programmer's claim; it does not validate every field. Check every field or validate the data before the call.",
-        "es": "`monthlyIncome` lee la propiedad ausente y devuelve `undefined` en ejecución, aunque su tipo declarado sea `number`. `isPaid` comprueba solo la etiqueta. Un predicado de tipo es una afirmación del programador; no valida todos los campos. Comprueba cada campo o valida el dato antes de la llamada."
+        "en": "It gives `undefined`, although its type promises a `number`. `isPaid` only looked at the status and drew a conclusion about the whole record. The compiler took your word for it. So when the data comes from outside, ask about each field that you need.",
+        "es": "Da `undefined`, aunque su tipo promete un `number`. `isPaid` solo miró el estado y sacó una conclusión sobre todo el registro. El compilador se fio de tu palabra. Así que, cuando los datos vienen de fuera, pregunta por cada campo que necesites."
       }
     }
   ]
