@@ -789,16 +789,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Say what Node.js, npm and the TypeScript compiler each do in this course. A machine prints `v22.9.0` for `node -v`, and the course needs 22.11.0 or newer. Compare the two versions and say what you do next. Say what `node -v` changes on the machine.",
-        "es": "Di qué hace cada uno en este curso: Node.js, npm y el compilador de TypeScript. Una máquina imprime `v22.9.0` con `node -v`, y el curso necesita 22.11.0 o posterior. Compara las dos versiones y di qué haces después. Di qué cambia `node -v` en la máquina."
+        "en": "Explain what each of these does in this course: Node.js, npm and the TypeScript compiler. Then look at this case. On one machine, `node -v` prints `v22.9.0`, and the course needs 22.11.0 or newer. Compare the two versions and say what you'd do next. Does running `node -v` change anything on that machine?",
+        "es": "Explica qué hace cada uno en este curso: Node.js, npm y el compilador de TypeScript. Después mira este caso. En una máquina, `node -v` muestra `v22.9.0`, y el curso necesita 22.11.0 o posterior. Compara las dos versiones y di qué harías a continuación. ¿Cambia algo en esa máquina al ejecutar `node -v`?"
       },
       "solution": {
-        "en": "Node.js runs JavaScript outside a browser. npm installs the packages that the project needs. The compiler checks types and writes JavaScript. The major numbers are equal; the minor number 9 is less than 11, so the version is too old. Stop and install a supported version. `node -v` only prints a version; it changes nothing.",
-        "es": "Node.js ejecuta JavaScript fuera de un navegador. npm instala los paquetes que el proyecto necesita. El compilador comprueba tipos y escribe JavaScript. Los números mayores son iguales; el número menor 9 es menor que 11, así que la versión es demasiado antigua. Detente e instala una versión compatible. `node -v` solo imprime una versión; no cambia nada."
+        "en": "Node.js runs JavaScript outside a browser. npm fetches the packages that the project needs. The compiler checks the types and writes JavaScript. As for the versions, the first numbers are both 22, so the second ones decide: 9 is less than 11, and this Node.js is too old. Stop and install a newer one. `node -v` changes nothing, because it only prints a number.",
+        "es": "Node.js ejecuta JavaScript fuera de un navegador. npm trae los paquetes que necesita el proyecto. El compilador comprueba los tipos y escribe JavaScript. En cuanto a las versiones, los primeros números son 22 en las dos, así que deciden los segundos: 9 es menor que 11, y este Node.js es demasiado antiguo. Para e instala uno más nuevo. `node -v` no cambia nada, porque solo muestra un número."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that Node.js runs JavaScript. Says that npm installs packages. Compares 9 with 11 as numbers. Says that a version check changes nothing.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que Node.js ejecuta JavaScript. Dice que npm instala paquetes. Compara 9 con 11 como números. Dice que leer una versión no cambia nada."
+        "en": "A complete answer does four things. You say that Node.js runs JavaScript. You say that npm installs packages. You compare 9 with 11 as whole numbers. You see that reading a version changes nothing.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que Node.js ejecuta JavaScript. Dices que npm instala paquetes. Comparas 9 con 11 como números enteros. Ves que leer una versión no cambia nada."
       },
       "fixtures": [
         "M02-VERSION-ACCEPTABLE",
@@ -806,8 +806,8 @@
       ],
       "hints": [
         {
-          "en": "Compare the minor numbers as numbers, not as text.",
-          "es": "Compara los números menores como números, no como texto."
+          "en": "A version is three whole numbers with dots between them. Compare the second ones here.",
+          "es": "Una versión son tres números enteros separados por puntos. Aquí compara los segundos."
         }
       ]
     },
@@ -834,16 +834,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Read `npx --yes typescript@7.1.2 --version`. Name the package, the version, and the meaning of `--yes`. Say what the command prints and whether it changes `package.json`. Then compare it with `npm install typescript@7.1.2`.",
-        "es": "Lee `npx --yes typescript@7.1.2 --version`. Nombra el paquete, la versión y el significado de `--yes`. Di qué imprime el comando y si cambia `package.json`. Luego compáralo con `npm install typescript@7.1.2`."
+        "en": "Read this command piece by piece: `npx --yes typescript@7.1.2 --version`. Which package is it, which version, and what is `--yes` for? What does the command print, and does your `package.json` change? Now compare it with `npm install typescript@7.1.2`. What's different afterwards?",
+        "es": "Lee este comando por partes: `npx --yes typescript@7.1.2 --version`. ¿Qué paquete es, qué versión y para qué sirve `--yes`? ¿Qué muestra el comando y cambia tu `package.json`? Ahora compáralo con `npm install typescript@7.1.2`. ¿Qué es distinto después?"
       },
       "solution": {
-        "en": "The package is `typescript` and the version is 7.1.2. `--yes` accepts the question about the download. The command prints `Version 7.1.2`. It runs a tool from the cache and does not change `package.json`. `npm install` puts the package in `node_modules` and records it in `package.json` and in the lockfile.",
-        "es": "El paquete es `typescript` y la versión es 7.1.2. `--yes` acepta la pregunta sobre la descarga. El comando imprime `Version 7.1.2`. Ejecuta una herramienta desde la caché y no cambia `package.json`. `npm install` coloca el paquete en `node_modules` y lo registra en `package.json` y en el archivo de bloqueo."
+        "en": "The package is `typescript` and the version is 7.1.2. `--yes` answers the question about the download in advance. The command prints `Version 7.1.2`. It uses the npm cache, so your `package.json` doesn't change. `npm install` is different: it puts the package in `node_modules` and writes it down in `package.json` and in the lockfile, so from then on it belongs to the project.",
+        "es": "El paquete es `typescript` y la versión es 7.1.2. `--yes` responde por adelantado a la pregunta sobre la descarga. El comando muestra `Version 7.1.2`. Usa la caché de npm, así que tu `package.json` no cambia. `npm install` es distinto: pone el paquete en `node_modules` y lo anota en `package.json` y en el archivo de bloqueo, así que desde entonces forma parte del proyecto."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Names the package and its version. Explains `--yes`. Says that `npx` does not change `package.json`. Says where `npm install` puts and records the package.",
-        "es": "Una respuesta completa cumple cuatro criterios. Nombra el paquete y su versión. Explica `--yes`. Dice que `npx` no cambia `package.json`. Dice dónde `npm install` coloca y registra el paquete."
+        "en": "A complete answer does four things. You name the package and its version. You explain what `--yes` is for. You say that `npx` leaves `package.json` alone. You say where `npm install` puts the package and where it writes it down.",
+        "es": "Una respuesta completa hace cuatro cosas. Nombras el paquete y su versión. Explicas para qué sirve `--yes`. Dices que `npx` no toca `package.json`. Dices dónde pone `npm install` el paquete y dónde lo anota."
       },
       "fixtures": [
         "M02-COMPILER-VERSION-LINE",
@@ -851,8 +851,8 @@
       ],
       "hints": [
         {
-          "en": "One command runs a tool. The other records a dependency.",
-          "es": "Un comando ejecuta una herramienta. El otro registra una dependencia."
+          "en": "One of them uses a tool and forgets it. The other one adds it to the project.",
+          "es": "Uno usa una herramienta y se olvida de ella. El otro la añade al proyecto."
         }
       ]
     },
@@ -879,16 +879,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A team wants one command for the check of a pension rule. `package.json` has `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explain the key and the value of a script. Write the entry for a script with the key `rule` that runs `node rule.js`. Say why a named command is better than a command in the shell history.",
-        "es": "Un equipo quiere un solo comando para comprobar una regla de pensión. `package.json` tiene `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explica la clave y el valor de un script. Escribe la entrada de un script con la clave `rule` que ejecuta `node rule.js`. Di por qué un comando con nombre es mejor que un comando en el historial de la shell."
+        "en": "Your team wants one short command to check a pension rule. This is part of the `package.json`: `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explain what the left side and the right side of each entry are. Write a new entry called `rule` that runs `node rule.js`. And why is this better than leaving the command in your terminal's history?",
+        "es": "Tu equipo quiere un comando corto para comprobar una regla de pensión. Esto es parte del `package.json`: `\"scripts\": { \"check\": \"node -v\", \"total\": \"echo 42\" }`. Explica qué es la parte izquierda y qué es la derecha de cada entrada. Escribe una entrada nueva llamada `rule` que ejecute `node rule.js`. ¿Y por qué es mejor esto que dejar el comando en el historial de tu terminal?"
       },
       "solution": {
-        "en": "The key is the script name. The value is the command. The entry is `\"rule\": \"node rule.js\"`, and `npm run rule` runs it. The name is in `package.json`, so each machine and each teammate runs the same command. A shell history stays on one machine.",
-        "es": "La clave es el nombre del script. El valor es el comando. La entrada es `\"rule\": \"node rule.js\"`, y `npm run rule` la ejecuta. El nombre está en `package.json`, así que cada máquina y cada persona del equipo ejecuta el mismo comando. El historial de la shell queda en una sola máquina."
+        "en": "On the left is the name, and on the right is the command. The new entry is `\"rule\": \"node rule.js\"`, and you run it with `npm run rule`. Because it's written in `package.json`, everybody who has the project has the command, on every machine. Your terminal's history stays on yours.",
+        "es": "A la izquierda está el nombre y a la derecha el comando. La entrada nueva es `\"rule\": \"node rule.js\"`, y la ejecutas con `npm run rule`. Como está escrita en `package.json`, todo el que tenga el proyecto tiene el comando, en cualquier máquina. El historial de tu terminal se queda en la tuya."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the key is the name. Says that the value is the command. Writes a valid JSON entry for `rule`. Says that the project records the command for all machines.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que la clave es el nombre. Dice que el valor es el comando. Escribe una entrada JSON válida para `rule`. Dice que el proyecto registra el comando para todas las máquinas."
+        "en": "A complete answer does four things. You say that the left side is the name. You say that the right side is the command. You write a valid JSON entry for `rule`. You say that everybody who has the project has the command too.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que la parte izquierda es el nombre. Dices que la parte derecha es el comando. Escribes una entrada JSON válida para `rule`. Dices que quien tiene el proyecto tiene también el comando."
       },
       "fixtures": [
         "M02-RUN-CHECK-COMMAND",
@@ -896,8 +896,8 @@
       ],
       "hints": [
         {
-          "en": "npm run needs the key, not the value.",
-          "es": "npm run necesita la clave, no el valor."
+          "en": "After `npm run` you write the name of the script, not the command behind it.",
+          "es": "Después de `npm run` escribes el nombre del script, no el comando que hay detrás."
         }
       ]
     },
@@ -925,16 +925,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`package.json` asks for `\"typescript\": \"^7.0.2\"`. The lockfile records 7.0.2. The registry then publishes 7.1.0. Explain what the caret permits, which version a plain `npm install` uses, and why the lockfile belongs in the project history.",
-        "es": "`package.json` pide `\"typescript\": \"^7.0.2\"`. El archivo de bloqueo registra 7.0.2. Después el registro publica 7.1.0. Explica qué permite el acento circunflejo, qué versión usa un `npm install` simple y por qué el archivo de bloqueo pertenece al historial del proyecto."
+        "en": "The `package.json` asks for `\"typescript\": \"^7.0.2\"`, and the lockfile says 7.0.2. Then version 7.1.0 is published. What does the caret allow? Which version does a plain `npm install` use now, and why? And why should the lockfile be kept in the project's history?",
+        "es": "El `package.json` pide `\"typescript\": \"^7.0.2\"`, y el archivo de bloqueo dice 7.0.2. Después se publica la versión 7.1.0. ¿Qué permite el acento circunflejo? ¿Qué versión usa ahora un simple `npm install`, y por qué? ¿Y por qué hay que guardar el archivo de bloqueo en el historial del proyecto?"
       },
       "solution": {
-        "en": "The caret permits 7.0.2 and later versions with the same major number 7, so 7.1.0 is in the range. The lockfile version satisfies the range, so `npm install` uses 7.0.2. The lockfile records the exact tree. With the file in the project history, each machine installs that same tree.",
-        "es": "El acento circunflejo permite 7.0.2 y versiones posteriores con el mismo número mayor 7, así que 7.1.0 está en el rango. La versión del archivo de bloqueo cumple el rango, así que `npm install` usa 7.0.2. El archivo de bloqueo registra el árbol exacto. Con el archivo en el historial del proyecto, cada máquina instala ese mismo árbol."
+        "en": "The caret allows 7.0.2 and any later version whose first number is still 7, so 7.1.0 fits. But npm looks at the lockfile, and 7.0.2 fits the range as well, so `npm install` uses 7.0.2. The lockfile records the exact tree. If you keep it in the project's history, every machine can build that same tree, today or next year.",
+        "es": "El acento circunflejo permite 7.0.2 y cualquier versión posterior cuyo primer número siga siendo 7, así que 7.1.0 cabe. Pero npm mira el archivo de bloqueo, y 7.0.2 también cabe en el rango, así que `npm install` usa 7.0.2. El archivo de bloqueo registra el árbol exacto. Si lo guardas en el historial del proyecto, todas las máquinas pueden construir ese mismo árbol, hoy o el año que viene."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Explains what the caret permits. Says that the lockfile version wins when it satisfies the range. Says that the lockfile records an exact tree. Gives a reason to keep the lockfile with the project.",
-        "es": "Una respuesta completa cumple cuatro criterios. Explica qué permite el acento circunflejo. Dice que la versión bloqueada gana cuando cumple el rango. Dice que el archivo de bloqueo registra un árbol exacto. Da una razón para guardar el archivo de bloqueo con el proyecto."
+        "en": "A complete answer does four things. You explain what the caret allows. You say that the locked version wins as long as it fits the range. You say that the lockfile records an exact tree. You give a reason to keep the lockfile with the project.",
+        "es": "Una respuesta completa hace cuatro cosas. Explicas qué permite el acento circunflejo. Dices que gana la versión bloqueada mientras quepa en el rango. Dices que el archivo de bloqueo registra un árbol exacto. Das una razón para guardar el archivo de bloqueo con el proyecto."
       },
       "fixtures": [
         "M02-INSTALLED-VERSION",
@@ -942,8 +942,8 @@
       ],
       "hints": [
         {
-          "en": "First ask whether the locked version is in the range.",
-          "es": "Primero pregunta si la versión bloqueada está en el rango."
+          "en": "Start with this question: does the version in the lockfile fit the range?",
+          "es": "Empieza por esta pregunta: ¿cabe en el rango la versión del archivo de bloqueo?"
         }
       ]
     },
@@ -969,16 +969,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A build server must install the recorded tree and nothing else. Compare `npm install` with `npm ci` on three points: the lockfile that each needs, the folder that `npm ci` removes, and the result when the lockfile and `package.json` do not agree. Say which command changes the tree and which command rebuilds it.",
-        "es": "Un servidor de compilación debe instalar el árbol registrado y nada más. Compara `npm install` con `npm ci` en tres puntos: el archivo de bloqueo que necesita cada uno, la carpeta que `npm ci` elimina y el resultado cuando el archivo de bloqueo y `package.json` no coinciden. Di qué comando cambia el árbol y cuál lo reconstruye."
+        "en": "A server has to install exactly the tree that was recorded, and nothing else. Compare `npm install` with `npm ci`. Do they both need a lockfile? Which folder does `npm ci` delete first? What happens when the lockfile and `package.json` disagree? To finish, say which command you'd use to change the tree and which one to rebuild it.",
+        "es": "Un servidor tiene que instalar exactamente el árbol registrado, y nada más. Compara `npm install` con `npm ci`. ¿Necesitan los dos un archivo de bloqueo? ¿Qué carpeta borra primero `npm ci`? ¿Qué pasa cuando el archivo de bloqueo y `package.json` no coinciden? Para terminar, di qué comando usarías para cambiar el árbol y cuál para reconstruirlo."
       },
       "solution": {
-        "en": "`npm ci` needs a lockfile. It removes `node_modules` first and does not write `package.json` or the lockfile. When the two files do not agree, it stops with an error. `npm install` can work without a lockfile and can update it. Use `npm install` to change the tree and `npm ci` to rebuild it.",
-        "es": "`npm ci` necesita un archivo de bloqueo. Elimina primero `node_modules` y no escribe `package.json` ni el archivo de bloqueo. Cuando los dos archivos no coinciden, se detiene con un error. `npm install` puede trabajar sin archivo de bloqueo y puede actualizarlo. Usa `npm install` para cambiar el árbol y `npm ci` para reconstruirlo."
+        "en": "`npm ci` needs a lockfile, while `npm install` can work without one and will write it. `npm ci` deletes `node_modules` first and never writes to `package.json` or the lockfile. If the two files disagree, it stops with an error. So use `npm install` to change the tree and `npm ci` to rebuild it.",
+        "es": "`npm ci` necesita un archivo de bloqueo, mientras que `npm install` puede trabajar sin él y lo escribe. `npm ci` borra primero `node_modules` y nunca escribe en `package.json` ni en el archivo de bloqueo. Si los dos archivos no coinciden, se detiene con un error. Así que usa `npm install` para cambiar el árbol y `npm ci` para reconstruirlo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that `npm ci` needs the lockfile. Names the folder that `npm ci` removes. Says that a mismatch gives an error. Says when to use each command.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que `npm ci` necesita el archivo de bloqueo. Nombra la carpeta que `npm ci` elimina. Dice que una diferencia da un error. Dice cuándo usar cada comando."
+        "en": "A complete answer does four things. You say that `npm ci` needs the lockfile. You name the folder that `npm ci` deletes. You say that a disagreement gives an error. You say when to use each command.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que `npm ci` necesita el archivo de bloqueo. Nombras la carpeta que borra `npm ci`. Dices que un desacuerdo da un error. Dices cuándo usar cada comando."
       },
       "fixtures": [
         "M02-CI-WITHOUT-LOCKFILE",
@@ -986,8 +986,8 @@
       ],
       "hints": [
         {
-          "en": "One command is frozen. Which one?",
-          "es": "Un comando está congelado. ¿Cuál?"
+          "en": "One of the two commands may change your files, and the other one never does.",
+          "es": "Uno de los dos comandos puede cambiar tus archivos y el otro no lo hace nunca."
         }
       ]
     },

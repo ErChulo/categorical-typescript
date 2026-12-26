@@ -128,16 +128,16 @@
   },
   "objectives": [
     {
-      "en": "Say what Node.js runs and what npm installs.",
-      "es": "Decir qué ejecuta Node.js y qué instala npm."
+      "en": "Explain what Node.js does, what npm does, and why you need both.",
+      "es": "Explicar qué hace Node.js, qué hace npm y por qué necesitas los dos."
     },
     {
-      "en": "Read the Node.js and npm versions and compare Node.js with the course minimum.",
-      "es": "Leer las versiones de Node.js y npm y comparar Node.js con el mínimo del curso."
+      "en": "Read your two versions and decide whether your Node.js is new enough for the course.",
+      "es": "Leer tus dos versiones y decidir si tu Node.js es lo bastante nuevo para el curso."
     },
     {
-      "en": "Start a project with `npm init -y` and run one package command with `npx`.",
-      "es": "Iniciar un proyecto con `npm init -y` y ejecutar un comando de paquete con `npx`."
+      "en": "Start a project with `npm init -y` and run a tool once with `npx`.",
+      "es": "Empezar un proyecto con `npm init -y` y ejecutar una herramienta una sola vez con `npx`."
     }
   ],
   "sections": [
@@ -148,16 +148,16 @@
       },
       "paragraphs": [
         {
-          "en": "A project runs on your machine, on a teammate's machine and on a build server. The same code must work on all three.",
-          "es": "Un proyecto se ejecuta en tu máquina, en la de un compañero y en un servidor de compilación. El mismo código debe funcionar en las tres."
+          "en": "\"It works on my machine\" is probably the oldest joke in programming, and it's only funny until it happens to you. You finish a calculation, you test it, and you send it to a colleague. On their machine the very same files give an error. Neither of you did anything wrong. You just weren't running the same tools.",
+          "es": "«En mi máquina funciona» es seguramente el chiste más viejo de la programación, y solo tiene gracia hasta que te pasa a ti. Terminas un cálculo, lo pruebas y se lo mandas a alguien de tu equipo. En su máquina, los mismos archivos dan un error. Ninguno de los dos ha hecho nada mal. Simplemente no estabais usando las mismas herramientas."
         },
         {
-          "en": "The toolchain is the set of tools that build and run the project: Node.js, npm and the compiler. A different Node.js or npm can change the result of a command.",
-          "es": "La cadena de herramientas es el conjunto de herramientas que compilan y ejecutan el proyecto: Node.js, npm y el compilador. Un Node.js o un npm diferente puede cambiar el resultado de un comando."
+          "en": "Your code never runs alone. Something has to execute it, something has to fetch the libraries it uses, and something has to check it before it runs. In this course those are Node.js, npm and the TypeScript compiler, and together we call them the **toolchain**. If one of them has a different version on another machine, the same command can give a different result.",
+          "es": "Tu código nunca funciona solo. Algo tiene que ejecutarlo, algo tiene que traer las bibliotecas que usa y algo tiene que revisarlo antes de que se ejecute. En este curso son Node.js, npm y el compilador de TypeScript, y al conjunto lo llamamos **cadena de herramientas**. Si una de ellas tiene otra versión en otra máquina, el mismo comando puede dar otro resultado."
         },
         {
-          "en": "Read the two versions before you run the project. This lesson shows what Node.js runs, what npm installs, how to read the versions and how to start a project with `npm init`.",
-          "es": "Lee las dos versiones antes de ejecutar el proyecto. Esta lección muestra qué ejecuta Node.js, qué instala npm, cómo leer las versiones y cómo iniciar un proyecto con `npm init`."
+          "en": "So before we write any code, let's get to know the tools. In this lesson you'll find out what each one does, check which versions you have, and start the small project that will stay with you through the whole course.",
+          "es": "Así que, antes de escribir código, vamos a conocer las herramientas. En esta lección verás qué hace cada una, comprobarás qué versiones tienes y empezarás el pequeño proyecto que te acompañará durante todo el curso."
         }
       ]
     },
@@ -168,16 +168,16 @@
       },
       "paragraphs": [
         {
-          "en": "Node.js is an open-source and cross-platform JavaScript runtime environment. A runtime is the program that runs your code.",
-          "es": "Node.js es un entorno de ejecución de JavaScript de código abierto y multiplataforma. Un entorno de ejecución es el programa que ejecuta tu código."
+          "en": "JavaScript was made for web pages, so for a long time you needed a browser to run it. Inside the browser there's a part called the engine, and its job is to read JavaScript and execute it. In Google Chrome that engine is called V8.",
+          "es": "JavaScript se creó para las páginas web, así que durante mucho tiempo hizo falta un navegador para ejecutarlo. Dentro del navegador hay una parte llamada motor, y su trabajo es leer JavaScript y ejecutarlo. En Google Chrome ese motor se llama V8."
         },
         {
-          "en": "Node.js runs the V8 JavaScript engine, the core of Google Chrome, outside the browser. A Node.js application runs in one process.",
-          "es": "Node.js ejecuta el motor V8, el núcleo de Google Chrome, fuera del navegador. Una aplicación de Node.js se ejecuta en un solo proceso."
+          "en": "**Node.js** takes that engine out of the browser and lets you use it from the terminal. You give it a file, and it runs it, with no web page anywhere. A program that runs your code like this is called a **runtime**. Node.js is open source, it works on Windows, macOS and Linux, and each application runs in a single process.",
+          "es": "**Node.js** saca ese motor del navegador y te deja usarlo desde el terminal. Le das un archivo y lo ejecuta, sin ninguna página web de por medio. A un programa que ejecuta tu código de esta manera se le llama **entorno de ejecución**. Node.js es de código abierto, funciona en Windows, macOS y Linux, y cada aplicación se ejecuta en un solo proceso."
         },
         {
-          "en": "This course uses Node.js to run the TypeScript compiler and the tests. The project does not build a web server.",
-          "es": "Este curso usa Node.js para ejecutar el compilador de TypeScript y las pruebas. El proyecto no construye un servidor web."
+          "en": "People often hear that Node.js is \"for web servers\". It's used for that, but it isn't what we need here. In this course Node.js runs two things for you: the TypeScript compiler and your tests.",
+          "es": "Se suele oír que Node.js es «para servidores web». Se usa para eso, pero no es lo que necesitamos aquí. En este curso Node.js ejecuta dos cosas para ti: el compilador de TypeScript y tus pruebas."
         }
       ]
     },
@@ -188,22 +188,22 @@
       },
       "paragraphs": [
         {
-          "en": "npm is the standard package manager for Node.js. A package manager installs and updates the code that a project depends on.",
-          "es": "npm es el gestor de paquetes estándar de Node.js. Un gestor de paquetes instala y actualiza el código del que depende un proyecto."
+          "en": "Almost no project is written from scratch. Somebody has already written a good library for reading dates or for checking types, and it would be silly to do it again. Code written by others that your project needs is called a **dependency**.",
+          "es": "Casi ningún proyecto se escribe desde cero. Alguien ya ha escrito una buena biblioteca para leer fechas o para comprobar tipos, y sería absurdo repetir el trabajo. Al código de otras personas que tu proyecto necesita se le llama **dependencia**."
         },
         {
-          "en": "A dependency is pre-built code, such as a library, that the application needs. npm installs dependencies into the node_modules folder.",
-          "es": "Una dependencia es código ya construido, como una biblioteca, que necesita la aplicación. npm instala las dependencias en la carpeta node_modules."
+          "en": "You could download each dependency by hand, but then you'd also have to remember which ones you have, keep them up to date, and tell everybody else to do the same. That's what a **package manager** is for, and the standard one for Node.js is **npm**. It downloads the packages and puts them in a folder called `node_modules`, inside your project.",
+          "es": "Podrías descargar cada dependencia a mano, pero entonces tendrías que recordar cuáles tienes, mantenerlas al día y pedir a los demás que hagan lo mismo. Para eso existe el **gestor de paquetes**, y el habitual de Node.js es **npm**. Descarga los paquetes y los pone en una carpeta llamada `node_modules`, dentro de tu proyecto."
         },
         {
-          "en": "`package.json` is the file that lists the project's dependencies. When a project has this file, `npm install` installs everything that the file lists. npm creates node_modules when the folder is absent.",
-          "es": "`package.json` es el archivo que enumera las dependencias del proyecto. Cuando un proyecto tiene este archivo, `npm install` instala todo lo que el archivo enumera. npm crea node_modules cuando la carpeta no existe."
+          "en": "How does npm know what to download? It reads a file called `package.json`, which is the project's shopping list. If the file is there, `npm install` fetches everything on the list, and it creates `node_modules` if it doesn't exist yet. That's why people don't send you `node_modules`: the list is enough to build it again.",
+          "es": "¿Cómo sabe npm qué tiene que descargar? Lee un archivo llamado `package.json`, que es la lista de la compra del proyecto. Si el archivo está ahí, `npm install` trae todo lo que hay en la lista, y crea `node_modules` si todavía no existe. Por eso nadie te manda la carpeta `node_modules`: con la lista basta para volver a construirla."
         }
       ],
       "predict": {
         "question": {
-          "en": "A teammate sends you the project with its `package.json`, but with no node_modules folder. Which command gives you the dependencies?",
-          "es": "Un compañero te envía el proyecto con su `package.json`, pero sin la carpeta node_modules. ¿Qué comando te da las dependencias?"
+          "en": "A teammate sends you a project. It has its `package.json`, but there's no `node_modules` folder. Which command gets you the dependencies?",
+          "es": "Alguien de tu equipo te manda un proyecto. Trae su `package.json`, pero no hay carpeta `node_modules`. ¿Con qué comando consigues las dependencias?"
         },
         "options": [
           {
@@ -213,8 +213,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This command writes a `package.json`. The project already has one.",
-              "es": "Este comando escribe un `package.json`. El proyecto ya tiene uno."
+              "en": "`npm init` writes a new `package.json`. You don't need one, because your teammate already sent it.",
+              "es": "`npm init` escribe un `package.json` nuevo. No lo necesitas, porque ya te lo han mandado."
             }
           },
           {
@@ -224,8 +224,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "npm reads the list in `package.json`, creates the folder and installs what the list names.",
-              "es": "npm lee la lista de `package.json`, crea la carpeta e instala lo que la lista nombra."
+              "en": "Right. npm reads the list in `package.json`, creates the missing folder and fills it with what the list asks for.",
+              "es": "Eso es. npm lee la lista de `package.json`, crea la carpeta que falta y la llena con lo que pide la lista."
             }
           },
           {
@@ -235,8 +235,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This command only prints a version. It installs nothing.",
-              "es": "Este comando solo imprime una versión. No instala nada."
+              "en": "This one only tells you which version of npm you have. It doesn't install anything.",
+              "es": "Este solo te dice qué versión de npm tienes. No instala nada."
             }
           }
         ]
@@ -249,16 +249,16 @@
       },
       "paragraphs": [
         {
-          "en": "`node -v` prints the Node.js version. `npm -v` prints the npm version. This lesson uses the short form -v, as the npm documentation does.",
-          "es": "`node -v` imprime la versión de Node.js. `npm -v` imprime la versión de npm. Esta lección usa la forma corta -v, como la documentación de npm."
+          "en": "Checking your versions takes five seconds, and it can save you an afternoon of confusion. `node -v` prints your Node.js version and `npm -v` prints your npm version. (`-v` is the short form that the npm documentation uses.)",
+          "es": "Mirar tus versiones lleva cinco segundos y te puede ahorrar una tarde de confusión. `node -v` muestra tu versión de Node.js y `npm -v` muestra la de npm. (`-v` es la forma corta que usa la documentación de npm)."
         },
         {
-          "en": "The course environment recorded Node.js v24.22.1 and npm 11.19.1. This course requires Node.js 22.11.0 or newer.",
-          "es": "El entorno del curso registró Node.js v24.22.1 y npm 11.19.1. Este curso requiere Node.js 22.11.0 o posterior."
+          "en": "This course needs Node.js 22.11.0 or newer. For comparison, the machine where we prepared the examples has Node.js v24.22.1 and npm 11.19.1. You don't need those exact numbers: you only need to reach the minimum.",
+          "es": "Este curso necesita Node.js 22.11.0 o posterior. Como referencia, la máquina en la que preparamos los ejemplos tiene Node.js v24.22.1 y npm 11.19.1. No te hacen falta esos números exactos: solo tienes que llegar al mínimo."
         },
         {
-          "en": "A version check only reads numbers. It does not install or change anything. If the Node.js version is older than the course minimum, stop and install a supported version.",
-          "es": "Una comprobación de versión solo lee números. No instala ni cambia nada. Si la versión de Node.js es anterior al mínimo del curso, detente e instala una versión compatible."
+          "en": "There's one trap when you compare. A version isn't a decimal number. It's three separate numbers, and you compare them from left to right. So 22.9.0 is older than 22.11.0, because 9 is less than 11, even though 9 looks bigger next to the first 1. If your version is too old, stop here and install a newer one. And don't worry about running these commands as often as you like: they only read, so they never change your machine.",
+          "es": "Al comparar hay una trampa. Una versión no es un número decimal. Son tres números separados, y se comparan de izquierda a derecha. Por eso 22.9.0 es más antigua que 22.11.0: 9 es menor que 11, aunque el 9 parezca más grande al lado del primer 1. Si tu versión es demasiado antigua, para aquí e instala una más nueva. Y puedes ejecutar estos comandos tantas veces como quieras: solo leen, así que nunca cambian nada en tu máquina."
         }
       ]
     },
@@ -269,26 +269,26 @@
       },
       "paragraphs": [
         {
-          "en": "`npm init` writes a `package.json` file. `npm init -y` writes it with the default answers and no questions. The short form -y means --yes.",
-          "es": "`npm init` escribe un archivo `package.json`. `npm init -y` lo escribe con las respuestas predeterminadas y sin preguntas. La forma corta -y significa --yes."
+          "en": "A project begins with its shopping list. `npm init` asks you a few questions and then writes `package.json`. Since the default answers are fine for us, we'll use `npm init -y`: the `-y` is short for `--yes`, and it means \"accept them all and don't ask\".",
+          "es": "Un proyecto empieza por su lista de la compra. `npm init` te hace unas preguntas y luego escribe `package.json`. Como las respuestas por defecto nos sirven, usaremos `npm init -y`: la `-y` es la forma corta de `--yes`, y significa «acéptalas todas y no preguntes»."
         },
         {
-          "en": "`npx` runs a command from a package. When the package is in the project, `npx` runs that copy. When it is not, npm fetches the package into its cache and prints a prompt. --yes accepts the prompt.",
-          "es": "`npx` ejecuta un comando de un paquete. Cuando el paquete está en el proyecto, `npx` ejecuta esa copia. Cuando no está, npm descarga el paquete en su caché y muestra una pregunta de confirmación. --yes responde que sí."
+          "en": "Sometimes you want to use a tool just once, without adding it to the project. That's the job of `npx`. If the package is already in the project, `npx` runs that copy. If it isn't, npm downloads it into its cache, a storage folder of its own that isn't part of your project, and asks for permission before it does. With `--yes`, you give that permission in advance.",
+          "es": "A veces quieres usar una herramienta una sola vez, sin añadirla al proyecto. Para eso está `npx`. Si el paquete ya está en el proyecto, `npx` ejecuta esa copia. Si no está, npm lo descarga en su caché, una carpeta suya que no forma parte de tu proyecto, y antes te pide permiso. Con `--yes` le das ese permiso por adelantado."
         },
         {
-          "en": "`npx --yes typescript@7.1.2 --version` runs the pinned compiler and prints Version 7.1.2. The command does not add TypeScript to `package.json`. Lesson 2.2 adds it as a dependency.",
-          "es": "`npx --yes typescript@7.1.2 --version` ejecuta el compilador fijado e imprime Version 7.1.2. El comando no agrega TypeScript a `package.json`. La lección 2.2 lo agrega como dependencia."
+          "en": "Try to read this command before you run it: `npx --yes typescript@7.1.2 --version`. It says \"get exactly version 7.1.2 of the package `typescript`, don't ask me, and run it with `--version`\". It prints `Version 7.1.2`. What confuses people is that TypeScript isn't installed in your project afterwards: `package.json` hasn't changed. We'll add it properly in lesson 2.2.",
+          "es": "Intenta leer este comando antes de ejecutarlo: `npx --yes typescript@7.1.2 --version`. Dice «consigue exactamente la versión 7.1.2 del paquete `typescript`, no me preguntes y ejecútalo con `--version`». Muestra `Version 7.1.2`. Lo que confunde a la gente es que después TypeScript no queda instalado en tu proyecto: `package.json` no ha cambiado. Lo añadiremos como es debido en la lección 2.2."
         },
         {
-          "en": "A remote fetch needs network access. A package that is already in the project does not.",
-          "es": "Una descarga remota necesita acceso a la red. Un paquete que ya está en el proyecto no."
+          "en": "Keep one practical detail in mind. Downloading needs a network connection. Running a package that's already in the project doesn't.",
+          "es": "Ten presente un detalle práctico. Para descargar hace falta conexión a la red. Para ejecutar un paquete que ya está en el proyecto, no."
         }
       ],
       "figure": {
         "caption": {
-          "en": "A tool can come from the project folder or from the npm cache. `npm install` puts the package in the project. `npx --yes` puts it only in the cache, so `package.json` does not change.",
-          "es": "Una herramienta puede venir de la carpeta del proyecto o de la caché de npm. `npm install` pone el paquete en el proyecto. `npx --yes` lo pone solo en la caché, así que `package.json` no cambia."
+          "en": "A tool can come from two places. `npm install` puts the package inside your project. `npx --yes` puts it only in the npm cache, so your `package.json` stays the same.",
+          "es": "Una herramienta puede venir de dos sitios. `npm install` pone el paquete dentro de tu proyecto. `npx --yes` lo pone solo en la caché de npm, así que tu `package.json` sigue igual."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -370,8 +370,8 @@
         },
         "check": {
           "question": {
-            "en": "The package is in node_modules, and your machine has no network. Does `npx tsc` run?",
-            "es": "El paquete está en node_modules, y tu máquina no tiene red. ¿Se ejecuta `npx tsc`?"
+            "en": "You're on a train with no network, and the package is already in `node_modules`. Does `npx tsc` run?",
+            "es": "Estás en un tren sin conexión y el paquete ya está en `node_modules`. ¿Funciona `npx tsc`?"
           },
           "options": [
             {
@@ -381,8 +381,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "`npx` runs the copy in the project. A remote fetch is not necessary.",
-                "es": "`npx` ejecuta la copia del proyecto. No es necesaria una descarga remota."
+                "en": "Right. `npx` looks in the project first and finds the copy there, so there's nothing to download.",
+                "es": "Eso es. `npx` mira primero en el proyecto y encuentra allí la copia, así que no hay nada que descargar."
               }
             },
             {
@@ -392,8 +392,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`npx` needs the network only when the package is not on your machine.",
-                "es": "`npx` necesita la red solo cuando el paquete no está en tu máquina."
+                "en": "`npx` only needs the network when it can't find the package on your machine. Here it's already in the project.",
+                "es": "`npx` solo necesita la red cuando no encuentra el paquete en tu máquina. Aquí ya está en el proyecto."
               }
             },
             {
@@ -403,8 +403,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`--yes` accepts the prompt before a fetch. Here there is no fetch.",
-                "es": "`--yes` acepta la pregunta antes de una descarga. Aquí no hay descarga."
+                "en": "`--yes` answers the question that npm asks before a download. No download, no question.",
+                "es": "`--yes` responde a la pregunta que hace npm antes de una descarga. Si no hay descarga, no hay pregunta."
               }
             }
           ]
@@ -414,8 +414,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Start in the folder that will hold the project. Read the two versions, write `package.json`, and run the pinned compiler through `npx`.",
-      "es": "Empieza en la carpeta que contendrá el proyecto. Lee las dos versiones, escribe `package.json` y ejecuta el compilador fijado con `npx`."
+      "en": "Let's create `pension-lab`, the project you'll use from now on. Go to the folder where you'd like to keep it, then run the commands one by one and compare what you see with the comments.",
+      "es": "Vamos a crear `pension-lab`, el proyecto que usarás a partir de ahora. Ve a la carpeta donde quieras tenerlo, ejecuta los comandos de uno en uno y compara lo que ves con los comentarios."
     },
     "steps": [
       {
@@ -423,8 +423,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Creates the project folder. -p avoids an error when the folder already exists.",
-          "es": "Crea la carpeta del proyecto. -p evita un error cuando la carpeta ya existe."
+          "en": "Creates the project folder. With `-p` you won't get an error if it already exists.",
+          "es": "Crea la carpeta del proyecto. Con `-p` no te dará error si ya existe."
         }
       },
       {
@@ -432,8 +432,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the new folder.",
-          "es": "Entra en la carpeta nueva."
+          "en": "Moves you into it. Everything that follows has to happen in here.",
+          "es": "Te lleva dentro. Todo lo que sigue tiene que pasar aquí."
         }
       },
       {
@@ -441,8 +441,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints the Node.js version. The course environment recorded v24.22.1.",
-          "es": "Imprime la versión de Node.js. El entorno del curso registró v24.22.1."
+          "en": "Your Node.js version. Ours says v24.22.1. Yours has to be 22.11.0 or newer.",
+          "es": "Tu versión de Node.js. La nuestra dice v24.22.1. La tuya tiene que ser 22.11.0 o posterior."
         }
       },
       {
@@ -450,8 +450,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints the npm version. The course environment recorded 11.19.1.",
-          "es": "Imprime la versión de npm. El entorno del curso registró 11.19.1."
+          "en": "Your npm version. Ours says 11.19.1.",
+          "es": "Tu versión de npm. La nuestra dice 11.19.1."
         }
       },
       {
@@ -459,8 +459,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes `package.json` with the default answers and no questions.",
-          "es": "Escribe `package.json` con las respuestas predeterminadas y sin preguntas."
+          "en": "Writes `package.json` with the default answers, without asking you anything.",
+          "es": "Escribe `package.json` con las respuestas por defecto, sin preguntarte nada."
         }
       },
       {
@@ -468,8 +468,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Fetches the pinned compiler into the npm cache when it is absent, and prints Version 7.1.2. The first fetch needs network access.",
-          "es": "Descarga el compilador fijado en la caché de npm cuando no está, e imprime Version 7.1.2. La primera descarga necesita acceso a la red."
+          "en": "Runs the compiler once and prints `Version 7.1.2`. The first time it has to download it, so you need a network connection.",
+          "es": "Ejecuta el compilador una vez y muestra `Version 7.1.2`. La primera vez tiene que descargarlo, así que necesitas conexión a la red."
         }
       },
       {
@@ -477,27 +477,27 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Shows `package.json` in the folder.",
-          "es": "Muestra `package.json` en la carpeta."
+          "en": "You'll see `package.json` and no `node_modules`, because nothing has been installed in the project yet.",
+          "es": "Verás `package.json` y ninguna carpeta `node_modules`, porque todavía no se ha instalado nada en el proyecto."
         }
       }
     ],
     "notes": [
       {
-        "en": "Your versions can differ from the course environment. Compare Node.js with the course minimum, not with the recorded number.",
-        "es": "Tus versiones pueden diferir de las del entorno del curso. Compara Node.js con el mínimo del curso, no con el número registrado."
+        "en": "Your numbers will probably be different from ours, and that's fine. Compare your Node.js with the minimum of the course, not with the version that we happen to have.",
+        "es": "Es probable que tus números no sean los nuestros, y no pasa nada. Compara tu Node.js con el mínimo del curso, no con la versión que nosotros tenemos."
       },
       {
-        "en": "`npx` does not change `package.json`. Lesson 2.2 adds TypeScript as a dependency, so later lessons run it from node_modules.",
-        "es": "`npx` no cambia `package.json`. La lección 2.2 agrega TypeScript como dependencia, así que las lecciones posteriores lo ejecutan desde node_modules."
+        "en": "`npx` left your `package.json` untouched. In lesson 2.2 you'll add TypeScript as a dependency, and from then on the lessons will use the copy in `node_modules`.",
+        "es": "`npx` no ha tocado tu `package.json`. En la lección 2.2 añadirás TypeScript como dependencia, y desde entonces las lecciones usarán la copia de `node_modules`."
       }
     ]
   },
   "exercise": {
     "id": "M02.L1.E1",
     "prompt": {
-      "en": "Start outside pension-lab. Create the folder pension-lab, enter it, write a `package.json` with no questions, print the Node.js and npm versions, and run the pinned compiler with the exact `npx` command from the example. Use pension-lab exactly as written. One command per line.",
-      "es": "Empieza fuera de pension-lab. Crea la carpeta pension-lab, entra en ella, escribe un `package.json` sin que haga preguntas, imprime las versiones de Node.js y npm y ejecuta el compilador fijado con el comando `npx` exacto del ejemplo. Usa pension-lab exactamente como está escrito. Un comando por línea."
+      "en": "Now do it from memory. You're outside `pension-lab`. Create the folder, go into it, write a `package.json` without being asked any questions, print the versions of Node.js and npm, and run the pinned compiler with the same `npx` command as in the example. Call the folder `pension-lab`, and write one command per line.",
+      "es": "Ahora hazlo de memoria. Estás fuera de `pension-lab`. Crea la carpeta, entra en ella, escribe un `package.json` sin que te haga preguntas, muestra las versiones de Node.js y de npm y ejecuta el compilador con la versión fijada, con el mismo comando `npx` del ejemplo. Llama a la carpeta `pension-lab` y escribe un comando por línea."
     },
     "starter": "# one command per line\n",
     "language": "bash",
@@ -553,34 +553,34 @@
     {
       "id": "M02.L1.P1",
       "question": {
-        "en": "What does Node.js run, and what does `npm install`?",
-        "es": "¿Qué ejecuta Node.js y qué instala npm?"
+        "en": "A friend asks: \"Node.js, npm… aren't they the same thing?\" How would you explain what each one does?",
+        "es": "Alguien te pregunta: «Node.js, npm… ¿no son lo mismo?». ¿Cómo le explicarías qué hace cada uno?"
       },
       "answer": {
-        "en": "Node.js runs the V8 JavaScript engine outside the browser, in one process. npm installs the dependencies that `package.json` lists into node_modules.",
-        "es": "Node.js ejecuta el motor V8 de JavaScript fuera del navegador, en un solo proceso. npm instala en node_modules las dependencias que enumera `package.json`."
+        "en": "Node.js runs your code: it's the V8 engine from Chrome, taken out of the browser. npm brings the code that others wrote: it reads the list in `package.json` and puts the packages in `node_modules`. One executes, and the other fetches.",
+        "es": "Node.js ejecuta tu código: es el motor V8 de Chrome, sacado del navegador. npm trae el código que escribieron otros: lee la lista de `package.json` y pone los paquetes en `node_modules`. Uno ejecuta y el otro trae."
       }
     },
     {
       "id": "M02.L1.P2",
       "question": {
-        "en": "Suppose `node -v` prints v22.11.0. The course requires 22.11.0 or newer. Is the version acceptable, and does the command install anything?",
-        "es": "Supón que `node -v` imprime v22.11.0. El curso requiere 22.11.0 o posterior. ¿La versión es aceptable y el comando instala algo?"
+        "en": "`node -v` prints `v22.11.0`, and the course asks for 22.11.0 or newer. Is that good enough? And has the command installed anything?",
+        "es": "`node -v` muestra `v22.11.0`, y el curso pide 22.11.0 o posterior. ¿Es suficiente? ¿Y ha instalado algo el comando?"
       },
       "answer": {
-        "en": "Yes. 22.11.0 is equal to the minimum, so the version is acceptable. The command only prints the version; it installs nothing.",
-        "es": "Sí. 22.11.0 es igual al mínimo, así que la versión es aceptable. El comando solo imprime la versión; no instala nada."
+        "en": "Yes, it's good enough: \"or newer\" includes the minimum itself, and 22.11.0 is exactly that. And no, nothing was installed. The command only told you a number.",
+        "es": "Sí, es suficiente: «o posterior» incluye el propio mínimo, y 22.11.0 es justo ese. Y no, no se ha instalado nada. El comando solo te ha dicho un número."
       }
     },
     {
       "id": "M02.L1.P3",
       "question": {
-        "en": "The package `typescript@7.1.2` is not in the project. What does `npx --yes typescript@7.1.2 --version` do, and does `package.json` change?",
-        "es": "El paquete `typescript@7.1.2` no está en el proyecto. ¿Qué hace `npx --yes typescript@7.1.2 --version` y cambia `package.json`?"
+        "en": "The package `typescript@7.1.2` isn't in your project. What happens, step by step, when you run `npx --yes typescript@7.1.2 --version`? Does `package.json` change?",
+        "es": "El paquete `typescript@7.1.2` no está en tu proyecto. ¿Qué ocurre, paso a paso, cuando ejecutas `npx --yes typescript@7.1.2 --version`? ¿Cambia `package.json`?"
       },
       "answer": {
-        "en": "npm fetches the package into its cache and runs the compiler, which prints Version 7.1.2. --yes accepts the prompt. `package.json` does not change.",
-        "es": "npm descarga el paquete en su caché y ejecuta el compilador, que imprime Version 7.1.2. --yes responde que sí. `package.json` no cambia."
+        "en": "`npx` looks in the project and doesn't find it. So npm downloads it into its own cache, without asking, because you said `--yes`. Then the compiler runs and prints `Version 7.1.2`. Your `package.json` doesn't change: you used the tool, but you didn't add it to the project.",
+        "es": "`npx` busca en el proyecto y no lo encuentra. Entonces npm lo descarga en su propia caché, sin preguntar, porque has dicho `--yes`. Después el compilador se ejecuta y muestra `Version 7.1.2`. Tu `package.json` no cambia: has usado la herramienta, pero no la has añadido al proyecto."
       }
     }
   ]
