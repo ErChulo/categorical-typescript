@@ -129,16 +129,16 @@
   },
   "objectives": [
     {
-      "en": "Divide a program into a decision and its effects.",
-      "es": "Dividir un programa en una decisión y sus efectos."
+      "en": "Separate deciding from doing.",
+      "es": "Separar el decidir del hacer."
     },
     {
-      "en": "Write the effects as data.",
-      "es": "Escribir los efectos como datos."
+      "en": "Write down what's to be done as data, before anybody does it.",
+      "es": "Escribir como datos lo que hay que hacer, antes de que nadie lo haga."
     },
     {
-      "en": "Test the full decision without a database.",
-      "es": "Probar la decisión completa sin una base de datos."
+      "en": "Test all the rules without a bank and without a database.",
+      "es": "Probar todas las reglas sin banco y sin base de datos."
     }
   ],
   "sections": [
@@ -149,67 +149,71 @@
       },
       "paragraphs": [
         {
-          "en": "This program pays accounts and sends letters. You want to test its decisions without doing either.",
-          "es": "Este programa paga a cuentas y envía cartas. Quieres probar sus decisiones sin hacer ninguna de las dos cosas."
+          "en": "A good carpenter measures twice and saws once. Once you've sawn, there's no going back. Money is like that as well. When it's been paid out, it's gone.",
+          "es": "Un buen carpintero mide dos veces y corta una. Una vez cortado, no hay vuelta atrás. Con el dinero pasa igual. Cuando se ha pagado, ya no está."
         },
         {
           "en": "The rule (fictional): \"At the end of the month, read the members. Pay each member who has an account. Send a letter to each member who has no account. If the sum of the payments is more than the budget, pay nobody and tell the head of the office.\"",
-          "es": "La regla (ficticia): «Al final del mes, lee los miembros. Paga a cada miembro que tiene una cuenta. Envía una carta a cada miembro que no tiene cuenta. Si la suma de los pagos es mayor que el presupuesto, no pagues a nadie y avisa a la dirección de la oficina»."
+          "es": "La regla (ficticia): «A fin de mes, lee los miembros. Paga a cada miembro que tiene cuenta. Envía una carta a cada miembro que no tiene cuenta. Si la suma de los pagos es mayor que el presupuesto, no pagues a nadie y avisa a la dirección de la oficina»."
+        },
+        {
+          "en": "How do you test a program like that? Every time you try it, somebody would get their pension.",
+          "es": "¿Cómo se prueba un programa así? Cada vez que lo pruebes, alguien cobraría su pensión."
         }
       ]
     },
     {
       "heading": {
-        "en": "One long function",
-        "es": "Una función larga"
+        "en": "Everything in one go",
+        "es": "Todo de una vez"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one `async` function that reads, decides, pays and sends in one loop. A person can read it from the top to the bottom. For a small program that runs one time, this is good.",
-          "es": "La solución simple es una función `async` que lee, decide, paga y envía en un solo bucle. Una persona puede leerla de arriba abajo. En un programa pequeño que se ejecuta una vez, está bien."
+          "en": "One `async` function that reads, looks at each member, pays, writes letters. You can read it from top to bottom like a story. For something small that runs once, I wouldn't do it any other way.",
+          "es": "Una función `async` que lee, mira a cada miembro, paga, escribe cartas. Se lee de arriba abajo como un cuento. Para algo pequeño que se ejecuta una vez, yo tampoco lo haría de otra manera."
         },
         {
-          "en": "But the loop pays the first members before it knows the full sum. When it finds that the budget is too small, some payments can already be made. To test this, you need a bank.",
-          "es": "Pero el bucle paga a los primeros miembros antes de conocer la suma completa. Cuando encuentra que el presupuesto es demasiado pequeño, es posible que algunos pagos ya estén hechos. Para probarlo, necesitas un banco."
+          "en": "But read the story once more, slowly. It pays the first member. It pays the second. And at the third, it notices that the budget isn't enough. \"Pay nobody\", said the rule. Too late! The saw has already gone through the wood. And if you wanted to test that, you'd need a bank.",
+          "es": "Pero lee el cuento otra vez, despacio. Paga al primer miembro. Paga al segundo. Y en el tercero nota que el presupuesto no llega. «No pagues a nadie», decía la regla. ¡Demasiado tarde! La sierra ya ha cortado la madera. Y si quisieras probarlo, necesitarías un banco."
         }
       ],
       "predict": {
         "question": {
-          "en": "The loop pays member A and then stops, because the budget is too small. The office makes the budget larger and runs the program again. What occurs to member A?",
-          "es": "El bucle paga al miembro A y después para, porque el presupuesto es demasiado pequeño. La oficina aumenta el presupuesto y ejecuta el programa otra vez. ¿Qué le ocurre al miembro A?"
+          "en": "The loop has paid member A, and then it stops, because there isn't enough money. The office raises the budget and starts the program again. What about member A?",
+          "es": "El bucle ha pagado al miembro A, y después se para porque no hay bastante dinero. La oficina sube el presupuesto y vuelve a ejecutar el programa. ¿Qué pasa con el miembro A?"
         },
         "options": [
           {
             "text": {
-              "en": "Member A gets the pension two times.",
-              "es": "El miembro A recibe la pensión dos veces."
+              "en": "A gets the pension twice.",
+              "es": "A cobra la pensión dos veces."
             },
             "correct": true,
             "feedback": {
-              "en": "The loop starts from the first member and does not know about the first run. A decision before the payments prevents this case.",
-              "es": "El bucle empieza por el primer miembro y no sabe nada de la primera ejecución. Una decisión antes de los pagos evita este caso."
+              "en": "Right. It begins at the front again and knows nothing about the first time. If we decide before we pay, this can't happen.",
+              "es": "Eso es. Empieza otra vez por el principio y no sabe nada de la primera vez. Si decidimos antes de pagar, esto no puede pasar."
             }
           },
           {
             "text": {
-              "en": "The program sees the payment and continues with the next member.",
-              "es": "El programa ve el pago y continúa con el miembro siguiente."
+              "en": "The program notices that A has been paid, and goes on.",
+              "es": "El programa nota que A ya ha cobrado y sigue."
             },
             "correct": false,
             "feedback": {
-              "en": "Nothing in the loop reads the old payments.",
-              "es": "Nada en el bucle lee los pagos antiguos."
+              "en": "How would it? Nobody in that loop looks at what's been paid before.",
+              "es": "¿Cómo iba a notarlo? En ese bucle nadie mira lo que se ha pagado antes."
             }
           },
           {
             "text": {
-              "en": "The bank refuses the second payment.",
+              "en": "The bank turns the second payment down.",
               "es": "El banco rechaza el segundo pago."
             },
             "correct": false,
             "feedback": {
-              "en": "For the bank, these are two correct orders. The program does not say that they are the same one.",
-              "es": "Para el banco, son dos órdenes correctas. El programa no dice que sean la misma."
+              "en": "To the bank, they're two perfectly good orders. Nobody has told it that they mean the same thing.",
+              "es": "Para el banco son dos órdenes perfectamente correctas. Nadie le ha dicho que se refieren a lo mismo."
             }
           }
         ]
@@ -217,27 +221,27 @@
     },
     {
       "heading": {
-        "en": "A pure core and thin edges",
-        "es": "Un centro puro y bordes finos"
+        "en": "First the list, then the saw",
+        "es": "Primero la lista, después la sierra"
       },
       "paragraphs": [
         {
-          "en": "Divide the program into three steps: read, decide, do. Only the middle step has rules. `decide(members, budget)` is a pure function. It gives a list of actions: `pay`, `letter` or `warn`. An action is data and does nothing.",
-          "es": "Divide el programa en tres pasos: leer, decidir, hacer. Solo el paso del medio tiene reglas. `decide(members, budget)` es una función pura. Da una lista de acciones: `pay`, `letter` o `warn`. Una acción es un dato y no hace nada."
+          "en": "Three steps: read, decide, do. All the rules are in the middle one. `decide(members, budget)` is a pure function, and what does it give? A list of what's to be done: `pay` this, `letter` to her, or just `warn`. An action like that does nothing. It's a slip of paper with an order on it. You can read it, compare it, throw it away. No money has moved yet.",
+          "es": "Tres pasos: leer, decidir, hacer. Todas las reglas están en el del medio. `decide(members, budget)` es una función pura, ¿y qué da? Una lista de lo que hay que hacer: `pay` esto, `letter` a esta persona o simplemente `warn`. Una acción así no hace nada. Es un papelito con una orden. Lo puedes leer, comparar, tirar. Todavía no se ha movido ni un céntimo."
         },
         {
-          "en": "`Ports` is an interface with the four functions that the program needs from the outside. `runMonth(ports, budget)` reads the members, calls `decide` and sends each action to its port. It contains no pension rule.",
-          "es": "`Ports` es una interfaz con las cuatro funciones que el programa necesita del exterior. `runMonth(ports, budget)` lee los miembros, llama a `decide` y envía cada acción a su puerto. No contiene ninguna regla de pensiones."
+          "en": "This shape is called a **pure core with thin edges**. The edges talk to the world, and they need four things for that: read the members, pay, send a letter, warn. We write them down in an interface, `Ports`. `runMonth` reads, lets `decide` do its work, and takes each slip to the right counter. It doesn't know a single rule about pensions.",
+          "es": "A esta forma se la llama **núcleo puro con bordes finos**. Los bordes hablan con el mundo, y para eso necesitan cuatro cosas: leer los miembros, pagar, enviar una carta, avisar. Las escribimos en una interfaz, `Ports`. `runMonth` lee, deja trabajar a `decide` y lleva cada papelito a su ventanilla. No conoce ni una sola regla de pensiones."
         },
         {
-          "en": "The core does not import the database. The database code is written for the interface of the core. So the arrow of the dependency has the opposite direction, and you can exchange the database without a change of the rule.",
-          "es": "El centro no importa la base de datos. El código de la base de datos se escribe para la interfaz del centro. Así la flecha de la dependencia tiene la dirección contraria, y puedes cambiar la base de datos sin cambiar la regla."
+          "en": "And notice who depends on whom. You might think that the rules need the database. No: the rules say what they'd like to have, and the database has to adapt. So you can swap it for another one, and not a word changes in the rules.",
+          "es": "Y fíjate en quién depende de quién. Podrías pensar que las reglas necesitan la base de datos. No: las reglas dicen qué les gustaría tener, y la base de datos se tiene que adaptar. Así puedes cambiarla por otra, y en las reglas no cambia ni una palabra."
         }
       ],
       "figure": {
         "caption": {
-          "en": "Read, decide, do. The first and the last arrow touch the outside. Only `decide` has rules, and it changes nothing outside.",
-          "es": "Leer, decidir, hacer. La primera y la última flecha tocan el exterior. Solo `decide` tiene reglas, y no cambia nada fuera."
+          "en": "Read, decide, do. The outer arrows touch the world. Only `decide` in the middle knows the rules, and it touches nothing.",
+          "es": "Leer, decidir, hacer. Las flechas de fuera tocan el mundo. Solo `decide`, en el medio, conoce las reglas, y no toca nada."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -310,8 +314,8 @@
         },
         "check": {
           "question": {
-            "en": "Which arrow can you test without a bank and without a database?",
-            "es": "¿Qué flecha puedes probar sin un banco y sin una base de datos?"
+            "en": "Which of the arrows can you test without a bank and without a database?",
+            "es": "¿Cuál de las flechas puedes probar sin banco y sin base de datos?"
           },
           "options": [
             {
@@ -321,8 +325,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "It reads the database.",
-                "es": "Lee la base de datos."
+                "en": "Its whole job is to talk to the database.",
+                "es": "Todo su trabajo es hablar con la base de datos."
               }
             },
             {
@@ -332,8 +336,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "It receives a list and a budget, and gives data. The test compares two values.",
-                "es": "Recibe una lista y un presupuesto, y da datos. La prueba compara dos valores."
+                "en": "Right. A list goes in, a list comes out, and you compare them. And that's just where all the rules are.",
+                "es": "Eso es. Entra una lista, sale una lista, y las comparas. Y es justo ahí donde están todas las reglas."
               }
             },
             {
@@ -343,8 +347,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "It sends money or letters through a port.",
-                "es": "Envía dinero o cartas a través de un puerto."
+                "en": "That's the one that sends the money. You'd be better off with a false counter there.",
+                "es": "Esa es la que envía el dinero. Ahí te irá mejor una ventanilla falsa."
               }
             }
           ]
@@ -353,21 +357,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Pay nobody. Really nobody?",
+        "es": "No pagar a nadie. ¿De verdad a nadie?"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that `runMonth` handles each action and that each port exists. It does not know if `decide` has a hidden effect.",
-          "es": "El compilador comprueba que `runMonth` trate cada acción y que exista cada puerto. No sabe si `decide` tiene un efecto oculto."
+          "en": "The compiler makes sure that there's a counter for every kind of action, and that none of the four ports is missing. If `decide` secretly did something on the side, it wouldn't notice.",
+          "es": "El compilador se asegura de que haya una ventanilla para cada clase de acción y de que no falte ninguno de los cuatro puertos. Si `decide` hiciera algo por su cuenta a escondidas, no lo notaría."
         },
         {
-          "en": "The tests of the rule need no `async`: they call `decide` and compare lists. One test of `runMonth` with false ports is sufficient to show the connection.",
-          "es": "Las pruebas de la regla no necesitan `async`: llaman a `decide` y comparan listas. Una prueba de `runMonth` con puertos falsos es suficiente para mostrar la conexión."
+          "en": "The tests for the rules don't even have an `await`. They call `decide` and compare two lists. For `runMonth`, a single test with false counters is enough, since it hardly knows anything.",
+          "es": "Las pruebas de las reglas ni siquiera llevan `await`. Llaman a `decide` y comparan dos listas. Para `runMonth` basta una sola prueba con ventanillas falsas, porque apenas sabe nada."
         },
         {
-          "en": "A proof of \"pay nobody\": `decide` calculates the sum before it gives an action. If the sum is more than the budget, it returns a list with only `warn`. `runMonth` pays only for an action `pay`. So in this case there is no payment. A bank that fails in the middle of the list is a different problem, and this proof does not cover it.",
-          "es": "Una demostración de «no pagues a nadie»: `decide` calcula la suma antes de dar una acción. Si la suma es mayor que el presupuesto, devuelve una lista con solo `warn`. `runMonth` paga solo con una acción `pay`. Por eso en este caso no hay ningún pago. Un banco que falla en medio de la lista es otro problema, y esta demostración no lo trata."
+          "en": "So is it really true that nobody gets paid if the budget is too small? `decide` adds up everything before it gives anything out. If it's too much, there's a single slip in the list, `warn`. And `runMonth` only pays if a slip says `pay`. So there's no payment. But what if the bank breaks down in the middle of the list? That's another matter, and we haven't said anything about it here.",
+          "es": "Entonces, ¿es verdad que no cobra nadie si el presupuesto es demasiado pequeño? `decide` lo suma todo antes de entregar nada. Si es demasiado, en la lista hay un solo papelito, `warn`. Y `runMonth` solo paga si un papelito dice `pay`. Así que no hay ningún pago. Pero ¿y si el banco se cae en mitad de la lista? Eso es otra cuestión, y aquí no hemos dicho nada de ella."
         }
       ],
       "evidence": [
@@ -379,8 +383,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare one loop with a decision that is only data.",
-      "es": "Continúa en pension-lab. Compara un solo bucle con una decisión que es solo datos."
+      "en": "In `pension-lab`, write down what's to be done before you do it.",
+      "es": "En `pension-lab`, escribe lo que hay que hacer antes de hacerlo."
     },
     "steps": [
       {
@@ -388,7 +392,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -397,8 +401,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`Promise<void>` is a promise with no value. This loop pays before it knows the full sum.",
-          "es": "`Promise<void>` es una promesa sin valor. Este bucle paga antes de conocer la suma completa."
+          "en": "`Promise<void>` is a promise that only says \"done\". Look at where the `await ports.pay` is: before anybody knows the whole sum.",
+          "es": "`Promise<void>` es una promesa que solo dice «hecho». Mira dónde está el `await ports.pay`: antes de que nadie sepa la suma entera."
         }
       },
       {
@@ -406,8 +410,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`decide` has no `await`. `perform` connects one action to one port.",
-          "es": "`decide` no tiene ningún `await`. `perform` conecta una acción con un puerto."
+          "en": "There's no `await` in `decide`, so you can tell at once that it doesn't talk to anybody. `perform` takes one slip to one counter.",
+          "es": "En `decide` no hay ningún `await`, así que se ve enseguida que no habla con nadie. `perform` lleva un papelito a una ventanilla."
         }
       },
       {
@@ -415,8 +419,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors.",
-          "es": "Las dos líneas marcadas son errores esperados."
+          "en": "Two errors on purpose: a counter that's missing, and a payment to nowhere.",
+          "es": "Dos errores a propósito: una ventanilla que falta y un pago a ninguna parte."
         }
       },
       {
@@ -424,8 +428,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test shows a payment that the rule does not permit.",
-          "es": "La última prueba muestra un pago que la regla no permite."
+          "en": "The false counters only write down what they've been asked to do. In the last test, you can see how the simple loop pays although it mustn't.",
+          "es": "Las ventanillas falsas solo apuntan lo que se les ha pedido. En la última prueba se ve cómo paga el bucle sencillo aunque no debe."
         }
       },
       {
@@ -433,8 +437,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -453,34 +457,34 @@
     {
       "id": "M42.L2.P1",
       "question": {
-        "en": "Is it the core or an edge? (a) Read a file. (b) Calculate a fee from a day and a table. (c) Read the clock. (d) Decide which letter to send.",
-        "es": "¿Es el centro o un borde? (a) Leer un archivo. (b) Calcular una comisión a partir de un día y una tabla. (c) Leer el reloj. (d) Decidir qué carta enviar."
+        "en": "Core or edge? (a) Reading a file. (b) Working out a fee from a day and a table. (c) Looking at the clock. (d) Deciding which letter to send.",
+        "es": "¿Núcleo o borde? (a) Leer un archivo. (b) Calcular una tarifa a partir de un día y una tabla. (c) Mirar el reloj. (d) Decidir qué carta se envía."
       },
       "answer": {
-        "en": "(a) and (c) are edges: they ask the outside. (b) and (d) are the core: they need only their inputs. To send the letter is an edge again.",
-        "es": "(a) y (c) son bordes: preguntan al exterior. (b) y (d) son el centro: necesitan solo sus entradas. Enviar la carta es otra vez un borde."
+        "en": "(a) and (c) ask the world, so they're edges. (b) and (d) only need what you give them, so they belong in the core. And actually sending the letter? That's an edge again. Deciding and doing are two different things, even if it's the same letter.",
+        "es": "(a) y (c) preguntan al mundo, así que son bordes. (b) y (d) solo necesitan lo que les das, así que van en el núcleo. ¿Y enviar de verdad la carta? Eso vuelve a ser un borde. Decidir y hacer son dos cosas distintas, aunque se trate de la misma carta."
       }
     },
     {
       "id": "M42.L2.P2",
       "question": {
-        "en": "The bank fails at the second payment. What did the program do before this? What can you add?",
-        "es": "El banco falla en el segundo pago. ¿Qué hizo el programa antes? ¿Qué puedes añadir?"
+        "en": "The bank breaks down at the second payment. What has already happened by then? What could you do about it?",
+        "es": "El banco se cae en el segundo pago. ¿Qué ha pasado ya para entonces? ¿Qué podrías hacer?"
       },
       "answer": {
-        "en": "The first payment and the letter are done, and `runMonth` stops with an exception. The list of actions does not make the work one transaction. Because the actions are data, you can store the list first and mark each finished action. After a failure, you continue with the actions that have no mark. Each payment needs an id, as in lesson 38.2.",
-        "es": "El primer pago y la carta están hechos, y `runMonth` para con una excepción. La lista de acciones no convierte el trabajo en una transacción. Como las acciones son datos, puedes guardar primero la lista y marcar cada acción terminada. Después de un fallo, continúas con las acciones sin marca. Cada pago necesita un identificador, como en la lección 38.2."
+        "en": "The first payment and the letter have gone out, and `runMonth` stops with an exception. The list doesn't turn it into \"all or nothing\". But it does help you: you can save the slips first, and tick off each one that's done. After the breakdown, you go on with those that have no tick. And give each payment an id, as in lesson 38.2, for the one where you don't know whether it went through.",
+        "es": "El primer pago y la carta ya han salido, y `runMonth` se para con una excepción. La lista no lo convierte en «todo o nada». Pero sí te ayuda: puedes guardar antes los papelitos y marcar cada uno que esté hecho. Después de la caída, sigues con los que no tienen marca. Y da a cada pago un id, como en la lección 38.2, por el que no sabes si llegó a hacerse."
       }
     },
     {
       "id": "M42.L2.P3",
       "question": {
-        "en": "New fictional rule: \"Also send a letter with the amount to each member who gets a payment.\" Which files change? Does an edge change?",
-        "es": "Regla ficticia nueva: «Envía también una carta con el importe a cada miembro que recibe un pago». ¿Qué archivos cambian? ¿Cambia un borde?"
+        "en": "A new fictional rule: \"Also send a letter with the amount to each member who gets a payment.\" What changes in the core? Does anything change at the edge?",
+        "es": "Una nueva regla ficticia: «Envía también una carta con el importe a cada miembro que recibe un pago». ¿Qué cambia en el núcleo? ¿Cambia algo en el borde?"
       },
       "answer": {
-        "en": "In `decide`, use `flatMap`, so that a member with an account gives two actions: `pay` and `letter`. The letter needs the amount, so `letter` gets the optional field `cents`, and the port `letter` receives it as a second value. So `month.ts` and the interface in `month-simple.ts` change, and also the real code that writes the letters. The first and the third test need new expected lists.",
-        "es": "En `decide`, usa `flatMap`, para que un miembro con una cuenta dé dos acciones: `pay` y `letter`. La carta necesita el importe, así que `letter` recibe el campo opcional `cents`, y el puerto `letter` lo recibe como segundo valor. Por eso cambian `month.ts` y la interfaz de `month-simple.ts`, y también el código real que escribe las cartas. La primera y la tercera prueba necesitan listas esperadas nuevas."
+        "en": "In `decide`, `map` becomes `flatMap`, because now a member with an account gets two slips, `pay` and `letter`. The letter has to know the amount, so `letter` gets an optional field `cents`. And then the edge has to join in: the port `letter` needs a second value. So `month.ts` changes, the interface in `month-simple.ts`, and also whatever really writes the letters. The first and the third test expect longer lists.",
+        "es": "En `decide`, `map` se convierte en `flatMap`, porque ahora un miembro con cuenta recibe dos papelitos, `pay` y `letter`. La carta tiene que saber el importe, así que `letter` recibe un campo opcional `cents`. Y entonces el borde tiene que seguirle: el puerto `letter` necesita un segundo valor. Así que cambia `month.ts`, la interfaz de `month-simple.ts` y también lo que escribe de verdad las cartas. La primera y la tercera prueba esperan listas más largas."
       }
     }
   ]

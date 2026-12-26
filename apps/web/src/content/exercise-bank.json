@@ -9250,16 +9250,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional class: `class Counter { #n = 0; add(k: number): Counter { this.#n += k; return this; } value(): number { return this.#n; } }`. The code is `const a = new Counter(); const b = a; const c = new Counter(); a.add(2).add(3); b.add(1); c.add(10);`. The method `add` returns the same object. Give the three values. Say how many objects exist. Write the same calculation with a pure function and no class.",
-        "es": "Clase ficticia: `class Counter { #n = 0; add(k: number): Counter { this.#n += k; return this; } value(): number { return this.#n; } }`. El código es `const a = new Counter(); const b = a; const c = new Counter(); a.add(2).add(3); b.add(1); c.add(10);`. El método `add` devuelve el mismo objeto. Da los tres valores. Di cuántos objetos existen. Escribe el mismo cálculo con una función pura y sin clase."
+        "en": "A fictional class: `class Counter { #n = 0; add(k: number): Counter { this.#n += k; return this; } value(): number { return this.#n; } }`. And then: `const a = new Counter(); const b = a; const c = new Counter(); a.add(2).add(3); b.add(1); c.add(10);`. (`add` gives back the very same object, so you can go on with a dot.) What do `a`, `b` and `c` say? How many objects are there? And how would you do the same with a pure function, without any class?",
+        "es": "Una clase ficticia: `class Counter { #n = 0; add(k: number): Counter { this.#n += k; return this; } value(): number { return this.#n; } }`. Y después: `const a = new Counter(); const b = a; const c = new Counter(); a.add(2).add(3); b.add(1); c.add(10);`. (`add` devuelve el mismo objeto, así que puedes seguir con un punto). ¿Qué dicen `a`, `b` y `c`? ¿Cuántos objetos hay? ¿Y cómo harías lo mismo con una función pura, sin ninguna clase?"
       },
       "solution": {
-        "en": "`a.value()` is 6, `b.value()` is 6 and `c.value()` is 10. There are two objects: `a` and `b` are two names for one object. The pure function is `add = (n: number, k: number) => n + k`, and the values are `add(add(add(0, 2), 3), 1)` = 6 and `add(0, 10)` = 10. With numbers, a second name never sees a change.",
-        "es": "`a.value()` es 6, `b.value()` es 6 y `c.value()` es 10. Hay dos objetos: `a` y `b` son dos nombres de un solo objeto. La función pura es `add = (n: number, k: number) => n + k`, y los valores son `add(add(add(0, 2), 3), 1)` = 6 y `add(0, 10)` = 10. Con números, un segundo nombre nunca ve un cambio."
+        "en": "`a.value()` is 6, `b.value()` is 6, and `c.value()` is 10. There are two objects and three names: `b` is just another name for the object that's also called `a`. With a pure function it's `add = (n: number, k: number) => n + k`, and then `add(add(add(0, 2), 3), 1)` is 6 and `add(0, 10)` is 10. With numbers, nobody can change anything under another name.",
+        "es": "`a.value()` es 6, `b.value()` es 6, y `c.value()` es 10. Hay dos objetos y tres nombres: `b` es solo otro nombre del objeto que también se llama `a`. Con una función pura es `add = (n: number, k: number) => n + k`, y entonces `add(add(add(0, 2), 3), 1)` es 6 y `add(0, 10)` es 10. Con números, nadie puede cambiar nada bajo otro nombre."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the three values. Counts the objects. Says that `a` and `b` are the same object. Writes the calculation with a pure function.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los tres valores. Cuenta los objetos. Dice que `a` y `b` son el mismo objeto. Escribe el cálculo con una función pura."
+        "en": "A complete answer does four things. You follow each call to the object that it changes. You count objects, and not names. You explain why one name sees what the other has done. You do the same sums with plain numbers.",
+        "es": "Una respuesta completa hace cuatro cosas. Sigues cada llamada hasta el objeto que cambia. Cuentas objetos, y no nombres. Explicas por qué un nombre ve lo que ha hecho el otro. Haces las mismas cuentas con números corrientes."
       },
       "fixtures": [
         "M42-COUNTER-B-VALUE",
@@ -9267,8 +9267,8 @@
       ],
       "hints": [
         {
-          "en": "Count the calls of `new`.",
-          "es": "Cuenta las llamadas a `new`."
+          "en": "Draw a box for each `new`, and arrows from the names to the boxes.",
+          "es": "Dibuja una caja por cada `new` y flechas de los nombres a las cajas."
         }
       ]
     },
@@ -9295,16 +9295,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional interface: `interface Lamp { on(): void; isOn(): boolean }`. Answer for TypeScript. (a) A class has the two correct methods and no `implements Lamp`. Can you give its object to a function that needs a `Lamp`? (b) A class says `implements Lamp` and has no method `isOn`. What occurs? (c) Which one also protects a field at run time: `private state` or `#state`? (d) `const f = lamp.on; f();` compiles. What can go wrong?",
-        "es": "Interfaz ficticia: `interface Lamp { on(): void; isOn(): boolean }`. Responde para TypeScript. (a) Una clase tiene los dos métodos correctos y no tiene `implements Lamp`. ¿Puedes dar su objeto a una función que necesita una `Lamp`? (b) Una clase dice `implements Lamp` y no tiene el método `isOn`. ¿Qué ocurre? (c) ¿Cuál protege también un campo durante la ejecución: `private state` o `#state`? (d) `const f = lamp.on; f();` compila. ¿Qué puede salir mal?"
+        "en": "A fictional interface: `interface Lamp { on(): void; isOn(): boolean }`. (a) A class has both methods, but doesn't say `implements Lamp`. A function wants a `Lamp`. May you give it an object of that class? (b) Another class does say `implements Lamp`, but has forgotten `isOn`. What happens? (c) `private state` or `#state`: which one still protects the field when the program is running? (d) `const f = lamp.on; f();` compiles. What may go wrong?",
+        "es": "Una interfaz ficticia: `interface Lamp { on(): void; isOn(): boolean }`. (a) Una clase tiene los dos métodos, pero no dice `implements Lamp`. Una función quiere una `Lamp`. ¿Puedes darle un objeto de esa clase? (b) Otra clase sí dice `implements Lamp`, pero ha olvidado `isOn`. ¿Qué pasa? (c) `private state` o `#state`: ¿cuál protege el campo también con el programa en marcha? (d) `const f = lamp.on; f();` compila. ¿Qué puede salir mal?"
       },
       "solution": {
-        "en": "(a) Yes. TypeScript compares the form, and not the name. (b) The compiler reports an error at the class. (c) `#state`. The word `private` is only a check of the compiler. (d) In the call `f()` there is no object, so `this` is `undefined` in the method, and the method fails when it uses `this`. Write `() => lamp.on()`.",
-        "es": "(a) Sí. TypeScript compara la forma, y no el nombre. (b) El compilador informa de un error en la clase. (c) `#state`. La palabra `private` es solo una comprobación del compilador. (d) En la llamada `f()` no hay ningún objeto, así que `this` es `undefined` en el método, y el método falla cuando usa `this`. Escribe `() => lamp.on()`."
+        "en": "(a) Yes. TypeScript looks at the form and not at the name. (b) The compiler complains, right there at the class. That's just what `implements` is for. (c) `#state`. `private` is only a sign that the compiler respects. (d) In `f()`, there's nothing before the dot, because there's no dot. So `this` is `undefined`, and as soon as the method uses it, it falls over. `() => lamp.on()` helps.",
+        "es": "(a) Sí. TypeScript mira la forma y no el nombre. (b) El compilador protesta, ahí mismo, en la clase. Para eso está `implements`. (c) `#state`. `private` es solo un cartel que respeta el compilador. (d) En `f()` no hay nada delante del punto, porque no hay punto. Así que `this` es `undefined` y, en cuanto el método lo usa, se cae. Lo arregla `() => lamp.on()`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the form is sufficient. Says that the compiler reports the missing method. Selects `#state`. Explains the lost `this`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que la forma es suficiente. Dice que el compilador informa del método que falta. Elige `#state`. Explica el `this` perdido."
+        "en": "A complete answer does four things. You know what TypeScript looks at when it compares. You know who notices a forgotten method. You choose the lock, and not just the sign. You notice where the dot has got lost.",
+        "es": "Una respuesta completa hace cuatro cosas. Sabes en qué se fija TypeScript cuando compara. Sabes quién nota un método olvidado. Eliges la cerradura, y no solo el cartel. Notas dónde se ha perdido el punto."
       },
       "fixtures": [
         "M42-LAMP-WITHOUT-IMPLEMENTS",
@@ -9312,8 +9312,8 @@
       ],
       "hints": [
         {
-          "en": "An interface has no effect at run time.",
-          "es": "Una interfaz no tiene efecto durante la ejecución."
+          "en": "Sort them into two heaps: what the compiler checks, and what's still there when the program runs.",
+          "es": "Haz dos montones: lo que comprueba el compilador y lo que sigue ahí con el programa en marcha."
         }
       ]
     },
@@ -9340,16 +9340,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A library sends a reminder for each book that is late. A person with 3 or more late books gets a call and no reminders.\" Write the type `Action` and the pure function `decide(late)`, where `late` is the list of the titles of one person. Give the actions for 2 books and for 4 books. Say what a test needs for `decide`, and what it needs if the function sends the messages itself.",
-        "es": "Regla ficticia: «Una biblioteca envía un recordatorio por cada libro con retraso. Una persona con 3 libros o más con retraso recibe una llamada y ningún recordatorio». Escribe el tipo `Action` y la función pura `decide(late)`, donde `late` es la lista de los títulos de una persona. Da las acciones con 2 libros y con 4 libros. Di qué necesita una prueba de `decide`, y qué necesita si la función envía ella misma los mensajes."
+        "en": "A fictional rule says: \"A library sends a reminder for each book that is late. A person with 3 or more late books gets a call and no reminders.\" Write the type `Action`, and then the pure function `decide(late)`, where `late` is the list of one person's titles. What comes out for 2 books, and for 4? What do you need to test `decide`? And what would you need if the function sent everything itself?",
+        "es": "Una regla ficticia dice: «Una biblioteca envía un recordatorio por cada libro que está atrasado. Una persona con 3 o más libros atrasados recibe una llamada y ningún recordatorio». Escribe el tipo `Action` y después la función pura `decide(late)`, donde `late` es la lista de los títulos de una persona. ¿Qué sale con 2 libros, y con 4? ¿Qué necesitas para probar `decide`? ¿Y qué necesitarías si la función lo enviara todo ella misma?"
       },
       "solution": {
-        "en": "`type Action = { kind: 'reminder'; title: string } | { kind: 'call' }`. `decide = (late: readonly string[]): readonly Action[] => late.length >= 3 ? [{ kind: 'call' }] : late.map((title) => ({ kind: 'reminder', title }))`. 2 books give 2 reminders, and 4 books give 1 call. A test of `decide` needs only lists. If the function sends the messages, the test needs a false telephone and a false mail service.",
-        "es": "`type Action = { kind: 'reminder'; title: string } | { kind: 'call' }`. `decide = (late: readonly string[]): readonly Action[] => late.length >= 3 ? [{ kind: 'call' }] : late.map((title) => ({ kind: 'reminder', title }))`. 2 libros dan 2 recordatorios, y 4 libros dan 1 llamada. Una prueba de `decide` necesita solo listas. Si la función envía los mensajes, la prueba necesita un teléfono falso y un servicio de correo falso."
+        "en": "`type Action = { kind: 'reminder'; title: string } | { kind: 'call' }` and `decide = (late: readonly string[]): readonly Action[] => late.length >= 3 ? [{ kind: 'call' }] : late.map((title) => ({ kind: 'reminder', title }))`. 2 books make 2 reminders, 4 books make 1 call. To test `decide`, you need a few lists, and that's all. If it sent everything itself, you'd need a false telephone and a false mailbox, for every single rule.",
+        "es": "`type Action = { kind: 'reminder'; title: string } | { kind: 'call' }` y `decide = (late: readonly string[]): readonly Action[] => late.length >= 3 ? [{ kind: 'call' }] : late.map((title) => ({ kind: 'reminder', title }))`. 2 libros hacen 2 recordatorios, 4 libros hacen 1 llamada. Para probar `decide` necesitas unas pocas listas, y nada más. Si lo enviara todo ella misma, necesitarías un teléfono falso y un buzón falso, para cada una de las reglas."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes one case for each action. Writes a pure decision. Uses the limit of 3 correctly. Compares what the two tests need.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe un caso para cada acción. Escribe una decisión pura. Usa bien el límite de 3. Compara qué necesitan las dos pruebas."
+        "en": "A complete answer does four things. You write a case for everything that can be done. You decide without sending anything. You're careful right at the limit. You say what a test no longer needs.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un caso para cada cosa que se puede hacer. Decides sin enviar nada. Vas con cuidado justo en el límite. Dices qué ya no necesitan las pruebas."
       },
       "fixtures": [
         "M42-ACTIONS-FOR-FOUR-BOOKS",
@@ -9357,8 +9357,8 @@
       ],
       "hints": [
         {
-          "en": "An action says what to do and does nothing.",
-          "es": "Una acción dice qué hacer y no hace nada."
+          "en": "Write slips of paper for somebody else to work through.",
+          "es": "Escribe papelitos para que otra persona los vaya haciendo."
         }
       ]
     },
@@ -9385,16 +9385,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional program has three files. `rules.ts` imports `database.ts` to read prices. `main.ts` imports `rules.ts`. Change the program so that `rules.ts` imports no other file. Say where the interface is, which file imports which, and which file connects all. Say what you change when a new database replaces the old one.",
-        "es": "Un programa ficticio tiene tres archivos. `rules.ts` importa `database.ts` para leer precios. `main.ts` importa `rules.ts`. Cambia el programa para que `rules.ts` no importe ningún otro archivo. Di dónde está la interfaz, qué archivo importa cuál, y qué archivo conecta todo. Di qué cambias cuando una base de datos nueva reemplaza a la antigua."
+        "en": "A fictional program has three files. `rules.ts` imports `database.ts`, to read prices. `main.ts` imports `rules.ts`. Turn it round, so that `rules.ts` doesn't import any other file. Where does the interface go? Which file imports which now? Where is it all put together? And one day there's a new database. What do you have to change?",
+        "es": "Un programa ficticio tiene tres archivos. `rules.ts` importa `database.ts` para leer precios. `main.ts` importa `rules.ts`. Dale la vuelta, de modo que `rules.ts` no importe ningún otro archivo. ¿Dónde va la interfaz? ¿Qué archivo importa ahora a cuál? ¿Dónde se junta todo? Y un día hay una base de datos nueva. ¿Qué tienes que cambiar?"
       },
       "solution": {
-        "en": "Put `export interface Prices { priceOf(name: string): Promise<number> }` in `rules.ts`, and give a `Prices` to its functions as a parameter. `database.ts` imports the type `Prices` from `rules.ts` and makes a value of it. `main.ts` imports the two files and connects them. For a new database, you write one new file and change one line in `main.ts`. `rules.ts` and its tests do not change.",
-        "es": "Pon `export interface Prices { priceOf(name: string): Promise<number> }` en `rules.ts`, y da una `Prices` a sus funciones como parámetro. `database.ts` importa el tipo `Prices` de `rules.ts` y crea un valor de ese tipo. `main.ts` importa los dos archivos y los conecta. Con una base de datos nueva, escribes un archivo nuevo y cambias una línea de `main.ts`. `rules.ts` y sus pruebas no cambian."
+        "en": "`export interface Prices { priceOf(name: string): Promise<number> }` goes into `rules.ts`, and its functions get a `Prices` as a parameter. `database.ts` imports this type from `rules.ts` and builds a value of it. `main.ts` imports both and brings them together. For a new database, you write one new file and change one line in `main.ts`. `rules.ts` and its tests don't notice anything.",
+        "es": "`export interface Prices { priceOf(name: string): Promise<number> }` va en `rules.ts`, y sus funciones reciben una `Prices` como parámetro. `database.ts` importa ese tipo de `rules.ts` y construye un valor de él. `main.ts` importa los dos y los junta. Para una base de datos nueva escribes un archivo nuevo y cambias una línea en `main.ts`. `rules.ts` y sus pruebas no notan nada."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Puts the interface in the rules. Turns the import around. Connects all in `main.ts`. Says that the rules do not change.",
-        "es": "Una respuesta completa cumple cuatro criterios. Pone la interfaz en las reglas. Da la vuelta a la importación. Conecta todo en `main.ts`. Dice que las reglas no cambian."
+        "en": "A complete answer does four things. You put the interface with those who need it. You let the database adapt to the rules. You choose a place where it's all put together. You see what stays as it is when the database is replaced.",
+        "es": "Una respuesta completa hace cuatro cosas. Pones la interfaz con quien la necesita. Haces que la base de datos se adapte a las reglas. Eliges un sitio donde se junta todo. Ves qué se queda igual cuando cambia la base de datos."
       },
       "fixtures": [
         "M42-RULES-IMPORT-COUNT",
@@ -9402,8 +9402,8 @@
       ],
       "hints": [
         {
-          "en": "The file that needs a thing owns the interface.",
-          "es": "El archivo que necesita algo es el dueño de la interfaz."
+          "en": "Whoever needs something says what it should look like.",
+          "es": "Quien necesita algo dice qué forma debe tener."
         }
       ]
     },
@@ -9431,16 +9431,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "A fictional library gives `class Printer { #pages = 0; print(text: string): void { this.#pages += 1; } pages(): number { return this.#pages; } }`. Your rule is: \"Print one page for each order of 100 euros or more, and one last page with the number of these orders.\" Write the pure function `pagesFor(orders)`, which gives a list of texts. Write the line that connects it to a `Printer`. Give the number of pages for the orders 99, 100 and 250.",
-        "es": "Una biblioteca ficticia da `class Printer { #pages = 0; print(text: string): void { this.#pages += 1; } pages(): number { return this.#pages; } }`. Tu regla es: «Imprime una página por cada pedido de 100 euros o más, y una última página con el número de estos pedidos». Escribe la función pura `pagesFor(orders)`, que da una lista de textos. Escribe la línea que la conecta con una `Printer`. Da el número de páginas con los pedidos 99, 100 y 250."
+        "en": "A fictional library gives you `class Printer { #pages = 0; print(text: string): void { this.#pages += 1; } pages(): number { return this.#pages; } }`. Your rule: \"Print one page for each order of 100 euros or more, and one last page with the number of these orders.\" Write the pure function `pagesFor(orders)`, which gives a list of texts, and then the line that connects it to a `Printer`. How many pages are there for the orders 99, 100 and 250?",
+        "es": "Una biblioteca ficticia te da `class Printer { #pages = 0; print(text: string): void { this.#pages += 1; } pages(): number { return this.#pages; } }`. Tu regla: «Imprime una página por cada pedido de 100 euros o más, y una última página con el número de esos pedidos». Escribe la función pura `pagesFor(orders)`, que da una lista de textos, y después la línea que la conecta con una `Printer`. ¿Cuántas páginas hay con los pedidos 99, 100 y 250?"
       },
       "solution": {
-        "en": "`const pagesFor = (orders: readonly number[]): readonly string[] => { const large = orders.filter((euros) => euros >= 100); return [...large.map((euros) => `Order: ${euros}`), `Total: ${large.length}`]; }`. The connection is `for (const text of pagesFor(orders)) printer.print(text);`. The orders 100 and 250 give two pages, and the last page makes three. `printer.print` keeps its object in this form. The tests of the rule need no printer.",
-        "es": "`const pagesFor = (orders: readonly number[]): readonly string[] => { const large = orders.filter((euros) => euros >= 100); return [...large.map((euros) => `Order: ${euros}`), `Total: ${large.length}`]; }`. La conexión es `for (const text of pagesFor(orders)) printer.print(text);`. Los pedidos 100 y 250 dan dos páginas, y la última página hace tres. `printer.print` conserva su objeto en esta forma. Las pruebas de la regla no necesitan una impresora."
+        "en": "`const pagesFor = (orders: readonly number[]): readonly string[] => { const large = orders.filter((euros) => euros >= 100); return [...large.map((euros) => 'Order: ' + euros), 'Total: ' + large.length]; }`. Then `for (const text of pagesFor(orders)) printer.print(text);`, and there the dot stays where it belongs. 100 and 250 get a page each, and with the last one that makes three. To test the rule, you don't need a printer, and no paper either.",
+        "es": "`const pagesFor = (orders: readonly number[]): readonly string[] => { const large = orders.filter((euros) => euros >= 100); return [...large.map((euros) => 'Order: ' + euros), 'Total: ' + large.length]; }`. Después, `for (const text of pagesFor(orders)) printer.print(text);`, y ahí el punto se queda en su sitio. 100 y 250 tienen una página cada uno, y con la última son tres. Para probar la regla no necesitas una impresora, ni tampoco papel."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the rule as a pure function. Includes the order of 100. Adds the last page. Calls the method with its object.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la regla como una función pura. Incluye el pedido de 100. Añade la última página. Llama al método con su objeto."
+        "en": "A complete answer does four things. You keep the rule out of the class. You're careful with the order right at the limit. You don't forget the page at the end. You call the method in such a way that the dot stays.",
+        "es": "Una respuesta completa hace cuatro cosas. Mantienes la regla fuera de la clase. Vas con cuidado con el pedido que está justo en el límite. No olvidas la página del final. Llamas al método de modo que el punto se quede."
       },
       "fixtures": [
         "M42-PRINTED-PAGES",
@@ -9448,8 +9448,8 @@
       ],
       "hints": [
         {
-          "en": "The class must not know the rule.",
-          "es": "La clase no debe conocer la regla."
+          "en": "The class can print. What to print is something that you decide.",
+          "es": "La clase sabe imprimir. Qué se imprime lo decides tú."
         }
       ]
     },

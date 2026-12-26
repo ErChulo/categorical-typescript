@@ -19925,12 +19925,12 @@
         {
           "id": "read-a-class",
           "title": {
-            "en": "Follow the state of an object",
-            "es": "Sigue el estado de un objeto"
+            "en": "How many counters are there?",
+            "es": "¿Cuántos contadores hay?"
           },
           "prompt": {
-            "en": "Fictional class: `class Counter { #n = 0; add(k: number): Counter { this.#n += k; return this; } value(): number { return this.#n; } }`. The code is `const a = new Counter(); const b = a; const c = new Counter(); a.add(2).add(3); b.add(1); c.add(10);`. The method `add` returns the same object. Give the three values. Say how many objects exist. Write the same calculation with a pure function and no class.",
-            "es": "Clase ficticia: `class Counter { #n = 0; add(k: number): Counter { this.#n += k; return this; } value(): number { return this.#n; } }`. El código es `const a = new Counter(); const b = a; const c = new Counter(); a.add(2).add(3); b.add(1); c.add(10);`. El método `add` devuelve el mismo objeto. Da los tres valores. Di cuántos objetos existen. Escribe el mismo cálculo con una función pura y sin clase."
+            "en": "A fictional class: `class Counter { #n = 0; add(k: number): Counter { this.#n += k; return this; } value(): number { return this.#n; } }`. And then: `const a = new Counter(); const b = a; const c = new Counter(); a.add(2).add(3); b.add(1); c.add(10);`. (`add` gives back the very same object, so you can go on with a dot.) What do `a`, `b` and `c` say? How many objects are there? And how would you do the same with a pure function, without any class?",
+            "es": "Una clase ficticia: `class Counter { #n = 0; add(k: number): Counter { this.#n += k; return this; } value(): number { return this.#n; } }`. Y después: `const a = new Counter(); const b = a; const c = new Counter(); a.add(2).add(3); b.add(1); c.add(10);`. (`add` devuelve el mismo objeto, así que puedes seguir con un punto). ¿Qué dicen `a`, `b` y `c`? ¿Cuántos objetos hay? ¿Y cómo harías lo mismo con una función pura, sin ninguna clase?"
           },
           "bankItemIds": [
             "B-TS15-0001"
@@ -19940,32 +19940,32 @@
               "id": "values",
               "points": 5,
               "text": {
-                "en": "Gives the three values.",
-                "es": "Da los tres valores."
+                "en": "You follow each call to the object that it changes.",
+                "es": "Sigues cada llamada hasta el objeto que cambia."
               }
             },
             {
               "id": "objects",
               "points": 5,
               "text": {
-                "en": "Counts the objects.",
-                "es": "Cuenta los objetos."
+                "en": "You count objects, and not names.",
+                "es": "Cuentas objetos, y no nombres."
               }
             },
             {
               "id": "names",
               "points": 5,
               "text": {
-                "en": "Says that `a` and `b` are the same object.",
-                "es": "Dice que `a` y `b` son el mismo objeto."
+                "en": "You explain why one name sees what the other has done.",
+                "es": "Explicas por qué un nombre ve lo que ha hecho el otro."
               }
             },
             {
               "id": "pure",
               "points": 5,
               "text": {
-                "en": "Writes the calculation with a pure function.",
-                "es": "Escribe el cálculo con una función pura."
+                "en": "You do the same sums with plain numbers.",
+                "es": "Haces las mismas cuentas con números corrientes."
               }
             }
           ],
@@ -19973,38 +19973,54 @@
             {
               "id": "counter-b-value",
               "prompt": {
-                "en": "Give `b.value()`.",
-                "es": "Da `b.value()`."
+                "en": "What does `b.value()` give?",
+                "es": "¿Qué da `b.value()`?"
               },
               "answers": [
                 "6",
                 "six",
                 "seis"
-              ]
+              ],
+              "hint": {
+                "en": "Which object does `b` stand for? What else happens to it?",
+                "es": "¿Qué objeto es `b`? ¿Qué más le pasa?"
+              },
+              "why": {
+                "en": "`b` is the same object as `a`, and that gets 2, 3 and 1.",
+                "es": "`b` es el mismo objeto que `a`, y ese recibe 2, 3 y 1."
+              }
             },
             {
               "id": "counter-object-count",
               "prompt": {
-                "en": "How many objects of the class `Counter` exist? Give a number.",
-                "es": "¿Cuántos objetos de la clase `Counter` existen? Da un número."
+                "en": "How many objects of the class `Counter` are there?",
+                "es": "¿Cuántos objetos de la clase `Counter` hay?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Only one word builds a new object. Count it.",
+                "es": "Solo hay una palabra que construye un objeto nuevo. Cuéntala."
+              },
+              "why": {
+                "en": "`new` appears twice. `const b = a` only gives another name to the first.",
+                "es": "`new` aparece dos veces. `const b = a` solo da otro nombre al primero."
+              }
             }
           ]
         },
         {
           "id": "checks-of-a-class",
           "title": {
-            "en": "Say what each word checks",
-            "es": "Di qué comprueba cada palabra"
+            "en": "A sign on the door, or a lock?",
+            "es": "¿Un cartel en la puerta o una cerradura?"
           },
           "prompt": {
-            "en": "Fictional interface: `interface Lamp { on(): void; isOn(): boolean }`. Answer for TypeScript. (a) A class has the two correct methods and no `implements Lamp`. Can you give its object to a function that needs a `Lamp`? (b) A class says `implements Lamp` and has no method `isOn`. What occurs? (c) Which one also protects a field at run time: `private state` or `#state`? (d) `const f = lamp.on; f();` compiles. What can go wrong?",
-            "es": "Interfaz ficticia: `interface Lamp { on(): void; isOn(): boolean }`. Responde para TypeScript. (a) Una clase tiene los dos métodos correctos y no tiene `implements Lamp`. ¿Puedes dar su objeto a una función que necesita una `Lamp`? (b) Una clase dice `implements Lamp` y no tiene el método `isOn`. ¿Qué ocurre? (c) ¿Cuál protege también un campo durante la ejecución: `private state` o `#state`? (d) `const f = lamp.on; f();` compila. ¿Qué puede salir mal?"
+            "en": "A fictional interface: `interface Lamp { on(): void; isOn(): boolean }`. (a) A class has both methods, but doesn't say `implements Lamp`. A function wants a `Lamp`. May you give it an object of that class? (b) Another class does say `implements Lamp`, but has forgotten `isOn`. What happens? (c) `private state` or `#state`: which one still protects the field when the program is running? (d) `const f = lamp.on; f();` compiles. What may go wrong?",
+            "es": "Una interfaz ficticia: `interface Lamp { on(): void; isOn(): boolean }`. (a) Una clase tiene los dos métodos, pero no dice `implements Lamp`. Una función quiere una `Lamp`. ¿Puedes darle un objeto de esa clase? (b) Otra clase sí dice `implements Lamp`, pero ha olvidado `isOn`. ¿Qué pasa? (c) `private state` o `#state`: ¿cuál protege el campo también con el programa en marcha? (d) `const f = lamp.on; f();` compila. ¿Qué puede salir mal?"
           },
           "bankItemIds": [
             "B-TS15-0002"
@@ -20014,32 +20030,32 @@
               "id": "form",
               "points": 5,
               "text": {
-                "en": "Says that the form is sufficient.",
-                "es": "Dice que la forma es suficiente."
+                "en": "You know what TypeScript looks at when it compares.",
+                "es": "Sabes en qué se fija TypeScript cuando compara."
               }
             },
             {
               "id": "implements",
               "points": 5,
               "text": {
-                "en": "Says that the compiler reports the missing method.",
-                "es": "Dice que el compilador informa del método que falta."
+                "en": "You know who notices a forgotten method.",
+                "es": "Sabes quién nota un método olvidado."
               }
             },
             {
               "id": "private",
               "points": 5,
               "text": {
-                "en": "Selects `#state`.",
-                "es": "Elige `#state`."
+                "en": "You choose the lock, and not just the sign.",
+                "es": "Eliges la cerradura, y no solo el cartel."
               }
             },
             {
               "id": "this",
               "points": 5,
               "text": {
-                "en": "Explains the lost `this`.",
-                "es": "Explica el `this` perdido."
+                "en": "You notice where the dot has got lost.",
+                "es": "Notas dónde se ha perdido el punto."
               }
             }
           ],
@@ -20047,39 +20063,55 @@
             {
               "id": "lamp-without-implements",
               "prompt": {
-                "en": "For (a): can you give the object to the function? Answer yes or no.",
-                "es": "En (a): ¿puedes dar el objeto a la función? Responde sí o no."
+                "en": "(a) May you give this object to the function?",
+                "es": "(a) ¿Puedes darle este objeto a la función?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "Does TypeScript ask what it's called, or what it can do?",
+                "es": "¿Pregunta TypeScript cómo se llama o qué sabe hacer?"
+              },
+              "why": {
+                "en": "It has both methods with the right types. The form is enough, and the word isn't needed.",
+                "es": "Tiene los dos métodos con los tipos correctos. Basta la forma, y la palabra no hace falta."
+              }
             },
             {
               "id": "runtime-private",
               "prompt": {
-                "en": "For (c): write the form that protects the field at run time.",
-                "es": "En (c): escribe la forma que protege el campo durante la ejecución."
+                "en": "(c) Write the form that also protects the field when the program is running.",
+                "es": "(c) Escribe la forma que protege el campo también con el programa en marcha."
               },
               "answers": [
                 "#state",
                 "'#state'",
                 "\"#state\"",
                 "`#state`"
-              ]
+              ],
+              "hint": {
+                "en": "One of them belongs to TypeScript, the other to JavaScript itself. Which is still there at run time?",
+                "es": "Una es de TypeScript, la otra del propio JavaScript. ¿Cuál sigue ahí con el programa en marcha?"
+              },
+              "why": {
+                "en": "`private` vanishes when the code is compiled. `#state` is part of JavaScript.",
+                "es": "`private` desaparece al compilar. `#state` es parte de JavaScript."
+              }
             }
           ]
         },
         {
           "id": "decision-as-data",
           "title": {
-            "en": "Give the actions as data",
-            "es": "Da las acciones como datos"
+            "en": "Late books",
+            "es": "Libros con retraso"
           },
           "prompt": {
-            "en": "Fictional rule: \"A library sends a reminder for each book that is late. A person with 3 or more late books gets a call and no reminders.\" Write the type `Action` and the pure function `decide(late)`, where `late` is the list of the titles of one person. Give the actions for 2 books and for 4 books. Say what a test needs for `decide`, and what it needs if the function sends the messages itself.",
-            "es": "Regla ficticia: «Una biblioteca envía un recordatorio por cada libro con retraso. Una persona con 3 libros o más con retraso recibe una llamada y ningún recordatorio». Escribe el tipo `Action` y la función pura `decide(late)`, donde `late` es la lista de los títulos de una persona. Da las acciones con 2 libros y con 4 libros. Di qué necesita una prueba de `decide`, y qué necesita si la función envía ella misma los mensajes."
+            "en": "A fictional rule says: \"A library sends a reminder for each book that is late. A person with 3 or more late books gets a call and no reminders.\" Write the type `Action`, and then the pure function `decide(late)`, where `late` is the list of one person's titles. What comes out for 2 books, and for 4? What do you need to test `decide`? And what would you need if the function sent everything itself?",
+            "es": "Una regla ficticia dice: «Una biblioteca envía un recordatorio por cada libro que está atrasado. Una persona con 3 o más libros atrasados recibe una llamada y ningún recordatorio». Escribe el tipo `Action` y después la función pura `decide(late)`, donde `late` es la lista de los títulos de una persona. ¿Qué sale con 2 libros, y con 4? ¿Qué necesitas para probar `decide`? ¿Y qué necesitarías si la función lo enviara todo ella misma?"
           },
           "bankItemIds": [
             "B-TS04-0006"
@@ -20089,32 +20121,32 @@
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Writes one case for each action.",
-                "es": "Escribe un caso para cada acción."
+                "en": "You write a case for everything that can be done.",
+                "es": "Escribes un caso para cada cosa que se puede hacer."
               }
             },
             {
               "id": "decide",
               "points": 5,
               "text": {
-                "en": "Writes a pure decision.",
-                "es": "Escribe una decisión pura."
+                "en": "You decide without sending anything.",
+                "es": "Decides sin enviar nada."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Uses the limit of 3 correctly.",
-                "es": "Usa bien el límite de 3."
+                "en": "You're careful right at the limit.",
+                "es": "Vas con cuidado justo en el límite."
               }
             },
             {
               "id": "test",
               "points": 5,
               "text": {
-                "en": "Compares what the two tests need.",
-                "es": "Compara qué necesitan las dos pruebas."
+                "en": "You say what a test no longer needs.",
+                "es": "Dices qué ya no necesitan las pruebas."
               }
             }
           ],
@@ -20122,39 +20154,55 @@
             {
               "id": "actions-for-four-books",
               "prompt": {
-                "en": "How many actions does `decide` give for 4 late books? Give a number.",
-                "es": "¿Cuántas acciones da `decide` con 4 libros con retraso? Da un número."
+                "en": "How many actions come out for 4 late books?",
+                "es": "¿Cuántas acciones salen con 4 libros atrasados?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Does the library ring up for each book?",
+                "es": "¿Llama la biblioteca por cada libro?"
+              },
+              "why": {
+                "en": "A single call, and no reminders.",
+                "es": "Una sola llamada, y ningún recordatorio."
+              }
             },
             {
               "id": "actions-for-two-books",
               "prompt": {
-                "en": "How many actions does `decide` give for 2 late books? Give a number.",
-                "es": "¿Cuántas acciones da `decide` con 2 libros con retraso? Da un número."
+                "en": "How many for 2 late books?",
+                "es": "¿Cuántas con 2 libros atrasados?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "That's below the limit, so there's something for each book.",
+                "es": "Eso está por debajo del límite, así que hay algo por cada libro."
+              },
+              "why": {
+                "en": "A reminder for each of the two.",
+                "es": "Un recordatorio por cada uno de los dos."
+              }
             }
           ]
         },
         {
           "id": "direction-of-imports",
           "title": {
-            "en": "Turn an import around",
-            "es": "Da la vuelta a una importación"
+            "en": "Who needs whom?",
+            "es": "¿Quién necesita a quién?"
           },
           "prompt": {
-            "en": "A fictional program has three files. `rules.ts` imports `database.ts` to read prices. `main.ts` imports `rules.ts`. Change the program so that `rules.ts` imports no other file. Say where the interface is, which file imports which, and which file connects all. Say what you change when a new database replaces the old one.",
-            "es": "Un programa ficticio tiene tres archivos. `rules.ts` importa `database.ts` para leer precios. `main.ts` importa `rules.ts`. Cambia el programa para que `rules.ts` no importe ningún otro archivo. Di dónde está la interfaz, qué archivo importa cuál, y qué archivo conecta todo. Di qué cambias cuando una base de datos nueva reemplaza a la antigua."
+            "en": "A fictional program has three files. `rules.ts` imports `database.ts`, to read prices. `main.ts` imports `rules.ts`. Turn it round, so that `rules.ts` doesn't import any other file. Where does the interface go? Which file imports which now? Where is it all put together? And one day there's a new database. What do you have to change?",
+            "es": "Un programa ficticio tiene tres archivos. `rules.ts` importa `database.ts` para leer precios. `main.ts` importa `rules.ts`. Dale la vuelta, de modo que `rules.ts` no importe ningún otro archivo. ¿Dónde va la interfaz? ¿Qué archivo importa ahora a cuál? ¿Dónde se junta todo? Y un día hay una base de datos nueva. ¿Qué tienes que cambiar?"
           },
           "bankItemIds": [
             "B-TS16-0004"
@@ -20164,32 +20212,32 @@
               "id": "interface",
               "points": 5,
               "text": {
-                "en": "Puts the interface in the rules.",
-                "es": "Pone la interfaz en las reglas."
+                "en": "You put the interface with those who need it.",
+                "es": "Pones la interfaz con quien la necesita."
               }
             },
             {
               "id": "direction",
               "points": 5,
               "text": {
-                "en": "Turns the import around.",
-                "es": "Da la vuelta a la importación."
+                "en": "You let the database adapt to the rules.",
+                "es": "Haces que la base de datos se adapte a las reglas."
               }
             },
             {
               "id": "connect",
               "points": 5,
               "text": {
-                "en": "Connects all in `main.ts`.",
-                "es": "Conecta todo en `main.ts`."
+                "en": "You choose a place where it's all put together.",
+                "es": "Eliges un sitio donde se junta todo."
               }
             },
             {
               "id": "replace",
               "points": 5,
               "text": {
-                "en": "Says that the rules do not change.",
-                "es": "Dice que las reglas no cambian."
+                "en": "You see what stays as it is when the database is replaced.",
+                "es": "Ves qué se queda igual cuando cambia la base de datos."
               }
             }
           ],
@@ -20197,37 +20245,53 @@
             {
               "id": "rules-import-count",
               "prompt": {
-                "en": "How many of the other two files does `rules.ts` import after the change? Give a number.",
-                "es": "¿Cuántos de los otros dos archivos importa `rules.ts` después del cambio? Da un número."
+                "en": "How many of the other two files does `rules.ts` import afterwards?",
+                "es": "¿Cuántos de los otros dos archivos importa después `rules.ts`?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "Read once more what we wanted to achieve.",
+                "es": "Vuelve a leer qué queríamos conseguir."
+              },
+              "why": {
+                "en": "None. It only says what it needs, and somebody else brings it.",
+                "es": "Ninguno. Solo dice lo que necesita, y otro se lo trae."
+              }
             },
             {
               "id": "file-that-connects",
               "prompt": {
-                "en": "Give the name of the file that imports the other two.",
-                "es": "Da el nombre del archivo que importa los otros dos."
+                "en": "Which file imports the other two?",
+                "es": "¿Qué archivo importa los otros dos?"
               },
               "answers": [
                 "main.ts",
                 "main"
-              ]
+              ],
+              "hint": {
+                "en": "Somebody has to know both of them, to bring them together.",
+                "es": "Alguien tiene que conocer a los dos para juntarlos."
+              },
+              "why": {
+                "en": "`main.ts` takes a database and hands it to the rules. Nobody else needs to know both.",
+                "es": "`main.ts` toma una base de datos y se la entrega a las reglas. Nadie más necesita conocer las dos."
+              }
             }
           ]
         },
         {
           "id": "class-at-the-edge",
           "title": {
-            "en": "Put a class at the edge",
-            "es": "Pon una clase en el borde"
+            "en": "The printer doesn't need to know",
+            "es": "La impresora no tiene por qué saberlo"
           },
           "prompt": {
-            "en": "A fictional library gives `class Printer { #pages = 0; print(text: string): void { this.#pages += 1; } pages(): number { return this.#pages; } }`. Your rule is: \"Print one page for each order of 100 euros or more, and one last page with the number of these orders.\" Write the pure function `pagesFor(orders)`, which gives a list of texts. Write the line that connects it to a `Printer`. Give the number of pages for the orders 99, 100 and 250.",
-            "es": "Una biblioteca ficticia da `class Printer { #pages = 0; print(text: string): void { this.#pages += 1; } pages(): number { return this.#pages; } }`. Tu regla es: «Imprime una página por cada pedido de 100 euros o más, y una última página con el número de estos pedidos». Escribe la función pura `pagesFor(orders)`, que da una lista de textos. Escribe la línea que la conecta con una `Printer`. Da el número de páginas con los pedidos 99, 100 y 250."
+            "en": "A fictional library gives you `class Printer { #pages = 0; print(text: string): void { this.#pages += 1; } pages(): number { return this.#pages; } }`. Your rule: \"Print one page for each order of 100 euros or more, and one last page with the number of these orders.\" Write the pure function `pagesFor(orders)`, which gives a list of texts, and then the line that connects it to a `Printer`. How many pages are there for the orders 99, 100 and 250?",
+            "es": "Una biblioteca ficticia te da `class Printer { #pages = 0; print(text: string): void { this.#pages += 1; } pages(): number { return this.#pages; } }`. Tu regla: «Imprime una página por cada pedido de 100 euros o más, y una última página con el número de esos pedidos». Escribe la función pura `pagesFor(orders)`, que da una lista de textos, y después la línea que la conecta con una `Printer`. ¿Cuántas páginas hay con los pedidos 99, 100 y 250?"
           },
           "bankItemIds": [
             "B-MA03-0038"
@@ -20237,32 +20301,32 @@
               "id": "pure",
               "points": 5,
               "text": {
-                "en": "Writes the rule as a pure function.",
-                "es": "Escribe la regla como una función pura."
+                "en": "You keep the rule out of the class.",
+                "es": "Mantienes la regla fuera de la clase."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Includes the order of 100.",
-                "es": "Incluye el pedido de 100."
+                "en": "You're careful with the order right at the limit.",
+                "es": "Vas con cuidado con el pedido que está justo en el límite."
               }
             },
             {
               "id": "last",
               "points": 5,
               "text": {
-                "en": "Adds the last page.",
-                "es": "Añade la última página."
+                "en": "You don't forget the page at the end.",
+                "es": "No olvidas la página del final."
               }
             },
             {
               "id": "connect",
               "points": 5,
               "text": {
-                "en": "Calls the method with its object.",
-                "es": "Llama al método con su objeto."
+                "en": "You call the method in such a way that the dot stays.",
+                "es": "Llamas al método de modo que el punto se quede."
               }
             }
           ],
@@ -20270,27 +20334,43 @@
             {
               "id": "printed-pages",
               "prompt": {
-                "en": "How many pages does the printer print for the orders 99, 100 and 250? Give a number.",
-                "es": "¿Cuántas páginas imprime la impresora con los pedidos 99, 100 y 250? Da un número."
+                "en": "How many pages are printed for the orders 99, 100 and 250?",
+                "es": "¿Cuántas páginas se imprimen con los pedidos 99, 100 y 250?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Which of them are \"100 or more\"? And then there's the last page.",
+                "es": "¿Cuáles son «100 o más»? Y luego está la última página."
+              },
+              "why": {
+                "en": "100 and 250 get a page each, and at the end comes the one with the number.",
+                "es": "100 y 250 tienen una página cada uno, y al final va la del número."
+              }
             },
             {
               "id": "pages-with-no-orders",
               "prompt": {
-                "en": "How many pages does the printer print for an empty list of orders? Give a number.",
-                "es": "¿Cuántas páginas imprime la impresora con una lista de pedidos vacía? Da un número."
+                "en": "And how many if there are no orders at all?",
+                "es": "¿Y cuántas si no hay ningún pedido?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Does the rule make an exception for the last page?",
+                "es": "¿Hace la regla una excepción con la última página?"
+              },
+              "why": {
+                "en": "The last page always comes, even if it says \"0\".",
+                "es": "La última página sale siempre, aunque ponga «0»."
+              }
             }
           ]
         }
