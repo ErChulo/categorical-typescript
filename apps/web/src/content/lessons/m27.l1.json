@@ -126,16 +126,16 @@
   },
   "objectives": [
     {
-      "en": "Put a position in a list and read the value at this position.",
-      "es": "Poner una posición en una lista y leer el valor de esa posición."
+      "en": "Point at one place in a list and read what's there.",
+      "es": "Señalar un sitio de una lista y leer lo que hay ahí."
     },
     {
-      "en": "Write a rule for one position and use it at each position.",
-      "es": "Escribir una regla para una posición y usarla en cada posición."
+      "en": "Write a rule for a single place and let it run over the whole list.",
+      "es": "Escribir una regla para un solo sitio y hacer que recorra toda la lista."
     },
     {
-      "en": "Compare a comonad with a monad.",
-      "es": "Comparar una comónada con una mónada."
+      "en": "See how a comonad is a monad with the arrows turned round.",
+      "es": "Ver que una comónada es una mónada con las flechas dadas la vuelta."
     }
   ],
   "sections": [
@@ -146,23 +146,23 @@
       },
       "paragraphs": [
         {
-          "en": "Look at one balance alone, and you cannot say if it went up or down. You must look at the month next to it.",
-          "es": "Mira un solo saldo y no podrás decir si subió o bajó. Debes mirar el mes de al lado."
+          "en": "There are 9000 in the account. Is that good news? You can't tell. If there were 8000 last month, it is, and if there were 12000, it isn't. Some questions can't be answered by looking at one number. You have to look at what's next to it.",
+          "es": "En la cuenta hay 9000. ¿Es una buena noticia? No se puede saber. Si el mes pasado había 8000, sí, y si había 12000, no. Hay preguntas que no se responden mirando un solo número. Tienes que mirar lo que hay al lado."
         },
         {
           "en": "The rule (fictional): \"The office has the balance of an account for each month. For each month, show the change from the month before. For the first month, the change is 0.\"",
-          "es": "La regla (ficticia): «La oficina tiene el saldo de una cuenta en cada mes. Para cada mes, muestra el cambio respecto al mes anterior. En el primer mes, el cambio es 0»."
+          "es": "La regla (ficticia): «La oficina tiene el saldo de una cuenta de cada mes. Para cada mes, muestra el cambio respecto al mes anterior. Para el primer mes, el cambio es 0»."
         },
         {
-          "en": "The result for a month depends on this month and on its neighbor. One balance alone is not sufficient.",
-          "es": "El resultado de un mes depende de ese mes y de su vecino. Un solo saldo no es suficiente."
+          "en": "So for every month there's a little window: this month and the one before. The figure shows how it slides along the list.",
+          "es": "Así que para cada mes hay una pequeña ventana: ese mes y el anterior. La figura muestra cómo se desliza por la lista."
         }
       ],
       "chart": {
         "kind": "window",
         "caption": {
-          "en": "The window covers one month and the month before it. Move the window, and the result for this month appears below it.",
-          "es": "La ventana cubre un mes y el mes anterior. Mueve la ventana, y el resultado de ese mes aparece debajo."
+          "en": "The window shows one month together with the month before it. Slide it along, and below you see the result for the month you've reached.",
+          "es": "La ventana muestra un mes junto con el anterior. Deslízala, y debajo verás el resultado del mes al que has llegado."
         },
         "input": {
           "en": "Month",
@@ -181,41 +181,41 @@
         ],
         "check": {
           "question": {
-            "en": "Somebody corrects the balance of month 2. Which results can change?",
-            "es": "Alguien corrige el saldo del mes 2. ¿Qué resultados pueden cambiar?"
+            "en": "Somebody corrects the balance of month 2. Which results might change?",
+            "es": "Alguien corrige el saldo del mes 2. ¿Qué resultados podrían cambiar?"
           },
           "options": [
             {
               "text": {
-                "en": "Only the result of month 2",
-                "es": "Solo el resultado del mes 2"
+                "en": "Only that of month 2",
+                "es": "Solo el del mes 2"
               },
               "correct": false,
               "feedback": {
-                "en": "Move the window to month 3. It also covers month 2.",
-                "es": "Mueve la ventana al mes 3. También cubre el mes 2."
+                "en": "Slide the window to month 3. What do you see in it?",
+                "es": "Desliza la ventana hasta el mes 3. ¿Qué ves en ella?"
               }
             },
             {
               "text": {
-                "en": "The results of months 2 and 3",
-                "es": "Los resultados de los meses 2 y 3"
+                "en": "Those of months 2 and 3",
+                "es": "Los de los meses 2 y 3"
               },
               "correct": true,
               "feedback": {
-                "en": "Two windows cover the balance of month 2.",
-                "es": "Dos ventanas cubren el saldo del mes 2."
+                "en": "Right. Two windows look at month 2: its own, and the one of the month after it.",
+                "es": "Eso es. Al mes 2 lo miran dos ventanas: la suya y la del mes siguiente."
               }
             },
             {
               "text": {
-                "en": "All the results from month 2",
-                "es": "Todos los resultados desde el mes 2"
+                "en": "All of them from month 2 onwards",
+                "es": "Todos a partir del mes 2"
               },
               "correct": false,
               "feedback": {
-                "en": "The window of month 4 covers months 3 and 4, so its result stays the same.",
-                "es": "La ventana del mes 4 cubre los meses 3 y 4, así que su resultado queda igual."
+                "en": "The window of month 4 shows months 3 and 4. It never sees month 2.",
+                "es": "La ventana del mes 4 muestra los meses 3 y 4. Nunca ve el mes 2."
               }
             }
           ]
@@ -224,23 +224,23 @@
     },
     {
       "heading": {
-        "en": "Use the index",
-        "es": "Usa el índice"
+        "en": "`i - 1`, and you're there",
+        "es": "`i - 1`, y ya está"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is `balances.map((balance, i) => i === 0 ? 0 : balance - balances[i - 1])`. It is one line and correct. For one rule, use it.",
-          "es": "La solución simple es `balances.map((balance, i) => i === 0 ? 0 : balance - balances[i - 1])`. Es una línea y es correcta. Con una sola regla, úsala."
+          "en": "`balances.map((balance, i) => i === 0 ? 0 : balance - balances[i - 1])`. One line, and it's right. If this is your only rule, take it and be happy.",
+          "es": "`balances.map((balance, i) => i === 0 ? 0 : balance - balances[i - 1])`. Una línea, y es correcta. Si esta es tu única regla, quédatela y no le des más vueltas."
         },
         {
-          "en": "In a second rule you write the loop and the limits again. A wrong index, for example `i + 1` at the end of the list, gives `undefined`, and the type does not show it.",
-          "es": "En una segunda regla escribes otra vez el bucle y los límites. Un índice incorrecto, por ejemplo `i + 1` al final de la lista, da `undefined`, y el tipo no lo muestra."
+          "en": "But then comes a second rule that also looks sideways, and a third. Each time you write the loop again, and each time you have to think about the edges. Somebody writes `i + 1`, forgets that the last month has no month after it, and gets `undefined`. The type doesn't warn them.",
+          "es": "Pero luego llega otra regla que también mira hacia los lados, y una tercera. Cada vez vuelves a escribir el bucle, y cada vez tienes que pensar en los bordes. Alguien escribe `i + 1`, olvida que después del último mes no hay ninguno y obtiene `undefined`. El tipo no le avisa."
         }
       ],
       "predict": {
         "question": {
-          "en": "The balances are 10000, 12500 and 12000. The office sends them with the newest month first. What does the simple solution give for the month with 12500?",
-          "es": "Los saldos son 10000, 12500 y 12000. La oficina los envía con el mes más nuevo primero. ¿Qué da la solución simple para el mes con 12500?"
+          "en": "The balances were 10000, 12500 and 12000, in that order. But the office sends the list with the newest month first. What does our line give for the month with 12500?",
+          "es": "Los saldos fueron 10000, 12500 y 12000, en ese orden. Pero la oficina envía la lista empezando por el mes más nuevo. ¿Qué da nuestra línea para el mes de 12500?"
         },
         "options": [
           {
@@ -250,19 +250,19 @@
             },
             "correct": false,
             "feedback": {
-              "en": "2500 is 12500 - 10000. But 10000 is now after 12500 in the list.",
-              "es": "2500 es 12500 - 10000. Pero 10000 está ahora después de 12500 en la lista."
+              "en": "2500 is 12500 - 10000, and that would be right. But in this list, 10000 comes after 12500.",
+              "es": "2500 es 12500 - 10000, y sería lo correcto. Pero en esta lista, 10000 va después de 12500."
             }
           },
           {
             "text": {
-              "en": "500, the change from the wrong month",
-              "es": "500, el cambio desde el mes equivocado"
+              "en": "500, a change from the wrong month",
+              "es": "500, un cambio respecto al mes equivocado"
             },
             "correct": true,
             "feedback": {
-              "en": "The neighbor before is now 12000, and 12500 - 12000 = 500. The index knows positions, and it does not know dates.",
-              "es": "El vecino anterior es ahora 12000, y 12500 - 12000 = 500. El índice conoce posiciones, y no conoce fechas."
+              "en": "Right. In front of it there's now 12000, and 12500 - 12000 = 500. An index knows about positions. It knows nothing about dates.",
+              "es": "Eso es. Delante tiene ahora 12000, y 12500 - 12000 = 500. Un índice sabe de posiciones. De fechas no sabe nada."
             }
           },
           {
@@ -272,8 +272,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "Each position has a number, so nothing stops the program.",
-              "es": "Cada posición tiene un número, así que nada para el programa."
+              "en": "There's a number at every position, so nothing stops the program.",
+              "es": "En cada posición hay un número, así que nada detiene el programa."
             }
           }
         ]
@@ -281,21 +281,21 @@
     },
     {
       "heading": {
-        "en": "The comonad",
-        "es": "La comónada"
+        "en": "A list with a finger on it",
+        "es": "Una lista con un dedo puesto encima"
       },
       "paragraphs": [
         {
-          "en": "A `Focus<A>` is a list that is not empty, with one selected position. `extract` reads the value at this position. `neighbor(focus, -1)` reads a neighbor, and it can give `undefined`.",
-          "es": "Un `Focus<A>` es una lista no vacía con una posición elegida. `extract` lee el valor de esa posición. `neighbor(focus, -1)` lee un vecino, y puede dar `undefined`."
+          "en": "Imagine a list and a finger that points at one place in it. That's a `Focus<A>`: the whole list, and a position. The list mustn't be empty, because the finger has to point at something. `extract` reads what's under the finger. `neighbor(focus, -1)` looks one place to the left, and it honestly admits that there may be nothing: `undefined`.",
+          "es": "Imagina una lista y un dedo que señala un sitio en ella. Eso es un `Focus<A>`: la lista entera y una posición. La lista no puede estar vacía, porque el dedo tiene que señalar algo. `extract` lee lo que hay bajo el dedo. `neighbor(focus, -1)` mira un sitio a la izquierda y reconoce honestamente que puede no haber nada: `undefined`."
         },
         {
-          "en": "A rule is a function `(focus: Focus<A>) => B`. It sees the context and gives one value. `extend(rule)` moves the position over the list and calls the rule at each position. So you write the rule for one month, and `extend` writes the loop.",
-          "es": "Una regla es una función `(focus: Focus<A>) => B`. Ve el contexto y da un valor. `extend(rule)` mueve la posición por la lista y llama a la regla en cada posición. Por eso escribes la regla de un mes, y `extend` escribe el bucle."
+          "en": "A rule is now a function that gets the list with the finger, looks around, and gives one answer: `(focus: Focus<A>) => B`. You write it for a single month, as if there were no others. And `extend(rule)` does the rest. It puts the finger on each place in turn and asks the rule every time. There's only one loop, and it's in there.",
+          "es": "Una regla es ahora una función que recibe la lista con el dedo, mira alrededor y da una respuesta: `(focus: Focus<A>) => B`. La escribes para un solo mes, como si no hubiera otros. Y `extend(rule)` hace el resto. Pone el dedo en cada sitio, uno tras otro, y pregunta cada vez a la regla. Solo hay un bucle, y está ahí dentro."
         },
         {
-          "en": "This is module 26 with the arrows in the other direction. A monad has `of: A → M<A>` and functions `A → M<B>`, where the effect is in the output. A comonad has `extract: W<A> → A` and functions `W<A> → B`, where the context is in the input.",
-          "es": "Es el módulo 26 con las flechas en la otra dirección. Una mónada tiene `of: A → M<A>` y funciones `A → M<B>`, donde el efecto está en la salida. Una comónada tiene `extract: W<A> → A` y funciones `W<A> → B`, donde el contexto está en la entrada."
+          "en": "Does this remind you of something? In module 26 you had `of: A → M<A>`, which puts a value into a box, and steps `A → M<B>`, where something extra comes out: a possible error. Here you have `extract: W<A> → A`, which takes a value out, and rules `W<A> → B`, where something extra goes in: the surroundings. It's the same picture with all the arrows turned round, and so it's called a **comonad**.",
+          "es": "¿Te recuerda a algo? En el módulo 26 tenías `of: A → M<A>`, que mete un valor en una caja, y pasos `A → M<B>`, en los que sale algo de más: un posible error. Aquí tienes `extract: W<A> → A`, que saca un valor, y reglas `W<A> → B`, en las que entra algo de más: lo que hay alrededor. Es el mismo dibujo con todas las flechas dadas la vuelta, y por eso se llama **comónada**."
         }
       ],
       "statements": [
@@ -307,8 +307,8 @@
           },
           "formula": "extend(extract)(w) = w",
           "meaning": {
-            "en": "Read each position and write it back: nothing changes.",
-            "es": "Lee cada posición y escríbela otra vez: nada cambia."
+            "en": "A rule that only reads what's under the finger changes nothing in the list.",
+            "es": "Una regla que solo lee lo que hay bajo el dedo no cambia nada en la lista."
           }
         },
         {
@@ -319,15 +319,15 @@
           },
           "formula": "extract(extend(rule)(w)) = rule(w)",
           "meaning": {
-            "en": "Calculate all positions and read one, or calculate only this one.",
-            "es": "Calcula todas las posiciones y lee una, o calcula solo esa."
+            "en": "Work out every place and then read one, or work out only that one.",
+            "es": "Calcula todos los sitios y lee después uno, o calcula solo ese."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "The balances of three months, with the second month selected. `change` looks at the month before and gives 2500. `extend(change)` does this for each month.",
-          "es": "Los saldos de tres meses, con el segundo mes elegido. `change` mira el mes anterior y da 2500. `extend(change)` lo hace en cada mes."
+          "en": "Three months, and the finger is on the second. `change` looks one month back and says 2500. `extend(change)` asks the same question for each month.",
+          "es": "Tres meses, y el dedo está en el segundo. `change` mira un mes atrás y dice 2500. `extend(change)` hace la misma pregunta para cada mes."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -408,12 +408,12 @@
         },
         "unit": {
           "en": "Amounts in cents. The brackets show the selected month.",
-          "es": "Importes en céntimos. Los corchetes muestran el mes elegido."
+          "es": "Importes en céntimos. Los corchetes muestran el mes señalado."
         },
         "check": {
           "question": {
-            "en": "The third month is selected. What does `change` give?",
-            "es": "El tercer mes está elegido. ¿Qué da `change`?"
+            "en": "Now the finger is on the third month. What does `change` say?",
+            "es": "Ahora el dedo está en el tercer mes. ¿Qué dice `change`?"
           },
           "options": [
             {
@@ -423,8 +423,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "12000 − 12500 = −500. The rule read a neighbor.",
-                "es": "12000 − 12500 = −500. La regla leyó un vecino."
+                "en": "Right. 12000 − 12500 = −500. It had to look at the neighbor for that.",
+                "es": "Eso es. 12000 − 12500 = −500. Para eso ha tenido que mirar al vecino."
               }
             },
             {
@@ -434,8 +434,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "That is `extract`, which reads only the selected month.",
-                "es": "Eso es `extract`, que lee solo el mes elegido."
+                "en": "That's what `extract` says. It only reads what's under the finger and doesn't look around.",
+                "es": "Eso es lo que dice `extract`. Solo lee lo que hay bajo el dedo y no mira alrededor."
               }
             }
           ]
@@ -451,21 +451,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Is the finger on the list?",
+        "es": "¿Está el dedo en la lista?"
       },
       "paragraphs": [
         {
-          "en": "The compiler makes you handle the missing neighbor, because its type has `undefined`. It does not check that the position is in the list. The function `focus` is the door that makes a correct position.",
-          "es": "El compilador te obliga a tratar el vecino que falta, porque su tipo tiene `undefined`. No comprueba que la posición esté en la lista. La función `focus` es la puerta que crea una posición correcta."
+          "en": "The compiler reminds you of the missing neighbor, because the type says `undefined`. But it doesn't notice if a finger points past the end of the list. For that there's a door again: `focus` only gives you a list with a finger if the position exists.",
+          "es": "El compilador te recuerda que puede faltar el vecino, porque el tipo dice `undefined`. Pero no se da cuenta si un dedo señala más allá del final de la lista. Para eso hay otra vez una puerta: `focus` solo te da una lista con un dedo si la posición existe."
         },
         {
-          "en": "The tests sample the changes, one month and the empty list. They also test two laws: `extend(extract)` changes nothing, and `extract` after `extend(rule)` is `rule`.",
-          "es": "Las pruebas muestrean los cambios, un solo mes y la lista vacía. También prueban dos leyes: `extend(extract)` no cambia nada, y `extract` después de `extend(rule)` es `rule`."
+          "en": "The tests try a few changes, a single month and an empty list, and they try both laws.",
+          "es": "Las pruebas usan unos cuantos cambios, un solo mes y una lista vacía, y prueban las dos leyes."
         },
         {
-          "en": "The proof of the second law: `extend(rule)` puts at position `i` the value of `rule` with the focus at `i`. The position of the result is the original position `p`. So `extract` reads the value of `rule` with the focus at `p`, and this is `rule(focus)`.",
-          "es": "La demostración de la segunda ley: `extend(rule)` pone en la posición `i` el valor de `rule` con el foco en `i`. La posición del resultado es la posición original `p`. Por eso `extract` lee el valor de `rule` con el foco en `p`, y esto es `rule(focus)`."
+          "en": "How do you prove the second law? Just watch the finger. Say it's at position `p`. `extend(rule)` goes to every position `i` and writes down what the rule says with the finger at `i`. The finger of the new list is still at `p`. So `extract` reads what the rule said with the finger at `p`, and that's exactly the right-hand side.",
+          "es": "¿Cómo se demuestra la segunda ley? Basta con no perder de vista el dedo. Digamos que está en la posición `p`. `extend(rule)` va a cada posición `i` y apunta lo que dice la regla con el dedo en `i`. El dedo de la lista nueva sigue en `p`. Así que `extract` lee lo que dijo la regla con el dedo en `p`, y eso es exactamente el lado derecho."
         }
       ],
       "evidence": [
@@ -477,8 +477,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a loop with an index and a rule for one position.",
-      "es": "Continúa en pension-lab. Compara un bucle con índice y una regla para una posición."
+      "en": "In `pension-lab`, take the loop out of the rule.",
+      "es": "En `pension-lab`, saca el bucle de la regla."
     },
     "steps": [
       {
@@ -486,7 +486,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -495,8 +495,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The rule and the loop are together.",
-          "es": "La regla y el bucle están juntos."
+          "en": "Rule and loop in one line.",
+          "es": "La regla y el bucle en una línea."
         }
       },
       {
@@ -504,8 +504,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`change` is the rule for one month. `extend` uses it for each month. In `focus`, `at = 0` gives a default value: a call with no position uses 0.",
-          "es": "`change` es la regla de un mes. `extend` la usa en cada mes. En `focus`, `at = 0` da un valor por defecto: una llamada sin posición usa 0."
+          "en": "`change` is written for a single month, and `extend` carries it to all of them. `at = 0` in `focus` means: if nobody says where the finger goes, it goes to the first place.",
+          "es": "`change` está escrita para un solo mes, y `extend` la lleva a todos. En `focus`, `at = 0` significa: si nadie dice dónde va el dedo, va al primer sitio."
         }
       },
       {
@@ -513,8 +513,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors.",
-          "es": "Las dos líneas marcadas son errores esperados."
+          "en": "Two errors on purpose: somebody forgets that the neighbor may be missing, and somebody forgets that the list may be empty.",
+          "es": "Dos errores a propósito: alguien olvida que puede faltar el vecino y alguien olvida que la lista puede estar vacía."
         }
       },
       {
@@ -522,8 +522,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last two tests are the laws.",
-          "es": "Las dos últimas pruebas son las leyes."
+          "en": "The last two tests are the two laws.",
+          "es": "Las dos últimas pruebas son las dos leyes."
         }
       },
       {
@@ -531,8 +531,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -551,34 +551,34 @@
     {
       "id": "M27.L1.P1",
       "question": {
-        "en": "The focus is at position 1 of `[10000, 12500, 12000]`. Give `extract(w)`, `neighbor(w, 1)` and `neighbor(w, 2)`.",
-        "es": "El foco está en la posición 1 de `[10000, 12500, 12000]`. Da `extract(w)`, `neighbor(w, 1)` y `neighbor(w, 2)`."
+        "en": "The finger is at position 1 of `[10000, 12500, 12000]`. What do `extract(w)`, `neighbor(w, 1)` and `neighbor(w, 2)` say?",
+        "es": "El dedo está en la posición 1 de `[10000, 12500, 12000]`. ¿Qué dicen `extract(w)`, `neighbor(w, 1)` y `neighbor(w, 2)`?"
       },
       "answer": {
-        "en": "12500, 12000 and `undefined`. Position 3 is outside the list.",
-        "es": "12500, 12000 y `undefined`. La posición 3 está fuera de la lista."
+        "en": "12500, 12000 and `undefined`. We count from 0, so two places further on would be position 3, and the list ends before that.",
+        "es": "12500, 12000 y `undefined`. Contamos desde 0, así que dos sitios más allá sería la posición 3, y la lista acaba antes."
       }
     },
     {
       "id": "M27.L1.P2",
       "question": {
-        "en": "Can a type of lists that can be empty have an `extract: List<A> → A` that is always correct? Give a reason.",
-        "es": "¿Puede un tipo de listas que pueden estar vacías tener un `extract: List<A> → A` siempre correcto? Da una razón."
+        "en": "Take ordinary lists, which may be empty. Could there be an `extract: List<A> → A` that always works?",
+        "es": "Toma las listas corrientes, que pueden estar vacías. ¿Podría haber un `extract: List<A> → A` que funcione siempre?"
       },
       "answer": {
-        "en": "No. An empty list has no value to give. This is why `Focus` has a position in the list, and why `focus([])` gives `undefined`.",
-        "es": "No. Una lista vacía no tiene ningún valor que dar. Por eso `Focus` tiene una posición de la lista, y por eso `focus([])` da `undefined`."
+        "en": "No. What should it take out of an empty list? There's no `A` anywhere. That's why a `Focus` always has something under the finger, and why `focus([])` gives you `undefined`.",
+        "es": "No. ¿Qué iba a sacar de una lista vacía? No hay ninguna `A` por ninguna parte. Por eso un `Focus` siempre tiene algo bajo el dedo, y por eso `focus([])` te da `undefined`."
       }
     },
     {
       "id": "M27.L1.P3",
       "question": {
-        "en": "New fictional rule: \"Mark each month whose balance is larger than the two months next to it. A missing neighbor does not count.\" Write the rule for one position.",
-        "es": "Regla ficticia nueva: «Marca cada mes cuyo saldo es mayor que los dos meses vecinos. Un vecino que falta no cuenta». Escribe la regla para una posición."
+        "en": "A new fictional rule: \"Mark each month whose balance is larger than the two months next to it. A missing neighbor does not count.\" Write it for a single month. How much of the loop do you have to touch?",
+        "es": "Una nueva regla ficticia: «Marca cada mes cuyo saldo sea mayor que el de los dos meses de al lado. Un vecino que falta no cuenta». Escríbela para un solo mes. ¿Cuánto tienes que tocar del bucle?"
       },
       "answer": {
-        "en": "Write `const isTop = (w: Focus<number>): boolean => [-1, 1].every((step) => { const other = neighbor(w, step); return other === undefined || extract(w) > other; })`. Then `extend(isTop)` marks each month. For `[10000, 12500, 12000]` the marks are `[false, true, false]`. No loop changes.",
-        "es": "Escribe `const isTop = (w: Focus<number>): boolean => [-1, 1].every((step) => { const other = neighbor(w, step); return other === undefined || extract(w) > other; })`. Después `extend(isTop)` marca cada mes. Con `[10000, 12500, 12000]` las marcas son `[false, true, false]`. No cambia ningún bucle."
+        "en": "`const isTop = (w: Focus<number>): boolean => [-1, 1].every((step) => { const other = neighbor(w, step); return other === undefined || extract(w) > other; })`, and then `extend(isTop)` marks them all. For `[10000, 12500, 12000]` you get `[false, true, false]`. And the loop? You don't touch it at all.",
+        "es": "`const isTop = (w: Focus<number>): boolean => [-1, 1].every((step) => { const other = neighbor(w, step); return other === undefined || extract(w) > other; })`, y después `extend(isTop)` los marca todos. Con `[10000, 12500, 12000]` obtienes `[false, true, false]`. ¿Y el bucle? No lo tocas para nada."
       }
     }
   ]

@@ -5915,16 +5915,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Let `Focus<A>` be a list with a position from 0. Write `extract` and `neighbor(w, step)`. For the items `[8, 3, 5, 9]` with the position 2, give `extract(w)`, `neighbor(w, -2)` and `neighbor(w, 2)`. Say why an empty list has no focus.",
-        "es": "Sea `Focus<A>` una lista con una posición desde 0. Escribe `extract` y `neighbor(w, step)`. Con los elementos `[8, 3, 5, 9]` y la posición 2, da `extract(w)`, `neighbor(w, -2)` y `neighbor(w, 2)`. Di por qué una lista vacía no tiene foco."
+        "en": "A `Focus<A>` is a list with a position, and we count from 0. Write `extract` and `neighbor(w, step)`. The items are `[8, 3, 5, 9]`, and the position is 2. What do `extract(w)`, `neighbor(w, -2)` and `neighbor(w, 2)` give? And why can't an empty list have a focus?",
+        "es": "Un `Focus<A>` es una lista con una posición, y contamos desde 0. Escribe `extract` y `neighbor(w, step)`. Los elementos son `[8, 3, 5, 9]`, y la posición es 2. ¿Qué dan `extract(w)`, `neighbor(w, -2)` y `neighbor(w, 2)`? ¿Y por qué una lista vacía no puede tener foco?"
       },
       "solution": {
-        "en": "`extract` is `w.items[w.at]`, and `neighbor` is `w.items[w.at + step]`. The values are 5, 8 and `undefined`. An empty list has no position, so `extract` would have no value to give.",
-        "es": "`extract` es `w.items[w.at]`, y `neighbor` es `w.items[w.at + step]`. Los valores son 5, 8 y `undefined`. Una lista vacía no tiene ninguna posición, así que `extract` no tendría un valor que dar."
+        "en": "`extract` is `w.items[w.at]`, and `neighbor` is `w.items[w.at + step]`. You get 5, 8 and `undefined`, because two places to the right of position 2 the list has already ended. In an empty list there's no place for the finger, so `extract` would have nothing to give you.",
+        "es": "`extract` es `w.items[w.at]`, y `neighbor` es `w.items[w.at + step]`. Obtienes 5, 8 y `undefined`, porque dos sitios a la derecha de la posición 2 la lista ya ha terminado. En una lista vacía no hay sitio para el dedo, así que `extract` no tendría nada que darte."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Reads the value at the position. Adds the step to the position. Gives `undefined` outside the list. Explains the empty list.",
-        "es": "Una respuesta completa cumple cuatro criterios. Lee el valor de la posición. Suma el paso a la posición. Da `undefined` fuera de la lista. Explica la lista vacía."
+        "en": "A complete answer does four things. You read the value under the finger. You find a neighbor by adding the step to the position. You say what happens beyond the end of the list. You explain what's missing in an empty list.",
+        "es": "Una respuesta completa hace cuatro cosas. Lees el valor que hay bajo el dedo. Encuentras a un vecino sumando el paso a la posición. Dices qué pasa más allá del final de la lista. Explicas qué falta en una lista vacía."
       },
       "fixtures": [
         "M27-FOCUS-EXTRACT",
@@ -5932,8 +5932,8 @@
       ],
       "hints": [
         {
-          "en": "The first position is 0.",
-          "es": "La primera posición es 0."
+          "en": "Put your finger on the 8 and count: zero, one, two.",
+          "es": "Pon el dedo en el 8 y cuenta: cero, uno, dos."
         }
       ]
     },
@@ -5959,16 +5959,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A reading is a jump when it is more than 10 units larger than the reading before it. The first reading is not a jump.\" Write the rule as a function on a `Focus<number>`, and use `extend` to mark all the readings `[5, 20, 25, 40, 50]`. Say which part of the code has the loop.",
-        "es": "Regla ficticia: «Una lectura es un salto cuando es más de 10 unidades mayor que la lectura anterior. La primera lectura no es un salto». Escribe la regla como una función sobre un `Focus<number>` y usa `extend` para marcar todas las lecturas `[5, 20, 25, 40, 50]`. Di qué parte del código tiene el bucle."
+        "en": "A fictional rule says: \"A reading is a jump when it is more than 10 units larger than the reading before it. The first reading is not a jump.\" Write the rule for a single place, as a function on a `Focus<number>`. Then let `extend` mark all the readings in `[5, 20, 25, 40, 50]`. Where in your code is the loop?",
+        "es": "Una regla ficticia dice: «Una lectura es un salto cuando es más de 10 unidades mayor que la anterior. La primera lectura no es un salto». Escribe la regla para un solo sitio, como una función sobre un `Focus<number>`. Deja después que `extend` marque todas las lecturas de `[5, 20, 25, 40, 50]`. ¿Dónde está el bucle en tu código?"
       },
       "solution": {
-        "en": "`const jump = (w: Focus<number>): boolean => { const before = neighbor(w, -1); return before !== undefined && extract(w) - before > 10; }`. The differences are 15, 5, 15 and 10. The marks are `[false, true, false, true, false]`, because 10 is not more than 10. The loop is only in `extend`.",
-        "es": "`const jump = (w: Focus<number>): boolean => { const before = neighbor(w, -1); return before !== undefined && extract(w) - before > 10; }`. Las diferencias son 15, 5, 15 y 10. Las marcas son `[false, true, false, true, false]`, porque 10 no es más que 10. El bucle está solo en `extend`."
+        "en": "`const jump = (w: Focus<number>): boolean => { const before = neighbor(w, -1); return before !== undefined && extract(w) - before > 10; }`. The differences are 15, 5, 15 and 10, so the marks are `[false, true, false, true, false]`. The last one misses it by a hair: 10 isn't more than 10. There's no loop in your rule. It's in `extend`, and only there.",
+        "es": "`const jump = (w: Focus<number>): boolean => { const before = neighbor(w, -1); return before !== undefined && extract(w) - before > 10; }`. Las diferencias son 15, 5, 15 y 10, así que las marcas son `[false, true, false, true, false]`. A la última le falta un pelo: 10 no es más de 10. En tu regla no hay ningún bucle. Está en `extend`, y solo ahí."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Handles the missing neighbor. Uses `> 10`. Marks all the readings. Says that the loop is in `extend`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Trata el vecino que falta. Usa `> 10`. Marca todas las lecturas. Dice que el bucle está en `extend`."
+        "en": "A complete answer does four things. You think of the first reading, which has nothing before it. You take \"more than\" at its word. You mark every reading in the list. You say where the loop is hidden.",
+        "es": "Una respuesta completa hace cuatro cosas. Piensas en la primera lectura, la que va sin nada delante. Te tomas «más de» al pie de la letra. Marcas todas las lecturas de la lista. Dices dónde se esconde el bucle."
       },
       "fixtures": [
         "M27-JUMP-COUNT",
@@ -5976,8 +5976,8 @@
       ],
       "hints": [
         {
-          "en": "Look at the limit in the last reading.",
-          "es": "Mira el límite en la última lectura."
+          "en": "What does your rule say when there's nothing to the left?",
+          "es": "¿Qué dice tu regla cuando a la izquierda no hay nada?"
         }
       ]
     },
@@ -6003,16 +6003,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The law says that `extract(extend(rule)(w))` is `rule(w)`. A wrong version of `extend` calculates the list correctly but always gives the position 0 in its result. Let `rule` read the double of the value at the position. Test the law for the items `[4, 7]` with the position 0 and with the position 1. Say which test finds the mistake.",
-        "es": "La ley dice que `extract(extend(rule)(w))` es `rule(w)`. Una versión incorrecta de `extend` calcula bien la lista, pero da siempre la posición 0 en su resultado. Sea `rule` el doble del valor de la posición. Prueba la ley con los elementos `[4, 7]` en la posición 0 y en la posición 1. Di qué prueba encuentra el error."
+        "en": "The law says that `extract(extend(rule)(w))` is `rule(w)`. Somebody has written an `extend` that works out the list correctly, but always leaves the finger at position 0. The rule doubles the value under the finger. Test the law for the items `[4, 7]`, once with the finger at position 0 and once at position 1. Which test finds the mistake?",
+        "es": "La ley dice que `extract(extend(rule)(w))` es `rule(w)`. Alguien ha escrito un `extend` que calcula bien la lista, pero deja siempre el dedo en la posición 0. La regla duplica el valor que hay bajo el dedo. Prueba la ley con los elementos `[4, 7]`, una vez con el dedo en la posición 0 y otra en la posición 1. ¿Qué prueba encuentra el error?"
       },
       "solution": {
-        "en": "The new list is `[8, 14]`. At the position 0 both sides are 8, so this test passes. At the position 1, `rule(w)` is 14, but the wrong `extend` goes back to the position 0, and `extract` gives 8. The test at the position 1 finds the mistake.",
-        "es": "La lista nueva es `[8, 14]`. En la posición 0 los dos lados son 8, así que esta prueba pasa. En la posición 1, `rule(w)` es 14, pero el `extend` incorrecto vuelve a la posición 0, y `extract` da 8. La prueba en la posición 1 encuentra el error."
+        "en": "The new list is `[8, 14]`. With the finger at position 0, both sides of the law are 8, and the test is green. At position 1, `rule(w)` is 14, but the wrong `extend` has moved the finger back, and `extract` reads 8. So only the test at position 1 finds it. If you test a law about positions, never test only the first one.",
+        "es": "La lista nueva es `[8, 14]`. Con el dedo en la posición 0, los dos lados de la ley son 8, y la prueba sale en verde. En la posición 1, `rule(w)` es 14, pero el `extend` equivocado ha llevado el dedo hacia atrás, y `extract` lee 8. Así que solo lo encuentra la prueba en la posición 1. Si pruebas una ley sobre posiciones, no pruebes nunca solo la primera."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the new list. Says that the position 0 does not find the mistake. Finds the two different values at the position 1. Concludes that one position is not sufficient.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula la lista nueva. Dice que la posición 0 no encuentra el error. Encuentra los dos valores distintos en la posición 1. Concluye que una posición no es suficiente."
+        "en": "A complete answer does four things. You work out the new list. You notice that a test at the first place sees nothing. You compare both sides of the law at the second place. You say what that means for choosing your tests.",
+        "es": "Una respuesta completa hace cuatro cosas. Calculas la lista nueva. Te das cuenta de que una prueba en el primer sitio no ve nada. Comparas los dos lados de la ley en el segundo sitio. Dices qué significa eso a la hora de elegir tus pruebas."
       },
       "fixtures": [
         "M27-LAW-CORRECT-SIDE",
@@ -6020,8 +6020,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate both sides at each position.",
-          "es": "Calcula los dos lados en cada posición."
+          "en": "Work out both sides of the law, for each position of the finger.",
+          "es": "Calcula los dos lados de la ley para cada posición del dedo."
         }
       ]
     },
@@ -6047,16 +6047,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Two rules read a `Focus<number>`. `pairSum` gives the value plus the value before it; for the first position it gives the value alone. `isUp` says if the value is more than the value before it; for the first position it gives false. For the items `[3, 1, 4, 2]`, calculate the list of `pairSum`, and then `compose(pairSum, isUp)` at each position. Compare it with `isUp` on the original items.",
-        "es": "Dos reglas leen un `Focus<number>`. `pairSum` da el valor más el valor anterior; en la primera posición da el valor solo. `isUp` dice si el valor es mayor que el anterior; en la primera posición da falso. Con los elementos `[3, 1, 4, 2]`, calcula la lista de `pairSum` y después `compose(pairSum, isUp)` en cada posición. Compáralo con `isUp` sobre los elementos originales."
+        "en": "Here are two rules that look around in a `Focus<number>`. `pairSum` gives the value plus the one before it, and in the first place just the value. `isUp` says whether the value is more than the one before it, and in the first place it says false. The items are `[3, 1, 4, 2]`. Work out the whole list of `pairSum`, and then `compose(pairSum, isUp)` at every place. What would `isUp` have said about the original items?",
+        "es": "Aquí hay dos reglas que miran alrededor en un `Focus<number>`. `pairSum` da el valor más el anterior, y en el primer sitio, solo el valor. `isUp` dice si el valor es mayor que el anterior, y en el primer sitio dice false. Los elementos son `[3, 1, 4, 2]`. Calcula la lista entera de `pairSum` y después `compose(pairSum, isUp)` en cada sitio. ¿Qué habría dicho `isUp` de los elementos originales?"
       },
       "solution": {
-        "en": "The list of `pairSum` is `[3, 4, 5, 6]`. On this list `isUp` gives `[false, true, true, true]`. On the original items it gives `[false, false, true, false]`. The composition is `isUp(extend(pairSum)(w))`: the second rule sees all the results of the first rule.",
-        "es": "La lista de `pairSum` es `[3, 4, 5, 6]`. Sobre esta lista `isUp` da `[false, true, true, true]`. Sobre los elementos originales da `[false, false, true, false]`. La composición es `isUp(extend(pairSum)(w))`: la segunda regla ve todos los resultados de la primera."
+        "en": "`pairSum` gives the list `[3, 4, 5, 6]`, and `isUp` says about it `[false, true, true, true]`. About the original items it would have said `[false, false, true, false]`, something quite different. The two are joined as `isUp(extend(pairSum)(w))`: `extend` works out the first rule everywhere, so that the second one has something to look at.",
+        "es": "`pairSum` da la lista `[3, 4, 5, 6]`, y de ella `isUp` dice `[false, true, true, true]`. De los elementos originales habría dicho `[false, false, true, false]`, algo muy distinto. Las dos se unen como `isUp(extend(pairSum)(w))`: `extend` calcula la primera regla en todas partes, para que la segunda tenga algo que mirar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the list of `pairSum`. Uses `isUp` on the new list. Uses `extend` in the composition. Compares with the original items.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula la lista de `pairSum`. Usa `isUp` sobre la lista nueva. Usa `extend` en la composición. Compara con los elementos originales."
+        "en": "A complete answer does four things. You work out the whole list of the first rule. You let the second rule look at that list, not at the original. You use `extend` to put the rules together. You compare with what the second rule says about the original items.",
+        "es": "Una respuesta completa hace cuatro cosas. Calculas la lista entera de la primera regla. Haces que la segunda regla mire esa lista, y no la original. Usas `extend` para juntar las reglas. Comparas con lo que dice la segunda regla de los elementos originales."
       },
       "fixtures": [
         "M27-PAIR-SUM-LAST",
@@ -6064,8 +6064,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate the full first list before the second rule.",
-          "es": "Calcula la primera lista completa antes de la segunda regla."
+          "en": "Finish the first list completely before you begin with the second rule.",
+          "es": "Termina del todo la primera lista antes de empezar con la segunda regla."
         }
       ]
     },
@@ -6093,16 +6093,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Look at three functions: (1) `(id: string) => Option<Member>`, (2) `(w: Focus<number>) => number` and (3) `(text: string) => readonly number[]`. Say for each one if the container is in the input or in the output. Say which one you compose with `chain` of a monad, and which one with `extend` of a comonad.",
-        "es": "Mira tres funciones: (1) `(id: string) => Option<Member>`, (2) `(w: Focus<number>) => number` y (3) `(text: string) => readonly number[]`. Di en cada una si el contenedor está en la entrada o en la salida. Di cuál compones con `chain` de una mónada y cuál con `extend` de una comónada."
+        "en": "Look at three functions: (1) `(id: string) => Option<Member>`, (2) `(w: Focus<number>) => number` and (3) `(text: string) => readonly number[]`. In which of them is the container on the way in, and in which on the way out? Which kind do you connect with `chain`, as with a monad, and which with `extend`, as with a comonad?",
+        "es": "Mira tres funciones: (1) `(id: string) => Option<Member>`, (2) `(w: Focus<number>) => number` y (3) `(text: string) => readonly number[]`. ¿En cuáles está el contenedor a la entrada y en cuáles a la salida? ¿Qué clase conectas con `chain`, como en una mónada, y cuál con `extend`, como en una comónada?"
       },
       "solution": {
-        "en": "In (1) and (3) the container is in the output, so they are steps for `chain`. In (2) the container is in the input, so it is a rule for `extend`. A monad describes an effect of the result. A comonad describes a context of the argument.",
-        "es": "En (1) y (3) el contenedor está en la salida, así que son pasos para `chain`. En (2) el contenedor está en la entrada, así que es una regla para `extend`. Una mónada describe un efecto del resultado. Una comónada describe un contexto del argumento."
+        "en": "In (1) and (3) the container comes out: perhaps there's no member, or perhaps there are several numbers. Those are steps for `chain`. In (2) the container goes in: the rule may look around before it answers. That's a rule for `extend`. As a rule of thumb, a monad says something about what may come out, and a comonad about what you're given to look at.",
+        "es": "En (1) y (3) el contenedor sale: quizá no hay miembro, o quizá hay varios números. Esos son pasos para `chain`. En (2) el contenedor entra: la regla puede mirar alrededor antes de responder. Es una regla para `extend`. Para recordarlo: una mónada dice algo de lo que puede salir, y una comónada, de lo que te dan para mirar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the output container in (1). Finds the input container in (2). Finds the output container in (3). Connects the sides with monad and comonad.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el contenedor de salida en (1). Encuentra el contenedor de entrada en (2). Encuentra el contenedor de salida en (3). Relaciona los lados con mónada y comónada."
+        "en": "A complete answer does four things. You find the container in the function that looks up a member. You find the container in the function with the focus. You find the container in the function that reads a text. You say which side belongs to a monad and which to a comonad.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras el contenedor en la función que busca a un miembro. Encuentras el contenedor en la función del foco. Encuentras el contenedor en la función que lee un texto. Dices qué lado corresponde a una mónada y cuál a una comónada."
       },
       "fixtures": [
         "M27-CONTEXT-FUNCTION-NUMBER",
@@ -6110,8 +6110,8 @@
       ],
       "hints": [
         {
-          "en": "Look at the two sides of the arrow.",
-          "es": "Mira los dos lados de la flecha."
+          "en": "For each function, look to the left of the arrow and then to the right.",
+          "es": "En cada función, mira a la izquierda de la flecha y después a la derecha."
         }
       ]
     },

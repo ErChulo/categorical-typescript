@@ -123,16 +123,16 @@
   },
   "objectives": [
     {
-      "en": "Compose two rules of the type `(focus) => value`.",
-      "es": "Componer dos reglas del tipo `(focus) => valor`."
+      "en": "Put two rules together that both look around.",
+      "es": "Juntar dos reglas que miran alrededor."
     },
     {
-      "en": "Explain why normal composition does not compile here.",
-      "es": "Explicar por qué la composición normal no compila aquí."
+      "en": "Explain why you can't simply feed one into the other.",
+      "es": "Explicar por qué no puedes meter sin más una en la otra."
     },
     {
-      "en": "Use associativity to change the groups of three rules.",
-      "es": "Usar la asociatividad para cambiar los grupos de tres reglas."
+      "en": "Bundle three such rules in whichever way suits you.",
+      "es": "Agrupar tres reglas de esas como mejor te venga."
     }
   ],
   "sections": [
@@ -143,38 +143,38 @@
       },
       "paragraphs": [
         {
-          "en": "One bad month is not always a problem. So the office first makes the line smooth, and only then looks for a drop.",
-          "es": "Un mes malo no siempre es un problema. Por eso la oficina primero suaviza la línea y solo después busca una bajada."
+          "en": "If a car alarm goes off for every cat, soon nobody looks out of the window any more. It's the same with warnings in an office. One bad month isn't necessarily a problem. So before the office looks for trouble, it irons out the little bumps.",
+          "es": "Si la alarma de un coche salta con cada gato, pronto nadie se asoma ya a la ventana. Con los avisos de una oficina pasa lo mismo. Un mes malo no es necesariamente un problema. Así que, antes de buscar problemas, la oficina alisa los pequeños baches."
         },
         {
           "en": "The rule (fictional): \"For each month, the smooth balance is the mean of this month and the month before. The first month uses only itself. A part of a cent is removed. Give a warning for each month whose smooth balance is lower than the smooth balance of the month before.\"",
-          "es": "La regla (ficticia): «En cada mes, el saldo suave es la media de ese mes y del mes anterior. El primer mes usa solo su propio saldo. Se elimina la parte de un céntimo. Da un aviso en cada mes cuyo saldo suave es menor que el saldo suave del mes anterior»."
+          "es": "La regla (ficticia): «Para cada mes, el saldo suavizado es la media de ese mes y el anterior. El primer mes usa solo su propio saldo. Se quita la parte de céntimo que sobre. Da un aviso para cada mes cuyo saldo suavizado sea menor que el del mes anterior»."
         },
         {
-          "en": "There are two rules. The second looks at the results of the first, also at the result for the neighbor.",
-          "es": "Hay dos reglas. La segunda mira los resultados de la primera, también el resultado del vecino."
+          "en": "These are two rules in a row, and both of them look at a neighbor. The second one doesn't look at the balances, though, but at what the first one has made of them, for this month and for the month before.",
+          "es": "Son dos reglas seguidas, y las dos miran a un vecino. Pero la segunda no mira los saldos, sino lo que la primera ha hecho con ellos, para este mes y para el anterior."
         }
       ]
     },
     {
       "heading": {
-        "en": "Two loops",
-        "es": "Dos bucles"
+        "en": "First one loop, then the other",
+        "es": "Primero un bucle y después el otro"
       },
       "paragraphs": [
         {
-          "en": "The simple solution has two loops: the first makes the list of the smooth balances, and the second compares neighbors in this list. It is correct and fast.",
-          "es": "La solución simple tiene dos bucles: el primero crea la lista de saldos suaves, y el segundo compara vecinos en esa lista. Es correcta y rápida."
+          "en": "The first loop makes a list of smooth balances, and the second goes through that list and compares neighbors. It's correct and fast.",
+          "es": "El primer bucle hace una lista de saldos suavizados, y el segundo recorre esa lista y compara vecinos. Es correcto y rápido."
         },
         {
-          "en": "You can test the two loops only through their lists. There is no name for \"smooth, then warning\" as one rule that you can use in a larger rule.",
-          "es": "Puedes probar los dos bucles solo a través de sus listas. No hay un nombre para «suavizar y después avisar» como una regla que puedas usar en otra regla mayor."
+          "en": "What's missing is a name. \"First smooth, then warn\" is one idea, and you'd like to hold it in your hand as one rule, so that you can build something bigger out of it. Here it's spread over two loops with a list in between, and you can only test it through those lists.",
+          "es": "Lo que falta es un nombre. «Primero suaviza, después avisa» es una sola idea, y te gustaría tenerla en la mano como una sola regla, para construir con ella algo más grande. Aquí está repartida en dos bucles con una lista en medio, y solo puedes probarla a través de esas listas."
         }
       ],
       "predict": {
         "question": {
-          "en": "The balances are 10000, 14000 and 9000. To use only one list, somebody writes each smooth value over the old balance, from the first month to the last. What is the smooth value of the third month?",
-          "es": "Los saldos son 10000, 14000 y 9000. Para usar una sola lista, alguien escribe cada valor suave encima del saldo antiguo, del primer mes al último. ¿Cuál es el valor suave del tercer mes?"
+          "en": "The balances are 10000, 14000 and 9000. Somebody wants to save a list and writes each smooth value straight over the old balance, from the first month to the last. What's the smooth value of the third month then?",
+          "es": "Los saldos son 10000, 14000 y 9000. Alguien quiere ahorrarse una lista y escribe cada valor suavizado directamente encima del saldo antiguo, del primer mes al último. ¿Cuál es entonces el valor suavizado del tercer mes?"
         },
         "options": [
           {
@@ -184,8 +184,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This is the correct value, the mean of 14000 and 9000. But 14000 is not in the list any more.",
-              "es": "Este es el valor correcto, la media de 14000 y 9000. Pero 14000 ya no está en la lista."
+              "en": "That would be the correct value, halfway between 14000 and 9000. But by then the 14000 isn't there any more.",
+              "es": "Ese sería el valor correcto, a medio camino entre 14000 y 9000. Pero para entonces el 14000 ya no está."
             }
           },
           {
@@ -195,8 +195,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The second month is already 12000, and the mean of 12000 and 9000 is 10500. A rule that looks at its neighbors needs the old list until the end.",
-              "es": "El segundo mes es ya 12000, y la media de 12000 y 9000 es 10500. Una regla que mira a sus vecinos necesita la lista antigua hasta el final."
+              "en": "Right. Month 2 has already become 12000, and halfway between 12000 and 9000 is 10500. If you look at your neighbors, don't repaint them before everybody has looked.",
+              "es": "Eso es. El mes 2 ya se ha convertido en 12000, y a medio camino entre 12000 y 9000 está 10500. Si miras a tus vecinos, no los repintes antes de que haya mirado todo el mundo."
             }
           },
           {
@@ -206,8 +206,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "9000 is the balance of the month before the rule changes it.",
-              "es": "9000 es el saldo del mes antes de que la regla lo cambie."
+              "en": "That's the balance before anything has been smoothed.",
+              "es": "Ese es el saldo antes de suavizar nada."
             }
           }
         ]
@@ -215,21 +215,21 @@
     },
     {
       "heading": {
-        "en": "Cokleisli composition",
-        "es": "Composición de Cokleisli"
+        "en": "Keep the surroundings",
+        "es": "Conserva lo que hay alrededor"
       },
       "paragraphs": [
         {
-          "en": "`smooth` has the type `Focus<number> → number`, and `falls` has the type `Focus<number> → boolean`. Normal composition gives the output of `smooth`, one number, to `falls`. But `falls` needs a full focus, so this does not compile.",
-          "es": "`smooth` tiene el tipo `Focus<number> → number`, y `falls` tiene el tipo `Focus<number> → boolean`. La composición normal da la salida de `smooth`, un número, a `falls`. Pero `falls` necesita un foco completo, así que no compila."
+          "en": "Could we just write `falls(smooth(w))`? Try it, and the compiler stops you. `smooth` has the type `Focus<number> → number`: it looks around and gives you a single number. `falls` has the type `Focus<number> → boolean`, and it wants to look around too. But there's nothing around a single number.",
+          "es": "¿Podríamos escribir simplemente `falls(smooth(w))`? Inténtalo, y el compilador te para. `smooth` tiene el tipo `Focus<number> → number`: mira alrededor y te da un solo número. `falls` tiene el tipo `Focus<number> → boolean`, y también quiere mirar alrededor. Pero alrededor de un solo número no hay nada."
         },
         {
-          "en": "`extend(smooth)` keeps the context: it gives a `Focus` with all the smooth values. Then `falls` can read it. The composition below uses this step. It is the mirror image of `chain` in module 26.",
-          "es": "`extend(smooth)` conserva el contexto: da un `Focus` con todos los valores suaves. Entonces `falls` puede leerlo. La composición de abajo usa este paso. Es la imagen especular de `chain` del módulo 26."
+          "en": "You know the helper already. `extend(smooth)` doesn't give you one smooth value but all of them, with the finger still in the same place. That's a list with a finger again, and `falls` can look around in it. So the recipe for putting two rules together is: spread the first one out with `extend`, and then let the second one look. It's called **Cokleisli composition**, and it's the mirror image of `andThen` from lesson 26.2.",
+          "es": "Ya conoces la función que ayuda. `extend(smooth)` no te da un valor suavizado, sino todos, con el dedo todavía en el mismo sitio. Eso vuelve a ser una lista con un dedo, y `falls` puede mirar alrededor en ella. Así que la receta para juntar dos reglas es: extiende la primera con `extend` y deja después que mire la segunda. Se llama **composición de Cokleisli**, y es la imagen en el espejo de `andThen`, de la lección 26.2."
         },
         {
-          "en": "This composition is a category. So a rule made from three steps has one meaning, and no parentheses are necessary in the documentation.",
-          "es": "Esta composición es una categoría. Por eso una regla hecha con tres pasos tiene un solo significado, y no hacen falta paréntesis en la documentación."
+          "en": "And here, too, we get a category. `extract` is the rule that does nothing. And with three rules you can bundle the first two or the last two, so nobody has to write down any brackets.",
+          "es": "Y aquí también sale una categoría. `extract` es la regla que no hace nada. Y con tres reglas puedes juntar las dos primeras o las dos últimas, así que nadie tiene que escribir paréntesis."
         }
       ],
       "statements": [
@@ -241,8 +241,8 @@
           },
           "formula": "compose(f, g) = (w) => g(extend(f)(w))",
           "meaning": {
-            "en": "Run `f` at each position, and give the full result to `g`.",
-            "es": "Ejecuta `f` en cada posición y da el resultado completo a `g`."
+            "en": "Ask `f` at every place, and then let `g` look at all the answers.",
+            "es": "Pregunta a `f` en cada sitio y deja después que `g` mire todas las respuestas."
           }
         },
         {
@@ -253,8 +253,8 @@
           },
           "formula": "compose(extract, f) = f = compose(f, extract)",
           "meaning": {
-            "en": "To read the selected value is the rule that changes nothing.",
-            "es": "Leer el valor elegido es la regla que no cambia nada."
+            "en": "The rule that only reads what's under the finger makes no difference, before or after.",
+            "es": "La regla que solo lee lo que hay bajo el dedo no cambia nada, ni antes ni después."
           }
         },
         {
@@ -265,15 +265,15 @@
           },
           "formula": "compose(compose(f, g), h) = compose(f, compose(g, h))",
           "meaning": {
-            "en": "The grouping of the rules is free. Their order is not.",
-            "es": "La agrupación de las reglas es libre. Su orden no lo es."
+            "en": "Bundle the rules as you like. Just don't change their order.",
+            "es": "Agrupa las reglas como quieras. Pero no cambies su orden."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "Four months, with the third selected. `extend(smooth)` keeps all the months, so `falls` can compare 11500 with 12000.",
-          "es": "Cuatro meses, con el tercero elegido. `extend(smooth)` conserva todos los meses, así que `falls` puede comparar 11500 con 12000."
+          "en": "Four months, and the finger is on the third. `extend(smooth)` keeps all of them, so `falls` can see that 11500 is less than 12000.",
+          "es": "Cuatro meses, y el dedo está en el tercero. `extend(smooth)` los conserva todos, así que `falls` puede ver que 11500 es menor que 12000."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -354,34 +354,34 @@
         },
         "unit": {
           "en": "Balances in cents. The brackets show the selected month.",
-          "es": "Saldos en céntimos. Los corchetes muestran el mes elegido."
+          "es": "Saldos en céntimos. Los corchetes muestran el mes señalado."
         },
         "check": {
           "question": {
-            "en": "Why can `falls` not use the output of `smooth`?",
-            "es": "¿Por qué `falls` no puede usar la salida de `smooth`?"
+            "en": "Why isn't the result of `smooth` enough for `falls`?",
+            "es": "¿Por qué a `falls` no le basta el resultado de `smooth`?"
           },
           "options": [
             {
               "text": {
-                "en": "`smooth` gives one number, and `falls` needs the neighbor too.",
-                "es": "`smooth` da un número, y `falls` necesita también el vecino."
+                "en": "`smooth` gives a single number, and `falls` needs the neighbor as well.",
+                "es": "`smooth` da un solo número, y `falls` necesita también al vecino."
               },
               "correct": true,
               "feedback": {
-                "en": "`extend` keeps the neighbors.",
-                "es": "`extend` conserva los vecinos."
+                "en": "Right. And `extend` brings the neighbors along.",
+                "es": "Eso es. Y `extend` trae consigo a los vecinos."
               }
             },
             {
               "text": {
-                "en": "`smooth` gives a decimal number.",
-                "es": "`smooth` da un número decimal."
+                "en": "`smooth` gives a number with decimals.",
+                "es": "`smooth` da un número con decimales."
               },
               "correct": false,
               "feedback": {
-                "en": "The rule removes the part of a cent. The missing part is the context.",
-                "es": "La regla elimina la parte de un céntimo. Lo que falta es el contexto."
+                "en": "It doesn't, because the rule removes any part of a cent. Something else is missing: the surroundings.",
+                "es": "No, porque la regla quita la parte de céntimo que sobre. Lo que falta es otra cosa: lo que hay alrededor."
               }
             }
           ]
@@ -390,21 +390,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Left or right?",
+        "es": "¿Izquierda o derecha?"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the output of the first rule is the input type of the second rule. It does not check the direction of the neighbor: `+1` in place of `-1` compiles.",
-          "es": "El compilador comprueba que la salida de la primera regla sea el tipo de entrada de la segunda. No comprueba la dirección del vecino: `+1` en lugar de `-1` compila."
+          "en": "The compiler checks that the second rule can use what the first one makes. It doesn't check in which direction you look: write `+1` where `-1` should be, and it's just as happy.",
+          "es": "El compilador comprueba que la segunda regla pueda usar lo que hace la primera. No comprueba en qué dirección miras: escribe `+1` donde debería ir `-1`, y se queda igual de contento."
         },
         {
-          "en": "The tests sample a list with two falls after the smooth step and compare the two solutions. They also test the identity and one case of associativity.",
-          "es": "Las pruebas muestrean una lista con dos caídas después de suavizar y comparan las dos soluciones. También prueban la identidad y un caso de asociatividad."
+          "en": "The tests use a list with two falls after smoothing, and compare the composed rule with the two loops. They also try the rule that does nothing, and one case of associativity.",
+          "es": "Las pruebas usan una lista con dos caídas después de suavizar y comparan la regla compuesta con los dos bucles. También prueban la regla que no hace nada y un caso de asociatividad."
         },
         {
-          "en": "The proof of the identity: `compose(extract, second)(w)` is `second(extend(extract)(w))`. By the first law of lesson 27.1, `extend(extract)(w)` is `w`. So the result is `second(w)`. In the other direction, `compose(first, extract)(w)` is `extract(extend(first)(w))`, and by the second law this is `first(w)`.",
-          "es": "La demostración de la identidad: `compose(extract, second)(w)` es `second(extend(extract)(w))`. Por la primera ley de la lección 27.1, `extend(extract)(w)` es `w`. Por eso el resultado es `second(w)`. En la otra dirección, `compose(first, extract)(w)` es `extract(extend(first)(w))`, y por la segunda ley esto es `first(w)`."
+          "en": "For the rule that does nothing, we can use the two laws of the last lesson. `compose(extract, second)(w)` is `second(extend(extract)(w))`. By the first law, `extend(extract)(w)` is just `w`, and `second(w)` is left. The other way round, `compose(first, extract)(w)` is `extract(extend(first)(w))`, and by the second law that's `first(w)`. One line each: that's what laws are for.",
+          "es": "Para la regla que no hace nada podemos usar las dos leyes de la lección anterior. `compose(extract, second)(w)` es `second(extend(extract)(w))`. Por la primera ley, `extend(extract)(w)` es simplemente `w`, y queda `second(w)`. Al revés, `compose(first, extract)(w)` es `extract(extend(first)(w))`, y por la segunda ley eso es `first(w)`. Una línea cada una: para eso están las leyes."
         }
       ],
       "evidence": [
@@ -416,8 +416,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare two loops with one composed rule.",
-      "es": "Continúa en pension-lab. Compara dos bucles con una regla compuesta."
+      "en": "In `pension-lab`, make one rule out of \"first smooth, then warn\".",
+      "es": "En `pension-lab`, haz una sola regla de «primero suaviza, después avisa»."
     },
     "steps": [
       {
@@ -425,7 +425,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -434,8 +434,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The second loop reads the list of the first loop.",
-          "es": "El segundo bucle lee la lista del primero."
+          "en": "The second loop reads what the first one wrote.",
+          "es": "El segundo bucle lee lo que escribió el primero."
         }
       },
       {
@@ -443,8 +443,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`warning` is one rule made from two rules.",
-          "es": "`warning` es una regla hecha con dos reglas."
+          "en": "`smooth` and `falls` are written for a single month. The line `warning = compose(smooth, falls)` is our idea, with a name at last.",
+          "es": "`smooth` y `falls` están escritas para un solo mes. La línea `warning = compose(smooth, falls)` es nuestra idea, por fin con nombre."
         }
       },
       {
@@ -452,8 +452,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors.",
-          "es": "Las dos líneas marcadas son errores esperados."
+          "en": "Two errors on purpose: composing in the ordinary way, and composing in the wrong order.",
+          "es": "Dos errores a propósito: componer de la manera corriente y componer en el orden equivocado."
         }
       },
       {
@@ -461,8 +461,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test compares two groups of three rules.",
-          "es": "La última prueba compara dos grupos de tres reglas."
+          "en": "The last test bundles three rules in two ways.",
+          "es": "La última prueba agrupa tres reglas de dos maneras."
         }
       },
       {
@@ -470,8 +470,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -490,34 +490,34 @@
     {
       "id": "M27.L2.P1",
       "question": {
-        "en": "Calculate the smooth balances and the warnings for `[100, 200, 200]`.",
-        "es": "Calcula los saldos suaves y los avisos de `[100, 200, 200]`."
+        "en": "Work out the smooth balances and the warnings for `[100, 200, 200]`.",
+        "es": "Calcula los saldos suavizados y los avisos de `[100, 200, 200]`."
       },
       "answer": {
-        "en": "The smooth balances are `[100, 150, 200]`. No value is lower than the value before it, so the warnings are `[false, false, false]`.",
-        "es": "Los saldos suaves son `[100, 150, 200]`. Ningún valor es menor que el anterior, así que los avisos son `[false, false, false]`."
+        "en": "The smooth balances are `[100, 150, 200]`. They only go up, so nobody gets a warning: `[false, false, false]`.",
+        "es": "Los saldos suavizados son `[100, 150, 200]`. Solo suben, así que no hay ningún aviso: `[false, false, false]`."
       }
     },
     {
       "id": "M27.L2.P2",
       "question": {
-        "en": "Is `compose(smooth, falls)` the same as `falls` alone? Use the list `[10000, 14000, 9000, 9000]`.",
-        "es": "¿Es `compose(smooth, falls)` igual que `falls` solo? Usa la lista `[10000, 14000, 9000, 9000]`."
+        "en": "Does the smoothing make a difference at all? Compare `compose(smooth, falls)` with `falls` alone, for `[10000, 14000, 9000, 9000]`.",
+        "es": "¿Sirve de algo suavizar? Compara `compose(smooth, falls)` con `falls` sola, para `[10000, 14000, 9000, 9000]`."
       },
       "answer": {
-        "en": "No. On the original list, `falls` gives `[false, false, true, false]`. After `smooth`, the last month also has a warning, because its smooth balance falls from 11500 to 9000. The order of the steps is a part of the rule.",
-        "es": "No. En la lista original, `falls` da `[false, false, true, false]`. Después de `smooth`, el último mes tiene también un aviso, porque su saldo suave baja de 11500 a 9000. El orden de los pasos es parte de la regla."
+        "en": "It does. On the original list, `falls` gives `[false, false, true, false]`: one fall, in month 3. After smoothing, month 4 gets a warning too, because its smooth balance goes from 11500 down to 9000. The bad month echoes for a while. So \"first smooth\" is part of the rule, and not decoration.",
+        "es": "Sí. En la lista original, `falls` da `[false, false, true, false]`: una caída, en el mes 3. Después de suavizar, también el mes 4 recibe un aviso, porque su saldo suavizado baja de 11500 a 9000. El eco del mes malo dura un poco. Así que «primero suaviza» forma parte de la regla, y no es un adorno."
       }
     },
     {
       "id": "M27.L2.P3",
       "question": {
-        "en": "New fictional rule: \"Give an alarm for each month that has a warning and whose month before also has a warning.\" Write the third rule and compose it.",
-        "es": "Regla ficticia nueva: «Da una alarma en cada mes que tiene un aviso y cuyo mes anterior también tiene un aviso». Escribe la tercera regla y componla."
+        "en": "A new fictional rule: \"Give an alarm for each month that has a warning and whose month before also has a warning.\" Write the third rule and add it to the others.",
+        "es": "Una nueva regla ficticia: «Da una alarma para cada mes que tenga un aviso y cuyo mes anterior también lo tenga». Escribe la tercera regla y añádela a las otras."
       },
       "answer": {
-        "en": "Write `const twice: Rule<boolean, boolean> = (w) => extract(w) && w.items[w.at - 1] === true` and `const alarm = compose(warning, twice)`. For `[10000, 14000, 9000, 9000]` only the last month has an alarm. `smooth` and `falls` do not change.",
-        "es": "Escribe `const twice: Rule<boolean, boolean> = (w) => extract(w) && w.items[w.at - 1] === true` y `const alarm = compose(warning, twice)`. Con `[10000, 14000, 9000, 9000]` solo el último mes tiene una alarma. `smooth` y `falls` no cambian."
+        "en": "`const twice: Rule<boolean, boolean> = (w) => extract(w) && w.items[w.at - 1] === true`, and then `const alarm = compose(warning, twice)`. For `[10000, 14000, 9000, 9000]`, only the last month gets an alarm. `smooth` and `falls` stay as they are. You've built something bigger out of a rule that has a name.",
+        "es": "`const twice: Rule<boolean, boolean> = (w) => extract(w) && w.items[w.at - 1] === true`, y después `const alarm = compose(warning, twice)`. Con `[10000, 14000, 9000, 9000]`, solo el último mes recibe una alarma. `smooth` y `falls` se quedan como están. Has construido algo más grande con una regla que tiene nombre."
       }
     }
   ]
