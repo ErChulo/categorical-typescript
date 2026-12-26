@@ -133,70 +133,70 @@
   },
   "objectives": [
     {
-      "en": "Read the four parts of a TypeScript diagnostic.",
-      "es": "Leer las cuatro partes de un diagnóstico de TypeScript."
+      "en": "Read a compiler error as four separate pieces of information.",
+      "es": "Leer un error del compilador como cuatro datos separados."
     },
     {
-      "en": "Find the failing line in a compiler error or a stack trace.",
-      "es": "Encontrar la línea que falla en un error del compilador o en una pila de llamadas."
+      "en": "Find the line where things went wrong, in a compiler error or in a stack trace.",
+      "es": "Encontrar la línea donde algo salió mal, en un error del compilador o en una traza de pila."
     },
     {
-      "en": "Run a type check and a process with the debugger channel, and say what each one proves.",
-      "es": "Ejecutar una comprobación de tipos y un proceso con el canal del depurador, y decir qué demuestra cada uno."
+      "en": "Check types and open a debugger channel, and say what each of them does and doesn't tell you.",
+      "es": "Comprobar tipos y abrir un canal de depuración, y decir qué te dice y qué no te dice cada cosa."
     }
   ],
   "sections": [
     {
       "heading": {
-        "en": "A failure is easier when it names the place",
-        "es": "Un fallo es más fácil cuando nombra el lugar"
+        "en": "An error message is trying to help you",
+        "es": "Un mensaje de error intenta ayudarte"
       },
       "paragraphs": [
         {
-          "en": "A program can fail in two ways in this project. The compiler can reject the source before it runs. Node.js can stop while it runs the program.",
-          "es": "Un programa puede fallar de dos maneras en este proyecto. El compilador puede rechazar el código antes de ejecutarlo. Node.js puede detenerse mientras ejecuta el programa."
+          "en": "When a red message fills the screen, the natural reaction is to look away and start changing things. You change a line, run it again, get another error, change another line. Half an hour later the code is worse than when you started, and you still don't know what was wrong.",
+          "es": "Cuando un mensaje rojo llena la pantalla, lo natural es apartar la vista y empezar a cambiar cosas. Cambias una línea, lo ejecutas otra vez, sale otro error, cambias otra línea. Media hora después el código está peor que al principio y sigues sin saber qué estaba mal."
         },
         {
-          "en": "Both reports name a file, a line and a column. Read those parts before you change any code.",
-          "es": "Los dos informes nombran un archivo, una línea y una columna. Lee esas partes antes de cambiar el código."
+          "en": "It's a pity, because the message almost always says where to look. In this project there are two kinds. The compiler may refuse your code before it runs, or Node.js may stop while it's running. Both reports give you a file, a line and a column.",
+          "es": "Es una pena, porque el mensaje casi siempre dice dónde hay que mirar. En este proyecto hay dos clases. El compilador puede rechazar tu código antes de que se ejecute, o Node.js puede detenerse mientras se está ejecutando. Los dos informes te dan un archivo, una línea y una columna."
         },
         {
-          "en": "A guess wastes time. A report names the place, so your first change can be small.",
-          "es": "Una suposición hace perder tiempo. Un informe nombra el lugar, así que tu primer cambio puede ser pequeño."
+          "en": "So the skill to learn here isn't programming. It's reading. Once you know what each part of the message means, your first change can be small, and in the right place.",
+          "es": "Así que lo que hay que aprender aquí no es a programar. Es a leer. Cuando sabes qué significa cada parte del mensaje, tu primer cambio puede ser pequeño y estar en el sitio correcto."
         }
       ]
     },
     {
       "heading": {
-        "en": "A compiler diagnostic has four parts",
-        "es": "Un diagnóstico del compilador tiene cuatro partes"
+        "en": "Four facts in one line",
+        "es": "Cuatro datos en una línea"
       },
       "paragraphs": [
         {
-          "en": "Run `npx tsc --noEmit` in pension-lab. The `tsconfig.json` from lesson 3.2 is still there.",
-          "es": "Ejecuta `npx tsc --noEmit` en pension-lab. El archivo `tsconfig.json` de la lección 3.2 sigue allí."
+          "en": "Let's cause an error on purpose. Our function promises to return a number, but inside it we write `return \"x\" + x;`, which makes a text. You check the project with `npx tsc --noEmit`, using the `tsconfig.json` from lesson 3.2.",
+          "es": "Vamos a provocar un error a propósito. Nuestra función promete devolver un número, pero dentro escribimos `return \"x\" + x;`, que produce un texto. Compruebas el proyecto con `npx tsc --noEmit`, usando el `tsconfig.json` de la lección 3.2."
         },
         {
-          "en": "The example writes return \"x\" + x; in a function that returns number. The check prints `src/rate.ts`(2,3): error TS2322: Type 'string' is not assignable to type 'number'.",
-          "es": "El ejemplo escribe return \"x\" + x; en una función que devuelve number. La comprobación imprime `src/rate.ts`(2,3): error TS2322: Type 'string' is not assignable to type 'number'."
+          "en": "Out comes this: `src/rate.ts(2,3): error TS2322: Type 'string' is not assignable to type 'number'.` A message like this is called a **diagnostic**. Don't read it in one go. Take it apart.",
+          "es": "Sale esto: `src/rate.ts(2,3): error TS2322: Type 'string' is not assignable to type 'number'.` Un mensaje así se llama **diagnóstico**. No lo leas de un tirón. Desmóntalo."
         },
         {
-          "en": "The report has four parts. `src/rate.ts` is the file. (2,3) is the line and the column. TS2322 is the rule. The text explains why the types disagree.",
-          "es": "El informe tiene cuatro partes. `src/rate.ts` es el archivo. (2,3) es la línea y la columna. TS2322 es la regla. El texto explica por qué los tipos no coinciden."
+          "en": "There are four pieces. `src/rate.ts` is the file. `(2,3)` is the place: line 2, column 3. `TS2322` is the number of the rule that was broken. And the rest is the explanation: you're giving a string where a number was promised.",
+          "es": "Tiene cuatro piezas. `src/rate.ts` es el archivo. `(2,3)` es el lugar: línea 2, columna 3. `TS2322` es el número de la regla que se ha roto. Y el resto es la explicación: estás dando un texto donde se prometió un número."
         },
         {
-          "en": "The code TS2322 names the rule. The text can change between compiler versions. Search the code when the text is not clear.",
-          "es": "El código TS2322 nombra la regla. El texto puede cambiar entre versiones del compilador. Busca el código cuando el texto no esté claro."
+          "en": "If the explanation doesn't help, search for the code. The wording can change from one version of the compiler to the next, but `TS2322` always stands for the same rule, so thousands of people have asked about it before you.",
+          "es": "Si la explicación no te ayuda, busca el código. Las palabras pueden cambiar de una versión del compilador a otra, pero `TS2322` siempre representa la misma regla, así que miles de personas han preguntado por él antes que tú."
         },
         {
-          "en": "Fix the value and run the same command. A clean check prints nothing and exits with code 0. No output means no diagnostic. It does not prove that the program is correct.",
-          "es": "Corrige el valor y ejecuta el mismo comando. Una comprobación limpia no imprime nada y termina con el código 0. Sin salida significa que no hay diagnóstico. No demuestra que el programa sea correcto."
+          "en": "Now fix the value and run the command again. It prints nothing and ends with exit code 0. That means \"I have no complaints\". It doesn't mean \"your program is correct\", and the next question shows why.",
+          "es": "Ahora corrige el valor y ejecuta otra vez el comando. No muestra nada y termina con código de salida 0. Eso significa «no tengo quejas». No significa «tu programa es correcto», y la siguiente pregunta enseña por qué."
         }
       ],
       "predict": {
         "question": {
-          "en": "The function must give `x * 2`, but somebody wrote `x + 2`. What does the check print?",
-          "es": "La función debe dar `x * 2`, pero alguien escribió `x + 2`. ¿Qué imprime la comprobación?"
+          "en": "The function should return `x * 2`, but somebody typed `x + 2`. What does the check print?",
+          "es": "La función debería devolver `x * 2`, pero alguien ha escrito `x + 2`. ¿Qué muestra la comprobación?"
         },
         "options": [
           {
@@ -206,8 +206,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The two are numbers, so the types agree. The next lesson finds this mistake with a test.",
-              "es": "Los dos son números, así que los tipos coinciden. La lección siguiente encuentra este error con una prueba."
+              "en": "Right. Both versions give a number, so the types agree and the compiler has no complaint. To catch this one you'll need a test, and that's the next lesson.",
+              "es": "Eso es. Las dos versiones dan un número, así que los tipos encajan y el compilador no se queja. Para atrapar este error necesitas una prueba, y eso es la próxima lección."
             }
           },
           {
@@ -217,8 +217,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "TS2322 is for a value of a wrong type. `x + 2` is a number.",
-              "es": "TS2322 es para un valor de un tipo incorrecto. `x + 2` es un número."
+              "en": "`TS2322` appears when a value has the wrong type. `x + 2` is a number, just as promised. It's the wrong number, but the compiler can't know that.",
+              "es": "`TS2322` aparece cuando un valor tiene el tipo equivocado. `x + 2` es un número, tal como se prometió. Es el número equivocado, pero el compilador no puede saberlo."
             }
           },
           {
@@ -228,8 +228,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The compiler does not know what you wanted to calculate.",
-              "es": "El compilador no sabe qué querías calcular."
+              "en": "For that, the compiler would have to know what you meant to calculate, and it only knows what you wrote.",
+              "es": "Para eso el compilador tendría que saber qué querías calcular, y solo sabe lo que has escrito."
             }
           }
         ]
@@ -237,39 +237,39 @@
     },
     {
       "heading": {
-        "en": "A stack trace names the call path",
-        "es": "Una pila de llamadas nombra el camino"
+        "en": "Follow the trail back",
+        "es": "Seguir el rastro hacia atrás"
       },
       "paragraphs": [
         {
-          "en": "A runtime error is different. The type check can pass and Node.js can still stop. The `crash.ts` module from lesson 3.2 throws an Error.",
-          "es": "Un error de ejecución es diferente. La comprobación de tipos puede pasar y Node.js puede detenerse igualmente. El módulo `crash.ts` de la lección 3.2 lanza un Error."
+          "en": "The other kind of error appears later. The types are fine, the program starts, and then something goes wrong and Node.js stops. Our `crash.ts` from lesson 3.2 does it on purpose: a function throws an error, and line 4 calls that function.",
+          "es": "La otra clase de error aparece más tarde. Los tipos están bien, el programa arranca, y entonces algo sale mal y Node.js se detiene. Nuestro `crash.ts` de la lección 3.2 lo hace a propósito: una función lanza un error, y la línea 4 llama a esa función."
         },
         {
-          "en": "Run `npx tsc`, then `node --enable-source-maps dist/crash.js`. The report starts with the file, the source line and the throw. The first frame names `src/crash.ts:2`. The next frame names the call at `src/crash.ts:4`.",
-          "es": "Ejecuta `npx tsc` y después `node --enable-source-maps dist/crash.js`. El informe empieza con el archivo, la línea del código y el throw. El primer marco nombra `src/crash.ts:2`. El marco siguiente nombra la llamada en `src/crash.ts:4`."
+          "en": "Compile it, and then run it with `node --enable-source-maps dist/crash.js`. Under the message you get a list of lines that begin with \"at\". That list is the **stack trace**, and each line is a **frame**. Here the first frame says `src/crash.ts:2` and the next one says `src/crash.ts:4`.",
+          "es": "Compílalo y ejecútalo con `node --enable-source-maps dist/crash.js`. Debajo del mensaje aparece una lista de líneas que empiezan por «at». Esa lista es la **traza de pila**, y cada línea es un **marco**. Aquí el primer marco dice `src/crash.ts:2` y el siguiente dice `src/crash.ts:4`."
         },
         {
-          "en": "Read the first frame. It is the place where the error started. The frames below it show how the program arrived.",
-          "es": "Lee el primer marco. Es el lugar donde empezó el error. Los marcos de abajo muestran cómo llegó el programa."
+          "en": "Read it from the top. The first frame is where the program stopped. The one below is who called it, the one below that is who called the caller, and so on. It's like following footprints back from where somebody fell. People often start at the bottom, because we're used to stories that begin at the beginning, but here the end comes first.",
+          "es": "Léela desde arriba. El primer marco es donde se detuvo el programa. El de debajo es quien lo llamó, el siguiente es quien llamó a ese, y así sucesivamente. Es como seguir unas huellas hacia atrás desde el lugar donde alguien se cayó. Mucha gente empieza por abajo, porque estamos acostumbrados a las historias que empiezan por el principio, pero aquí el final va primero."
         },
         {
-          "en": "The --enable-source-maps option uses the .js.map files from lesson 3.2. Without it, Node.js names the emitted `dist/crash.js` line.",
-          "es": "La opción --enable-source-maps usa los archivos .js.map de la lección 3.2. Sin ella, Node.js nombra la línea emitida `dist/crash.js`."
+          "en": "The option `--enable-source-maps` is what gives you the names of your own files. Without it you'd see the line in `dist/crash.js`, as in lesson 3.2.",
+          "es": "La opción `--enable-source-maps` es la que te da los nombres de tus propios archivos. Sin ella verías la línea de `dist/crash.js`, como en la lección 3.2."
         },
         {
-          "en": "To open a debugger channel, start Node.js with --inspect. The process listens on 127.0.0.1:9229 and prints a WebSocket URL. The last part of the URL changes on each run. Use the local host and the port to find the channel.",
-          "es": "Para abrir un canal de depuración, inicia Node.js con --inspect. El proceso escucha en 127.0.0.1:9229 e imprime una URL WebSocket. La última parte de la URL cambia en cada ejecución. Usa el host local y el puerto para encontrar el canal."
+          "en": "Sometimes the trail isn't enough and you'd like to stop the program halfway and look inside. That's a **debugger**. If you start Node.js with `--inspect`, it opens a channel on your own machine, at `127.0.0.1:9229`, and prints an address for it. The last part of the address changes every time, so don't try to learn it.",
+          "es": "A veces el rastro no basta y te gustaría parar el programa a medio camino y mirar dentro. Eso es un **depurador**. Si arrancas Node.js con `--inspect`, abre un canal en tu propia máquina, en `127.0.0.1:9229`, y muestra una dirección. La última parte de la dirección cambia cada vez, así que no intentes aprenderla."
         },
         {
-          "en": "A debugger client, such as the one in an editor, attaches to that URL. The Node.js page lists several clients.",
-          "es": "Un cliente de depuración, como el de un editor, se conecta a esa URL. La página de Node.js enumera varios clientes."
+          "en": "You won't connect anything to it in this lesson. It's enough to know that the debugger of an editor, for example, can attach to that address and let you go through the program step by step. The Node.js page has a list of tools that can do it.",
+          "es": "En esta lección no vas a conectarle nada. Basta con saber que el depurador de un editor, por ejemplo, puede conectarse a esa dirección y dejarte recorrer el programa paso a paso. La página de Node.js tiene una lista de herramientas que pueden hacerlo."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The arrows show the order of the program: line 4 calls `fail`, and line 2 throws. The report starts at the end of this path. So the first frame is line 2, and the next frame is line 4.",
-          "es": "Las flechas muestran el orden del programa: la línea 4 llama a `fail`, y la línea 2 lanza el error. El informe empieza al final de este camino. Por eso el primer marco es la línea 2, y el siguiente es la línea 4."
+          "en": "The arrows follow the program: line 4 calls `fail`, and line 2 throws the error. The report tells the same story backwards, so it starts with line 2 and then goes to line 4.",
+          "es": "Las flechas siguen al programa: la línea 4 llama a `fail` y la línea 2 lanza el error. El informe cuenta la misma historia al revés, así que empieza por la línea 2 y luego va a la línea 4."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -332,8 +332,8 @@
         },
         "check": {
           "question": {
-            "en": "Line 9 calls `a`. In `a`, line 5 calls `b`. In `b`, line 2 throws. In which order does the report name the lines?",
-            "es": "La línea 9 llama a `a`. En `a`, la línea 5 llama a `b`. En `b`, la línea 2 lanza un error. ¿En qué orden nombra el informe las líneas?"
+            "en": "Line 9 calls `a`. Inside `a`, line 5 calls `b`. Inside `b`, line 2 throws. In which order does the report list those lines?",
+            "es": "La línea 9 llama a `a`. Dentro de `a`, la línea 5 llama a `b`. Dentro de `b`, la línea 2 lanza el error. ¿En qué orden muestra el informe esas líneas?"
           },
           "options": [
             {
@@ -343,8 +343,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the order of the program. The report goes the other way.",
-                "es": "Este es el orden del programa. El informe va en la otra dirección."
+                "en": "That's the order in which the program ran. The report starts at the end and walks back.",
+                "es": "Ese es el orden en que se ejecutó el programa. El informe empieza por el final y va hacia atrás."
               }
             },
             {
@@ -354,8 +354,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The first frame is where the error started, and the frames below show how the program arrived.",
-                "es": "El primer marco es donde empezó el error, y los marcos de abajo muestran cómo llegó el programa."
+                "en": "Right: first the place where it stopped, then who called it, then who called that.",
+                "es": "Eso es: primero el lugar donde se detuvo, después quién lo llamó y después quién llamó a ese."
               }
             },
             {
@@ -365,8 +365,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The report also shows the calls that led there.",
-                "es": "El informe muestra también las llamadas que llevaron allí."
+                "en": "Line 2 comes first, but the report also shows how the program got there.",
+                "es": "La línea 2 va primero, pero el informe también enseña cómo llegó hasta allí el programa."
               }
             }
           ]
@@ -375,49 +375,49 @@
     },
     {
       "heading": {
-        "en": "What a diagnostic does not prove",
-        "es": "Lo que un diagnóstico no demuestra"
+        "en": "Where the report stops helping",
+        "es": "Hasta dónde ayuda el informe"
       },
       "paragraphs": [
         {
-          "en": "A clean type check does not prove a value. rate(21) can still return a wrong number when the operator is wrong.",
-          "es": "Una comprobación de tipos limpia no demuestra un valor. rate(21) puede devolver un número incorrecto cuando el operador es incorrecto."
+          "en": "A good report can give you a false sense of safety, so let's be clear about its limits. If the check is clean, you know that the types agree. `rate(21)` can still give the wrong number.",
+          "es": "Un buen informe puede darte una falsa sensación de seguridad, así que dejemos claros sus límites. Si la comprobación sale limpia, sabes que los tipos encajan. `rate(21)` todavía puede dar el número equivocado."
         },
         {
-          "en": "A stack trace names the place where the program stopped. It does not name the cause of a wrong value.",
-          "es": "Una pila de llamadas nombra el lugar donde se detuvo el programa. No nombra la causa de un valor incorrecto."
+          "en": "A stack trace tells you where the program stopped, and that isn't always where the mistake is. If a function stops because an age is missing, the interesting question is who should have supplied it, and the answer may be three files away.",
+          "es": "Una traza de pila te dice dónde se detuvo el programa, y no siempre es donde está el error. Si una función se detiene porque falta una edad, la pregunta interesante es quién tenía que haberla dado, y la respuesta puede estar a tres archivos de distancia."
         },
         {
-          "en": "A compiler message can be long. Read the first line, then the code frame. The sub-messages explain why the types disagree.",
-          "es": "Un mensaje del compilador puede ser largo. Lee la primera línea y después el fragmento de código. Los submensajes explican por qué los tipos no coinciden."
+          "en": "Some compiler messages are very long, with one explanation inside another. Read the first line and look at the code it points to. That's often enough. The indented lines below it explain step by step why the two types don't fit, and you can use them when the first line isn't clear.",
+          "es": "Algunos mensajes del compilador son muy largos, con una explicación dentro de otra. Lee la primera línea y mira el código que señala. Muchas veces basta con eso. Las líneas de debajo, con sangría, explican paso a paso por qué no encajan los dos tipos, y puedes usarlas cuando la primera no quede clara."
         },
         {
-          "en": "The output in this lesson comes from Node.js 24.22.1 and TypeScript 7.0.2. Another version can print other line numbers or other text.",
-          "es": "La salida de esta lección viene de Node.js 24.22.1 y TypeScript 7.0.2. Otra versión puede imprimir otros números de línea u otro texto."
+          "en": "The messages you see here come from Node.js 24.22.1 and TypeScript 7.0.2. With other versions, the words or the line numbers may be a little different.",
+          "es": "Los mensajes que ves aquí son de Node.js 24.22.1 y TypeScript 7.0.2. Con otras versiones, las palabras o los números de línea pueden cambiar un poco."
         }
       ]
     },
     {
       "heading": {
-        "en": "The next step is a test",
-        "es": "El paso siguiente es una prueba"
+        "en": "One question at a time",
+        "es": "Cada pregunta a su tiempo"
       },
       "paragraphs": [
         {
-          "en": "A type check catches a type error. A test catches a wrong result. The next lesson writes a test for rate and records the change in Git.",
-          "es": "Una comprobación de tipos detecta un error de tipos. Una prueba detecta un resultado incorrecto. La lección siguiente escribe una prueba para rate y registra el cambio en Git."
+          "en": "You now have two tools that answer two questions. The type check asks \"do the pieces fit?\". Running the program asks \"does it get to the end?\". One question is still open, and it's the most important one: \"is the result right?\". For that you need a test, and in the next lesson you'll write one for `rate` and save your work with Git.",
+          "es": "Ya tienes dos herramientas que responden a dos preguntas. La comprobación de tipos pregunta «¿encajan las piezas?». Ejecutar el programa pregunta «¿llega hasta el final?». Queda una pregunta abierta, y es la más importante: «¿es correcto el resultado?». Para eso necesitas una prueba, y en la próxima lección escribirás una para `rate` y guardarás tu trabajo con Git."
         },
         {
-          "en": "Keep this order: type check, run, test. Each step answers a different question.",
-          "es": "Mantén este orden: comprobación de tipos, ejecución, prueba. Cada paso responde una pregunta diferente."
+          "en": "It's worth keeping the three in this order: check, run, test. If the pieces don't fit, there's no point in looking at the result yet.",
+          "es": "Vale la pena mantener las tres en este orden: comprobar, ejecutar, probar. Si las piezas no encajan, todavía no tiene sentido mirar el resultado."
         }
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Start in the folder that contains pension-lab. Use the project from lesson 3.3. Lesson 3.3 ended with CommonJS. Set the package type back to module. Then read one type error, fix it, and read one runtime error.",
-      "es": "Empieza en la carpeta que contiene pension-lab. Usa el proyecto de la lección 3.3. La lección 3.3 terminó con CommonJS. Vuelve a poner el tipo de paquete en module. Después lee un error de tipos, corrígelo y lee un error de ejecución."
+      "en": "Start in the folder that contains `pension-lab`, with the project from lesson 3.3. That lesson ended with CommonJS, so you'll switch back to ES modules first. Then you'll break something, read what the compiler says, fix it, and read an error that only appears while the program runs.",
+      "es": "Empieza en la carpeta que contiene `pension-lab`, con el proyecto de la lección 3.3. Aquella lección terminó con CommonJS, así que primero volverás a los módulos ES. Después romperás algo, leerás lo que dice el compilador, lo arreglarás y leerás un error que solo aparece mientras el programa se ejecuta."
     },
     "steps": [
       {
@@ -425,8 +425,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 3.3.",
-          "es": "Entra en el proyecto de la lección 3.3."
+          "en": "Go into the project.",
+          "es": "Entra en el proyecto."
         }
       },
       {
@@ -434,8 +434,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Returns the package to ES modules. Lesson 3.3 ended with CommonJS.",
-          "es": "Devuelve el paquete a módulos ES. La lección 3.3 terminó con CommonJS."
+          "en": "Back to ES modules. We'll stay with them from here on.",
+          "es": "De vuelta a los módulos ES. A partir de aquí nos quedamos con ellos."
         }
       },
       {
@@ -443,8 +443,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes a function with a type error on purpose.",
-          "es": "Escribe una función con un error de tipos a propósito."
+          "en": "A mistake on purpose: the function promises a number and returns a text.",
+          "es": "Un error a propósito: la función promete un número y devuelve un texto."
         }
       },
       {
@@ -452,8 +452,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints `src/rate.ts`(2,3): error TS2322. The exit code is 1.",
-          "es": "Imprime `src/rate.ts`(2,3): error TS2322. El código de salida es 1."
+          "en": "Prints `src/rate.ts(2,3): error TS2322`. Find the four pieces. The exit code is 1.",
+          "es": "Muestra `src/rate.ts(2,3): error TS2322`. Busca las cuatro piezas. El código de salida es 1."
         }
       },
       {
@@ -461,8 +461,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Replaces the string with a number.",
-          "es": "Reemplaza la cadena por un número."
+          "en": "The same function, now with a calculation that gives a number.",
+          "es": "La misma función, ahora con un cálculo que da un número."
         }
       },
       {
@@ -470,8 +470,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints nothing. The exit code is 0.",
-          "es": "No imprime nada. El código de salida es 0."
+          "en": "Prints nothing, exit code 0. The compiler has no complaints.",
+          "es": "No muestra nada, código de salida 0. El compilador no tiene quejas."
         }
       },
       {
@@ -479,8 +479,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes the module from lesson 3.2 again.",
-          "es": "Escribe otra vez el módulo de la lección 3.2."
+          "en": "Writes the program that always fails, the one from lesson 3.2.",
+          "es": "Escribe el programa que siempre falla, el de la lección 3.2."
         }
       },
       {
@@ -489,7 +489,7 @@
         "kind": "command",
         "comment": {
           "en": "Writes `dist/crash.js` and its source map.",
-          "es": "Escribe `dist/crash.js` y su mapa de código."
+          "es": "Escribe `dist/crash.js` y su mapa de origen."
         }
       },
       {
@@ -497,8 +497,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Stops with the error. The first frame names `src/crash.ts:2`.",
-          "es": "Se detiene con el error. El primer marco nombra `src/crash.ts:2`."
+          "en": "Stops with the error. Read the frames from the top: first `src/crash.ts:2`, where it stopped, and then the line that called it.",
+          "es": "Se detiene con el error. Lee los marcos desde arriba: primero `src/crash.ts:2`, donde se detuvo, y después la línea que lo llamó."
         }
       },
       {
@@ -506,35 +506,35 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints the debugger address and runs a short program. The last part of the URL changes on each run.",
-          "es": "Imprime la dirección del depurador y ejecuta un programa corto. La última parte de la URL cambia en cada ejecución."
+          "en": "Prints the address of the debugger channel, runs one short line and ends. Your address will have a different ending.",
+          "es": "Muestra la dirección del canal de depuración, ejecuta una línea corta y termina. Tu dirección tendrá otro final."
         }
       }
     ],
     "notes": [
       {
-        "en": "The crash command stops with exit code 1 on purpose. The error is the output you read.",
-        "es": "El comando de fallo se detiene con el código de salida 1 a propósito. El error es la salida que lees."
+        "en": "The crash ends with exit code 1, and that's what we wanted: this time the error is what we came to read.",
+        "es": "El fallo termina con código de salida 1, y es lo que queríamos: esta vez el error es lo que venimos a leer."
       },
       {
-        "en": "The --inspect example opens a local channel and then runs a short program. The last part of the URL changes on each run. Do not expose the debug port to a network.",
-        "es": "El ejemplo con --inspect abre un canal local y después ejecuta un programa corto. La última parte de la URL cambia en cada ejecución. No expongas el puerto del depurador a una red."
+        "en": "The debugger channel gives whoever connects to it control over your program. It only listens on your own machine by default. Keep it that way, and don't open the port to a network.",
+        "es": "El canal de depuración da el control de tu programa a quien se conecte a él. Por defecto solo escucha en tu propia máquina. Déjalo así y no abras el puerto a una red."
       },
       {
-        "en": "The recorded output is from Node.js 24.22.1 and TypeScript 7.0.2. The folder path is shortened in the text.",
-        "es": "La salida registrada es de Node.js 24.22.1 y TypeScript 7.0.2. La ruta de la carpeta se acorta en el texto."
+        "en": "We ran everything with Node.js 24.22.1 and TypeScript 7.0.2, and we shortened the folder paths in the text.",
+        "es": "Lo ejecutamos todo con Node.js 24.22.1 y TypeScript 7.0.2, y hemos acortado las rutas de las carpetas en el texto."
       },
       {
-        "en": "A clean `tsc` run prints nothing. Silence means no diagnostic, not a correct program.",
-        "es": "Una ejecución limpia de `tsc` no imprime nada. El silencio significa que no hay diagnóstico, no que el programa sea correcto."
+        "en": "When `tsc` prints nothing, it means \"no complaints about the types\". It's easy to read more into that silence than there is.",
+        "es": "Cuando `tsc` no muestra nada, quiere decir «sin quejas sobre los tipos». Es fácil leer en ese silencio más de lo que hay."
       }
     ]
   },
   "exercise": {
     "id": "M04.L1.E1",
     "prompt": {
-      "en": "In pension-lab, set the package type to module. Write the `rate.ts` with the type error from the example and run the type check. Fix `rate.ts` to return x * 2. Then write `crash.ts`, compile the project, run the output with source maps, and start a short process with the debugger channel. Copy the lines for these steps from the example. One command per line.",
-      "es": "En pension-lab, pon el tipo de paquete en module. Escribe el `rate.ts` con el error de tipos del ejemplo y ejecuta la comprobación de tipos. Corrige `rate.ts` para que devuelva x * 2. Después escribe `crash.ts`, compila el proyecto, ejecuta la salida con mapas de código e inicia un proceso corto con el canal del depurador. Copia las líneas de estos pasos del ejemplo. Un comando por línea."
+      "en": "You're in `pension-lab`. Set the package type to `module`. Write `rate.ts` with the mistake from the example and check the types. Fix it so that it returns `x * 2`. Then write `crash.ts`, compile the project, run the result with source maps, and start the short program with the debugger channel. Copy the long lines from the example, and write one command per line.",
+      "es": "Estás en `pension-lab`. Pon el tipo del paquete a `module`. Escribe `rate.ts` con el error del ejemplo y comprueba los tipos. Arréglalo para que devuelva `x * 2`. Después escribe `crash.ts`, compila el proyecto, ejecuta el resultado con mapas de origen y arranca el programa corto con el canal de depuración. Copia las líneas largas del ejemplo y escribe un comando por línea."
     },
     "starter": "# one command per line\n",
     "language": "bash",
@@ -588,45 +588,45 @@
     {
       "id": "M04.L1.P1",
       "question": {
-        "en": "The check prints `src/rate.ts`(2,3): error TS2322. Which part names the rule?",
-        "es": "La comprobación imprime `src/rate.ts`(2,3): error TS2322. ¿Qué parte nombra la regla?"
+        "en": "You see `src/rate.ts(2,3): error TS2322`, and you want to search the web for help. Which part do you search for, and what do the other parts tell you?",
+        "es": "Ves `src/rate.ts(2,3): error TS2322` y quieres buscar ayuda en la web. ¿Qué parte buscas y qué te dicen las demás?"
       },
       "answer": {
-        "en": "TS2322. The file comes first, then the line and column, then the rule code, then the message.",
-        "es": "TS2322. Primero viene el archivo, después la línea y la columna, después el código de la regla y al final el mensaje."
+        "en": "Search for `TS2322`, because it names the rule and it's the same for everybody. The rest is about your project: the file, and then line 2, column 3.",
+        "es": "Busca `TS2322`, porque nombra la regla y es igual para todo el mundo. El resto habla de tu proyecto: el archivo y, después, la línea 2, columna 3."
       }
     },
     {
       "id": "M04.L1.P2",
       "question": {
-        "en": "A stack starts at `src/crash.ts:2` and the next frame is `src/crash.ts:4`. Where did the error start?",
-        "es": "Una pila empieza en `src/crash.ts:2` y el marco siguiente es `src/crash.ts:4`. ¿Dónde empezó el error?"
+        "en": "A trace begins with `src/crash.ts:2`, and the next frame is `src/crash.ts:4`. Where did the program stop, and what was line 4 doing?",
+        "es": "Una traza empieza por `src/crash.ts:2`, y el siguiente marco es `src/crash.ts:4`. ¿Dónde se detuvo el programa y qué hacía la línea 4?"
       },
       "answer": {
-        "en": "At line 2, where the throw runs. Line 4 called fail. The first frame is the start.",
-        "es": "En la línea 2, donde se ejecuta el throw. La línea 4 llamó a fail. El primer marco es el inicio."
+        "en": "It stopped at line 2, where the error is thrown: the first frame is always the end of the trail. Line 4 is the one that called the function.",
+        "es": "Se detuvo en la línea 2, donde se lanza el error: el primer marco es siempre el final del rastro. La línea 4 es la que llamó a la función."
       }
     },
     {
       "id": "M04.L1.P3",
       "question": {
-        "en": "`npx tsc --noEmit` exits with code 0. Does that prove that rate(21) returns 42?",
-        "es": "`npx tsc --noEmit` termina con el código 0. ¿Eso demuestra que rate(21) devuelve 42?"
+        "en": "`npx tsc --noEmit` ends with exit code 0. Can you now be sure that `rate(21)` gives 42?",
+        "es": "`npx tsc --noEmit` termina con código de salida 0. ¿Puedes estar seguro ahora de que `rate(21)` da 42?"
       },
       "answer": {
-        "en": "No. It proves only that the types agree. A wrong operator can still return a wrong number.",
-        "es": "No. Solo demuestra que los tipos coinciden. Un operador incorrecto puede devolver igualmente un número incorrecto."
+        "en": "No. You can be sure that it gives a number. If somebody typed `+` where it should be `*`, it's still a number, just not the one you need.",
+        "es": "No. Puedes estar seguro de que da un número. Si alguien escribió `+` donde debía ir `*`, sigue siendo un número, pero no el que necesitas."
       }
     },
     {
       "id": "M04.L1.P4",
       "question": {
-        "en": "`node --inspect` prints a WebSocket URL. What does the URL open, and does it prove that the program is correct?",
-        "es": "`node --inspect` imprime una URL WebSocket. ¿Qué abre la URL y demuestra que el programa es correcto?"
+        "en": "You run `node --inspect` and it prints an address. What's the address for? Does it mean that your program is correct?",
+        "es": "Ejecutas `node --inspect` y muestra una dirección. ¿Para qué sirve? ¿Significa que tu programa es correcto?"
       },
       "answer": {
-        "en": "It opens a channel for a debugger client on the local host. It does not prove that the program is correct; it lets a client pause and inspect the program.",
-        "es": "Abre un canal para un cliente de depuración en el host local. No demuestra que el programa sea correcto; permite que un cliente haga una pausa e inspeccione el programa."
+        "en": "A debugger on your machine can connect to it, stop the program and look inside. It says nothing about whether the program is correct: it's a window, not a verdict.",
+        "es": "Un depurador de tu máquina puede conectarse a ella, parar el programa y mirar dentro. No dice nada sobre si el programa es correcto: es una ventana, no un veredicto."
       }
     }
   ]

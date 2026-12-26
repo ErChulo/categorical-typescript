@@ -153,66 +153,66 @@
   },
   "objectives": [
     {
-      "en": "Write one test with node:test and read its pass or fail report.",
-      "es": "Escribir una prueba con node:test y leer su informe de resultado."
+      "en": "Write a test, run it, and read what it says when it passes and when it fails.",
+      "es": "Escribir una prueba, ejecutarla y leer qué dice cuando pasa y cuando falla."
     },
     {
-      "en": "Use `git status`, `git diff`, `git add`, `git commit` and `git log` to record one small change.",
-      "es": "Usar `git status`, `git diff`, `git add`, `git commit` y `git log` para registrar un cambio pequeño."
+      "en": "Save one small change with Git, and look at the change before you save it.",
+      "es": "Guardar un cambio pequeño con Git y mirar el cambio antes de guardarlo."
     },
     {
-      "en": "Say what one test and one commit prove, and what they do not prove.",
-      "es": "Decir qué demuestran una prueba y un commit, y qué no demuestran."
+      "en": "Say what a passing test and a commit do prove, and what they don't.",
+      "es": "Decir qué demuestran una prueba que pasa y un commit, y qué no demuestran."
     }
   ],
   "sections": [
     {
       "heading": {
-        "en": "A test answers the question the type check cannot",
-        "es": "Una prueba responde la pregunta que la comprobación de tipos no responde"
+        "en": "The question the compiler can't answer",
+        "es": "La pregunta que el compilador no puede responder"
       },
       "paragraphs": [
         {
-          "en": "The type check says that the types agree. It does not say that a value is right.",
-          "es": "La comprobación de tipos dice que los tipos coinciden. No dice que un valor sea correcto."
+          "en": "In the last lesson the compiler was happy with `x + 2` where we needed `x * 2`. It isn't the compiler's fault: both are numbers. But if a pension payment is calculated with that line, somebody gets the wrong amount every month, and every tool says that everything is fine.",
+          "es": "En la lección anterior el compilador aceptó `x + 2` donde necesitábamos `x * 2`. No es culpa suya: los dos son números. Pero si el pago de una pensión se calcula con esa línea, alguien recibe cada mes un importe equivocado mientras todas las herramientas dicen que todo va bien."
         },
         {
-          "en": "A test runs the program with known inputs and checks the result. The first test calls rate(21) and expects 42.",
-          "es": "Una prueba ejecuta el programa con entradas conocidas y comprueba el resultado. La primera prueba llama a rate(21) y espera 42."
+          "en": "How would you check it yourself? You'd take a number you can work out in your head, put it in, and look at what comes out. For 21 you expect 42. A **test** is that same idea, written down so that the computer can repeat it as often as you like.",
+          "es": "¿Cómo lo comprobarías tú? Tomarías un número que puedas calcular de cabeza, lo meterías y mirarías qué sale. Con 21 esperas 42. Una **prueba** es esa misma idea, dejada por escrito para que el ordenador pueda repetirla cuantas veces quieras."
         },
         {
-          "en": "A failing test is useful. It names the expected value, the actual value and the line.",
-          "es": "Una prueba que falla es útil. Nombra el valor esperado, el valor real y la línea."
+          "en": "You'll write your first one in this lesson, and you'll also watch it fail, because a failing test is the useful one: it tells you what you expected, what you got, and where. Then you'll use Git to save your work in small steps, so there's always a good version to go back to.",
+          "es": "En esta lección escribirás la primera, y también la verás fallar, porque la prueba que falla es la útil: te dice qué esperabas, qué has obtenido y dónde. Después usarás Git para guardar tu trabajo en pasos pequeños, de modo que siempre haya una versión buena a la que volver."
         }
       ]
     },
     {
       "heading": {
-        "en": "One test file, one command",
-        "es": "Un archivo de prueba, un comando"
+        "en": "Write down what you expect",
+        "es": "Deja escrito lo que esperas"
       },
       "paragraphs": [
         {
-          "en": "Node.js includes a test runner. `node --test` finds files that match the test patterns, such as the files that end in .test.js.",
-          "es": "Node.js incluye un ejecutor de pruebas. `node --test` encuentra los archivos que coinciden con los patrones de prueba, como los archivos que terminan en .test.js."
+          "en": "You don't have to install anything, because Node.js comes with a test runner. The command `node --test` looks for test files, such as those whose names end in `.test.js`, and runs them all.",
+          "es": "No tienes que instalar nada, porque Node.js trae su propio ejecutor de pruebas. El comando `node --test` busca los archivos de prueba, como los que tienen un nombre terminado en `.test.js`, y los ejecuta todos."
         },
         {
-          "en": "The test file imports test from node:test and assert from node:assert/strict. In strict assertion mode, assert.equal is an alias of assert.strictEqual, so the comparison is strict.",
-          "es": "El archivo de prueba importa test de node:test y assert de node:assert/strict. En el modo de aserción estricta, assert.equal es un alias de assert.strictEqual, así que la comparación es estricta."
+          "en": "A test file needs two helpers. `test`, from `node:test`, gives your test a name. `assert`, from `node:assert/strict`, does the comparing: `assert.equal(rate(21), 42)` means \"I expect these two to be equal, and if they aren't, stop and tell me\". In the strict version, \"equal\" is the strict comparison: the text \"42\" isn't equal to the number 42.",
+          "es": "Un archivo de prueba necesita dos ayudantes. `test`, de `node:test`, le da un nombre a tu prueba. `assert`, de `node:assert/strict`, se encarga de comparar: `assert.equal(rate(21), 42)` significa «espero que estos dos sean iguales y, si no lo son, para y dímelo». En la versión estricta, «igual» es la comparación estricta: el texto \"42\" no es igual al número 42."
         },
         {
-          "en": "This test is JavaScript and imports `dist/rate.js`. It checks the file that Node.js runs, so run `npx tsc` first.",
-          "es": "Esta prueba es JavaScript e importa `dist/rate.js`. Comprueba el archivo que ejecuta Node.js, así que ejecuta `npx tsc` primero."
+          "en": "There's a detail that catches almost everybody once. The test imports `dist/rate.js`, the compiled file, because that's what Node.js really runs. So if you change `src/rate.ts` and forget to run `npx tsc`, you're testing yesterday's code. Compile first, then test.",
+          "es": "Hay un detalle en el que casi todo el mundo cae una vez. La prueba importa `dist/rate.js`, el archivo compilado, porque es lo que Node.js ejecuta de verdad. Así que, si cambias `src/rate.ts` y olvidas ejecutar `npx tsc`, estás probando el código de ayer. Primero compila y después prueba."
         },
         {
-          "en": "The recorded passing run exits with code 0 and reports one passing test. The recorded failing run exits with code 1 and prints the expected and actual values.",
-          "es": "La ejecución registrada que pasa termina con el código 0 e informa una prueba aprobada. La ejecución registrada que falla termina con el código 1 e imprime los valores esperado y real."
+          "en": "If the test passes, you'll see one passing test and exit code 0. If it fails, you'll see exit code 1 and the two values, the one you expected and the one that came out.",
+          "es": "Si la prueba pasa, verás una prueba superada y código de salida 0. Si falla, verás código de salida 1 y los dos valores: el que esperabas y el que ha salido."
         }
       ],
       "predict": {
         "question": {
-          "en": "The code is wrong: `x + 2` in place of `x * 2`. Which test passes and hides the mistake?",
-          "es": "El código es incorrecto: `x + 2` en lugar de `x * 2`. ¿Qué prueba pasa y oculta el error?"
+          "en": "The code has the mistake: `x + 2` instead of `x * 2`. One of these tests passes anyway and hides it. Which one?",
+          "es": "El código tiene el error: `x + 2` en vez de `x * 2`. Una de estas pruebas pasa de todos modos y lo oculta. ¿Cuál?"
         },
         "options": [
           {
@@ -222,8 +222,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "21 + 2 is 23, so this test fails and shows the mistake.",
-              "es": "21 + 2 es 23, así que esta prueba falla y muestra el error."
+              "en": "21 + 2 is 23, not 42. This test fails, so it does its job.",
+              "es": "21 + 2 es 23, no 42. Esta prueba falla, así que cumple su función."
             }
           },
           {
@@ -233,8 +233,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "0 + 2 is 2, so this test fails.",
-              "es": "0 + 2 es 2, así que esta prueba falla."
+              "en": "0 + 2 is 2, not 0. This one fails too and shows the mistake.",
+              "es": "0 + 2 es 2, no 0. Esta también falla y muestra el error."
             }
           },
           {
@@ -244,8 +244,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "x + 2 = 2x only for x = 2. The example that you select decides what a test can see.",
-              "es": "x + 2 = 2x solo para x = 2. El ejemplo que eliges decide qué puede ver una prueba."
+              "en": "Right. Adding 2 and multiplying by 2 give the same result for one number only, and it's this one. The example you choose decides what your test can see.",
+              "es": "Eso es. Sumar 2 y multiplicar por 2 dan el mismo resultado con un solo número, y es este. El ejemplo que eliges decide lo que tu prueba puede ver."
             }
           }
         ]
@@ -253,27 +253,27 @@
     },
     {
       "heading": {
-        "en": "Git holds a checkpoint",
-        "es": "Git guarda un punto de control"
+        "en": "Save points you can go back to",
+        "es": "Puntos de guardado a los que volver"
       },
       "paragraphs": [
         {
-          "en": "Git records the state of a folder. The working tree is the folder with your files. The index is the list for the next commit. HEAD names the current commit.",
-          "es": "Git registra el estado de una carpeta. El árbol de trabajo es la carpeta con tus archivos. El índice es la lista para el próximo commit. HEAD nombra el commit actual."
+          "en": "You've probably seen folders with names like `report-final`, `report-final-2` and `report-final-really`. It's what people do when they're afraid of losing a good version. **Git** solves that problem properly: it keeps the history of a folder, one save point at a time. Each save point is called a **commit**.",
+          "es": "Seguro que has visto carpetas con nombres como `informe-final`, `informe-final-2` e `informe-final-de-verdad`. Es lo que hacemos cuando tenemos miedo de perder una versión buena. **Git** resuelve ese problema como es debido: guarda la historia de una carpeta, un punto de guardado cada vez. Cada punto de guardado se llama **commit**."
         },
         {
-          "en": "`git status` shows what changed. `git add` adds the contents of new or changed files to the index. `git diff` shows a change that is not in the index. `git commit` records the index with a message. `git log` lists the commits.",
-          "es": "`git status` muestra qué cambió. `git add` agrega el contenido de los archivos nuevos o modificados al índice. `git diff` muestra un cambio que no está en el índice. `git commit` registra el índice con un mensaje. `git log` enumera los commits."
+          "en": "What makes Git confusing at first is that there are three places, not two. There's your folder, with the files as they are now (the **working tree**). There's the last commit, which Git calls `HEAD`. And between them there's a waiting room, the **index**, where you put the changes that should go into the next commit. Why have a waiting room? Because you may have changed five files and want to save only two of them.",
+          "es": "Lo que al principio confunde de Git es que hay tres lugares, no dos. Está tu carpeta, con los archivos como están ahora (el **árbol de trabajo**). Está el último commit, que Git llama `HEAD`. Y entre los dos hay una sala de espera, el **índice**, donde pones los cambios que deben ir en el próximo commit. ¿Para qué una sala de espera? Porque quizá hayas cambiado cinco archivos y quieras guardar solo dos."
         },
         {
-          "en": "A small commit holds one idea and a message that names it. A large commit is hard to review.",
-          "es": "Un commit pequeño contiene una idea y un mensaje que la nombra. Un commit grande es difícil de revisar."
+          "en": "Now each command has a clear job. `git status` tells you what has changed. `git diff` shows the changes that aren't in the waiting room yet. `git add` puts a change in it. `git commit` saves what's in the waiting room, with a message. `git log` lists the save points. Try to keep each commit to one idea, with a message that says what it is, because a commit with twenty ideas is very hard to check later.",
+          "es": "Ahora cada comando tiene una tarea clara. `git status` te dice qué ha cambiado. `git diff` enseña los cambios que todavía no están en la sala de espera. `git add` mete un cambio en ella. `git commit` guarda lo que hay en la sala de espera, con un mensaje. `git log` lista los puntos de guardado. Procura que cada commit tenga una sola idea y un mensaje que la nombre, porque un commit con veinte ideas es muy difícil de revisar después."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The first box is the folder with your files. You changed `rate.ts` there, and you did not add it. `git diff` compares the first box with the second.",
-          "es": "La primera caja es la carpeta con tus archivos. Has cambiado `rate.ts` ahí, y no lo has añadido. `git diff` compara la primera caja con la segunda."
+          "en": "The first box is your folder. You've changed `rate.ts` there, but you haven't added it, so the other two boxes still have the old line. `git diff` compares the first box with the second.",
+          "es": "La primera caja es tu carpeta. Ahí has cambiado `rate.ts`, pero no lo has añadido, así que las otras dos cajas siguen teniendo la línea anterior. `git diff` compara la primera caja con la segunda."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -336,8 +336,8 @@
         },
         "check": {
           "question": {
-            "en": "Now you run `git add src/rate.ts`. What does `git diff` print after it?",
-            "es": "Ahora ejecutas `git add src/rate.ts`. ¿Qué imprime `git diff` después?"
+            "en": "Now you run `git add src/rate.ts`. What does `git diff` print afterwards?",
+            "es": "Ahora ejecutas `git add src/rate.ts`. ¿Qué muestra `git diff` después?"
           },
           "options": [
             {
@@ -347,8 +347,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The first two boxes are equal now. The wrong line is in the index and waits for the next commit.",
-                "es": "Las dos primeras cajas son iguales ahora. La línea incorrecta está en el índice y espera el próximo commit."
+                "en": "Right. The first two boxes are now the same, so there's no difference to show. Careful, though: the wrong line is in the waiting room and will go into the next commit.",
+                "es": "Eso es. Las dos primeras cajas son ahora iguales, así que no hay ninguna diferencia que mostrar. Pero cuidado: la línea equivocada está en la sala de espera e irá en el próximo commit."
               }
             },
             {
@@ -358,8 +358,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`git diff` shows only a change that is not in the index.",
-                "es": "`git diff` muestra solo un cambio que no está en el índice."
+                "en": "It was there a moment ago. `git diff` only shows changes that aren't in the index, and you've just put this one in.",
+                "es": "Estaba ahí hace un momento. `git diff` solo muestra cambios que no están en el índice, y acabas de meter este."
               }
             },
             {
@@ -369,8 +369,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`git log` lists the commits. `git diff` compares files.",
-                "es": "`git log` lista los commits. `git diff` compara archivos."
+                "en": "For that there's `git log`. `git diff` compares the contents of files.",
+                "es": "Para eso está `git log`. `git diff` compara el contenido de los archivos."
               }
             }
           ]
@@ -379,53 +379,53 @@
     },
     {
       "heading": {
-        "en": "Read the diff before you commit",
-        "es": "Lee el diff antes de hacer el commit"
+        "en": "Look at the change before you save it",
+        "es": "Mira el cambio antes de guardarlo"
       },
       "paragraphs": [
         {
-          "en": "The example records the project, then adds a test that passes in a second commit. Then it changes x * 2 to x + 2. `git diff` shows one removed line and one added line.",
-          "es": "El ejemplo registra el proyecto y después agrega una prueba que pasa en un segundo commit. Después cambia x * 2 por x + 2. `git diff` muestra una línea eliminada y una línea agregada."
+          "en": "In the example you'll save the project, add a test that passes, and save again. Then you'll break the code on purpose, changing `x * 2` into `x + 2`, and ask Git what's different. `git diff` answers with two lines: one with a minus sign, which is gone, and one with a plus sign, which is new. If somebody else had made the change by mistake, you'd see it in a second.",
+          "es": "En el ejemplo guardarás el proyecto, añadirás una prueba que pasa y volverás a guardar. Después romperás el código a propósito, cambiando `x * 2` por `x + 2`, y le preguntarás a Git qué es distinto. `git diff` responde con dos líneas: una con un signo menos, que ha desaparecido, y otra con un signo más, que es nueva. Si otra persona hubiera hecho el cambio por error, lo verías en un segundo."
         },
         {
-          "en": "The types still agree, so `npx tsc` terminates without errors. `node --test` fails with 23 !== 42. The test caught the wrong value.",
-          "es": "Los tipos siguen coincidiendo, así que `npx tsc` termina sin errores. `node --test` falla con 23 !== 42. La prueba detectó el valor incorrecto."
+          "en": "Now watch what each tool says about the same mistake. `npx tsc` finds nothing wrong, because the types still agree. `node --test` fails and prints `23 !== 42`: it got 23, and you'd told it to expect 42.",
+          "es": "Fíjate ahora en lo que dice cada herramienta del mismo error. `npx tsc` no encuentra nada malo, porque los tipos siguen encajando. `node --test` falla y muestra `23 !== 42`: ha obtenido 23, y tú le habías dicho que esperara 42."
         },
         {
-          "en": "After the fix, `git diff` prints nothing. The working tree matches the last commit. There is nothing new to commit.",
-          "es": "Después de la corrección, `git diff` no imprime nada. El árbol de trabajo coincide con el último commit. No hay nada nuevo para el commit."
+          "en": "Once you've fixed the line, `git diff` prints nothing. Your folder is again the same as the last commit, so there's nothing to save. That empty answer is a nice way to be sure you've really gone back.",
+          "es": "Cuando arreglas la línea, `git diff` no muestra nada. Tu carpeta vuelve a ser igual que el último commit, así que no hay nada que guardar. Esa respuesta vacía es una buena forma de asegurarte de que de verdad has vuelto atrás."
         }
       ]
     },
     {
       "heading": {
-        "en": "What a test and a commit do not prove",
-        "es": "Lo que una prueba y un commit no demuestran"
+        "en": "What you still don't know",
+        "es": "Lo que todavía no sabes"
       },
       "paragraphs": [
         {
-          "en": "One test is one example. It does not prove the function for every number.",
-          "es": "Una prueba es un ejemplo. No demuestra la función para todos los números."
+          "en": "A test is one example, no more. `rate(21)` gives 42, and that's good news, but you haven't tried negative numbers, or huge ones, or a half. You saw above that a badly chosen example can even hide a mistake.",
+          "es": "Una prueba es un ejemplo y nada más. `rate(21)` da 42, y es una buena noticia, pero no has probado con números negativos, ni enormes, ni con un medio. Más arriba has visto que un ejemplo mal elegido puede incluso ocultar un error."
         },
         {
-          "en": "A commit records the content and a message. It does not prove that the code is correct.",
-          "es": "Un commit registra el contenido y un mensaje. No demuestra que el código sea correcto."
+          "en": "A commit doesn't promise anything about quality either. It saves whatever you give it, right or wrong. Its value is that you can always see what changed, and go back.",
+          "es": "Un commit tampoco promete nada sobre la calidad. Guarda lo que le des, esté bien o mal. Su valor es que siempre puedes ver qué cambió y volver atrás."
         },
         {
-          "en": "The repository in this lesson is local. A commit is not a backup until it is on another machine.",
-          "es": "El repositorio de esta lección es local. Un commit no es una copia de seguridad hasta que está en otra máquina."
+          "en": "And one practical warning: this repository lives only on your computer. If the disk breaks, the history goes with it. A commit becomes a backup when there's a copy on another machine.",
+          "es": "Y un aviso práctico: este repositorio vive solo en tu ordenador. Si se rompe el disco, la historia se va con él. Un commit se convierte en copia de seguridad cuando hay una copia en otra máquina."
         },
         {
-          "en": "Module module 5 starts with equality and coercion. The tests and the commits in this lesson are the checkpoint you return to.",
-          "es": "El módulo M05 empieza con igualdad y coerción. Las pruebas y los commits de esta lección son el punto de control al que vuelves."
+          "en": "That's the end of the preparations. You can now check, run, test and save your work, and that's a real safety net. In module 5 we start with the language itself, with a question that looks silly until it bites: when are two values equal?",
+          "es": "Aquí terminan los preparativos. Ya sabes comprobar, ejecutar, probar y guardar tu trabajo, y eso es una red de seguridad de verdad. En el módulo 5 empezamos con el lenguaje, con una pregunta que parece tonta hasta que muerde: ¿cuándo son iguales dos valores?"
         }
       ]
     }
   ],
   "example": {
     "intro": {
-      "en": "Start in the folder that contains pension-lab. Use the project from lesson 4.1. Record the current project in Git first. Then write one test, record the test in a second small commit, break rate and read the failure.",
-      "es": "Empieza en la carpeta que contiene pension-lab. Usa el proyecto de la lección 4.1. Registra primero el proyecto actual en Git. Después escribe una prueba, registra la prueba en un segundo commit pequeño, rompe rate y lee el fallo."
+      "en": "Start in the folder that contains `pension-lab`, with the project from lesson 4.1. First you'll save the project as it is. Then you'll write a test and save that too. At the end you'll break the code, watch the test catch it, and repair it. It's a long list, but each step is small.",
+      "es": "Empieza en la carpeta que contiene `pension-lab`, con el proyecto de la lección 4.1. Primero guardarás el proyecto tal como está. Después escribirás una prueba y la guardarás también. Al final romperás el código, verás cómo lo atrapa la prueba y lo repararás. La lista es larga, pero cada paso es pequeño."
     },
     "steps": [
       {
@@ -433,8 +433,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project from lesson 4.1.",
-          "es": "Entra en el proyecto de la lección 4.1."
+          "en": "Go into the project.",
+          "es": "Entra en el proyecto."
         }
       },
       {
@@ -442,8 +442,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Starts a repository on branch main.",
-          "es": "Inicia un repositorio en la rama main."
+          "en": "Starts the history of this folder. The first line of work is called `main`.",
+          "es": "Empieza la historia de esta carpeta. La primera línea de trabajo se llama `main`."
         }
       },
       {
@@ -451,8 +451,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Sets a fictional name for this repository. Use your own value when you make your own repository.",
-          "es": "Fija un nombre ficticio para este repositorio. Usa tu propio valor cuando crees tu propio repositorio."
+          "en": "Git signs each commit with a name. This one is invented and only applies to this repository.",
+          "es": "Git firma cada commit con un nombre. Este es inventado y solo vale para este repositorio."
         }
       },
       {
@@ -460,8 +460,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Sets a fictional address for this repository. Use your own value when you make your own repository.",
-          "es": "Fija una dirección ficticia para este repositorio. Usa tu propio valor cuando crees tu propio repositorio."
+          "en": "And with an address, also invented. In your own projects, use your own details.",
+          "es": "Y con una dirección, también inventada. En tus propios proyectos, usa tus datos."
         }
       },
       {
@@ -469,8 +469,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Keeps the installed packages and the build output out of the history.",
-          "es": "Mantiene los paquetes instalados y la salida de compilación fuera del historial."
+          "en": "Tells Git to ignore two folders. You can always build them again, so they don't belong in the history.",
+          "es": "Le dice a Git que no haga caso de dos carpetas. Siempre puedes volver a construirlas, así que no deben ir en la historia."
         }
       },
       {
@@ -478,8 +478,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Shows the new files and folders with ??.",
-          "es": "Muestra los archivos y carpetas nuevos con ??."
+          "en": "Lists what has changed. `??` means \"I see this, but I'm not following it yet\".",
+          "es": "Lista lo que ha cambiado. `??` significa «lo veo, pero todavía no lo sigo»."
         }
       },
       {
@@ -487,8 +487,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Adds the project files to the index.",
-          "es": "Agrega los archivos del proyecto al índice."
+          "en": "Puts these files in the waiting room.",
+          "es": "Mete estos archivos en la sala de espera."
         }
       },
       {
@@ -496,8 +496,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Shows A for each staged file.",
-          "es": "Muestra A para cada archivo preparado."
+          "en": "Now there's an `A`, for \"added\", in front of each one.",
+          "es": "Ahora hay una `A`, de «added» (añadido), delante de cada uno."
         }
       },
       {
@@ -505,8 +505,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Records the project files in the first commit.",
-          "es": "Registra los archivos del proyecto en el primer commit."
+          "en": "Your first save point, with a message that says what it is.",
+          "es": "Tu primer punto de guardado, con un mensaje que dice qué es."
         }
       },
       {
@@ -514,8 +514,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Lists the commits.",
-          "es": "Enumera los commits."
+          "en": "Lists the commits, one per line.",
+          "es": "Lista los commits, uno por línea."
         }
       },
       {
@@ -523,8 +523,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Creates the test folder.",
-          "es": "Crea la carpeta de pruebas."
+          "en": "A folder for the tests.",
+          "es": "Una carpeta para las pruebas."
         }
       },
       {
@@ -532,8 +532,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes one test. It imports the emitted file.",
-          "es": "Escribe una prueba. Importa el archivo emitido."
+          "en": "Your first test. Find the name, the call and the expected value.",
+          "es": "Tu primera prueba. Busca el nombre, la llamada y el valor esperado."
         }
       },
       {
@@ -541,8 +541,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Writes `dist/rate.js`. Run the build before the test.",
-          "es": "Escribe `dist/rate.js`. Ejecuta la compilación antes de la prueba."
+          "en": "Compile first, so the test checks today's code.",
+          "es": "Primero compila, para que la prueba compruebe el código de hoy."
         }
       },
       {
@@ -550,8 +550,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reports one passing test. The exit code is 0.",
-          "es": "Informa una prueba aprobada. El código de salida es 0."
+          "en": "One test passes, exit code 0.",
+          "es": "Pasa una prueba, código de salida 0."
         }
       },
       {
@@ -559,8 +559,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Shows the new test folder with ??.",
-          "es": "Muestra la carpeta de pruebas nueva con ??."
+          "en": "The test folder is new, so it appears with `??`.",
+          "es": "La carpeta de pruebas es nueva, así que aparece con `??`."
         }
       },
       {
@@ -568,8 +568,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Adds the test file to the index.",
-          "es": "Agrega el archivo de prueba al índice."
+          "en": "Puts the test in the waiting room.",
+          "es": "Mete la prueba en la sala de espera."
         }
       },
       {
@@ -577,8 +577,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Records the test in a second small commit.",
-          "es": "Registra la prueba en un segundo commit pequeño."
+          "en": "A second commit, with one idea.",
+          "es": "Un segundo commit, con una sola idea."
         }
       },
       {
@@ -586,8 +586,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Lists both commits.",
-          "es": "Enumera los dos commits."
+          "en": "Now you can see both save points.",
+          "es": "Ahora ves los dos puntos de guardado."
         }
       },
       {
@@ -595,8 +595,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Makes a small mistake on purpose.",
-          "es": "Comete un error pequeño a propósito."
+          "en": "The mistake on purpose: a plus sign instead of a times sign.",
+          "es": "El error a propósito: un signo más en vez de uno de multiplicar."
         }
       },
       {
@@ -604,8 +604,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Shows one removed line and one added line.",
-          "es": "Muestra una línea eliminada y una línea agregada."
+          "en": "Shows the line that's gone (`-`) and the line that's new (`+`).",
+          "es": "Muestra la línea que ha desaparecido (`-`) y la línea nueva (`+`)."
         }
       },
       {
@@ -613,8 +613,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "The types still agree.",
-          "es": "Los tipos siguen coincidiendo."
+          "en": "No complaints: the types still agree.",
+          "es": "Sin quejas: los tipos siguen encajando."
         }
       },
       {
@@ -622,8 +622,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Fails with 23 !== 42. The exit code is 1.",
-          "es": "Falla con 23 !== 42. El código de salida es 1."
+          "en": "The test catches it: `23 !== 42`, exit code 1.",
+          "es": "La prueba lo atrapa: `23 !== 42`, código de salida 1."
         }
       },
       {
@@ -631,8 +631,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Restores the tested line.",
-          "es": "Restaura la línea probada."
+          "en": "Puts the correct line back.",
+          "es": "Vuelve a poner la línea correcta."
         }
       },
       {
@@ -640,8 +640,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Rebuilds `dist/rate.js` from the fixed source.",
-          "es": "Vuelve a compilar `dist/rate.js` desde el código corregido."
+          "en": "Compiles again. Without this step you'd still be testing the broken version.",
+          "es": "Compila otra vez. Sin este paso seguirías probando la versión rota."
         }
       },
       {
@@ -649,8 +649,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Reports one passing test again. The exit code is 0.",
-          "es": "Informa otra vez una prueba aprobada. El código de salida es 0."
+          "en": "The test passes again, exit code 0.",
+          "es": "La prueba vuelve a pasar, código de salida 0."
         }
       },
       {
@@ -658,39 +658,39 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Prints nothing. The working tree matches the last commit.",
-          "es": "No imprime nada. El árbol de trabajo coincide con el último commit."
+          "en": "Prints nothing: your folder is the same as the last commit.",
+          "es": "No muestra nada: tu carpeta es igual que el último commit."
         }
       }
     ],
     "notes": [
       {
-        "en": "The commit hash and the test times differ on each machine. Read the subjects and the numbers, not the hash.",
-        "es": "El hash del commit y los tiempos de las pruebas cambian en cada máquina. Lee los asuntos y los números, no el hash."
+        "en": "Each commit has a long identifier, and yours will be different from ours. The times of the tests change as well. Look at the messages and the results.",
+        "es": "Cada commit tiene un identificador largo, y el tuyo será distinto del nuestro. Los tiempos de las pruebas también cambian. Fíjate en los mensajes y en los resultados."
       },
       {
-        "en": "The test imports `dist/rate.js`. Run `npx tsc` after you change a source file, or the test checks an old build.",
-        "es": "La prueba importa `dist/rate.js`. Ejecuta `npx tsc` después de cambiar un archivo fuente, o la prueba comprueba una compilación antigua."
+        "en": "If a test gives you a result that makes no sense, ask yourself first whether you ran `npx tsc` after your last change. The test looks at `dist/rate.js`, not at the file you're editing.",
+        "es": "Si una prueba te da un resultado sin sentido, pregúntate primero si has ejecutado `npx tsc` después de tu último cambio. La prueba mira `dist/rate.js`, no el archivo que estás editando."
       },
       {
-        "en": "The lesson uses a fictional name and address for this repository. Use these values in the exercise. When you make your own repository, use your own name and address.",
-        "es": "La lección usa un nombre y una dirección ficticios para este repositorio. Usa estos valores en el ejercicio. Cuando crees tu propio repositorio, usa tu propio nombre y dirección."
+        "en": "The name and the address in this repository are invented, and you can use them in the exercise too. When you create a repository of your own, put your own.",
+        "es": "El nombre y la dirección de este repositorio son inventados, y puedes usarlos también en el ejercicio. Cuando crees un repositorio tuyo, pon los tuyos."
       },
       {
-        "en": "The repository is local. A commit is not a backup until it is on another machine.",
-        "es": "El repositorio es local. Un commit no es una copia de seguridad hasta que está en otra máquina."
+        "en": "Remember that the history is only on your machine for now, so it isn't a backup yet.",
+        "es": "Recuerda que de momento la historia está solo en tu máquina, así que todavía no es una copia de seguridad."
       },
       {
-        "en": "The recorded output is from Node.js 24.22.1, Git 2.43.0 and TypeScript 7.0.2. Folder paths are shortened in the text.",
-        "es": "La salida registrada es de Node.js 24.22.1, Git 2.43.0 y TypeScript 7.0.2. Las rutas de carpetas se acortan en el texto."
+        "en": "We ran everything with Node.js 24.22.1, Git 2.43.0 and TypeScript 7.0.2, and we shortened the folder paths in the text.",
+        "es": "Lo ejecutamos todo con Node.js 24.22.1, Git 2.43.0 y TypeScript 7.0.2, y hemos acortado las rutas de las carpetas en el texto."
       }
     ]
   },
   "exercise": {
     "id": "M04.L2.E1",
     "prompt": {
-      "en": "You have the pension-lab project. Your Git name and address are set, and .gitignore is written. Part 1: start a Git repository on main, stage every file and commit with the message Start pension-lab. Now write `test/rate.test.js` from the example in your editor. That step is not a command, so do not write it here. Part 2: build the project, run the tests, stage the test file, commit it with the message Add the first test for rate, and show the log with one line for each commit. Write one command per line: three in part 1 and five in part 2.",
-      "es": "Tienes el proyecto pension-lab. Tu nombre y tu dirección de Git están fijados y .gitignore está escrito. Parte 1: inicia un repositorio Git en main, prepara todos los archivos y registra con el mensaje Start pension-lab. Ahora escribe `test/rate.test.js` del ejemplo en tu editor. Ese paso no es un comando, así que no lo escribas aquí. Parte 2: compila el proyecto, ejecuta las pruebas, prepara el archivo de prueba, regístralo con el mensaje Add the first test for rate y muestra el historial con una línea por cada registro. Escribe un comando por línea: tres en la parte 1 y cinco en la parte 2."
+      "en": "You're in `pension-lab`. Your Git name and address are set, and `.gitignore` is written. First, start a repository on `main`, add all the files, and commit them with the message `Start pension-lab`. Now imagine that you write `test/rate.test.js` in your editor (that isn't a command, so don't write it here). Then compile the project, run the tests, add the test file, commit it with the message `Add the first test for rate`, and show the log with one line per commit. That makes eight commands, one per line.",
+      "es": "Estás en `pension-lab`. Tu nombre y tu dirección de Git ya están puestos, y `.gitignore` ya está escrito. Primero empieza un repositorio en `main`, añade todos los archivos y haz un commit con el mensaje `Start pension-lab`. Ahora imagina que escribes `test/rate.test.js` en tu editor (eso no es un comando, así que no lo escribas aquí). Después compila el proyecto, ejecuta las pruebas, añade el archivo de prueba, haz un commit con el mensaje `Add the first test for rate` y muestra el registro con una línea por commit. Son ocho comandos, uno por línea."
     },
     "starter": "# one command per line\n",
     "language": "bash",
@@ -745,34 +745,34 @@
     {
       "id": "M04.L2.P1",
       "question": {
-        "en": "The test prints 23 !== 42 and exits with code 1. Which number came from the code?",
-        "es": "La prueba imprime 23 !== 42 y termina con el código 1. ¿Qué número vino del código?"
+        "en": "A test ends with exit code 1 and prints `23 !== 42`. Which of the two numbers did your code produce, and where does the other one come from?",
+        "es": "Una prueba termina con código de salida 1 y muestra `23 !== 42`. ¿Cuál de los dos números ha producido tu código, y de dónde sale el otro?"
       },
       "answer": {
-        "en": "23. It is the actual value. The 42 is the expected value in assert.equal.",
-        "es": "23. Es el valor real. El 42 es el valor esperado en assert.equal."
+        "en": "Your code produced 23. The 42 is what you wrote in `assert.equal` as the value you expected. A failing test always shows both, so you can see how far off you were.",
+        "es": "Tu código ha producido 23. El 42 es lo que escribiste en `assert.equal` como valor esperado. Una prueba que falla muestra siempre los dos, para que veas cuánto te has desviado."
       }
     },
     {
       "id": "M04.L2.P2",
       "question": {
-        "en": "`git status` shows a file in the index and in the working tree. What is the index?",
-        "es": "`git status` muestra un archivo en el índice y en el árbol de trabajo. ¿Qué es el índice?"
+        "en": "Explain the index to somebody who has never used Git. What's it for?",
+        "es": "Explícale el índice a alguien que nunca ha usado Git. ¿Para qué sirve?"
       },
       "answer": {
-        "en": "The list of changes that the next commit will include. `git add` adds file contents to it.",
-        "es": "La lista de cambios que incluirá el próximo commit. `git add` agrega el contenido de los archivos al índice."
+        "en": "It's the waiting room for the next commit. `git add` puts changes in it, and `git commit` saves exactly what's there. It lets you choose, so a commit can hold one idea even if you've changed many things.",
+        "es": "Es la sala de espera del próximo commit. `git add` mete cambios en ella y `git commit` guarda exactamente lo que hay. Te deja elegir, así que un commit puede tener una sola idea aunque hayas cambiado muchas cosas."
       }
     },
     {
       "id": "M04.L2.P3",
       "question": {
-        "en": "After the fix, `git diff` prints nothing and `node --test` passes. Does that prove rate is correct for every number? What does it prove?",
-        "es": "Después de la corrección, `git diff` no imprime nada y `node --test` pasa. ¿Eso demuestra que rate es correcto para todos los números? ¿Qué demuestra?"
+        "en": "You've fixed the line. `git diff` prints nothing and `node --test` passes. Is `rate` now correct for every number? What do you really know?",
+        "es": "Has arreglado la línea. `git diff` no muestra nada y `node --test` pasa. ¿Es `rate` ahora correcta con todos los números? ¿Qué sabes de verdad?"
       },
       "answer": {
-        "en": "No. It proves that this example passes and that the working tree matches the last commit. It does not prove other inputs or that the commit is correct.",
-        "es": "No. Demuestra que este ejemplo pasa y que el árbol de trabajo coincide con el último commit. No demuestra otras entradas ni que el commit sea correcto."
+        "en": "You know two things: the example you chose gives the right result, and your files are the same as in the last commit. You don't know about other numbers, because you haven't tried them.",
+        "es": "Sabes dos cosas: el ejemplo que elegiste da el resultado correcto, y tus archivos son iguales que en el último commit. De los demás números no sabes nada, porque no los has probado."
       }
     }
   ]

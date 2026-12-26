@@ -1240,16 +1240,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "The compiler prints `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Name the four parts of the report. Then look at `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Say why the compiler rejects it and write a correction that keeps the number and the label apart.",
-        "es": "El compilador imprime `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Nombra las cuatro partes del informe. Luego mira `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Di por qué el compilador la rechaza y escribe una corrección que mantenga separados el número y la etiqueta."
+        "en": "The compiler prints `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` What does each of the four parts tell you? Now look at this line: `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Why does the compiler reject it? Write a correction in which the number and the label are two separate things.",
+        "es": "El compilador muestra `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` ¿Qué te dice cada una de las cuatro partes? Ahora mira esta línea: `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. ¿Por qué la rechaza el compilador? Escribe una corrección en la que el número y la etiqueta sean dos cosas separadas."
       },
       "solution": {
-        "en": "The parts are the file `src/rule.ts`, the place (line 7, column 10), the code TS2322 and the text. In the second line, `+` with a string gives a string, but the function promises a number. A correction is `const annual = (monthly: number): number => monthly * 12;` and `const label = (amount: number): string => amount + \" per year\";`.",
-        "es": "Las partes son el archivo `src/rule.ts`, el lugar (línea 7, columna 10), el código TS2322 y el texto. En la segunda línea, `+` con una cadena da una cadena, pero la función promete un número. Una corrección es `const annual = (monthly: number): number => monthly * 12;` y `const label = (amount: number): string => amount + \" per year\";`."
+        "en": "The four parts are the file `src/rule.ts`, the place (line 7, column 10), the code TS2322 and the explanation. In the `annual` line, `+` with a text makes a text, but the function promises a number. Give each thing its own function: `const annual = (monthly: number): number => monthly * 12;` and `const label = (amount: number): string => amount + \" per year\";`. Now you can still calculate with the number, and the label is only for showing it.",
+        "es": "Las cuatro partes son el archivo `src/rule.ts`, el lugar (línea 7, columna 10), el código TS2322 y la explicación. En la línea de `annual`, `+` con un texto produce un texto, pero la función promete un número. Dale a cada cosa su propia función: `const annual = (monthly: number): number => monthly * 12;` y `const label = (amount: number): string => amount + \" per year\";`. Así puedes seguir calculando con el número, y la etiqueta solo sirve para mostrarlo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Names file, place, code and text. Compares the returned type with the promised type. Writes a function that returns the number. Gives the label to a second function.",
-        "es": "Una respuesta completa cumple cuatro criterios. Nombra archivo, lugar, código y texto. Compara el tipo devuelto con el tipo prometido. Escribe una función que devuelve el número. Da la etiqueta a una segunda función."
+        "en": "A complete answer does four things. You name the file, the place, the code and the explanation. You compare the type that was promised with the type that comes out. You write a function that returns only the number. You leave the label to a second function.",
+        "es": "Una respuesta completa hace cuatro cosas. Nombras el archivo, el lugar, el código y la explicación. Comparas el tipo prometido con el tipo que sale. Escribes una función que solo devuelve el número. Dejas la etiqueta para una segunda función."
       },
       "fixtures": [
         "M04-DIAGNOSTIC-LINE",
@@ -1257,8 +1257,8 @@
       ],
       "hints": [
         {
-          "en": "Read the place first, then the code.",
-          "es": "Lee primero el lugar y luego el código."
+          "en": "Go through the message in order: file, place, code, explanation.",
+          "es": "Recorre el mensaje en orden: archivo, lugar, código, explicación."
         }
       ]
     },
@@ -1285,16 +1285,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A program stops with `Error: age is missing`. The frames are, from the top: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Say where the error started and how the program arrived there. Say what a source map adds to this report. Say why the first frame can differ from the cause.",
-        "es": "Un programa se detiene con `Error: age is missing`. Los marcos son, desde arriba: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Di dónde empezó el error y cómo llegó allí el programa. Di qué agrega un mapa de código fuente a este informe. Di por qué el primer marco puede ser distinto de la causa."
+        "en": "A program stops with `Error: age is missing`. The frames, from top to bottom, are `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Where did the program stop, and how did it get there? What would the report look like without source maps? And the real question: why might the mistake that you have to fix be somewhere else?",
+        "es": "Un programa se detiene con `Error: age is missing`. Los marcos, de arriba abajo, son `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. ¿Dónde se detuvo el programa y cómo llegó hasta ahí? ¿Cómo sería el informe sin mapas de origen? Y la pregunta de verdad: ¿por qué el error que tienes que arreglar podría estar en otro sitio?"
       },
       "solution": {
-        "en": "The error started in `readAge`, `src/age.ts` line 4. `src/main.ts` called `checkMember`, and `checkMember` called `readAge`. With source maps the frames name `.ts` files and not the emitted files. The missing age came from an earlier step, for example the input, so the first frame shows where the program stopped and not always why.",
-        "es": "El error empezó en `readAge`, `src/age.ts` línea 4. `src/main.ts` llamó a `checkMember`, y `checkMember` llamó a `readAge`. Con mapas de código fuente, los marcos nombran archivos `.ts` y no los emitidos. La edad que falta vino de un paso anterior, por ejemplo la entrada, así que el primer marco muestra dónde se detuvo el programa y no siempre por qué."
+        "en": "It stopped in `readAge`, at line 4 of `src/age.ts`. To get there, `src/main.ts` called `checkMember`, and `checkMember` called `readAge`. Without source maps, the frames would name the compiled `.js` files instead of yours. But `readAge` may be perfectly fine. The age was already missing when it arrived, so look at where it should have come from, for example the form. The first frame tells you where the program stopped, not always why.",
+        "es": "Se detuvo en `readAge`, en la línea 4 de `src/age.ts`. Para llegar ahí, `src/main.ts` llamó a `checkMember`, y `checkMember` llamó a `readAge`. Sin mapas de origen, los marcos nombrarían los archivos `.js` compilados en vez de los tuyos. Pero puede que `readAge` esté perfectamente. La edad ya faltaba cuando llegó, así que mira de dónde tenía que haber venido, por ejemplo del formulario. El primer marco te dice dónde se detuvo el programa, no siempre por qué."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Names the first frame as the start of the error. Gives the call path in the correct order. Says that a source map names the source lines. Separates the stop from the cause.",
-        "es": "Una respuesta completa cumple cuatro criterios. Nombra el primer marco como inicio del error. Da el camino de llamadas en el orden correcto. Dice que un mapa nombra las líneas fuente. Separa el lugar de la causa."
+        "en": "A complete answer does four things. You read the first frame as the place where it stopped. You put the calls in the right order. You say that source maps give the names of your own files. You separate the place where it stops from the cause.",
+        "es": "Una respuesta completa hace cuatro cosas. Lees el primer marco como el lugar donde se detuvo. Pones las llamadas en el orden correcto. Dices que los mapas de origen dan los nombres de tus propios archivos. Separas el lugar donde se detiene de la causa."
       },
       "fixtures": [
         "M04-FIRST-FRAME-FILE",
@@ -1302,8 +1302,8 @@
       ],
       "hints": [
         {
-          "en": "Read the frames from the top to the bottom.",
-          "es": "Lee los marcos de arriba hacia abajo."
+          "en": "Read the frames from top to bottom, and ask each time: who called this one?",
+          "es": "Lee los marcos de arriba abajo y pregúntate cada vez: ¿quién llamó a este?"
         }
       ]
     },
@@ -1331,16 +1331,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The fictional rule says: the annual amount is twelve monthly amounts. The code is `const annual = (monthly: number): number => monthly + 12;`. Say what the compiler reports. Give the value for a monthly amount of 100 and the value that the rule needs. Write one assertion that fails now and passes after the correction.",
-        "es": "La regla ficticia dice: el monto anual son doce montos mensuales. El código es `const annual = (monthly: number): number => monthly + 12;`. Di qué informa el compilador. Da el valor para un monto mensual de 100 y el valor que necesita la regla. Escribe una aserción que falle ahora y pase después de la corrección."
+        "en": "A fictional rule says that the annual amount is twelve monthly amounts. The code says `const annual = (monthly: number): number => monthly + 12;`. What does the compiler say about it? For a monthly amount of 100, what does the code give, and what does the rule need? Write one `assert` line that fails now and will pass after the fix.",
+        "es": "Una regla ficticia dice que el importe anual son doce importes mensuales. El código dice `const annual = (monthly: number): number => monthly + 12;`. ¿Qué dice el compilador? Con un importe mensual de 100, ¿qué da el código y qué necesita la regla? Escribe una línea de `assert` que ahora falle y que pase después del arreglo."
       },
       "solution": {
-        "en": "The compiler reports nothing: `+` and `*` both give a number. `annual(100)` returns 112, but the rule needs 1200. The assertion is `assert.equal(annual(100), 1200)`. After the change to `monthly * 12` it passes. Types find a wrong kind of value. A test finds a wrong value.",
-        "es": "El compilador no informa nada: `+` y `*` dan un número. `annual(100)` devuelve 112, pero la regla necesita 1200. La aserción es `assert.equal(annual(100), 1200)`. Después del cambio a `monthly * 12`, pasa. Los tipos encuentran una clase de valor incorrecta. Una prueba encuentra un valor incorrecto."
+        "en": "The compiler says nothing, because `+` and `*` both give a number. `annual(100)` gives 112, and the rule needs 1200. So the line is `assert.equal(annual(100), 1200)`. It fails now and passes once the code says `monthly * 12`. That's how the work is divided: types find the wrong kind of value, and tests find the wrong value.",
+        "es": "El compilador no dice nada, porque tanto `+` como `*` dan un número. `annual(100)` da 112, y la regla necesita 1200. Así que la línea es `assert.equal(annual(100), 1200)`. Ahora falla, y pasa cuando el código dice `monthly * 12`. Así se reparte el trabajo: los tipos encuentran la clase de valor equivocada y las pruebas encuentran el valor equivocado."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the types agree and gives the reason. Gives the actual value and the expected value. Writes an assertion with the expected value from the rule. Separates the job of a type from the job of a test.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que los tipos coinciden y da la razón. Da el valor obtenido y el valor esperado. Escribe una aserción con el valor esperado de la regla. Separa el trabajo de un tipo del de una prueba."
+        "en": "A complete answer does four things. You explain why the types agree. You give both values, the one that comes out and the one the rule needs. You take the expected value from the rule and not from the code. You say what a type can find and what a test can find.",
+        "es": "Una respuesta completa hace cuatro cosas. Explicas por qué encajan los tipos. Das los dos valores, el que sale y el que necesita la regla. Tomas el valor esperado de la regla y no del código. Dices qué puede encontrar un tipo y qué puede encontrar una prueba."
       },
       "fixtures": [
         "M04-WRONG-OPERATOR-ERRORS",
@@ -1348,8 +1348,8 @@
       ],
       "hints": [
         {
-          "en": "Compute the expected value from the rule, not from the code.",
-          "es": "Calcula el valor esperado desde la regla, no desde el código."
+          "en": "Work out the expected value from the rule, with pencil and paper, before you look at the code.",
+          "es": "Calcula el valor esperado a partir de la regla, con lápiz y papel, antes de mirar el código."
         }
       ]
     },
@@ -1377,16 +1377,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional rule says: a member can retire at age 65 or older. The code is `const oldEnough = (age: number): boolean => age > 65;`. Choose three whole ages for a test and say why you choose them. Say which age shows the error. Say how a build script knows that `node --test` found a failure.",
-        "es": "Una regla ficticia dice: una persona puede jubilarse a los 65 años o más. El código es `const oldEnough = (age: number): boolean => age > 65;`. Elige tres edades enteras para una prueba y di por qué las eliges. Di qué edad muestra el error. Di cómo sabe un script de compilación que `node --test` encontró un fallo."
+        "en": "A fictional rule says that a member can retire at age 65 or older. The code is `const oldEnough = (age: number): boolean => age > 65;`. You can test only three whole ages. Which ones do you choose, and why those? Which of them shows the mistake? And how does a script that runs `node --test` find out that something failed?",
+        "es": "Una regla ficticia dice que un miembro puede jubilarse con 65 años o más. El código es `const oldEnough = (age: number): boolean => age > 65;`. Solo puedes probar tres edades enteras. ¿Cuáles eliges y por qué esas? ¿Cuál de ellas muestra el error? ¿Y cómo se entera un script que ejecuta `node --test` de que algo ha fallado?"
       },
       "solution": {
-        "en": "Choose 64, 65 and 66: one below the limit, the limit and one above. Only 65 shows the error, because the rule says `>=` and the code says `>`. `node --test` exits with a code that is not 0, here 1, when a test fails. The script reads that exit status.",
-        "es": "Elige 64, 65 y 66: una por debajo del límite, el límite y una por encima. Solo 65 muestra el error, porque la regla dice `>=` y el código dice `>`. `node --test` termina con un código distinto de 0, aquí 1, cuando falla una prueba. El script lee ese código de salida."
+        "en": "Choose 64, 65 and 66. Mistakes like to hide at a limit, so you try just below it, exactly at it, and just above. Only 65 shows the problem: the rule means `>=`, and the code says `>`. As for the script, it doesn't read the messages. It looks at the exit code, which is 0 when everything passes and something else, here 1, when a test fails.",
+        "es": "Elige 64, 65 y 66. A los errores les gusta esconderse en los límites, así que pruebas justo por debajo, exactamente en él y justo por encima. Solo 65 muestra el problema: la regla quiere decir `>=` y el código dice `>`. En cuanto al script, no lee los mensajes. Mira el código de salida, que es 0 cuando todo pasa y otra cosa, aquí 1, cuando falla una prueba."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Chooses values below, at and above the limit. Says that the limit value shows the error. Gives the correct operator. Says that the script reads the exit status.",
-        "es": "Una respuesta completa cumple cuatro criterios. Elige valores por debajo, en y por encima del límite. Dice que el valor límite muestra el error. Da el operador correcto. Dice que el script lee el código de salida."
+        "en": "A complete answer does four things. You choose an age below the limit, the limit itself, and an age above it. You see which one shows the mistake. You give the correct operator. You say that the script looks at the exit code.",
+        "es": "Una respuesta completa hace cuatro cosas. Eliges una edad por debajo del límite, el propio límite y una por encima. Ves cuál muestra el error. Das el operador correcto. Dices que el script mira el código de salida."
       },
       "fixtures": [
         "M04-BOUNDARY-AGE",
@@ -1394,8 +1394,8 @@
       ],
       "hints": [
         {
-          "en": "Compare > with >= at each age.",
-          "es": "Compara > con >= en cada edad."
+          "en": "Compare `>` with `>=` for each age you've chosen.",
+          "es": "Compara `>` con `>=` para cada edad que hayas elegido."
         }
       ]
     },
@@ -1424,16 +1424,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A new repository has two new files, `rule.ts` and `notes.txt`. You run `git add rule.ts` and `git commit -m \"Add the retirement rule\"`. Then you edit `rule.ts`. Say what the commit holds, what `git status --short` shows for each file, and what `git diff` shows. Say why a small commit helps a reviewer and what a commit does not prove.",
-        "es": "Un repositorio nuevo tiene dos archivos nuevos, `rule.ts` y `notes.txt`. Ejecutas `git add rule.ts` y `git commit -m \"Add the retirement rule\"`. Luego editas `rule.ts`. Di qué contiene el commit, qué muestra `git status --short` para cada archivo y qué muestra `git diff`. Di por qué un commit pequeño ayuda a quien revisa y qué no demuestra un commit."
+        "en": "A new repository has two new files, `rule.ts` and `notes.txt`. You run `git add rule.ts` and then `git commit -m \"Add the retirement rule\"`. After that you edit `rule.ts` again. What's in the commit? What does `git status --short` show for each file, and what does `git diff` show? Finally, why do small commits help whoever reviews your work, and what does a commit not prove?",
+        "es": "Un repositorio nuevo tiene dos archivos nuevos, `rule.ts` y `notes.txt`. Ejecutas `git add rule.ts` y después `git commit -m \"Add the retirement rule\"`. Luego vuelves a editar `rule.ts`. ¿Qué hay en el commit? ¿Qué muestra `git status --short` para cada archivo y qué muestra `git diff`? Por último, ¿por qué los commits pequeños ayudan a quien revisa tu trabajo, y qué no demuestra un commit?"
       },
       "solution": {
-        "en": "The commit holds only `rule.ts`, because only that file was in the index. `git status --short` shows ` M rule.ts` for the edit and `?? notes.txt` for the file that Git does not track. `git diff` shows the edit that is not in the index. A small commit has one idea, so a reviewer can compare it with one rule. A commit records content; it does not prove that the code is correct.",
-        "es": "El commit contiene solo `rule.ts`, porque solo ese archivo estaba en el índice. `git status --short` muestra ` M rule.ts` para la edición y `?? notes.txt` para el archivo que Git no sigue. `git diff` muestra la edición que no está en el índice. Un commit pequeño tiene una idea, así que quien revisa puede compararlo con una regla. Un commit registra contenido; no demuestra que el código sea correcto."
+        "en": "Only `rule.ts` is in the commit, because it's the only file you put in the index. For the later edit, `git status --short` shows ` M rule.ts`, and for the file that Git isn't following it shows `?? notes.txt`. `git diff` shows the edit, since you haven't added it. A small commit has one idea, so whoever reviews it can compare it with one rule. But a commit only records what you gave it. It doesn't prove that it's right.",
+        "es": "En el commit solo está `rule.ts`, porque es el único archivo que metiste en el índice. Para la edición posterior, `git status --short` muestra ` M rule.ts`, y para el archivo que Git no sigue muestra `?? notes.txt`. `git diff` muestra la edición, ya que no la has añadido. Un commit pequeño tiene una sola idea, así que quien lo revisa puede compararlo con una sola regla. Pero un commit solo registra lo que le has dado. No demuestra que esté bien."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the commit takes the content of the index. Explains the two status lines. Says that `git diff` shows the change outside the index. Says that a commit does not prove correctness.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que el commit toma el contenido del índice. Explica las dos líneas de estado. Dice que `git diff` muestra el cambio fuera del índice. Dice que un commit no demuestra que el código sea correcto."
+        "en": "A complete answer does four things. You say that a commit takes only what's in the index. You explain the two lines of the status. You say that `git diff` shows the edit that you haven't added. You say that a commit doesn't prove that the code is right.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices que un commit toma solo lo que hay en el índice. Explicas las dos líneas del estado. Dices que `git diff` muestra la edición que no has añadido. Dices que un commit no demuestra que el código esté bien."
       },
       "fixtures": [
         "M04-COMMIT-FILE-COUNT",
@@ -1441,8 +1441,8 @@
       ],
       "hints": [
         {
-          "en": "Only the index goes into the commit.",
-          "es": "Solo el índice entra en el commit."
+          "en": "Think of the waiting room: what was in it at the moment of the commit?",
+          "es": "Piensa en la sala de espera: ¿qué había en ella en el momento del commit?"
         }
       ]
     },

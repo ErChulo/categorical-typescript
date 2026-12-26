@@ -1487,12 +1487,12 @@
         {
           "id": "read-diagnostic",
           "title": {
-            "en": "Read a diagnostic",
-            "es": "Lee un diagnóstico"
+            "en": "Take the message apart",
+            "es": "Desmonta el mensaje"
           },
           "prompt": {
-            "en": "The compiler prints `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Name the four parts of the report. Then look at `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Say why the compiler rejects it and write a correction that keeps the number and the label apart.",
-            "es": "El compilador imprime `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` Nombra las cuatro partes del informe. Luego mira `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Di por qué el compilador la rechaza y escribe una corrección que mantenga separados el número y la etiqueta."
+            "en": "The compiler prints `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` What does each of the four parts tell you? Now look at this line: `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. Why does the compiler reject it? Write a correction in which the number and the label are two separate things.",
+            "es": "El compilador muestra `src/rule.ts(7,10): error TS2322: Type 'string' is not assignable to type 'number'.` ¿Qué te dice cada una de las cuatro partes? Ahora mira esta línea: `const annual = (monthly: number): number => monthly * 12 + \" per year\";`. ¿Por qué la rechaza el compilador? Escribe una corrección en la que el número y la etiqueta sean dos cosas separadas."
           },
           "bankItemIds": [
             "B-TS19-0020"
@@ -1502,32 +1502,32 @@
               "id": "four-parts",
               "points": 5,
               "text": {
-                "en": "Names file, place, code and text.",
-                "es": "Nombra archivo, lugar, código y texto."
+                "en": "You name the file, the place, the code and the explanation.",
+                "es": "Nombras el archivo, el lugar, el código y la explicación."
               }
             },
             {
               "id": "promise",
               "points": 5,
               "text": {
-                "en": "Compares the returned type with the promised type.",
-                "es": "Compara el tipo devuelto con el tipo prometido."
+                "en": "You compare the type that was promised with the type that comes out.",
+                "es": "Comparas el tipo prometido con el tipo que sale."
               }
             },
             {
               "id": "correction",
               "points": 5,
               "text": {
-                "en": "Writes a function that returns the number.",
-                "es": "Escribe una función que devuelve el número."
+                "en": "You write a function that returns only the number.",
+                "es": "Escribes una función que solo devuelve el número."
               }
             },
             {
               "id": "one-job",
               "points": 5,
               "text": {
-                "en": "Gives the label to a second function.",
-                "es": "Da la etiqueta a una segunda función."
+                "en": "You leave the label to a second function.",
+                "es": "Dejas la etiqueta para una segunda función."
               }
             }
           ],
@@ -1535,34 +1535,73 @@
             {
               "id": "diagnostic-line",
               "prompt": {
-                "en": "Which line number does the first report name?",
-                "es": "¿Qué número de línea nombra el primer informe?"
+                "en": "On which line is the error of the first message?",
+                "es": "¿En qué línea está el error del primer mensaje?"
               },
               "answers": [
                 "7"
-              ]
+              ],
+              "hint": {
+                "en": "Look at the two numbers in brackets. One is the line and the other is the column. Which comes first?",
+                "es": "Mira los dos números entre paréntesis. Uno es la línea y el otro es la columna. ¿Cuál va primero?"
+              },
+              "why": {
+                "en": "In the brackets the line comes first and the column second.",
+                "es": "Entre los paréntesis va primero la línea y después la columna."
+              }
             },
             {
               "id": "label-code",
               "prompt": {
-                "en": "Give the error code for the `annual` line with `\" per year\"`.",
-                "es": "Da el código de error de la línea `annual` con `\" per year\"`."
+                "en": "What is the compiler's objection to the `annual` line?",
+                "es": "¿Qué objeción pone el compilador a la línea de `annual`?"
               },
               "answers": [
                 "TS2322"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "The function promises a number but returns a text. (`TS2322`)",
+                    "es": "La función promete un número pero devuelve un texto. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "TS2365",
+                  "text": {
+                    "en": "A number and a text can't be joined with `+`. (`TS2365`)",
+                    "es": "Un número y un texto no se pueden unir con `+`. (`TS2365`)"
+                  }
+                },
+                {
+                  "value": "TS7006",
+                  "text": {
+                    "en": "The parameter `monthly` has no type. (`TS7006`)",
+                    "es": "El parámetro `monthly` no tiene tipo. (`TS7006`)"
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Follow the value: what do you get when you add a text to a number with `+`? Then compare it with the type after the brackets.",
+                "es": "Sigue el valor: ¿qué obtienes cuando le añades un texto a un número con `+`? Después compáralo con el tipo que va detrás de los paréntesis."
+              },
+              "why": {
+                "en": "JavaScript allows `+` here and makes a text. The problem is the promise: after `(monthly: number)` it says that the result is a number.",
+                "es": "JavaScript permite aquí el `+` y produce un texto. El problema es la promesa: detrás de `(monthly: number)` dice que el resultado es un número."
+              }
             }
           ]
         },
         {
           "id": "read-stack",
           "title": {
-            "en": "Read a call path",
-            "es": "Lee un camino de llamadas"
+            "en": "Follow the trail",
+            "es": "Sigue el rastro"
           },
           "prompt": {
-            "en": "A program stops with `Error: age is missing`. The frames are, from the top: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Say where the error started and how the program arrived there. Say what a source map adds to this report. Say why the first frame can differ from the cause.",
-            "es": "Un programa se detiene con `Error: age is missing`. Los marcos son, desde arriba: `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Di dónde empezó el error y cómo llegó allí el programa. Di qué agrega un mapa de código fuente a este informe. Di por qué el primer marco puede ser distinto de la causa."
+            "en": "A program stops with `Error: age is missing`. The frames, from top to bottom, are `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. Where did the program stop, and how did it get there? What would the report look like without source maps? And the real question: why might the mistake that you have to fix be somewhere else?",
+            "es": "Un programa se detiene con `Error: age is missing`. Los marcos, de arriba abajo, son `at readAge (src/age.ts:4)`, `at checkMember (src/member.ts:9)`, `at src/main.ts:2`. ¿Dónde se detuvo el programa y cómo llegó hasta ahí? ¿Cómo sería el informe sin mapas de origen? Y la pregunta de verdad: ¿por qué el error que tienes que arreglar podría estar en otro sitio?"
           },
           "bankItemIds": [
             "B-TS20-0015"
@@ -1572,32 +1611,32 @@
               "id": "start",
               "points": 5,
               "text": {
-                "en": "Names the first frame as the start of the error.",
-                "es": "Nombra el primer marco como inicio del error."
+                "en": "You read the first frame as the place where it stopped.",
+                "es": "Lees el primer marco como el lugar donde se detuvo."
               }
             },
             {
               "id": "path",
               "points": 5,
               "text": {
-                "en": "Gives the call path in the correct order.",
-                "es": "Da el camino de llamadas en el orden correcto."
+                "en": "You put the calls in the right order.",
+                "es": "Pones las llamadas en el orden correcto."
               }
             },
             {
               "id": "maps",
               "points": 5,
               "text": {
-                "en": "Says that a source map names the source lines.",
-                "es": "Dice que un mapa nombra las líneas fuente."
+                "en": "You say that source maps give the names of your own files.",
+                "es": "Dices que los mapas de origen dan los nombres de tus propios archivos."
               }
             },
             {
               "id": "cause",
               "points": 5,
               "text": {
-                "en": "Separates the stop from the cause.",
-                "es": "Separa el lugar de la causa."
+                "en": "You separate the place where it stops from the cause.",
+                "es": "Separas el lugar donde se detiene de la causa."
               }
             }
           ],
@@ -1605,13 +1644,21 @@
             {
               "id": "first-frame-file",
               "prompt": {
-                "en": "Which file does the first frame name?",
-                "es": "¿Qué archivo nombra el primer marco?"
+                "en": "In which file did the program stop?",
+                "es": "¿En qué archivo se detuvo el programa?"
               },
               "answers": [
                 "src/age.ts",
                 "age.ts"
-              ]
+              ],
+              "hint": {
+                "en": "The report is written backwards. The end of the trail is at the top.",
+                "es": "El informe está escrito al revés. El final del rastro está arriba."
+              },
+              "why": {
+                "en": "The first frame is the place where the error was thrown. The frames below it show the calls that led there.",
+                "es": "El primer marco es el lugar donde se lanzó el error. Los marcos de debajo muestran las llamadas que llevaron hasta allí."
+              }
             },
             {
               "id": "caller-name",
@@ -1622,19 +1669,27 @@
               "answers": [
                 "checkMember",
                 "checkMember()"
-              ]
+              ],
+              "hint": {
+                "en": "Each frame was called by the one just below it.",
+                "es": "A cada marco lo llamó el que está justo debajo."
+              },
+              "why": {
+                "en": "Its frame is directly under the one for `readAge`. Below that comes `src/main.ts`, where it all began.",
+                "es": "Su marco está justo debajo del de `readAge`. Más abajo está `src/main.ts`, donde empezó todo."
+              }
             }
           ]
         },
         {
           "id": "wrong-value",
           "title": {
-            "en": "A wrong value with correct types",
-            "es": "Un valor incorrecto con tipos correctos"
+            "en": "The types are right and the answer is wrong",
+            "es": "Los tipos están bien y la respuesta está mal"
           },
           "prompt": {
-            "en": "The fictional rule says: the annual amount is twelve monthly amounts. The code is `const annual = (monthly: number): number => monthly + 12;`. Say what the compiler reports. Give the value for a monthly amount of 100 and the value that the rule needs. Write one assertion that fails now and passes after the correction.",
-            "es": "La regla ficticia dice: el monto anual son doce montos mensuales. El código es `const annual = (monthly: number): number => monthly + 12;`. Di qué informa el compilador. Da el valor para un monto mensual de 100 y el valor que necesita la regla. Escribe una aserción que falle ahora y pase después de la corrección."
+            "en": "A fictional rule says that the annual amount is twelve monthly amounts. The code says `const annual = (monthly: number): number => monthly + 12;`. What does the compiler say about it? For a monthly amount of 100, what does the code give, and what does the rule need? Write one `assert` line that fails now and will pass after the fix.",
+            "es": "Una regla ficticia dice que el importe anual son doce importes mensuales. El código dice `const annual = (monthly: number): number => monthly + 12;`. ¿Qué dice el compilador? Con un importe mensual de 100, ¿qué da el código y qué necesita la regla? Escribe una línea de `assert` que ahora falle y que pase después del arreglo."
           },
           "bankItemIds": [
             "B-TS20-0016"
@@ -1644,32 +1699,32 @@
               "id": "no-diagnostic",
               "points": 5,
               "text": {
-                "en": "Says that the types agree and gives the reason.",
-                "es": "Dice que los tipos coinciden y da la razón."
+                "en": "You explain why the types agree.",
+                "es": "Explicas por qué encajan los tipos."
               }
             },
             {
               "id": "two-values",
               "points": 5,
               "text": {
-                "en": "Gives the actual value and the expected value.",
-                "es": "Da el valor obtenido y el valor esperado."
+                "en": "You give both values, the one that comes out and the one the rule needs.",
+                "es": "Das los dos valores, el que sale y el que necesita la regla."
               }
             },
             {
               "id": "assertion",
               "points": 5,
               "text": {
-                "en": "Writes an assertion with the expected value from the rule.",
-                "es": "Escribe una aserción con el valor esperado de la regla."
+                "en": "You take the expected value from the rule and not from the code.",
+                "es": "Tomas el valor esperado de la regla y no del código."
               }
             },
             {
               "id": "two-jobs",
               "points": 5,
               "text": {
-                "en": "Separates the job of a type from the job of a test.",
-                "es": "Separa el trabajo de un tipo del de una prueba."
+                "en": "You say what a type can find and what a test can find.",
+                "es": "Dices qué puede encontrar un tipo y qué puede encontrar una prueba."
               }
             }
           ],
@@ -1677,8 +1732,8 @@
             {
               "id": "wrong-operator-errors",
               "prompt": {
-                "en": "How many type errors does this line have?",
-                "es": "¿Cuántos errores de tipo tiene esta línea?"
+                "en": "How many errors does the compiler report for this line?",
+                "es": "¿Cuántos errores da el compilador en esta línea?"
               },
               "answers": [
                 "0",
@@ -1686,29 +1741,45 @@
                 "cero",
                 "none",
                 "ninguno"
-              ]
+              ],
+              "hint": {
+                "en": "The compiler only asks whether a number comes out. Does one?",
+                "es": "El compilador solo pregunta si sale un número. ¿Sale?"
+              },
+              "why": {
+                "en": "A number plus a number is a number, just as promised. The compiler doesn't know the pension rule, so it has nothing to complain about.",
+                "es": "Un número más un número es un número, tal como se prometió. El compilador no conoce la regla de pensión, así que no tiene de qué quejarse."
+              }
             },
             {
               "id": "wrong-operator-value",
               "prompt": {
-                "en": "What does `annual(100)` return before the correction?",
-                "es": "¿Qué devuelve `annual(100)` antes de la corrección?"
+                "en": "What does `annual(100)` give before the fix?",
+                "es": "¿Qué da `annual(100)` antes del arreglo?"
               },
               "answers": [
                 "112"
-              ]
+              ],
+              "hint": {
+                "en": "Do what the code says, with the plus sign, even though you know it's wrong.",
+                "es": "Haz lo que dice el código, con el signo más, aunque sepas que está mal."
+              },
+              "why": {
+                "en": "The code adds: 100 + 12. The rule needs 100 * 12, which is 1200, so a test for 1200 fails and reveals the mistake.",
+                "es": "El código suma: 100 + 12. La regla necesita 100 * 12, que es 1200, así que una prueba con 1200 falla y descubre el error."
+              }
             }
           ]
         },
         {
           "id": "boundary-test",
           "title": {
-            "en": "Test the boundary",
-            "es": "Prueba el límite"
+            "en": "Which ages would you try?",
+            "es": "¿Qué edades probarías?"
           },
           "prompt": {
-            "en": "A fictional rule says: a member can retire at age 65 or older. The code is `const oldEnough = (age: number): boolean => age > 65;`. Choose three whole ages for a test and say why you choose them. Say which age shows the error. Say how a build script knows that `node --test` found a failure.",
-            "es": "Una regla ficticia dice: una persona puede jubilarse a los 65 años o más. El código es `const oldEnough = (age: number): boolean => age > 65;`. Elige tres edades enteras para una prueba y di por qué las eliges. Di qué edad muestra el error. Di cómo sabe un script de compilación que `node --test` encontró un fallo."
+            "en": "A fictional rule says that a member can retire at age 65 or older. The code is `const oldEnough = (age: number): boolean => age > 65;`. You can test only three whole ages. Which ones do you choose, and why those? Which of them shows the mistake? And how does a script that runs `node --test` find out that something failed?",
+            "es": "Una regla ficticia dice que un miembro puede jubilarse con 65 años o más. El código es `const oldEnough = (age: number): boolean => age > 65;`. Solo puedes probar tres edades enteras. ¿Cuáles eliges y por qué esas? ¿Cuál de ellas muestra el error? ¿Y cómo se entera un script que ejecuta `node --test` de que algo ha fallado?"
           },
           "bankItemIds": [
             "B-TS20-0017"
@@ -1718,32 +1789,32 @@
               "id": "three-ages",
               "points": 5,
               "text": {
-                "en": "Chooses values below, at and above the limit.",
-                "es": "Elige valores por debajo, en y por encima del límite."
+                "en": "You choose an age below the limit, the limit itself, and an age above it.",
+                "es": "Eliges una edad por debajo del límite, el propio límite y una por encima."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Says that the limit value shows the error.",
-                "es": "Dice que el valor límite muestra el error."
+                "en": "You see which one shows the mistake.",
+                "es": "Ves cuál muestra el error."
               }
             },
             {
               "id": "correction",
               "points": 5,
               "text": {
-                "en": "Gives the correct operator.",
-                "es": "Da el operador correcto."
+                "en": "You give the correct operator.",
+                "es": "Das el operador correcto."
               }
             },
             {
               "id": "exit",
               "points": 5,
               "text": {
-                "en": "Says that the script reads the exit status.",
-                "es": "Dice que el script lee el código de salida."
+                "en": "You say that the script looks at the exit code.",
+                "es": "Dices que el script mira el código de salida."
               }
             }
           ],
@@ -1751,34 +1822,50 @@
             {
               "id": "boundary-age",
               "prompt": {
-                "en": "Which whole age gives a wrong result in this code?",
-                "es": "¿Qué edad entera da un resultado incorrecto en este código?"
+                "en": "For which whole age does this code give the wrong answer?",
+                "es": "¿Con qué edad entera da este código la respuesta equivocada?"
               },
               "answers": [
                 "65"
-              ]
+              ],
+              "hint": {
+                "en": "Compare \"or older\" in the rule with the sign in the code. There's only one age that they treat differently.",
+                "es": "Compara el «o más» de la regla con el signo del código. Solo hay una edad que tratan de forma distinta."
+              },
+              "why": {
+                "en": "The rule includes the limit, so it needs `>=`. With `>`, somebody who is exactly at the limit is turned away.",
+                "es": "La regla incluye el límite, así que necesita `>=`. Con `>`, a quien está justo en el límite se le dice que no."
+              }
             },
             {
               "id": "failed-test-exit",
               "prompt": {
-                "en": "With which exit code does `node --test` end when one test fails?",
-                "es": "¿Con qué código de salida termina `node --test` cuando falla una prueba?"
+                "en": "One test fails. With which exit code does `node --test` end?",
+                "es": "Falla una prueba. ¿Con qué código de salida termina `node --test`?"
               },
               "answers": [
                 "1"
-              ]
+              ],
+              "hint": {
+                "en": "You saw it in the example, right after the mistake with the plus sign. It can't be the number that means success.",
+                "es": "Lo viste en el ejemplo, justo después del error con el signo más. No puede ser el número que significa éxito."
+              },
+              "why": {
+                "en": "Zero would mean that everything passed. Any other number tells the script to stop.",
+                "es": "Cero significaría que todo ha pasado. Cualquier otro número le dice al script que se detenga."
+              }
             }
           ]
         },
         {
           "id": "small-commit",
           "title": {
-            "en": "Commit one idea",
-            "es": "Registra una idea"
+            "en": "What's in the commit?",
+            "es": "¿Qué hay en el commit?"
           },
           "prompt": {
-            "en": "A new repository has two new files, `rule.ts` and `notes.txt`. You run `git add rule.ts` and `git commit -m \"Add the retirement rule\"`. Then you edit `rule.ts`. Say what the commit holds, what `git status --short` shows for each file, and what `git diff` shows. Say why a small commit helps a reviewer and what a commit does not prove.",
-            "es": "Un repositorio nuevo tiene dos archivos nuevos, `rule.ts` y `notes.txt`. Ejecutas `git add rule.ts` y `git commit -m \"Add the retirement rule\"`. Luego editas `rule.ts`. Di qué contiene el commit, qué muestra `git status --short` para cada archivo y qué muestra `git diff`. Di por qué un commit pequeño ayuda a quien revisa y qué no demuestra un commit."
+            "en": "A new repository has two new files, `rule.ts` and `notes.txt`. You run `git add rule.ts` and then `git commit -m \"Add the retirement rule\"`. After that you edit `rule.ts` again. What's in the commit? What does `git status --short` show for each file, and what does `git diff` show? Finally, why do small commits help whoever reviews your work, and what does a commit not prove?",
+            "es": "Un repositorio nuevo tiene dos archivos nuevos, `rule.ts` y `notes.txt`. Ejecutas `git add rule.ts` y después `git commit -m \"Add the retirement rule\"`. Luego vuelves a editar `rule.ts`. ¿Qué hay en el commit? ¿Qué muestra `git status --short` para cada archivo y qué muestra `git diff`? Por último, ¿por qué los commits pequeños ayudan a quien revisa tu trabajo, y qué no demuestra un commit?"
           },
           "bankItemIds": [
             "B-TS20-0018"
@@ -1788,32 +1875,32 @@
               "id": "index",
               "points": 5,
               "text": {
-                "en": "Says that the commit takes the content of the index.",
-                "es": "Dice que el commit toma el contenido del índice."
+                "en": "You say that a commit takes only what's in the index.",
+                "es": "Dices que un commit toma solo lo que hay en el índice."
               }
             },
             {
               "id": "status",
               "points": 5,
               "text": {
-                "en": "Explains the two status lines.",
-                "es": "Explica las dos líneas de estado."
+                "en": "You explain the two lines of the status.",
+                "es": "Explicas las dos líneas del estado."
               }
             },
             {
               "id": "diff",
               "points": 5,
               "text": {
-                "en": "Says that `git diff` shows the change outside the index.",
-                "es": "Dice que `git diff` muestra el cambio fuera del índice."
+                "en": "You say that `git diff` shows the edit that you haven't added.",
+                "es": "Dices que `git diff` muestra la edición que no has añadido."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Says that a commit does not prove correctness.",
-                "es": "Dice que un commit no demuestra que el código sea correcto."
+                "en": "You say that a commit doesn't prove that the code is right.",
+                "es": "Dices que un commit no demuestra que el código esté bien."
               }
             }
           ],
@@ -1821,24 +1908,40 @@
             {
               "id": "commit-file-count",
               "prompt": {
-                "en": "How many files does the commit hold?",
-                "es": "¿Cuántos archivos contiene el commit?"
+                "en": "How many files are in the commit?",
+                "es": "¿Cuántos archivos hay en el commit?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno"
-              ]
+              ],
+              "hint": {
+                "en": "Two files are in the folder. How many of them did you put in the waiting room before the commit?",
+                "es": "En la carpeta hay dos archivos. ¿Cuántos metiste en la sala de espera antes del commit?"
+              },
+              "why": {
+                "en": "You only added `rule.ts`. A commit saves what's in the index, and `notes.txt` never went in.",
+                "es": "Solo añadiste `rule.ts`. Un commit guarda lo que hay en el índice, y `notes.txt` nunca entró."
+              }
             },
             {
               "id": "untracked-mark",
               "prompt": {
-                "en": "Which two characters does `git status --short` show before `notes.txt`?",
-                "es": "¿Qué dos caracteres muestra `git status --short` antes de `notes.txt`?"
+                "en": "Which two characters does `git status --short` put in front of `notes.txt`?",
+                "es": "¿Qué dos caracteres pone `git status --short` delante de `notes.txt`?"
               },
               "answers": [
                 "??"
-              ]
+              ],
+              "hint": {
+                "en": "Git sees the file but doesn't follow it yet. In the example, all the files looked like that before the first `git add`.",
+                "es": "Git ve el archivo, pero todavía no lo sigue. En el ejemplo, todos los archivos aparecían así antes del primer `git add`."
+              },
+              "why": {
+                "en": "It's the mark for a file that isn't in the index or in any commit yet.",
+                "es": "Es la marca de un archivo que todavía no está ni en el índice ni en ningún commit."
+              }
             }
           ]
         }
