@@ -127,16 +127,16 @@
   },
   "objectives": [
     {
-      "en": "Write a function type that asks only for the fields that the rule uses.",
-      "es": "Escribir un tipo de función que pida solo los campos que usa la regla."
+      "en": "Write a function that asks only for the fields it really uses.",
+      "es": "Escribir una función que pida solo los campos que de verdad usa."
     },
     {
-      "en": "Say when the compiler accepts an object with extra fields.",
-      "es": "Decir cuándo acepta el compilador un objeto con campos extra."
+      "en": "Predict when TypeScript accepts an object with more fields than you asked for.",
+      "es": "Predecir cuándo acepta TypeScript un objeto con más campos de los que pediste."
     },
     {
-      "en": "Find data that leaves a function although its return type does not show it.",
-      "es": "Encontrar datos que salen de una función aunque su tipo de retorno no los muestra."
+      "en": "Find data that slips out of a function although its type looks innocent.",
+      "es": "Encontrar datos que se escapan de una función aunque su tipo parezca inocente."
     }
   ],
   "sections": [
@@ -147,38 +147,38 @@
       },
       "paragraphs": [
         {
-          "en": "You ask a colleague for two numbers, and you receive the full file of the person. Your function can have the same problem.",
-          "es": "Pides dos números a un colega y recibes el expediente completo de la persona. Tu función puede tener el mismo problema."
+          "en": "You ask somebody on your team for two numbers, and they send you the whole file on a person: address, salary, everything. You only wanted to help a customer, and now you're holding things that you shouldn't even see. A function can end up in the same situation.",
+          "es": "Le pides dos números a alguien de tu equipo y te envía el expediente entero de una persona: dirección, salario, todo. Tú solo querías ayudar a un cliente, y ahora tienes en la mano cosas que ni siquiera deberías ver. A una función le puede pasar lo mismo."
         },
         {
           "en": "The rule (fictional): \"A member with 10 years of service or more can get a pension. The answer to the member shows the member number and yes or no. It must not show other data.\"",
           "es": "La regla (ficticia): «Un miembro con 10 años de servicio o más puede recibir una pensión. La respuesta al miembro muestra el número de miembro y sí o no. No debe mostrar otros datos»."
         },
         {
-          "en": "Two offices send records. The archive sends the member number and the years. The payroll office also sends the salary. The rule reads two fields, so the salary must not change the answer or appear in it.",
-          "es": "Dos oficinas envían registros. El archivo envía el número de miembro y los años. La oficina de nóminas envía también el salario. La regla lee dos campos, así que el salario no debe cambiar la respuesta ni aparecer en ella."
+          "en": "Two offices send you records. The archive sends the member number and the years. The payroll office sends those two as well, and the salary on top. Our rule doesn't care about salaries, so the salary must not change the answer, and it certainly must not turn up in it.",
+          "es": "Dos oficinas te envían registros. El archivo envía el número de miembro y los años. La oficina de nóminas envía esos dos datos y, además, el salario. A nuestra regla no le importan los salarios, así que el salario no debe cambiar la respuesta y, desde luego, no debe aparecer en ella."
         }
       ]
     },
     {
       "heading": {
-        "en": "One function for each office",
-        "es": "Una función para cada oficina"
+        "en": "One function for the archive, one for payroll",
+        "es": "Una función para el archivo y otra para nóminas"
       },
       "paragraphs": [
         {
-          "en": "The simple solution has one function for each office. Each function names the record type of that office. This is correct, but the number 10 is in two places. A new office needs a third copy.",
-          "es": "La solución simple tiene una función para cada oficina. Cada función nombra el tipo de registro de esa oficina. Es correcta, pero el número 10 está en dos lugares. Una oficina nueva necesita una tercera copia."
+          "en": "Two offices, two kinds of record, so you write two functions, and each names the record it takes. That's a natural first idea, and it's correct. But the number 10 is now written in two places, and the next office that sends you records will want a third copy.",
+          "es": "Dos oficinas, dos clases de registro, así que escribes dos funciones, y cada una nombra el registro que recibe. Es una primera idea natural, y es correcta. Pero ahora el número 10 está escrito en dos sitios, y la próxima oficina que te envíe registros querrá una tercera copia."
         },
         {
-          "en": "You could also convert each payroll record to an archive record before the call. In TypeScript this conversion is not necessary.",
-          "es": "También podrías convertir cada registro de nóminas en un registro del archivo antes de la llamada. En TypeScript esta conversión no es necesaria."
+          "en": "You might think of another way: turn every payroll record into an archive record first, and then use a single function. That would work too. But in TypeScript you don't need to convert anything, and in a moment you'll see why.",
+          "es": "Quizá se te ocurra otra forma: convertir primero cada registro de nóminas en uno del archivo y usar después una sola función. También funcionaría. Pero en TypeScript no hace falta convertir nada, y enseguida verás por qué."
         }
       ],
       "predict": {
         "question": {
-          "en": "The office changes the limit from 10 to 12 years. In how many functions of the simple solution must you change the number?",
-          "es": "La oficina cambia el límite de 10 a 12 años. ¿En cuántas funciones de la solución simple debes cambiar el número?"
+          "en": "The limit goes up from 10 to 12 years. In how many of these functions do you have to change the number?",
+          "es": "El límite sube de 10 a 12 años. ¿En cuántas de estas funciones tienes que cambiar el número?"
         },
         "options": [
           {
@@ -188,8 +188,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "Then the two offices give different answers for a member with 11 years.",
-              "es": "Entonces las dos oficinas dan respuestas distintas a un miembro con 11 años."
+              "en": "Then somebody with 11 years gets a yes from one office and a no from the other.",
+              "es": "Entonces alguien con 11 años recibe un sí de una oficina y un no de la otra."
             }
           },
           {
@@ -199,8 +199,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "Each function has its own copy of the number. If you forget one, no compiler error tells you.",
-              "es": "Cada función tiene su propia copia del número. Si olvidas una, ningún error del compilador te avisa."
+              "en": "Right, each has its own copy. And if you forget one, nobody warns you, because a wrong number is still a number.",
+              "es": "Eso es, cada una tiene su propia copia. Y si olvidas una, nadie te avisa, porque un número equivocado sigue siendo un número."
             }
           }
         ]
@@ -208,27 +208,27 @@
     },
     {
       "heading": {
-        "en": "Structural typing",
-        "es": "Tipado estructural"
+        "en": "If it has what I need, it will do",
+        "es": "Si tiene lo que necesito, me vale"
       },
       "paragraphs": [
         {
-          "en": "TypeScript compares the members of two types and ignores their names. A type `S` is assignable to `T` when `S` has each member that `T` requires, with a compatible type. Extra members are allowed. So a function that takes `ServiceRecord` also accepts a `PayrollRecord`.",
-          "es": "TypeScript compara los miembros de dos tipos e ignora sus nombres. Un tipo `S` es asignable a `T` cuando `S` tiene cada miembro que `T` requiere, con un tipo compatible. Se permiten miembros extra. Por eso una función que recibe `ServiceRecord` acepta también un `PayrollRecord`."
+          "en": "Think of a coat hook. It doesn't ask what kind of thing you're hanging on it, a coat, a bag or an umbrella. It only needs a loop. TypeScript works like that. It doesn't care about the names of your types. It looks at what's inside. If a value has every field that you ask for, with a suitable type, it may come in, and anything extra it carries is fine. This is called **structural typing**. So a function that asks for a `ServiceRecord` is happy with a `PayrollRecord`. The usual way to say it is that `S` is assignable to `T`: you may use an `S` wherever a `T` is wanted.",
+          "es": "Piensa en un perchero. No pregunta qué clase de cosa le cuelgas, un abrigo, un bolso o un paraguas. Solo necesita una presilla. TypeScript funciona así. No le importan los nombres de tus tipos. Mira lo que hay dentro. Si un valor tiene todos los campos que pides, con un tipo adecuado, puede pasar, y no importa si trae algo más. Esto se llama **tipado estructural**. Por eso, una función que pide un `ServiceRecord` se conforma con un `PayrollRecord`. La forma habitual de decirlo es que `S` es asignable a `T`: puedes usar un `S` donde se quiera un `T`."
         },
         {
-          "en": "There is one special case. An object literal that you write directly in the call must not have an unknown field, and the compiler reports TS2353. This check finds spelling mistakes. It is not a promise that a value has no extra fields.",
-          "es": "Hay un caso especial. Un objeto literal que escribes directamente en la llamada no debe tener un campo desconocido, y el compilador informa de TS2353. Esta comprobación encuentra errores de escritura. No es una promesa de que un valor no tenga campos extra."
+          "en": "There's one exception, and it confuses nearly everybody. If you write the object directly inside the call, between curly brackets, an unknown field is an error, TS2353. Why so strict there, of all places? Because an extra field that you've just typed yourself is most likely a spelling mistake. So it's a kind service, but it isn't a guarantee. Put the same object into a variable first, and the extra field goes through.",
+          "es": "Hay una excepción, y confunde a casi todo el mundo. Si escribes el objeto directamente en la llamada, entre llaves, un campo desconocido es un error, TS2353. ¿Por qué es tan estricto justo ahí? Porque un campo de más que acabas de teclear tú es, casi seguro, una errata. Así que es un favor, pero no una garantía. Mete antes el mismo objeto en una variable, y el campo de más pasa sin problema."
         },
         {
-          "en": "For functions, look at the direction. A function that needs only `ServiceRecord` can do the work of a function on `PayrollRecord`. With `strict`, the opposite is an error: a function that reads the salary cannot work for each `ServiceRecord`. Ask for less, and more callers can use your function.",
-          "es": "En las funciones, mira la dirección. Una función que necesita solo `ServiceRecord` puede hacer el trabajo de una función sobre `PayrollRecord`. Con `strict`, lo contrario es un error: una función que lee el salario no puede trabajar con cada `ServiceRecord`. Pide menos, y más código podrá usar tu función."
+          "en": "Now a small puzzle about functions. You need something that handles payroll records, and somebody offers you a function that handles any `ServiceRecord`. Is that good enough? Yes, it asks for even less. And the other way round? You need something for every `ServiceRecord`, and you're offered one that reads the salary. No, because it would look for a salary that isn't there. So the less a function asks for, the more places you can use it. (The compiler checks this second case because we use `strict`.)",
+          "es": "Ahora un pequeño acertijo sobre funciones. Necesitas algo que se ocupe de los registros de nóminas, y te ofrecen una función que sirve para cualquier `ServiceRecord`. ¿Te vale? Sí, pide incluso menos. ¿Y al revés? Necesitas algo para cualquier `ServiceRecord`, y te ofrecen una función que lee el salario. No, porque buscaría un salario que no está. Así que cuanto menos pide una función, en más sitios puedes usarla. (El compilador comprueba este segundo caso porque usamos `strict`)."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The arrow `⊆` says that each `PayrollRecord` is also a `ServiceRecord`. So a payroll record can go through `answerFor`. There is no arrow back, so `salaryOf` stays at the payroll record.",
-          "es": "La flecha `⊆` dice que cada `PayrollRecord` es también un `ServiceRecord`. Por eso un registro de nóminas puede pasar por `answerFor`. No hay flecha de vuelta, así que `salaryOf` se queda en el registro de nóminas."
+          "en": "The arrow `⊆` says that every `PayrollRecord` is also a `ServiceRecord`, so a payroll record can go through `answerFor`. There's no arrow back. That's why `salaryOf` only works on payroll records.",
+          "es": "La flecha `⊆` dice que cada `PayrollRecord` es también un `ServiceRecord`, así que un registro de nóminas puede pasar por `answerFor`. No hay flecha de vuelta. Por eso `salaryOf` solo funciona con registros de nóminas."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -301,8 +301,8 @@
         },
         "check": {
           "question": {
-            "en": "The payroll office adds a field `phone` to its record. Must you change `answerFor`?",
-            "es": "La oficina de nóminas añade un campo `phone` a su registro. ¿Debes cambiar `answerFor`?"
+            "en": "The payroll office starts sending a field `phone` as well. Do you have to change `answerFor`?",
+            "es": "La oficina de nóminas empieza a enviar también un campo `phone`. ¿Tienes que cambiar `answerFor`?"
           },
           "options": [
             {
@@ -312,8 +312,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The record still has the two fields that `answerFor` reads, so the arrow `⊆` stays.",
-                "es": "El registro todavía tiene los dos campos que lee `answerFor`, así que la flecha `⊆` se queda."
+                "en": "Right. The two fields that it reads are still there, and it doesn't mind the rest.",
+                "es": "Eso es. Los dos campos que lee siguen ahí, y el resto no le importa."
               }
             },
             {
@@ -323,8 +323,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`answerFor` asks for two fields and permits more. It never reads `phone`.",
-                "es": "`answerFor` pide dos campos y permite más. Nunca lee `phone`."
+                "en": "Look at what it reads: `memberId` and `serviceYears`. It'll never even notice the phone number.",
+                "es": "Mira lo que lee: `memberId` y `serviceYears`. Ni siquiera notará que hay un teléfono."
               }
             }
           ]
@@ -333,21 +333,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "The salary that slips out",
+        "es": "El salario que se escapa"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that each record has the two fields. It does not find a leak. `leakyAnswer` copies the full record with `...record`. Its return type is `Answer`, it compiles, and the salary is in the result.",
-          "es": "El compilador comprueba que cada registro tenga los dos campos. No encuentra una fuga. `leakyAnswer` copia el registro completo con `...record`. Su tipo de retorno es `Answer`, compila, y el salario está en el resultado."
+          "en": "The compiler makes sure that every record has the two fields. But it doesn't protect the salary. Look at `leakyAnswer`. The three dots in `...record` copy every field that the object has while the program runs, salary included. The result has what an `Answer` needs, and more is allowed, so it compiles without a word. The very freedom that made our function so useful also lets the secret out.",
+          "es": "El compilador se asegura de que cada registro tenga los dos campos. Pero no protege el salario. Fíjate en `leakyAnswer`. Los tres puntos de `...record` copian todos los campos que tiene el objeto mientras el programa se ejecuta, salario incluido. El resultado tiene lo que necesita una `Answer`, y se permite tener más, así que compila sin decir nada. La misma libertad que hacía tan útil nuestra función deja escapar el secreto."
         },
         {
-          "en": "The tests sample 9 and 10 years for the two offices. They also compare the complete answer, so they find the salary.",
-          "es": "Las pruebas muestrean 9 y 10 años con las dos oficinas. También comparan la respuesta completa, así que encuentran el salario."
+          "en": "The tests try 9 and 10 years for both offices. And they compare the whole answer, not just the part they're interested in. That's how they catch a salary that shouldn't be there.",
+          "es": "Las pruebas usan 9 y 10 años en las dos oficinas. Y comparan la respuesta entera, no solo la parte que les interesa. Así pillan un salario que no debería estar."
         },
         {
-          "en": "A proof reads `answerFor`. It builds a new object with two fields, and it reads only `memberId` and `serviceYears`. So two records that are equal in these fields get the same answer, for each salary. The proof uses the body of the function. The type alone does not give it, because `leakyAnswer` has the same type.",
-          "es": "Una demostración lee `answerFor`. Construye un objeto nuevo con dos campos y lee solo `memberId` y `serviceYears`. Por eso dos registros iguales en estos campos reciben la misma respuesta con cualquier salario. La demostración usa el cuerpo de la función. El tipo solo no la da, porque `leakyAnswer` tiene el mismo tipo."
+          "en": "For a proof, read the body of `answerFor`. It builds a new object with two fields, and it only ever looks at `memberId` and `serviceYears`. So two people who agree in those get the same answer, whatever they earn. Notice that you had to read the body. The type alone can't tell you, because `leakyAnswer` has exactly the same type.",
+          "es": "Para demostrarlo, lee el cuerpo de `answerFor`. Construye un objeto nuevo con dos campos, y solo mira `memberId` y `serviceYears`. Así que dos personas que coinciden en eso reciben la misma respuesta, ganen lo que ganen. Fíjate en que has tenido que leer el cuerpo. El tipo por sí solo no te lo dice, porque `leakyAnswer` tiene exactamente el mismo tipo."
         }
       ],
       "evidence": [
@@ -359,8 +359,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare two copies of the rule with one function that asks for less.",
-      "es": "Continúa en pension-lab. Compara dos copias de la regla con una función que pide menos."
+      "en": "In `pension-lab`, replace two copies of a rule with one function that asks for less. Then watch a salary escape.",
+      "es": "En `pension-lab`, cambia dos copias de una regla por una sola función que pide menos. Después, observa cómo se escapa un salario."
     },
     "steps": [
       {
@@ -368,7 +368,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -377,8 +377,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The rule is written two times.",
-          "es": "La regla está escrita dos veces."
+          "en": "The same rule twice, only because the records have different names.",
+          "es": "La misma regla dos veces, solo porque los registros tienen nombres distintos."
         }
       },
       {
@@ -386,8 +386,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`ServiceRecord & { … }` is a type with all the fields of both parts. answerFor asks for two fields. leakyAnswer shows a mistake that compiles.",
-          "es": "`ServiceRecord & { … }` es un tipo con todos los campos de las dos partes. answerFor pide dos campos. leakyAnswer muestra un error que compila."
+          "en": "`ServiceRecord & { … }` means \"a `ServiceRecord` with these fields as well\". `answerFor` names the two fields it gives back. `leakyAnswer` copies whatever comes in, and that's its mistake.",
+          "es": "`ServiceRecord & { … }` significa «un `ServiceRecord` que además tiene estos campos». `answerFor` nombra los dos campos que devuelve. `leakyAnswer` copia todo lo que llega, y ese es su error."
         }
       },
       {
@@ -395,8 +395,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three marked lines are expected errors.",
-          "es": "Las tres líneas marcadas son errores esperados."
+          "en": "Three errors on purpose: a missing field, an extra field typed straight into the call, and a function that asks for too much.",
+          "es": "Tres errores a propósito: un campo que falta, un campo de más escrito directamente en la llamada y una función que pide demasiado."
         }
       },
       {
@@ -404,8 +404,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test looks at the names of the fields in the result.",
-          "es": "La última prueba mira los nombres de los campos del resultado."
+          "en": "The last test lists the names of the fields in the result. That's how you find a guest who wasn't invited.",
+          "es": "La última prueba enumera los nombres de los campos del resultado. Así encuentras a un invitado al que nadie invitó."
         }
       },
       {
@@ -413,8 +413,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -433,34 +433,34 @@
     {
       "id": "M15.L1.P1",
       "question": {
-        "en": "A third office sends `{ memberId, serviceYears, city }` in a variable. Does `answerFor(record)` compile? Does the code need a change?",
-        "es": "Una tercera oficina envía `{ memberId, serviceYears, city }` en una variable. ¿Compila `answerFor(record)`? ¿Necesita un cambio el código?"
+        "en": "A third office sends you `{ memberId, serviceYears, city }`, and you have it in a variable. Will `answerFor(record)` compile? What do you have to change in your code?",
+        "es": "Una tercera oficina te envía `{ memberId, serviceYears, city }`, y lo tienes en una variable. ¿Compilará `answerFor(record)`? ¿Qué tienes que cambiar en tu código?"
       },
       "answer": {
-        "en": "It compiles, and no change is necessary. The record has the two required fields, and `city` is an extra field of a variable. If you write the same object as a literal in the call, the compiler reports TS2353.",
-        "es": "Compila, y no es necesario ningún cambio. El registro tiene los dos campos requeridos, y `city` es un campo extra de una variable. Si escribes el mismo objeto como literal en la llamada, el compilador informa de TS2353."
+        "en": "It compiles, and you don't change anything. Both fields that `answerFor` needs are there, and the `city` is simply ignored. If you typed the same object directly into the call, you'd get TS2353, because then the compiler suspects a spelling mistake.",
+        "es": "Compila, y no cambias nada. Están los dos campos que necesita `answerFor`, y a `city` simplemente no se le hace caso. Si escribieras el mismo objeto directamente en la llamada, obtendrías TS2353, porque entonces el compilador sospecha una errata."
       }
     },
     {
       "id": "M15.L1.P2",
       "question": {
-        "en": "Lesson 14.2 explains isomorphisms. `PayrollRecord` is assignable to `ServiceRecord`. Are the two types isomorphic through this assignment? Give a reason.",
-        "es": "La lección 14.2 explica los isomorfismos. `PayrollRecord` es asignable a `ServiceRecord`. ¿Son isomorfos los dos tipos por esta asignación? Da una razón."
+        "en": "You can use a `PayrollRecord` wherever a `ServiceRecord` is wanted. Does that make the two types isomorphic, in the sense of lesson 14.2? Think of the way back.",
+        "es": "Puedes usar un `PayrollRecord` donde se quiera un `ServiceRecord`. ¿Significa eso que los dos tipos son isomorfos, en el sentido de la lección 14.2? Piensa en el camino de vuelta."
       },
       "answer": {
-        "en": "No. The assignment goes in one direction only. Two payroll records with different salaries give the same member number and the same years, so you cannot calculate the salary again from a `ServiceRecord`. There is no inverse function.",
-        "es": "No. La asignación va en una sola dirección. Dos registros de nóminas con salarios distintos dan el mismo número de miembro y los mismos años, así que no puedes calcular otra vez el salario a partir de un `ServiceRecord`. No hay función inversa."
+        "en": "No. You can go there, but you can't come back. Take a record and change nothing but the salary. As a `ServiceRecord`, all you see is the member number and the years, so the two records look the same. No function could work the salary out again.",
+        "es": "No. Puedes ir, pero no volver. Piensa en un registro al que le cambias solo el salario. Como `ServiceRecord`, lo único que ves es el número de miembro y los años, así que los dos registros parecen iguales. Ninguna función podría recuperar el salario."
       }
     },
     {
       "id": "M15.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The answer also shows the years that are missing until 10.\" Write the new `Answer` type and `answerFor`. Then write one test that finds a leak of the salary.",
-        "es": "Regla ficticia nueva: «La respuesta muestra también los años que faltan hasta 10». Escribe el tipo `Answer` nuevo y `answerFor`. Después escribe una prueba que encuentre una fuga del salario."
+        "en": "A new fictional rule: \"The answer also shows the years that are missing until 10.\" Write the new `Answer` and the new `answerFor`. Then write a test that would notice if a salary slipped out.",
+        "es": "Una nueva regla ficticia: «La respuesta también muestra los años que faltan hasta 10». Escribe la nueva `Answer` y la nueva `answerFor`. Después escribe una prueba que se daría cuenta si se escapara un salario."
       },
       "answer": {
-        "en": "Add `readonly missingYears: number` to `Answer`, and return `missingYears: Math.max(0, 10 - record.serviceYears)`. In the test, give a payroll record and compare the full result with `assert.deepEqual`, for example `{ memberId: 'P-1', eligible: false, missingYears: 1 }` for 9 years. An extra field makes this test fail.",
-        "es": "Añade `readonly missingYears: number` a `Answer` y devuelve `missingYears: Math.max(0, 10 - record.serviceYears)`. En la prueba, da un registro de nóminas y compara el resultado completo con `assert.deepEqual`, por ejemplo `{ memberId: 'P-1', eligible: false, missingYears: 1 }` con 9 años. Un campo extra hace fallar esta prueba."
+        "en": "Add `readonly missingYears: number` to `Answer`, and give back `missingYears: Math.max(0, 10 - record.serviceYears)`. The `Math.max` keeps the number from going below 0 for people with many years. In the test, use a payroll record and compare the complete result with `assert.deepEqual`. For 9 years it's `{ memberId: 'P-1', eligible: false, missingYears: 1 }`. If a salary slips in, the two objects are no longer equal, and the test fails.",
+        "es": "Añade `readonly missingYears: number` a `Answer` y devuelve `missingYears: Math.max(0, 10 - record.serviceYears)`. El `Math.max` evita que el número baje de 0 cuando alguien tiene muchos años. En la prueba, usa un registro de nóminas y compara el resultado completo con `assert.deepEqual`. Con 9 años es `{ memberId: 'P-1', eligible: false, missingYears: 1 }`. Si se cuela un salario, los dos objetos ya no son iguales, y la prueba falla."
       }
     }
   ]

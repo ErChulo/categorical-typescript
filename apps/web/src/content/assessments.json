@@ -7166,12 +7166,12 @@
         {
           "id": "ask-for-less",
           "title": {
-            "en": "Ask for the fields that the rule reads",
-            "es": "Pide los campos que lee la regla"
+            "en": "Is it a large transfer?",
+            "es": "¿Es una transferencia grande?"
           },
           "prompt": {
-            "en": "Fictional rule: \"A transfer is large when its amount is more than 50 000 cents.\" The bank sends records of type `{ id: string; amount: number; note: string }`. Write a type `Transfer` with only the necessary field, and write `isLarge(transfer: Transfer)`. Say which calls compile: with a bank record in a variable, with an object that has no amount, and with a literal that has an extra field.",
-            "es": "Regla ficticia: «Una transferencia es grande cuando su importe es mayor que 50 000 céntimos». El banco envía registros de tipo `{ id: string; amount: number; note: string }`. Escribe un tipo `Transfer` con solo el campo necesario y escribe `isLarge(transfer: Transfer)`. Di qué llamadas compilan: con un registro del banco en una variable, con un objeto sin importe y con un literal que tiene un campo extra."
+            "en": "A fictional rule says: \"A transfer is large when its amount is more than 50 000 cents.\" The bank sends you records of type `{ id: string; amount: number; note: string }`. Write a type `Transfer` with only the field that the rule needs, and write `isLarge(transfer: Transfer)`. Then think of three calls: with a bank record in a variable, with an object that has no amount, and with an object typed straight into the call that has an extra field. Which of them compile, and why?",
+            "es": "Una regla ficticia dice: «Una transferencia es grande cuando su importe es mayor que 50 000 céntimos». El banco te envía registros de tipo `{ id: string; amount: number; note: string }`. Escribe un tipo `Transfer` solo con el campo que necesita la regla, y escribe `isLarge(transfer: Transfer)`. Piensa después en tres llamadas: con un registro del banco en una variable, con un objeto que no tiene importe y con un objeto escrito directamente en la llamada que tiene un campo de más. ¿Cuáles compilan y por qué?"
           },
           "bankItemIds": [
             "B-TS11-0001"
@@ -7181,32 +7181,32 @@
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Writes a type with one field.",
-                "es": "Escribe un tipo con un campo."
+                "en": "You write a type with just one field.",
+                "es": "Escribes un tipo con un solo campo."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Writes the comparison with the correct limit.",
-                "es": "Escribe la comparación con el límite correcto."
+                "en": "You compare the amount with the limit in the right way.",
+                "es": "Comparas el importe con el límite de la forma correcta."
               }
             },
             {
               "id": "variable",
               "points": 5,
               "text": {
-                "en": "Explains why the variable compiles.",
-                "es": "Explica por qué compila la variable."
+                "en": "You explain why the bank record in a variable is accepted.",
+                "es": "Explicas por qué se acepta el registro del banco en una variable."
               }
             },
             {
               "id": "literal",
               "points": 5,
               "text": {
-                "en": "Explains the special check of a literal.",
-                "es": "Explica la comprobación especial de un literal."
+                "en": "You explain why an object typed into the call is treated more strictly.",
+                "es": "Explicas por qué un objeto escrito en la llamada se trata con más rigor."
               }
             }
           ],
@@ -7214,37 +7214,53 @@
             {
               "id": "bank-variable-compiles",
               "prompt": {
-                "en": "`bank` is a variable of the bank record type. Does `isLarge(bank)` compile? Answer yes or no.",
-                "es": "`bank` es una variable del tipo de registro del banco. ¿Compila `isLarge(bank)`? Responde sí o no."
+                "en": "The variable `bank` holds a whole bank record. Does `isLarge(bank)` compile?",
+                "es": "La variable `bank` contiene un registro completo del banco. ¿Compila `isLarge(bank)`?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "Does the record have everything that `Transfer` asks for? And does it matter if there's more?",
+                "es": "¿Tiene el registro todo lo que pide `Transfer`? ¿Y importa si hay algo más?"
+              },
+              "why": {
+                "en": "It has an `amount`, and that's all `Transfer` asks for. Extra fields in a variable are allowed.",
+                "es": "Tiene un `amount`, y es lo único que pide `Transfer`. En una variable se permiten campos de más."
+              }
             },
             {
               "id": "limit-is-large",
               "prompt": {
-                "en": "Give the result of `isLarge({ amount: 50000 })`.",
-                "es": "Da el resultado de `isLarge({ amount: 50000 })`."
+                "en": "What does `isLarge({ amount: 50000 })` give?",
+                "es": "¿Qué da `isLarge({ amount: 50000 })`?"
               },
               "answers": [
                 "false",
                 "falso"
-              ]
+              ],
+              "hint": {
+                "en": "Read the rule again, slowly: \"more than\".",
+                "es": "Vuelve a leer la regla, despacio: «mayor que»."
+              },
+              "why": {
+                "en": "50000 isn't more than 50000. The limit itself isn't large yet.",
+                "es": "50000 no es mayor que 50000. El propio límite todavía no es grande."
+              }
             }
           ]
         },
         {
           "id": "function-direction",
           "title": {
-            "en": "Find the direction for functions",
-            "es": "Encuentra la dirección en las funciones"
+            "en": "Which function fits which screen?",
+            "es": "¿Qué función sirve para cada pantalla?"
           },
           "prompt": {
-            "en": "Let `type Member = { id: string }` and `type Paid = { id: string; salary: number }`. A screen for paid members needs a function of type `(member: Paid) => string`. A screen for all members needs a function of type `(member: Member) => string`. You have `idOf(member: Member)` and `salaryText(member: Paid)`, and both return a text. Say which function each screen accepts. Explain the direction with one member that has no salary.",
-            "es": "Sean `type Member = { id: string }` y `type Paid = { id: string; salary: number }`. Una pantalla de miembros con salario necesita una función de tipo `(member: Paid) => string`. Una pantalla de todos los miembros necesita una función de tipo `(member: Member) => string`. Tienes `idOf(member: Member)` y `salaryText(member: Paid)`, y las dos devuelven un texto. Di qué función acepta cada pantalla. Explica la dirección con un miembro que no tiene salario."
+            "en": "You have `type Member = { id: string }` and `type Paid = { id: string; salary: number }`. A screen for paid members needs a function of type `(member: Paid) => string`. Another screen shows all members and needs a function of type `(member: Member) => string`. You have two functions that give a text: `idOf(member: Member)` and `salaryText(member: Paid)`. Which screen accepts which of them? Use a member without a salary to explain what would go wrong.",
+            "es": "Tienes `type Member = { id: string }` y `type Paid = { id: string; salary: number }`. Una pantalla para miembros con salario necesita una función de tipo `(member: Paid) => string`. Otra pantalla muestra a todos los miembros y necesita una función de tipo `(member: Member) => string`. Tienes dos funciones que dan un texto: `idOf(member: Member)` y `salaryText(member: Paid)`. ¿Qué pantalla acepta cuál? Usa un miembro sin salario para explicar qué saldría mal."
           },
           "bankItemIds": [
             "B-TS11-0002"
@@ -7254,32 +7270,32 @@
               "id": "paid-screen",
               "points": 5,
               "text": {
-                "en": "Accepts both functions on the screen for paid members.",
-                "es": "Acepta las dos funciones en la pantalla de miembros con salario."
+                "en": "You see that the screen for paid members can use either function.",
+                "es": "Ves que la pantalla para miembros con salario puede usar cualquiera de las funciones."
               }
             },
             {
               "id": "all-screen",
               "points": 5,
               "text": {
-                "en": "Accepts only `idOf` on the screen for all members.",
-                "es": "Acepta solo `idOf` en la pantalla de todos los miembros."
+                "en": "You see that the screen for all members can use only `idOf`.",
+                "es": "Ves que la pantalla para todos los miembros solo puede usar `idOf`."
               }
             },
             {
               "id": "member",
               "points": 5,
               "text": {
-                "en": "Uses a member with no salary.",
-                "es": "Usa un miembro sin salario."
+                "en": "You show what happens with a member without a salary.",
+                "es": "Muestras qué ocurre con un miembro sin salario."
               }
             },
             {
               "id": "direction",
               "points": 5,
               "text": {
-                "en": "Says that the direction is inverted.",
-                "es": "Dice que la dirección se invierte."
+                "en": "You say that for functions the direction turns around.",
+                "es": "Dices que con las funciones la dirección se da la vuelta."
               }
             }
           ],
@@ -7287,36 +7303,52 @@
             {
               "id": "all-members-accept-salary",
               "prompt": {
-                "en": "The program uses `strict`. Does the screen for all members accept `salaryText`? Answer yes or no.",
-                "es": "El programa usa `strict`. ¿Acepta la pantalla de todos los miembros `salaryText`? Responde sí o no."
+                "en": "We use `strict`. Does the screen for all members accept `salaryText`?",
+                "es": "Usamos `strict`. ¿Acepta `salaryText` la pantalla para todos los miembros?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "This screen will hand over any member at all, even one without a salary. What would `salaryText` do then?",
+                "es": "Esta pantalla entregará cualquier miembro, incluso uno sin salario. ¿Qué haría entonces `salaryText`?"
+              },
+              "why": {
+                "en": "`salaryText` wants a salary, and this screen can't promise one. So the compiler says no.",
+                "es": "`salaryText` quiere un salario, y esta pantalla no puede prometerlo. Así que el compilador dice que no."
+              }
             },
             {
               "id": "paid-screen-function-count",
               "prompt": {
-                "en": "How many of the two functions does the screen for paid members accept? Give a number.",
-                "es": "¿Cuántas de las dos funciones acepta la pantalla de miembros con salario? Da un número."
+                "en": "How many of the two functions does the screen for paid members accept?",
+                "es": "¿Cuántas de las dos funciones acepta la pantalla para miembros con salario?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Here everybody has an id and a salary. Does either function ask for anything else?",
+                "es": "Aquí todos tienen un id y un salario. ¿Alguna de las funciones pide algo más?"
+              },
+              "why": {
+                "en": "A paid member has everything that both functions need. `idOf` simply ignores the salary.",
+                "es": "Un miembro con salario tiene todo lo que necesitan las dos funciones. `idOf` simplemente no hace caso del salario."
+              }
             }
           ]
         },
         {
           "id": "find-the-leak",
           "title": {
-            "en": "Find data that leaves the program",
-            "es": "Encuentra datos que salen del programa"
+            "en": "What nobody should see",
+            "es": "Lo que nadie debería ver"
           },
           "prompt": {
-            "en": "Fictional rule: \"The public list shows only the name of the plan and the number of members.\" The code is `const publicRow = (row: PlanRow): PublicRow => ({ ...row })`. `PublicRow` has the fields `plan` and `members`. `PlanRow` has these two fields and also `deficit`. Say what the compiler reports. Give the result for `{ plan: 'basic', members: 40, deficit: 900 }`. Write a correct function and a test that finds the leak.",
-            "es": "Regla ficticia: «La lista pública muestra solo el nombre del plan y el número de miembros». El código es `const publicRow = (row: PlanRow): PublicRow => ({ ...row })`. `PublicRow` tiene los campos `plan` y `members`. `PlanRow` tiene estos dos campos y también `deficit`. Di qué informa el compilador. Da el resultado con `{ plan: 'basic', members: 40, deficit: 900 }`. Escribe una función correcta y una prueba que encuentre la fuga."
+            "en": "A fictional rule says: \"The public list shows only the name of the plan and the number of members.\" The code is `const publicRow = (row: PlanRow): PublicRow => ({ ...row })`. A `PublicRow` has the fields `plan` and `members`, and a `PlanRow` has those two and a `deficit`. What does the compiler say about it? What does the function give for `{ plan: 'basic', members: 40, deficit: 900 }`? Repair it, and write a test that would have found the problem.",
+            "es": "Una regla ficticia dice: «La lista pública muestra solo el nombre del plan y el número de miembros». El código es `const publicRow = (row: PlanRow): PublicRow => ({ ...row })`. Una `PublicRow` tiene los campos `plan` y `members`, y una `PlanRow` tiene esos dos y un `deficit`. ¿Qué dice el compilador? ¿Qué da la función con `{ plan: 'basic', members: 40, deficit: 900 }`? Repárala y escribe una prueba que habría encontrado el problema."
           },
           "bankItemIds": [
             "B-TS05-0002"
@@ -7326,32 +7358,32 @@
               "id": "compiler",
               "points": 5,
               "text": {
-                "en": "Says that the code compiles.",
-                "es": "Dice que el código compila."
+                "en": "You say that the compiler has no complaint.",
+                "es": "Dices que el compilador no tiene ninguna queja."
               }
             },
             {
               "id": "result",
               "points": 5,
               "text": {
-                "en": "Shows `deficit` in the result.",
-                "es": "Muestra `deficit` en el resultado."
+                "en": "You find the `deficit` in the result.",
+                "es": "Encuentras el `deficit` en el resultado."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Names the two public fields in the correct function.",
-                "es": "Nombra los dos campos públicos en la función correcta."
+                "en": "You repair the function by naming the two public fields.",
+                "es": "Reparas la función nombrando los dos campos públicos."
               }
             },
             {
               "id": "test",
               "points": 5,
               "text": {
-                "en": "Compares the complete object.",
-                "es": "Compara el objeto completo."
+                "en": "You compare the whole object in the test.",
+                "es": "Comparas el objeto entero en la prueba."
               }
             }
           ],
@@ -7359,38 +7391,54 @@
             {
               "id": "leak-field-count",
               "prompt": {
-                "en": "How many fields does `publicRow({ plan: 'basic', members: 40, deficit: 900 })` have at run time?",
-                "es": "¿Cuántos campos tiene `publicRow({ plan: 'basic', members: 40, deficit: 900 })` en ejecución?"
+                "en": "How many fields does the result of `publicRow({ plan: 'basic', members: 40, deficit: 900 })` have while the program runs?",
+                "es": "¿Cuántos campos tiene el resultado de `publicRow({ plan: 'basic', members: 40, deficit: 900 })` mientras el programa se ejecuta?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "The three dots don't look at types. What do they copy?",
+                "es": "Los tres puntos no miran los tipos. ¿Qué copian?"
+              },
+              "why": {
+                "en": "They copy every field that the object really has, so the `deficit` comes along too.",
+                "es": "Copian todos los campos que tiene de verdad el objeto, así que el `deficit` también viene."
+              }
             },
             {
               "id": "leak-compiles",
               "prompt": {
-                "en": "Does the given code for `publicRow` compile? Answer yes or no.",
-                "es": "¿Compila el código dado de `publicRow`? Responde sí o no."
+                "en": "Does the code for `publicRow` compile as it stands?",
+                "es": "¿Compila el código de `publicRow` tal como está?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "The compiler asks whether everything that `PublicRow` needs is there. Does it ask whether there's more?",
+                "es": "El compilador pregunta si está todo lo que necesita `PublicRow`. ¿Pregunta si hay algo más?"
+              },
+              "why": {
+                "en": "Both required fields are there, so the compiler is satisfied. It doesn't mention the third.",
+                "es": "Están los dos campos que se piden, así que el compilador se da por satisfecho. No menciona el tercero."
+              }
             }
           ]
         },
         {
           "id": "follow-the-inference",
           "title": {
-            "en": "Follow the inferred types",
-            "es": "Sigue los tipos inferidos"
+            "en": "How does it know the type?",
+            "es": "¿Cómo sabe el tipo?"
           },
           "prompt": {
-            "en": "Fictional fees in cents: `const fees = { paper: 150, email: 0 } satisfies Record<'paper' | 'email', number>`. The total fee for a list is `list.map((channel) => fees[channel])` and then a sum, where `list` has the type `('paper' | 'email')[]`. Say where the type of `channel` comes from. Calculate the total for `['paper', 'email', 'paper']`. Say what changes if the annotation is `Record<string, number>` and a text `fax` arrives.",
-            "es": "Comisiones ficticias en céntimos: `const fees = { paper: 150, email: 0 } satisfies Record<'paper' | 'email', number>`. La comisión total de una lista es `list.map((channel) => fees[channel])` y después una suma, donde `list` tiene el tipo `('paper' | 'email')[]`. Di de dónde viene el tipo de `channel`. Calcula el total con `['paper', 'email', 'paper']`. Di qué cambia si la anotación es `Record<string, number>` y llega un texto `fax`."
+            "en": "Some fictional fees in cents: `const fees = { paper: 150, email: 0 } satisfies Record<'paper' | 'email', number>`. To get the total for a list, you use `list.map((channel) => fees[channel])` and then add up. The `list` has the type `('paper' | 'email')[]`. Nobody has written a type for `channel`, so how does the compiler know it? What's the total for `['paper', 'email', 'paper']`? And what would change if you wrote `Record<string, number>` as the type of the table, and a text `fax` came along?",
+            "es": "Unas tarifas ficticias en céntimos: `const fees = { paper: 150, email: 0 } satisfies Record<'paper' | 'email', number>`. Para obtener el total de una lista usas `list.map((channel) => fees[channel])` y después sumas. La `list` tiene el tipo `('paper' | 'email')[]`. Nadie ha escrito un tipo para `channel`, así que ¿cómo lo sabe el compilador? ¿Cuál es el total de `['paper', 'email', 'paper']`? ¿Y qué cambiaría si escribieras `Record<string, number>` como tipo de la tabla y llegara un texto `fax`?"
           },
           "bankItemIds": [
             "B-TS10-0004"
@@ -7400,32 +7448,32 @@
               "id": "context",
               "points": 5,
               "text": {
-                "en": "Says that the position gives the type of `channel`.",
-                "es": "Dice que la posición da el tipo de `channel`."
+                "en": "You say that the type of `channel` comes from the list.",
+                "es": "Dices que el tipo de `channel` viene de la lista."
               }
             },
             {
               "id": "total",
               "points": 5,
               "text": {
-                "en": "Calculates the total.",
-                "es": "Calcula el total."
+                "en": "You add up the fees.",
+                "es": "Sumas las tarifas."
               }
             },
             {
               "id": "claim",
               "points": 5,
               "text": {
-                "en": "Finds the false claim of `Record<string, number>`.",
-                "es": "Encuentra la afirmación falsa de `Record<string, number>`."
+                "en": "You find what's false in `Record<string, number>`.",
+                "es": "Encuentras lo que hay de falso en `Record<string, number>`."
               }
             },
             {
               "id": "nan",
               "points": 5,
               "text": {
-                "en": "Names the result `NaN`.",
-                "es": "Nombra el resultado `NaN`."
+                "en": "You say what the sum turns into when `fax` comes along.",
+                "es": "Dices en qué se convierte la suma cuando llega `fax`."
               }
             }
           ],
@@ -7433,34 +7481,50 @@
             {
               "id": "fee-total",
               "prompt": {
-                "en": "Give the total fee, in cents, for `['paper', 'email', 'paper']`.",
-                "es": "Da la comisión total, en céntimos, con `['paper', 'email', 'paper']`."
+                "en": "What's the total fee for `['paper', 'email', 'paper']`, in cents?",
+                "es": "¿Cuál es la tarifa total de `['paper', 'email', 'paper']`, en céntimos?"
               },
               "answers": [
                 "300"
-              ]
+              ],
+              "hint": {
+                "en": "Look up each of the three in the table, and add.",
+                "es": "Busca cada uno de los tres en la tabla y suma."
+              },
+              "why": {
+                "en": "150 + 0 + 150 = 300 cents.",
+                "es": "150 + 0 + 150 = 300 céntimos."
+              }
             },
             {
               "id": "fee-unknown-sum",
               "prompt": {
-                "en": "With the annotation `Record<string, number>`, what does JavaScript give for `150 + fees['fax']`?",
-                "es": "Con la anotación `Record<string, number>`, ¿qué da JavaScript para `150 + fees['fax']`?"
+                "en": "The table now has the type `Record<string, number>`. What does JavaScript give for `150 + fees['fax']`?",
+                "es": "La tabla tiene ahora el tipo `Record<string, number>`. ¿Qué da JavaScript con `150 + fees['fax']`?"
               },
               "answers": [
                 "NaN"
-              ]
+              ],
+              "hint": {
+                "en": "What do you find in a row that isn't there? And what do you get when you add that to a number?",
+                "es": "¿Qué encuentras en una fila que no existe? ¿Y qué obtienes al sumárselo a un número?"
+              },
+              "why": {
+                "en": "The row is missing, so you get `undefined`, and a number plus `undefined` is `NaN`. The type promised a number, and it was wrong.",
+                "es": "La fila no existe, así que obtienes `undefined`, y un número más `undefined` es `NaN`. El tipo prometía un número, y se equivocaba."
+              }
             }
           ]
         },
         {
           "id": "wrong-declared-predicate",
           "title": {
-            "en": "Test a declared predicate",
-            "es": "Prueba un predicado declarado"
+            "en": "Four letters are not enough",
+            "es": "Cuatro letras no bastan"
           },
           "prompt": {
-            "en": "Fictional rule: \"A claim status is open or closed.\" A colleague writes `const isStatus = (text: string): text is 'open' | 'closed' => text.length > 3`. Say if it compiles. For the texts `open`, `closed`, `lost` and `new`, say which ones it accepts. Write a function for which the compiler infers the correct predicate. Say what the two cases, true and false, prove for that function.",
-            "es": "Regla ficticia: «El estado de una reclamación es open o closed». Una persona del equipo escribe `const isStatus = (text: string): text is 'open' | 'closed' => text.length > 3`. Di si compila. Con los textos `open`, `closed`, `lost` y `new`, di cuáles acepta. Escribe una función para la que el compilador infiera el predicado correcto. Di qué demuestran los dos casos, verdadero y falso, para esa función."
+            "en": "A fictional rule says: \"A claim status is open or closed.\" Somebody on your team writes `const isStatus = (text: string): text is 'open' | 'closed' => text.length > 3`. Does it compile? Try it with `open`, `closed`, `lost` and `new`. Which of them get in, and which shouldn't have? Write a better one, in such a way that the compiler can work out the return type by itself. What do you know about the text if your function says yes, and what if it says no?",
+            "es": "Una regla ficticia dice: «El estado de una reclamación es open o closed». Alguien de tu equipo escribe `const isStatus = (text: string): text is 'open' | 'closed' => text.length > 3`. ¿Compila? Pruébala con `open`, `closed`, `lost` y `new`. ¿Cuáles entran y cuáles no deberían haber entrado? Escribe una mejor, de modo que el compilador pueda averiguar por sí mismo el tipo de retorno. ¿Qué sabes del texto si tu función dice que sí, y qué sabes si dice que no?"
           },
           "bankItemIds": [
             "B-TS09-0005"
@@ -7470,32 +7534,32 @@
               "id": "compiles",
               "points": 5,
               "text": {
-                "en": "Says that the declared predicate compiles.",
-                "es": "Dice que el predicado declarado compila."
+                "en": "You say that the wrong check compiles.",
+                "es": "Dices que la comprobación equivocada compila."
               }
             },
             {
               "id": "wrong",
               "points": 5,
               "text": {
-                "en": "Finds the wrong accepted text.",
-                "es": "Encuentra el texto aceptado por error."
+                "en": "You find the text that gets in by mistake.",
+                "es": "Encuentras el texto que entra por error."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Writes the two comparisons.",
-                "es": "Escribe las dos comparaciones."
+                "en": "You compare the text with both statuses.",
+                "es": "Comparas el texto con los dos estados."
               }
             },
             {
               "id": "cases",
               "points": 5,
               "text": {
-                "en": "Explains both cases.",
-                "es": "Explica los dos casos."
+                "en": "You say what a yes and a no tell you.",
+                "es": "Dices qué te cuentan un sí y un no."
               }
             }
           ],
@@ -7503,27 +7567,43 @@
             {
               "id": "loose-status-count",
               "prompt": {
-                "en": "How many of the four texts does the function of the colleague accept?",
-                "es": "¿Cuántos de los cuatro textos acepta la función de esa persona?"
+                "en": "How many of the four texts does your colleague's function let in?",
+                "es": "¿Cuántos de los cuatro textos deja entrar la función de esa persona?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "It doesn't read the words, it only counts letters. Count along.",
+                "es": "No lee las palabras, solo cuenta letras. Cuenta tú también."
+              },
+              "why": {
+                "en": "`open` has 4 letters, `closed` has 6 and `lost` has 4. Only `new`, with 3, stays outside.",
+                "es": "`open` tiene 4 letras, `closed` tiene 6 y `lost` tiene 4. Solo `new`, con 3, se queda fuera."
+              }
             },
             {
               "id": "wrong-status-text",
               "prompt": {
-                "en": "Which accepted text is not a status?",
-                "es": "¿Qué texto aceptado no es un estado?"
+                "en": "Which text gets in although it isn't a status?",
+                "es": "¿Qué texto entra aunque no sea un estado?"
               },
               "answers": [
                 "lost",
                 "'lost'",
                 "\"lost\"",
                 "`lost`"
-              ]
+              ],
+              "hint": {
+                "en": "Go through the texts that are long enough. Which one doesn't the rule mention?",
+                "es": "Repasa los textos que son bastante largos. ¿Cuál no menciona la regla?"
+              },
+              "why": {
+                "en": "`lost` has four letters, and that's all the function looks at. The compiler believed the promise that was written down.",
+                "es": "`lost` tiene cuatro letras, y la función no mira nada más. El compilador se creyó la promesa que estaba escrita."
+              }
             }
           ]
         }
