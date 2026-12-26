@@ -14257,12 +14257,12 @@
         {
           "id": "can-you-join",
           "title": {
-            "en": "Select the reports that you can join",
-            "es": "Elige los informes que puedes unir"
+            "en": "Which ones can you join?",
+            "es": "¿Cuáles se pueden unir?"
           },
           "prompt": {
-            "en": "Three reports on a list of numbers are (1) the number of elements, (2) the mean and (3) the sum of the squares. For each one, say if the report of a joined list can be calculated only from the two reports. Test your answer with the lists `[2]` and `[4, 6]`.",
-            "es": "Tres informes sobre una lista de números son (1) el número de elementos, (2) la media y (3) la suma de los cuadrados. Di en cada uno si el informe de una lista unida se puede calcular solo a partir de los dos informes. Prueba tu respuesta con las listas `[2]` y `[4, 6]`."
+            "en": "Here are three reports about a list of numbers: (1) how many there are, (2) their mean, and (3) the sum of their squares. Somebody joins two lists and only gives you the two reports. For which of the three can you work out the report about the joined list? Try it with `[2]` and `[4, 6]`.",
+            "es": "Aquí hay tres informes sobre una lista de números: (1) cuántos hay, (2) su media y (3) la suma de sus cuadrados. Alguien une dos listas y solo te da los dos informes. ¿Con cuáles de los tres puedes calcular el informe de la lista unida? Pruébalo con `[2]` y `[4, 6]`."
           },
           "bankItemIds": [
             "B-MA04-0038"
@@ -14272,32 +14272,32 @@
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Joins the numbers of elements.",
-                "es": "Une los números de elementos."
+                "en": "You say what happens to the numbers of elements when you join.",
+                "es": "Dices qué pasa con los números de elementos al unir."
               }
             },
             {
               "id": "mean",
               "points": 5,
               "text": {
-                "en": "Gives a counterexample for the mean.",
-                "es": "Da un contraejemplo de la media."
+                "en": "You show with an example why the means don't tell you enough.",
+                "es": "Muestras con un ejemplo por qué las medias no dicen lo suficiente."
               }
             },
             {
               "id": "squares",
               "points": 5,
               "text": {
-                "en": "Joins the sums of the squares.",
-                "es": "Une las sumas de los cuadrados."
+                "en": "You say what happens to the sums of the squares.",
+                "es": "Dices qué pasa con las sumas de los cuadrados."
               }
             },
             {
               "id": "test",
               "points": 5,
               "text": {
-                "en": "Uses the two given lists.",
-                "es": "Usa las dos listas dadas."
+                "en": "You check it all with the two lists.",
+                "es": "Lo compruebas todo con las dos listas."
               }
             }
           ],
@@ -14305,36 +14305,52 @@
             {
               "id": "joined-square-sum",
               "prompt": {
-                "en": "Give the sum of the squares of the joined list.",
-                "es": "Da la suma de los cuadrados de la lista unida."
+                "en": "What's the sum of the squares of the joined list?",
+                "es": "¿Cuánto es la suma de los cuadrados de la lista unida?"
               },
               "answers": [
                 "56"
-              ]
+              ],
+              "hint": {
+                "en": "Square each number first, and then add.",
+                "es": "Eleva primero cada número al cuadrado y después suma."
+              },
+              "why": {
+                "en": "4 + 16 + 36 = 56. Or from the reports: 4 and 52 make 56 too.",
+                "es": "4 + 16 + 36 = 56. O con los informes: 4 y 52 también suman 56."
+              }
             },
             {
               "id": "joined-mean",
               "prompt": {
-                "en": "Give the correct mean of the joined list.",
-                "es": "Da la media correcta de la lista unida."
+                "en": "And what's the correct mean of the joined list?",
+                "es": "¿Y cuál es la media correcta de la lista unida?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Don't take the mean of the means. How many numbers are there altogether?",
+                "es": "No hagas la media de las medias. ¿Cuántos números hay en total?"
+              },
+              "why": {
+                "en": "2 + 4 + 6 = 12, shared by 3 numbers, is 4. The mean of the means would be 3.5.",
+                "es": "2 + 4 + 6 = 12, repartido entre 3 números, es 4. La media de las medias sería 3,5."
+              }
             }
           ]
         },
         {
           "id": "one-item-decides",
           "title": {
-            "en": "Extend a function to lists",
-            "es": "Extiende una función a listas"
+            "en": "Two values are enough",
+            "es": "Con dos valores basta"
           },
           "prompt": {
-            "en": "Let `h` be a homomorphism from lists of texts to numbers with `+` and 0. You know `h(['a']) = 3` and `h(['b']) = 10`. Calculate `h([])`, `h(['a', 'a'])` and `h(['b', 'a', 'b'])`. Write `extend`, which builds `h` from its values on lists with one item. Say why there is no other homomorphism with these two values.",
-            "es": "Sea `h` un homomorfismo de listas de textos a los números con `+` y 0. Sabes que `h(['a']) = 3` y `h(['b']) = 10`. Calcula `h([])`, `h(['a', 'a'])` y `h(['b', 'a', 'b'])`. Escribe `extend`, que construye `h` a partir de sus valores en listas de un elemento. Di por qué no hay otro homomorfismo con estos dos valores."
+            "en": "`h` is a homomorphism from lists of texts to the numbers, with `+` and 0. All you know is `h(['a']) = 3` and `h(['b']) = 10`. What are `h([])`, `h(['a', 'a'])` and `h(['b', 'a', 'b'])`? Write `extend`, which builds `h` out of what it says about single items. And why can't there be a second homomorphism with the same two values?",
+            "es": "`h` es un homomorfismo de listas de textos a los números, con `+` y 0. Solo sabes que `h(['a']) = 3` y `h(['b']) = 10`. ¿Cuánto son `h([])`, `h(['a', 'a'])` y `h(['b', 'a', 'b'])`? Escribe `extend`, que construye `h` a partir de lo que dice de los elementos sueltos. ¿Y por qué no puede haber otro homomorfismo con los mismos dos valores?"
           },
           "bankItemIds": [
             "B-MA04-0039"
@@ -14344,32 +14360,32 @@
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Gives 0 for the empty list.",
-                "es": "Da 0 con la lista vacía."
+                "en": "You know what `h` says about the empty list.",
+                "es": "Sabes qué dice `h` de la lista vacía."
               }
             },
             {
               "id": "values",
               "points": 5,
               "text": {
-                "en": "Calculates the two longer lists.",
-                "es": "Calcula las dos listas más largas."
+                "en": "You work out the two longer lists.",
+                "es": "Calculas las dos listas más largas."
               }
             },
             {
               "id": "extend",
               "points": 5,
               "text": {
-                "en": "Writes the fold.",
-                "es": "Escribe el plegado."
+                "en": "You write `extend` as a fold.",
+                "es": "Escribes `extend` como un pliegue."
               }
             },
             {
               "id": "unique",
               "points": 5,
               "text": {
-                "en": "Explains why the function is unique.",
-                "es": "Explica por qué la función es única."
+                "en": "You explain why `h` has no choice.",
+                "es": "Explicas por qué `h` no tiene elección."
               }
             }
           ],
@@ -14377,36 +14393,52 @@
             {
               "id": "hom-three-items",
               "prompt": {
-                "en": "Give `h(['b', 'a', 'b'])`.",
-                "es": "Da `h(['b', 'a', 'b'])`."
+                "en": "What's `h(['b', 'a', 'b'])`?",
+                "es": "¿Cuánto es `h(['b', 'a', 'b'])`?"
               },
               "answers": [
                 "23"
-              ]
+              ],
+              "hint": {
+                "en": "Cut the list into single items, and add up what `h` says about each.",
+                "es": "Corta la lista en elementos sueltos y suma lo que dice `h` de cada uno."
+              },
+              "why": {
+                "en": "10 + 3 + 10 = 23.",
+                "es": "10 + 3 + 10 = 23."
+              }
             },
             {
               "id": "hom-empty",
               "prompt": {
-                "en": "Give `h([])`.",
-                "es": "Da `h([])`."
+                "en": "And what's `h([])`?",
+                "es": "¿Y cuánto es `h([])`?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "Which number changes nothing when you add it?",
+                "es": "¿Qué número no cambia nada al sumarlo?"
+              },
+              "why": {
+                "en": "A homomorphism takes the empty list to the empty value, and for `+` that's 0.",
+                "es": "Un homomorfismo lleva la lista vacía al valor vacío, y con `+` es 0."
+              }
             }
           ]
         },
         {
           "id": "round-trip",
           "title": {
-            "en": "Test the round trip",
-            "es": "Prueba la ida y vuelta"
+            "en": "There and back",
+            "es": "Ida y vuelta"
           },
           "prompt": {
-            "en": "`restrict(r)` is `(a) => r([a])`, and `extend(one)` adds the values `one(a)` of a list, from 0. Let `len(list)` be the length of the list, and `odd(list)` be 1 if the length is odd and 0 if it is even. Calculate `extend(restrict(len))` and `extend(restrict(odd))` for the list `['x', 'y']`. Say which function comes back, and why.",
-            "es": "`restrict(r)` es `(a) => r([a])`, y `extend(one)` suma los valores `one(a)` de una lista, desde 0. Sea `len(list)` la longitud de la lista, y sea `odd(list)` 1 si la longitud es impar y 0 si es par. Calcula `extend(restrict(len))` y `extend(restrict(odd))` con la lista `['x', 'y']`. Di qué función vuelve y por qué."
+            "en": "`restrict(r)` is `(a) => r([a])`, and `extend(one)` adds up the values `one(a)` of a list, starting at 0. Now `len(list)` is the length of a list, and `odd(list)` is 1 if the length is odd and 0 if it's even. What do `extend(restrict(len))` and `extend(restrict(odd))` say about `['x', 'y']`? Which of the two functions survives the trip, and why?",
+            "es": "`restrict(r)` es `(a) => r([a])`, y `extend(one)` suma los valores `one(a)` de una lista, empezando en 0. Ahora `len(list)` es la longitud de una lista, y `odd(list)` es 1 si la longitud es impar y 0 si es par. ¿Qué dicen `extend(restrict(len))` y `extend(restrict(odd))` de `['x', 'y']`? ¿Cuál de las dos funciones sobrevive al viaje y por qué?"
           },
           "bankItemIds": [
             "B-MA02-0043"
@@ -14416,32 +14448,32 @@
               "id": "restrict",
               "points": 5,
               "text": {
-                "en": "Finds the same value for one item.",
-                "es": "Encuentra el mismo valor en un elemento."
+                "en": "You see what both functions say about a single item.",
+                "es": "Ves qué dicen ambas funciones de un solo elemento."
               }
             },
             {
               "id": "len",
               "points": 5,
               "text": {
-                "en": "Shows that `len` comes back.",
-                "es": "Muestra que `len` vuelve."
+                "en": "You show that `len` arrives back unchanged.",
+                "es": "Muestras que `len` vuelve sin cambios."
               }
             },
             {
               "id": "odd",
               "points": 5,
               "text": {
-                "en": "Shows that `odd` does not come back.",
-                "es": "Muestra que `odd` no vuelve."
+                "en": "You show that `odd` comes back as something else.",
+                "es": "Muestras que `odd` vuelve convertida en otra cosa."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Uses the word homomorphism correctly.",
-                "es": "Usa bien la palabra homomorfismo."
+                "en": "You give the reason, and it has to do with homomorphisms.",
+                "es": "Das la razón, y tiene que ver con los homomorfismos."
               }
             }
           ],
@@ -14449,38 +14481,54 @@
             {
               "id": "extended-odd",
               "prompt": {
-                "en": "Give the value of `extend(restrict(odd))` for `['x', 'y']`.",
-                "es": "Da el valor de `extend(restrict(odd))` con `['x', 'y']`."
+                "en": "What does `extend(restrict(odd))` say about `['x', 'y']`?",
+                "es": "¿Qué dice `extend(restrict(odd))` de `['x', 'y']`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "What does `odd` say about `['x']`, and about `['y']`? Now add.",
+                "es": "¿Qué dice `odd` de `['x']` y de `['y']`? Ahora suma."
+              },
+              "why": {
+                "en": "A list with a single item has an odd length, so each one counts 1, and 1 + 1 = 2.",
+                "es": "Una lista de un solo elemento tiene longitud impar, así que cada uno cuenta 1, y 1 + 1 = 2."
+              }
             },
             {
               "id": "direct-odd",
               "prompt": {
-                "en": "Give the value of `odd(['x', 'y'])`.",
-                "es": "Da el valor de `odd(['x', 'y'])`."
+                "en": "And what does `odd(['x', 'y'])` itself say?",
+                "es": "¿Y qué dice `odd(['x', 'y'])` directamente?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "Is a length of 2 odd or even?",
+                "es": "¿Una longitud de 2 es impar o par?"
+              },
+              "why": {
+                "en": "2 is even, so it's 0. That isn't what came back, so something was lost on the way.",
+                "es": "2 es par, así que es 0. No es lo que ha vuelto, así que algo se perdió por el camino."
+              }
             }
           ]
         },
         {
           "id": "count-the-lists",
           "title": {
-            "en": "Join the steps before the walk",
-            "es": "Une los pasos antes del recorrido"
+            "en": "Go once",
+            "es": "Ve una sola vez"
           },
           "prompt": {
-            "en": "The code `list.map(f).map(g).map(h)` works on a list of 4 items. Write it with `later`, `mapLater` and `now`. Count the new lists that the two versions make with `map`. Count the calls of `f` in each version. Give the order of the calls for the first item in the second version. Say which condition the steps must have.",
-            "es": "El código `list.map(f).map(g).map(h)` trabaja con una lista de 4 elementos. Escríbelo con `later`, `mapLater` y `now`. Cuenta las listas nuevas que crean las dos versiones con `map`. Cuenta las llamadas a `f` en cada versión. Da el orden de las llamadas con el primer elemento en la segunda versión. Di qué condición deben cumplir los pasos."
+            "en": "Somebody has written `list.map(f).map(g).map(h)`, for a list with 4 items. Write it with `later`, `mapLater` and `now`. How many new lists does `map` make in each version? How often is `f` called? What happens to the first item in the second version, before the second gets its turn? And what do we have to ask of the steps?",
+            "es": "Alguien ha escrito `list.map(f).map(g).map(h)`, para una lista de 4 elementos. Escríbelo con `later`, `mapLater` y `now`. ¿Cuántas listas nuevas hace `map` en cada versión? ¿Cuántas veces se llama a `f`? ¿Qué le pasa al primer elemento en la segunda versión antes de que le toque al segundo? ¿Y qué tenemos que pedirles a los pasos?"
           },
           "bankItemIds": [
             "B-MA05-0031"
@@ -14490,32 +14538,32 @@
               "id": "code",
               "points": 5,
               "text": {
-                "en": "Writes the version with `mapLater`.",
-                "es": "Escribe la versión con `mapLater`."
+                "en": "You write the version that waits.",
+                "es": "Escribes la versión que espera."
               }
             },
             {
               "id": "lists",
               "points": 5,
               "text": {
-                "en": "Counts 3 lists and 1 list.",
-                "es": "Cuenta 3 listas y 1 lista."
+                "en": "You compare the numbers of new lists.",
+                "es": "Comparas los números de listas nuevas."
               }
             },
             {
               "id": "calls",
               "points": 5,
               "text": {
-                "en": "Says that the number of calls is equal.",
-                "es": "Dice que el número de llamadas es igual."
+                "en": "You compare how often `f` is called.",
+                "es": "Comparas cuántas veces se llama a `f`."
               }
             },
             {
               "id": "pure",
               "points": 5,
               "text": {
-                "en": "Asks for pure steps.",
-                "es": "Pide pasos puros."
+                "en": "You say what the steps may not do.",
+                "es": "Dices qué no pueden hacer los pasos."
               }
             }
           ],
@@ -14523,39 +14571,55 @@
             {
               "id": "later-list-count",
               "prompt": {
-                "en": "How many new lists does the version with `later` make? Give a number.",
-                "es": "¿Cuántas listas nuevas crea la versión con `later`? Da un número."
+                "en": "How many new lists does the version with `later` make?",
+                "es": "¿Cuántas listas nuevas hace la versión con `later`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Who's the only one that goes through the list?",
+                "es": "¿Quién es el único que recorre la lista?"
+              },
+              "why": {
+                "en": "Only `now` goes through the list, and it goes once.",
+                "es": "Solo `now` recorre la lista, y lo hace una vez."
+              }
             },
             {
               "id": "later-f-calls",
               "prompt": {
-                "en": "How many times does the version with `later` call `f`? Give a number.",
-                "es": "¿Cuántas veces llama a `f` la versión con `later`? Da un número."
+                "en": "How often does the version with `later` call `f`?",
+                "es": "¿Cuántas veces llama a `f` la versión con `later`?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Does an item get to skip a step?",
+                "es": "¿Puede algún elemento saltarse un paso?"
+              },
+              "why": {
+                "en": "Each of the 4 items still needs its `f`. We save lists, not calls.",
+                "es": "Cada uno de los 4 elementos sigue necesitando su `f`. Ahorramos listas, no llamadas."
+              }
             }
           ]
         },
         {
           "id": "two-ends-of-a-rule",
           "title": {
-            "en": "Change the two ends of a rule",
-            "es": "Cambia los dos extremos de una regla"
+            "en": "Euros in, a text out",
+            "es": "Entran euros, sale un texto"
           },
           "prompt": {
-            "en": "The rule `double = (cents: number) => cents * 2` works in cents. A screen gives whole euros as a number, and it wants a text such as `600 cents`. Write `dimap(before, after)(rule)`. Give `before` and `after`. Calculate the result for 3 euros. Say why `before` has the opposite direction from `after`.",
-            "es": "La regla `double = (cents: number) => cents * 2` trabaja en céntimos. Una pantalla da euros enteros como número y quiere un texto como `600 cents`. Escribe `dimap(before, after)(rule)`. Da `before` y `after`. Calcula el resultado con 3 euros. Di por qué `before` tiene la dirección contraria a `after`."
+            "en": "The rule `double = (cents: number) => cents * 2` only knows cents. A screen hands you whole euros as a number and would like to show a text such as `600 cents`. Write `dimap(before, after)(rule)`. What are `before` and `after` here? What comes out for 3 euros? And why does `before` go against the direction of the arrow, while `after` goes along with it?",
+            "es": "La regla `double = (cents: number) => cents * 2` solo sabe de céntimos. Una pantalla te da euros enteros como número y querría mostrar un texto como `600 cents`. Escribe `dimap(before, after)(rule)`. ¿Qué son aquí `before` y `after`? ¿Qué sale con 3 euros? ¿Y por qué `before` va en contra de la dirección de la flecha, mientras que `after` va a favor?"
           },
           "bankItemIds": [
             "B-TS12-0002"
@@ -14565,32 +14629,32 @@
               "id": "dimap",
               "points": 5,
               "text": {
-                "en": "Writes the three calls in order.",
-                "es": "Escribe las tres llamadas en orden."
+                "en": "You call the three functions in the right order.",
+                "es": "Llamas a las tres funciones en el orden correcto."
               }
             },
             {
               "id": "before",
               "points": 5,
               "text": {
-                "en": "Changes euros into cents.",
-                "es": "Cambia euros a céntimos."
+                "en": "You turn the euros into something the rule understands.",
+                "es": "Conviertes los euros en algo que la regla entiende."
               }
             },
             {
               "id": "after",
               "points": 5,
               "text": {
-                "en": "Makes the text.",
-                "es": "Crea el texto."
+                "en": "You turn the result into what the screen would like.",
+                "es": "Conviertes el resultado en lo que querría la pantalla."
               }
             },
             {
               "id": "direction",
               "points": 5,
               "text": {
-                "en": "Explains the two directions.",
-                "es": "Explica las dos direcciones."
+                "en": "You explain why the two ends behave differently.",
+                "es": "Explicas por qué los dos extremos se comportan de forma distinta."
               }
             }
           ],
@@ -14598,25 +14662,41 @@
             {
               "id": "dimap-three-euros",
               "prompt": {
-                "en": "Give the text for 3 euros.",
-                "es": "Da el texto con 3 euros."
+                "en": "Which text do you get for 3 euros?",
+                "es": "¿Qué texto obtienes con 3 euros?"
               },
               "answers": [
                 "600 cents",
                 "'600 cents'",
                 "\"600 cents\"",
                 "`600 cents`"
-              ]
+              ],
+              "hint": {
+                "en": "First cents, then double, then the text.",
+                "es": "Primero céntimos, después el doble, después el texto."
+              },
+              "why": {
+                "en": "3 euros are 300 cents, twice that is 600, and the text is `600 cents`.",
+                "es": "3 euros son 300 céntimos, el doble es 600, y el texto es `600 cents`."
+              }
             },
             {
               "id": "dimap-identity-both",
               "prompt": {
-                "en": "With the identity for `before` and for `after`, give the result of the new rule for 45.",
-                "es": "Con la identidad en `before` y en `after`, da el resultado de la regla nueva con 45."
+                "en": "Now use the identity both for `before` and for `after`. What does the new rule give for 45?",
+                "es": "Usa ahora la identidad tanto para `before` como para `after`. ¿Qué da la nueva regla con 45?"
               },
               "answers": [
                 "90"
-              ]
+              ],
+              "hint": {
+                "en": "If nothing happens at either end, what's left?",
+                "es": "Si no pasa nada en ninguno de los extremos, ¿qué queda?"
+              },
+              "why": {
+                "en": "Only `double` is left, and twice 45 is 90. With identities at both ends, `dimap` changes nothing.",
+                "es": "Queda solo `double`, y el doble de 45 es 90. Con identidades en los dos extremos, `dimap` no cambia nada."
+              }
             }
           ]
         }

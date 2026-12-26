@@ -6359,16 +6359,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Three reports on a list of numbers are (1) the number of elements, (2) the mean and (3) the sum of the squares. For each one, say if the report of a joined list can be calculated only from the two reports. Test your answer with the lists `[2]` and `[4, 6]`.",
-        "es": "Tres informes sobre una lista de números son (1) el número de elementos, (2) la media y (3) la suma de los cuadrados. Di en cada uno si el informe de una lista unida se puede calcular solo a partir de los dos informes. Prueba tu respuesta con las listas `[2]` y `[4, 6]`."
+        "en": "Here are three reports about a list of numbers: (1) how many there are, (2) their mean, and (3) the sum of their squares. Somebody joins two lists and only gives you the two reports. For which of the three can you work out the report about the joined list? Try it with `[2]` and `[4, 6]`.",
+        "es": "Aquí hay tres informes sobre una lista de números: (1) cuántos hay, (2) su media y (3) la suma de sus cuadrados. Alguien une dos listas y solo te da los dos informes. ¿Con cuáles de los tres puedes calcular el informe de la lista unida? Pruébalo con `[2]` y `[4, 6]`."
       },
       "solution": {
-        "en": "(1) Yes: 1 + 2 = 3. (3) Yes: 4 + 52 = 56. (2) No: the means are 2 and 5, and the joined mean is 4. The lists `[2]` and `[5]` also have the means 2 and 5, but their joined mean is 3.5. So the two means do not decide the result.",
-        "es": "(1) Sí: 1 + 2 = 3. (3) Sí: 4 + 52 = 56. (2) No: las medias son 2 y 5, y la media unida es 4. Las listas `[2]` y `[5]` tienen también las medias 2 y 5, pero su media unida es 3.5. Por eso las dos medias no deciden el resultado."
+        "en": "(1) can be joined: 1 + 2 = 3. So can (3): 4 + 52 = 56. (2) can't. The means are 2 and 5, and the mean of the joined list is 4. But `[2]` and `[5]` have the means 2 and 5 as well, and joined they make 3.5. The same two reports with two different answers: then nobody can work it out from the reports.",
+        "es": "(1) se puede unir: 1 + 2 = 3. (3) también: 4 + 52 = 56. (2) no. Las medias son 2 y 5, y la media de la lista unida es 4. Pero `[2]` y `[5]` tienen también las medias 2 y 5, y unidas dan 3,5. Los mismos dos informes con dos respuestas distintas: entonces nadie puede calcularla a partir de los informes."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Joins the numbers of elements. Gives a counterexample for the mean. Joins the sums of the squares. Uses the two given lists.",
-        "es": "Una respuesta completa cumple cuatro criterios. Une los números de elementos. Da un contraejemplo de la media. Une las sumas de los cuadrados. Usa las dos listas dadas."
+        "en": "A complete answer does four things. You say what happens to the numbers of elements when you join. You show with an example why the means don't tell you enough. You say what happens to the sums of the squares. You check it all with the two lists.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué pasa con los números de elementos al unir. Muestras con un ejemplo por qué las medias no dicen lo suficiente. Dices qué pasa con las sumas de los cuadrados. Lo compruebas todo con las dos listas."
       },
       "fixtures": [
         "M30-JOINED-SQUARE-SUM",
@@ -6376,8 +6376,8 @@
       ],
       "hints": [
         {
-          "en": "Find two pairs of lists with the same reports.",
-          "es": "Encuentra dos pares de listas con los mismos informes."
+          "en": "Look for other lists that have the same reports. Do they give the same when you join them?",
+          "es": "Busca otras listas que tengan los mismos informes. ¿Dan lo mismo al unirlas?"
         }
       ]
     },
@@ -6403,16 +6403,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `h` be a homomorphism from lists of texts to numbers with `+` and 0. You know `h(['a']) = 3` and `h(['b']) = 10`. Calculate `h([])`, `h(['a', 'a'])` and `h(['b', 'a', 'b'])`. Write `extend`, which builds `h` from its values on lists with one item. Say why there is no other homomorphism with these two values.",
-        "es": "Sea `h` un homomorfismo de listas de textos a los números con `+` y 0. Sabes que `h(['a']) = 3` y `h(['b']) = 10`. Calcula `h([])`, `h(['a', 'a'])` y `h(['b', 'a', 'b'])`. Escribe `extend`, que construye `h` a partir de sus valores en listas de un elemento. Di por qué no hay otro homomorfismo con estos dos valores."
+        "en": "`h` is a homomorphism from lists of texts to the numbers, with `+` and 0. All you know is `h(['a']) = 3` and `h(['b']) = 10`. What are `h([])`, `h(['a', 'a'])` and `h(['b', 'a', 'b'])`? Write `extend`, which builds `h` out of what it says about single items. And why can't there be a second homomorphism with the same two values?",
+        "es": "`h` es un homomorfismo de listas de textos a los números, con `+` y 0. Solo sabes que `h(['a']) = 3` y `h(['b']) = 10`. ¿Cuánto son `h([])`, `h(['a', 'a'])` y `h(['b', 'a', 'b'])`? Escribe `extend`, que construye `h` a partir de lo que dice de los elementos sueltos. ¿Y por qué no puede haber otro homomorfismo con los mismos dos valores?"
       },
       "solution": {
-        "en": "`h([])` is 0, `h(['a', 'a'])` is 6 and `h(['b', 'a', 'b'])` is 23. `extend` is `(items) => items.reduce((sum, item) => sum + one(item), 0)`. Each list of `a` and `b` is a join of lists with one item. A homomorphism must add the values of these, so its result is fixed.",
-        "es": "`h([])` es 0, `h(['a', 'a'])` es 6 y `h(['b', 'a', 'b'])` es 23. `extend` es `(items) => items.reduce((sum, item) => sum + one(item), 0)`. Cada lista de `a` y `b` es una unión de listas de un elemento. Un homomorfismo debe sumar los valores de estas, así que su resultado está fijado."
+        "en": "`h([])` is 0, `h(['a', 'a'])` is 3 + 3 = 6, and `h(['b', 'a', 'b'])` is 23. `extend` is `(items) => items.reduce((sum, item) => sum + one(item), 0)`. A second homomorphism with the same values would also have to add up what it says about the single items, and that's the same numbers. So it's the same function after all.",
+        "es": "`h([])` es 0, `h(['a', 'a'])` es 3 + 3 = 6, y `h(['b', 'a', 'b'])` es 23. `extend` es `(items) => items.reduce((sum, item) => sum + one(item), 0)`. Otro homomorfismo con los mismos valores también tendría que sumar lo que dice de los elementos sueltos, y son los mismos números. Así que al final es la misma función."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives 0 for the empty list. Calculates the two longer lists. Writes the fold. Explains why the function is unique.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da 0 con la lista vacía. Calcula las dos listas más largas. Escribe el plegado. Explica por qué la función es única."
+        "en": "A complete answer does four things. You know what `h` says about the empty list. You work out the two longer lists. You write `extend` as a fold. You explain why `h` has no choice.",
+        "es": "Una respuesta completa hace cuatro cosas. Sabes qué dice `h` de la lista vacía. Calculas las dos listas más largas. Escribes `extend` como un pliegue. Explicas por qué `h` no tiene elección."
       },
       "fixtures": [
         "M30-HOM-THREE-ITEMS",
@@ -6420,8 +6420,8 @@
       ],
       "hints": [
         {
-          "en": "Divide the list into lists with one item.",
-          "es": "Divide la lista en listas de un elemento."
+          "en": "Every list is made of single items that somebody has joined.",
+          "es": "Toda lista está hecha de elementos sueltos que alguien ha unido."
         }
       ]
     },
@@ -6448,16 +6448,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "`restrict(r)` is `(a) => r([a])`, and `extend(one)` adds the values `one(a)` of a list, from 0. Let `len(list)` be the length of the list, and `odd(list)` be 1 if the length is odd and 0 if it is even. Calculate `extend(restrict(len))` and `extend(restrict(odd))` for the list `['x', 'y']`. Say which function comes back, and why.",
-        "es": "`restrict(r)` es `(a) => r([a])`, y `extend(one)` suma los valores `one(a)` de una lista, desde 0. Sea `len(list)` la longitud de la lista, y sea `odd(list)` 1 si la longitud es impar y 0 si es par. Calcula `extend(restrict(len))` y `extend(restrict(odd))` con la lista `['x', 'y']`. Di qué función vuelve y por qué."
+        "en": "`restrict(r)` is `(a) => r([a])`, and `extend(one)` adds up the values `one(a)` of a list, starting at 0. Now `len(list)` is the length of a list, and `odd(list)` is 1 if the length is odd and 0 if it's even. What do `extend(restrict(len))` and `extend(restrict(odd))` say about `['x', 'y']`? Which of the two functions survives the trip, and why?",
+        "es": "`restrict(r)` es `(a) => r([a])`, y `extend(one)` suma los valores `one(a)` de una lista, empezando en 0. Ahora `len(list)` es la longitud de una lista, y `odd(list)` es 1 si la longitud es impar y 0 si es par. ¿Qué dicen `extend(restrict(len))` y `extend(restrict(odd))` de `['x', 'y']`? ¿Cuál de las dos funciones sobrevive al viaje y por qué?"
       },
       "solution": {
-        "en": "`restrict(len)` gives 1 for each item, so the extension gives 2, and `len` is also 2. `restrict(odd)` also gives 1 for each item, so its extension gives 2, but `odd` gives 0. The function `len` comes back, because it is a homomorphism for `+`. The function `odd` is not a homomorphism for `+`.",
-        "es": "`restrict(len)` da 1 en cada elemento, así que la extensión da 2, y `len` es también 2. `restrict(odd)` da también 1 en cada elemento, así que su extensión da 2, pero `odd` da 0. La función `len` vuelve, porque es un homomorfismo para `+`. La función `odd` no es un homomorfismo para `+`."
+        "en": "About a single item, both functions say 1. So `restrict` can't tell them apart, and `extend` makes the same thing out of both: 2 for `['x', 'y']`. For `len`, that's right, and it's back home. But `odd` says 0 here, so it has turned into something else. `len` is a homomorphism for `+`, and `odd` isn't. Only homomorphisms survive the trip.",
+        "es": "De un solo elemento, las dos funciones dicen 1. Así que `restrict` no puede distinguirlas, y `extend` hace lo mismo con ambas: 2 para `['x', 'y']`. Con `len` es correcto, y ha vuelto a casa. Pero `odd` dice aquí 0, así que se ha convertido en otra cosa. `len` es un homomorfismo para `+`, y `odd` no. Solo los homomorfismos sobreviven al viaje."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the same value for one item. Shows that `len` comes back. Shows that `odd` does not come back. Uses the word homomorphism correctly.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el mismo valor en un elemento. Muestra que `len` vuelve. Muestra que `odd` no vuelve. Usa bien la palabra homomorfismo."
+        "en": "A complete answer does four things. You see what both functions say about a single item. You show that `len` arrives back unchanged. You show that `odd` comes back as something else. You give the reason, and it has to do with homomorphisms.",
+        "es": "Una respuesta completa hace cuatro cosas. Ves qué dicen ambas funciones de un solo elemento. Muestras que `len` vuelve sin cambios. Muestras que `odd` vuelve convertida en otra cosa. Das la razón, y tiene que ver con los homomorfismos."
       },
       "fixtures": [
         "M30-EXTENDED-ODD",
@@ -6465,8 +6465,8 @@
       ],
       "hints": [
         {
-          "en": "The two functions are equal on lists with one item.",
-          "es": "Las dos funciones son iguales en listas de un elemento."
+          "en": "What do the two functions say about a list with a single item?",
+          "es": "¿Qué dicen las dos funciones de una lista con un solo elemento?"
         }
       ]
     },
@@ -6492,16 +6492,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The code `list.map(f).map(g).map(h)` works on a list of 4 items. Write it with `later`, `mapLater` and `now`. Count the new lists that the two versions make with `map`. Count the calls of `f` in each version. Give the order of the calls for the first item in the second version. Say which condition the steps must have.",
-        "es": "El código `list.map(f).map(g).map(h)` trabaja con una lista de 4 elementos. Escríbelo con `later`, `mapLater` y `now`. Cuenta las listas nuevas que crean las dos versiones con `map`. Cuenta las llamadas a `f` en cada versión. Da el orden de las llamadas con el primer elemento en la segunda versión. Di qué condición deben cumplir los pasos."
+        "en": "Somebody has written `list.map(f).map(g).map(h)`, for a list with 4 items. Write it with `later`, `mapLater` and `now`. How many new lists does `map` make in each version? How often is `f` called? What happens to the first item in the second version, before the second gets its turn? And what do we have to ask of the steps?",
+        "es": "Alguien ha escrito `list.map(f).map(g).map(h)`, para una lista de 4 elementos. Escríbelo con `later`, `mapLater` y `now`. ¿Cuántas listas nuevas hace `map` en cada versión? ¿Cuántas veces se llama a `f`? ¿Qué le pasa al primer elemento en la segunda versión antes de que le toque al segundo? ¿Y qué tenemos que pedirles a los pasos?"
       },
       "solution": {
-        "en": "`now(mapLater(mapLater(mapLater(later(list), f), g), h))`. The first version makes 3 lists, and the second makes 1. Each version calls `f` 4 times. In the second version the first item goes through `f`, `g` and `h` before the second item starts. The steps must be pure, because the order of the calls is different.",
-        "es": "`now(mapLater(mapLater(mapLater(later(list), f), g), h))`. La primera versión crea 3 listas, y la segunda crea 1. Cada versión llama a `f` 4 veces. En la segunda versión el primer elemento pasa por `f`, `g` y `h` antes de que empiece el segundo. Los pasos deben ser puros, porque el orden de las llamadas es distinto."
+        "en": "`now(mapLater(mapLater(mapLater(later(list), f), g), h))`. The old version makes 3 lists, and this one makes 1. In both, `f` is called 4 times, so we don't save any work inside the steps. But here the first item goes through `f`, `g` and `h` before the second begins. That's why the steps have to be pure: if they print or change something, the order becomes visible.",
+        "es": "`now(mapLater(mapLater(mapLater(later(list), f), g), h))`. La versión antigua hace 3 listas, y esta hace 1. En las dos se llama a `f` 4 veces, así que no ahorramos trabajo dentro de los pasos. Pero aquí el primer elemento pasa por `f`, `g` y `h` antes de que empiece el segundo. Por eso los pasos tienen que ser puros: si muestran o cambian algo, el orden se nota."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the version with `mapLater`. Counts 3 lists and 1 list. Says that the number of calls is equal. Asks for pure steps.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la versión con `mapLater`. Cuenta 3 listas y 1 lista. Dice que el número de llamadas es igual. Pide pasos puros."
+        "en": "A complete answer does four things. You write the version that waits. You compare the numbers of new lists. You compare how often `f` is called. You say what the steps may not do.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes la versión que espera. Comparas los números de listas nuevas. Comparas cuántas veces se llama a `f`. Dices qué no pueden hacer los pasos."
       },
       "fixtures": [
         "M30-LATER-LIST-COUNT",
@@ -6509,8 +6509,8 @@
       ],
       "hints": [
         {
-          "en": "Only `now` makes a list.",
-          "es": "Solo `now` crea una lista."
+          "en": "`mapLater` only makes a note. Who does the work?",
+          "es": "`mapLater` solo toma nota. ¿Quién hace el trabajo?"
         }
       ]
     },
@@ -6536,16 +6536,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The rule `double = (cents: number) => cents * 2` works in cents. A screen gives whole euros as a number, and it wants a text such as `600 cents`. Write `dimap(before, after)(rule)`. Give `before` and `after`. Calculate the result for 3 euros. Say why `before` has the opposite direction from `after`.",
-        "es": "La regla `double = (cents: number) => cents * 2` trabaja en céntimos. Una pantalla da euros enteros como número y quiere un texto como `600 cents`. Escribe `dimap(before, after)(rule)`. Da `before` y `after`. Calcula el resultado con 3 euros. Di por qué `before` tiene la dirección contraria a `after`."
+        "en": "The rule `double = (cents: number) => cents * 2` only knows cents. A screen hands you whole euros as a number and would like to show a text such as `600 cents`. Write `dimap(before, after)(rule)`. What are `before` and `after` here? What comes out for 3 euros? And why does `before` go against the direction of the arrow, while `after` goes along with it?",
+        "es": "La regla `double = (cents: number) => cents * 2` solo sabe de céntimos. Una pantalla te da euros enteros como número y querría mostrar un texto como `600 cents`. Escribe `dimap(before, after)(rule)`. ¿Qué son aquí `before` y `after`? ¿Qué sale con 3 euros? ¿Y por qué `before` va en contra de la dirección de la flecha, mientras que `after` va a favor?"
       },
       "solution": {
-        "en": "`dimap(before, after)(rule)` is `(a) => after(rule(before(a)))`. `before` is `(euros) => euros * 100`, and `after` is `(cents) => `${cents} cents``. For 3 euros: 300, 600, `600 cents`. The new input type is the input of `before`, and the new output type is the output of `after`. A function is contravariant in its input and covariant in its output.",
-        "es": "`dimap(before, after)(rule)` es `(a) => after(rule(before(a)))`. `before` es `(euros) => euros * 100`, y `after` es `(cents) => `${cents} cents``. Con 3 euros: 300, 600, `600 cents`. El nuevo tipo de entrada es la entrada de `before`, y el nuevo tipo de salida es la salida de `after`. Una función es contravariante en su entrada y covariante en su salida."
+        "en": "`dimap(before, after)(rule)` is `(a) => after(rule(before(a)))`. Here `before` is `(euros) => euros * 100`, and `after` is `(cents) => `${cents} cents``. For 3 euros it goes 300, 600, `600 cents`. Why the two directions? What you want to put in has to be turned into what the rule takes, so `before` leads up to the rule. `after` leads away from it. In other words, a function is contravariant in its input and covariant in its output.",
+        "es": "`dimap(before, after)(rule)` es `(a) => after(rule(before(a)))`. Aquí `before` es `(euros) => euros * 100`, y `after` es `(cents) => `${cents} cents``. Con 3 euros va 300, 600, `600 cents`. ¿Por qué las dos direcciones? Lo que quieres meter hay que convertirlo en lo que acepta la regla, así que `before` lleva hasta la regla. `after` sale de ella. Dicho de otro modo, una función es contravariante en su entrada y covariante en su salida."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the three calls in order. Changes euros into cents. Makes the text. Explains the two directions.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe las tres llamadas en orden. Cambia euros a céntimos. Crea el texto. Explica las dos direcciones."
+        "en": "A complete answer does four things. You call the three functions in the right order. You turn the euros into something the rule understands. You turn the result into what the screen would like. You explain why the two ends behave differently.",
+        "es": "Una respuesta completa hace cuatro cosas. Llamas a las tres funciones en el orden correcto. Conviertes los euros en algo que la regla entiende. Conviertes el resultado en lo que querría la pantalla. Explicas por qué los dos extremos se comportan de forma distinta."
       },
       "fixtures": [
         "M30-DIMAP-THREE-EUROS",
@@ -6553,8 +6553,8 @@
       ],
       "hints": [
         {
-          "en": "Which function runs first?",
-          "es": "¿Qué función se ejecuta primero?"
+          "en": "Follow the 3 euros. Which function sees them first?",
+          "es": "Sigue los 3 euros. ¿Qué función los ve primero?"
         }
       ]
     },

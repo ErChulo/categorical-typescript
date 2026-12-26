@@ -127,16 +127,16 @@
   },
   "objectives": [
     {
-      "en": "Represent a list by a function that waits for the last step.",
-      "es": "Representar una lista con una función que espera el último paso."
+      "en": "Hold a list as a function that's still waiting for its last step.",
+      "es": "Tener una lista como una función que todavía espera su último paso."
     },
     {
-      "en": "Join many `map` calls into one pass.",
-      "es": "Unir muchas llamadas a `map` en un solo recorrido."
+      "en": "Turn many `map` calls into a single walk.",
+      "es": "Convertir muchas llamadas a `map` en un solo recorrido."
     },
     {
-      "en": "Change the input and the output of a rule with `dimap`.",
-      "es": "Cambiar la entrada y la salida de una regla con `dimap`."
+      "en": "Fit a rule to other inputs and outputs with `dimap`.",
+      "es": "Adaptar una regla a otras entradas y salidas con `dimap`."
     }
   ],
   "sections": [
@@ -147,38 +147,38 @@
       },
       "paragraphs": [
         {
-          "en": "Three small functions are easy to read and easy to test. Three walks through a very long list are not free.",
-          "es": "Tres funciones pequeñas son fáciles de leer y de probar. Tres recorridos de una lista muy larga no son gratis."
+          "en": "You're going to the shops. You buy bread, carry it home, and go out again for milk. Then again for eggs. Nobody does that. You make a list first and go once. Yet that's how we often treat a long list of numbers.",
+          "es": "Vas a la compra. Compras pan, lo llevas a casa y vuelves a salir a por leche. Y otra vez, a por huevos. Eso no lo hace nadie. Primero haces una lista y vas una sola vez. Y, sin embargo, así tratamos a menudo una larga lista de números."
         },
         {
           "en": "The rule (fictional): \"For each pension in the list, add 2 percent, then subtract a fee of 150 cents, and then make a line of text in euros. A part of a cent is removed after the 2 percent. The list can have a million pensions.\"",
-          "es": "La regla (ficticia): «A cada pensión de la lista, suma el 2 por ciento, después resta una comisión de 150 céntimos, y después crea una línea de texto en euros. Se elimina la parte de un céntimo después del 2 por ciento. La lista puede tener un millón de pensiones»."
+          "es": "La regla (ficticia): «Para cada pensión de la lista, añade el 2 por ciento, después resta una comisión de 150 céntimos y después haz una línea de texto en euros. Se quita la parte de céntimo que sobre después del 2 por ciento. La lista puede tener un millón de pensiones»."
         },
         {
-          "en": "The three steps are separate rules with separate tests. The program must not make two lists that nobody needs.",
-          "es": "Los tres pasos son reglas separadas con pruebas separadas. El programa no debe crear dos listas que nadie necesita."
+          "en": "We'd like to keep three little functions, because each is easy to read and to test. But we don't want to build two lists of a million numbers that nobody will ever look at.",
+          "es": "Nos gustaría conservar tres funciones pequeñas, porque cada una es fácil de leer y de probar. Pero no queremos construir dos listas de un millón de números que nadie va a mirar jamás."
         }
       ]
     },
     {
       "heading": {
-        "en": "Three `map` calls in a row",
-        "es": "Tres `map` seguidos"
+        "en": "Three trips to the shop",
+        "es": "Tres viajes a la tienda"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is `list.map(raise).map(subtractFee).map(line)`. It is clear and correct, and it makes three lists. For most lists this is fine.",
-          "es": "La solución simple es `list.map(raise).map(subtractFee).map(line)`. Es clara y correcta, y crea tres listas. Con la mayoría de las listas está bien."
+          "en": "`list.map(raise).map(subtractFee).map(line)`. You can read it aloud, and it's correct. It makes three lists on the way. For most lists that doesn't bother anybody, so please don't speed up what isn't slow.",
+          "es": "`list.map(raise).map(subtractFee).map(line)`. Se puede leer en voz alta, y es correcto. Por el camino hace tres listas. Con la mayoría de las listas eso no le molesta a nadie, así que, por favor, no optimices lo que no es lento."
         },
         {
-          "en": "By hand you can write one `map` with the three calls inside. But if the steps come from different parts of the program, no place has all three.",
-          "es": "A mano puedes escribir un `map` con las tres llamadas dentro. Pero si los pasos vienen de partes distintas del programa, ningún lugar tiene los tres."
+          "en": "If it is slow, you can write a single `map` by hand, with the three calls inside. But what if the steps come from three different corners of the program? Then there's no place where you could write them down together.",
+          "es": "Si es lento, puedes escribir a mano un solo `map` con las tres llamadas dentro. Pero ¿y si los pasos vienen de tres rincones distintos del programa? Entonces no hay ningún sitio donde escribirlos juntos."
         }
       ],
       "predict": {
         "question": {
-          "en": "The list has two pensions. In the simple solution, `raise` stops with an error at the second one. Did the program make the line of text for the first pension before it stopped?",
-          "es": "La lista tiene dos pensiones. En la solución simple, `raise` para con un error en la segunda. ¿Hizo el programa la línea de texto de la primera pensión antes de parar?"
+          "en": "There are two pensions in the list, and `raise` breaks off with an error at the second. Had the line of text for the first one been made by then?",
+          "es": "En la lista hay dos pensiones, y `raise` se interrumpe con un error en la segunda. ¿Se había hecho ya la línea de texto de la primera?"
         },
         "options": [
           {
@@ -188,8 +188,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The first `map` must finish the full list before the next `map` starts.",
-              "es": "El primer `map` debe terminar la lista completa antes de que empiece el siguiente `map`."
+              "en": "The first `map` wants to go through the whole list before the next one may begin.",
+              "es": "El primer `map` quiere recorrer la lista entera antes de que el siguiente pueda empezar."
             }
           },
           {
@@ -199,8 +199,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The program was still in the first walk. With one pass, the first line is made before the error.",
-              "es": "El programa estaba todavía en el primer recorrido. Con una sola pasada, la primera línea se hace antes del error."
+              "en": "Right. We were still on the first trip. If each pension went through all three steps before the next, the first line would exist already.",
+              "es": "Eso es. Todavía estábamos en el primer viaje. Si cada pensión pasara por los tres pasos antes de la siguiente, la primera línea ya existiría."
             }
           }
         ]
@@ -208,31 +208,31 @@
     },
     {
       "heading": {
-        "en": "Yoneda in code",
-        "es": "Yoneda en código"
+        "en": "A list that asks: and then?",
+        "es": "Una lista que pregunta: ¿y después?"
       },
       "paragraphs": [
         {
-          "en": "A `Later<A>` is a function that asks: \"What is your last step `A → R`?\" Then it gives the list of `R`. It must work for each type `R`: `<R>(last: (a: A) => R) => readonly R[]`.",
-          "es": "Un `Later<A>` es una función que pregunta: «¿Cuál es tu último paso `A → R`?» Después da la lista de `R`. Debe trabajar con cualquier tipo `R`: `<R>(last: (a: A) => R) => readonly R[]`."
+          "en": "Here's a strange idea. Don't hand over the list, but a function that says: \"Tell me what you want to do with each item, and I'll give you the finished result.\" That's a `Later<A>`. It has to work whatever you want to do, so for every type `R`: `<R>(last: (a: A) => R) => readonly R[]`.",
+          "es": "Aquí va una idea extraña. No entregues la lista, sino una función que dice: «Dime qué quieres hacer con cada elemento y te doy el resultado terminado». Eso es un `Later<A>`. Tiene que funcionar con cualquier cosa que quieras hacer, así que para todo tipo `R`: `<R>(last: (a: A) => R) => readonly R[]`."
         },
         {
-          "en": "`later(list)` waits: it does not walk. `now(x)` gives the identity as the last step, and you get the list. The Yoneda lemma says that these two forms have the same information, for each functor and not only for lists.",
-          "es": "`later(list)` espera: no recorre. `now(x)` da la identidad como último paso, y recibes la lista. El lema de Yoneda dice que estas dos formas tienen la misma información, con cualquier funtor y no solo con listas."
+          "en": "Is that still the list? Yes. If you want it back, say \"just give me each item as it is\". That's `now(x)`. And from a list you make such a function with `later(list)`. Nothing is lost on the way there or back. That this always works, for every functor and not only for lists, is known as the **Yoneda lemma**, and it's among the most famous results of category theory. You've just used it to make a shopping list.",
+          "es": "¿Sigue siendo eso la lista? Sí. Si la quieres de vuelta, di «dame cada elemento tal cual». Eso es `now(x)`. Y de una lista haces una función así con `later(list)`. Ni a la ida ni a la vuelta se pierde nada. Que esto funcione siempre, con cualquier funtor y no solo con listas, se conoce como el **lema de Yoneda**, y es de los resultados más famosos de la teoría de categorías. Tú lo acabas de usar para hacer la lista de la compra."
         },
         {
-          "en": "`mapLater(x, f)` does not walk. It only puts `f` before the last step. After three calls, `now` walks one time with the composed function.",
-          "es": "`mapLater(x, f)` no recorre. Solo pone `f` antes del último paso. Después de tres llamadas, `now` recorre una vez con la función compuesta."
+          "en": "Because now watch what `mapLater(x, f)` does: nothing at all. It only makes a note that `f` comes before whatever you ask for later. After three steps you have three notes, and still no trip to the shop. Only `now` goes, once, and does all three things on the way.",
+          "es": "Porque mira ahora lo que hace `mapLater(x, f)`: nada de nada. Solo toma nota de que `f` va antes de lo que pidas más tarde. Después de tres pasos tienes tres notas, y todavía ningún viaje a la tienda. Solo `now` sale, una vez, y hace las tres cosas por el camino."
         },
         {
-          "en": "A function has two ends. `dimap(before, after)(rule)` changes the input with `before` and the output with `after`. The input goes backward and the output goes forward, as in lesson 18.1. So a rule in cents can serve a screen in euros.",
-          "es": "Una función tiene dos extremos. `dimap(before, after)(rule)` cambia la entrada con `before` y la salida con `after`. La entrada va hacia atrás y la salida va hacia delante, como en la lección 18.1. Por eso una regla en céntimos puede servir a una pantalla en euros."
+          "en": "One more useful thing. A function has two ends, so you can fit something to each. `dimap(before, after)(rule)` prepares the input with `before` and finishes the output with `after`. The input goes backwards, against the arrow, as you saw in lesson 18.1. So a rule that only knows cents can serve a screen that only knows euros.",
+          "es": "Una cosa útil más. Una función tiene dos extremos, así que puedes encajar algo en cada uno. `dimap(before, after)(rule)` prepara la entrada con `before` y remata la salida con `after`. La entrada va hacia atrás, contra la flecha, como viste en la lección 18.1. Así, una regla que solo sabe de céntimos puede servir a una pantalla que solo sabe de euros."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The rule `raise` knows only cents. Path 1 goes into cents, applies the rule, and makes the text. Path 2 is the one function that `dimap` gives: `raiseEuros`.",
-          "es": "La regla `raise` conoce solo céntimos. El camino 1 pasa a céntimos, aplica la regla y hace el texto. El camino 2 es la única función que da `dimap`: `raiseEuros`."
+          "en": "`raise` only understands cents. Path 1 changes the euros into cents, applies the rule and writes the text. Path 2 is the single function that `dimap` makes of it: `raiseEuros`.",
+          "es": "`raise` solo entiende céntimos. El camino 1 cambia los euros a céntimos, aplica la regla y escribe el texto. El camino 2 es la única función que `dimap` hace con todo eso: `raiseEuros`."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -340,8 +340,8 @@
         ],
         "check": {
           "question": {
-            "en": "A new screen gives the pension as a text, `'1000'`, and not as a number. Which part of `dimap(before, after)(rule)` do you change?",
-            "es": "Una pantalla nueva da la pensión como un texto, `'1000'`, y no como un número. ¿Qué parte de `dimap(before, after)(rule)` cambias?"
+            "en": "A new screen sends the pension as a text, `'1000'`, and not as a number. Which part of `dimap(before, after)(rule)` do you change?",
+            "es": "Una pantalla nueva manda la pensión como texto, `'1000'`, y no como número. ¿Qué parte de `dimap(before, after)(rule)` cambias?"
           },
           "options": [
             {
@@ -351,8 +351,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Only the input is different. The rule still gets cents, and the text at the end is the same.",
-                "es": "Solo la entrada es distinta. La regla recibe todavía céntimos, y el texto del final es el mismo."
+                "en": "Right. Only what comes in is different. The rule still gets its cents, and the text at the end stays as it was.",
+                "es": "Eso es. Solo es distinto lo que entra. La regla sigue recibiendo sus céntimos, y el texto del final queda como estaba."
               }
             },
             {
@@ -362,8 +362,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`after` makes the output. The output did not change.",
-                "es": "`after` hace la salida. La salida no ha cambiado."
+                "en": "`after` looks after what comes out, and that hasn't changed.",
+                "es": "`after` se ocupa de lo que sale, y eso no ha cambiado."
               }
             },
             {
@@ -373,8 +373,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "Then the rule must know the screen, and its tests change too.",
-                "es": "Entonces la regla debe conocer la pantalla, y sus pruebas también cambian."
+                "en": "Then the rule would have to know about screens, and you'd have to test it again.",
+                "es": "Entonces la regla tendría que saber de pantallas, y tendrías que volver a probarla."
               }
             }
           ]
@@ -383,21 +383,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "The same result, in another order",
+        "es": "El mismo resultado, en otro orden"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that each step fits the step before it. It does not count the walks.",
-          "es": "El compilador comprueba que cada paso encaje con el anterior. No cuenta los recorridos."
+          "en": "The compiler checks that each step fits on to the one before. How often you go through the list isn't its business.",
+          "es": "El compilador comprueba que cada paso encaje con el anterior. Cuántas veces recorres la lista no es asunto suyo."
         },
         {
-          "en": "The tests compare the results and record the order of the calls. With three `map` calls, step 1 runs for all the items first. With `Later`, each item goes through all the steps.",
-          "es": "Las pruebas comparan los resultados y registran el orden de las llamadas. Con tres `map`, el paso 1 se ejecuta primero con todos los elementos. Con `Later`, cada elemento pasa por todos los pasos."
+          "en": "So the tests keep a diary. With three `map` calls, all the items go through step one, then all of them through step two. With `Later`, the first item goes all the way, and then the second.",
+          "es": "Así que las pruebas llevan un diario. Con tres llamadas a `map`, todos los elementos pasan por el paso uno y después todos por el paso dos. Con `Later`, el primer elemento va hasta el final, y después el segundo."
         },
         {
-          "en": "The proof that the results are equal uses the composition law of module 23: `map(g)` after `map(f)` is `map` of the composition. `now(mapLater(mapLater(later(list), f), g))` is `list.map((a) => g(f(a)))`, and this is `list.map(f).map(g)`. The law needs pure steps. If a step writes to the screen, the order of the writes changes.",
-          "es": "La demostración de que los resultados son iguales usa la ley de composición del módulo 23: `map(g)` después de `map(f)` es `map` de la composición. `now(mapLater(mapLater(later(list), f), g))` es `list.map((a) => g(f(a)))`, y esto es `list.map(f).map(g)`. La ley necesita pasos puros. Si un paso escribe en la pantalla, cambia el orden de las escrituras."
+          "en": "That the result is the same follows from the second law of functors, from module 23: two `map` calls in a row are one `map` with the composed function. `now(mapLater(mapLater(later(list), f), g))` is `list.map((a) => g(f(a)))`, and by the law that's `list.map(f).map(g)`. Read the small print, though: the law is about pure functions. If a step writes something on the screen, you'll notice the difference, because the lines come out in another order.",
+          "es": "Que el resultado sea el mismo se sigue de la segunda ley de los funtores, del módulo 23: dos llamadas a `map` seguidas son un solo `map` con la función compuesta. `now(mapLater(mapLater(later(list), f), g))` es `list.map((a) => g(f(a)))`, y por la ley eso es `list.map(f).map(g)`. Pero lee la letra pequeña: la ley habla de funciones puras. Si un paso escribe algo en la pantalla, notarás la diferencia, porque las líneas salen en otro orden."
         }
       ],
       "evidence": [
@@ -409,8 +409,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare three lists with one pass.",
-      "es": "Continúa en pension-lab. Compara tres listas con un recorrido."
+      "en": "In `pension-lab`, collect the steps first, and then go once.",
+      "es": "En `pension-lab`, reúne primero los pasos y ve después una sola vez."
     },
     "steps": [
       {
@@ -418,7 +418,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -427,8 +427,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`toFixed(2)` writes a number with two decimals. Each `map` makes a new list.",
-          "es": "`toFixed(2)` escribe un número con dos decimales. Cada `map` crea una lista nueva."
+          "en": "`toFixed(2)` writes a number with two decimals. Count the lists in `simpleLines`.",
+          "es": "`toFixed(2)` escribe un número con dos decimales. Cuenta las listas de `simpleLines`."
         }
       },
       {
@@ -436,8 +436,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Only `now` walks the list. `raiseEuros` uses the rule in cents.",
-          "es": "Solo `now` recorre la lista. `raiseEuros` usa la regla en céntimos."
+          "en": "In `lines`, nothing happens until `now`. And in the last line, `raise` learns about euros without knowing it.",
+          "es": "En `lines` no pasa nada hasta que llega `now`. Y en la última línea, `raise` aprende a tratar con euros sin saberlo."
         }
       },
       {
@@ -445,8 +445,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three marked lines are expected errors.",
-          "es": "Las tres líneas marcadas son errores esperados."
+          "en": "Three errors on purpose. The second is a `Later` that would only work for numbers.",
+          "es": "Tres errores a propósito. El segundo es un `Later` que solo funcionaría con números."
         }
       },
       {
@@ -454,8 +454,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "`calls.splice(0)` gives the recorded calls and makes the list empty. This test shows the one pass.",
-          "es": "`calls.splice(0)` da las llamadas registradas y vacía la lista. Esta prueba muestra el único recorrido."
+          "en": "The third test is the diary. `calls.splice(0)` takes out everything that has been written down and leaves an empty page.",
+          "es": "La tercera prueba es el diario. `calls.splice(0)` saca todo lo que hay apuntado y deja una página en blanco."
         }
       },
       {
@@ -463,8 +463,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -483,34 +483,34 @@
     {
       "id": "M30.L2.P1",
       "question": {
-        "en": "How many times does `mapLater(mapLater(later(list), f), g)` call `f` before you call `now`? And after, for a list of 3?",
-        "es": "¿Cuántas veces llama `mapLater(mapLater(later(list), f), g)` a `f` antes de llamar a `now`? ¿Y después, con una lista de 3?"
+        "en": "You've written `mapLater(mapLater(later(list), f), g)` for a list of 3. How often has `f` been called so far? And after `now`?",
+        "es": "Has escrito `mapLater(mapLater(later(list), f), g)` para una lista de 3. ¿Cuántas veces se ha llamado a `f` hasta ahora? ¿Y después de `now`?"
       },
       "answer": {
-        "en": "Before `now`: 0 times. `mapLater` only builds functions. After `now`: 3 times, one for each item.",
-        "es": "Antes de `now`: 0 veces. `mapLater` solo construye funciones. Después de `now`: 3 veces, una con cada elemento."
+        "en": "So far 0 times. Up to now there are only notes. After `now` it's 3 times, once for each item.",
+        "es": "Hasta ahora, 0 veces. De momento solo hay notas. Después de `now` son 3 veces, una por elemento."
       }
     },
     {
       "id": "M30.L2.P2",
       "question": {
-        "en": "You call `now(x)` two times for the same `x`. What occurs? Is this a problem for pure steps?",
-        "es": "Llamas dos veces a `now(x)` con la misma `x`. ¿Qué ocurre? ¿Es un problema con pasos puros?"
+        "en": "You call `now(x)` twice, with the same `x`. What happens? Is it a problem if the steps are pure?",
+        "es": "Llamas a `now(x)` dos veces, con el mismo `x`. ¿Qué pasa? ¿Es un problema si los pasos son puros?"
       },
       "answer": {
-        "en": "The program walks the list and runs all the steps again. The results are equal, but you pay the time two times. Keep the list from the first call.",
-        "es": "El programa recorre la lista y ejecuta otra vez todos los pasos. Los resultados son iguales, pero pagas el tiempo dos veces. Guarda la lista de la primera llamada."
+        "en": "It goes through the list twice and does all the work twice. The result is the same both times, so nothing is wrong, just slower. This idea was meant to save time, so keep the list that you got the first time.",
+        "es": "Recorre la lista dos veces y hace dos veces todo el trabajo. El resultado es el mismo las dos veces, así que no hay nada mal, solo va más lento. La idea era ahorrar tiempo, así que guarda la lista que obtuviste la primera vez."
       }
     },
     {
       "id": "M30.L2.P3",
       "question": {
-        "en": "New fictional rule: \"A screen sends the pension as a text in cents, such as `100000`, and shows the raised pension as a number of cents.\" Use `dimap` with `raise`. What is missing for a wrong text?",
-        "es": "Regla ficticia nueva: «Una pantalla envía la pensión como texto en céntimos, como `100000`, y muestra la pensión aumentada como un número de céntimos». Usa `dimap` con `raise`. ¿Qué falta para un texto incorrecto?"
+        "en": "A new fictional rule: \"A screen sends the pension as a text in cents, such as `100000`, and shows the raised pension as a number of cents.\" Use `dimap` with `raise`. And what happens if the text is wrong?",
+        "es": "Una nueva regla ficticia: «Una pantalla manda la pensión como un texto en céntimos, como `100000`, y muestra la pensión aumentada como un número de céntimos». Usa `dimap` con `raise`. ¿Y qué pasa si el texto está mal?"
       },
       "answer": {
-        "en": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`. For `100000` it gives 102000. For a wrong text such as `x`, `Number` gives `NaN`, and the rule gives `NaN`. For an empty text, `Number` gives 0, and nobody sees the mistake. So check the text first, as in lesson 28.2, and call the rule only with a correct number.",
-        "es": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`. Con `100000` da 102000. Con un texto incorrecto como `x`, `Number` da `NaN`, y la regla da `NaN`. Con un texto vacío, `Number` da 0, y nadie ve el error. Por eso comprueba primero el texto, como en la lección 28.2, y llama a la regla solo con un número correcto."
+        "en": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`, and for `100000` you get 102000. If the text is `x`, `Number` gives `NaN`, and `NaN` comes out at the end too. An empty text is worse: `Number` makes 0 of it, and nobody notices a thing. So check the text first, as in lesson 28.2, and only trouble the rule with a real number.",
+        "es": "`dimap((text: string) => Number(text), (cents: number) => cents)(raise)`, y con `100000` obtienes 102000. Si el texto es `x`, `Number` da `NaN`, y al final también sale `NaN`. Un texto vacío es peor: `Number` lo convierte en 0, y nadie nota nada. Así que comprueba primero el texto, como en la lección 28.2, y molesta a la regla solo con un número de verdad."
       }
     }
   ]
