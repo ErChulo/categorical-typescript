@@ -9999,12 +9999,12 @@
         {
           "id": "sum-of-folders",
           "title": {
-            "en": "Add the pages of a file",
-            "es": "Suma las páginas de un expediente"
+            "en": "Folders in folders",
+            "es": "Carpetas dentro de carpetas"
           },
           "prompt": {
-            "en": "Fictional rule: \"A folder has a number of pages and can contain other folders. The size of a folder is its pages and the size of all the folders in it.\" Write the type `Folder` and the function `size`. Calculate `size` for a folder of 5 pages that contains a folder of 3 pages and a folder of 2 pages. The folder of 2 pages contains a folder of 4 pages. Say why the function ends.",
-            "es": "Regla ficticia: «Una carpeta tiene un número de páginas y puede contener otras carpetas. El tamaño de una carpeta es la suma de sus páginas y del tamaño de todas las carpetas que contiene». Escribe el tipo `Folder` y la función `size`. Calcula `size` de una carpeta de 5 páginas que contiene una carpeta de 3 páginas y una carpeta de 2 páginas. La carpeta de 2 páginas contiene una carpeta de 4 páginas. Di por qué termina la función."
+            "en": "A fictional rule says: \"A folder has a number of pages and can contain other folders. The size of a folder is its pages and the size of all the folders in it.\" Write the type `Folder` and the function `size`. Then try it on a folder of 5 pages that contains a folder of 3 pages and a folder of 2 pages, where the folder of 2 pages contains one more, of 4 pages. And why doesn't your function go on for ever?",
+            "es": "Una regla ficticia dice: «Una carpeta tiene un número de páginas y puede contener otras carpetas. El tamaño de una carpeta es sus páginas y el tamaño de todas las carpetas que hay en ella». Escribe el tipo `Folder` y la función `size`. Pruébala después con una carpeta de 5 páginas que contiene una carpeta de 3 páginas y otra de 2, donde la de 2 páginas contiene una más, de 4 páginas. ¿Y por qué tu función no sigue para siempre?"
           },
           "bankItemIds": [
             "B-MA03-0011"
@@ -10014,32 +10014,32 @@
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Writes a list of folders in the folder.",
-                "es": "Escribe una lista de carpetas en la carpeta."
+                "en": "You write a type in which a folder has a list of folders.",
+                "es": "Escribes un tipo en el que una carpeta tiene una lista de carpetas."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Calls `size` for each inner folder.",
-                "es": "Llama a `size` en cada carpeta interior."
+                "en": "You let `size` call itself for every folder inside.",
+                "es": "Dejas que `size` se llame a sí misma con cada carpeta de dentro."
               }
             },
             {
               "id": "result",
               "points": 5,
               "text": {
-                "en": "Calculates the total.",
-                "es": "Calcula el total."
+                "en": "You add up the example correctly, down to the deepest folder.",
+                "es": "Sumas bien el ejemplo, hasta la carpeta más profunda."
               }
             },
             {
               "id": "end",
               "points": 5,
               "text": {
-                "en": "Explains why the function ends.",
-                "es": "Explica por qué termina la función."
+                "en": "You say what stops the function in the end.",
+                "es": "Dices qué detiene la función al final."
               }
             }
           ],
@@ -10047,34 +10047,50 @@
             {
               "id": "folder-size",
               "prompt": {
-                "en": "Give the size, in pages, of the folder in the text.",
-                "es": "Da el tamaño, en páginas, de la carpeta del texto."
+                "en": "What's the size of the folder in the text, in pages?",
+                "es": "¿Qué tamaño tiene la carpeta del texto, en páginas?"
               },
               "answers": [
                 "14"
-              ]
+              ],
+              "hint": {
+                "en": "Begin with the folder that sits deepest, and work your way out.",
+                "es": "Empieza por la carpeta que está más al fondo y ve saliendo."
+              },
+              "why": {
+                "en": "The folder of 2 pages counts for 2 + 4 = 6. Then 5 + 3 + 6 = 14.",
+                "es": "La carpeta de 2 páginas cuenta como 2 + 4 = 6. Después, 5 + 3 + 6 = 14."
+              }
             },
             {
               "id": "folder-two-level-size",
               "prompt": {
-                "en": "A wrong function adds only the pages of the folder and of the folders directly in it. Which result does it give? Give a number.",
-                "es": "Una función incorrecta suma solo las páginas de la carpeta y de las carpetas que están directamente en ella. ¿Qué resultado da? Da un número."
+                "en": "A wrong function adds only the pages of the folder itself and of the folders directly in it. What does it give?",
+                "es": "Una función equivocada suma solo las páginas de la propia carpeta y de las que hay directamente en ella. ¿Qué da?"
               },
               "answers": [
                 "10"
-              ]
+              ],
+              "hint": {
+                "en": "Which folder does it never open?",
+                "es": "¿Qué carpeta no abre nunca?"
+              },
+              "why": {
+                "en": "5 + 3 + 2 = 10. The 4 pages at the third level are missing, and no error appears.",
+                "es": "5 + 3 + 2 = 10. Faltan las 4 páginas del tercer nivel, y no aparece ningún error."
+              }
             }
           ]
         },
         {
           "id": "type-of-a-change",
           "title": {
-            "en": "Write the type of a change",
-            "es": "Escribe el tipo de un cambio"
+            "en": "What may be corrected, and what may not",
+            "es": "Lo que se puede corregir y lo que no"
           },
           "prompt": {
-            "en": "Fictional rule: \"The office can change the city and the telephone of a contact, but not the number.\" Let `interface Contact { id: string; city: string; phone: string }`. Write `ContactChange` with utility types. Write `apply(contact, change)`, which keeps the old value when the change has no value. Say what `{ ...contact, ...change }` does with `{ city: undefined }`.",
-            "es": "Regla ficticia: «La oficina puede cambiar la ciudad y el teléfono de un contacto, pero no el número». Sea `interface Contact { id: string; city: string; phone: string }`. Escribe `ContactChange` con tipos de utilidad. Escribe `apply(contact, change)`, que conserva el valor antiguo cuando el cambio no tiene valor. Di qué hace `{ ...contact, ...change }` con `{ city: undefined }`."
+            "en": "A fictional rule says: \"The office can change the city and the telephone of a contact, but not the number.\" The type is `interface Contact { id: string; city: string; phone: string }`. Build `ContactChange` out of it with utility types. Then write `apply(contact, change)`, which keeps the old value wherever the change brings none. And here's a trap: what does `{ ...contact, ...change }` do when the change is `{ city: undefined }`?",
+            "es": "Una regla ficticia dice: «La oficina puede cambiar la ciudad y el teléfono de un contacto, pero no el número». El tipo es `interface Contact { id: string; city: string; phone: string }`. Construye `ContactChange` a partir de él con tipos de utilidad. Escribe después `apply(contact, change)`, que conserva el valor antiguo donde el cambio no trae ninguno. Y una trampa: ¿qué hace `{ ...contact, ...change }` cuando el cambio es `{ city: undefined }`?"
           },
           "bankItemIds": [
             "B-TS14-0005"
@@ -10084,32 +10100,32 @@
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Uses `Partial` with `Pick` or `Omit`.",
-                "es": "Usa `Partial` con `Pick` u `Omit`."
+                "en": "You combine `Partial` with `Pick` or with `Omit`.",
+                "es": "Combinas `Partial` con `Pick` o con `Omit`."
               }
             },
             {
               "id": "id",
               "points": 5,
               "text": {
-                "en": "Does not permit a change of `id`.",
-                "es": "No permite un cambio de `id`."
+                "en": "You keep `id` out of the change.",
+                "es": "Dejas `id` fuera del cambio."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Keeps the old value.",
-                "es": "Conserva el valor antiguo."
+                "en": "You fall back on the old value when there's no new one.",
+                "es": "Recurres al valor antiguo cuando no hay uno nuevo."
               }
             },
             {
               "id": "undefined",
               "points": 5,
               "text": {
-                "en": "Explains the lost city.",
-                "es": "Explica la ciudad perdida."
+                "en": "You explain how the city gets lost with the three dots.",
+                "es": "Explicas cómo se pierde la ciudad con los tres puntos."
               }
             }
           ],
@@ -10117,36 +10133,52 @@
             {
               "id": "spread-lost-city",
               "prompt": {
-                "en": "What is the value of the field `city` in `{ ...{ city: 'Leon' }, ...{ city: undefined } }`?",
-                "es": "¿Cuál es el valor del campo `city` en `{ ...{ city: 'Leon' }, ...{ city: undefined } }`?"
+                "en": "What's in the field `city` of `{ ...{ city: 'Leon' }, ...{ city: undefined } }`?",
+                "es": "¿Qué hay en el campo `city` de `{ ...{ city: 'Leon' }, ...{ city: undefined } }`?"
               },
               "answers": [
                 "undefined"
-              ]
+              ],
+              "hint": {
+                "en": "The second object writes over the first. Does it have a field `city`?",
+                "es": "El segundo objeto escribe encima del primero. ¿Tiene un campo `city`?"
+              },
+              "why": {
+                "en": "The field is there, even though there's nothing in it, so it's copied over the old city.",
+                "es": "El campo está ahí, aunque dentro no haya nada, así que se copia encima de la ciudad antigua."
+              }
             },
             {
               "id": "empty-change-compiles",
               "prompt": {
-                "en": "Is the empty object `{}` assignable to `ContactChange`? Answer yes or no.",
-                "es": "¿Es el objeto vacío `{}` asignable a `ContactChange`? Responde sí o no."
+                "en": "May you use the empty object `{}` as a `ContactChange`?",
+                "es": "¿Puedes usar el objeto vacío `{}` como `ContactChange`?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "What does `Partial` do to each field?",
+                "es": "¿Qué le hace `Partial` a cada campo?"
+              },
+              "why": {
+                "en": "All its fields are optional, so a change that changes nothing is fine.",
+                "es": "Todos sus campos son opcionales, así que vale un cambio que no cambia nada."
+              }
             }
           ]
         },
         {
           "id": "fold-two-results",
           "title": {
-            "en": "Use one fold for two results",
-            "es": "Usa un plegado para dos resultados"
+            "en": "Same walk, different question",
+            "es": "El mismo recorrido, otra pregunta"
           },
           "prompt": {
-            "en": "Let `interface Team { name: string; teams: readonly Team[] }` and `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, which calculates the inner teams first. Write the function `join` for the number of teams, and the function `join` for the number of levels. Calculate the two for the team A. A contains B and C, and C contains D.",
-            "es": "Sean `interface Team { name: string; teams: readonly Team[] }` y `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, que calcula primero los equipos interiores. Escribe la función `join` para el número de equipos y la función `join` para el número de niveles. Calcula los dos con el equipo A. A contiene B y C, y C contiene D."
+            "en": "You have `interface Team { name: string; teams: readonly Team[] }` and a ready-made `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, which works out the inner teams first. Which function `join` tells you the number of teams, and which one the number of levels? Try them both on team A: it contains B and C, and C contains D.",
+            "es": "Tienes `interface Team { name: string; teams: readonly Team[] }` y un `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R` ya hecho, que calcula primero los equipos de dentro. ¿Qué función `join` te dice el número de equipos, y cuál el número de niveles? Prueba las dos con el equipo A: contiene a B y a C, y C contiene a D."
           },
           "bankItemIds": [
             "B-MA03-0012"
@@ -10156,32 +10188,32 @@
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Starts the count at 1.",
-                "es": "Empieza la cuenta en 1."
+                "en": "You let each team count itself.",
+                "es": "Dejas que cada equipo se cuente a sí mismo."
               }
             },
             {
               "id": "levels",
               "points": 5,
               "text": {
-                "en": "Uses the maximum and adds 1.",
-                "es": "Usa el máximo y suma 1."
+                "en": "You take the deepest of the inner teams and add your own level.",
+                "es": "Tomas el más profundo de los equipos de dentro y sumas tu propio nivel."
               }
             },
             {
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Gives a correct result for an empty list.",
-                "es": "Da un resultado correcto con una lista vacía."
+                "en": "Your functions also work for a team that has no teams in it.",
+                "es": "Tus funciones sirven también para un equipo que no tiene ninguno dentro."
               }
             },
             {
               "id": "values",
               "points": 5,
               "text": {
-                "en": "Calculates the two numbers for A.",
-                "es": "Calcula los dos números de A."
+                "en": "You try both functions on team A.",
+                "es": "Pruebas las dos funciones con el equipo A."
               }
             }
           ],
@@ -10189,38 +10221,54 @@
             {
               "id": "team-count",
               "prompt": {
-                "en": "How many teams are in A, with A included? Give a number.",
-                "es": "¿Cuántos equipos hay en A, incluido A? Da un número."
+                "en": "How many teams are there altogether, with A included?",
+                "es": "¿Cuántos equipos hay en total, contando a A?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "B is alone. C brings D along. And don't forget A itself.",
+                "es": "B está solo. C trae consigo a D. Y no olvides al propio A."
+              },
+              "why": {
+                "en": "B gives 1, C gives 1 + 1 = 2, and A gives 1 + 1 + 2 = 4.",
+                "es": "B da 1, C da 1 + 1 = 2, y A da 1 + 1 + 2 = 4."
+              }
             },
             {
               "id": "team-levels",
               "prompt": {
-                "en": "How many levels does A have, with A as level 1? Give a number.",
-                "es": "¿Cuántos niveles tiene A, si A es el nivel 1? Da un número."
+                "en": "How many levels does A have, if A itself is level 1?",
+                "es": "¿Cuántos niveles tiene A, si el propio A es el nivel 1?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Only the longest way down counts.",
+                "es": "Solo cuenta el camino más largo hacia abajo."
+              },
+              "why": {
+                "en": "The longest way down is A, C, D: 3 levels.",
+                "es": "El camino más largo hacia abajo es A, C, D: 3 niveles."
+              }
             }
           ]
         },
         {
           "id": "brand-the-day",
           "title": {
-            "en": "Give a number a brand",
-            "es": "Da una marca a un número"
+            "en": "A stamp for the pay day",
+            "es": "Un sello para el día de pago"
           },
           "prompt": {
-            "en": "Fictional rule: \"A pay day is a whole number from 1 to 28. A member number is a whole number from 1.\" Write two branded types and the door `payDay(value: number): PayDay | undefined`. Say which of these compile: a `PayDay` where a `number` is required, a `number` where a `PayDay` is required, and a member number where a `PayDay` is required. Give `typeof` of a `PayDay` at run time.",
-            "es": "Regla ficticia: «Un día de pago es un número entero de 1 a 28. Un número de miembro es un número entero desde 1». Escribe dos tipos con marca y la puerta `payDay(value: number): PayDay | undefined`. Di cuáles compilan: un `PayDay` donde se requiere un `number`, un `number` donde se requiere un `PayDay`, y un número de miembro donde se requiere un `PayDay`. Da `typeof` de un `PayDay` en ejecución."
+            "en": "A fictional rule says: \"A pay day is a whole number from 1 to 28. A member number is a whole number from 1.\" Write two branded types and the door `payDay(value: number): PayDay | undefined`. Then think about three uses: a `PayDay` where a `number` is wanted, a `number` where a `PayDay` is wanted, and a member number where a `PayDay` is wanted. Which of them compile? And what does `typeof` say about a `PayDay` when the program runs?",
+            "es": "Una regla ficticia dice: «Un día de pago es un número entero del 1 al 28. Un número de miembro es un número entero desde 1». Escribe dos tipos con marca y la puerta `payDay(value: number): PayDay | undefined`. Piensa después en tres usos: un `PayDay` donde se pide un `number`, un `number` donde se pide un `PayDay` y un número de miembro donde se pide un `PayDay`. ¿Cuáles compilan? ¿Y qué dice `typeof` de un `PayDay` cuando el programa se ejecuta?"
           },
           "bankItemIds": [
             "B-TS11-0008"
@@ -10230,32 +10278,32 @@
               "id": "types",
               "points": 5,
               "text": {
-                "en": "Writes two types with different brands.",
-                "es": "Escribe dos tipos con marcas distintas."
+                "en": "You write two types whose brands say different things.",
+                "es": "Escribes dos tipos cuyas marcas dicen cosas distintas."
               }
             },
             {
               "id": "door",
               "points": 5,
               "text": {
-                "en": "Checks the two limits before the assertion.",
-                "es": "Comprueba los dos límites antes de la aserción."
+                "en": "You check both limits before you put the brand on.",
+                "es": "Compruebas los dos límites antes de poner la marca."
               }
             },
             {
               "id": "direction",
               "points": 5,
               "text": {
-                "en": "Finds the one use that compiles.",
-                "es": "Encuentra el único uso que compila."
+                "en": "You work out which uses the compiler allows.",
+                "es": "Averiguas qué usos permite el compilador."
               }
             },
             {
               "id": "runtime",
               "points": 5,
               "text": {
-                "en": "Says that the brand does not exist at run time.",
-                "es": "Dice que la marca no existe en ejecución."
+                "en": "You say that nothing of the brand is left when the program runs.",
+                "es": "Dices que de la marca no queda nada cuando el programa se ejecuta."
               }
             }
           ],
@@ -10263,40 +10311,56 @@
             {
               "id": "payday-typeof",
               "prompt": {
-                "en": "Give `typeof` of a `PayDay` at run time.",
-                "es": "Da `typeof` de un `PayDay` en ejecución."
+                "en": "What does `typeof` give for a `PayDay` when the program runs?",
+                "es": "¿Qué da `typeof` con un `PayDay` cuando el programa se ejecuta?"
               },
               "answers": [
                 "number",
                 "'number'",
                 "\"number\"",
                 "`number`"
-              ]
+              ],
+              "hint": {
+                "en": "The stamp is only there for the compiler. What's the value without it?",
+                "es": "El sello solo está para el compilador. ¿Qué es el valor sin él?"
+              },
+              "why": {
+                "en": "The brand only exists in the type. What runs is an ordinary number.",
+                "es": "La marca solo existe en el tipo. Lo que se ejecuta es un número corriente."
+              }
             },
             {
               "id": "payday-uses-compile",
               "prompt": {
-                "en": "How many of the three uses compile? Give a number.",
-                "es": "¿Cuántos de los tres usos compilan? Da un número."
+                "en": "How many of the three uses compile?",
+                "es": "¿Cuántos de los tres usos compilan?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Something with a stamp can stand in for something without. And the other way round?",
+                "es": "Algo con sello puede ocupar el lugar de algo sin él. ¿Y al revés?"
+              },
+              "why": {
+                "en": "Only the first: a `PayDay` is a number and a bit more. An ordinary number has no stamp, and a member number has the wrong one.",
+                "es": "Solo el primero: un `PayDay` es un número y algo más. Un número corriente no lleva sello, y un número de miembro lleva otro."
+              }
             }
           ]
         },
         {
           "id": "law-finds-container",
           "title": {
-            "en": "Test a container with a law",
-            "es": "Prueba un contenedor con una ley"
+            "en": "Do nothing, and see what happens",
+            "es": "No hagas nada y mira qué pasa"
           },
           "prompt": {
-            "en": "Two functions have the type `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. The first is `(list, change) => list.map((a) => change(a))`. The second is `(list, change) => list.slice(1).map((a) => change(a))`. Say if the two compile. Use the identity law with `[4, 5, 6]` to find the wrong one. Explain why a test with an empty list is not sufficient.",
-            "es": "Dos funciones tienen el tipo `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. La primera es `(list, change) => list.map((a) => change(a))`. La segunda es `(list, change) => list.slice(1).map((a) => change(a))`. Di si las dos compilan. Usa la ley de identidad con `[4, 5, 6]` para encontrar la incorrecta. Explica por qué una prueba con una lista vacía no es suficiente."
+            "en": "Here are two functions, both of type `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. The first is `(list, change) => list.map((a) => change(a))`, and the second is `(list, change) => list.slice(1).map((a) => change(a))`. Do they both compile? Use the identity law with `[4, 5, 6]` to find out which one is no good. And why wouldn't a test with an empty list have been enough?",
+            "es": "Aquí hay dos funciones, las dos de tipo `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. La primera es `(list, change) => list.map((a) => change(a))`, y la segunda es `(list, change) => list.slice(1).map((a) => change(a))`. ¿Compilan las dos? Usa la ley de la identidad con `[4, 5, 6]` para descubrir cuál no sirve. ¿Y por qué no habría bastado una prueba con una lista vacía?"
           },
           "bankItemIds": [
             "B-MA05-0011"
@@ -10306,32 +10370,32 @@
               "id": "compiles",
               "points": 5,
               "text": {
-                "en": "Says that the two functions compile.",
-                "es": "Dice que las dos funciones compilan."
+                "en": "You say what the compiler thinks of either function.",
+                "es": "Dices qué opina el compilador de cada función."
               }
             },
             {
               "id": "law",
               "points": 5,
               "text": {
-                "en": "Applies the identity law.",
-                "es": "Aplica la ley de identidad."
+                "en": "You put the function that does nothing into both.",
+                "es": "Metes en ambas la función que no hace nada."
               }
             },
             {
               "id": "wrong",
               "points": 5,
               "text": {
-                "en": "Finds the function that loses an element.",
-                "es": "Encuentra la función que pierde un elemento."
+                "en": "You find the one that loses an element.",
+                "es": "Encuentras la que pierde un elemento."
               }
             },
             {
               "id": "sample",
               "points": 5,
               "text": {
-                "en": "Explains the limit of the empty list.",
-                "es": "Explica el límite de la lista vacía."
+                "en": "You explain why an empty list can't tell them apart.",
+                "es": "Explicas por qué una lista vacía no puede distinguirlas."
               }
             }
           ],
@@ -10339,26 +10403,42 @@
             {
               "id": "bad-map-length",
               "prompt": {
-                "en": "How many elements does the second function give for `[4, 5, 6]` and the identity? Give a number.",
-                "es": "¿Cuántos elementos da la segunda función con `[4, 5, 6]` y la identidad? Da un número."
+                "en": "You give the second function `[4, 5, 6]` and the identity. How many elements come out?",
+                "es": "Le das a la segunda función `[4, 5, 6]` y la identidad. ¿Cuántos elementos salen?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "What does `slice(1)` leave of a list?",
+                "es": "¿Qué deja `slice(1)` de una lista?"
+              },
+              "why": {
+                "en": "`slice(1)` starts at the second element, so you get `[5, 6]`, and the 4 is gone.",
+                "es": "`slice(1)` empieza en el segundo elemento, así que obtienes `[5, 6]`, y el 4 ha desaparecido."
+              }
             },
             {
               "id": "bad-map-compiles",
               "prompt": {
-                "en": "Does the second function compile with the given type? Answer yes or no.",
-                "es": "¿Compila la segunda función con el tipo dado? Responde sí o no."
+                "en": "Does the second function compile with this type?",
+                "es": "¿Compila la segunda función con este tipo?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "Does the type say anything about how long the list is?",
+                "es": "¿Dice el tipo algo sobre lo larga que es la lista?"
+              },
+              "why": {
+                "en": "It takes a list and gives a list of the right kind. The type doesn't say how many elements there must be, and that's why you need the law.",
+                "es": "Recibe una lista y da una lista de la clase correcta. El tipo no dice cuántos elementos debe haber, y por eso necesitas la ley."
+              }
             }
           ]
         }

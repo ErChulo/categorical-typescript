@@ -5472,16 +5472,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A folder has a number of pages and can contain other folders. The size of a folder is its pages and the size of all the folders in it.\" Write the type `Folder` and the function `size`. Calculate `size` for a folder of 5 pages that contains a folder of 3 pages and a folder of 2 pages. The folder of 2 pages contains a folder of 4 pages. Say why the function ends.",
-        "es": "Regla ficticia: «Una carpeta tiene un número de páginas y puede contener otras carpetas. El tamaño de una carpeta es la suma de sus páginas y del tamaño de todas las carpetas que contiene». Escribe el tipo `Folder` y la función `size`. Calcula `size` de una carpeta de 5 páginas que contiene una carpeta de 3 páginas y una carpeta de 2 páginas. La carpeta de 2 páginas contiene una carpeta de 4 páginas. Di por qué termina la función."
+        "en": "A fictional rule says: \"A folder has a number of pages and can contain other folders. The size of a folder is its pages and the size of all the folders in it.\" Write the type `Folder` and the function `size`. Then try it on a folder of 5 pages that contains a folder of 3 pages and a folder of 2 pages, where the folder of 2 pages contains one more, of 4 pages. And why doesn't your function go on for ever?",
+        "es": "Una regla ficticia dice: «Una carpeta tiene un número de páginas y puede contener otras carpetas. El tamaño de una carpeta es sus páginas y el tamaño de todas las carpetas que hay en ella». Escribe el tipo `Folder` y la función `size`. Pruébala después con una carpeta de 5 páginas que contiene una carpeta de 3 páginas y otra de 2, donde la de 2 páginas contiene una más, de 4 páginas. ¿Y por qué tu función no sigue para siempre?"
       },
       "solution": {
-        "en": "`interface Folder { readonly pages: number; readonly inside: readonly Folder[] }`. `size` is `folder.inside.reduce((sum, inner) => sum + size(inner), folder.pages)`. The result is 5 + 3 + (2 + 4) = 14. Each call goes to a folder one level down. A finite tree has a last level, where the list is empty, so the function ends.",
-        "es": "`interface Folder { readonly pages: number; readonly inside: readonly Folder[] }`. `size` es `folder.inside.reduce((sum, inner) => sum + size(inner), folder.pages)`. El resultado es 5 + 3 + (2 + 4) = 14. Cada llamada va a una carpeta de un nivel inferior. Un árbol finito tiene un último nivel, donde la lista está vacía, así que la función termina."
+        "en": "`interface Folder { readonly pages: number; readonly inside: readonly Folder[] }`, and `size` is `folder.inside.reduce((sum, inner) => sum + size(inner), folder.pages)`. For the example, that's 5 + 3 + (2 + 4) = 14. Why does it stop? Each call goes one level further down, and since the tree is finite, you come to folders with an empty list. There, `reduce` has nothing left to do and simply gives back the pages.",
+        "es": "`interface Folder { readonly pages: number; readonly inside: readonly Folder[] }`, y `size` es `folder.inside.reduce((sum, inner) => sum + size(inner), folder.pages)`. En el ejemplo, es 5 + 3 + (2 + 4) = 14. ¿Por qué se detiene? Cada llamada baja un nivel más y, como el árbol es finito, llegas a carpetas con la lista vacía. Ahí `reduce` ya no tiene nada que hacer y simplemente devuelve las páginas."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes a list of folders in the folder. Calls `size` for each inner folder. Calculates the total. Explains why the function ends.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe una lista de carpetas en la carpeta. Llama a `size` en cada carpeta interior. Calcula el total. Explica por qué termina la función."
+        "en": "A complete answer does four things. You write a type in which a folder has a list of folders. You let `size` call itself for every folder inside. You add up the example correctly, down to the deepest folder. You say what stops the function in the end.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un tipo en el que una carpeta tiene una lista de carpetas. Dejas que `size` se llame a sí misma con cada carpeta de dentro. Sumas bien el ejemplo, hasta la carpeta más profunda. Dices qué detiene la función al final."
       },
       "fixtures": [
         "M21-FOLDER-SIZE",
@@ -5489,8 +5489,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate the inner folders first.",
-          "es": "Calcula primero las carpetas interiores."
+          "en": "Think of one folder only, and pretend that the sizes of the folders inside are already known.",
+          "es": "Piensa en una sola carpeta y haz como si ya conocieras los tamaños de las de dentro."
         }
       ]
     },
@@ -5517,16 +5517,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"The office can change the city and the telephone of a contact, but not the number.\" Let `interface Contact { id: string; city: string; phone: string }`. Write `ContactChange` with utility types. Write `apply(contact, change)`, which keeps the old value when the change has no value. Say what `{ ...contact, ...change }` does with `{ city: undefined }`.",
-        "es": "Regla ficticia: «La oficina puede cambiar la ciudad y el teléfono de un contacto, pero no el número». Sea `interface Contact { id: string; city: string; phone: string }`. Escribe `ContactChange` con tipos de utilidad. Escribe `apply(contact, change)`, que conserva el valor antiguo cuando el cambio no tiene valor. Di qué hace `{ ...contact, ...change }` con `{ city: undefined }`."
+        "en": "A fictional rule says: \"The office can change the city and the telephone of a contact, but not the number.\" The type is `interface Contact { id: string; city: string; phone: string }`. Build `ContactChange` out of it with utility types. Then write `apply(contact, change)`, which keeps the old value wherever the change brings none. And here's a trap: what does `{ ...contact, ...change }` do when the change is `{ city: undefined }`?",
+        "es": "Una regla ficticia dice: «La oficina puede cambiar la ciudad y el teléfono de un contacto, pero no el número». El tipo es `interface Contact { id: string; city: string; phone: string }`. Construye `ContactChange` a partir de él con tipos de utilidad. Escribe después `apply(contact, change)`, que conserva el valor antiguo donde el cambio no trae ninguno. Y una trampa: ¿qué hace `{ ...contact, ...change }` cuando el cambio es `{ city: undefined }`?"
       },
       "solution": {
-        "en": "`type ContactChange = Partial<Pick<Contact, 'city' | 'phone'>>`. `Partial<Omit<Contact, 'id'>>` gives the same fields. The function is `({ ...contact, city: change.city ?? contact.city, phone: change.phone ?? contact.phone })`. The version with two spreads copies `undefined` over the old city, so the city is lost.",
-        "es": "`type ContactChange = Partial<Pick<Contact, 'city' | 'phone'>>`. `Partial<Omit<Contact, 'id'>>` da los mismos campos. La función es `({ ...contact, city: change.city ?? contact.city, phone: change.phone ?? contact.phone })`. La versión con dos copias `...` escribe `undefined` sobre la ciudad antigua, así que la ciudad se pierde."
+        "en": "`type ContactChange = Partial<Pick<Contact, 'city' | 'phone'>>`. With `Partial<Omit<Contact, 'id'>>` you get the same fields. The function is `({ ...contact, city: change.city ?? contact.city, phone: change.phone ?? contact.phone })`. If you just used the three dots twice, a change with `city: undefined` would copy this `undefined` over the old city, and the city would be gone.",
+        "es": "`type ContactChange = Partial<Pick<Contact, 'city' | 'phone'>>`. Con `Partial<Omit<Contact, 'id'>>` obtienes los mismos campos. La función es `({ ...contact, city: change.city ?? contact.city, phone: change.phone ?? contact.phone })`. Si usaras simplemente los tres puntos dos veces, un cambio con `city: undefined` copiaría ese `undefined` encima de la ciudad antigua, y la ciudad se perdería."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Uses `Partial` with `Pick` or `Omit`. Does not permit a change of `id`. Keeps the old value. Explains the lost city.",
-        "es": "Una respuesta completa cumple cuatro criterios. Usa `Partial` con `Pick` u `Omit`. No permite un cambio de `id`. Conserva el valor antiguo. Explica la ciudad perdida."
+        "en": "A complete answer does four things. You combine `Partial` with `Pick` or with `Omit`. You keep `id` out of the change. You fall back on the old value when there's no new one. You explain how the city gets lost with the three dots.",
+        "es": "Una respuesta completa hace cuatro cosas. Combinas `Partial` con `Pick` o con `Omit`. Dejas `id` fuera del cambio. Recurres al valor antiguo cuando no hay uno nuevo. Explicas cómo se pierde la ciudad con los tres puntos."
       },
       "fixtures": [
         "M21-SPREAD-LOST-CITY",
@@ -5534,8 +5534,8 @@
       ],
       "hints": [
         {
-          "en": "Select the fields first, and then make them optional.",
-          "es": "Primero elige los campos y después hazlos opcionales."
+          "en": "First choose the fields that may change. After that, make them optional.",
+          "es": "Elige primero los campos que pueden cambiar. Después, hazlos opcionales."
         }
       ]
     },
@@ -5561,16 +5561,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Let `interface Team { name: string; teams: readonly Team[] }` and `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, which calculates the inner teams first. Write the function `join` for the number of teams, and the function `join` for the number of levels. Calculate the two for the team A. A contains B and C, and C contains D.",
-        "es": "Sean `interface Team { name: string; teams: readonly Team[] }` y `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, que calcula primero los equipos interiores. Escribe la función `join` para el número de equipos y la función `join` para el número de niveles. Calcula los dos con el equipo A. A contiene B y C, y C contiene D."
+        "en": "You have `interface Team { name: string; teams: readonly Team[] }` and a ready-made `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R`, which works out the inner teams first. Which function `join` tells you the number of teams, and which one the number of levels? Try them both on team A: it contains B and C, and C contains D.",
+        "es": "Tienes `interface Team { name: string; teams: readonly Team[] }` y un `fold<R>(team: Team, join: (team: Team, results: readonly R[]) => R): R` ya hecho, que calcula primero los equipos de dentro. ¿Qué función `join` te dice el número de equipos, y cuál el número de niveles? Prueba las dos con el equipo A: contiene a B y a C, y C contiene a D."
       },
       "solution": {
-        "en": "For the number of teams: `(_team, counts) => counts.reduce((a, b) => a + b, 1)`. For the number of levels: `(_team, depths) => 1 + Math.max(0, ...depths)`. The team A has 4 teams, itself included, and 3 levels: A, C and D. The 0 in `Math.max` is necessary for a team with an empty list.",
-        "es": "Para el número de equipos: `(_team, counts) => counts.reduce((a, b) => a + b, 1)`. Para el número de niveles: `(_team, depths) => 1 + Math.max(0, ...depths)`. El equipo A tiene 4 equipos, incluido él mismo, y 3 niveles: A, C y D. El 0 de `Math.max` es necesario en un equipo con una lista vacía."
+        "en": "To count the teams, add up the results and count yourself: `(_team, counts) => counts.reduce((a, b) => a + b, 1)`. For the levels, take the deepest one and add your own: `(_team, depths) => 1 + Math.max(0, ...depths)`. Team A has 4 teams, itself included, and 3 levels: A, C and D. Don't leave out the 0 in `Math.max`. A team without teams has an empty list of depths, and the maximum of nothing at all is −∞ in JavaScript.",
+        "es": "Para contar los equipos, suma los resultados y cuéntate a ti: `(_team, counts) => counts.reduce((a, b) => a + b, 1)`. Para los niveles, toma el más profundo y suma el tuyo: `(_team, depths) => 1 + Math.max(0, ...depths)`. El equipo A tiene 4 equipos, contándose a sí mismo, y 3 niveles: A, C y D. No te dejes el 0 de `Math.max`. Un equipo sin equipos tiene una lista vacía de profundidades, y el máximo de nada en absoluto es −∞ en JavaScript."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Starts the count at 1. Uses the maximum and adds 1. Gives a correct result for an empty list. Calculates the two numbers for A.",
-        "es": "Una respuesta completa cumple cuatro criterios. Empieza la cuenta en 1. Usa el máximo y suma 1. Da un resultado correcto con una lista vacía. Calcula los dos números de A."
+        "en": "A complete answer does four things. You let each team count itself. You take the deepest of the inner teams and add your own level. Your functions also work for a team that has no teams in it. You try both functions on team A.",
+        "es": "Una respuesta completa hace cuatro cosas. Dejas que cada equipo se cuente a sí mismo. Tomas el más profundo de los equipos de dentro y sumas tu propio nivel. Tus funciones sirven también para un equipo que no tiene ninguno dentro. Pruebas las dos funciones con el equipo A."
       },
       "fixtures": [
         "M21-TEAM-COUNT",
@@ -5578,8 +5578,8 @@
       ],
       "hints": [
         {
-          "en": "What must each function give for a team with an empty list?",
-          "es": "¿Qué debe dar cada función en un equipo con una lista vacía?"
+          "en": "What should each function say about a team that has nobody inside?",
+          "es": "¿Qué debería decir cada función de un equipo que no tiene a nadie dentro?"
         }
       ]
     },
@@ -5606,16 +5606,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Fictional rule: \"A pay day is a whole number from 1 to 28. A member number is a whole number from 1.\" Write two branded types and the door `payDay(value: number): PayDay | undefined`. Say which of these compile: a `PayDay` where a `number` is required, a `number` where a `PayDay` is required, and a member number where a `PayDay` is required. Give `typeof` of a `PayDay` at run time.",
-        "es": "Regla ficticia: «Un día de pago es un número entero de 1 a 28. Un número de miembro es un número entero desde 1». Escribe dos tipos con marca y la puerta `payDay(value: number): PayDay | undefined`. Di cuáles compilan: un `PayDay` donde se requiere un `number`, un `number` donde se requiere un `PayDay`, y un número de miembro donde se requiere un `PayDay`. Da `typeof` de un `PayDay` en ejecución."
+        "en": "A fictional rule says: \"A pay day is a whole number from 1 to 28. A member number is a whole number from 1.\" Write two branded types and the door `payDay(value: number): PayDay | undefined`. Then think about three uses: a `PayDay` where a `number` is wanted, a `number` where a `PayDay` is wanted, and a member number where a `PayDay` is wanted. Which of them compile? And what does `typeof` say about a `PayDay` when the program runs?",
+        "es": "Una regla ficticia dice: «Un día de pago es un número entero del 1 al 28. Un número de miembro es un número entero desde 1». Escribe dos tipos con marca y la puerta `payDay(value: number): PayDay | undefined`. Piensa después en tres usos: un `PayDay` donde se pide un `number`, un `number` donde se pide un `PayDay` y un número de miembro donde se pide un `PayDay`. ¿Cuáles compilan? ¿Y qué dice `typeof` de un `PayDay` cuando el programa se ejecuta?"
       },
       "solution": {
-        "en": "`declare const tag: unique symbol; type PayDay = number & { readonly [tag]: 'payDay' }`, and the same form with `'member'`. The door returns `value as PayDay` only if `Number.isInteger(value) && value >= 1 && value <= 28`. Only the first use compiles, because a `PayDay` is a number with one more field in its type. At run time it is a normal number, so `typeof` gives `number`.",
-        "es": "`declare const tag: unique symbol; type PayDay = number & { readonly [tag]: 'payDay' }`, y la misma forma con `'member'`. La puerta devuelve `value as PayDay` solo si `Number.isInteger(value) && value >= 1 && value <= 28`. Solo compila el primer uso, porque un `PayDay` es un número con un campo más en su tipo. En ejecución es un número normal, así que `typeof` da `number`."
+        "en": "`declare const tag: unique symbol; type PayDay = number & { readonly [tag]: 'payDay' }`, and the same again with `'member'`. The door hands out `value as PayDay` only if `Number.isInteger(value) && value >= 1 && value <= 28`. Of the three uses, only the first compiles: a `PayDay` is a number with something extra in its type. The other two lack the right stamp. When the program runs, nothing of all this is left, and `typeof` says `number`.",
+        "es": "`declare const tag: unique symbol; type PayDay = number & { readonly [tag]: 'payDay' }`, y lo mismo otra vez con `'member'`. La puerta entrega `value as PayDay` solo si `Number.isInteger(value) && value >= 1 && value <= 28`. De los tres usos, solo compila el primero: un `PayDay` es un número con algo de más en su tipo. A los otros dos les falta el sello correcto. Cuando el programa se ejecuta, no queda nada de todo esto, y `typeof` dice `number`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes two types with different brands. Checks the two limits before the assertion. Finds the one use that compiles. Says that the brand does not exist at run time.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe dos tipos con marcas distintas. Comprueba los dos límites antes de la aserción. Encuentra el único uso que compila. Dice que la marca no existe en ejecución."
+        "en": "A complete answer does four things. You write two types whose brands say different things. You check both limits before you put the brand on. You work out which uses the compiler allows. You say that nothing of the brand is left when the program runs.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes dos tipos cuyas marcas dicen cosas distintas. Compruebas los dos límites antes de poner la marca. Averiguas qué usos permite el compilador. Dices que de la marca no queda nada cuando el programa se ejecuta."
       },
       "fixtures": [
         "M21-PAYDAY-TYPEOF",
@@ -5623,8 +5623,8 @@
       ],
       "hints": [
         {
-          "en": "The brand is only in the type.",
-          "es": "La marca está solo en el tipo."
+          "en": "The stamp is for the compiler. The running program never sees it.",
+          "es": "El sello es para el compilador. El programa en marcha no lo ve nunca."
         }
       ]
     },
@@ -5650,16 +5650,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Two functions have the type `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. The first is `(list, change) => list.map((a) => change(a))`. The second is `(list, change) => list.slice(1).map((a) => change(a))`. Say if the two compile. Use the identity law with `[4, 5, 6]` to find the wrong one. Explain why a test with an empty list is not sufficient.",
-        "es": "Dos funciones tienen el tipo `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. La primera es `(list, change) => list.map((a) => change(a))`. La segunda es `(list, change) => list.slice(1).map((a) => change(a))`. Di si las dos compilan. Usa la ley de identidad con `[4, 5, 6]` para encontrar la incorrecta. Explica por qué una prueba con una lista vacía no es suficiente."
+        "en": "Here are two functions, both of type `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. The first is `(list, change) => list.map((a) => change(a))`, and the second is `(list, change) => list.slice(1).map((a) => change(a))`. Do they both compile? Use the identity law with `[4, 5, 6]` to find out which one is no good. And why wouldn't a test with an empty list have been enough?",
+        "es": "Aquí hay dos funciones, las dos de tipo `<A, B>(list: readonly A[], change: (a: A) => B) => readonly B[]`. La primera es `(list, change) => list.map((a) => change(a))`, y la segunda es `(list, change) => list.slice(1).map((a) => change(a))`. ¿Compilan las dos? Usa la ley de la identidad con `[4, 5, 6]` para descubrir cuál no sirve. ¿Y por qué no habría bastado una prueba con una lista vacía?"
       },
       "solution": {
-        "en": "The two compile, because the type does not speak about the length. With the identity, the first gives `[4, 5, 6]`, and the second gives `[5, 6]`. So the second is not a correct `map`. For an empty list both give `[]`, so that test cannot find the difference.",
-        "es": "Las dos compilan, porque el tipo no habla de la longitud. Con la identidad, la primera da `[4, 5, 6]`, y la segunda da `[5, 6]`. Por eso la segunda no es un `map` correcto. Con una lista vacía las dos dan `[]`, así que esa prueba no puede encontrar la diferencia."
+        "en": "Both compile, because the type doesn't say anything about the length. Now let them do nothing: with the identity, the first gives `[4, 5, 6]` back, but the second gives `[5, 6]`. So the second isn't a proper `map`. An empty list wouldn't have shown it. There's nothing in it to lose, so both give `[]`.",
+        "es": "Compilan las dos, porque el tipo no dice nada de la longitud. Ahora haz que no hagan nada: con la identidad, la primera devuelve `[4, 5, 6]`, pero la segunda da `[5, 6]`. Así que la segunda no es un `map` como es debido. Una lista vacía no lo habría mostrado. En ella no hay nada que perder, así que las dos dan `[]`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the two functions compile. Applies the identity law. Finds the function that loses an element. Explains the limit of the empty list.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que las dos funciones compilan. Aplica la ley de identidad. Encuentra la función que pierde un elemento. Explica el límite de la lista vacía."
+        "en": "A complete answer does four things. You say what the compiler thinks of either function. You put the function that does nothing into both. You find the one that loses an element. You explain why an empty list can't tell them apart.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué opina el compilador de cada función. Metes en ambas la función que no hace nada. Encuentras la que pierde un elemento. Explicas por qué una lista vacía no puede distinguirlas."
       },
       "fixtures": [
         "M21-BAD-MAP-LENGTH",
@@ -5667,8 +5667,8 @@
       ],
       "hints": [
         {
-          "en": "The identity must give back the same list.",
-          "es": "La identidad debe devolver la misma lista."
+          "en": "If you do nothing to each element, what must come out?",
+          "es": "Si no le haces nada a ningún elemento, ¿qué tiene que salir?"
         }
       ]
     },

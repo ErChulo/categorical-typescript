@@ -130,16 +130,16 @@
   },
   "objectives": [
     {
-      "en": "Make two number types that you cannot exchange.",
-      "es": "Crear dos tipos de número que no puedes intercambiar."
+      "en": "Make two kinds of number that can't be mistaken for each other.",
+      "es": "Crear dos clases de número que no se puedan confundir."
     },
     {
-      "en": "Put a check at the only door to a branded type.",
-      "es": "Poner una comprobación en la única puerta de un tipo con marca."
+      "en": "Build a single door through which every checked value has to go.",
+      "es": "Construir una única puerta por la que tenga que pasar todo valor comprobado."
     },
     {
-      "en": "Write one calculation for a list and for an optional value.",
-      "es": "Escribir un cálculo para una lista y para un valor opcional."
+      "en": "Write one calculation that works for a list and for a value that may be missing.",
+      "es": "Escribir un solo cálculo que sirva para una lista y para un valor que puede faltar."
     }
   ],
   "sections": [
@@ -150,38 +150,38 @@
       },
       "paragraphs": [
         {
-          "en": "Somebody gives you the number 30000. It can be a good salary or a very small one, and the number does not tell you.",
-          "es": "Alguien te da el número 30000. Puede ser un buen salario o uno muy pequeño, y el número no te lo dice."
+          "en": "\"I earn 30000,\" somebody says. In a month or in a year? For one of the two you'd congratulate them, and for the other you'd worry. The number itself won't tell you.",
+          "es": "«Gano 30000», dice alguien. ¿Al mes o al año? En un caso le darías la enhorabuena y en el otro te preocuparías. El número, por sí solo, no te lo va a decir."
         },
         {
           "en": "The rule (fictional): \"The office receives a salary for each month in whole cents, from 0. The pension uses the salary for the year, and this is 12 times the salary for the month. The office has a list of salaries of members and one optional salary of a partner. Calculate the year for both.\"",
-          "es": "La regla (ficticia): «La oficina recibe un salario mensual en céntimos enteros, desde 0. La pensión usa el salario anual, que es 12 veces el salario mensual. La oficina tiene una lista de salarios de miembros y un salario opcional de la pareja. Calcula el año de los dos»."
+          "es": "La regla (ficticia): «La oficina recibe un salario de cada mes en céntimos enteros, desde 0. La pensión usa el salario del año, que es 12 veces el salario del mes. La oficina tiene una lista de salarios de miembros y un salario opcional de una pareja. Calcula el año en los dos casos»."
         },
         {
-          "en": "A month amount and a year amount are both numbers. If you mix them, the pension is 12 times too large or too small.",
-          "es": "Un importe mensual y un importe anual son números. Si los mezclas, la pensión es 12 veces demasiado grande o demasiado pequeña."
+          "en": "A month and a year are both just numbers. Mix them up, and the pension is 12 times too large, or 12 times too small.",
+          "es": "Un mes y un año son simplemente números. Confúndelos, y la pensión será 12 veces demasiado grande o 12 veces demasiado pequeña."
         }
       ]
     },
     {
       "heading": {
-        "en": "Trust the variable name",
-        "es": "Confía en el nombre de la variable"
+        "en": "A good name for the variable",
+        "es": "Un buen nombre para la variable"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is `const toYear = (month: number): number => month * 12`. It is correct. A good variable name, such as `monthCents`, helps the reader.",
-          "es": "La solución simple es `const toYear = (month: number): number => month * 12`. Es correcta. Un buen nombre de variable, como `monthCents`, ayuda a quien lee."
+          "en": "`const toYear = (month: number): number => month * 12`. That's correct, and if you call the variable `monthCents`, everybody who reads the code knows what's meant. Good names are worth a lot.",
+          "es": "`const toYear = (month: number): number => month * 12`. Es correcto, y si llamas `monthCents` a la variable, quien lea el código sabe a qué se refiere. Los buenos nombres valen mucho."
         },
         {
-          "en": "The compiler does not read names. `toYear(toYear(1000))` compiles and gives 144000. For this rule there must be 12000.",
-          "es": "El compilador no lee los nombres. `toYear(toYear(1000))` compila y da 144000. Según la regla deben ser 12000."
+          "en": "But the compiler doesn't read names. To it, `month` could just as well be called `banana`. Write `toYear(toYear(1000))` and it compiles without a murmur. You get 144000 where 12000 should be.",
+          "es": "Pero el compilador no lee nombres. Para él, `month` podría llamarse igualmente `banana`. Escribe `toYear(toYear(1000))` y compila sin rechistar. Obtienes 144000 donde debería haber 12000."
         }
       ],
       "predict": {
         "question": {
-          "en": "The number 30000 is already an amount for a year. You write `toYear(30000)` with the simple solution. What occurs?",
-          "es": "El número 30000 ya es un importe de un año. Escribes `toYear(30000)` con la solución simple. ¿Qué ocurre?"
+          "en": "Suppose 30000 is already the amount for a year, and somebody writes `toYear(30000)`. What happens?",
+          "es": "Supón que 30000 ya es el importe de un año, y alguien escribe `toYear(30000)`. ¿Qué pasa?"
         },
         "options": [
           {
@@ -191,8 +191,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The type asks only for a number. The result is 12 times too large, and nothing tells you.",
-              "es": "El tipo pide solo un número. El resultado es 12 veces demasiado grande, y nada te avisa."
+              "en": "Right. The type only asks for a number, and it got one. The result is 12 times too large, and there's nobody to tell you.",
+              "es": "Eso es. El tipo solo pide un número, y lo ha recibido. El resultado es 12 veces demasiado grande, y no hay nadie que te lo diga."
             }
           },
           {
@@ -202,8 +202,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The compiler sees a number, and `toYear` accepts each number.",
-              "es": "El compilador ve un número, y `toYear` acepta cualquier número."
+              "en": "That's what we'd like! But to the compiler 30000 is a number, and `toYear` takes any number.",
+              "es": "¡Eso querríamos! Pero para el compilador 30000 es un número, y `toYear` acepta cualquiera."
             }
           }
         ]
@@ -211,27 +211,27 @@
     },
     {
       "heading": {
-        "en": "Brands and containers",
-        "es": "Marcas y contenedores"
+        "en": "A stamp that only the compiler sees",
+        "es": "Un sello que solo ve el compilador"
       },
       "paragraphs": [
         {
-          "en": "A brand is a field that exists only in the type: `type MonthCents = number & { readonly [unit]: 'month' }`. No program makes this field. `unit` is a `unique symbol`, so no other declaration makes the same key. A normal number has no such field, so it is not a `MonthCents`. A `YearCents` has a different text at the key, so you cannot exchange them.",
-          "es": "Una marca es un campo que existe solo en el tipo: `type MonthCents = number & { readonly [unit]: 'month' }`. Ningún programa crea este campo. `unit` es un `unique symbol`, así que ninguna otra declaración crea la misma clave. Un número normal no tiene ese campo, así que no es un `MonthCents`. Un `YearCents` tiene un texto distinto en la clave, así que no puedes intercambiarlos."
+          "en": "At a club you get a stamp on your hand at the entrance, and after that everybody inside knows that you've been checked. We'll do the same with numbers. `type MonthCents = number & { readonly [unit]: 'month' }` says \"a number that also has a stamp, and on the stamp it says month\". It's called a **brand**. Here's the funny part: the stamp doesn't exist. No program ever makes that field. It's only there for the compiler, which now sees that an ordinary number has no stamp and that the one on a `YearCents` says something else. (The `unique symbol` makes sure that nobody else uses the same stamp by accident.)",
+          "es": "En una discoteca te ponen un sello en la mano a la entrada, y a partir de ahí todos los de dentro saben que ya te han comprobado. Haremos lo mismo con los números. `type MonthCents = number & { readonly [unit]: 'month' }` dice «un número que además lleva un sello, y en el sello pone mes». Se llama **marca** (en inglés, «brand»). Lo gracioso es que el sello no existe. Ningún programa crea nunca ese campo. Solo está para el compilador, que ahora ve que un número corriente no lleva sello y que en el de un `YearCents` pone otra cosa. (El `unique symbol` se asegura de que nadie más use el mismo sello por casualidad)."
         },
         {
-          "en": "You need one function that checks a number and then gives it the brand with an assertion. This function is the door. The brand means: this value went through the door.",
-          "es": "Necesitas una función que compruebe un número y después le dé la marca con una aserción. Esta función es la puerta. La marca significa: este valor pasó por la puerta."
+          "en": "Who puts the stamp on? One function, and only that one: the door. `monthCents` looks at a number, and if it's a whole number from 0, it lets it in with the brand. If not, you get `undefined`. So if you have a `MonthCents` in your hand, you know that somebody checked it.",
+          "es": "¿Quién pone el sello? Una función, y solo esa: la puerta. `monthCents` mira un número y, si es entero y va desde 0, lo deja entrar con la marca. Si no, recibes `undefined`. Así que, si tienes en la mano un `MonthCents`, sabes que alguien lo ha comprobado."
         },
         {
-          "en": "The rule has two containers: a list and an optional value. Both have a `map`. In TypeScript you cannot write a type variable `F` and then `F<A>`. So this course uses a table: `Containers<A>` has one row for each container, and `Containers<A>[F]` means \"the container `F` of `A`\". Then `yearly` is one function for all the rows.",
-          "es": "La regla tiene dos contenedores: una lista y un valor opcional. Los dos tienen un `map`. En TypeScript no puedes escribir una variable de tipo `F` y después `F<A>`. Por eso este curso usa una tabla: `Containers<A>` tiene una fila para cada contenedor, y `Containers<A>[F]` significa «el contenedor `F` de `A`». Entonces `yearly` es una función para todas las filas."
+          "en": "Now for the list and the optional salary. The calculation is the same for both, only the packaging is different. You'd like to say \"for any container `F`, turn an `F` of months into an `F` of years\", but TypeScript has no way of writing `F<A>` with a variable `F`. So we help ourselves with a table of types. `Containers<A>` has a row for each kind of packaging, and `Containers<A>[F]` reads \"the row `F`, filled with `A`\". Then `yearly` can be written once, for every row in the table.",
+          "es": "Vamos ahora con la lista y el salario opcional. El cálculo es el mismo en los dos casos, y solo cambia el envase. Te gustaría decir «para cualquier contenedor `F`, convierte un `F` de meses en un `F` de años», pero TypeScript no tiene manera de escribir `F<A>` con una variable `F`. Así que nos ayudamos con una tabla de tipos. `Containers<A>` tiene una fila para cada clase de envase, y `Containers<A>[F]` se lee «la fila `F`, rellena de `A`». Entonces `yearly` se puede escribir una sola vez, para todas las filas de la tabla."
         }
       ],
       "figure": {
         "caption": {
-          "en": "`monthCents` is the door: it checks the number and gives the brand. If the number is wrong, it gives `undefined` and no month. `toYear` starts only at a month.",
-          "es": "`monthCents` es la puerta: comprueba el número y da la marca. Si el número es incorrecto, da `undefined` y ningún mes. `toYear` sale solo de un mes."
+          "en": "`monthCents` is the door. It looks at the number and puts the brand on, or sends it away with `undefined`. The arrow `toYear` starts only where a month is.",
+          "es": "`monthCents` es la puerta. Mira el número y le pone la marca, o lo despide con `undefined`. La flecha `toYear` solo sale de donde hay un mes."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -303,8 +303,8 @@
         ],
         "check": {
           "question": {
-            "en": "You have the `YearCents` 12000. Can you give it to `toYear` again?",
-            "es": "Tienes el `YearCents` 12000. ¿Puedes darlo otra vez a `toYear`?"
+            "en": "You have 12000 as `YearCents`. May you hand it to `toYear` once more?",
+            "es": "Tienes 12000 como `YearCents`. ¿Puedes entregárselo otra vez a `toYear`?"
           },
           "options": [
             {
@@ -314,8 +314,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The compiler does not run the program. It compares the brands, and they are different.",
-                "es": "El compilador no ejecuta el programa. Compara las marcas, y son distintas."
+                "en": "When the program runs, it is one. But the compiler looks at the stamps before that, and this one says year.",
+                "es": "Cuando el programa se ejecuta, lo es. Pero el compilador mira los sellos antes, y en este pone año."
               }
             },
             {
@@ -325,8 +325,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The second conversion is a compiler error now, so the 144000 of the simple solution cannot occur.",
-                "es": "La segunda conversión es ahora un error del compilador, así que no pueden aparecer los 144000 de la solución simple."
+                "en": "Right. Converting twice is an error now, so the 144000 can't happen any more.",
+                "es": "Eso es. Convertir dos veces es ahora un error, así que los 144000 ya no pueden ocurrir."
               }
             }
           ]
@@ -335,21 +335,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Guard the door",
+        "es": "Vigila la puerta"
       },
       "paragraphs": [
         {
-          "en": "The compiler rejects a normal number and a year in the place of a month. It believes the assertions in the door and in `toYear`. A branded value is a normal number at run time, and `amount * 2` has the type `number` again.",
-          "es": "El compilador rechaza un número normal y un año en el lugar de un mes. Cree las aserciones de la puerta y de `toYear`. Un valor con marca es un número normal en ejecución, y `amount * 2` tiene otra vez el tipo `number`."
+          "en": "An ordinary number is turned away, and so is a year where a month should be. But there are two places where the compiler simply believes you: the `as` in the door and the `as` in `toYear`. And a stamp washes off easily. Calculate `amount * 2`, and what you have is an ordinary `number` again.",
+          "es": "A un número corriente no lo dejan pasar, y tampoco a un año donde debería haber un mes. Pero hay dos sitios donde el compilador simplemente te cree: el `as` de la puerta y el `as` de `toYear`. Y un sello se borra con facilidad. Calcula `amount * 2`, y lo que tienes vuelve a ser un `number` corriente."
         },
         {
-          "en": "The tests sample the door and the two containers. They also test the identity law of each `map`. This law says that `map` with the function `(a) => a` gives back an equal value.",
-          "es": "Las pruebas muestrean la puerta y los dos contenedores. También prueban la ley de identidad de cada `map`. Esta ley dice que `map` con la función `(a) => a` devuelve un valor igual."
+          "en": "The tests push good and bad numbers through the door and use both containers. They also try each `map` with the function `(a) => a`, which does nothing. Then the container must come out exactly as it went in. That's the identity law, and it catches a `map` that drops an element.",
+          "es": "Las pruebas mandan a la puerta números buenos y malos y usan los dos contenedores. Además prueban cada `map` con la función `(a) => a`, que no hace nada. Entonces el contenedor tiene que salir exactamente como entró. Es la ley de la identidad, y descubre a un `map` que pierde un elemento."
         },
         {
-          "en": "A proof about the door reads its one `return` with a brand. It is after the check, so each `MonthCents` from the door is a whole number from 0. For every `MonthCents` in the program, this is true only when no other code makes one with an assertion. The compiler does not prevent this, so search for the text `as MonthCents`.",
-          "es": "Una demostración sobre la puerta lee su único `return` con marca. Está después de la comprobación, así que cada `MonthCents` de la puerta es un número entero desde 0. Para todos los `MonthCents` del programa, esto es verdad solo cuando ningún otro código crea uno con una aserción. El compilador no lo impide, así que busca el texto `as MonthCents`."
+          "en": "Is every `MonthCents` really a whole number from 0? If it came through the door, yes: the only line there that puts on the brand comes after the check. But anybody can write `as MonthCents` somewhere else and forge the stamp. The compiler won't stop them. So search your code for this text now and then. It should be in one place only.",
+          "es": "¿Es todo `MonthCents` de verdad un número entero desde 0? Si pasó por la puerta, sí: la única línea que pone ahí la marca va después de la comprobación. Pero cualquiera puede escribir `as MonthCents` en otro sitio y falsificar el sello. El compilador no se lo impedirá. Así que busca ese texto en tu código de vez en cuando. Debería estar en un solo sitio."
         }
       ],
       "evidence": [
@@ -361,8 +361,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare normal numbers with branded numbers.",
-      "es": "Continúa en pension-lab. Compara números normales con números con marca."
+      "en": "In `pension-lab`, put a stamp on your numbers and watch an old mistake become impossible.",
+      "es": "En `pension-lab`, ponles un sello a tus números y mira cómo un viejo error se vuelve imposible."
     },
     "steps": [
       {
@@ -370,7 +370,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -379,8 +379,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The compiler does not see the unit.",
-          "es": "El compilador no ve la unidad."
+          "en": "A year of a year, and the compiler has nothing to say about it.",
+          "es": "El año de un año, y el compilador no tiene nada que decir."
         }
       },
       {
@@ -388,8 +388,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "monthCents is the door. yearly is one function for the two containers.",
-          "es": "monthCents es la puerta. yearly es una función para los dos contenedores."
+          "en": "First the two brands, then the door `monthCents`, and then the table of containers. At the bottom, `yearly` is written once and works for both.",
+          "es": "Primero las dos marcas, después la puerta `monthCents` y luego la tabla de contenedores. Abajo, `yearly` está escrita una sola vez y sirve para los dos."
         }
       },
       {
@@ -397,8 +397,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three marked lines are expected errors.",
-          "es": "Las tres líneas marcadas son errores esperados."
+          "en": "Three errors on purpose: a number without a stamp, a year in place of a month, and a stamp that washed off.",
+          "es": "Tres errores a propósito: un número sin sello, un año en lugar de un mes y un sello que se ha borrado."
         }
       },
       {
@@ -406,8 +406,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The tests are JavaScript, so they can give normal numbers.",
-          "es": "Las pruebas son JavaScript, así que pueden dar números normales."
+          "en": "The tests are written in JavaScript, where there are no types, so they can use ordinary numbers.",
+          "es": "Las pruebas están escritas en JavaScript, donde no hay tipos, así que pueden usar números corrientes."
         }
       },
       {
@@ -415,8 +415,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -435,34 +435,34 @@
     {
       "id": "M21.L2.P1",
       "question": {
-        "en": "Why does `const month: MonthCents = 1000` not compile? How do you get a `MonthCents`, and what must you do with the result of the door?",
-        "es": "¿Por qué no compila `const month: MonthCents = 1000`? ¿Cómo obtienes un `MonthCents`, y qué debes hacer con el resultado de la puerta?"
+        "en": "Why won't `const month: MonthCents = 1000` compile? How do you get a `MonthCents` honestly, and what do you have to do before you can use it?",
+        "es": "¿Por qué no compila `const month: MonthCents = 1000`? ¿Cómo consigues honradamente un `MonthCents` y qué tienes que hacer antes de poder usarlo?"
       },
       "answer": {
-        "en": "The number has no brand field. Call `monthCents(1000)`. The result is `MonthCents | undefined`, so you must first check that it is not `undefined`.",
-        "es": "El número no tiene el campo de la marca. Llama a `monthCents(1000)`. El resultado es `MonthCents | undefined`, así que primero debes comprobar que no sea `undefined`."
+        "en": "The number hasn't got the stamp. Go through the door: `monthCents(1000)`. What comes back is `MonthCents | undefined`, because the door may say no. So first check that it isn't `undefined`, and after that you have your month.",
+        "es": "El número no lleva el sello. Pasa por la puerta: `monthCents(1000)`. Lo que vuelve es `MonthCents | undefined`, porque la puerta puede decir que no. Así que comprueba primero que no es `undefined`, y después ya tienes tu mes."
       }
     },
     {
       "id": "M21.L2.P2",
       "question": {
-        "en": "A colleague writes a `Mapper<'list'>` with `map: () => []`. Does it compile? Which test finds the mistake?",
-        "es": "Una persona del equipo escribe un `Mapper<'list'>` con `map: () => []`. ¿Compila? ¿Qué prueba encuentra el error?"
+        "en": "Somebody on your team is in a hurry and writes a `Mapper<'list'>` with `map: () => []`. Does the compiler let it through? And how do you catch it?",
+        "es": "Alguien de tu equipo tiene prisa y escribe un `Mapper<'list'>` con `map: () => []`. ¿Lo deja pasar el compilador? ¿Y cómo lo descubres?"
       },
       "answer": {
-        "en": "It compiles, because an empty list is a list of each type. The identity law finds the mistake: `map([1, 2], identity)` gives `[]` in place of `[1, 2]`. The type says which container you get, and the law says that its form must not change.",
-        "es": "Compila, porque una lista vacía es una lista de cualquier tipo. La ley de identidad encuentra el error: `map([1, 2], identity)` da `[]` en lugar de `[1, 2]`. El tipo dice qué contenedor recibes, y la ley dice que su forma no debe cambiar."
+        "en": "It lets it through, because an empty list is a list of anything you like. The identity law catches it: `map([1, 2], identity)` gives `[]`, and it should have given `[1, 2]`. The type only says that a list comes out. The law says that nothing may get lost on the way.",
+        "es": "Lo deja pasar, porque una lista vacía es una lista de lo que quieras. Lo descubre la ley de la identidad: `map([1, 2], identity)` da `[]`, y debería haber dado `[1, 2]`. El tipo solo dice que sale una lista. La ley dice que por el camino no se puede perder nada."
       }
     },
     {
       "id": "M21.L2.P3",
       "question": {
-        "en": "New fictional rule: \"The office also has a pair of salaries: the member and the partner.\" Add a container `pair`. What do you write, and what do you not change?",
-        "es": "Regla ficticia nueva: «La oficina tiene además un par de salarios: el miembro y la pareja». Añade un contenedor `pair`. ¿Qué escribes, y qué no cambias?"
+        "en": "A new fictional rule: \"The office also has a pair of salaries: the member and the partner.\" Add a container `pair`. What do you have to write, and what can you leave alone?",
+        "es": "Una nueva regla ficticia: «La oficina tiene también un par de salarios: el del miembro y el de su pareja». Añade un contenedor `pair`. ¿Qué tienes que escribir y qué puedes dejar en paz?"
       },
       "answer": {
-        "en": "Add the row `readonly pair: readonly [A, A]` to `Containers`. Write `pairMapper: Mapper<'pair'>` with `map: ([first, second], change) => [change(first), change(second)]`. You do not change `yearly` or `toYear`. Test `yearly(pairMapper, [1000, 2000])`, which gives `[12000, 24000]`.",
-        "es": "Añade la fila `readonly pair: readonly [A, A]` a `Containers`. Escribe `pairMapper: Mapper<'pair'>` con `map: ([first, second], change) => [change(first), change(second)]`. No cambias `yearly` ni `toYear`. Prueba `yearly(pairMapper, [1000, 2000])`, que da `[12000, 24000]`."
+        "en": "A new row in `Containers`, `readonly pair: readonly [A, A]`, and a `pairMapper: Mapper<'pair'>` with `map: ([first, second], change) => [change(first), change(second)]`. You leave `yearly` and `toYear` alone, and that's the reward for the table. For a test, `yearly(pairMapper, [1000, 2000])` should give `[12000, 24000]`.",
+        "es": "Una fila nueva en `Containers`, `readonly pair: readonly [A, A]`, y un `pairMapper: Mapper<'pair'>` con `map: ([first, second], change) => [change(first), change(second)]`. A `yearly` y `toYear` las dejas en paz, y esa es la recompensa de la tabla. Como prueba, `yearly(pairMapper, [1000, 2000])` debería dar `[12000, 24000]`."
       }
     }
   ]
