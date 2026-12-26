@@ -128,16 +128,16 @@
   },
   "objectives": [
     {
-      "en": "Write a type that contains itself in a list.",
-      "es": "Escribir un tipo que se contiene a sí mismo en una lista."
+      "en": "Write a type that contains itself, and say why that doesn't go on for ever.",
+      "es": "Escribir un tipo que se contiene a sí mismo y decir por qué eso no sigue para siempre."
     },
     {
-      "en": "Calculate a value for a tree with one function for each company.",
-      "es": "Calcular un valor de un árbol con una función para cada empresa."
+      "en": "Calculate something for a whole tree by saying only what one company has to do.",
+      "es": "Calcular algo para un árbol entero diciendo solo lo que tiene que hacer una empresa."
     },
     {
-      "en": "Make the type of a change from the type of a record.",
-      "es": "Crear el tipo de un cambio a partir del tipo de un registro."
+      "en": "Get the type of a correction from the type of the record.",
+      "es": "Sacar el tipo de una corrección a partir del tipo del registro."
     }
   ],
   "sections": [
@@ -148,38 +148,38 @@
       },
       "paragraphs": [
         {
-          "en": "Open one company, and you find two more. Open these, and you find others. How do you add them all?",
-          "es": "Abres una empresa y encuentras dos más. Abres estas y encuentras otras. ¿Cómo las sumas todas?"
+          "en": "You know those wooden dolls: you open one, and there's a smaller one inside, and in that one another. Groups of companies are a bit like that, only that there may be two in one, or five, or none. How do you add up something when you don't know how deep it goes?",
+          "es": "Conoces esas muñecas de madera: abres una y dentro hay otra más pequeña, y en esa, otra. Los grupos de empresas se parecen un poco, solo que en una puede haber dos, o cinco, o ninguna. ¿Cómo se suma algo cuando no sabes hasta dónde llega?"
         },
         {
           "en": "The rule (fictional): \"A company pays a contribution to the pension fund. A company can own other companies, and these can own more companies. The contribution of a group is the sum of all its companies. The office can correct the name or the contribution of a company.\"",
-          "es": "La regla (ficticia): «Una empresa paga una contribución al fondo de pensiones. Una empresa puede tener otras empresas, y estas pueden tener más empresas. La contribución de un grupo es la suma de todas sus empresas. La oficina puede corregir el nombre o la contribución de una empresa»."
+          "es": "La regla (ficticia): «Una empresa paga una aportación al fondo de pensiones. Una empresa puede tener otras empresas, y estas pueden tener más. La aportación de un grupo es la suma de todas sus empresas. La oficina puede corregir el nombre o la aportación de una empresa»."
         },
         {
-          "en": "The rule gives no maximum for the number of levels.",
-          "es": "La regla no da un máximo para el número de niveles."
+          "en": "Notice what the rule doesn't say: how many levels there may be.",
+          "es": "Fíjate en lo que la regla no dice: cuántos niveles puede haber."
         }
       ]
     },
     {
       "heading": {
-        "en": "Add two levels",
-        "es": "Suma dos niveles"
+        "en": "The company and what it owns",
+        "es": "La empresa y las que tiene"
       },
       "paragraphs": [
         {
-          "en": "The simple solution adds the company and the companies that it owns. One line with `reduce` is sufficient, and it is correct for groups with two levels.",
-          "es": "La solución simple suma la empresa y las empresas que tiene. Una línea con `reduce` es suficiente, y es correcta con grupos de dos niveles."
+          "en": "Take the amount of the company and add the amounts of the companies that it owns. One line with `reduce`, and it's right for every group you have at the moment.",
+          "es": "Toma el importe de la empresa y súmale los de las empresas que tiene. Una línea con `reduce`, y es correcta para todos los grupos que hay ahora mismo."
         },
         {
-          "en": "With three levels, the sum is too small, and there is no error. A second loop repairs three levels but not four.",
-          "es": "Con tres niveles, la suma es demasiado pequeña, y no hay ningún error. Un segundo bucle repara tres niveles, pero no cuatro."
+          "en": "Then one of the owned companies buys a company itself. Now there are three levels, and the sum is too small. Nothing crashes, and no error appears. You could add a second loop, and then three levels work. And four?",
+          "es": "Entonces una de esas empresas compra a su vez otra. Ahora hay tres niveles, y la suma se queda corta. Nada se rompe y no aparece ningún error. Podrías añadir un segundo bucle, y entonces funcionan tres niveles. ¿Y cuatro?"
         }
       ],
       "predict": {
         "question": {
-          "en": "Company A pays 200 and owns B. B pays 300 and owns C. C pays 400. What does the simple solution give for A?",
-          "es": "La empresa A paga 200 y tiene la empresa B. B paga 300 y tiene la empresa C. C paga 400. ¿Qué da la solución simple para A?"
+          "en": "Company A pays 200 and owns B. B pays 300 and owns C. C pays 400. What does our one line give for A?",
+          "es": "La empresa A paga 200 y tiene a B. B paga 300 y tiene a C. C paga 400. ¿Qué da nuestra línea para A?"
         },
         "options": [
           {
@@ -189,8 +189,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "It adds A and B. It does not open B, so it loses the 400 of C and shows no error.",
-              "es": "Suma A y B. No abre B, así que pierde los 400 de C y no muestra ningún error."
+              "en": "Right, sadly. It sees A and B. It never opens B, so the 400 of C are missing, and nobody hears about it.",
+              "es": "Eso es, por desgracia. Ve A y B. Nunca abre B, así que faltan los 400 de C, y nadie se entera."
             }
           },
           {
@@ -200,8 +200,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "This is the correct sum of the group. The simple solution adds only two levels.",
-              "es": "Esta es la suma correcta del grupo. La solución simple suma solo dos niveles."
+              "en": "That's what it ought to be. But the line only looks one level down, and C is two levels down.",
+              "es": "Eso es lo que debería dar. Pero la línea solo mira un nivel más abajo, y C está dos niveles más abajo."
             }
           }
         ]
@@ -209,28 +209,28 @@
     },
     {
       "heading": {
-        "en": "Recursive types and utility types",
-        "es": "Tipos recursivos y tipos de utilidad"
+        "en": "A type with itself inside",
+        "es": "Un tipo que se lleva a sí mismo dentro"
       },
       "paragraphs": [
         {
-          "en": "`Company` has a field `parts: readonly Company[]`. The type contains itself inside a field, and the compiler permits this. The list can be empty, and an empty list ends the tree. `type Loop = Loop` is an error: it has no field and no list, so it does not describe a value.",
-          "es": "`Company` tiene un campo `parts: readonly Company[]`. El tipo se contiene a sí mismo dentro de un campo, y el compilador lo permite. La lista puede estar vacía, y una lista vacía termina el árbol. `type Loop = Loop` es un error: no tiene ningún campo ni lista, así que no describe ningún valor."
+          "en": "Read the type `Company`: it has a name, an amount, and `parts: readonly Company[]`, a list of companies. The type mentions itself! It's called a **recursive type**. Many people feel uneasy here, because it looks as if it would never end. But it does: a list may be empty, and a company with an empty list is the smallest doll. What you can't write is `type Loop = Loop`. There's nothing to hold on to in it, no field and no list, so it doesn't describe any value.",
+          "es": "Lee el tipo `Company`: tiene un nombre, un importe y `parts: readonly Company[]`, una lista de empresas. ¡El tipo se menciona a sí mismo! Se llama **tipo recursivo**. A mucha gente esto le da algo de vértigo, porque parece que no acabaría nunca. Pero acaba: una lista puede estar vacía, y una empresa con la lista vacía es la muñeca más pequeña. Lo que no puedes escribir es `type Loop = Loop`. Ahí no hay nada a lo que agarrarse, ni un campo ni una lista, así que no describe ningún valor."
         },
         {
-          "en": "The function has the form of the type. `foldCompany` first calculates the result of each part. Then it gives the company and the list of results to your function. For a sum, the result is a number. For the number of levels, the same fold works with a different function.",
-          "es": "La función tiene la forma del tipo. `foldCompany` calcula primero el resultado de cada parte. Después da a tu función la empresa y la lista de resultados. En una suma, el resultado es un número. Para el número de niveles, el mismo plegado trabaja con una función distinta."
+          "en": "Now the trick for the sum: don't think about the whole tree. Think about a single company, and imagine that somebody has already worked out the results of its parts. What's left to do? Add your own amount. That's all that you write, and `foldCompany` takes care of walking through the tree. If you want to know how many levels there are, use the same fold and a different little function.",
+          "es": "Ahora, el truco para la suma: no pienses en el árbol entero. Piensa en una sola empresa e imagina que alguien ya ha calculado los resultados de sus partes. ¿Qué queda por hacer? Sumar tu propio importe. Eso es todo lo que escribes, y de recorrer el árbol se ocupa `foldCompany`. Si quieres saber cuántos niveles hay, usa el mismo pliegue y otra función pequeña."
         },
         {
-          "en": "Utility types make a type from another type. `Pick<Company, 'name' | 'amount'>` has two fields. `Partial<…>` makes them optional. So `CompanyChange` is the type of a correction. If the type of `name` or `amount` changes in `Company`, it changes here too. A new field does not enter automatically. `Omit<Company, 'parts'>` has all the fields except `parts`.",
-          "es": "Los tipos de utilidad crean un tipo a partir de otro. `Pick<Company, 'name' | 'amount'>` tiene dos campos. `Partial<…>` los hace opcionales. Así, `CompanyChange` es el tipo de una corrección. Si el tipo de `name` o de `amount` cambia en `Company`, cambia también aquí. Un campo nuevo no entra automáticamente. `Omit<Company, 'parts'>` tiene todos los campos menos `parts`."
+          "en": "And the correction? The office may change the name and the amount, but not the parts. TypeScript has little tools that make one type out of another. `Pick<Company, 'name' | 'amount'>` keeps just these two fields, `Partial<…>` makes them optional, and together they're our `CompanyChange`. If `amount` gets another type in `Company` one day, the correction follows by itself. A new field, on the other hand, isn't let in until you name it, and that's sensible. There's also the opposite of `Pick`: `Omit<Company, 'parts'>` keeps everything except `parts`.",
+          "es": "¿Y la corrección? La oficina puede cambiar el nombre y el importe, pero no las partes. TypeScript tiene pequeñas herramientas que hacen un tipo a partir de otro. `Pick<Company, 'name' | 'amount'>` se queda solo con esos dos campos, `Partial<…>` los hace opcionales, y juntas son nuestro `CompanyChange`. Si algún día `amount` cambia de tipo en `Company`, la corrección cambia sola con él. En cambio, un campo nuevo no entra hasta que lo nombras, y es lo sensato. También existe lo contrario de `Pick`: `Omit<Company, 'parts'>` conserva todo menos `parts`."
         }
       ],
       "chart": {
         "kind": "nested-sets",
         "caption": {
-          "en": "Each box is a company, and its parts are the boxes in it. The number is the contribution of the company alone. The result of a box is its number and the results of the boxes in it: B gives 300 + 400 = 700.",
-          "es": "Cada caja es una empresa, y sus partes son las cajas de dentro. El número es la aportación de la empresa sola. El resultado de una caja es su número más los resultados de las cajas de dentro: B da 300 + 400 = 700."
+          "en": "Every box is a company, and the boxes in it are its parts. The number is what the company pays by itself. To get the result of a box, add the results of the boxes in it: for B, that's 300 + 400 = 700.",
+          "es": "Cada caja es una empresa, y las cajas que hay dentro son sus partes. El número es lo que paga la empresa por sí sola. Para obtener el resultado de una caja, suma los resultados de las cajas de dentro: para B, es 300 + 400 = 700."
         },
         "input": {
           "en": "Company",
@@ -264,41 +264,41 @@
         ],
         "check": {
           "question": {
-            "en": "C changes its contribution from 400 to 450. Which results change?",
-            "es": "C cambia su aportación de 400 a 450. ¿Qué resultados cambian?"
+            "en": "C now pays 450 where it used to pay 400. Whose results change?",
+            "es": "C paga ahora 450 donde antes pagaba 400. ¿Qué resultados cambian?"
           },
           "options": [
             {
               "text": {
-                "en": "Only the result of C",
-                "es": "Solo el resultado de C"
+                "en": "Only that of C",
+                "es": "Solo el de C"
               },
               "correct": false,
               "feedback": {
-                "en": "Look at the boxes around C. B uses the result of C, and A uses the result of B.",
-                "es": "Mira las cajas alrededor de C. B usa el resultado de C, y A usa el resultado de B."
+                "en": "Look at what's around C. B counts C in, and A counts B in.",
+                "es": "Mira lo que hay alrededor de C. B cuenta a C, y A cuenta a B."
               }
             },
             {
               "text": {
-                "en": "The results of C, B and A",
-                "es": "Los resultados de C, B y A"
+                "en": "Those of C, B and A",
+                "es": "Los de C, B y A"
               },
               "correct": true,
               "feedback": {
-                "en": "A change goes out through each box around it. The result of D stays the same.",
-                "es": "Un cambio sale por cada caja que lo rodea. El resultado de D queda igual."
+                "en": "Right. The change travels outwards through every box that contains C. D stands next to it and notices nothing.",
+                "es": "Eso es. El cambio viaja hacia fuera por todas las cajas que contienen a C. D está al lado y ni se entera."
               }
             },
             {
               "text": {
-                "en": "All four results",
-                "es": "Los cuatro resultados"
+                "en": "All four",
+                "es": "Los cuatro"
               },
               "correct": false,
               "feedback": {
-                "en": "C is not inside D, so the result of D stays 500.",
-                "es": "C no está dentro de D, así que el resultado de D sigue en 500."
+                "en": "C isn't inside D, so D still has its 500.",
+                "es": "C no está dentro de D, así que D sigue con sus 500."
               }
             }
           ]
@@ -307,21 +307,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Right for every depth",
+        "es": "Correcto a cualquier profundidad"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks each level of the tree and the fields of a change. It also accepts `{ amount: undefined }` as a change, because `?` permits `undefined` in this project. With `{ ...company, ...change }`, this `undefined` replaces the amount. The function `edit` keeps the old value in this case.",
-          "es": "El compilador comprueba cada nivel del árbol y los campos de un cambio. También acepta `{ amount: undefined }` como cambio, porque `?` permite `undefined` en este proyecto. Con `{ ...company, ...change }`, este `undefined` reemplaza el importe. La función `edit` conserva el valor antiguo en este caso."
+          "en": "The compiler checks every level of the tree, however deep it is, and it won't let a correction near the parts. But it does accept `{ amount: undefined }` as a correction, because in this project a `?` also allows `undefined`. That's nasty: if you wrote `{ ...company, ...change }`, this `undefined` would wipe out the amount. That's why `edit` says \"take the new value, and if there's none, keep the old one\".",
+          "es": "El compilador comprueba todos los niveles del árbol, por profundo que sea, y no deja que una corrección se acerque a las partes. Pero sí acepta `{ amount: undefined }` como corrección, porque en este proyecto un `?` permite también `undefined`. Tiene su peligro: si escribieras `{ ...company, ...change }`, ese `undefined` borraría el importe. Por eso `edit` dice «toma el valor nuevo y, si no lo hay, conserva el antiguo»."
         },
         {
-          "en": "The tests sample one, two and three levels, and a change with `undefined`.",
-          "es": "Las pruebas muestrean uno, dos y tres niveles, y un cambio con `undefined`."
+          "en": "The tests try trees with one, two and three levels, and they try exactly that nasty correction.",
+          "es": "Las pruebas usan árboles de uno, dos y tres niveles, y también justo esa corrección peligrosa."
         },
         {
-          "en": "The proof is an induction on the tree. For a company with no parts, the result is its own amount. Now assume that the result is correct for each part. The function adds the amount of the company and these results, so it is correct for the company. This covers each finite tree.",
-          "es": "La demostración es una inducción sobre el árbol. En una empresa sin partes, el resultado es su propio importe. Ahora supón que el resultado es correcto en cada parte. La función suma el importe de la empresa y estos resultados, así que es correcto en la empresa. Esto cubre cada árbol finito."
+          "en": "But who says that it works for seven levels? An argument that climbs up the tree. It's called induction. A company without parts gives its own amount, and that's right. Now take any company and suppose the results of its parts are right. The function adds its own amount to them, so the result for this company is right too. Start with the smallest dolls and go up one level after another, and you reach every company of every tree, as long as the tree is finite.",
+          "es": "Pero ¿quién dice que funciona con siete niveles? Un razonamiento que va subiendo por el árbol. Se llama inducción. Una empresa sin partes da su propio importe, y eso es correcto. Toma ahora una empresa cualquiera y supón que los resultados de sus partes son correctos. La función les suma su propio importe, así que el resultado de esta empresa también es correcto. Empieza por las muñecas más pequeñas, sube nivel a nivel, y llegarás a todas las empresas de cualquier árbol, siempre que el árbol sea finito."
         }
       ],
       "evidence": [
@@ -333,8 +333,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a sum for two levels with one fold for all the levels.",
-      "es": "Continúa en pension-lab. Compara una suma de dos niveles con un plegado de todos los niveles."
+      "en": "In `pension-lab`, compare a sum that sees two levels with a fold that sees them all.",
+      "es": "En `pension-lab`, compara una suma que ve dos niveles con un pliegue que los ve todos."
     },
     "steps": [
       {
@@ -342,7 +342,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -351,8 +351,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The type permits each number of levels, but the function reads two.",
-          "es": "El tipo permite cualquier número de niveles, pero la función lee dos."
+          "en": "The type allows any number of levels. The function only reads two of them.",
+          "es": "El tipo permite cualquier número de niveles. La función solo lee dos."
         }
       },
       {
@@ -360,8 +360,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "One fold gives the sum and the number of levels.",
-          "es": "Un plegado da la suma y el número de niveles."
+          "en": "`foldCompany` first asks the parts, by calling itself, and then hands their results to your function `join`. Look how short `groupSum` and `levels` are.",
+          "es": "`foldCompany` pregunta primero a las partes, llamándose a sí misma, y después le entrega los resultados a tu función `join`. Mira qué cortas son `groupSum` y `levels`."
         }
       },
       {
@@ -369,8 +369,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three marked lines are expected errors.",
-          "es": "Las tres líneas marcadas son errores esperados."
+          "en": "Three errors on purpose. And at the very end, the nasty correction, which compiles.",
+          "es": "Tres errores a propósito. Y al final del todo, la corrección peligrosa, que sí compila."
         }
       },
       {
@@ -378,8 +378,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The company C is in the group two times, so the sum has its amount two times.",
-          "es": "La empresa C está dos veces en el grupo, así que la suma tiene su importe dos veces."
+          "en": "Company C turns up twice in this group, so its amount is counted twice. The rule doesn't say whether that's meant, and it's worth asking.",
+          "es": "La empresa C aparece dos veces en este grupo, así que su importe cuenta dos veces. La regla no dice si es lo que se pretende, y merece la pena preguntarlo."
         }
       },
       {
@@ -387,8 +387,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -407,34 +407,34 @@
     {
       "id": "M21.L1.P1",
       "question": {
-        "en": "Write the fields of `Omit<Company, 'parts'>` and of `CompanyChange`. What is the difference?",
-        "es": "Escribe los campos de `Omit<Company, 'parts'>` y de `CompanyChange`. ¿Cuál es la diferencia?"
+        "en": "Which fields does `Omit<Company, 'parts'>` have, and which does `CompanyChange` have? Are the two types the same?",
+        "es": "¿Qué campos tiene `Omit<Company, 'parts'>` y cuáles tiene `CompanyChange`? ¿Son el mismo tipo?"
       },
       "answer": {
-        "en": "The two types have `name` and `amount`. In `Omit<Company, 'parts'>` the two fields are necessary. In `CompanyChange` they are optional, because of `Partial`.",
-        "es": "Los dos tipos tienen `name` y `amount`. En `Omit<Company, 'parts'>` los dos campos son necesarios. En `CompanyChange` son opcionales, por `Partial`."
+        "en": "Both have `name` and `amount`, but they aren't the same. In `Omit<Company, 'parts'>` you have to give both. In `CompanyChange` you may leave out either, or both, because of the `Partial`.",
+        "es": "Los dos tienen `name` y `amount`, pero no son el mismo. En `Omit<Company, 'parts'>` tienes que dar los dos. En `CompanyChange` puedes omitir cualquiera de ellos, o ambos, por el `Partial`."
       }
     },
     {
       "id": "M21.L1.P2",
       "question": {
-        "en": "Use `foldCompany` to count the companies of a group. What result does your function give for `three`?",
-        "es": "Usa `foldCompany` para contar las empresas de un grupo. ¿Qué resultado da tu función con `three`?"
+        "en": "How many companies are there in a group? Use `foldCompany`, and think only about one company: the numbers of its parts are already there. What do you get for `three`?",
+        "es": "¿Cuántas empresas hay en un grupo? Usa `foldCompany` y piensa solo en una empresa: los números de sus partes ya están ahí. ¿Qué obtienes con `three`?"
       },
       "answer": {
-        "en": "Write `foldCompany<number>(company, (_own, counts) => counts.reduce((a, b) => a + b, 1))`. For `three` it gives 4: A, B, and C two times.",
-        "es": "Escribe `foldCompany<number>(company, (_own, counts) => counts.reduce((a, b) => a + b, 1))`. Con `three` da 4: A, B, y C dos veces."
+        "en": "Add up the numbers of the parts, and count yourself: `foldCompany<number>(company, (_own, counts) => counts.reduce((a, b) => a + b, 1))`. For `three` you get 4: A, B, and C twice.",
+        "es": "Suma los números de las partes y cuéntate a ti: `foldCompany<number>(company, (_own, counts) => counts.reduce((a, b) => a + b, 1))`. Con `three` obtienes 4: A, B, y C dos veces."
       }
     },
     {
       "id": "M21.L1.P3",
       "question": {
-        "en": "New fictional rule: \"A company that is closed pays 0, but its parts continue to pay.\" Write the change in the type and in `groupSum`. Which test do you write?",
-        "es": "Regla ficticia nueva: «Una empresa cerrada paga 0, pero sus partes siguen pagando». Escribe el cambio en el tipo y en `groupSum`. ¿Qué prueba escribes?"
+        "en": "A new fictional rule: \"A company that is closed pays 0, but its parts continue to pay.\" What do you change in the type and in `groupSum`? And which test would make you confident?",
+        "es": "Una nueva regla ficticia: «Una empresa cerrada paga 0, pero sus partes siguen pagando». ¿Qué cambias en el tipo y en `groupSum`? ¿Y qué prueba te daría confianza?"
       },
       "answer": {
-        "en": "Add `readonly closed: boolean` to `Company`. In the function of `groupSum`, start the sum with `own.closed ? 0 : own.amount`. Test a closed company that has an open part: with amounts 200 and 300, the sum is 300. `foldCompany` does not change.",
-        "es": "Añade `readonly closed: boolean` a `Company`. En la función de `groupSum`, empieza la suma con `own.closed ? 0 : own.amount`. Prueba una empresa cerrada que tiene una parte abierta: con importes 200 y 300, la suma es 300. `foldCompany` no cambia."
+        "en": "`Company` gets the field `readonly closed: boolean`. In `groupSum`, the sum no longer starts with `own.amount` but with `own.closed ? 0 : own.amount`. The interesting test is a closed company with an open part: with amounts 200 and 300 the result must be 300. And `foldCompany` stays as it is, because walking through the tree hasn't changed.",
+        "es": "`Company` recibe el campo `readonly closed: boolean`. En `groupSum`, la suma ya no empieza en `own.amount`, sino en `own.closed ? 0 : own.amount`. La prueba interesante es una empresa cerrada con una parte abierta: con importes 200 y 300, el resultado tiene que ser 300. Y `foldCompany` se queda como está, porque recorrer el árbol no ha cambiado."
       }
     }
   ]
