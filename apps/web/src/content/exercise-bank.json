@@ -7248,16 +7248,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A refund needs a receipt and a signature or a letter.\" Write the two meanings with `&&`, `||` and parentheses. Give all the cases for which the meanings have different answers. Write one question for the office.",
-        "es": "Regla ficticia: «Un reembolso necesita un recibo y una firma o una carta». Escribe los dos significados con `&&`, `||` y paréntesis. Da todos los casos en los que los significados dan respuestas distintas. Escribe una pregunta para la oficina."
+        "en": "A fictional rule says: \"A refund needs a receipt and a signature or a letter.\" Write both meanings with `&&`, `||` and brackets. In which cases do they disagree? Then make a single question out of it that you can put to the office.",
+        "es": "Una regla ficticia dice: «Un reembolso necesita un recibo y una firma o una carta». Escribe los dos significados con `&&`, `||` y paréntesis. ¿En qué casos no coinciden? Haz después con ello una sola pregunta para la oficina."
       },
       "solution": {
-        "en": "Meaning 1: `(receipt && signature) || letter`. Meaning 2: `receipt && (signature || letter)`. They are different when there is a letter and no receipt: the first gives true, and the second gives false. There are two such cases, with and without a signature. Question: \"Is a letter sufficient when there is no receipt?\"",
-        "es": "Significado 1: `(receipt && signature) || letter`. Significado 2: `receipt && (signature || letter)`. Son distintos cuando hay una carta y no hay recibo: el primero da verdadero, y el segundo da falso. Hay dos casos así, con firma y sin firma. Pregunta: «¿Es suficiente una carta cuando no hay recibo?»"
+        "en": "`(receipt && signature) || letter`, or `receipt && (signature || letter)`. If there's a letter but no receipt, the first says true and the second says false, and there are two such cases, one with a signature and one without. The question is: \"Is a letter enough if there's no receipt?\" With that, the office can answer without ever having seen a bracket.",
+        "es": "`(receipt && signature) || letter` o `receipt && (signature || letter)`. Si hay carta pero no recibo, el primero dice verdadero y el segundo dice falso, y hay dos casos así, uno con firma y otro sin ella. La pregunta es: «¿Basta una carta si no hay recibo?». Con eso, la oficina puede responder sin haber visto un paréntesis en su vida."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the two groups with parentheses. Finds the cases with a letter and no receipt. Looks at all the 8 combinations. Asks one question without code.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe los dos grupos con paréntesis. Encuentra los casos con carta y sin recibo. Mira las 8 combinaciones. Hace una pregunta sin código."
+        "en": "A complete answer does four things. You put in the brackets in both ways. You find the cases about which the meanings disagree. You've looked at all 8 combinations. You ask a question that needs no code.",
+        "es": "Una respuesta completa hace cuatro cosas. Pones los paréntesis que pide cada significado. Encuentras los casos en los que no coinciden los significados. Has mirado las 8 combinaciones. Haces una pregunta que no necesita código."
       },
       "fixtures": [
         "M33-DIFFERENT-CASE-COUNT",
@@ -7265,8 +7265,8 @@
       ],
       "hints": [
         {
-          "en": "Look at the 8 combinations.",
-          "es": "Mira las 8 combinaciones."
+          "en": "Say the sentence aloud twice, and make a pause in a different place each time.",
+          "es": "Di la frase dos veces en voz alta y haz la pausa cada vez en un sitio distinto."
         }
       ]
     },
@@ -7292,16 +7292,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A `Condition` is a fact, a group `all` or a group `any`. Fictional rule: \"A driver gets a discount if all of these are true: [no accident; one or more of these are true: [older than 30; has a course]].\" Write the condition with the functions `fact`, `all` and `any`. Calculate the answer for a driver of 25 with a course and no accident. Say why `all()` with no parts is dangerous.",
-        "es": "Una `Condition` es un hecho, un grupo `all` o un grupo `any`. Regla ficticia: «Un conductor recibe un descuento si todos estos son verdad: [ningún accidente; uno o más de estos son verdad: [mayor de 30; tiene un curso]]». Escribe la condición con las funciones `fact`, `all` y `any`. Calcula la respuesta con un conductor de 25 años con un curso y sin accidentes. Di por qué `all()` sin partes es peligroso."
+        "en": "A `Condition` is a fact, a group `all` or a group `any`. A fictional rule says: \"A driver gets a discount if all of these are true: [no accident; one or more of these are true: [older than 30; has a course]].\" Write it with `fact`, `all` and `any`. A driver is 25, has done the course and has had no accident. Do they get the discount? And why is an empty `all()` dangerous?",
+        "es": "Una `Condition` es un hecho, un grupo `all` o un grupo `any`. Una regla ficticia dice: «Un conductor recibe un descuento si todo esto es verdad: [sin accidentes; una o más de estas cosas son verdad: [mayor de 30; tiene un curso]]». Escríbela con `fact`, `all` y `any`. Un conductor tiene 25 años, ha hecho el curso y no ha tenido accidentes. ¿Recibe el descuento? ¿Y por qué es peligroso un `all()` vacío?"
       },
       "solution": {
-        "en": "`all(fact('noAccident'), any(fact('olderThan30'), fact('hasCourse')))`. The inner group is true because of the course, and there is no accident, so the driver gets the discount. `all()` gives `true` for each person, because `every` gives `true` for an empty list. A forgotten group then permits everything.",
-        "es": "`all(fact('noAccident'), any(fact('olderThan30'), fact('hasCourse')))`. El grupo interior es verdadero por el curso, y no hay ningún accidente, así que el conductor recibe el descuento. `all()` da `true` con cualquier persona, porque `every` da `true` con una lista vacía. Entonces un grupo olvidado lo permite todo."
+        "en": "`all(fact('noAccident'), any(fact('olderThan30'), fact('hasCourse')))`. For this driver, the course makes the inner group true, and there's been no accident, so the discount is granted. An empty `all()` says `true` for everybody, because `every` finds nothing to complain about in an empty list. If somebody forgets to fill in a group, the whole world gets a discount.",
+        "es": "`all(fact('noAccident'), any(fact('olderThan30'), fact('hasCourse')))`. Con este conductor, el curso hace verdadero el grupo de dentro, y no ha habido accidentes, así que hay descuento. Un `all()` vacío dice `true` con todo el mundo, porque `every` no encuentra nada de que quejarse en una lista vacía. Si alguien olvida rellenar un grupo, el descuento es para el mundo entero."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Puts `any` inside `all`. Calculates the answer for the driver. Explains the empty `all`. Uses one name for each fact.",
-        "es": "Una respuesta completa cumple cuatro criterios. Pone `any` dentro de `all`. Calcula la respuesta del conductor. Explica el `all` vacío. Usa un nombre para cada hecho."
+        "en": "A complete answer does four things. You put one group inside the other, as the brackets show. You work out the answer for this driver. You say what an empty group answers, and what follows from that. You use a single name for each fact.",
+        "es": "Una respuesta completa hace cuatro cosas. Metes un grupo dentro de otro, como muestran los corchetes. Calculas la respuesta para este conductor. Dices qué responde un grupo vacío y qué se sigue de eso. Usas siempre el mismo nombre para cada hecho."
       },
       "fixtures": [
         "M33-DRIVER-GETS-DISCOUNT",
@@ -7309,8 +7309,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate the inner group first.",
-          "es": "Calcula primero el grupo interior."
+          "en": "Each opening bracket in the sentence begins a new group.",
+          "es": "Cada corchete que se abre en la frase empieza un grupo nuevo."
         }
       ]
     },
@@ -7336,16 +7336,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "The rule text is `Pay 40 euros in May`. The annotations are `{ start: 4, quote: '40' }` and `{ start: 16, quote: 'May' }`. The first position is 0. Write `isStale(text, note)`. The office changes the text to `Pay 400 euros in May`. Say which annotations are stale now, and which one of the results can surprise a reader.",
-        "es": "El texto de la regla es `Pay 40 euros in May`. Las anotaciones son `{ start: 4, quote: '40' }` y `{ start: 16, quote: 'May' }`. La primera posición es 0. Escribe `isStale(text, note)`. La oficina cambia el texto a `Pay 400 euros in May`. Di qué anotaciones están caducadas ahora y cuál de los resultados puede sorprender a un lector."
+        "en": "A rule says `Pay 40 euros in May`, and there are two notes on it: `{ start: 4, quote: '40' }` and `{ start: 16, quote: 'May' }`. We count from 0. Write `isStale(text, note)`. Then the office changes the text to `Pay 400 euros in May`. Which notes are stale now? One of the two results may surprise you. Which, and why?",
+        "es": "Una regla dice `Pay 40 euros in May`, y hay dos notas sobre ella: `{ start: 4, quote: '40' }` y `{ start: 16, quote: 'May' }`. Contamos desde 0. Escribe `isStale(text, note)`. Después la oficina cambia el texto por `Pay 400 euros in May`. ¿Qué notas están caducadas ahora? Uno de los dos resultados puede sorprenderte. ¿Cuál y por qué?"
       },
       "solution": {
-        "en": "`isStale = (text, { start, quote }) => text.slice(start, start + quote.length) !== quote`. In the new text, `May` moves to 17, so the second annotation is stale. The first annotation is not stale, because `400` starts with `40`. But its number is wrong now. A quote with more words, `40 euros`, finds this change.",
-        "es": "`isStale = (text, { start, quote }) => text.slice(start, start + quote.length) !== quote`. En el texto nuevo, `May` pasa a la posición 17, así que la segunda anotación está caducada. La primera anotación no está caducada, porque `400` empieza con `40`. Pero ahora su número es incorrecto. Una cita con más palabras, `40 euros`, encuentra este cambio."
+        "en": "`isStale = (text, { start, quote }) => text.slice(start, start + quote.length) !== quote`. `May` now begins at 17, so its note is stale. The note on `40` isn't, and that's the surprise: `400` begins with `40`, although the amount is ten times as large. If the note had quoted `40 euros`, it would have noticed. So quote a little more than you think you need.",
+        "es": "`isStale = (text, { start, quote }) => text.slice(start, start + quote.length) !== quote`. `May` empieza ahora en 17, así que su nota está caducada. La nota del `40` no lo está, y esa es la sorpresa: `400` empieza por `40`, aunque el importe sea diez veces mayor. Si la nota hubiera citado `40 euros`, se habría dado cuenta. Así que cita un poco más de lo que crees necesitar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Compares the slice with the quote. Finds the moved annotation. Finds that `40` is still a correct quote. Proposes a longer quote.",
-        "es": "Una respuesta completa cumple cuatro criterios. Compara el trozo con la cita. Encuentra la anotación movida. Encuentra que `40` sigue siendo una cita correcta. Propone una cita más larga."
+        "en": "A complete answer does four things. You cut out a piece of the text and compare it with the quote. You find the note that has lost its place. You see through the note that only seems to be fine. You think of a quote that would have noticed.",
+        "es": "Una respuesta completa hace cuatro cosas. Recortas un trozo del texto y lo comparas con la cita. Encuentras la nota que ha perdido su sitio. Descubres la nota que solo parece estar bien. Propones otra cita que se habría dado cuenta."
       },
       "fixtures": [
         "M33-STALE-ANNOTATION-COUNT",
@@ -7353,8 +7353,8 @@
       ],
       "hints": [
         {
-          "en": "Take the characters at the position and compare.",
-          "es": "Toma los caracteres de la posición y compara."
+          "en": "What's in the text now, at the place where the note points?",
+          "es": "¿Qué hay ahora en el texto en el sitio que señala la nota?"
         }
       ]
     },
@@ -7381,16 +7381,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A glossary has the roles `person`, `amount`, `deadline` and `reason`. The annotations of a rule use the roles `person`, `amount`, `amount` and `person`. Write `unused(roles, notes)`. Write a type that refuses an annotation with the role `date`. Say what each of the two checks finds.",
-        "es": "Un glosario tiene los papeles `person`, `amount`, `deadline` y `reason`. Las anotaciones de una regla usan los papeles `person`, `amount`, `amount` y `person`. Escribe `unused(roles, notes)`. Escribe un tipo que rechace una anotación con el papel `date`. Di qué encuentra cada una de las dos comprobaciones."
+        "en": "A glossary has the roles `person`, `amount`, `deadline` and `reason`. The notes on a rule use `person`, `amount`, `amount` and `person`. Write `unused(roles, notes)`. Then write a type that doesn't allow a note with the role `date`. Both of them check something. What does each find that the other can't?",
+        "es": "Un glosario tiene los papeles `person`, `amount`, `deadline` y `reason`. Las notas de una regla usan `person`, `amount`, `amount` y `person`. Escribe `unused(roles, notes)`. Escribe después un tipo que no permita una nota con el papel `date`. Los dos comprueban algo. ¿Qué encuentra cada uno que el otro no puede encontrar?"
       },
       "solution": {
-        "en": "`unused = (roles, notes) => roles.filter((role) => !notes.some((note) => note.role === role))` gives `deadline` and `reason`. With `type Role = keyof typeof glossary` and `interface Note { readonly role: Role }`, the role `date` is a compiler error. The type finds a role with no definition. The function finds a definition with no use.",
-        "es": "`unused = (roles, notes) => roles.filter((role) => !notes.some((note) => note.role === role))` da `deadline` y `reason`. Con `type Role = keyof typeof glossary` e `interface Note { readonly role: Role }`, el papel `date` es un error del compilador. El tipo encuentra un papel sin definición. La función encuentra una definición sin uso."
+        "en": "`unused = (roles, notes) => roles.filter((role) => !notes.some((note) => note.role === role))`, and it gives `deadline` and `reason`. The type is `type Role = keyof typeof glossary`, with `interface Note { readonly role: Role }`, and then `date` is an error. The type finds a note whose role nobody has defined. The function finds a role that's defined and that no note uses. You need both, because they look in opposite directions.",
+        "es": "`unused = (roles, notes) => roles.filter((role) => !notes.some((note) => note.role === role))`, y da `deadline` y `reason`. El tipo es `type Role = keyof typeof glossary`, con `interface Note { readonly role: Role }`, y entonces `date` es un error. El tipo encuentra una nota cuyo papel no ha definido nadie. La función encuentra un papel definido que no usa ninguna nota. Necesitas las dos cosas, porque miran en direcciones opuestas."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the roles with no annotation. Makes the type from the glossary. Finds the two unused roles. Explains the two directions.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los papeles sin anotación. Crea el tipo a partir del glosario. Encuentra los dos papeles sin uso. Explica las dos direcciones."
+        "en": "A complete answer does four things. You write a function that looks for roles without a note. You get the type out of the glossary itself. You find the roles that nobody has used. You explain in which direction each check looks.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una función que busca papeles sin nota. Sacas el tipo del propio glosario. Encuentras los papeles que nadie ha usado. Explicas en qué dirección mira cada comprobación."
       },
       "fixtures": [
         "M33-UNUSED-ROLE-COUNT",
@@ -7398,8 +7398,8 @@
       ],
       "hints": [
         {
-          "en": "The two checks go in opposite directions.",
-          "es": "Las dos comprobaciones van en direcciones contrarias."
+          "en": "One begins with the notes and looks into the glossary. And the other?",
+          "es": "Uno empieza por las notas y mira en el glosario. ¿Y el otro?"
         }
       ]
     },
@@ -7426,16 +7426,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Fictional rule: \"A long delay normally costs a small fee, except for good customers.\" Find the four words or groups of words with no exact meaning. Write a new rule with exact facts: a delay of more than 10 days, a fee of 300 cents, and customers with 5 or more years. Give the fee for a delay of 10 days and 1 year, and for a delay of 11 days and 5 years.",
-        "es": "Regla ficticia: «Un retraso largo cuesta normalmente una comisión pequeña, excepto a los buenos clientes». Encuentra las cuatro palabras o grupos de palabras sin un significado exacto. Escribe una regla nueva con hechos exactos: un retraso de más de 10 días, una comisión de 300 céntimos, y clientes con 5 años o más. Da la comisión con un retraso de 10 días y 1 año, y con un retraso de 11 días y 5 años."
+        "en": "A fictional rule says: \"A long delay normally costs a small fee, except for good customers.\" There are four words or phrases in it that anybody can read as they please. Which? Then write the rule anew, with facts that can be checked: a delay of more than 10 days, a fee of 300 cents, and customers with 5 or more years. What's the fee for 10 days and 1 year? And for 11 days and 5 years?",
+        "es": "Una regla ficticia dice: «Un retraso largo normalmente cuesta una tarifa pequeña, excepto para los buenos clientes». Hay en ella cuatro palabras o expresiones que cada cual puede leer a su gusto. ¿Cuáles? Escribe después la regla de nuevo, con hechos que se puedan comprobar: un retraso de más de 10 días, una tarifa de 300 céntimos y clientes con 5 años o más. ¿Cuál es la tarifa con 10 días y 1 año? ¿Y con 11 días y 5 años?"
       },
       "solution": {
-        "en": "The words are \"long\", \"normally\", \"small\" and \"good customers\". New rule: \"The fee is 300 cents if all of these are true: [the delay is more than 10 days; the customer has less than 5 years]. If not, the fee is 0.\" For 10 days and 1 year the fee is 0, because 10 is not more than 10. For 11 days and 5 years the fee is also 0. The office must confirm the numbers.",
-        "es": "Las palabras son «largo», «normalmente», «pequeña» y «buenos clientes». Regla nueva: «La comisión es de 300 céntimos si todos estos son verdad: [el retraso es de más de 10 días; el cliente tiene menos de 5 años]. Si no, la comisión es 0». Con 10 días y 1 año la comisión es 0, porque 10 no es más que 10. Con 11 días y 5 años la comisión también es 0. La oficina debe confirmar los números."
+        "en": "\"Long\", \"normally\", \"small\" and \"good customers\". The new rule: \"The fee is 300 cents if all of these are true: [the delay is more than 10 days; the customer has less than 5 years]. If not, the fee is 0.\" For 10 days and 1 year it's 0, because 10 isn't more than 10. For 11 days and 5 years it's 0 as well, because of the years. Now anybody can check it. But the numbers are your suggestion, and it's up to the office to confirm them.",
+        "es": "«Largo», «normalmente», «pequeña» y «buenos clientes». La nueva regla: «La tarifa es de 300 céntimos si todo esto es verdad: [el retraso es de más de 10 días; el cliente tiene menos de 5 años]. Si no, la tarifa es 0». Con 10 días y 1 año es 0, porque 10 no es más de 10. Con 11 días y 5 años también es 0, por los años. Ahora puede comprobarla cualquiera. Pero los números son una propuesta tuya, y es la oficina quien tiene que confirmarlos."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the four parts with no exact meaning. Writes exact facts and one result for each case. Uses the limits correctly. Asks the office to confirm the numbers.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra las cuatro partes sin significado exacto. Escribe hechos exactos y un resultado para cada caso. Usa bien los límites. Pide a la oficina que confirme los números."
+        "en": "A complete answer does four things. You find the four places where the rule is vague. You write exact facts, and every case has a result. You're careful right at the limits. You remember who has to confirm the numbers.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras los cuatro sitios donde la regla es vaga. Escribes hechos exactos, y cada caso tiene un resultado. Vas con cuidado justo en los límites. Recuerdas quién tiene que confirmar los números."
       },
       "fixtures": [
         "M33-EXACT-FEE-ELEVEN-DAYS",
@@ -7443,8 +7443,8 @@
       ],
       "hints": [
         {
-          "en": "Which words can two persons read in different ways?",
-          "es": "¿Qué palabras pueden leer dos personas de formas distintas?"
+          "en": "At which words would you and your neighbor start to argue?",
+          "es": "¿En qué palabras empezaríais a discutir tu vecino y tú?"
         }
       ]
     },

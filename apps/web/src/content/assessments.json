@@ -15589,12 +15589,12 @@
         {
           "id": "two-meanings-of-a-sentence",
           "title": {
-            "en": "Find the two meanings",
-            "es": "Encuentra los dos significados"
+            "en": "A receipt, a signature, a letter",
+            "es": "Un recibo, una firma, una carta"
           },
           "prompt": {
-            "en": "Fictional rule: \"A refund needs a receipt and a signature or a letter.\" Write the two meanings with `&&`, `||` and parentheses. Give all the cases for which the meanings have different answers. Write one question for the office.",
-            "es": "Regla ficticia: «Un reembolso necesita un recibo y una firma o una carta». Escribe los dos significados con `&&`, `||` y paréntesis. Da todos los casos en los que los significados dan respuestas distintas. Escribe una pregunta para la oficina."
+            "en": "A fictional rule says: \"A refund needs a receipt and a signature or a letter.\" Write both meanings with `&&`, `||` and brackets. In which cases do they disagree? Then make a single question out of it that you can put to the office.",
+            "es": "Una regla ficticia dice: «Un reembolso necesita un recibo y una firma o una carta». Escribe los dos significados con `&&`, `||` y paréntesis. ¿En qué casos no coinciden? Haz después con ello una sola pregunta para la oficina."
           },
           "bankItemIds": [
             "B-MA02-0046"
@@ -15604,32 +15604,32 @@
               "id": "meanings",
               "points": 5,
               "text": {
-                "en": "Writes the two groups with parentheses.",
-                "es": "Escribe los dos grupos con paréntesis."
+                "en": "You put in the brackets in both ways.",
+                "es": "Pones los paréntesis que pide cada significado."
               }
             },
             {
               "id": "cases",
               "points": 5,
               "text": {
-                "en": "Finds the cases with a letter and no receipt.",
-                "es": "Encuentra los casos con carta y sin recibo."
+                "en": "You find the cases about which the meanings disagree.",
+                "es": "Encuentras los casos en los que no coinciden los significados."
               }
             },
             {
               "id": "all",
               "points": 5,
               "text": {
-                "en": "Looks at all the 8 combinations.",
-                "es": "Mira las 8 combinaciones."
+                "en": "You've looked at all 8 combinations.",
+                "es": "Has mirado las 8 combinaciones."
               }
             },
             {
               "id": "question",
               "points": 5,
               "text": {
-                "en": "Asks one question without code.",
-                "es": "Hace una pregunta sin código."
+                "en": "You ask a question that needs no code.",
+                "es": "Haces una pregunta que no necesita código."
               }
             }
           ],
@@ -15637,37 +15637,53 @@
             {
               "id": "different-case-count",
               "prompt": {
-                "en": "For how many of the 8 cases are the two answers different? Give a number.",
-                "es": "¿En cuántos de los 8 casos son distintas las dos respuestas? Da un número."
+                "en": "In how many of the 8 cases do the two meanings disagree?",
+                "es": "¿En cuántos de los 8 casos no coinciden los dos significados?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Think of somebody who has only a letter.",
+                "es": "Piensa en alguien que solo tiene una carta."
+              },
+              "why": {
+                "en": "They disagree when there's a letter but no receipt. That can happen with a signature or without one.",
+                "es": "No coinciden cuando hay carta pero no recibo. Eso puede pasar con firma o sin ella."
+              }
             },
             {
               "id": "typescript-order-letter-only",
               "prompt": {
-                "en": "TypeScript calculates `receipt && signature || letter` with no parentheses. There is only a letter. Give the result: `true` or `false`.",
-                "es": "TypeScript calcula `receipt && signature || letter` sin paréntesis. Solo hay una carta. Da el resultado: `true` o `false`."
+                "en": "Without brackets, how does TypeScript understand `receipt && signature || letter`? There's only a letter. Is it `true` or `false`?",
+                "es": "Sin paréntesis, ¿cómo entiende TypeScript `receipt && signature || letter`? Solo hay una carta. ¿Es `true` o `false`?"
               },
               "answers": [
                 "true",
                 "verdadero"
-              ]
+              ],
+              "hint": {
+                "en": "`&&` binds more tightly than `||`, just as times goes before plus.",
+                "es": "`&&` une con más fuerza que `||`, igual que la multiplicación va antes que la suma."
+              },
+              "why": {
+                "en": "It's read as `(receipt && signature) || letter`, and the letter is enough.",
+                "es": "Se lee como `(receipt && signature) || letter`, y con la carta basta."
+              }
             }
           ]
         },
         {
           "id": "rule-as-data",
           "title": {
-            "en": "Write a rule as data",
-            "es": "Escribe una regla como datos"
+            "en": "A discount for careful drivers",
+            "es": "Un descuento para quien conduce con cuidado"
           },
           "prompt": {
-            "en": "A `Condition` is a fact, a group `all` or a group `any`. Fictional rule: \"A driver gets a discount if all of these are true: [no accident; one or more of these are true: [older than 30; has a course]].\" Write the condition with the functions `fact`, `all` and `any`. Calculate the answer for a driver of 25 with a course and no accident. Say why `all()` with no parts is dangerous.",
-            "es": "Una `Condition` es un hecho, un grupo `all` o un grupo `any`. Regla ficticia: «Un conductor recibe un descuento si todos estos son verdad: [ningún accidente; uno o más de estos son verdad: [mayor de 30; tiene un curso]]». Escribe la condición con las funciones `fact`, `all` y `any`. Calcula la respuesta con un conductor de 25 años con un curso y sin accidentes. Di por qué `all()` sin partes es peligroso."
+            "en": "A `Condition` is a fact, a group `all` or a group `any`. A fictional rule says: \"A driver gets a discount if all of these are true: [no accident; one or more of these are true: [older than 30; has a course]].\" Write it with `fact`, `all` and `any`. A driver is 25, has done the course and has had no accident. Do they get the discount? And why is an empty `all()` dangerous?",
+            "es": "Una `Condition` es un hecho, un grupo `all` o un grupo `any`. Una regla ficticia dice: «Un conductor recibe un descuento si todo esto es verdad: [sin accidentes; una o más de estas cosas son verdad: [mayor de 30; tiene un curso]]». Escríbela con `fact`, `all` y `any`. Un conductor tiene 25 años, ha hecho el curso y no ha tenido accidentes. ¿Recibe el descuento? ¿Y por qué es peligroso un `all()` vacío?"
           },
           "bankItemIds": [
             "B-TS09-0010"
@@ -15677,32 +15693,32 @@
               "id": "groups",
               "points": 5,
               "text": {
-                "en": "Puts `any` inside `all`.",
-                "es": "Pone `any` dentro de `all`."
+                "en": "You put one group inside the other, as the brackets show.",
+                "es": "Metes un grupo dentro de otro, como muestran los corchetes."
               }
             },
             {
               "id": "answer",
               "points": 5,
               "text": {
-                "en": "Calculates the answer for the driver.",
-                "es": "Calcula la respuesta del conductor."
+                "en": "You work out the answer for this driver.",
+                "es": "Calculas la respuesta para este conductor."
               }
             },
             {
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Explains the empty `all`.",
-                "es": "Explica el `all` vacío."
+                "en": "You say what an empty group answers, and what follows from that.",
+                "es": "Dices qué responde un grupo vacío y qué se sigue de eso."
               }
             },
             {
               "id": "facts",
               "points": 5,
               "text": {
-                "en": "Uses one name for each fact.",
-                "es": "Usa un nombre para cada hecho."
+                "en": "You use a single name for each fact.",
+                "es": "Usas siempre el mismo nombre para cada hecho."
               }
             }
           ],
@@ -15710,38 +15726,54 @@
             {
               "id": "driver-gets-discount",
               "prompt": {
-                "en": "Does the driver of 25 get the discount? Answer yes or no.",
-                "es": "¿Recibe el descuento el conductor de 25 años? Responde sí o no."
+                "en": "Does the driver of 25 get the discount?",
+                "es": "¿Recibe el descuento el conductor de 25 años?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "Begin with the inner group. Is at least one of the two true?",
+                "es": "Empieza por el grupo de dentro. ¿Es verdad al menos una de las dos cosas?"
+              },
+              "why": {
+                "en": "The course is enough for the inner group, and there's been no accident. So everything in the outer group is true.",
+                "es": "Para el grupo de dentro basta con el curso, y no ha habido accidentes. Así que todo lo del grupo de fuera es verdad."
+              }
             },
             {
               "id": "discount-fact-combinations",
               "prompt": {
-                "en": "The rule has three facts. For how many of the 8 combinations is it true? Give a number.",
-                "es": "La regla tiene tres hechos. ¿En cuántas de las 8 combinaciones es verdadera? Da un número."
+                "en": "There are three facts, so 8 combinations. For how many of them is the rule true?",
+                "es": "Hay tres hechos, así que 8 combinaciones. ¿En cuántas es verdad la regla?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "There must be no accident. How many ways are there to make \"one or more\" of the other two true?",
+                "es": "No puede haber accidentes. ¿De cuántas maneras puede ser verdad «una o más» de las otras dos cosas?"
+              },
+              "why": {
+                "en": "Without an accident: only older, only the course, or both. That makes 3.",
+                "es": "Sin accidentes: solo la edad, solo el curso o las dos cosas. Son 3."
+              }
             }
           ]
         },
         {
           "id": "check-a-quote",
           "title": {
-            "en": "Check the position of a quote",
-            "es": "Comprueba la posición de una cita"
+            "en": "Is it still there?",
+            "es": "¿Sigue ahí?"
           },
           "prompt": {
-            "en": "The rule text is `Pay 40 euros in May`. The annotations are `{ start: 4, quote: '40' }` and `{ start: 16, quote: 'May' }`. The first position is 0. Write `isStale(text, note)`. The office changes the text to `Pay 400 euros in May`. Say which annotations are stale now, and which one of the results can surprise a reader.",
-            "es": "El texto de la regla es `Pay 40 euros in May`. Las anotaciones son `{ start: 4, quote: '40' }` y `{ start: 16, quote: 'May' }`. La primera posición es 0. Escribe `isStale(text, note)`. La oficina cambia el texto a `Pay 400 euros in May`. Di qué anotaciones están caducadas ahora y cuál de los resultados puede sorprender a un lector."
+            "en": "A rule says `Pay 40 euros in May`, and there are two notes on it: `{ start: 4, quote: '40' }` and `{ start: 16, quote: 'May' }`. We count from 0. Write `isStale(text, note)`. Then the office changes the text to `Pay 400 euros in May`. Which notes are stale now? One of the two results may surprise you. Which, and why?",
+            "es": "Una regla dice `Pay 40 euros in May`, y hay dos notas sobre ella: `{ start: 4, quote: '40' }` y `{ start: 16, quote: 'May' }`. Contamos desde 0. Escribe `isStale(text, note)`. Después la oficina cambia el texto por `Pay 400 euros in May`. ¿Qué notas están caducadas ahora? Uno de los dos resultados puede sorprenderte. ¿Cuál y por qué?"
           },
           "bankItemIds": [
             "B-TS18-0004"
@@ -15751,32 +15783,32 @@
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Compares the slice with the quote.",
-                "es": "Compara el trozo con la cita."
+                "en": "You cut out a piece of the text and compare it with the quote.",
+                "es": "Recortas un trozo del texto y lo comparas con la cita."
               }
             },
             {
               "id": "moved",
               "points": 5,
               "text": {
-                "en": "Finds the moved annotation.",
-                "es": "Encuentra la anotación movida."
+                "en": "You find the note that has lost its place.",
+                "es": "Encuentras la nota que ha perdido su sitio."
               }
             },
             {
               "id": "surprise",
               "points": 5,
               "text": {
-                "en": "Finds that `40` is still a correct quote.",
-                "es": "Encuentra que `40` sigue siendo una cita correcta."
+                "en": "You see through the note that only seems to be fine.",
+                "es": "Descubres la nota que solo parece estar bien."
               }
             },
             {
               "id": "longer",
               "points": 5,
               "text": {
-                "en": "Proposes a longer quote.",
-                "es": "Propone una cita más larga."
+                "en": "You think of a quote that would have noticed.",
+                "es": "Propones otra cita que se habría dado cuenta."
               }
             }
           ],
@@ -15784,37 +15816,53 @@
             {
               "id": "stale-annotation-count",
               "prompt": {
-                "en": "How many annotations are stale after the change? Give a number.",
-                "es": "¿Cuántas anotaciones están caducadas después del cambio? Da un número."
+                "en": "How many notes are stale after the change?",
+                "es": "¿Cuántas notas están caducadas después del cambio?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Cut out two characters at position 4 of the new text. What do you get?",
+                "es": "Recorta dos caracteres en la posición 4 del texto nuevo. ¿Qué obtienes?"
+              },
+              "why": {
+                "en": "Only the note on `May`, which has moved. At position 4 you still find `40`, the beginning of `400`.",
+                "es": "Solo la nota de `May`, que se ha movido. En la posición 4 sigues encontrando `40`, el principio de `400`."
+              }
             },
             {
               "id": "quote-new-position",
               "prompt": {
-                "en": "Give the position of `May` in the new text.",
-                "es": "Da la posición de `May` en el texto nuevo."
+                "en": "At which position does `May` begin in the new text?",
+                "es": "¿En qué posición empieza `May` en el texto nuevo?"
               },
               "answers": [
                 "17"
-              ]
+              ],
+              "hint": {
+                "en": "How many characters have been put in before it?",
+                "es": "¿Cuántos caracteres se han metido delante?"
+              },
+              "why": {
+                "en": "There's one more 0 in front of it, so 16 becomes 17.",
+                "es": "Hay un 0 más delante, así que 16 se convierte en 17."
+              }
             }
           ]
         },
         {
           "id": "glossary-and-notes",
           "title": {
-            "en": "Compare a glossary with the annotations",
-            "es": "Compara un glosario con las anotaciones"
+            "en": "Who's missing?",
+            "es": "¿Quién falta?"
           },
           "prompt": {
-            "en": "A glossary has the roles `person`, `amount`, `deadline` and `reason`. The annotations of a rule use the roles `person`, `amount`, `amount` and `person`. Write `unused(roles, notes)`. Write a type that refuses an annotation with the role `date`. Say what each of the two checks finds.",
-            "es": "Un glosario tiene los papeles `person`, `amount`, `deadline` y `reason`. Las anotaciones de una regla usan los papeles `person`, `amount`, `amount` y `person`. Escribe `unused(roles, notes)`. Escribe un tipo que rechace una anotación con el papel `date`. Di qué encuentra cada una de las dos comprobaciones."
+            "en": "A glossary has the roles `person`, `amount`, `deadline` and `reason`. The notes on a rule use `person`, `amount`, `amount` and `person`. Write `unused(roles, notes)`. Then write a type that doesn't allow a note with the role `date`. Both of them check something. What does each find that the other can't?",
+            "es": "Un glosario tiene los papeles `person`, `amount`, `deadline` y `reason`. Las notas de una regla usan `person`, `amount`, `amount` y `person`. Escribe `unused(roles, notes)`. Escribe después un tipo que no permita una nota con el papel `date`. Los dos comprueban algo. ¿Qué encuentra cada uno que el otro no puede encontrar?"
           },
           "bankItemIds": [
             "B-TS14-0006"
@@ -15824,32 +15872,32 @@
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Gives the roles with no annotation.",
-                "es": "Da los papeles sin anotación."
+                "en": "You write a function that looks for roles without a note.",
+                "es": "Escribes una función que busca papeles sin nota."
               }
             },
             {
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Makes the type from the glossary.",
-                "es": "Crea el tipo a partir del glosario."
+                "en": "You get the type out of the glossary itself.",
+                "es": "Sacas el tipo del propio glosario."
               }
             },
             {
               "id": "result",
               "points": 5,
               "text": {
-                "en": "Finds the two unused roles.",
-                "es": "Encuentra los dos papeles sin uso."
+                "en": "You find the roles that nobody has used.",
+                "es": "Encuentras los papeles que nadie ha usado."
               }
             },
             {
               "id": "directions",
               "points": 5,
               "text": {
-                "en": "Explains the two directions.",
-                "es": "Explica las dos direcciones."
+                "en": "You explain in which direction each check looks.",
+                "es": "Explicas en qué dirección mira cada comprobación."
               }
             }
           ],
@@ -15857,36 +15905,52 @@
             {
               "id": "unused-role-count",
               "prompt": {
-                "en": "How many roles does `unused` give? Give a number.",
-                "es": "¿Cuántos papeles da `unused`? Da un número."
+                "en": "How many roles does `unused` give?",
+                "es": "¿Cuántos papeles da `unused`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Cross out every role that's used at least once.",
+                "es": "Tacha todos los papeles que se usan al menos una vez."
+              },
+              "why": {
+                "en": "`deadline` and `reason` are left. That `amount` is used twice makes no difference.",
+                "es": "Quedan `deadline` y `reason`. Que `amount` se use dos veces no cambia nada."
+              }
             },
             {
               "id": "note-role-date-compiles",
               "prompt": {
-                "en": "Does an annotation with the role `date` compile with the type `Role`? Answer yes or no.",
-                "es": "¿Compila una anotación con el papel `date` con el tipo `Role`? Responde sí o no."
+                "en": "With the type `Role`, does a note with the role `date` compile?",
+                "es": "Con el tipo `Role`, ¿compila una nota con el papel `date`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "The type only knows the roles in the glossary.",
+                "es": "El tipo solo conoce los papeles del glosario."
+              },
+              "why": {
+                "en": "There's no `date` in the glossary, so the compiler refuses it.",
+                "es": "En el glosario no hay ningún `date`, así que el compilador lo rechaza."
+              }
             }
           ]
         },
         {
           "id": "words-that-need-numbers",
           "title": {
-            "en": "Correct a rule that nobody can test",
-            "es": "Corrige una regla que nadie puede probar"
+            "en": "What's \"long\"? What's \"good\"?",
+            "es": "¿Qué es «largo»? ¿Qué es «bueno»?"
           },
           "prompt": {
-            "en": "Fictional rule: \"A long delay normally costs a small fee, except for good customers.\" Find the four words or groups of words with no exact meaning. Write a new rule with exact facts: a delay of more than 10 days, a fee of 300 cents, and customers with 5 or more years. Give the fee for a delay of 10 days and 1 year, and for a delay of 11 days and 5 years.",
-            "es": "Regla ficticia: «Un retraso largo cuesta normalmente una comisión pequeña, excepto a los buenos clientes». Encuentra las cuatro palabras o grupos de palabras sin un significado exacto. Escribe una regla nueva con hechos exactos: un retraso de más de 10 días, una comisión de 300 céntimos, y clientes con 5 años o más. Da la comisión con un retraso de 10 días y 1 año, y con un retraso de 11 días y 5 años."
+            "en": "A fictional rule says: \"A long delay normally costs a small fee, except for good customers.\" There are four words or phrases in it that anybody can read as they please. Which? Then write the rule anew, with facts that can be checked: a delay of more than 10 days, a fee of 300 cents, and customers with 5 or more years. What's the fee for 10 days and 1 year? And for 11 days and 5 years?",
+            "es": "Una regla ficticia dice: «Un retraso largo normalmente cuesta una tarifa pequeña, excepto para los buenos clientes». Hay en ella cuatro palabras o expresiones que cada cual puede leer a su gusto. ¿Cuáles? Escribe después la regla de nuevo, con hechos que se puedan comprobar: un retraso de más de 10 días, una tarifa de 300 céntimos y clientes con 5 años o más. ¿Cuál es la tarifa con 10 días y 1 año? ¿Y con 11 días y 5 años?"
           },
           "bankItemIds": [
             "B-MA03-0027"
@@ -15896,32 +15960,32 @@
               "id": "words",
               "points": 5,
               "text": {
-                "en": "Finds the four parts with no exact meaning.",
-                "es": "Encuentra las cuatro partes sin significado exacto."
+                "en": "You find the four places where the rule is vague.",
+                "es": "Encuentras los cuatro sitios donde la regla es vaga."
               }
             },
             {
               "id": "rule",
               "points": 5,
               "text": {
-                "en": "Writes exact facts and one result for each case.",
-                "es": "Escribe hechos exactos y un resultado para cada caso."
+                "en": "You write exact facts, and every case has a result.",
+                "es": "Escribes hechos exactos, y cada caso tiene un resultado."
               }
             },
             {
               "id": "limits",
               "points": 5,
               "text": {
-                "en": "Uses the limits correctly.",
-                "es": "Usa bien los límites."
+                "en": "You're careful right at the limits.",
+                "es": "Vas con cuidado justo en los límites."
               }
             },
             {
               "id": "confirm",
               "points": 5,
               "text": {
-                "en": "Asks the office to confirm the numbers.",
-                "es": "Pide a la oficina que confirme los números."
+                "en": "You remember who has to confirm the numbers.",
+                "es": "Recuerdas quién tiene que confirmar los números."
               }
             }
           ],
@@ -15929,24 +15993,40 @@
             {
               "id": "exact-fee-eleven-days",
               "prompt": {
-                "en": "Give the fee, in cents, for a delay of 11 days and 1 year.",
-                "es": "Da la comisión, en céntimos, con un retraso de 11 días y 1 año."
+                "en": "What's the fee for a delay of 11 days and 1 year, in cents?",
+                "es": "¿Cuál es la tarifa con un retraso de 11 días y 1 año, en céntimos?"
               },
               "answers": [
                 "300"
-              ]
+              ],
+              "hint": {
+                "en": "More than 10 days? Fewer than 5 years?",
+                "es": "¿Más de 10 días? ¿Menos de 5 años?"
+              },
+              "why": {
+                "en": "11 is more than 10, and 1 year isn't enough to be spared, so it's 300.",
+                "es": "11 es más que 10, y 1 año no basta para librarse, así que son 300."
+              }
             },
             {
               "id": "exact-fee-ten-days",
               "prompt": {
-                "en": "Give the fee, in cents, for a delay of 10 days and 1 year.",
-                "es": "Da la comisión, en céntimos, con un retraso de 10 días y 1 año."
+                "en": "And for a delay of 10 days and 1 year?",
+                "es": "¿Y con un retraso de 10 días y 1 año?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "This is right at the limit. What does \"more than 10\" say?",
+                "es": "Esto está justo en el límite. ¿Qué dice «más de 10»?"
+              },
+              "why": {
+                "en": "10 isn't more than 10, so there's no fee.",
+                "es": "10 no es más de 10, así que no hay tarifa."
+              }
             }
           ]
         }
