@@ -122,16 +122,16 @@
   },
   "objectives": [
     {
-      "en": "Name the domain and the codomain of each step of a rule.",
-      "es": "Nombrar el dominio y el codominio de cada paso de una regla."
+      "en": "Say what goes into each step of a rule and what comes out.",
+      "es": "Decir qué entra en cada paso de una regla y qué sale."
     },
     {
-      "en": "Split one rule into two functions with a type between them.",
-      "es": "Dividir una regla en dos funciones con un tipo entre ellas."
+      "en": "Split one rule into two smaller functions that meet at a well-named type.",
+      "es": "Dividir una regla en dos funciones más pequeñas que se encuentran en un tipo con un buen nombre."
     },
     {
-      "en": "Use a table as a function with a finite domain.",
-      "es": "Usar una tabla como una función con dominio finito."
+      "en": "Use a table as a function when there are only a few possible inputs.",
+      "es": "Usar una tabla como función cuando solo hay unas pocas entradas posibles."
     }
   ],
   "sections": [
@@ -142,23 +142,23 @@
       },
       "paragraphs": [
         {
-          "en": "A member asks a short question: \"If I leave now, how much do I keep?\" The answer depends on the years of service.",
-          "es": "Un miembro hace una pregunta corta: «Si me voy ahora, ¿cuánto conservo?». La respuesta depende de los años de servicio."
+          "en": "\"If I leave now, how much do I keep?\" It's the question that every member asks sooner or later, and the answer depends on how long they've been in the plan. The part that they keep is called the **vested** part.",
+          "es": "«Si me voy ahora, ¿cuánto conservo?». Es la pregunta que todo miembro hace tarde o temprano, y la respuesta depende de cuánto tiempo lleva en el plan. La parte que conserva se llama parte **consolidada**."
         },
         {
           "en": "The rule (fictional): \"A member with fewer than 3 years of service has no vested benefit. From 3 years to fewer than 5 years, half of the benefit is vested. From 5 years, all of it is vested.\"",
-          "es": "La regla (ficticia): «Un miembro con menos de 3 años de servicio no tiene prestación consolidada. Desde 3 años y con menos de 5, la mitad de la prestación está consolidada. Desde 5 años, está consolidada toda»."
+          "es": "La regla (ficticia): «Un miembro con menos de 3 años de servicio no tiene ninguna prestación consolidada. Desde 3 años y hasta menos de 5, la mitad de la prestación está consolidada. Desde 5 años, está consolidada toda»."
         },
         {
-          "en": "The rule goes from years to a percentage. A letter to the member must also say the name of the band: none, partial or full.",
-          "es": "La regla va de los años a un porcentaje. Una carta al miembro también debe decir el nombre de la banda: ninguna, parcial o total."
+          "en": "So the rule takes a number of years and gives a percentage. But the office also writes a letter to the member, and the letter doesn't say \"50\". It says which band the member is in: none, partial or full. Keep an eye on that band, because it will turn out to be the most useful part of the rule.",
+          "es": "Así que la regla recibe un número de años y da un porcentaje. Pero la oficina también le escribe una carta al miembro, y la carta no dice «50». Dice en qué tramo está: ninguno, parcial o completo. No pierdas de vista ese tramo, porque resultará ser la parte más útil de la regla."
         }
       ],
       "chart": {
         "kind": "service-timeline",
         "caption": {
-          "en": "The line is the service of one member. Move the point to the day when the member leaves. The part of the line where the point stops gives the band.",
-          "es": "La línea es el servicio de un miembro. Mueve el punto hasta el día en que el miembro se va. La parte de la línea donde se detiene el punto da la banda."
+          "en": "The line is the service of one member. Move the point to the day when the member leaves. The part of the line where it stops is the member's band.",
+          "es": "La línea es el servicio de un miembro. Mueve el punto hasta el día en que el miembro se va. La parte de la línea donde se detiene es su tramo."
         },
         "input": {
           "en": "Years of service",
@@ -191,8 +191,8 @@
         ],
         "check": {
           "question": {
-            "en": "A member leaves at exactly 3 years. Which band is correct?",
-            "es": "Un miembro se va con 3 años exactos. ¿Qué banda es correcta?"
+            "en": "Somebody leaves at exactly 3 years. Which band are they in?",
+            "es": "Alguien se va con exactamente 3 años. ¿En qué tramo está?"
           },
           "options": [
             {
@@ -202,8 +202,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The rule says \"fewer than 3 years\" for this band, and 3 is not fewer than 3.",
-                "es": "La regla dice «menos de 3 años» para esta banda, y 3 no es menos de 3."
+                "en": "Look at the words again: this band is for \"fewer than 3 years\", and 3 isn't fewer than 3.",
+                "es": "Vuelve a mirar las palabras: este tramo es para «menos de 3 años», y 3 no es menos de 3."
               }
             },
             {
@@ -213,8 +213,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The rule says \"from 3 years\", so the limit belongs to the band on its right.",
-                "es": "La regla dice «desde 3 años», así que el límite pertenece a la banda de su derecha."
+                "en": "Right. The rule says \"from 3 years\", so the limit itself already belongs to the band on its right.",
+                "es": "Eso es. La regla dice «desde 3 años», así que el propio límite ya pertenece al tramo de su derecha."
               }
             }
           ]
@@ -223,24 +223,24 @@
     },
     {
       "heading": {
-        "en": "One line of code",
-        "es": "Una línea de código"
+        "en": "All of it in one line",
+        "es": "Todo en una línea"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one function from years to percent: `years < 3 ? 0 : years < 5 ? 50 : 100`. It is short and it is correct for the percentage.",
-          "es": "La solución simple es una función de años a porcentaje: `years < 3 ? 0 : years < 5 ? 50 : 100`. Es corta y es correcta para el porcentaje."
+          "en": "You can write the whole rule in one go: `years < 3 ? 0 : years < 5 ? 50 : 100`. Read it aloud: fewer than 3 gives 0, otherwise fewer than 5 gives 50, otherwise 100. It's short, and the percentage is right. What more could you want?",
+          "es": "Puedes escribir la regla entera de una vez: `years < 3 ? 0 : years < 5 ? 50 : 100`. Léela en voz alta: menos de 3 da 0; si no, menos de 5 da 50; si no, 100. Es corta, y el porcentaje es correcto. ¿Qué más se puede pedir?"
         },
         {
-          "en": "The letter needs the band. A second function copies the limits 3 and 5. If the plan changes a limit, a person must change two functions. The band is a real part of the rule, but no type names it.",
-          "es": "La carta necesita la banda. Una segunda función copia los límites 3 y 5. Si el plan cambia un límite, una persona debe cambiar dos funciones. La banda es una parte real de la regla, pero ningún tipo la nombra."
+          "en": "Well, the letter. It needs the band, and this line never mentions one. So somebody writes a second function for the letter and copies the limits 3 and 5 into it. For now, both agree. A year later the plan moves a limit, somebody changes one function and forgets the other, and the letter says \"full\" to a member who gets 50 percent. The problem began earlier than that, when a real part of the rule was left without a name.",
+          "es": "Pues la carta. Necesita el tramo, y esta línea no lo menciona. Así que alguien escribe una segunda función para la carta y copia en ella los límites 3 y 5. De momento, las dos coinciden. Un año después el plan mueve un límite, alguien cambia una función y olvida la otra, y la carta le dice «completo» a un miembro que recibe el 50 por ciento. El problema empezó antes, cuando una parte real de la regla se quedó sin nombre."
         }
       ],
       "chart": {
         "kind": "vesting-steps",
         "caption": {
-          "en": "The same years now give a percentage. A full dot belongs to its line and an empty dot does not. At 3 years the full dot is at 50, so the result is 50.",
-          "es": "Los mismos años dan ahora un porcentaje. Un punto lleno pertenece a su línea y un punto vacío no. Con 3 años el punto lleno está en 50, así que el resultado es 50."
+          "en": "The same years now give a percentage. A full dot belongs to its line, and an empty one doesn't. At 3 years the full dot is at 50, so the answer there is 50.",
+          "es": "Los mismos años dan ahora un porcentaje. Un punto lleno pertenece a su línea y uno vacío no. En 3 años el punto lleno está en 50, así que ahí la respuesta es 50."
         },
         "input": {
           "en": "Years of service",
@@ -265,8 +265,8 @@
         ],
         "check": {
           "question": {
-            "en": "The plan moves the limit from 5 to 6 years. Which pictures must change?",
-            "es": "El plan cambia el límite de 5 a 6 años. ¿Qué dibujos deben cambiar?"
+            "en": "The plan moves the limit from 5 to 6 years. Which of the pictures so far has to change?",
+            "es": "El plan mueve el límite de 5 a 6 años. ¿Cuáles de las imágenes que has visto tienen que cambiar?"
           },
           "options": [
             {
@@ -276,8 +276,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The line of service in the first section also uses the limit 5. It would now show the old rule.",
-                "es": "La línea de servicio de la primera sección también usa el límite 5. Ahora mostraría la regla antigua."
+                "en": "Look back at the line in the first section. It uses the limit 5 too, so it would go on showing the old rule.",
+                "es": "Mira otra vez la línea de la primera sección. También usa el límite 5, así que seguiría mostrando la regla antigua."
               }
             },
             {
@@ -287,8 +287,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Both pictures copy the limit. Two functions that copy the limits 3 and 5 have the same problem.",
-                "es": "Los dos dibujos copian el límite. Dos funciones que copian los límites 3 y 5 tienen el mismo problema."
+                "en": "Right. Each picture has its own copy of the limit, and somebody has to remember both. Two functions that copy the limits 3 and 5 have the same problem.",
+                "es": "Eso es. Cada imagen tiene su propia copia del límite, y alguien tiene que acordarse de las dos. Dos funciones que copian los límites 3 y 5 tienen el mismo problema."
               }
             }
           ]
@@ -297,21 +297,25 @@
     },
     {
       "heading": {
-        "en": "Objects and arrows",
-        "es": "Objetos y flechas"
+        "en": "Two short steps instead of one long one",
+        "es": "Dos pasos cortos en vez de uno largo"
       },
       "paragraphs": [
         {
-          "en": "Write the rule as two arrows: `bandOf : number → Band` and `percentOf : Band → Percent`. A category has objects and arrows between them. Here the objects are types and the arrows are functions.",
-          "es": "Escribe la regla como dos flechas: `bandOf : number → Band` y `percentOf : Band → Percent`. Una categoría tiene objetos y flechas entre ellos. Aquí los objetos son tipos y las flechas son funciones."
+          "en": "Let's give the band a name and stop there on the way. First from years to a band, then from the band to a percentage. We write each step as an arrow: `bandOf : number → Band` and `percentOf : Band → Percent`. What goes in stands before the arrow, and it's called the **domain**. What comes out stands after it, and it's called the **codomain**.",
+          "es": "Démosle un nombre al tramo y hagamos ahí una parada. Primero de los años a un tramo, después del tramo a un porcentaje. Cada paso lo escribimos como una flecha: `bandOf : number → Band` y `percentOf : Band → Percent`. Lo que entra está antes de la flecha y se llama **dominio**. Lo que sale está después y se llama **codominio**."
         },
         {
-          "en": "`vestedPercent(years) = percentOf(bandOf(years))` is their composite, `percentOf ∘ bandOf`. Read it from right to left: first the band, then the percentage.",
-          "es": "`vestedPercent(years) = percentOf(bandOf(years))` es su compuesta, `percentOf ∘ bandOf`. Léela de derecha a izquierda: primero la banda, después el porcentaje."
+          "en": "If one arrow ends where the next one begins, you can walk along both. That's what `vestedPercent(years) = percentOf(bandOf(years))` does, and mathematicians write it as `percentOf ∘ bandOf`. The little circle reads \"after\": percentOf after bandOf. So the one on the right goes first, which confuses nearly everybody for a while. It has a simple reason: in `percentOf(bandOf(years))` the inner function is also the one that runs first.",
+          "es": "Si una flecha termina donde empieza la siguiente, puedes recorrer las dos. Es lo que hace `vestedPercent(years) = percentOf(bandOf(years))`, y en matemáticas se escribe `percentOf ∘ bandOf`. El circulito se lee «después de»: percentOf después de bandOf. Así que la de la derecha va primero, y eso confunde a casi todo el mundo durante un tiempo. Tiene una razón sencilla: en `percentOf(bandOf(years))`, la función de dentro también es la que se ejecuta primero."
         },
         {
-          "en": "The limits are now in one place, and the letter uses `bandOf`. `Band` is a finite set, so `percentOf` can be a table. A table with one row for each input is a function.",
-          "es": "Los límites están ahora en un solo lugar, y la carta usa `bandOf`. `Band` es un conjunto finito, así que `percentOf` puede ser una tabla. Una tabla con una fila para cada entrada es una función."
+          "en": "You've now met the two ingredients of a **category**: things (we call them **objects**, and here they're types) and arrows between them (here they're functions). That's really all there is on the page for now, and the rest of the course is about what you can do with it.",
+          "es": "Ya conoces los dos ingredientes de una **categoría**: cosas (las llamamos **objetos**, y aquí son tipos) y flechas entre ellas (aquí son funciones). De verdad que por ahora no hay nada más, y el resto del curso trata de lo que puedes hacer con eso."
+        },
+        {
+          "en": "And see what the office has gained. The limits 3 and 5 are in one place. The letter uses `bandOf`, and the payment uses both. Because `Band` has just three values, `percentOf` can even be a table with three rows. That's allowed: a table that has one answer for each input is a function too.",
+          "es": "Y mira lo que ha ganado la oficina. Los límites 3 y 5 están en un solo sitio. La carta usa `bandOf`, y el pago usa las dos. Como `Band` solo tiene tres valores, `percentOf` puede ser incluso una tabla de tres filas. Está permitido: una tabla que tiene una respuesta para cada entrada también es una función."
         }
       ],
       "statements": [
@@ -323,8 +327,8 @@
           },
           "formula": "f : A → B",
           "meaning": {
-            "en": "The type before the arrow, `A`, is the domain. The type after it, `B`, is the codomain.",
-            "es": "El tipo antes de la flecha, `A`, es el dominio. El tipo después, `B`, es el codominio."
+            "en": "The type before the arrow, `A`, says what may go in: that's the domain. The type after it, `B`, says what may come out: that's the codomain.",
+            "es": "El tipo de antes de la flecha, `A`, dice qué puede entrar: es el dominio. El tipo de después, `B`, dice qué puede salir: es el codominio."
           }
         },
         {
@@ -335,15 +339,15 @@
           },
           "formula": "(g ∘ f)(x) = g(f(x))",
           "meaning": {
-            "en": "First `f`, then `g`. The codomain of `f` must be the domain of `g`.",
-            "es": "Primero `f`, después `g`. El codominio de `f` debe ser el dominio de `g`."
+            "en": "First `f`, then `g`. It only works if `f` ends at the type where `g` begins.",
+            "es": "Primero `f`, después `g`. Solo funciona si `f` termina en el tipo donde empieza `g`."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "Under each type is one value: 4 years give the band `partial`, and that band gives 50. The direct arrow gives the same 50.",
-          "es": "Debajo de cada tipo hay un valor: 4 años dan la banda `partial`, y esa banda da 50. La flecha directa da el mismo 50."
+          "en": "Follow one value along the path: 4 years take you to the band `partial`, and that band takes you to 50. The direct arrow gets to the same 50.",
+          "es": "Sigue un valor por el camino: 4 años te llevan al tramo `partial`, y ese tramo te lleva a 50. La flecha directa llega al mismo 50."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -425,7 +429,7 @@
         "check": {
           "question": {
             "en": "The member now has 6 years, and the full band starts at 5. What does `vestedPercent` give?",
-            "es": "El miembro tiene ahora 6 años, y la banda total empieza en 5. ¿Qué da `vestedPercent`?"
+            "es": "Ahora el miembro tiene 6 años, y el tramo completo empieza en 5. ¿Qué da `vestedPercent`?"
           },
           "options": [
             {
@@ -435,8 +439,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "50 is the result of the partial band. With 6 years, `bandOf` gives `full`.",
-                "es": "50 es el resultado de la banda parcial. Con 6 años, `bandOf` da `full`."
+                "en": "That's where the partial band goes. With 6 years, `bandOf` takes you to `full` instead.",
+                "es": "Ahí lleva el tramo parcial. Con 6 años, en cambio, `bandOf` te lleva a `full`."
               }
             },
             {
@@ -446,8 +450,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "`bandOf` gives `full`, and `percentOf` gives 100. The direct arrow must give the same 100.",
-                "es": "`bandOf` da `full`, y `percentOf` da 100. La flecha directa debe dar el mismo 100."
+                "en": "Right. `bandOf` gives `full`, and `percentOf` turns that into 100. The direct arrow has to give 100 as well.",
+                "es": "Eso es. `bandOf` da `full`, y `percentOf` lo convierte en 100. La flecha directa también tiene que dar 100."
               }
             }
           ]
@@ -463,21 +467,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Did we keep the rule?",
+        "es": "¿Hemos respetado la regla?"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the two arrows meet at `Band`. It rejects `percentOf(4)` with TS2345, because 4 is not a band. It accepts `bandOf(percentOf('full'))`, because a percentage is also a number. That call has no meaning in the rule. A type for years would stop it.",
-          "es": "El compilador comprueba que las dos flechas se encuentren en `Band`. Rechaza `percentOf(4)` con TS2345, porque 4 no es una banda. Acepta `bandOf(percentOf('full'))`, porque un porcentaje también es un número. Esa llamada no tiene sentido en la regla. Un tipo para los años la evitaría."
+          "en": "The compiler checks that the two arrows really meet at `Band`. If you skip a step and write `percentOf(4)`, you get TS2345, because 4 isn't a band. It isn't perfect, though. It accepts `bandOf(percentOf('full'))`, which uses a percentage as if it were years. Both are numbers, so the types fit, and yet it means nothing. A type just for years would stop it, and you'll learn to make one later in the course.",
+          "es": "El compilador comprueba que las dos flechas se encuentren de verdad en `Band`. Si te saltas un paso y escribes `percentOf(4)`, obtienes TS2345, porque 4 no es un tramo. Pero no es perfecto. Acepta `bandOf(percentOf('full'))`, que usa un porcentaje como si fueran años. Los dos son números, así que los tipos encajan, y sin embargo no significa nada. Un tipo solo para los años lo impediría, y más adelante en el curso aprenderás a hacer uno."
         },
         {
-          "en": "The tests check each limit and one value below it: 2.9 and 3, 4.9 and 5. They also compare the composite with the simple solution for the years 0 to 40. That is a sample, because the domain `number` has more values.",
-          "es": "Las pruebas comprueban cada límite y un valor por debajo: 2,9 y 3, 4,9 y 5. También comparan la compuesta con la solución simple para los años de 0 a 40. Eso es una muestra, porque el dominio `number` tiene más valores."
+          "en": "The tests look at both sides of each limit: 2.9 and 3, 4.9 and 5. Then they compare the two versions of the function for the whole years from 0 to 40. That's a good sample, but it's a sample.",
+          "es": "Las pruebas miran los dos lados de cada límite: 2,9 y 3, 4,9 y 5. Después comparan las dos versiones de la función con los años enteros de 0 a 40. Es una buena muestra, pero es una muestra."
         },
         {
-          "en": "A proof by three cases covers every valid number of years. If `years < 3`, the band is `none` and the table gives 0. If `3 ≤ years < 5`, the band is `partial` and the table gives 50. If `years ≥ 5`, the band is `full` and the table gives 100. These are the three lines of the rule.",
-          "es": "Una demostración por tres casos cubre todo número válido de años. Si `years < 3`, la banda es `none` y la tabla da 0. Si `3 ≤ years < 5`, la banda es `partial` y la tabla da 50. Si `years ≥ 5`, la banda es `full` y la tabla da 100. Son las tres frases de la regla."
+          "en": "This time you can do better, because the rule has only three cases. If `years < 3`, the band is `none` and the table gives 0. If `3 ≤ years < 5`, the band is `partial` and the table gives 50. If `years ≥ 5`, the band is `full` and the table gives 100. Every number of years falls into one of the three, and in each of them the code says what the rule says. So you've proved it for all of them.",
+          "es": "Esta vez puedes hacerlo mejor, porque la regla solo tiene tres casos. Si `years < 3`, el tramo es `none` y la tabla da 0. Si `3 ≤ years < 5`, el tramo es `partial` y la tabla da 50. Si `years ≥ 5`, el tramo es `full` y la tabla da 100. Cualquier número de años cae en uno de los tres, y en cada uno el código dice lo que dice la regla. Así que lo has demostrado para todos."
         }
       ],
       "evidence": [
@@ -489,8 +493,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. The first file has one function. The second file has two arrows and their composite.",
-      "es": "Continúa en pension-lab. El primer archivo tiene una función. El segundo tiene dos flechas y su compuesta."
+      "en": "Carry on in `pension-lab`. The first file has the rule in one line. The second one makes a stop at the band.",
+      "es": "Sigue en `pension-lab`. El primer archivo tiene la regla en una línea. El segundo hace una parada en el tramo."
     },
     "steps": [
       {
@@ -498,7 +502,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -507,8 +511,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The limits and the percentages are in one expression.",
-          "es": "Los límites y los porcentajes están en una expresión."
+          "en": "Limits and percentages together in one line. There's no band anywhere.",
+          "es": "Los límites y los porcentajes juntos en una línea. No aparece ningún tramo."
         }
       },
       {
@@ -516,8 +520,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "vestedPercent is the composite of percentOf after bandOf.",
-          "es": "vestedPercent es la compuesta de percentOf después de bandOf."
+          "en": "The first arrow, `bandOf`, knows the limits. The second, `percentOf`, knows the percentages, and it's just a table. `vestedPercent` walks along both.",
+          "es": "La primera flecha, `bandOf`, conoce los límites. La segunda, `percentOf`, conoce los porcentajes, y no es más que una tabla. `vestedPercent` recorre las dos."
         }
       },
       {
@@ -525,8 +529,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The first call is an expected error. The second call shows a limit of the type number.",
-          "es": "La primera llamada es un error esperado. La segunda muestra un límite del tipo number."
+          "en": "The first call skips a step, and that's an error on purpose. The second one makes no sense either, but it compiles, because to the compiler years and percentages are both just numbers.",
+          "es": "La primera llamada se salta un paso, y es un error a propósito. La segunda tampoco tiene sentido, pero compila, porque para el compilador los años y los porcentajes son números sin más."
         }
       },
       {
@@ -534,8 +538,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The first test uses the limits of the rule.",
-          "es": "La primera prueba usa los límites de la regla."
+          "en": "The first test stands on both sides of each limit, because that's where mistakes hide. The last one compares the two versions.",
+          "es": "La primera prueba se coloca a los dos lados de cada límite, porque ahí es donde se esconden los errores. La última compara las dos versiones."
         }
       },
       {
@@ -543,8 +547,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -563,34 +567,34 @@
     {
       "id": "M07.L1.P1",
       "question": {
-        "en": "Give the domain and the codomain of `bandOf`, `percentOf` and `vestedPercent`.",
-        "es": "Da el dominio y el codominio de `bandOf`, `percentOf` y `vestedPercent`."
+        "en": "For each of `bandOf`, `percentOf` and `vestedPercent`: what's the domain, and what's the codomain?",
+        "es": "Para `bandOf`, `percentOf` y `vestedPercent`: ¿cuál es el dominio y cuál el codominio de cada una?"
       },
       "answer": {
-        "en": "`bandOf : number → Band`, `percentOf : Band → Percent` and `vestedPercent : number → Percent`. The type `Band` is inside the composite and does not appear in its signature.",
-        "es": "`bandOf : number → Band`, `percentOf : Band → Percent` y `vestedPercent : number → Percent`. El tipo `Band` está dentro de la compuesta y no aparece en su firma."
+        "en": "`bandOf : number → Band`, `percentOf : Band → Percent` and `vestedPercent : number → Percent`. Somebody who only sees the last one would never guess that there's a stop at `Band` on the way.",
+        "es": "`bandOf : number → Band`, `percentOf : Band → Percent` y `vestedPercent : number → Percent`. Quien solo vea la última nunca adivinaría que por el camino hay una parada en `Band`."
       }
     },
     {
       "id": "M07.L1.P2",
       "question": {
-        "en": "How many functions exist from `Band` to `Percent`? How many of them are the rule?",
-        "es": "¿Cuántas funciones existen de `Band` a `Percent`? ¿Cuántas de ellas son la regla?"
+        "en": "How many different functions could you write from `Band` to `Percent`? And how many of them are our rule?",
+        "es": "¿Cuántas funciones distintas podrías escribir de `Band` a `Percent`? ¿Y cuántas de ellas son nuestra regla?"
       },
       "answer": {
-        "en": "Each of the 3 bands has 3 possible results, so there are `3^3 = 27` functions. All 27 tables have the correct type. One is the rule. The types make the choice smaller, and the tests of the table check the choice.",
-        "es": "Cada una de las 3 bandas tiene 3 resultados posibles, así que hay `3^3 = 27` funciones. Las 27 tablas tienen el tipo correcto. Una es la regla. Los tipos reducen las opciones, y las pruebas de la tabla comprueban la elección."
+        "en": "Each of the 3 bands can go to any of the 3 percentages, so there are `3^3 = 27`. To the compiler all 27 are fine, and just one is the rule. The types have brought the choice down to 27, and the tests pick the right one.",
+        "es": "Cada uno de los 3 tramos puede ir a cualquiera de los 3 porcentajes, así que hay `3^3 = 27`. Para el compilador las 27 están bien, y solo una es la regla. Los tipos han reducido la elección a 27, y las pruebas escogen la correcta."
       }
     },
     {
       "id": "M07.L1.P3",
       "question": {
-        "en": "New fictional rule: \"A member with a full band gets a yellow letter. Each other member gets a white letter.\" Write the new arrow and its composite with `bandOf`. Which existing function changes?",
-        "es": "Regla ficticia nueva: «Un miembro con banda total recibe una carta amarilla. Los demás reciben una carta blanca». Escribe la flecha nueva y su compuesta con `bandOf`. ¿Qué función existente cambia?"
+        "en": "A new fictional rule: \"A member with a full band gets a yellow letter. Each other member gets a white letter.\" Write the new arrow, and connect it to `bandOf`. Which of the functions you already have needs to change?",
+        "es": "Una regla ficticia nueva: «Un miembro con el tramo completo recibe una carta amarilla. Cada uno de los demás recibe una carta blanca». Escribe la flecha nueva y conéctala con `bandOf`. ¿Cuál de las funciones que ya tienes necesita cambiar?"
       },
       "answer": {
-        "en": "`letterOf : Band → 'yellow' | 'white'` is a table with the rows none, partial and full. The composite is `letterOf(bandOf(years))`. No existing function changes. That is the benefit of the name `Band`: a new rule starts from it.",
-        "es": "`letterOf : Band → 'yellow' | 'white'` es una tabla con las filas none, partial y full. La compuesta es `letterOf(bandOf(years))`. No cambia ninguna función existente. Ese es el beneficio del nombre `Band`: una regla nueva parte de él."
+        "en": "`letterOf : Band → 'yellow' | 'white'` is a table with three rows, and the whole path is `letterOf(bandOf(years))`. None of the old functions changes. That's the reward for giving the band a name: the next rule can start from there.",
+        "es": "`letterOf : Band → 'yellow' | 'white'` es una tabla de tres filas, y el camino entero es `letterOf(bandOf(years))`. Ninguna de las funciones anteriores cambia. Esa es la recompensa por darle un nombre al tramo: la siguiente regla puede partir de ahí."
       }
     }
   ]

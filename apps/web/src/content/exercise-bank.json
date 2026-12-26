@@ -3030,16 +3030,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional rule: \"A member younger than 30 pays 4 percent, from 30 to 49 pays 6 percent and from 50 pays 8 percent.\" Split the rule into two arrows with the type `AgeGroup = 'young' | 'middle' | 'senior'` between them. Give the domain and the codomain of each arrow and of the composite.",
-        "es": "Regla ficticia: «Un miembro menor de 30 años paga un 4 por ciento, de 30 a 49 paga un 6 por ciento y desde 50 paga un 8 por ciento». Divide la regla en dos flechas con el tipo `AgeGroup = 'young' | 'middle' | 'senior'` entre ellas. Da el dominio y el codominio de cada flecha y de la compuesta."
+        "en": "Fictional rule: \"A member younger than 30 pays 4 percent, from 30 to 49 pays 6 percent and from 50 pays 8 percent.\" Split it into two arrows that meet at the type `AgeGroup = 'young' | 'middle' | 'senior'`. What goes into each arrow and what comes out? And what goes in and comes out if you walk along both?",
+        "es": "Regla ficticia: «Un miembro menor de 30 años paga el 4 por ciento, de 30 a 49 paga el 6 por ciento y desde 50 paga el 8 por ciento». Pártela en dos flechas que se encuentren en el tipo `AgeGroup = 'young' | 'middle' | 'senior'`. ¿Qué entra en cada flecha y qué sale? ¿Y qué entra y qué sale si recorres las dos?"
       },
       "solution": {
-        "en": "`groupOf : number → AgeGroup` and `percentOf : AgeGroup → 4 | 6 | 8`. The composite `percentOf ∘ groupOf : number → 4 | 6 | 8` first finds the group and then reads the percentage. The limits are only in `groupOf`, and the percentages are only in `percentOf`.",
-        "es": "`groupOf : number → AgeGroup` y `percentOf : AgeGroup → 4 | 6 | 8`. La compuesta `percentOf ∘ groupOf : number → 4 | 6 | 8` primero encuentra el grupo y después lee el porcentaje. Los límites están solo en `groupOf`, y los porcentajes solo en `percentOf`."
+        "en": "`groupOf : number → AgeGroup` goes from an age to a group, and `percentOf : AgeGroup → 4 | 6 | 8` goes from the group to a percentage. Together they make `percentOf ∘ groupOf : number → 4 | 6 | 8`, which finds the group first and then looks up the percentage. All the limits live in `groupOf` and all the percentages in `percentOf`, so if one of them changes, you know where to go.",
+        "es": "`groupOf : number → AgeGroup` va de una edad a un grupo, y `percentOf : AgeGroup → 4 | 6 | 8` va del grupo a un porcentaje. Juntas forman `percentOf ∘ groupOf : number → 4 | 6 | 8`, que primero encuentra el grupo y después busca el porcentaje. Todos los límites viven en `groupOf` y todos los porcentajes en `percentOf`, así que, si cambia uno, sabes adónde ir."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the types of the first arrow. Gives the types of the second arrow. Gives the types of the composite. Says where the limits and the percentages are.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los tipos de la primera flecha. Da los tipos de la segunda flecha. Da los tipos de la compuesta. Dice dónde están los límites y los porcentajes."
+        "en": "A complete answer does four things. You give the domain and codomain of the first arrow. You give the domain and codomain of the second arrow. You give the domain and codomain of both together. You say where the limits live and where the percentages live.",
+        "es": "Una respuesta completa hace cuatro cosas. Das el dominio y el codominio de la primera flecha. Das el dominio y el codominio de la segunda flecha. Das el dominio y el codominio de las dos juntas. Dices dónde viven los límites y dónde los porcentajes."
       },
       "fixtures": [
         "M07-PERCENT-AT-49",
@@ -3047,8 +3047,8 @@
       ],
       "hints": [
         {
-          "en": "Which type is the output of the first arrow and the input of the second?",
-          "es": "¿Qué tipo es la salida de la primera flecha y la entrada de la segunda?"
+          "en": "Which type should be the end of the first arrow and also the beginning of the second?",
+          "es": "¿Qué tipo debería ser el final de la primera flecha y también el principio de la segunda?"
         }
       ]
     },
@@ -3074,16 +3074,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "`addFee : number → number` adds 50 cents. `double : number → number` multiplies by 2. Calculate `double ∘ addFee` and `addFee ∘ double` for 200 cents. Explain why the compiler accepts both orders. Say what decides the correct order.",
-        "es": "`addFee : number → number` suma 50 céntimos. `double : number → number` multiplica por 2. Calcula `double ∘ addFee` y `addFee ∘ double` para 200 céntimos. Explica por qué el compilador acepta los dos órdenes. Di qué decide el orden correcto."
+        "en": "`addFee : number → number` adds 50 cents, and `double : number → number` multiplies by 2. Work out `double ∘ addFee` and `addFee ∘ double` for 200 cents. The compiler is happy with both. Why? And who decides which one is right?",
+        "es": "`addFee : number → number` suma 50 céntimos, y `double : number → number` multiplica por 2. Calcula `double ∘ addFee` y `addFee ∘ double` para 200 céntimos. Al compilador le parecen bien los dos. ¿Por qué? ¿Y quién decide cuál es el correcto?"
       },
       "solution": {
-        "en": "`double ∘ addFee` adds first: `(200 + 50) × 2`. `addFee ∘ double` doubles first: `200 × 2 + 50`. The domain and the codomain of both functions are `number`, so both composites have a correct type. The sentence of the rule decides the order, and a test with one amount shows a wrong order.",
-        "es": "`double ∘ addFee` suma primero: `(200 + 50) × 2`. `addFee ∘ double` duplica primero: `200 × 2 + 50`. El dominio y el codominio de las dos funciones son `number`, así que las dos compuestas tienen un tipo correcto. La frase de la regla decide el orden, y una prueba con un importe muestra un orden equivocado."
+        "en": "In `double ∘ addFee` the fee goes first: `(200 + 50) × 2`. In `addFee ∘ double` the doubling goes first: `200 × 2 + 50`. Both functions take a number and give a number, so they fit together in either order, and that's all the compiler looks at. Which order is right is written in the rule. A test with a single amount is enough to notice if you got it wrong.",
+        "es": "En `double ∘ addFee` la comisión va primero: `(200 + 50) × 2`. En `addFee ∘ double` primero se duplica: `200 × 2 + 50`. Las dos funciones reciben un número y dan un número, así que encajan en cualquier orden, y el compilador no mira nada más. Cuál es el orden correcto está escrito en la regla. Basta una prueba con un solo importe para notar si te has equivocado."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the first composite. Calculates the second composite. Explains why both compile. Says that the rule decides.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula la primera compuesta. Calcula la segunda compuesta. Explica por qué las dos compilan. Dice que la regla decide."
+        "en": "A complete answer does four things. You work out the first order. You work out the second order. You explain why both of them compile. You say that the rule decides, not the types.",
+        "es": "Una respuesta completa hace cuatro cosas. Calculas el primer orden. Calculas el segundo orden. Explicas por qué compilan los dos. Dices que decide la regla, no los tipos."
       },
       "fixtures": [
         "M07-DOUBLE-AFTER-FEE",
@@ -3119,16 +3119,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`type Region = 'north' | 'south'` and `type Color = 'red' | 'blue' | 'green'`. A rule gives one color for each region. Write one such rule as a table. Count all the tables from `Region` to `Color`, and all the tables in the other direction. Say what this count tells you about type checks and tests.",
-        "es": "`type Region = 'north' | 'south'` y `type Color = 'red' | 'blue' | 'green'`. Una regla da un color para cada región. Escribe una regla así como una tabla. Cuenta todas las tablas de `Region` a `Color` y todas las tablas en la otra dirección. Di qué te dice este recuento sobre la comprobación de tipos y las pruebas."
+        "en": "You have `type Region = 'north' | 'south'` and `type Color = 'red' | 'blue' | 'green'`, and a rule that gives each region a color. Write one possible rule as a table. How many different tables could you have written? And how many are there the other way round, from `Color` to `Region`? What do these numbers tell you about what the types do for you and what a test has to do?",
+        "es": "Tienes `type Region = 'north' | 'south'` y `type Color = 'red' | 'blue' | 'green'`, y una regla que le da un color a cada región. Escribe una regla posible como una tabla. ¿Cuántas tablas distintas podrías haber escrito? ¿Y cuántas hay al revés, de `Color` a `Region`? ¿Qué te dicen estos números sobre lo que los tipos hacen por ti y lo que tiene que hacer una prueba?"
       },
       "solution": {
-        "en": "For example `{ north: 'red', south: 'blue' }`. Each of the two regions has three choices, so there are `3 × 3` tables. In the other direction, each of the three colors has two choices: `2 × 2 × 2`. Each table has a correct type, and only one is the rule. A test of each row finds the correct one.",
-        "es": "Por ejemplo `{ north: 'red', south: 'blue' }`. Cada una de las dos regiones tiene tres opciones, así que hay `3 × 3` tablas. En la otra dirección, cada uno de los tres colores tiene dos opciones: `2 × 2 × 2`. Cada tabla tiene un tipo correcto, y solo una es la regla. Una prueba de cada fila encuentra la correcta."
+        "en": "One possible table is `{ north: 'red', south: 'blue' }`. Each of the two regions has three colors to choose from, so there are `3 × 3` tables. The other way round, each of the three colors has two regions to choose from: `2 × 2 × 2`. The compiler accepts every one of them, and only one is the rule. So the types rule out nonsense, and a test of each row finds the table you meant.",
+        "es": "Una tabla posible es `{ north: 'red', south: 'blue' }`. Cada una de las dos regiones puede elegir entre tres colores, así que hay `3 × 3` tablas. Al revés, cada uno de los tres colores puede elegir entre dos regiones: `2 × 2 × 2`. El compilador las acepta todas, y solo una es la regla. Así que los tipos descartan los disparates, y una prueba de cada fila encuentra la tabla que querías."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes a complete table. Counts the tables from Region to Color. Counts the tables from Color to Region. Says that types reduce the choice and tests select the rule.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe una tabla completa. Cuenta las tablas de Region a Color. Cuenta las tablas de Color a Region. Dice que los tipos reducen las opciones y las pruebas eligen la regla."
+        "en": "A complete answer does four things. You write one complete table. You count the tables from Region to Color. You count the tables from Color to Region. You say that types narrow the choice and a test picks the rule.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes una tabla completa. Cuentas las tablas de Region a Color. Cuentas las tablas de Color a Region. Dices que los tipos reducen la elección y una prueba escoge la regla."
       },
       "fixtures": [
         "M07-REGION-TO-COLOR-COUNT",
@@ -3136,8 +3136,8 @@
       ],
       "hints": [
         {
-          "en": "Choose the output for each input in turn.",
-          "es": "Elige la salida para cada entrada, una por una."
+          "en": "Go through the inputs one by one, and count your choices for each.",
+          "es": "Recorre las entradas una por una y cuenta tus opciones en cada una."
         }
       ]
     },
@@ -3163,16 +3163,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"The average claim of an office is the total amount divided by the number of claims. An office without claims has no average.\" Say for which input the division has no valid answer and what JavaScript gives there. Write the codomain and the function that make the rule total.",
-        "es": "Regla ficticia: «La reclamación media de una oficina es el importe total dividido entre el número de reclamaciones. Una oficina sin reclamaciones no tiene media». Di para qué entrada la división no tiene respuesta válida y qué da JavaScript allí. Escribe el codominio y la función que hacen total la regla."
+        "en": "Fictional rule: \"The average claim of an office is the total amount divided by the number of claims. An office without claims has no average.\" Which input leaves the division without a sensible answer, and what does JavaScript give you there? Choose a codomain that has an honest answer for that office, and write the function.",
+        "es": "Regla ficticia: «La reclamación media de una oficina es el importe total dividido entre el número de reclamaciones. Una oficina sin reclamaciones no tiene media». ¿Qué entrada deja la división sin una respuesta razonable y qué te da ahí JavaScript? Elige un codominio que tenga una respuesta honesta para esa oficina y escribe la función."
       },
       "solution": {
-        "en": "The division has no valid answer for 0 claims. JavaScript gives `NaN` for `0 / 0`, and the type of this value is `number`. Use `Average = number | 'no-average'` and `(total, count) => count > 0 ? total / count : 'no-average'`. Each user of the result must now treat the text.",
-        "es": "La división no tiene respuesta válida con 0 reclamaciones. JavaScript da `NaN` para `0 / 0`, y el tipo de este valor es `number`. Usa `Average = number | 'no-average'` y `(total, count) => count > 0 ? total / count : 'no-average'`. Cada usuario del resultado debe ahora tratar el texto."
+        "en": "It's the office with 0 claims. JavaScript answers `0 / 0` with `NaN`, and since that has the type `number`, nobody notices. Put the honest answer into the codomain, `Average = number | 'no-average'`, and write `(total, count) => count > 0 ? total / count : 'no-average'`. From now on, whoever uses an average has to think about the office that hasn't got one.",
+        "es": "Es la oficina con 0 reclamaciones. JavaScript responde a `0 / 0` con `NaN`, y como eso tiene el tipo `number`, nadie se da cuenta. Pon la respuesta honesta en el codominio, `Average = number | 'no-average'`, y escribe `(total, count) => count > 0 ? total / count : 'no-average'`. Desde ahora, quien use una media tiene que pensar en la oficina que no la tiene."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Names the input without an answer. Names the value that JavaScript gives. Adds a value to the codomain. Writes the total function.",
-        "es": "Una respuesta completa cumple cuatro criterios. Nombra la entrada sin respuesta. Nombra el valor que da JavaScript. Añade un valor al codominio. Escribe la función total."
+        "en": "A complete answer does four things. You find the input that has no answer. You say what JavaScript gives for it. You add the honest answer to the codomain. You write a function that answers every office.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras la entrada que no tiene respuesta. Dices qué da JavaScript con ella. Añades la respuesta honesta al codominio. Escribes una función que responde a todas las oficinas."
       },
       "fixtures": [
         "M07-ZERO-OVER-ZERO",
@@ -3180,8 +3180,8 @@
       ],
       "hints": [
         {
-          "en": "Which number of claims is not possible as a divisor?",
-          "es": "¿Qué número de reclamaciones no puede ser divisor?"
+          "en": "By which number can you not divide?",
+          "es": "¿Entre qué número no puedes dividir?"
         }
       ]
     },
@@ -3207,16 +3207,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "`type FeeRule = (cents: number) => number`. Write `total(rule: FeeRule, payments: readonly number[]): number`, which adds the fee of each payment. Then write one rule with a fixed fee of 25 cents and one rule with 1 percent, rounded down. Say what a new plan must supply and what stays.",
-        "es": "`type FeeRule = (cents: number) => number`. Escribe `total(rule: FeeRule, payments: readonly number[]): number`, que suma la comisión de cada pago. Después escribe una regla con una comisión fija de 25 céntimos y una regla con un 1 por ciento, redondeado hacia abajo. Di qué debe aportar un plan nuevo y qué queda igual."
+        "en": "You have `type FeeRule = (cents: number) => number`. Write `total(rule: FeeRule, payments: readonly number[]): number`, which adds up the fee of every payment. Then write two rules for it: a fixed fee of 25 cents, and 1 percent of the payment, rounded down. If a new plan comes along, what does it have to bring, and what stays as it is?",
+        "es": "Tienes `type FeeRule = (cents: number) => number`. Escribe `total(rule: FeeRule, payments: readonly number[]): number`, que suma la comisión de todos los pagos. Después escribe dos reglas para ella: una comisión fija de 25 céntimos y el 1 por ciento del pago, redondeado hacia abajo. Si llega un plan nuevo, ¿qué tiene que traer y qué se queda como está?"
       },
       "solution": {
-        "en": "`total` starts with 0 and adds `rule(payment)` for each payment. The rules are `() => 25` and `(cents) => Math.floor(cents / 100)`. Both have the type `FeeRule`. A new plan supplies one function, and `total` and its tests stay the same.",
-        "es": "`total` empieza con 0 y suma `rule(payment)` por cada pago. Las reglas son `() => 25` y `(cents) => Math.floor(cents / 100)`. Las dos tienen el tipo `FeeRule`. Un plan nuevo aporta una función, y `total` y sus pruebas quedan igual."
+        "en": "`total` starts at 0 and adds `rule(payment)` for each payment. The two rules are `() => 25`, which ignores the amount, and `(cents) => Math.floor(cents / 100)`. Both have the type `FeeRule`. A new plan brings one small function, and `total` and its tests stay exactly as they are.",
+        "es": "`total` empieza en 0 y suma `rule(payment)` por cada pago. Las dos reglas son `() => 25`, que no hace caso del importe, y `(cents) => Math.floor(cents / 100)`. Las dos tienen el tipo `FeeRule`. Un plan nuevo trae una función pequeña, y `total` y sus pruebas se quedan exactamente como están."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the sum over the payments. Writes the fixed rule. Writes the percentage rule with rounding. Says what stays the same.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe la suma de los pagos. Escribe la regla fija. Escribe la regla de porcentaje con redondeo. Dice qué queda igual."
+        "en": "A complete answer does four things. You add up the fees with whatever rule comes in. You write the fixed rule. You write the percentage rule and round down. You say what a new plan brings and what stays.",
+        "es": "Una respuesta completa hace cuatro cosas. Sumas las comisiones con la regla que llegue. Escribes la regla fija. Escribes la regla del porcentaje y redondeas hacia abajo. Dices qué trae un plan nuevo y qué se queda."
       },
       "fixtures": [
         "M07-FIXED-FEE-TOTAL",
@@ -3224,8 +3224,8 @@
       ],
       "hints": [
         {
-          "en": "The function `total` must not know the fee.",
-          "es": "La función `total` no debe conocer la comisión."
+          "en": "Inside `total` there shouldn't be any number that has to do with a fee.",
+          "es": "Dentro de `total` no debería aparecer ningún número que tenga que ver con una comisión."
         }
       ]
     },
