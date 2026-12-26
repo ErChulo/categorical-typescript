@@ -9516,12 +9516,12 @@
         {
           "id": "select-notice",
           "title": {
-            "en": "Select one notice from a union",
-            "es": "Elige un aviso de una unión"
+            "en": "Who has a phone number?",
+            "es": "¿Quién tiene un número de teléfono?"
           },
           "prompt": {
-            "en": "Let `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Write `Of<N, K>`, which selects the notices of kind `K`. Calculate `Of<Notice, 'sms'>` with one question for each member. Then write `WithPhone<N>`, which keeps each notice that has a field `phone: string`.",
-            "es": "Sea `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Escribe `Of<N, K>`, que elige los avisos de la clase `K`. Calcula `Of<Notice, 'sms'>` con una pregunta para cada miembro. Después escribe `WithPhone<N>`, que conserva cada aviso que tiene un campo `phone: string`."
+            "en": "You have `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Write `Of<N, K>`, which picks out the notices of kind `K`, and work out `Of<Notice, 'sms'>` by asking each member of the union. Then write `WithPhone<N>`, which keeps every notice that has a field `phone: string`.",
+            "es": "Tienes `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Escribe `Of<N, K>`, que saca los avisos de la clase `K`, y averigua qué es `Of<Notice, 'sms'>` preguntando a cada miembro de la unión. Escribe después `WithPhone<N>`, que se queda con los avisos que tienen un campo `phone: string`."
           },
           "bankItemIds": [
             "B-TS13-0014"
@@ -9531,32 +9531,32 @@
               "id": "of",
               "points": 5,
               "text": {
-                "en": "Writes the conditional type with `never`.",
-                "es": "Escribe el tipo condicional con `never`."
+                "en": "You write a conditional type in which the wrong notices disappear.",
+                "es": "Escribes un tipo condicional en el que los avisos equivocados desaparecen."
               }
             },
             {
               "id": "each",
               "points": 5,
               "text": {
-                "en": "Does one question for each member.",
-                "es": "Hace una pregunta para cada miembro."
+                "en": "You ask each member of the union the question separately.",
+                "es": "Haces la pregunta a cada miembro de la unión por separado."
               }
             },
             {
               "id": "union",
               "points": 5,
               "text": {
-                "en": "Joins the answers.",
-                "es": "Une las respuestas."
+                "en": "You join the answers.",
+                "es": "Unes las respuestas."
               }
             },
             {
               "id": "phone",
               "points": 5,
               "text": {
-                "en": "Selects by the field `phone`.",
-                "es": "Elige por el campo `phone`."
+                "en": "You write the second type so that it looks at the field and not at the kind.",
+                "es": "Escribes el segundo tipo de modo que mire el campo y no la clase."
               }
             }
           ],
@@ -9564,39 +9564,55 @@
             {
               "id": "notice-with-phone-count",
               "prompt": {
-                "en": "How many members of `Notice` are in `WithPhone<Notice>`? Give a number.",
-                "es": "¿Cuántos miembros de `Notice` hay en `WithPhone<Notice>`? Da un número."
+                "en": "How many members of `Notice` are left in `WithPhone<Notice>`?",
+                "es": "¿Cuántos miembros de `Notice` quedan en `WithPhone<Notice>`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Go through the kinds and look for the field `phone`.",
+                "es": "Recorre las clases y busca el campo `phone`."
+              },
+              "why": {
+                "en": "The sms and the call have a phone number. The mail only has a street.",
+                "es": "El sms y la llamada tienen teléfono. El correo solo tiene una calle."
+              }
             },
             {
               "id": "notice-no-match",
               "prompt": {
-                "en": "Which type is `Of<Notice, 'fax'>`? Give the name of the type.",
-                "es": "¿Qué tipo es `Of<Notice, 'fax'>`? Da el nombre del tipo."
+                "en": "And which type is `Of<Notice, 'fax'>`?",
+                "es": "¿Y qué tipo es `Of<Notice, 'fax'>`?"
               },
               "answers": [
                 "never",
                 "'never'",
                 "\"never\"",
                 "`never`"
-              ]
+              ],
+              "hint": {
+                "en": "Nobody in the union is a fax. What does each member answer then?",
+                "es": "En la unión nadie es un fax. ¿Qué responde entonces cada miembro?"
+              },
+              "why": {
+                "en": "All three members answer `never`, and joining empty sets gives the empty set.",
+                "es": "Los tres miembros responden `never`, y al unir conjuntos vacíos sale el conjunto vacío."
+              }
             }
           ]
         },
         {
           "id": "one-or-many-questions",
           "title": {
-            "en": "Count the questions",
-            "es": "Cuenta las preguntas"
+            "en": "One question or several?",
+            "es": "¿Una pregunta o varias?"
           },
           "prompt": {
-            "en": "Let `type Each<T> = T extends string ? 'text' : 'other'` and `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calculate the two types for `string`, for `string | number` and for `'a' | 'b'`. Explain which one distributes and why.",
-            "es": "Sean `type Each<T> = T extends string ? 'text' : 'other'` y `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calcula los dos tipos con `string`, con `string | number` y con `'a' | 'b'`. Explica cuál se distribuye y por qué."
+            "en": "Two types that look like twins: `type Each<T> = T extends string ? 'text' : 'other'` and `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Work out both of them for `string`, for `string | number` and for `'a' | 'b'`. Which of the two goes from member to member, and why?",
+            "es": "Dos tipos que parecen gemelos: `type Each<T> = T extends string ? 'text' : 'other'` y `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Averigua los dos para `string`, para `string | number` y para `'a' | 'b'`. ¿Cuál de ellos va de miembro en miembro, y por qué?"
           },
           "bankItemIds": [
             "B-TS13-0015"
@@ -9606,32 +9622,32 @@
               "id": "each",
               "points": 5,
               "text": {
-                "en": "Gives a union for `Each<string | number>`.",
-                "es": "Da una unión en `Each<string | number>`."
+                "en": "You work out `Each` for a union with a number in it.",
+                "es": "Averiguas `Each` para una unión que incluye un número."
               }
             },
             {
               "id": "whole",
               "points": 5,
               "text": {
-                "en": "Gives one answer for `Whole<string | number>`.",
-                "es": "Da una respuesta en `Whole<string | number>`."
+                "en": "You work out `Whole` for the same union.",
+                "es": "Averiguas `Whole` para la misma unión."
               }
             },
             {
               "id": "equal",
               "points": 5,
               "text": {
-                "en": "Finds the inputs with equal answers.",
-                "es": "Encuentra las entradas con respuestas iguales."
+                "en": "You notice for which inputs the twins agree.",
+                "es": "Te das cuenta de con qué entradas coinciden los gemelos."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Explains the effect of the square brackets.",
-                "es": "Explica el efecto de los corchetes."
+                "en": "You explain what the square brackets do.",
+                "es": "Explicas qué hacen los corchetes."
               }
             }
           ],
@@ -9647,31 +9663,47 @@
                 "'other'",
                 "\"other\"",
                 "`other`"
-              ]
+              ],
+              "hint": {
+                "en": "It's a single question: does everything in `string | number` fit into `string`?",
+                "es": "Es una sola pregunta: ¿cabe en `string` todo lo que hay en `string | number`?"
+              },
+              "why": {
+                "en": "There are numbers in the union, and they don't fit into `string`. So the one answer is `'other'`.",
+                "es": "En la unión hay números, y no caben en `string`. Así que la única respuesta es `'other'`."
+              }
             },
             {
               "id": "each-union-count",
               "prompt": {
-                "en": "How many texts are in the union `Each<string | number>`? Give a number.",
-                "es": "¿Cuántos textos hay en la unión `Each<string | number>`? Da un número."
+                "en": "How many texts are there in the union `Each<string | number>`?",
+                "es": "¿Cuántos textos hay en la unión `Each<string | number>`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Ask `string` first, then ask `number`. Are the answers different?",
+                "es": "Pregunta primero a `string` y después a `number`. ¿Son distintas las respuestas?"
+              },
+              "why": {
+                "en": "`string` answers `'text'` and `number` answers `'other'`, so the union has both.",
+                "es": "`string` responde `'text'` y `number` responde `'other'`, así que la unión tiene los dos."
+              }
             }
           ]
         },
         {
           "id": "infer-result",
           "title": {
-            "en": "Take the type of an element",
-            "es": "Toma el tipo de un elemento"
+            "en": "What's in the list?",
+            "es": "¿Qué hay en la lista?"
           },
           "prompt": {
-            "en": "Write `ElementOf<T>`, which gives the type of the elements of a list, and `never` for a type that is not a list. Use `infer`. Calculate it for `readonly number[]`, `string[][]` and `boolean`. Explain what `infer` does.",
-            "es": "Escribe `ElementOf<T>`, que da el tipo de los elementos de una lista, y `never` con un tipo que no es una lista. Usa `infer`. Calcúlalo con `readonly number[]`, `string[][]` y `boolean`. Explica qué hace `infer`."
+            "en": "Write `ElementOf<T>` with `infer`. For a list, it gives the type of the things in the list. For anything that isn't a list, it gives `never`. Try it on `readonly number[]`, on `string[][]` and on `boolean`. And how would you explain `infer` to somebody who's never seen it?",
+            "es": "Escribe `ElementOf<T>` con `infer`. Con una lista, da el tipo de las cosas que hay en ella. Con lo que no es una lista, da `never`. Pruébalo con `readonly number[]`, con `string[][]` y con `boolean`. ¿Y cómo le explicarías `infer` a alguien que no lo ha visto nunca?"
           },
           "bankItemIds": [
             "B-TS13-0016"
@@ -9681,32 +9713,32 @@
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Writes `infer` in the position of the element.",
-                "es": "Escribe `infer` en la posición del elemento."
+                "en": "You put `infer` where the type of the element stands.",
+                "es": "Pones `infer` donde va el tipo del elemento."
               }
             },
             {
               "id": "nested",
               "points": 5,
               "text": {
-                "en": "Takes only one level from `string[][]`.",
-                "es": "Quita solo un nivel de `string[][]`."
+                "en": "You take off one level of the nested list and no more.",
+                "es": "Quitas un nivel de la lista anidada y nada más."
               }
             },
             {
               "id": "never",
               "points": 5,
               "text": {
-                "en": "Gives `never` for `boolean`.",
-                "es": "Da `never` con `boolean`."
+                "en": "You say what happens with a type that isn't a list.",
+                "es": "Dices qué pasa con un tipo que no es una lista."
               }
             },
             {
               "id": "infer",
               "points": 5,
               "text": {
-                "en": "Explains the name that `infer` gives.",
-                "es": "Explica el nombre que da `infer`."
+                "en": "You explain `infer` as giving a name to something that's already there.",
+                "es": "Explicas `infer` como ponerle nombre a algo que ya está ahí."
               }
             }
           ],
@@ -9714,8 +9746,8 @@
             {
               "id": "element-of-nested",
               "prompt": {
-                "en": "Which type is `ElementOf<string[][]>`? Give the type.",
-                "es": "¿Qué tipo es `ElementOf<string[][]>`? Da el tipo."
+                "en": "Which type is `ElementOf<string[][]>`?",
+                "es": "¿Qué tipo es `ElementOf<string[][]>`?"
               },
               "answers": [
                 "string[]",
@@ -9725,32 +9757,48 @@
                 "Array<string>",
                 "`Array<string>`",
                 "string []"
-              ]
+              ],
+              "hint": {
+                "en": "It's a list of lists. If you take one thing out of it, what do you have in your hand?",
+                "es": "Es una lista de listas. Si sacas una cosa, ¿qué tienes en la mano?"
+              },
+              "why": {
+                "en": "One element of a list of lists is itself a list of texts, so only one pair of brackets goes away.",
+                "es": "Un elemento de una lista de listas es a su vez una lista de textos, así que solo desaparece un par de corchetes."
+              }
             },
             {
               "id": "element-of-numbers",
               "prompt": {
-                "en": "Which type is `ElementOf<readonly number[]>`? Give the name of the type.",
-                "es": "¿Qué tipo es `ElementOf<readonly number[]>`? Da el nombre del tipo."
+                "en": "And which type is `ElementOf<readonly number[]>`?",
+                "es": "¿Y qué tipo es `ElementOf<readonly number[]>`?"
               },
               "answers": [
                 "number",
                 "'number'",
                 "\"number\"",
                 "`number`"
-              ]
+              ],
+              "hint": {
+                "en": "`readonly` says something about the list. Does it say anything about what's inside?",
+                "es": "`readonly` dice algo de la lista. ¿Dice algo de lo que hay dentro?"
+              },
+              "why": {
+                "en": "There are numbers in the list, and `readonly` only means that you can't change the list.",
+                "es": "En la lista hay números, y `readonly` solo significa que no puedes cambiar la lista."
+              }
             }
           ]
         },
         {
           "id": "count-file-names",
           "title": {
-            "en": "Count the names of the files",
-            "es": "Cuenta los nombres de los archivos"
+            "en": "How many reports can there be?",
+            "es": "¿Cuántos informes puede haber?"
           },
           "prompt": {
-            "en": "Fictional rule: \"The name of a report is the office, a hyphen, the quarter, a point and the format. The offices are north and south. The quarters are q1, q2, q3 and q4. The format is only csv.\" Write the template literal type `ReportName`. Count its texts. Say how the count changes if there is a second format.",
-            "es": "Regla ficticia: «El nombre de un informe es la oficina, un guion, el trimestre, un punto y el formato. Las oficinas son north y south. Los trimestres son q1, q2, q3 y q4. El formato es solo csv». Escribe el tipo literal de plantilla `ReportName`. Cuenta sus textos. Di cómo cambia la cuenta si hay un segundo formato."
+            "en": "A fictional rule says: \"The name of a report is the office, a hyphen, the quarter, a point and the format. The offices are north and south. The quarters are q1, q2, q3 and q4. The format is only csv.\" Write the template literal type `ReportName`, and count its texts. What would happen to the count if there were a second format?",
+            "es": "Una regla ficticia dice: «El nombre de un informe es la oficina, un guion, el trimestre, un punto y el formato. Las oficinas son north y south. Los trimestres son q1, q2, q3 y q4. El formato es solo csv». Escribe el tipo de plantilla literal `ReportName` y cuenta sus textos. ¿Qué pasaría con la cuenta si hubiera un segundo formato?"
           },
           "bankItemIds": [
             "B-MA02-0037"
@@ -9760,32 +9808,32 @@
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Writes the type with the hyphen and the point.",
-                "es": "Escribe el tipo con el guion y el punto."
+                "en": "You write the type with the hyphen and the point in the right places.",
+                "es": "Escribes el tipo con el guion y el punto en su sitio."
               }
             },
             {
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Multiplies the sizes.",
-                "es": "Multiplica los tamaños."
+                "en": "You multiply the sizes instead of adding them.",
+                "es": "Multiplicas los tamaños en vez de sumarlos."
               }
             },
             {
               "id": "format",
               "points": 5,
               "text": {
-                "en": "Doubles the count for a second format.",
-                "es": "Duplica la cuenta con un segundo formato."
+                "en": "You say what a second format does to the count.",
+                "es": "Dices qué le hace a la cuenta un segundo formato."
               }
             },
             {
               "id": "product",
               "points": 5,
               "text": {
-                "en": "Connects the count with a product.",
-                "es": "Relaciona la cuenta con un producto."
+                "en": "You connect the count with the product from module 10.",
+                "es": "Relacionas la cuenta con el producto del módulo 10."
               }
             }
           ],
@@ -9793,36 +9841,52 @@
             {
               "id": "report-name-count",
               "prompt": {
-                "en": "How many texts are in `ReportName`, with one format? Give a number.",
-                "es": "¿Cuántos textos hay en `ReportName`, con un formato? Da un número."
+                "en": "How many texts are there in `ReportName` as long as there's only one format?",
+                "es": "¿Cuántos textos hay en `ReportName` mientras haya un solo formato?"
               },
               "answers": [
                 "8",
                 "eight",
                 "ocho"
-              ]
+              ],
+              "hint": {
+                "en": "For each office you can choose any of the quarters. Is that a sum or a product?",
+                "es": "Para cada oficina puedes elegir cualquiera de los trimestres. ¿Es una suma o un producto?"
+              },
+              "why": {
+                "en": "2 offices × 4 quarters × 1 format = 8.",
+                "es": "2 oficinas × 4 trimestres × 1 formato = 8."
+              }
             },
             {
               "id": "report-name-valid",
               "prompt": {
-                "en": "Is the text `north-q5.csv` assignable to `ReportName`? Answer yes or no.",
-                "es": "¿Es el texto `north-q5.csv` asignable a `ReportName`? Responde sí o no."
+                "en": "Does the text `north-q5.csv` belong to `ReportName`?",
+                "es": "¿Pertenece el texto `north-q5.csv` a `ReportName`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "Check the parts one by one against the lists in the rule.",
+                "es": "Compara las partes, una por una, con las listas de la regla."
+              },
+              "why": {
+                "en": "Office and format are fine, but there's no q5 in the rule, so the compiler refuses the text.",
+                "es": "La oficina y el formato están bien, pero en la regla no hay ningún q5, así que el compilador rechaza el texto."
+              }
             }
           ]
         },
         {
           "id": "split-a-code",
           "title": {
-            "en": "Split a code in a type",
-            "es": "Divide un código en un tipo"
+            "en": "An office with a hyphen",
+            "es": "Una oficina con guion"
           },
           "prompt": {
-            "en": "Let `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calculate `First<'ES-2030'>`, `First<'ES'>` and `First<'north-west-7'>`. A regional office has the name `north-west`. Explain the problem and change the separator in the rule.",
-            "es": "Sea `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calcula `First<'ES-2030'>`, `First<'ES'>` y `First<'north-west-7'>`. Una oficina regional tiene el nombre `north-west`. Explica el problema y cambia el separador en la regla."
+            "en": "Here's `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. What are `First<'ES-2030'>`, `First<'ES'>` and `First<'north-west-7'>`? Now, there really is a regional office called `north-west`. What goes wrong with it, and how would you change the separator in the rule so that it doesn't happen?",
+            "es": "Aquí tienes `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. ¿Qué son `First<'ES-2030'>`, `First<'ES'>` y `First<'north-west-7'>`? Resulta que existe de verdad una oficina regional llamada `north-west`. ¿Qué sale mal con ella, y cómo cambiarías el separador de la regla para que no ocurra?"
           },
           "bankItemIds": [
             "B-TS13-0017"
@@ -9832,32 +9896,32 @@
               "id": "first",
               "points": 5,
               "text": {
-                "en": "Calculates the first result.",
-                "es": "Calcula el primer resultado."
+                "en": "You find the first part of a code with a hyphen.",
+                "es": "Encuentras la primera parte de un código con guion."
               }
             },
             {
               "id": "absent",
               "points": 5,
               "text": {
-                "en": "Gives `never` for a code with no hyphen.",
-                "es": "Da `never` con un código sin guion."
+                "en": "You say what happens to a code without one.",
+                "es": "Dices qué pasa con un código que no lo lleva."
               }
             },
             {
               "id": "ambiguous",
               "points": 5,
               "text": {
-                "en": "Finds the lost part of the name.",
-                "es": "Encuentra la parte perdida del nombre."
+                "en": "You notice which part of the office name gets lost.",
+                "es": "Te das cuenta de qué parte del nombre de la oficina se pierde."
               }
             },
             {
               "id": "separator",
               "points": 5,
               "text": {
-                "en": "Selects a separator that is in no name.",
-                "es": "Elige un separador que no está en ningún nombre."
+                "en": "You choose a separator that doesn't appear in any office name.",
+                "es": "Eliges un separador que no aparece en el nombre de ninguna oficina."
               }
             }
           ],
@@ -9873,20 +9937,36 @@
                 "'north'",
                 "\"north\"",
                 "`north`"
-              ]
+              ],
+              "hint": {
+                "en": "Read from the left and stop at the very first hyphen.",
+                "es": "Lee desde la izquierda y párate en el primer guion que veas."
+              },
+              "why": {
+                "en": "The part ends at the first hyphen, so `west` isn't in it any more.",
+                "es": "La parte acaba en el primer guion, así que `west` ya no está en ella."
+              }
             },
             {
               "id": "first-part-absent",
               "prompt": {
-                "en": "Which type is `First<'ES'>`? Give the name of the type.",
-                "es": "¿Qué tipo es `First<'ES'>`? Da el nombre del tipo."
+                "en": "And which type is `First<'ES'>`?",
+                "es": "¿Y qué tipo es `First<'ES'>`?"
               },
               "answers": [
                 "never",
                 "'never'",
                 "\"never\"",
                 "`never`"
-              ]
+              ],
+              "hint": {
+                "en": "Is there a hyphen in `'ES'`? If not, which side of the `:` counts?",
+                "es": "¿Hay un guion en `'ES'`? Si no lo hay, ¿qué lado de los `:` cuenta?"
+              },
+              "why": {
+                "en": "There's no hyphen, so the text doesn't fit the pattern, and the answer is what stands after the colon.",
+                "es": "No hay guion, así que el texto no encaja en el patrón, y la respuesta es lo que va detrás de los dos puntos."
+              }
             }
           ]
         }

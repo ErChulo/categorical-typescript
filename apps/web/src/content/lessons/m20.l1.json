@@ -128,12 +128,12 @@
       "es": "Leer `S extends T ? X : Y` como una pregunta sobre dos tipos."
     },
     {
-      "en": "Select one member of a union with a distributive conditional type.",
-      "es": "Elegir un miembro de una unión con un tipo condicional distributivo."
+      "en": "Pick one member out of a union by asking each of them the same question.",
+      "es": "Sacar un miembro de una unión haciéndoles a todos la misma pregunta."
     },
     {
-      "en": "Take a part of a type with `infer`.",
-      "es": "Tomar una parte de un tipo con `infer`."
+      "en": "Get a part out of a type with `infer`.",
+      "es": "Extraer una parte de un tipo con `infer`."
     }
   ],
   "sections": [
@@ -144,38 +144,38 @@
       },
       "paragraphs": [
         {
-          "en": "Think of the working life of a person as a line of events. Each event changes the numbers of the office in its own way.",
-          "es": "Piensa en la vida laboral de una persona como una línea de eventos. Cada evento cambia los números de la oficina a su manera."
+          "en": "Somebody joins the company, gets a raise after a few years, and one day leaves. If you look at a working life from the office, it's a line of events like these, and each of them changes the figures in its own way.",
+          "es": "Alguien entra en la empresa, recibe un aumento al cabo de unos años y un día se va. Vista desde la oficina, una vida laboral es una fila de sucesos como estos, y cada uno cambia las cifras a su manera."
         },
         {
           "en": "The rule (fictional): \"The office receives events. A join event has the salary. A raise event has the amount of the raise. A leave event has the day. Calculate the number of active members and the sum of their salaries. Each raise adds its amount to the sum. Each leave event also has the last salary, and it leaves the sum.\"",
-          "es": "La regla (ficticia): «La oficina recibe eventos. Un evento join tiene el salario. Un evento raise tiene el importe del aumento. Un evento leave tiene el día. Calcula el número de miembros activos y la suma de sus salarios. Cada aumento suma su importe a la suma. Cada evento leave tiene además el último salario, y este sale de la suma»."
+          "es": "La regla (ficticia): «La oficina recibe sucesos. Un suceso de entrada (`join`) tiene el salario. Un suceso de aumento (`raise`) tiene el importe del aumento. Un suceso de salida (`leave`) tiene el día. Calcula el número de miembros activos y la suma de sus salarios. Cada aumento suma su importe. Cada suceso de salida tiene además el último salario, y ese salario se resta de la suma»."
         },
         {
-          "en": "There are three kinds of event, and each kind has its own calculation.",
-          "es": "Hay tres clases de evento, y cada clase tiene su propio cálculo."
+          "en": "So there are three kinds of event, each brings different data along, and each needs its own calculation.",
+          "es": "Así que hay tres clases de suceso, cada una trae datos distintos y cada una necesita su propio cálculo."
         }
       ]
     },
     {
       "heading": {
-        "en": "Start with a `switch`",
-        "es": "Empieza con un `switch`"
+        "en": "A `switch` will do",
+        "es": "Con un `switch` basta"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is a `switch` on the tag, as in module 11. The compiler narrows the event in each case. For three short cases this is the best solution.",
-          "es": "La solución simple es un `switch` sobre la etiqueta, como en el módulo 11. El compilador estrecha el evento en cada caso. Con tres casos cortos es la mejor solución."
+          "en": "You know the tool for this from module 11: a `switch` on the tag. In each case the compiler knows which event it's dealing with, so it knows the fields too. With three short cases there's nothing better, and you should leave it at that.",
+          "es": "Ya conoces la herramienta, del módulo 11: un `switch` sobre la etiqueta. En cada caso el compilador sabe de qué suceso se trata, así que también conoce sus campos. Con tres casos cortos no hay nada mejor, y deberías dejarlo así."
         },
         {
-          "en": "Later each calculation is long, and you want a separate function with a test of its own. Each function then needs the type of one event. You can write a name for each type by hand, or you can ask the union for it.",
-          "es": "Más tarde cada cálculo es largo, y quieres una función separada con su propia prueba. Entonces cada función necesita el tipo de un evento. Puedes escribir a mano un nombre para cada tipo, o puedes pedirlo a la unión."
+          "en": "But calculations have a way of growing. One day each case is a page long, and you'd like to have three separate functions, each with a test of its own. Now every function needs a type for its event. You could write three names by hand. Or you could ask the union: \"which of you is the raise?\"",
+          "es": "Pero los cálculos tienden a crecer. Un día cada caso ocupa una página, y te gustaría tener tres funciones separadas, cada una con su prueba. Ahora cada función necesita un tipo para su suceso. Podrías escribir tres nombres a mano. O podrías preguntarle a la unión: «¿quién de vosotros es el aumento?»."
         }
       ],
       "predict": {
         "question": {
-          "en": "The state has 1 active member and salaries of 300000. A raise event of 10000 arrives. What is the new state?",
-          "es": "El estado tiene 1 miembro activo y salarios de 300000. Llega un evento de aumento de 10000. ¿Cuál es el estado nuevo?"
+          "en": "There's 1 active member, and the salaries add up to 300000. A raise event of 10000 comes in. What's the new state?",
+          "es": "Hay 1 miembro activo, y los salarios suman 300000. Llega un suceso de aumento de 10000. ¿Cuál es el nuevo estado?"
         },
         "options": [
           {
@@ -185,8 +185,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "A raise changes the sum. The number of members stays the same.",
-              "es": "Un aumento cambia la suma. El número de miembros queda igual."
+              "en": "Right. Somebody earns more now, but nobody has joined.",
+              "es": "Eso es. Alguien gana ahora más, pero no ha entrado nadie."
             }
           },
           {
@@ -196,8 +196,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "Only a join event adds a member. A raise is for a member who is already active.",
-              "es": "Solo un evento de alta añade un miembro. Un aumento es para un miembro que ya está activo."
+              "en": "The sum is right. But the raise is for somebody who was already there, so the number of people stays the same.",
+              "es": "La suma es correcta. Pero el aumento es para alguien que ya estaba, así que el número de personas no cambia."
             }
           }
         ]
@@ -205,31 +205,31 @@
     },
     {
       "heading": {
-        "en": "Conditional types",
-        "es": "Tipos condicionales"
+        "en": "Asking a type a question",
+        "es": "Hacerle una pregunta a un tipo"
       },
       "paragraphs": [
         {
-          "en": "`S extends T ? X : Y` asks: is `S` assignable to `T`? If yes, the result is `X`. If no, it is `Y`. It is the `? :` of values, but in a type.",
-          "es": "`S extends T ? X : Y` pregunta: ¿es `S` asignable a `T`? Si la respuesta es sí, el resultado es `X`. Si es no, es `Y`. Es el `? :` de los valores, pero en un tipo."
+          "en": "You've often written `condition ? a : b` with values. The same thing exists for types, and it's called a **conditional type**. `S extends T ? X : Y` asks \"does `S` fit into `T`?\" If so, the answer is the type `X`, and if not, `Y`.",
+          "es": "Con valores has escrito muchas veces `condition ? a : b`. Lo mismo existe para los tipos, y se llama **tipo condicional**. `S extends T ? X : Y` pregunta: «¿cabe `S` en `T`?». Si cabe, la respuesta es el tipo `X`, y si no, `Y`."
         },
         {
-          "en": "`EventOf<E, K>` is `E extends { readonly kind: K } ? E : never`. When `E` is a union, the compiler asks the question for each member and joins the answers. This is distribution. The members that do not agree give `never`, the empty set, so they go out of the union. One event is left.",
-          "es": "`EventOf<E, K>` es `E extends { readonly kind: K } ? E : never`. Cuando `E` es una unión, el compilador hace la pregunta para cada miembro y une las respuestas. Esto es la distribución. Los miembros que no concuerdan dan `never`, el conjunto vacío, así que salen de la unión. Queda un evento."
+          "en": "Now look at `EventOf<E, K>`, which is `E extends { readonly kind: K } ? E : never`. In words: \"are you of kind `K`? Then stay. If not, disappear.\" What happens when `E` is a union of three events? The compiler doesn't ask the union as a whole. It goes to each member, puts the question, and joins the three answers. That's called distribution. An event that says no answers `never`, the empty set, and joining an empty set adds nothing. So the two wrong events vanish and the right one is left.",
+          "es": "Mira ahora `EventOf<E, K>`, que es `E extends { readonly kind: K } ? E : never`. Dicho con palabras: «¿eres de la clase `K`? Entonces quédate. Si no, desaparece». ¿Qué pasa cuando `E` es una unión de tres sucesos? El compilador no pregunta a la unión entera. Va miembro por miembro, hace la pregunta y une las tres respuestas. Eso se llama distribución. Un suceso que dice que no responde `never`, el conjunto vacío, y unir un conjunto vacío no añade nada. Así que los dos sucesos equivocados se esfuman y queda el bueno."
         },
         {
-          "en": "Distribution occurs only when the question starts with a type variable alone. `[E] extends [T]` asks one question about the full union.",
-          "es": "La distribución ocurre solo cuando la pregunta empieza con una variable de tipo sola. `[E] extends [T]` hace una sola pregunta sobre la unión completa."
+          "en": "This is where most people trip up: the compiler only goes from one to the next if there's a bare type variable in front of `extends`. Wrap it in square brackets, `[E] extends [T]`, and it asks a single question about the whole union. A little pair of brackets, and quite a different answer.",
+          "es": "Aquí es donde tropieza casi todo el mundo: el compilador solo va de uno en uno si delante de `extends` hay una variable de tipo sola. Si la envuelves en corchetes, `[E] extends [T]`, hace una única pregunta sobre la unión entera. Un par de corchetes de nada, y una respuesta muy distinta."
         },
         {
-          "en": "`infer` gives a name to a part of the type. `H extends (state: State, event: infer E) => State ? E : never` gives the type of the event that a function receives.",
-          "es": "`infer` da un nombre a una parte del tipo. `H extends (state: State, event: infer E) => State ? E : never` da el tipo del evento que recibe una función."
+          "en": "And then there's `infer`. With it you can say \"there's a type at this place; I don't know it, but call it `E`\". For example, `H extends (state: State, event: infer E) => State ? E : never` looks at a function and tells you which type of event it takes.",
+          "es": "Y luego está `infer`. Con esa palabra puedes decir «en este sitio hay un tipo; no lo conozco, pero llámalo `E`». Por ejemplo, `H extends (state: State, event: infer E) => State ? E : never` mira una función y te dice qué tipo de suceso recibe."
         }
       ],
       "figure": {
         "caption": {
-          "en": "`EventOf<OfficeEvent, 'raise'>` asks each event the same question: is your `kind` `'raise'`? Each answer is a type, and the compiler joins the three answers.",
-          "es": "`EventOf<OfficeEvent, 'raise'>` hace a cada evento la misma pregunta: ¿es tu `kind` `'raise'`? Cada respuesta es un tipo, y el compilador une las tres respuestas."
+          "en": "`EventOf<OfficeEvent, 'raise'>` asks each of the three events: \"is your `kind` `'raise'`?\" Every answer is a type, and at the end the compiler joins them.",
+          "es": "`EventOf<OfficeEvent, 'raise'>` pregunta a cada uno de los tres sucesos: «¿es `'raise'` tu `kind`?». Cada respuesta es un tipo, y al final el compilador las une."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -320,19 +320,19 @@
         },
         "check": {
           "question": {
-            "en": "Which type is the union of the three answers?",
-            "es": "¿Qué tipo es la unión de las tres respuestas?"
+            "en": "What do you get when you join the three answers?",
+            "es": "¿Qué obtienes al unir las tres respuestas?"
           },
           "options": [
             {
               "text": {
                 "en": "The raise event",
-                "es": "El evento de aumento"
+                "es": "El suceso de aumento"
               },
               "correct": true,
               "feedback": {
-                "en": "`never` is the empty set, so it adds nothing to a union.",
-                "es": "`never` es el conjunto vacío, así que no añade nada a una unión."
+                "en": "Right. `never` is the empty set. Joining it to something is like adding 0.",
+                "es": "Eso es. `never` es el conjunto vacío. Unirlo a algo es como sumar 0."
               }
             },
             {
@@ -342,8 +342,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "Two answers are `never`, but a union keeps each member of its parts. The raise event is left.",
-                "es": "Dos respuestas son `never`, pero una unión conserva cada miembro de sus partes. Queda el evento de aumento."
+                "en": "Two of the answers are `never`, that's true. But a union keeps everything that any of its parts brings, and one part brings the raise event.",
+                "es": "Dos de las respuestas son `never`, es verdad. Pero una unión conserva todo lo que trae cualquiera de sus partes, y una trae el suceso de aumento."
               }
             }
           ]
@@ -352,21 +352,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "The one place where the compiler has to trust you",
+        "es": "El único sitio donde el compilador tiene que fiarse de ti"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the table has one function for each kind and that each function reads only the fields of its event. In `step`, the compiler does not see that the function and the event have the same kind. So `step` has one assertion.",
-          "es": "El compilador comprueba que la tabla tenga una función para cada clase y que cada función lea solo los campos de su evento. En `step`, el compilador no ve que la función y el evento son de la misma clase. Por eso `step` tiene una aserción."
+          "en": "The compiler makes sure that the table has a function for each kind, and that none of them reads a field its event doesn't have. In `step`, though, it gives up. It sees \"one of three functions\" and \"one of three events\", and it doesn't see that they always belong together. That's why there's an `as` in there.",
+          "es": "El compilador se asegura de que la tabla tenga una función para cada clase y de que ninguna lea un campo que su suceso no tiene. En `step`, en cambio, se rinde. Ve «una de tres funciones» y «uno de tres sucesos», y no ve que siempre van emparejados. Por eso hay ahí un `as`."
         },
         {
-          "en": "The tests sample each kind and a list with the three kinds. They compare the table with the `switch`.",
-          "es": "Las pruebas muestrean cada clase y una lista con las tres clases. Comparan la tabla con el `switch`."
+          "en": "The tests try every kind, and a whole list with all three, and they compare the table with the good old `switch`.",
+          "es": "Las pruebas usan todas las clases, y una lista entera con las tres, y comparan la tabla con el `switch` de toda la vida."
         },
         {
-          "en": "The proof of the assertion has one step. The type `Handlers` puts at key `K` a function for the events of kind `K`. The code reads the table at `event.kind`. So the function receives an event of its own kind, for each event.",
-          "es": "La demostración de la aserción tiene un paso. El tipo `Handlers` pone en la clave `K` una función para los eventos de la clase `K`. El código lee la tabla en `event.kind`. Por eso la función recibe un evento de su propia clase, con cualquier evento."
+          "en": "And the `as`? As always, you owe an argument. At key `K` the type `Handlers` has a function for events of kind `K`. The code looks into the table at `event.kind`, that is, at the event's own kind. So whichever event comes along, it gets the function that was made for it.",
+          "es": "¿Y el `as`? Como siempre, debes un razonamiento. En la clave `K`, el tipo `Handlers` tiene una función para sucesos de clase `K`. El código mira en la tabla en `event.kind`, es decir, en la clase del propio suceso. Así que, venga el suceso que venga, recibe la función que se hizo para él."
         }
       ],
       "evidence": [
@@ -378,8 +378,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a switch with a table of functions.",
-      "es": "Continúa en pension-lab. Compara un switch con una tabla de funciones."
+      "en": "In `pension-lab`, turn one `switch` into a table with a function for each event.",
+      "es": "En `pension-lab`, convierte un `switch` en una tabla con una función para cada suceso."
     },
     "steps": [
       {
@@ -387,7 +387,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -396,8 +396,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three calculations are in one function.",
-          "es": "Los tres cálculos están en una función."
+          "en": "All three calculations live in one function.",
+          "es": "Los tres cálculos viven en una sola función."
         }
       },
       {
@@ -405,8 +405,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Each function knows the fields of its own event.",
-          "es": "Cada función conoce los campos de su propio evento."
+          "en": "`Handlers` is a mapped type, as in lesson 19.2: for each kind, a function that takes exactly the event of that kind. So `raise` may read `event.amount`, and `join` may not.",
+          "es": "`Handlers` es un tipo mapeado, como en la lección 19.2: para cada clase, una función que recibe exactamente el suceso de esa clase. Así que `raise` puede leer `event.amount`, y `join` no."
         }
       },
       {
@@ -414,8 +414,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The three marked lines are expected errors.",
-          "es": "Las tres líneas marcadas son errores esperados."
+          "en": "Three errors on purpose. Below them, compare `Each` with `Whole`: the only difference is the brackets.",
+          "es": "Tres errores a propósito. Debajo, compara `Each` con `Whole`: la única diferencia son los corchetes."
         }
       },
       {
@@ -423,8 +423,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test starts with no members.",
-          "es": "La última prueba empieza sin miembros."
+          "en": "The last test begins with an empty office and lets the events come in one after another.",
+          "es": "La última prueba empieza con una oficina vacía y deja que los sucesos lleguen uno tras otro."
         }
       },
       {
@@ -432,8 +432,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -452,34 +452,34 @@
     {
       "id": "M20.L1.P1",
       "question": {
-        "en": "Calculate `EventOf<OfficeEvent, 'join' | 'leave'>`. Do one question for each member of the union.",
-        "es": "Calcula `EventOf<OfficeEvent, 'join' | 'leave'>`. Haz una pregunta para cada miembro de la unión."
+        "en": "What is `EventOf<OfficeEvent, 'join' | 'leave'>`? Play the compiler: go to each of the three events and ask.",
+        "es": "¿Qué es `EventOf<OfficeEvent, 'join' | 'leave'>`? Haz de compilador: ve a cada uno de los tres sucesos y pregunta."
       },
       "answer": {
-        "en": "The join event is assignable to `{ kind: 'join' | 'leave' }`, so it stays. The raise event gives `never`. The leave event stays. The result is the union of the join event and the leave event.",
-        "es": "El evento join es asignable a `{ kind: 'join' | 'leave' }`, así que se queda. El evento raise da `never`. El evento leave se queda. El resultado es la unión del evento join y el evento leave."
+        "en": "The join event fits into `{ kind: 'join' | 'leave' }`, so it stays. The raise event doesn't, so it answers `never`. The leave event stays. Join the answers, and you have the union of the join event and the leave event.",
+        "es": "El suceso de entrada cabe en `{ kind: 'join' | 'leave' }`, así que se queda. El de aumento no cabe, así que responde `never`. El de salida se queda. Une las respuestas y tienes la unión del suceso de entrada y el de salida."
       }
     },
     {
       "id": "M20.L1.P2",
       "question": {
-        "en": "In the last test, the sum of the salaries is 10000 and there are 0 active members. Is this an error of the code, of the data or of the rule?",
-        "es": "En la última prueba, la suma de los salarios es 10000 y hay 0 miembros activos. ¿Es un error del código, de los datos o de la regla?"
+        "en": "In the last test there are 0 active members at the end, and yet their salaries add up to 10000. Something's wrong. Is it the code, the data or the rule?",
+        "es": "En la última prueba quedan al final 0 miembros activos y, sin embargo, sus salarios suman 10000. Algo no cuadra. ¿Es el código, son los datos o es la regla?"
       },
       "answer": {
-        "en": "It is an error of the data. The leave event must have the last salary, and this is 260000 after the raise. The code follows the rule for each event. The types cannot find this error, because it is about two events together.",
-        "es": "Es un error de los datos. El evento leave debe tener el último salario, y este es 260000 después del aumento. El código cumple la regla en cada evento. Los tipos no pueden encontrar este error, porque trata de dos eventos juntos."
+        "en": "It's the data. The leave event should carry the last salary, and after the raise that's 260000, not 250000. The code did what the rule says with each event. And no type could have found this, because you only see it when you look at two events together.",
+        "es": "Son los datos. El suceso de salida debería llevar el último salario, y después del aumento es 260000, no 250000. El código hizo con cada suceso lo que dice la regla. Y ningún tipo podría haberlo encontrado, porque solo se ve al mirar dos sucesos juntos."
       }
     },
     {
       "id": "M20.L1.P3",
       "question": {
-        "en": "New fictional rule: \"A return event has a day and a salary, and the member is active again.\" Which errors does the compiler report after you add the event to the union only?",
-        "es": "Regla ficticia nueva: «Un evento return tiene un día y un salario, y el miembro está activo otra vez». ¿De qué errores informa el compilador después de añadir el evento solo a la unión?"
+        "en": "A new fictional rule: \"A return event has a day and a salary, and the member is active again.\" Suppose you add the event to the union and nothing else. What does the compiler remind you of?",
+        "es": "Una nueva regla ficticia: «Un suceso de regreso (`return`) tiene un día y un salario, y el miembro vuelve a estar activo». Supón que añades el suceso a la unión y nada más. ¿Qué te recuerda el compilador?"
       },
       "answer": {
-        "en": "The table `handlers` reports TS2741, because the function for `return` is missing. `simpleStep` reports TS2366, because one case has no return value. Add the function `(state, event) => ({ active: state.active + 1, salaries: state.salaries + event.salary })` and one test of its own.",
-        "es": "La tabla `handlers` informa de TS2741, porque falta la función de `return`. `simpleStep` informa de TS2366, porque un caso no tiene valor de retorno. Añade la función `(state, event) => ({ active: state.active + 1, salaries: state.salaries + event.salary })` y su propia prueba."
+        "en": "Of two places. In the table `handlers` the function for `return` is missing (TS2741). And `simpleStep` now has a case without a result (TS2366). What you need is `(state, event) => ({ active: state.active + 1, salaries: state.salaries + event.salary })`, and a test for it.",
+        "es": "Dos sitios. En la tabla `handlers` falta la función de `return` (TS2741). Y `simpleStep` tiene ahora un caso sin resultado (TS2366). Lo que necesitas es `(state, event) => ({ active: state.active + 1, salaries: state.salaries + event.salary })`, y una prueba para ella."
       }
     }
   ]

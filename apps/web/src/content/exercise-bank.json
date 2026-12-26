@@ -5251,16 +5251,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Write `Of<N, K>`, which selects the notices of kind `K`. Calculate `Of<Notice, 'sms'>` with one question for each member. Then write `WithPhone<N>`, which keeps each notice that has a field `phone: string`.",
-        "es": "Sea `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Escribe `Of<N, K>`, que elige los avisos de la clase `K`. Calcula `Of<Notice, 'sms'>` con una pregunta para cada miembro. Después escribe `WithPhone<N>`, que conserva cada aviso que tiene un campo `phone: string`."
+        "en": "You have `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Write `Of<N, K>`, which picks out the notices of kind `K`, and work out `Of<Notice, 'sms'>` by asking each member of the union. Then write `WithPhone<N>`, which keeps every notice that has a field `phone: string`.",
+        "es": "Tienes `type Notice = { kind: 'mail'; street: string } | { kind: 'sms'; phone: string } | { kind: 'call'; phone: string }`. Escribe `Of<N, K>`, que saca los avisos de la clase `K`, y averigua qué es `Of<Notice, 'sms'>` preguntando a cada miembro de la unión. Escribe después `WithPhone<N>`, que se queda con los avisos que tienen un campo `phone: string`."
       },
       "solution": {
-        "en": "`type Of<N, K> = N extends { kind: K } ? N : never`. For `'sms'` the answers are `never`, the sms notice and `never`. Their union is the sms notice. `type WithPhone<N> = N extends { phone: string } ? N : never` keeps the sms notice and the call notice.",
-        "es": "`type Of<N, K> = N extends { kind: K } ? N : never`. Con `'sms'` las respuestas son `never`, el aviso sms y `never`. Su unión es el aviso sms. `type WithPhone<N> = N extends { phone: string } ? N : never` conserva el aviso sms y el aviso call."
+        "en": "`type Of<N, K> = N extends { kind: K } ? N : never`. For `'sms'`, the mail answers `never`, the sms answers with itself, and the call answers `never`. Join them, and only the sms is left. For the second type, ask about the field and forget the kind: `type WithPhone<N> = N extends { phone: string } ? N : never`. It keeps the sms and the call.",
+        "es": "`type Of<N, K> = N extends { kind: K } ? N : never`. Con `'sms'`, el correo responde `never`, el sms responde consigo mismo y la llamada responde `never`. Únelas, y solo queda el sms. Para el segundo tipo, pregunta por el campo y olvida la clase: `type WithPhone<N> = N extends { phone: string } ? N : never`. Se queda con el sms y la llamada."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the conditional type with `never`. Does one question for each member. Joins the answers. Selects by the field `phone`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el tipo condicional con `never`. Hace una pregunta para cada miembro. Une las respuestas. Elige por el campo `phone`."
+        "en": "A complete answer does four things. You write a conditional type in which the wrong notices disappear. You ask each member of the union the question separately. You join the answers. You write the second type so that it looks at the field and not at the kind.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un tipo condicional en el que los avisos equivocados desaparecen. Haces la pregunta a cada miembro de la unión por separado. Unes las respuestas. Escribes el segundo tipo de modo que mire el campo y no la clase."
       },
       "fixtures": [
         "M20-NOTICE-WITH-PHONE-COUNT",
@@ -5268,8 +5268,8 @@
       ],
       "hints": [
         {
-          "en": "`never` adds nothing to a union.",
-          "es": "`never` no añade nada a una unión."
+          "en": "What should a notice answer when it isn't the right one, so that it vanishes from the union?",
+          "es": "¿Qué debería responder un aviso que no es el que buscas, para que se esfume de la unión?"
         }
       ]
     },
@@ -5295,16 +5295,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Let `type Each<T> = T extends string ? 'text' : 'other'` and `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calculate the two types for `string`, for `string | number` and for `'a' | 'b'`. Explain which one distributes and why.",
-        "es": "Sean `type Each<T> = T extends string ? 'text' : 'other'` y `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Calcula los dos tipos con `string`, con `string | number` y con `'a' | 'b'`. Explica cuál se distribuye y por qué."
+        "en": "Two types that look like twins: `type Each<T> = T extends string ? 'text' : 'other'` and `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Work out both of them for `string`, for `string | number` and for `'a' | 'b'`. Which of the two goes from member to member, and why?",
+        "es": "Dos tipos que parecen gemelos: `type Each<T> = T extends string ? 'text' : 'other'` y `type Whole<T> = [T] extends [string] ? 'text' : 'other'`. Averigua los dos para `string`, para `string | number` y para `'a' | 'b'`. ¿Cuál de ellos va de miembro en miembro, y por qué?"
       },
       "solution": {
-        "en": "For `string` both give `'text'`. For `string | number`, `Each` gives `'text' | 'other'` and `Whole` gives `'other'`. For `'a' | 'b'` both give `'text'`. `Each` distributes, because the question starts with `T` alone. In `Whole` the square brackets make one question about the full union.",
-        "es": "Con `string` los dos dan `'text'`. Con `string | number`, `Each` da `'text' | 'other'` y `Whole` da `'other'`. Con `'a' | 'b'` los dos dan `'text'`. `Each` se distribuye, porque la pregunta empieza con `T` sola. En `Whole` los corchetes hacen una sola pregunta sobre la unión completa."
+        "en": "For `string` both say `'text'`, and for `'a' | 'b'` too, because all of these are texts. The difference shows with `string | number`. `Each` asks both members and joins the answers: `'text' | 'other'`. `Whole` asks a single question about the whole union, and since there are numbers in it, the answer is `'other'`. `Each` goes from member to member because its `T` stands alone in front of `extends`. The square brackets put an end to that.",
+        "es": "Con `string` los dos dicen `'text'`, y con `'a' | 'b'` también, porque todo eso son textos. La diferencia se ve con `string | number`. `Each` pregunta a los dos miembros y une las respuestas: `'text' | 'other'`. `Whole` hace una sola pregunta sobre la unión entera y, como en ella hay números, la respuesta es `'other'`. `Each` va de miembro en miembro porque su `T` está sola delante de `extends`. Los corchetes acaban con eso."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives a union for `Each<string | number>`. Gives one answer for `Whole<string | number>`. Finds the inputs with equal answers. Explains the effect of the square brackets.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da una unión en `Each<string | number>`. Da una respuesta en `Whole<string | number>`. Encuentra las entradas con respuestas iguales. Explica el efecto de los corchetes."
+        "en": "A complete answer does four things. You work out `Each` for a union with a number in it. You work out `Whole` for the same union. You notice for which inputs the twins agree. You explain what the square brackets do.",
+        "es": "Una respuesta completa hace cuatro cosas. Averiguas `Each` para una unión que incluye un número. Averiguas `Whole` para la misma unión. Te das cuenta de con qué entradas coinciden los gemelos. Explicas qué hacen los corchetes."
       },
       "fixtures": [
         "M20-WHOLE-UNION-ANSWER",
@@ -5312,8 +5312,8 @@
       ],
       "hints": [
         {
-          "en": "Ask the question for `string` and for `number` separately.",
-          "es": "Haz la pregunta con `string` y con `number` por separado."
+          "en": "For `Each`, ask `string` and `number` one after the other.",
+          "es": "Con `Each`, pregunta primero a `string` y después a `number`."
         }
       ]
     },
@@ -5339,16 +5339,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Write `ElementOf<T>`, which gives the type of the elements of a list, and `never` for a type that is not a list. Use `infer`. Calculate it for `readonly number[]`, `string[][]` and `boolean`. Explain what `infer` does.",
-        "es": "Escribe `ElementOf<T>`, que da el tipo de los elementos de una lista, y `never` con un tipo que no es una lista. Usa `infer`. Calcúlalo con `readonly number[]`, `string[][]` y `boolean`. Explica qué hace `infer`."
+        "en": "Write `ElementOf<T>` with `infer`. For a list, it gives the type of the things in the list. For anything that isn't a list, it gives `never`. Try it on `readonly number[]`, on `string[][]` and on `boolean`. And how would you explain `infer` to somebody who's never seen it?",
+        "es": "Escribe `ElementOf<T>` con `infer`. Con una lista, da el tipo de las cosas que hay en ella. Con lo que no es una lista, da `never`. Pruébalo con `readonly number[]`, con `string[][]` y con `boolean`. ¿Y cómo le explicarías `infer` a alguien que no lo ha visto nunca?"
       },
       "solution": {
-        "en": "`type ElementOf<T> = T extends readonly (infer U)[] ? U : never`. The results are `number`, `string[]` and `never`. `infer U` gives the name `U` to the type in that position. The name is available only in the first branch.",
-        "es": "`type ElementOf<T> = T extends readonly (infer U)[] ? U : never`. Los resultados son `number`, `string[]` y `never`. `infer U` da el nombre `U` al tipo de esa posición. El nombre está disponible solo en la primera rama."
+        "en": "`type ElementOf<T> = T extends readonly (infer U)[] ? U : never`. You get `number`, `string[]` and `never`. How to explain `infer U`? \"If this is a list, then there's a type at this place. Call it `U`, so that I can talk about it.\" You can use the name only on the yes side, because on the no side there was no list and so nothing to name.",
+        "es": "`type ElementOf<T> = T extends readonly (infer U)[] ? U : never`. Obtienes `number`, `string[]` y `never`. ¿Cómo explicar `infer U`? «Si esto es una lista, entonces en este sitio hay un tipo. Llámalo `U`, para que pueda hablar de él». Solo puedes usar el nombre en el lado del sí, porque en el lado del no no había lista y, por tanto, nada que nombrar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes `infer` in the position of the element. Takes only one level from `string[][]`. Gives `never` for `boolean`. Explains the name that `infer` gives.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe `infer` en la posición del elemento. Quita solo un nivel de `string[][]`. Da `never` con `boolean`. Explica el nombre que da `infer`."
+        "en": "A complete answer does four things. You put `infer` where the type of the element stands. You take off one level of the nested list and no more. You say what happens with a type that isn't a list. You explain `infer` as giving a name to something that's already there.",
+        "es": "Una respuesta completa hace cuatro cosas. Pones `infer` donde va el tipo del elemento. Quitas un nivel de la lista anidada y nada más. Dices qué pasa con un tipo que no es una lista. Explicas `infer` como ponerle nombre a algo que ya está ahí."
       },
       "fixtures": [
         "M20-ELEMENT-OF-NESTED",
@@ -5356,8 +5356,8 @@
       ],
       "hints": [
         {
-          "en": "An element of a list of lists is a list.",
-          "es": "Un elemento de una lista de listas es una lista."
+          "en": "Write down what a list looks like as a type, and then put `infer` in place of the part that you don't know.",
+          "es": "Escribe qué aspecto tiene una lista como tipo y pon `infer` en lugar de la parte que no conoces."
         }
       ]
     },
@@ -5383,16 +5383,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"The name of a report is the office, a hyphen, the quarter, a point and the format. The offices are north and south. The quarters are q1, q2, q3 and q4. The format is only csv.\" Write the template literal type `ReportName`. Count its texts. Say how the count changes if there is a second format.",
-        "es": "Regla ficticia: «El nombre de un informe es la oficina, un guion, el trimestre, un punto y el formato. Las oficinas son north y south. Los trimestres son q1, q2, q3 y q4. El formato es solo csv». Escribe el tipo literal de plantilla `ReportName`. Cuenta sus textos. Di cómo cambia la cuenta si hay un segundo formato."
+        "en": "A fictional rule says: \"The name of a report is the office, a hyphen, the quarter, a point and the format. The offices are north and south. The quarters are q1, q2, q3 and q4. The format is only csv.\" Write the template literal type `ReportName`, and count its texts. What would happen to the count if there were a second format?",
+        "es": "Una regla ficticia dice: «El nombre de un informe es la oficina, un guion, el trimestre, un punto y el formato. Las oficinas son north y south. Los trimestres son q1, q2, q3 y q4. El formato es solo csv». Escribe el tipo de plantilla literal `ReportName` y cuenta sus textos. ¿Qué pasaría con la cuenta si hubiera un segundo formato?"
       },
       "solution": {
-        "en": "`` type ReportName = `${'north' | 'south'}-${'q1' | 'q2' | 'q3' | 'q4'}.csv` ``. The count is 2 × 4 × 1 = 8. With a second format it is 2 × 4 × 2 = 16. Each union is one factor of the product.",
-        "es": "`` type ReportName = `${'north' | 'south'}-${'q1' | 'q2' | 'q3' | 'q4'}.csv` ``. La cuenta es 2 × 4 × 1 = 8. Con un segundo formato es 2 × 4 × 2 = 16. Cada unión es un factor del producto."
+        "en": "`` type ReportName = `${'north' | 'south'}-${'q1' | 'q2' | 'q3' | 'q4'}.csv` ``. Each name is a choice of office, then of quarter, then of format, so you multiply: 2 × 4 × 1 = 8. With a second format every name exists twice, and you get 2 × 4 × 2 = 16. Each union in the template is one factor of the product.",
+        "es": "`` type ReportName = `${'north' | 'south'}-${'q1' | 'q2' | 'q3' | 'q4'}.csv` ``. Cada nombre es una elección de oficina, luego de trimestre y luego de formato, así que multiplicas: 2 × 4 × 1 = 8. Con un segundo formato, cada nombre existe dos veces, y sale 2 × 4 × 2 = 16. Cada unión de la plantilla es un factor del producto."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the type with the hyphen and the point. Multiplies the sizes. Doubles the count for a second format. Connects the count with a product.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el tipo con el guion y el punto. Multiplica los tamaños. Duplica la cuenta con un segundo formato. Relaciona la cuenta con un producto."
+        "en": "A complete answer does four things. You write the type with the hyphen and the point in the right places. You multiply the sizes instead of adding them. You say what a second format does to the count. You connect the count with the product from module 10.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes el tipo con el guion y el punto en su sitio. Multiplicas los tamaños en vez de sumarlos. Dices qué le hace a la cuenta un segundo formato. Relacionas la cuenta con el producto del módulo 10."
       },
       "fixtures": [
         "M20-REPORT-NAME-COUNT",
@@ -5400,8 +5400,8 @@
       ],
       "hints": [
         {
-          "en": "Multiply the sizes of the unions.",
-          "es": "Multiplica los tamaños de las uniones."
+          "en": "How many choices do you have at each place in the name?",
+          "es": "¿Cuántas opciones tienes en cada sitio del nombre?"
         }
       ]
     },
@@ -5428,16 +5428,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Let `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calculate `First<'ES-2030'>`, `First<'ES'>` and `First<'north-west-7'>`. A regional office has the name `north-west`. Explain the problem and change the separator in the rule.",
-        "es": "Sea `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. Calcula `First<'ES-2030'>`, `First<'ES'>` y `First<'north-west-7'>`. Una oficina regional tiene el nombre `north-west`. Explica el problema y cambia el separador en la regla."
+        "en": "Here's `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. What are `First<'ES-2030'>`, `First<'ES'>` and `First<'north-west-7'>`? Now, there really is a regional office called `north-west`. What goes wrong with it, and how would you change the separator in the rule so that it doesn't happen?",
+        "es": "Aquí tienes `` type First<C> = C extends `${infer P}-${string}` ? P : never ``. ¿Qué son `First<'ES-2030'>`, `First<'ES'>` y `First<'north-west-7'>`? Resulta que existe de verdad una oficina regional llamada `north-west`. ¿Qué sale mal con ella, y cómo cambiarías el separador de la regla para que no ocurra?"
       },
       "solution": {
-        "en": "The results are `'ES'`, `never` and `'north'`. The part stops at the first hyphen, so the name `north-west` is lost. Use a separator that no office has in its name, for example `/`. Then the code is `north-west/7`, and `` `${infer P}/${string}` `` gives `'north-west'`.",
-        "es": "Los resultados son `'ES'`, `never` y `'north'`. La parte termina en el primer guion, así que el nombre `north-west` se pierde. Usa un separador que ninguna oficina tenga en su nombre, por ejemplo `/`. Entonces el código es `north-west/7`, y `` `${infer P}/${string}` `` da `'north-west'`."
+        "en": "You get `'ES'`, `never` and `'north'`. The part ends at the first hyphen, so for the office `north-west` half of the name is missing. The way out is a separator that no office has in its name, for example `/`. The code is then `north-west/7`, and `` `${infer P}/${string}` `` gives you `'north-west'`, all of it.",
+        "es": "Obtienes `'ES'`, `never` y `'north'`. La parte acaba en el primer guion, así que a la oficina `north-west` le falta medio nombre. La salida es un separador que ninguna oficina lleve en su nombre, por ejemplo `/`. El código es entonces `north-west/7`, y `` `${infer P}/${string}` `` te da `'north-west'`, entero."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the first result. Gives `never` for a code with no hyphen. Finds the lost part of the name. Selects a separator that is in no name.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula el primer resultado. Da `never` con un código sin guion. Encuentra la parte perdida del nombre. Elige un separador que no está en ningún nombre."
+        "en": "A complete answer does four things. You find the first part of a code with a hyphen. You say what happens to a code without one. You notice which part of the office name gets lost. You choose a separator that doesn't appear in any office name.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras la primera parte de un código con guion. Dices qué pasa con un código que no lo lleva. Te das cuenta de qué parte del nombre de la oficina se pierde. Eliges un separador que no aparece en el nombre de ninguna oficina."
       },
       "fixtures": [
         "M20-FIRST-PART-REGION",
@@ -5445,8 +5445,8 @@
       ],
       "hints": [
         {
-          "en": "Stop at the first separator.",
-          "es": "Detente en el primer separador."
+          "en": "How is the type supposed to know which hyphen is the separator?",
+          "es": "¿Cómo va a saber el tipo cuál de los guiones es el separador?"
         }
       ]
     },
