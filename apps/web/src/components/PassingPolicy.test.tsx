@@ -54,7 +54,7 @@ describe('PassingPolicy', () => {
     expect(html).toContain('Course completion checklist');
     expect(html).toContain('The course gives no certificate.');
     expect(html).not.toContain('Before the certificate');
-    expect(html).toContain('not needed for course completion');
+    expect(html).toContain('need it to complete the course');
     expect(html).not.toContain('not needed for the certificate');
   });
 

@@ -169,7 +169,7 @@ test('M13 assignment, practice set and run history details fit at 320 px', async
     await page.goto(url);
     await expect(page.locator('#main h1').first()).toBeVisible();
     const practiceButton = page.getByRole('button', {
-      name: /Draw (another )?practice set|Sortear (otra )?serie de práctica/,
+      name: /Give me (some practice|other questions)|Quiero (practicar|otras preguntas)/,
     });
     await expect(practiceButton).toBeVisible();
     await practiceButton.click();

@@ -74,36 +74,36 @@ export const PHASE_TITLES: Readonly<Record<PhaseId, LocalizedText>> = {
 /** What a learner can do at the end of each phase. */
 export const PHASE_OUTCOMES: Readonly<Record<PhaseId, LocalizedText>> = {
   A: {
-    en: 'You can start a typed project, run its checks and read its errors.',
-    es: 'Puedes empezar un proyecto tipado, ejecutar sus comprobaciones y leer sus errores.',
+    en: 'You can start a project with types, run its checks, and read what the compiler tells you when something\'s wrong.',
+    es: 'Puedes empezar un proyecto con tipos, ejecutar sus comprobaciones y leer lo que te dice el compilador cuando algo va mal.',
   },
   B: {
-    en: 'You can say what a value does at run time, after the types are gone.',
-    es: 'Puedes decir qué hace un valor en ejecución, cuando los tipos ya no están.',
+    en: 'You can say what a value really does while the program runs, when the types are long gone.',
+    es: 'Puedes decir qué hace de verdad un valor mientras el programa se ejecuta, cuando los tipos ya no están.',
   },
   C: {
-    en: 'You can read a rule as sets, functions and predicates, and compose the functions.',
-    es: 'Puedes leer una regla como conjuntos, funciones y predicados, y componer las funciones.',
+    en: 'You can take a rule apart into sets, functions and yes-or-no questions, and put the functions together again.',
+    es: 'Puedes desmontar una regla en conjuntos, funciones y preguntas de sí o no, y volver a unir las funciones.',
   },
   D: {
-    en: 'You can select a data shape that permits only the cases of the rule.',
-    es: 'Puedes elegir una forma de datos que permite solo los casos de la regla.',
+    en: 'You can choose a shape for your data in which only the cases of the rule fit, and nothing else.',
+    es: 'Puedes elegir para tus datos una forma en la que solo caben los casos de la regla, y nada más.',
   },
   E: {
-    en: 'You can make the compiler find a wrong use before the program runs.',
-    es: 'Puedes hacer que el compilador encuentre un uso incorrecto antes de ejecutar el programa.',
+    en: 'You can let the compiler find a mistake before the program has run even once.',
+    es: 'Puedes dejar que el compilador encuentre un error antes de que el programa se haya ejecutado ni una vez.',
   },
   F: {
-    en: 'You can write a rule one time and use it for lists, missing values, errors and nested data.',
-    es: 'Puedes escribir una regla una vez y usarla con listas, valores ausentes, errores y datos anidados.',
+    en: 'You can write a rule once and use it on lists, on missing values, on errors and on data inside data.',
+    es: 'Puedes escribir una regla una sola vez y usarla con listas, con valores que faltan, con errores y con datos dentro de datos.',
   },
   G: {
-    en: 'You can turn prose into a model and connect each requirement to its code and its test.',
-    es: 'Puedes convertir un texto en un modelo y conectar cada requisito con su código y su prueba.',
+    en: 'You can turn a piece of prose into a model, and say for each requirement which code and which test belong to it.',
+    es: 'Puedes convertir un texto en un modelo y decir, para cada requisito, qué código y qué prueba le corresponden.',
   },
   H: {
-    en: 'You can put the rule in a program that handles failures, waits, input and other people.',
-    es: 'Puedes poner la regla en un programa que trata fallos, esperas, entradas y a otras personas.',
+    en: 'You can put the rule into a real program, where things fail, answers take time and other people work with your code.',
+    es: 'Puedes llevar la regla a un programa de verdad, donde las cosas fallan, las respuestas tardan y otras personas trabajan con tu código.',
   },
 };
 
@@ -125,8 +125,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'tooling',
     title: { en: 'Shell and files', es: 'Terminal y archivos' },
     summary: {
-      en: 'Paths, files, pipes, exit status and environment variables. Learn to read a command before you run it.',
-      es: 'Rutas, archivos, tuberías, código de salida y variables de entorno. Aprende a leer un comando antes de ejecutarlo.',
+      en: 'Some commands delete things without asking. So first you learn to read a command, and only then to run it: paths, files, pipes, exit codes and variables.',
+      es: 'Hay comandos que borran sin preguntar. Por eso primero aprendes a leer un comando y solo después a ejecutarlo: rutas, archivos, tuberías, códigos de salida y variables.',
     },
     lessons: [
       {
@@ -168,8 +168,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'tooling',
     title: { en: 'Node and reproducible installs', es: 'Node e instalaciones reproducibles' },
     summary: {
-      en: 'Node, npm, package.json, scripts, lockfiles and a project skeleton that another machine can rebuild.',
-      es: 'Node, npm, package.json, scripts, archivos de bloqueo y un esqueleto de proyecto que otra máquina puede reconstruir.',
+      en: '"It works on my computer" doesn\'t help anybody else. You build a small project with Node and npm that another computer can rebuild exactly.',
+      es: '«En mi ordenador funciona» no le sirve a nadie más. Construyes un pequeño proyecto con Node y npm que otro ordenador puede reconstruir igual.',
     },
     lessons: [
       {
@@ -191,8 +191,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'tooling',
     title: { en: 'The compiler', es: 'El compilador' },
     summary: {
-      en: 'tsconfig options, strictness, compile versus transpile, source maps, and ES modules against CommonJS.',
-      es: 'Opciones de tsconfig, rigor, compilar frente a transpilar, mapas de código y módulos ES frente a CommonJS.',
+      en: 'What does the compiler actually do with your file, and how strict should it be? You set its options, and see what\'s left of your code afterwards.',
+      es: '¿Qué hace en realidad el compilador con tu archivo, y cómo de estricto debe ser? Ajustas sus opciones y ves qué queda después de tu código.',
     },
     lessons: [
       {
@@ -219,8 +219,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'tooling',
     title: { en: 'Diagnostics, tests, Git', es: 'Diagnóstico, pruebas, Git' },
     summary: {
-      en: 'Read compiler errors, debug a running program, write the first test, and keep small Git commits.',
-      es: 'Lee errores del compilador, depura un programa en ejecución, escribe la primera prueba y mantiene commits pequeños en Git.',
+      en: 'An error message looks like a wall, but it tells you where to look. You read one, follow a program while it runs, write your first test and save the work in Git.',
+      es: 'Un mensaje de error parece un muro, pero te dice dónde mirar. Lees uno, sigues un programa mientras se ejecuta, escribes tu primera prueba y guardas el trabajo en Git.',
     },
     lessons: [
       {
@@ -242,8 +242,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'tooling',
     title: { en: 'JavaScript runtime semantics', es: 'Semántica del tiempo de ejecución de JavaScript' },
     summary: {
-      en: 'Equality, coercion, NaN, scopes, closures, iterators, dates, JSON and numeric limits. Money and periods, done correctly.',
-      es: 'Igualdad, coerción, NaN, ámbitos, clausuras, iteradores, fechas, JSON y límites numéricos. Dinero y periodos, bien hechos.',
+      en: '0.1 + 0.2 isn\'t quite 0.3 on a computer, and with money that matters. You find out what values really do when the program runs, and how to count money without losing any.',
+      es: 'En un ordenador, 0.1 + 0.2 no es exactamente 0.3, y con dinero eso importa. Descubres qué hacen de verdad los valores en ejecución y cómo contar dinero sin perder nada.',
     },
     lessons: [
       {
@@ -265,8 +265,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'mathematics',
     title: { en: 'Values, types, sets', es: 'Valores, tipos, conjuntos' },
     summary: {
-      en: 'A type is a set of values. unknown, any, void and never sit at the edges of that idea.',
-      es: 'Un tipo es un conjunto de valores. unknown, any, void y never están en los bordes de esa idea.',
+      en: 'What does a type actually say? It says which values are allowed, so it\'s a set. That one idea also explains the strange ones: `unknown`, `any`, `void` and `never`.',
+      es: '¿Qué dice en realidad un tipo? Dice qué valores están permitidos, así que es un conjunto. Esa sola idea explica también los raros: `unknown`, `any`, `void` y `never`.',
     },
     lessons: [
       {
@@ -288,8 +288,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'mathematics',
     title: { en: 'Morphisms', es: 'Morfismos' },
     summary: {
-      en: 'A typed function is an arrow from a domain to a codomain. The signature is a contract.',
-      es: 'Una función tipada es una flecha de un dominio a un codominio. La firma es un contrato.',
+      en: 'A function is an arrow: it starts at one set and arrives at another. Its first line is a promise, and you learn to notice when a function doesn\'t keep it.',
+      es: 'Una función es una flecha: sale de un conjunto y llega a otro. Su primera línea es una promesa, y aprendes a notar cuándo una función no la cumple.',
     },
     lessons: [
       {
@@ -311,8 +311,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Identity and composition', es: 'Identidad y composición' },
     summary: {
-      en: 'Identity, composition, associativity and unit laws. Tests of the laws.',
-      es: 'Identidad, composición, asociatividad y leyes de unidad. Pruebas de las leyes.',
+      en: 'Two small steps make one bigger step. That\'s composition, the idea that carries the whole course. You also meet the step that does nothing, and test the laws of both.',
+      es: 'Dos pasos pequeños forman uno más grande. Eso es la composición, la idea que sostiene todo el curso. Conoces también el paso que no hace nada, y pruebas las leyes de ambos.',
     },
     lessons: [
       {
@@ -334,8 +334,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'mathematics',
     title: { en: 'Logic and predicates', es: 'Lógica y predicados' },
     summary: {
-      en: 'Truth tables, De Morgan, quantifiers over finite data, and type guards as logic in the type system.',
-      es: 'Tablas de verdad, De Morgan, cuantificadores sobre datos finitos y guardas de tipo como lógica en el sistema de tipos.',
+      en: '"Not old enough or not here long enough": is that the same as "not both"? You work it out with truth tables, and then write yes-or-no questions that the compiler understands too.',
+      es: '«No tiene la edad o no lleva bastante tiempo»: ¿es lo mismo que «no cumple las dos cosas»? Lo averiguas con tablas de verdad y luego escribes preguntas de sí o no que también entiende el compilador.',
     },
     lessons: [
       {
@@ -357,8 +357,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Products', es: 'Productos' },
     summary: {
-      en: 'Records and tuples as products, plus optional and readonly records; a regular array is not a fixed binary product.',
-      es: 'Registros y tuplas como productos, más registros opcionales y de solo lectura; un arreglo regular no es un producto binario fijo.',
+      en: 'A person has a name and a salary and a start date. Whenever you say "and", you\'re building a product. You also learn what to do with a field that may be missing.',
+      es: 'Una persona tiene un nombre y un salario y una fecha de alta. Cuando dices «y», estás construyendo un producto. Aprendes también qué hacer con un campo que puede faltar.',
     },
     lessons: [
       {
@@ -380,8 +380,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Sums', es: 'Sumas' },
     summary: {
-      en: 'Literal types first, then discriminated unions, exhaustiveness and parse-don\u2019t-validate.',
-      es: 'Primero tipos literales, luego uniones discriminadas, exhaustividad y validar-al-construir.',
+      en: 'A payment is approved or refused, never both. Whenever you say "or", you\'re building a sum. And if you forget a case, the compiler tells you.',
+      es: 'Un pago está aprobado o rechazado, nunca las dos cosas. Cuando dices «o», estás construyendo una suma. Y si olvidas un caso, el compilador te avisa.',
     },
     lessons: [
       {
@@ -403,8 +403,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Initial and terminal objects', es: 'Objetos inicial y terminal' },
     summary: {
-      en: 'Unit as terminal, never as initial, and the difference between a type and a runtime event.',
-      es: 'Unit como terminal, never como inicial y la diferencia entre un tipo y un evento en ejecución.',
+      en: 'One type has no values at all, and another has exactly one. They look useless, but they\'re the zero and the one of this algebra, and you\'ll need them everywhere.',
+      es: 'Un tipo no tiene ningún valor y otro tiene exactamente uno. Parecen inútiles, pero son el cero y el uno de esta álgebra, y te harán falta en todas partes.',
     },
     lessons: [
       {
@@ -426,8 +426,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Exponential objects', es: 'Objetos exponenciales' },
     summary: {
-      en: 'A function type is an exponential. Currying and partial application make that visible.',
-      es: 'Un tipo de función es un exponencial. El currying y la aplicación parcial lo hacen visible.',
+      en: 'A function can be a value too: you can store it, hand it over and get it back. Then you can give it one input today and the other one tomorrow.',
+      es: 'Una función también puede ser un valor: puedes guardarla, entregarla y recibirla. Y entonces puedes darle una entrada hoy y la otra mañana.',
     },
     lessons: [
       {
@@ -449,8 +449,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Universal properties and isomorphisms', es: 'Propiedades universales e isomorfismos' },
     summary: {
-      en: 'Existence and uniqueness stated precisely, then used to prove two representations are the same.',
-      es: 'Existencia y unicidad dichas con precisión, y luego usadas para probar que dos representaciones son la misma.',
+      en: 'Two people store the same data in different ways. Who\'s right? Perhaps both. You learn to show that two shapes hold the same information, and why some constructions are the only possible ones.',
+      es: 'Dos personas guardan los mismos datos de formas distintas. ¿Quién tiene razón? Quizá las dos. Aprendes a mostrar que dos formas guardan la misma información y por qué algunas construcciones son las únicas posibles.',
     },
     lessons: [
       {
@@ -472,8 +472,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Structural typing, inference, narrowing', es: 'Tipado estructural, inferencia, estrechamiento' },
     summary: {
-      en: 'Why assignment compiles, how inference fills gaps, and how control flow narrows a union.',
-      es: 'Por qué compila una asignación, cómo la inferencia llena huecos y cómo el flujo de control estrecha una unión.',
+      en: 'TypeScript doesn\'t ask what your type is called, but what\'s in it. You use that to ask for less, and you see how the compiler learns from your own checks.',
+      es: 'TypeScript no pregunta cómo se llama tu tipo, sino qué hay dentro. Lo aprovechas para pedir menos, y ves cómo el compilador aprende de tus propias comprobaciones.',
     },
     lessons: [
       {
@@ -495,8 +495,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Unions, intersections, interfaces', es: 'Uniones, intersecciones, interfaces' },
     summary: {
-      en: 'The algebra of union and intersection, and how interfaces and aliases differ in practice.',
-      es: 'El álgebra de la unión y la intersección, y en qué se diferencian interfaces y alias en la práctica.',
+      en: '"Either this or that" and "this and that as well" are both easy to write. What happens when the two parts contradict each other is less obvious, so you look at exactly that.',
+      es: '«Esto o aquello» y «esto y además aquello» se escriben con facilidad. Qué pasa cuando las dos partes se contradicen ya no es tan evidente, así que miras justo eso.',
     },
     lessons: [
       {
@@ -518,8 +518,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Generics', es: 'Genéricos' },
     summary: {
-      en: 'Type parameters, constraints, defaults and inference sites. Reuse without leaking any.',
-      es: 'Parámetros de tipo, restricciones, valores por defecto y sitios de inferencia. Reutiliza sin filtrar any.',
+      en: 'You\'ve written the same function three times, for three types? Then write it once, with a blank for the type. You also learn to say what has to fit in the blank.',
+      es: '¿Has escrito la misma función tres veces, para tres tipos? Entonces escríbela una vez, con un hueco para el tipo. Aprendes también a decir qué tiene que caber en el hueco.',
     },
     lessons: [
       {
@@ -541,8 +541,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Variance', es: 'Varianza' },
     summary: {
-      en: 'Covariance, contravariance, invariance, and the soundness holes TypeScript accepts.',
-      es: 'Covarianza, contravarianza, invarianza y los huecos de solidez que TypeScript acepta.',
+      en: 'A check for everybody also works for a small group. The other way round, it doesn\'t. You learn which direction is safe, and where the compiler looks the other way.',
+      es: 'Una comprobación para todo el mundo sirve también para un grupo pequeño. Al revés, no. Aprendes qué dirección es segura y dónde el compilador mira hacia otro lado.',
     },
     lessons: [
       {
@@ -564,8 +564,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Keys and mapped types', es: 'Claves y tipos mapeados' },
     summary: {
-      en: 'keyof, typeof, indexed access and mapped types turn a shape into another shape without repetition.',
-      es: 'keyof, typeof, acceso por índice y tipos mapeados convierten una forma en otra sin repetición.',
+      en: 'Every new field means changes in five places, and you\'ll forget one of them. So let the compiler work out the other types from the first.',
+      es: 'Cada campo nuevo obliga a cambiar cinco sitios, y alguno se te olvidará. Así que deja que el compilador calcule los demás tipos a partir del primero.',
     },
     lessons: [
       {
@@ -587,8 +587,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Conditional types', es: 'Tipos condicionales' },
     summary: {
-      en: 'Conditional types, distribution, infer, and template literal types for names that must agree.',
-      es: 'Tipos condicionales, distribución, infer y tipos literales de plantilla para nombres que deben coincidir.',
+      en: 'A type can ask a question too: "if it\'s this event, then those data". You use that to bring each event to its own function, and to work out names that have to match.',
+      es: 'Un tipo también puede hacer una pregunta: «si es este evento, entonces esos datos». Lo usas para llevar cada evento a su propia función y para calcular nombres que tienen que coincidir.',
     },
     lessons: [
       {
@@ -610,8 +610,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'types',
     title: { en: 'Recursive, utility, branded, HKT', es: 'Recursivos, utilidad, marcados, HKT' },
     summary: {
-      en: 'Recursive types and their limits, utility types, branded types, type-level tests, and emulated HKT.',
-      es: 'Tipos recursivos y sus límites, tipos de utilidad, tipos marcados, pruebas a nivel de tipo y HKT emulados.',
+      en: 'A company owns companies that own companies. And 12 can be months or years. You give both problems to the type, so that nobody has to remember them.',
+      es: 'Una empresa tiene empresas que tienen empresas. Y 12 pueden ser meses o años. Le das los dos problemas al tipo, para que nadie tenga que acordarse de ellos.',
     },
     lessons: [
       {
@@ -633,8 +633,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Semigroups and monoids', es: 'Semigrupos y monoides' },
     summary: {
-      en: 'One law at a time. Associativity, identity, and folding a list into one value.',
-      es: 'Una ley a la vez. Asociatividad, identidad y plegar una lista en un valor.',
+      en: 'Three people each add up part of a list. When may you simply add their results, and what does somebody with an empty list hand in?',
+      es: 'Tres personas suman cada una un trozo de una lista. ¿Cuándo puedes sumar sin más sus resultados, y qué entrega quien tiene una lista vacía?',
     },
     lessons: [
       {
@@ -656,8 +656,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Functors', es: 'Funtores' },
     summary: {
-      en: 'Map over a context, check the two functor laws, and see bifunctors and contravariant functors.',
-      es: 'Mapea sobre un contexto, verifica las dos leyes de funtor y conoce bifuntores y funtores contravariantes.',
+      en: 'You have a rule for one salary and a whole list of them, or perhaps none. You learn to take the rule inside without touching the box around it.',
+      es: 'Tienes una regla para un salario y una lista entera de salarios, o quizá ninguno. Aprendes a llevar la regla adentro sin tocar la caja que los rodea.',
     },
     lessons: [
       {
@@ -679,8 +679,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Natural transformations', es: 'Transformaciones naturales' },
     summary: {
-      en: 'A function that works for every type parameter, and the square that must commute.',
-      es: 'Una función que sirve para todo parámetro de tipo y el cuadrado que debe conmutar.',
+      en: 'Take the first of the list, and then convert it. Or convert everything first, and then take the first. Does it matter? For some functions it never does, and you find out why.',
+      es: 'Tomas el primero de la lista y después lo conviertes. O lo conviertes todo y después tomas el primero. ¿Importa? Con algunas funciones no importa nunca, y averiguas por qué.',
     },
     lessons: [
       {
@@ -702,8 +702,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Applicative', es: 'Aplicativo' },
     summary: {
-      en: 'Combine independent computations and collect every error instead of stopping at the first.',
-      es: 'Combina cálculos independientes y recoge todos los errores en vez de parar en el primero.',
+      en: 'A form that shows you only one error at a time is maddening. If the fields don\'t depend on each other, you can check them all and report everything at once.',
+      es: 'Un formulario que te enseña los errores de uno en uno desespera. Si los campos no dependen unos de otros, puedes comprobarlos todos y avisar de todo a la vez.',
     },
     lessons: [
       {
@@ -725,8 +725,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Monads and Kleisli', es: 'Mónadas y Kleisli' },
     summary: {
-      en: 'Sequencing that depends on a value, three laws, and composition of effectful arrows.',
-      es: 'Secuenciar según un valor, tres leyes y composición de flechas con efecto.',
+      en: 'Find the person, then their plan, then the rate, and each step can go wrong. You learn to chain such steps without writing the same `if` after each one.',
+      es: 'Busca a la persona, después su plan, después el porcentaje, y cada paso puede fallar. Aprendes a encadenar pasos así sin escribir el mismo `if` después de cada uno.',
     },
     lessons: [
       {
@@ -748,8 +748,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Comonads', es: 'Comónadas' },
     summary: {
-      en: 'The dual picture: a value with context. Useful for audit and period control, rare elsewhere.',
-      es: 'La imagen dual: un valor con contexto. Útil para auditoría y control de periodos, raro en otros sitios.',
+      en: 'What was the average of the last three months, for every month? For that, a rule has to see its neighbors. You\'ll rarely need this idea, but here it fits perfectly.',
+      es: '¿Cuál fue la media de los tres últimos meses, en cada mes? Para eso, una regla tiene que ver a sus vecinos. Pocas veces necesitarás esta idea, pero aquí encaja de maravilla.',
     },
     lessons: [
       {
@@ -771,8 +771,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Foldable and Traversable', es: 'Plegables y Recorribles' },
     summary: {
-      en: 'Reduce to one value, or walk a structure while effects happen in a known order.',
-      es: 'Reduce a un valor, o recorre una estructura mientras los efectos ocurren en un orden conocido.',
+      en: 'Adding up, counting, finding the largest: the walk through the data is always the same. So you write it once. Then you walk again, this time with steps that can fail.',
+      es: 'Sumar, contar, buscar el mayor: el recorrido por los datos es siempre el mismo. Así que lo escribes una vez. Después lo recorres de nuevo, esta vez con pasos que pueden fallar.',
     },
     lessons: [
       {
@@ -794,8 +794,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Recursion schemes', es: 'Esquemas de recursión' },
     summary: {
-      en: 'F-algebras, catamorphisms, coalgebras and anamorphisms, and when plain recursion is better.',
-      es: 'F-álgebras, catamorfismos, coálgebras y anamorfismos, y cuándo la recursión simple es mejor.',
+      en: 'One formula can be calculated, printed or checked. You describe it once and give it several meanings. And you see when an ordinary recursive function would be the better choice.',
+      es: 'Una fórmula se puede calcular, escribir o comprobar. La describes una vez y le das varios significados. Y ves cuándo sería mejor una función recursiva normal.',
     },
     lessons: [
       {
@@ -817,8 +817,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Adjunctions, Yoneda, profunctors', es: 'Adjunciones, Yoneda, profuntores' },
     summary: {
-      en: 'The three ideas that explain why a refactor is safe, kept short and tied to code.',
-      es: 'Las tres ideas que explican por qué una refactorización es segura, breves y ligadas al código.',
+      en: 'Three abstract ideas with frightening names. Each one answers a practical question: may I rewrite this code like that, or does something change?',
+      es: 'Tres ideas abstractas con nombres que asustan. Cada una responde a una pregunta práctica: ¿puedo reescribir este código así, o cambia algo?',
     },
     lessons: [
       {
@@ -840,8 +840,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Optics', es: 'Ópticas' },
     summary: {
-      en: 'Lenses, prisms and traversals: read and update deep data without mutation.',
-      es: 'Lentes, prismas y recorridos: lee y actualiza datos profundos sin mutación.',
+      en: 'Changing a street name deep inside a record shouldn\'t need ten lines of copying. You build small tools that look at one spot and change only that.',
+      es: 'Cambiar el nombre de una calle en lo más hondo de un registro no debería costar diez líneas de copias. Construyes pequeñas herramientas que miran un punto y cambian solo ese.',
     },
     lessons: [
       {
@@ -863,8 +863,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'category-theory',
     title: { en: 'Monad transformers', es: 'Transformadores de mónadas' },
     summary: {
-      en: 'Stack effects, lift between layers, and see why the stack order changes behaviour.',
-      es: 'Apila efectos, eleva entre capas y observa por qué el orden de la pila cambia el comportamiento.',
+      en: 'Your steps can fail, and you want to keep a record as well. What\'s left of the record after a failure? That depends on which one you put on the outside.',
+      es: 'Tus pasos pueden fallar, y además quieres guardar un registro. ¿Qué queda del registro después de un fallo? Depende de cuál pongas por fuera.',
     },
     lessons: [
       {
@@ -886,8 +886,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'requirements',
     title: { en: 'Controlled language and annotation', es: 'Lenguaje controlado y anotación' },
     summary: {
-      en: 'Rewrite a business rule so it has one reading, then tag entities, conditions and ambiguity.',
-      es: 'Reescribe una regla de negocio para que tenga una sola lectura y marca entidades, condiciones y ambigüedad.',
+      en: '"Members over 65 with five years\' service." Two people read that and build two different programs. You learn to write a rule so that it can only be read in one way.',
+      es: '«Miembros mayores de 65 con cinco años de servicio». Dos personas lo leen y construyen dos programas distintos. Aprendes a escribir una regla que solo se puede leer de una manera.',
     },
     lessons: [
       {
@@ -909,8 +909,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'requirements',
     title: { en: 'Specification and diagrams', es: 'Especificación y diagramas' },
     summary: {
-      en: 'Predicates and axioms, then a commutative diagram with stated assumptions and honest status.',
-      es: 'Predicados y axiomas, luego un diagrama conmutativo con supuestos declarados y estado honesto.',
+      en: 'First say what has to be true, and leave open how it\'s done. Then draw two ways to the same result, and say honestly whether you\'ve proved that they agree or only tried a few cases.',
+      es: 'Primero di qué tiene que ser verdad y deja abierto cómo se hace. Después dibuja dos caminos al mismo resultado, y di con sinceridad si has demostrado que coinciden o solo has probado unos casos.',
     },
     lessons: [
       {
@@ -932,8 +932,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'databases',
     title: { en: 'Limits, colimits, pullbacks', es: 'Límites, colímites, retrocesos' },
     summary: {
-      en: 'Pullback against SQL join, with duplicate rows, nulls and bag semantics made explicit.',
-      es: 'El retroceso frente al join de SQL, con filas duplicadas, nulos y semántica de bolsa explícitos.',
+      en: 'You join two lists and suddenly have more rows than before. Where do they come from? You compare the mathematical join with the one in SQL, with its duplicates and missing values.',
+      es: 'Unes dos listas y de pronto tienes más filas que antes. ¿De dónde salen? Comparas la unión matemática con el join de SQL, con sus repetidos y sus valores ausentes.',
     },
     lessons: [
       {
@@ -955,8 +955,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'requirements',
     title: { en: 'Invariants, algebraic modeling, state machines', es: 'Invariantes, modelado algebraico, máquinas de estado' },
     summary: {
-      en: 'Make illegal states unrepresentable, and write the invariants as tests, not comments.',
-      es: 'Haz los estados ilegales irrepresentables y escribe los invariantes como pruebas, no como comentarios.',
+      en: 'A payment that has been paid and cancelled at the same time shouldn\'t exist. So you build the data in such a way that nobody can even write it down.',
+      es: 'Un pago que está pagado y cancelado a la vez no debería existir. Así que construyes los datos de tal manera que nadie pueda ni escribirlo.',
     },
     lessons: [
       {
@@ -978,8 +978,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'requirements',
     title: { en: 'Traceability and spec-to-code', es: 'Trazabilidad y especificación a código' },
     summary: {
-      en: 'Requirement ID to type to function to test, with stale links marked instead of ignored.',
-      es: 'Del identificador de requisito al tipo, la función y la prueba, marcando enlaces obsoletos en vez de ignorarlos.',
+      en: 'The rule has changed. Which code and which tests does that affect? If each requirement has a number that you find again everywhere, that\'s a question of seconds.',
+      es: 'La regla ha cambiado. ¿A qué código y a qué pruebas afecta? Si cada requisito tiene un número que vuelves a encontrar en todas partes, es cuestión de segundos.',
     },
     lessons: [
       {
@@ -1001,8 +1001,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'production',
     title: { en: 'Functional error handling', es: 'Manejo funcional de errores' },
     summary: {
-      en: 'Option, Result, Either, an error taxonomy, and unknown at the boundary.',
-      es: 'Option, Result, Either, una taxonomía de errores y unknown en la frontera.',
+      en: 'An exception comes out of nowhere, and the type hadn\'t said a word about it. You put failures into the answer, and sort them by who has to do something about them.',
+      es: 'Una excepción sale de la nada, y el tipo no había dicho ni palabra. Pones los fallos en la respuesta y los ordenas según quién tiene que hacer algo.',
     },
     lessons: [
       {
@@ -1024,8 +1024,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'production',
     title: { en: 'Async and concurrency', es: 'Asincronía y concurrencia' },
     summary: {
-      en: 'The event loop, Promise semantics, cancellation with AbortSignal, and bounded concurrency.',
-      es: 'El bucle de eventos, la semántica de Promise, la cancelación con AbortSignal y la concurrencia acotada.',
+      en: 'Answers from outside take time, and some never come. You learn to wait without standing still, to give up in good order, and to ask a few at once but not all of them.',
+      es: 'Las respuestas de fuera tardan, y algunas no llegan nunca. Aprendes a esperar sin quedarte parado, a desistir con orden y a preguntar a unos cuantos a la vez, pero no a todos.',
     },
     lessons: [
       {
@@ -1047,8 +1047,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'production',
     title: { en: 'DI, immutability, validation', es: 'Inyección, inmutabilidad, validación' },
     summary: {
-      en: 'Ports and adapters, persistent structures, and schema checks at every external boundary.',
-      es: 'Puertos y adaptadores, estructuras persistentes y validación de esquema en cada frontera externa.',
+      en: 'A function that looks at the clock gives a different answer tomorrow, so how do you test it? You hand it the day. And whatever comes from outside gets checked at the door.',
+      es: 'Una función que mira el reloj da mañana otra respuesta, así que ¿cómo la pruebas? Le entregas el día. Y lo que viene de fuera se comprueba en la puerta.',
     },
     lessons: [
       {
@@ -1070,8 +1070,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'production',
     title: { en: 'Property tests and law verification', es: 'Pruebas de propiedades y verificación de leyes' },
     summary: {
-      en: 'Generators, shrinking, independent oracles, and seeds that make a failure reproducible.',
-      es: 'Generadores, reducción, oráculos independientes y semillas que hacen reproducible un fallo.',
+      en: 'You test the cases that you think of. The mistake is in one that you don\'t. So let the computer invent hundreds of cases and show you the smallest one that breaks your code.',
+      es: 'Pruebas los casos que se te ocurren. El error está en uno que no se te ocurre. Así que deja que el ordenador invente cientos de casos y te enseñe el más pequeño que rompe tu código.',
     },
     lessons: [
       {
@@ -1093,8 +1093,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'production',
     title: { en: 'OO interop and architecture', es: 'Interoperabilidad OO y arquitectura' },
     summary: {
-      en: 'Classes and decorators where they help, a functional core inside an imperative shell.',
-      es: 'Clases y decoradores donde ayudan, un núcleo funcional dentro de una cáscara imperativa.',
+      en: 'A lot of code out there uses classes, and you\'ll have to work with it. You learn to get along with them, and to keep the calculation in the middle, away from everything that can go wrong outside.',
+      es: 'Ahí fuera hay mucho código con clases, y tendrás que trabajar con él. Aprendes a llevarte bien con ellas y a dejar el cálculo en el centro, lejos de todo lo que puede fallar fuera.',
     },
     lessons: [
       {
@@ -1116,8 +1116,8 @@ const moduleSeeds: readonly ModuleSeed[] = [
     domain: 'production',
     title: { en: 'Libraries, performance, packaging', es: 'Bibliotecas, rendimiento, empaquetado' },
     summary: {
-      en: 'fp-ts and Effect as separate choices, complexity measurement, and shipping a typed package.',
-      es: 'fp-ts y Effect como opciones separadas, medición de complejidad y publicación de un paquete tipado.',
+      en: 'Which library should you take, if any? And how do you hand your code to others so that it doesn\'t get slower or break for them? You decide with measurements, not by feeling.',
+      es: '¿Qué biblioteca eliges, si es que eliges alguna? ¿Y cómo entregas tu código a otros sin que se vuelva lento o se les rompa? Lo decides midiendo, no por intuición.',
     },
     lessons: [
       {

@@ -175,7 +175,7 @@ describe('run controls in the interface', () => {
     expect(container.textContent).toContain('Last update');
     expect(container.textContent).toMatch(/\d{4}-\d{2}-\d{2} \d{2}:\d{2} \S+/);
     await click('Restart course');
-    expect(container.textContent).toContain('Archive run RUN-0001 and start a new run?');
+    expect(container.textContent).toContain('Archive run RUN-0001 and start a new one?');
     expect(document.activeElement).toBe(button('Yes, restart course'));
     await click('Cancel');
     expect(document.activeElement).toBe(button('Restart course'));
@@ -205,7 +205,7 @@ describe('run controls in the interface', () => {
     await click('Reset chapter');
     expect(container.textContent).toContain('Reset M13 and start a new cycle?');
     expect(container.textContent).toContain(
-      'This also clears current progress for 42 dependent chapters or capstones:',
+      '42 chapters or capstones build on this one, so their progress is cleared too:',
     );
     const scope = container.querySelector<HTMLDetailsElement>('.reset-scope details');
     expect(scope).not.toBeNull();

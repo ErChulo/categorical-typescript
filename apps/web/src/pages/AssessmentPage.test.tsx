@@ -346,7 +346,7 @@ describe('AssessmentPage reviewed attempt form', () => {
   it('draws practice sets without storing a graded attempt or changing mastery', async () => {
     await renderAssessmentPage();
     await act(async () => {
-      button('Draw practice set').click();
+      button('Give me some practice').click();
     });
     const firstPractice = await waitFor(
       () => latest!.record.runAttempts.find((attempt) => attempt.purpose === 'practice') ?? null,
@@ -362,10 +362,10 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
     expect(latest!.record.modules['M13']?.passedAt ?? null).toBeNull();
     expect(container.querySelectorAll('.practice-item')).toHaveLength(3);
-    expect(container.textContent).toContain('Practice set of 3 verified items.');
+    expect(container.textContent).toContain('3 questions for practice.');
 
     await act(async () => {
-      button('Draw another practice set').click();
+      button('Give me other questions').click();
     });
     const secondPractice = await waitFor(
       () =>

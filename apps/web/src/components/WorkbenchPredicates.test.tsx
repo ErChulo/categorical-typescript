@@ -137,7 +137,7 @@ describe('WorkbenchPredicates', () => {
     expect(container.querySelector('.predicate-items')?.textContent).toContain(
       'serviceMonths',
     );
-    expect(container.textContent).toContain('Read by no condition');
+    expect(container.textContent).toContain('No condition uses it');
 
     setSelect(control<HTMLSelectElement>('Input'), 'IN-01');
     setSelect(control<HTMLSelectElement>('Operator'), 'gte');
@@ -154,7 +154,7 @@ describe('WorkbenchPredicates', () => {
     expect(preview).toContain('readonly serviceMonths: number;');
     expect(preview).toContain('export function vests(input: VestsInput): boolean');
     expect(preview).toContain('return input.serviceMonths >= 60;');
-    expect(container.textContent).toContain('The last stage can check it with the TypeScript compiler');
+    expect(container.textContent).toContain('In the last stage, the compiler can check it');
 
     const caseInput = control<HTMLInputElement>(
       'credited service (serviceMonths)',
@@ -220,10 +220,10 @@ describe('WorkbenchPredicates', () => {
     render(setRequirement(stale, 'es', 'Un participante cumple cuando el servicio llega a 60 meses.', NOW), 'es');
 
     expect(container.textContent).toContain('Añadir predicado');
-    expect(container.textContent).toContain('Convierte un término anotado como predicado');
+    expect(container.textContent).toContain('Un predicado es una pregunta que se responde con sí o no');
     setSelect(control<HTMLSelectElement>('Término de predicado o regla'), 'AN-01');
     click('Añadir predicado');
     expect(container.textContent).toContain('Añade una entrada antes de añadir una condición.');
-    expect(container.textContent).toContain('Obsoleto: no está en el texto del requisito');
+    expect(container.textContent).toContain('Ya no está en el texto del requisito');
   });
 });

@@ -27,16 +27,19 @@ export const es: Dictionary = {
 
   'dash.subtitle': 'Del lenguaje natural al código ejecutable mediante la teoría de categorías',
   'dash.lead':
-    'Vas a convertir reglas de negocio escritas en código con tipos y pruebas. La teoría de categorías es tu herramienta de diseño. Avanza lección a lección.',
+    'Aprenderás a convertir una regla escrita con palabras corrientes en código con tipos y pruebas. La teoría de categorías te ayuda: es una manera de dibujar qué encaja con qué. Ve lección a lección.',
   'dash.idea': 'La idea del curso',
   'dash.progress': 'Módulos aprobados',
   'dash.progressValue': '{passed} de {total}',
   'path.phase': '{title}: {passed} de {total} módulos aprobados',
-  'path.identity': 'Estás en el inicio. En este curso eso es la flecha identidad: no cambia nada, y cada camino puede empezar con ella.',
-  'path.partial': 'Tu camino ya empezó. Módulos que faltan para que la fase {phase} sea tu primera flecha completa: {left}.',
+  'path.identity':
+    'Estás justo al principio. En este curso eso tiene nombre: es la flecha identidad. No cambia nada, y cualquier camino puede empezar con ella.',
+  'path.partial':
+    'Ya vas de camino. Módulos que faltan para que la fase {phase} sea tu primera flecha entera: {left}.',
   'path.one': 'Tu camino ya es una flecha: `{path}`.',
-  'path.composite': 'Tu camino es ahora `{path}`. Léelo de derecha a izquierda: {first} fue la primera y {last} fue la última.',
-  'path.all': 'Compusiste las ocho fases en una sola flecha: `{path}`.',
+  'path.composite':
+    'Tu camino es ahora `{path}`. Léelo de derecha a izquierda: {first} fue la primera y {last}, la última.',
+  'path.all': 'Has unido las ocho fases en una sola flecha: `{path}`.',
   'notFound.page': 'Esa página no existe',
   'notFound.module': 'Ese módulo no existe',
   'notFound.lesson': 'Esa lección no existe',
@@ -45,7 +48,8 @@ export const es: Dictionary = {
   'recap.title': 'Ahora puedes',
   'recap.part': 'Tu camino en este módulo es `{path}`. La flecha siguiente empieza donde termina esta.',
   'recap.all': 'Las lecciones de {module} son ahora un solo camino: `{path}`. Léelo de derecha a izquierda.',
-  'recap.gap': 'La flecha {lesson} todavía no puede unirse a tu camino. Completa primero {missing}.',
+  'recap.gap':
+    'La flecha {lesson} todavía no puede unirse a tu camino, porque hay un hueco. Completa primero {missing}.',
   'recap.arrowDone': '{lesson} {title}: completa',
   'recap.arrowOpen': '{lesson} {title}: no completa',
   'assessment.opened': 'Ya puedes abrir estas evaluaciones:',
@@ -54,17 +58,17 @@ export const es: Dictionary = {
   'dash.lessonNext': 'Tu próxima lección: {title}.',
   'dash.openLesson': 'Abrir la lección {lesson} →',
   'dash.assessmentNext':
-    'Completaste todas las lecciones de este módulo. Ahora sigue la evaluación.',
+    'Has terminado todas las lecciones de este módulo. Ahora, la evaluación.',
   'dash.openAssessment': 'Abrir la evaluación {module} →',
   'dash.noWrittenTitle': 'Aprobaste todos los módulos',
   'dash.noWrittenBody':
-    'Buen trabajo. Los proyectos finales están abajo, y puedes volver a leer cada lección cuando quieras.',
+    '¡Muy bien! Más abajo te esperan los proyectos finales, y puedes volver a cualquier lección cuando quieras.',
   'dash.completeTitle': 'Curso completado',
   'dash.completeBody':
-    'Aprobaste todos los módulos y los seis proyectos finales obligatorios. En los proyectos finales, el curso comprobó tus respuestas, pero no verificó tu código. El curso no da ningún certificado.',
+    'Has aprobado todos los módulos y los seis proyectos finales obligatorios. En los proyectos, el curso ha comprobado tus respuestas, pero no ha podido comprobar tu código. No da ningún certificado.',
   'dash.openCurriculum': 'Ver el plan de estudios',
   'dash.notice.body':
-    'Todas las lecciones están abiertas, así que puedes mirar lo que quieras. Te recomendamos empezar en M01 y seguir el orden, porque las lecciones posteriores usan las anteriores. Para aprobar un módulo, completa sus lecciones y aprueba su evaluación. La evaluación se abre cuando apruebas el módulo anterior.',
+    'Todas las lecciones están abiertas, así que curiosea lo que quieras. Pero las lecciones posteriores se apoyan en las anteriores, así que lo mejor es empezar en M01 y seguir el orden. Un módulo está aprobado cuando has completado sus lecciones y aprobado su evaluación. Esta se abre en cuanto apruebas el módulo anterior.',
   'dash.runsTitle': 'Ejecuciones del curso',
   'dash.runNone': 'Aún no hay ninguna ejecución guardada.',
   'dash.runActiveLead': 'Ejecución activa {id}, iniciada el',
@@ -73,7 +77,7 @@ export const es: Dictionary = {
   'dash.runLineArchivedSuffix': ', archivada el',
   'dash.runLineOpenSuffix': ', no activa',
   'dash.runsBody':
-    'Cuando empiezas el curso otra vez, empiezas una ejecución nueva con preguntas nuevas. Puedes reiniciar el curso y exportar tu progreso en Ajustes.',
+    '¿Quieres volver a hacer el curso desde el principio? Entonces empiezas una ejecución nueva, y la anterior se conserva. Lo encontrarás en Ajustes, donde también puedes exportar tu progreso.',
   'dash.openSettings': 'Abrir Ajustes',
   'dash.archiveTitle': 'Progreso archivado',
   'dash.archiveNone':
@@ -88,7 +92,7 @@ export const es: Dictionary = {
   'dash.runTimeZone':
     'Las fechas y horas de este historial usan la zona horaria de este dispositivo ({zone}).',
   'dash.archiveNoneAfterRestart':
-    'No hay progreso archivado porque el reinicio anterior no tenía resultados de módulos ni proyectos finales que guardar. Aparece una entrada de archivo cuando un reinicio o un reinicio de capítulo guarda resultados de módulos o proyectos finales.',
+    'No se ha archivado nada, porque cuando reiniciaste aún no había resultados de módulos ni de proyectos finales. La próxima vez que los haya, los encontrarás aquí.',
   'dash.archiveModules': 'Módulos',
   'dash.archiveCapstones': 'Proyectos finales',
   'dash.archiveEmpty': 'No se guardó progreso de módulos ni proyectos finales en esta entrada.',
@@ -102,13 +106,13 @@ export const es: Dictionary = {
   'dash.archiveEvidence': 'Evidencia: {evidence}',
   'dash.capstones': 'Proyectos finales',
   'dash.capstonesLead':
-    'Doce proyectos más grandes que usan las lecciones. Seis proyectos de pensiones son obligatorios y seis de otros dominios son opcionales.',
+    'Doce proyectos más grandes en los que usas lo que has aprendido. Los seis de pensiones son obligatorios. Los otros seis vienen de otros campos, y los haces si te apetece.',
   'dash.capstonesBody':
-    'Puedes leer cada guía ahora. La evaluación de un proyecto se abre cuando apruebas sus requisitos previos. El curso comprueba tus respuestas a las preguntas, pero no puede comprobar el código de tu proyecto.',
+    'Puedes leer todas las guías ahora mismo. Las preguntas de un proyecto se abren cuando has aprobado los módulos que necesita. El curso comprueba tus respuestas, pero no puede comprobar el código de tu proyecto.',
 
   'curriculum.title': 'Plan de estudios',
   'curriculum.lead':
-    '43 módulos en ocho fases y después doce proyectos finales. Puedes leer todas las lecciones ahora, en cualquier orden. Una evaluación se abre cuando apruebas los módulos que necesita.',
+    'Hay 43 módulos en ocho fases, y después doce proyectos finales. Puedes leer todas las lecciones ahora, en cualquier orden. Solo esperan las evaluaciones: cada una se abre cuando has aprobado los módulos que necesita.',
   'curriculum.phases': 'Ir a una fase',
   'curriculum.prerequisites': 'Requisitos previos',
   'curriculum.none': 'Ninguno',
@@ -120,7 +124,7 @@ export const es: Dictionary = {
   'curriculum.phaseCount': '{passed} de {count} módulos aprobados',
   'curriculum.emptyLessons': 'Aún no hay lecciones para este módulo.',
   'curriculum.excel':
-    'Una ruta opcional muestra las mismas ideas con fórmulas de Excel. Está escrito {written} de {total} módulos. No cambia tu progreso.',
+    '¿Usas Excel? Una ruta opcional muestra las mismas ideas con fórmulas. De momento está escrito {written} de {total} módulos. No influye en tu progreso.',
   'curriculum.openExcel': 'Abrir Traducción a Excel',
   'curriculum.capstones': 'Proyectos finales',
 
@@ -140,25 +144,26 @@ export const es: Dictionary = {
   'capstone.passed':
     'El proyecto final {capstone} está aprobado: respuestas comprobadas, código no verificado.',
   'capstone.draftNotice':
-    'Este proyecto final no tiene evaluación en esta versión. Puedes escribir y guardar tu trabajo, pero todavía no se puede registrar un aprobado.',
+    'Este proyecto todavía no tiene preguntas. Puedes escribir y guardar tu trabajo, pero de momento no se puede aprobar.',
   'capstone.reviewedNotice':
-    'Para aprobar, acierta 8 de las 10 preguntas y escribe unas notas sobre tu proyecto. El curso no puede compilar, ejecutar ni comprobar tu código, así que ejecuta npx tsc --noEmit y tus propias pruebas en tu terminal, y pon en las notas los comandos y sus resultados. Un agente escribió y revisó este proyecto final. Ninguna persona experta lo revisó.',
+    'Apruebas con 8 de las 10 preguntas correctas y unas notas sobre tu proyecto. El curso no puede ejecutar ni comprobar tu código, así que hazlo tú: ejecuta npx tsc --noEmit y tus propias pruebas en tu terminal, y pon en las notas los comandos y lo que ha salido. Un agente escribió y revisó este proyecto final. Ninguna persona experta lo revisó.',
   'capstone.runtimeNotice':
     'TypeScript no se ejecuta en esta versión del navegador. Ejecuta tu código en tu propia terminal o editor.',
   'capstone.brief': 'Guía del proyecto',
   'capstone.briefLead':
-    'Lee primero la guía. Contiene las reglas, los datos de ejemplo, la API y los criterios de aceptación. Un agente la escribió.',
+    'Lee esto primero. Cuenta de qué va el proyecto, por dónde podrías empezar y qué tiene que hacer exactamente tu código. Lo escribió un agente.',
   'capstone.briefToggle': 'Mostrar u ocultar la guía',
   'capstone.briefFailed': 'La guía no se cargó. Vuelve a cargar la página.',
   'capstone.testFile': 'Descargar el archivo de pruebas de C01',
   'capstone.testFileLead':
-    'Ejecuta este archivo con tu código en tu propia terminal. Los pasos están al principio del archivo. Prueba ejemplos de las reglas de la guía. El curso no ve el resultado.',
+    'Con este archivo puedes probar tu propio código en tu propia terminal. Al principio del archivo pone cómo se hace. Prueba ejemplos de las reglas, no todos los casos, y el curso no ve el resultado.',
   'capstone.workspace': 'Espacio del proyecto',
   'capstone.workspaceLead':
-    'Escribe aquí tu proyecto de TypeScript. El borrador se guarda en este navegador y la exportación del progreso lo incluye.',
+    'Puedes guardar aquí tu TypeScript. Se guarda en este navegador y va incluido cuando exportas tu progreso.',
   'capstone.codeLabel': 'Código TypeScript',
   'capstone.notesLabel': 'Evidencia y notas',
-  'capstone.notesHint': 'Este texto es la evidencia que se envía con el proyecto final. Límite: {max} caracteres.',
+  'capstone.notesHint':
+    '¿Qué has construido, qué has ejecutado y qué ha salido? Esto se registra con tu resultado. Caben {max} caracteres.',
   'capstone.run': 'Ejecutar TypeScript',
   'capstone.runUnavailable': 'No disponible en esta versión.',
   'capstone.submit': 'Enviar proyecto final',
@@ -171,7 +176,7 @@ export const es: Dictionary = {
   'capstone.submitAttempt': 'Terminar y registrar mi resultado',
   'capstone.attemptBlocked': 'No se registró el intento.',
   'capstone.tooLong':
-    'Este borrador del proyecto supera el límite de {max} caracteres y no se guardó.',
+    'Esto supera los {max} caracteres, así que no se ha guardado. Acórtalo un poco.',
 
   'chapter.objectives': 'Qué vas a aprender',
   'chapter.example': 'Ejemplo resuelto',
@@ -292,27 +297,29 @@ export const es: Dictionary = {
   'chapter.hideLesson': 'Cerrar lección',
   'chapter.progress': '{done} de {total} lecciones completas',
   'chapter.progressOne': '{done} de 1 lección completa',
-  'chapter.fiction': 'Todos los datos del dominio son sintéticos y las reglas son ficticias.',
+  'chapter.fiction': 'Las personas, los importes y las reglas de aquí son todos inventados.',
   'chapter.terminalNote':
-    'Los comandos se ejecutan en tu propia terminal; esta página no los ejecuta ni muestra salida.',
+    'Estos comandos los ejecutas en tu propia terminal. Esta página no los ejecuta, así que no puede enseñarte lo que sale.',
   'chapter.prereqAdvice':
-    'Es mejor terminar antes {module}, pero puedes leer estas lecciones ahora. La evaluación se abre cuando apruebes {module}.',
+    'Estas lecciones se apoyan en {module}, así que lo mejor es terminarlo antes. Pero puedes leerlas ya si quieres. La evaluación se abre cuando apruebes {module}.',
   'chapter.roadmap':
-    'Previsto. Este módulo todavía no tiene ninguna lección escrita. No bloquea otros módulos y no cuenta para completar el curso.',
+    'Este módulo todavía no está escrito. No frena a ningún otro, y no lo necesitas para completar el curso.',
   'chapter.sources': 'Fuentes ({count})',
   'chapter.sourcesNote':
-    'Cada afirmación de abajo nombra el registro que la respalda. El texto de la afirmación y de la adaptación se guarda en inglés.',
+    'Aquí pone de dónde sale cada afirmación. Estas notas están solo en inglés.',
   'chapter.sourcesAdaptation': 'Cómo se aparta este material de sus fuentes',
   'chapter.sourceMissing': 'El manifiesto no tiene registro para {id}.',
   'chapter.sourcePanel': 'Abrir en el panel de fuentes',
   'chapter.resetTitle': 'Reiniciar capítulo',
   'chapter.resetBody':
-    '¿Quieres estudiar {module} otra vez desde el principio? Un reinicio borra las lecciones, los intentos y la aprobación actuales de este capítulo, y guarda una copia en el archivo.',
+    '¿Quieres volver a hacer {module} desde el principio? Entonces se borran aquí sus lecciones, sus intentos y su aprobado, y una copia va al archivo.',
   'chapter.resetConfirm': '¿Reiniciar {module} y empezar un ciclo nuevo?',
-  'chapter.resetScope': 'Esto también borra el progreso actual de {count} capítulos o proyectos finales dependientes:',
-  'chapter.resetScopeOne': 'Esto también borra el progreso actual de 1 capítulo o proyecto final dependiente:',
+  'chapter.resetScope':
+    '{count} capítulos o proyectos finales se apoyan en este, así que también se borra su progreso:',
+  'chapter.resetScopeOne':
+    '1 capítulo o proyecto final se apoya en este, así que también se borra su progreso:',
   'chapter.resetScopeShow': 'Ver elementos afectados ({count})',
-  'chapter.resetScopeNone': 'Ningún otro módulo o proyecto final depende de este capítulo.',
+  'chapter.resetScopeNone': 'Nada más se apoya en este capítulo, así que no se borra nada más.',
   'chapter.resetAction': 'Reiniciar capítulo',
   'chapter.resetYes': 'Sí, reiniciar capítulo',
   'chapter.resetNo': 'Cancelar',
@@ -320,29 +327,29 @@ export const es: Dictionary = {
 
   'workbench.title': 'Mesa de requisitos',
   'workbench.lead':
-    'Usa esta página para trabajar con una regla tuya. Pega una regla de negocio, marca sus términos y convierte los términos de predicado en condiciones tipadas. El curso no califica esta página.',
+    'Aquí puedes trabajar con una regla tuya. Pégala, marca las palabras que importan y conviértelas paso a paso en condiciones, tipos y funciones. Nadie califica esta página.',
   'workbench.status':
-    'Esta página tiene siete etapas: requisito, anotaciones, predicados, modelo, tipos, funciones y pruebas. Puedes parar después de cada una.',
+    'Hay siete etapas: requisito, anotaciones, predicados, modelo, tipos, funciones y pruebas. Puedes parar después de cualquiera, y ya las dos primeras suelen mostrar qué se ha callado una regla.',
   'workbench.draftNotice':
-    'Tu borrador se guarda solo en este navegador. Expórtalo al final de esta página.',
+    'Tu borrador se guarda solo en este navegador. Si quieres conservarlo, expórtalo al final de esta página.',
   'workbench.projectTitle': 'Título del proyecto',
   'workbench.requirement.en': 'Requisito (inglés)',
   'workbench.requirement.es': 'Requisito (español)',
   'workbench.fiction':
-    'Usa una regla ficticia. No pegues datos reales de participantes, empleadores o reclamos.',
+    'Usa una regla inventada, por favor. No pegues nada sobre personas, empresas ni reclamaciones reales.',
   'workbench.term': 'Término',
   'workbench.role': 'Rol',
   'workbench.note': 'Nota (opcional)',
   'workbench.add': 'Añadir anotación',
   'workbench.remove': 'Quitar',
-  'workbench.stale': 'Obsoleto: no está en el texto del requisito',
+  'workbench.stale': 'Ya no está en el texto del requisito',
   'workbench.empty': 'Aún no hay anotaciones.',
   'workbench.saved': 'Guardado en este navegador.',
   'workbench.saving': 'Guardando…',
   'workbench.saveError':
-    'El navegador rechazó la escritura. Copia tu texto antes de cerrar la página.',
+    'El navegador no ha podido guardar esto. Copia tu texto antes de cerrar la página.',
   'workbench.blocked':
-    'El borrador guardado no pasó su revisión, así que esta página no lo cargó ni lo sobrescribirá.',
+    'Hay un borrador guardado, pero algo está dañado. Así que esta página no lo ha abierto, y tampoco escribirá encima.',
   'workbench.startNew': 'Empezar un borrador nuevo',
   'workbench.example': 'Rellenar con un ejemplo',
   'workbench.stage.requirement': 'Requisito original',
@@ -353,7 +360,7 @@ export const es: Dictionary = {
   'workbench.stage.code': 'Funciones',
   'workbench.stage.tests': 'Pruebas independientes',
   'workbench.model.lead':
-    'Un objeto es un tipo. Una flecha es una función de un tipo a otro. El dibujo sigue tus listas.',
+    'Cada tipo es un objeto, y cada función es una flecha de un tipo a otro. El dibujo cambia con tus listas.',
   'workbench.model.figure': 'Diagrama con {objects} objetos y {arrows} flechas',
   'workbench.model.objects': 'Objetos',
   'workbench.model.arrows': 'Flechas',
@@ -371,59 +378,58 @@ export const es: Dictionary = {
   'workbench.model.pick': 'Elige',
   'workbench.model.addArrow': 'Añadir flecha',
   'workbench.model.equationNote':
-    'Una ecuación dice que dos caminos con los mismos extremos dan el mismo resultado. Tú la declaras. El compilador no la demuestra.',
+    'Con una ecuación dices: estos dos caminos llevan al mismo resultado. Es una afirmación tuya, y el compilador no la demuestra.',
   'workbench.model.left': 'Primer camino',
   'workbench.model.right': 'Segundo camino',
   'workbench.model.addEquation': 'Añadir ecuación',
   'workbench.model.noPartner': 'Ningún otro camino tiene el mismo inicio y el mismo final.',
   'workbench.types.lead':
-    'El modelo y los predicados dan estos tipos. Cambia el modelo para cambiarlos.',
+    'Estos tipos salen de tu modelo y de tus predicados. Si los quieres distintos, cambia el modelo.',
   'workbench.types.empty':
-    'Añade un objeto o un predicado completo. Su tipo aparece entonces aquí.',
+    'Aquí aún no hay nada. En cuanto añadas un objeto o termines un predicado, aparecerá su tipo.',
   'workbench.code.lead':
-    'Escribe el cuerpo de cada función. Hasta entonces, cada una lanza un error. Los tipos de arriba están disponibles.',
+    'Escribe ahora qué hace cada función. Hasta entonces, lanza un error si alguien la llama. Puedes usar los tipos de arriba.',
   'workbench.code.reset': 'Volver a las funciones generadas',
   'workbench.tests.lead':
-    'Lee el resultado esperado en el requisito, no en las condiciones. Un caso que difiere muestra un error en uno de los dos.',
+    'Saca el resultado esperado del requisito, y no de tus condiciones. Si no, solo estarías comparando tu trabajo consigo mismo. Si los dos no coinciden, uno está mal.',
   'workbench.tests.needPredicate':
-    'Añade primero un predicado. Cada caso de prueba da sus entradas y el resultado esperado.',
+    'Primero necesitas un predicado. Después cada caso dice qué entra y qué debería salir.',
   'workbench.tests.expected': 'Resultado esperado',
   'workbench.tests.add': 'Añadir caso',
   'workbench.tests.agrees': 'Coincide con las condiciones',
   'workbench.tests.differs': 'Difiere de las condiciones',
   'workbench.tests.incomplete': 'Incompleto',
   'workbench.run.lead':
-    'El compilador de TypeScript de este curso puede ejecutarse en esta página. La primera carga descarga 14 MB y usa cerca de 1 GB de memoria, así que usa una computadora. El programa se ejecuta en un marco cerrado sin acceso a la red, durante {seconds} segundos como máximo.',
+    'El compilador de TypeScript puede funcionar aquí mismo, en esta página. Eso sí, es grande: la primera vez descarga 14 MB, y necesita cerca de 1 GB de memoria, así que usa un ordenador y no un teléfono. Tu programa se ejecuta en un marco cerrado, sin red, durante {seconds} segundos como máximo.',
   'workbench.run.unavailable':
-    'Esta página no puede cargar el compilador. El archivo sin conexión no lo contiene y algunos navegadores no pueden ejecutarlo. Copia los tipos, las funciones y las pruebas en tu propio proyecto y ejecuta tsc.',
+    'Aquí no puede funcionar el compilador. No está en el archivo sin conexión, y algunos navegadores no pueden con él. Copia los tipos, las funciones y las pruebas en un proyecto tuyo y ejecuta tsc allí.',
   'workbench.run.load': 'Cargar el compilador (14 MB)',
   'workbench.run.loading': 'Cargando el compilador…',
   'workbench.run.check': 'Revisar tipos',
   'workbench.run.run': 'Revisar tipos y ejecutar pruebas',
-  'workbench.run.failed':
-    'El compilador no funcionó. Esto no es un error de tu programa:',
+  'workbench.run.failed': 'Algo ha fallado en el propio compilador. No es culpa de tu programa:',
   'workbench.run.noErrors': 'El compilador no encontró ningún error de tipo.',
   'workbench.run.errors': 'Errores de tipo: {count}',
   'workbench.run.place': '{part}, línea {line}:',
   'workbench.run.timeout':
-    'El programa no terminó en {seconds} segundos. La página lo detuvo.',
+    'Tu programa seguía en marcha después de {seconds} segundos, así que la página lo ha parado. ¿Hay un bucle que no acaba nunca?',
   'workbench.run.threw': 'El programa se detuvo con un error.',
   'workbench.run.noTests':
-    'El programa se ejecutó. No tiene ningún caso de prueba completo.',
+    'Tu programa se ha ejecutado, pero todavía no hay ningún caso de prueba completo, así que no se ha comprobado nada.',
   'workbench.run.testsFailed': 'Casos de prueba que fallaron: {count}',
   'workbench.run.testsPassed': 'Todos los casos de prueba pasaron.',
   'workbench.run.limits':
-    'Los tipos concuerdan o una muestra pasa. Esto no demuestra la regla para todas las entradas.',
+    'Es buena señal, pero no una demostración: solo se han comprobado los tipos y estos pocos casos, no todas las entradas.',
   'workbench.prompt.title': 'Instrucción para una herramienta externa',
   'workbench.prompt.lead':
-    'Este texto tiene tu requisito, tus tipos, tus funciones y tus pruebas. El curso no lo envía a ningún lugar. Antes de pegarlo en una herramienta, asegúrate de que no tiene datos reales. Después pega la respuesta en las funciones y ejecuta las pruebas.',
+    'Si quieres ayuda de otra herramienta, puedes llevarte este texto. Contiene tu requisito, tus tipos, tus funciones y tus pruebas. El curso no lo envía a ninguna parte. Antes de pegarlo, asegúrate de que no lleva nada real. Después pon la respuesta en las funciones de aquí y ejecuta las pruebas, porque una respuesta puede sonar bien y estar mal.',
   'workbench.prompt.copy': 'Copiar la instrucción',
   'workbench.prompt.copied': 'Copiada.',
   'workbench.prompt.notCopied':
-    'El navegador rechazó la copia. Selecciona el texto y cópialo.',
+    'El navegador no deja copiar a la página. Selecciona el texto y cópialo tú.',
   'workbench.file.title': 'Instrucción y archivo del proyecto',
   'workbench.file.lead':
-    'El archivo del proyecto tiene las siete etapas. Una importación reemplaza el proyecto de esta página.',
+    'El archivo del proyecto contiene las siete etapas. Si importas uno, ocupa el lugar de lo que hay en esta página.',
   'workbench.file.export': 'Exportar proyecto',
   'workbench.file.import': 'Importar proyecto',
   'workbench.file.undo': 'Recuperar el proyecto reemplazado',
@@ -433,11 +439,9 @@ export const es: Dictionary = {
   'workbench.role.predicate': 'Predicado',
   'workbench.role.rule': 'Regla',
   'workbench.predicates.lead':
-    'Convierte un término anotado como predicado o regla en una condición tipada. Esta etapa admite un nivel de Y/O sobre comparaciones; no están construidos los grupos anidados, la negación de una condición completa ni la vinculación a anotaciones de valor.',
-  'workbench.predicates.needPredicate':
-    'Anota primero un término con el rol Predicado o Regla.',
-  'workbench.predicates.needAttribute':
-    'Anota primero los atributos que leen los predicados.',
+    'Un predicado es una pregunta que se responde con sí o no. Toma un término que hayas marcado como predicado o regla y escribe cuándo la respuesta es sí. Puedes unir varias comparaciones con Y o con O. Los grupos dentro de grupos, y el «no» para una condición entera, aquí no son posibles.',
+  'workbench.predicates.needPredicate': 'Marca primero un término como predicado o regla.',
+  'workbench.predicates.needAttribute': 'Marca primero los atributos que miran tus predicados.',
   'workbench.predicates.allAttributesUsed':
     'Todas las anotaciones de atributo ya son entradas de este predicado.',
   'workbench.predicates.pickPredicate': 'Término de predicado o regla',
@@ -445,21 +449,21 @@ export const es: Dictionary = {
   'workbench.predicates.functionName': 'Nombre en TypeScript',
   'workbench.predicates.add': 'Añadir predicado',
   'workbench.predicates.nameHint':
-    'Usa camelCase con minúscula inicial, por ejemplo isEligible. La sugerencia se puede editar.',
+    'Empieza con minúscula y escribe las palabras juntas, como en isEligible. Puedes cambiar la sugerencia.',
   'workbench.predicates.empty': 'Aún no hay predicados.',
   'workbench.predicates.remove': 'Quitar predicado',
   'workbench.predicates.inputs': 'Entradas',
   'workbench.predicates.noInputs':
-    'Aún no hay entradas. Añade los valores de atributo que lee la condición.',
+    'Aún no hay entradas. ¿Qué hay que saber para responder a la pregunta? Añade esos valores.',
   'workbench.predicates.inputTerm': 'Término de atributo',
   'workbench.predicates.pickAttribute': 'Elige un atributo',
   'workbench.predicates.fieldName': 'Nombre del campo',
   'workbench.predicates.valueType': 'Tipo del valor',
   'workbench.predicates.addInput': 'Añadir entrada',
   'workbench.predicates.removeInput': 'Quitar entrada',
-  'workbench.predicates.unused': 'Ninguna condición la lee',
+  'workbench.predicates.unused': 'Ninguna condición la usa',
   'workbench.predicates.inputCascade':
-    'Quitar una entrada también quita todas las condiciones que la leen.',
+    'Si quitas una entrada, se van también las condiciones que la usan.',
   'workbench.predicates.conditions': 'Condiciones',
   'workbench.predicates.needInput': 'Añade una entrada antes de añadir una condición.',
   'workbench.predicates.noConditions': 'Aún no hay condiciones.',
@@ -475,25 +479,24 @@ export const es: Dictionary = {
   'workbench.predicates.any': 'Cualquier condición (O)',
   'workbench.predicates.caseTitle': 'Caso de ejemplo',
   'workbench.predicates.incomplete':
-    'Añade al menos una entrada y una condición para evaluar y previsualizar este predicado.',
+    'Añade al menos una entrada y una condición. Entonces podrás probarlo aquí.',
   'workbench.predicates.missingInput':
-    'Escribe un valor para cada entrada que lee una condición.',
-  'workbench.predicates.invalidInput':
-    'El valor no coincide con el tipo de la entrada:',
+    'Escribe un valor para cada entrada que usa una condición.',
+  'workbench.predicates.invalidInput': 'Este valor no encaja con el tipo de la entrada:',
   'workbench.predicates.caseResult': 'Resultado',
   'workbench.predicates.caseNote':
-    'Estos valores prueban un caso. No se guardan y no demuestran la regla para todas las entradas.',
+    'Aquí pruebas un solo caso. No se guarda, y no demuestra que la regla sea correcta en todos los demás.',
   'workbench.predicates.previewTitle': 'Vista previa de TypeScript',
   'workbench.predicates.staleAnnotation':
-    'Anotación obsoleta: revisa los predicados que la leen.',
+    'Este término ya no está en el texto. Revisa los predicados que lo usan.',
   'workbench.predicates.previewNote':
-    'Esto es una vista previa del borrador. La última etapa puede revisarla con el compilador de TypeScript.',
+    'Así queda tu borrador en TypeScript. En la última etapa puede revisarlo el compilador.',
 
   'assessment.rubricLead':
-    'Lee otra vez tu texto de cada parte. Marca cada línea que tu texto cumple.',
+    'Lee otra vez lo que has escrito. ¿Está todo esto? Marca lo que encuentres.',
   'assessment.blanksOne': 'Falta algo por rellenar:',
   'assessment.draftTooLong':
-    'Estas respuestas son demasiado largas para guardarlas. Acorta una explicación.',
+    'Esto es demasiado largo para guardarlo. Acorta una de tus explicaciones.',
   'chapter.incomplete':
     'Marcar como no completa',
   'exercise.undoClear':
@@ -532,14 +535,15 @@ export const es: Dictionary = {
   'assessment.modulePassed':
     'Aprobaste {module}',
   'assessment.nextModule': 'Ir a {module} →',
-  'assessment.pendingPass': 'Has aprobado la evaluación. Al módulo todavía le falta que marques sus lecciones como completas y que apruebes el módulo anterior.',
+  'assessment.pendingPass':
+    'Has aprobado la evaluación. Al módulo ya solo le falta que marques sus lecciones como completas y que apruebes el anterior.',
   'assessment.locked':
-    'Aprueba primero {module}. Esta evaluación se abre después de ese aprobado. Puedes leer las lecciones de este módulo ahora.',
+    'Esta evaluación se abre cuando hayas aprobado {module}. Pero ya puedes leer las lecciones de este módulo.',
   'assessment.lessonsLabel': 'Lecciones completas',
   'assessment.bestLabel':
     'Mejor resultado',
   'assessment.lessonsFirst':
-    'Completa también todas las lecciones de este módulo. El aprobado del módulo las necesita.',
+    'Para que el módulo cuente como aprobado, todavía te falta completar todas sus lecciones.',
   'assessment.lastAttempt': 'Tu resultado',
   'assessment.carried': 'Las respuestas que acertaste la última vez siguen aquí.',
   'assessment.score':
@@ -590,76 +594,79 @@ export const es: Dictionary = {
   'assessment.assignment.unknown': 'No se pudo sortear la asignación.',
   'assessment.practiceTitle': 'Práctica adicional',
   'assessment.practiceLead':
-    'Las series de práctica se enfocan en conceptos donde una parte anterior no obtuvo todos los puntos. La práctica no cambia las notas ni abre módulos.',
-  'assessment.practiceAction': 'Sortear serie de práctica',
-  'assessment.practiceNew': 'Sortear otra serie de práctica',
-  'assessment.practiceFailed': 'No se pudo sortear la serie de práctica.',
+    'Aquí tienes unas preguntas más sobre las ideas que te han costado. No cambian ningún resultado ni abren módulos.',
+  'assessment.practiceAction': 'Quiero practicar',
+  'assessment.practiceNew': 'Quiero otras preguntas',
+  'assessment.practiceFailed': 'Ahora mismo no hay preguntas adecuadas.',
   'assessment.practiceSetNote':
-    'Serie de práctica de {count} ítems verificados. Las respuestas no se guardan ni cambian tus notas.',
+    '{count} preguntas para practicar. Tus respuestas no se guardan ni cambian tus resultados.',
 
   'excel.title': 'Traducción a Excel',
   'excel.lead':
-    'Una vía opcional de ingeniería. Toma un cálculo pequeño escrito en TypeScript y traduce la parte admitida a un destino de Excel.',
+    'Tienes un pequeño cálculo en TypeScript, y alguien lo quiere en Excel. ¿Cómo lo pasas sin cambiar lo que hace? De eso trata esta ruta opcional.',
   'excel.optional':
-    'Material opcional. No se califica. No cuenta para completar el curso. No abre ningún módulo.',
+    'Puedes saltarte esto por completo. No se califica, no lo necesitas para completar el curso y no abre ningún módulo.',
   'excel.progress':
-    'Hay {modules} módulos previstos, con al menos {items} ejercicios de práctica en la vía completa. Un módulo tiene material escrito en esta revisión.',
+    'Hay {modules} módulos previstos, con al menos {items} ejercicios de práctica. De momento solo hay uno escrito.',
   'excel.modules': 'Módulos',
   'excel.items': '{count} ejercicios de práctica previstos',
-  'excel.itemsNote': 'Los recuentos son objetivos de la vía completa. No hay ejercicios en esta revisión.',
+  'excel.itemsNote': 'Estas cifras son planes. Todavía no hay ningún ejercicio.',
   'excel.open': 'Abrir este módulo',
   'excel.plannedList': 'Hay {count} módulos más previstos',
   'excel.targetBlocked':
-    'Excel, Office Scripts y VBA no se ejecutan en este repositorio. Cada artefacto es texto candidato hasta que se ejecute en un destino declarado.',
+    'Nada de esto se ha podido probar en Excel, porque Excel, Office Scripts y VBA no funcionan aquí. Así que toma cada fórmula como una propuesta hasta que la hayas probado tú.',
   'excel.coreIsolation':
-    'Esta vía queda fuera del curso base. No añade módulos al total de 43. Ninguno de sus {count} ejercicios previstos cuenta para el curso base.',
+    'Esta ruta va al lado del curso, no dentro. El curso sigue teniendo 43 módulos, y ninguno de los {count} ejercicios previstos cuenta para él.',
   'excel.back': 'Volver a Traducción a Excel',
   'excel.missing': 'Ese módulo de traducción aún no existe.',
   'excel.lesson.lead':
-    'Traduce una composición a cuatro destinos. El modelo no cambia; solo cambia la representación.',
+    'Dobla un número y después suma 10. Escribiremos estos dos pasos de cuatro maneras: como fórmula moderna, como fórmula antigua, como script y como macro. Solo cambia la escritura. El cálculo es el mismo cada vez, y eso es justo lo que quieres.',
   'excel.lesson.notRun':
-    'No ejecutado en Excel. El texto generado no está verificado. Ejecútalo en tu destino antes de confiar en el resultado.',
+    'Nadie ha ejecutado esto en Excel. Pruébalo en tu Excel antes de fiarte de un resultado.',
   'excel.model': 'Modelo',
   'excel.model.f': 'f(x) = 2x',
   'excel.model.g': 'g(y) = y + 10',
   'excel.model.h': 'h(x) = g(f(x))',
-  'excel.model.input': 'La celda de entrada es A1. Los valores son ejemplos sintéticos.',
-  'excel.target': 'Perfil de destino',
+  'excel.model.input':
+    'El número va en la celda A1. Los valores de aquí son ejemplos inventados.',
+  'excel.target': '¿Dónde lo quieres?',
   'excel.target.preview':
-    'Office Script y VBA son vistas previas. XL11 y XL12 los enseñan, y XL03 es el requisito previo de este módulo.',
+    'Office Script y VBA están aquí solo para un primer vistazo. Se explicarán en XL11 y XL12. Antes de este módulo vendría bien XL03.',
   'excel.reference': 'Referencia en TypeScript',
-  'excel.referenceNote': 'Es la fuente de la traducción. La página no ejecuta este código.',
+  'excel.referenceNote': 'De aquí partimos. La página no ejecuta este código.',
   'excel.profile.modern': 'Fórmula moderna',
   'excel.profile.legacy': 'Fórmula heredada',
   'excel.profile.scripts': 'Office Script',
   'excel.profile.vba': 'VBA',
   'excel.lesson.candidate':
-    'Salida candidata. Una prueba unitaria compara el texto; ninguna prueba la evalúa en una hoja de cálculo.',
-  'excel.cases': 'Casos esperados independientes',
-  'excel.cases.note': 'Cada valor esperado se escribió a mano, no se tomó del generador.',
+    'Esto es una propuesta. Una prueba compara el texto, pero ninguna prueba ha calculado con ella en una hoja de cálculo.',
+  'excel.cases': '¿Qué debería salir?',
+  'excel.cases.note':
+    'Estos valores están calculados a mano. Si los hubiéramos sacado del programa, solo lo compararíamos consigo mismo.',
   'excel.case.input': 'Entrada',
   'excel.case.expected': 'Esperado',
   'excel.case.check': 'Revisión',
   'excel.case.agrees': 'Coincide',
   'excel.case.differs': 'Difiere',
   'excel.cases.independent':
-    'La columna de revisión repite la aritmética del modelo. No prueba que un destino calcule el mismo valor.',
-  'excel.limits': 'Límites en esta revisión',
+    'La revisión de aquí calcula con el modelo y no con Excel. Así que no te dice qué mostrará Excel.',
+  'excel.limits': 'Lo que esta página no puede hacer',
   'excel.limits.execution':
-    'No hay un entorno para Excel, Office Scripts ni VBA, así que la evidencia de ejecución está bloqueada.',
+    'No puede arrancar Excel, Office Scripts ni VBA, así que no hay prueba de que estas versiones funcionen de verdad.',
   'excel.limits.subset':
-    'Solo se admite un factor y un desplazamiento numéricos finitos. Una entrada no admitida devuelve un diagnóstico y ningún código.',
-  'excel.limits.core': 'Esta página no guarda trabajo ni cambia el progreso base.',
+    'Solo conoce «multiplica por un número y después suma un número». Con cualquier otra cosa, lo dice y no te da código.',
+  'excel.limits.core': 'No guarda nada, y tu progreso en el curso se queda como está.',
 
   'glossary.filter': 'Buscar un término',
   'glossary.filterCount': '{count} de {total} términos',
   'assessment.assignmentTitle': 'Registro técnico de este intento',
   'glossary.pension': 'En este curso (ficticio):',
   'search.label': 'Buscar una lección, una sección o un término',
-  'search.none': 'Sin resultados. Prueba con una palabra más corta.',
+  'search.none': 'No se ha encontrado nada. Prueba con una sola palabra más corta.',
   'search.one': '1 resultado',
   'search.count': '{count} resultados',
-  'search.first': 'Los primeros {shown} de {count} resultados. Escribe una palabra más.',
+  'search.first':
+    'Estos son los primeros {shown} de {count} resultados. Añade otra palabra para afinar.',
   'search.kind.lesson': 'Lección',
   'search.kind.section': 'Sección',
   'search.kind.term': 'Término',
@@ -669,12 +676,12 @@ export const es: Dictionary = {
   'load.again': 'Probar otra vez',
   'glossary.title': 'Glosario',
   'glossary.lead':
-    'Cada término tiene un significado corto y la lección que lo empieza a usar. Las palabras de pensiones tienen solo el significado de este curso.',
+    'Aquí puedes buscar qué significa una palabra y en qué lección aparece por primera vez. Las palabras sobre pensiones se usan como las ha inventado este curso, no como lo haría una oficina de verdad.',
   'glossary.notation': 'Notación',
 
   'sources.title': 'Fuentes',
   'sources.lead':
-    'Cada afirmación citada viene de uno de estos registros. Cada registro nombra la editorial, el documento, la sección, la edición y la página oficial. La cita se muestra en el idioma de la fuente.',
+    '¿De dónde saca el curso lo que te cuenta? Aquí lo puedes consultar: el documento, la sección, la edición, la página oficial y una cita breve en el idioma original.',
   'sources.filter': 'Busca un documento, una editorial o una sección',
   'sources.filterCount': '{count} de {total} documentos',
   'sources.documents': 'Documentos',
@@ -683,7 +690,7 @@ export const es: Dictionary = {
   'sources.sectionCount': '{count} secciones',
   'sources.sectionCountOne': '1 sección',
   'sources.offlineNote':
-    'Esta lista funciona sin red: los registros y las citas breves forman parte de la página. Las copias guardadas completas están en el repositorio, en sources/snapshots. Los enlaces de abajo abren la página del editor y son la única acción que usa la red.',
+    'Puedes leer esta lista sin red. Solo los enlaces salen hacia las páginas de los editores. Las copias guardadas completas están en el repositorio, en sources/snapshots.',
   'sources.quoteNote': 'Cita breve de la fuente, en su idioma original.',
   'sources.publisher': 'Editorial',
   'sources.version': 'Edición',
@@ -699,31 +706,32 @@ export const es: Dictionary = {
   'sources.licenseNote': 'Copiado con el aviso que exige esta licencia.',
   'sources.problemBody':
     'El manifiesto de fuentes no pasó su revisión, así que esta página no muestra registros. Ejecuta npm run validate:provenance. Problemas encontrados: {count}.',
-  'sources.fiction': 'Todos los datos del dominio son sintéticos y las reglas son ficticias.',
+  'sources.fiction':
+    'Las personas, los importes y las reglas de este curso son todos inventados.',
 
   'settings.title': 'Ajustes',
   'settings.language': 'Idioma',
   'settings.theme': 'Tema',
   'settings.data': 'Tus datos',
   'settings.dataBody':
-    'El progreso se guarda solo en este navegador. Exporta un archivo para conservarlo o para pasarlo a otro dispositivo.',
+    'Tu progreso está solo en este navegador. Exporta un archivo si quieres asegurarte de conservarlo o si cambias de dispositivo.',
   'settings.export': 'Exportar progreso',
   'settings.import': 'Importar progreso',
   'settings.restart': 'Reiniciar el curso',
   'settings.restartBody':
-    'Empieza una ejecución nueva con una semilla nueva. La ejecución actual se archiva. El progreso de los módulos y las aprobaciones vuelven a cero. Los borradores, los proyectos, el historial de ejecuciones y las preferencias se conservan.',
+    'Esto empieza el curso otra vez desde el principio. Tu ejecución actual va al archivo, y los módulos y los aprobados vuelven a cero. Tus borradores, proyectos, historial y preferencias se quedan como están.',
   'settings.restartConfirm':
-    '¿Archivar la ejecución {run} y empezar una nueva? El progreso de los módulos y las aprobaciones vuelven a cero.',
+    '¿Archivar la ejecución {run} y empezar una nueva? Los módulos y los aprobados vuelven a cero.',
   'settings.restartConfirmNoRun':
-    '¿Empezar una ejecución nueva? El progreso de los módulos y las aprobaciones vuelven a cero.',
+    '¿Empezar una ejecución nueva? Los módulos y los aprobados vuelven a cero.',
   'settings.restartYes': 'Sí, reiniciar el curso',
   'settings.restartNo': 'Cancelar',
   'settings.restarted': 'Empezó la ejecución nueva {run}.',
   'settings.imported': 'Progreso importado.',
   'settings.exported': 'Archivo de progreso descargado.',
-  'recovery.title': 'El progreso guardado necesita atención',
+  'recovery.title': 'Algo va mal con tu progreso guardado',
   'recovery.body':
-    'El registro de progreso guardado no pasó la validación. Sigue en este navegador y no se sobrescribió. Descarga primero la copia rechazada y luego empieza de nuevo. Más tarde puedes importar un archivo de exportación válido desde Ajustes.',
+    'Tu progreso guardado no se puede leer. No se ha borrado nada: sigue en este navegador. Descarga primero una copia y después empieza de nuevo. Si tienes un archivo de exportación que funcione, después puedes importarlo en Ajustes.',
   'recovery.detailLabel': 'Detalle de validación',
   'recovery.download': 'Descargar copia rechazada',
   'recovery.downloaded':
@@ -736,16 +744,16 @@ export const es: Dictionary = {
   'recovery.working': 'Empezando con progreso nuevo…',
   'settings.storageIndexedDb': 'El progreso se guarda en este navegador (IndexedDB).',
   'settings.storageLocal':
-    'IndexedDB no está disponible. El progreso se guarda en el almacenamiento local de este navegador.',
+    'Tu progreso se guarda en este navegador, en su almacenamiento local, porque IndexedDB no está disponible.',
   'settings.storageMemory':
-    'Este navegador rechazó el almacenamiento. El progreso vive solo en memoria. Exporta antes de cerrar la página.',
+    'Este navegador no deja que la página guarde nada, así que tu progreso se pierde al cerrarla. Expórtalo antes.',
   'settings.revision': 'Revisión del curso',
   'settings.schema': 'Esquema de progreso',
   'settings.lastUpdate': 'Última actualización',
 
   'version.section': 'Versiones',
   'version.lead':
-    'El curso apunta a una versión exacta de TypeScript. Este panel muestra contra qué se revisó esta compilación; el alumno nunca ejecuta la revisión.',
+    'El curso está escrito para una versión exacta de TypeScript. Aquí puedes ver cuál, y con qué se revisó. No tienes que hacer nada.',
   'version.application': 'Aplicación',
   'version.curriculum': 'Plan de estudios',
   'version.target': 'TypeScript objetivo',
@@ -768,7 +776,7 @@ export const es: Dictionary = {
   'error.titleTag': 'Error de contenido',
   'error.title': 'El contenido del curso no cargó',
   'error.lead':
-    'Un archivo de lección no pasó su revisión. El curso se detuvo antes de mostrar una página. El problema está en el contenido, no en tu navegador.',
+    'Hay un fallo en uno de los archivos de las lecciones, así que el curso se ha parado antes de mostrar nada. No tiene que ver con tu navegador.',
   'error.safe': 'Tu progreso está guardado en este navegador. No se borró nada.',
   'error.found': 'Problemas encontrados: {count}',
   'error.file': 'Archivo',
@@ -792,9 +800,9 @@ export const es: Dictionary = {
     'Aprueba los {modules} módulos y los {capstones} proyectos finales obligatorios.',
   'policy.rule.critical': 'Comprueba y corrige tus respuestas cuando quieras. No hay límite ni penalización.',
   'policy.rule.evidence':
-    'Escribe notas para cada proyecto final obligatorio. El curso comprueba las respuestas, pero no verifica el código.',
+    'Escribe además unas notas en cada proyecto final obligatorio. El curso comprueba tus respuestas, pero no puede comprobar tu código.',
   'policy.rule.excel':
-    'La extensión opcional de Excel no se califica y no hace falta para completar el curso.',
+    'La ruta de Excel es opcional. No se califica, y no la necesitas para completar el curso.',
   'policy.check.title': 'Lista de finalización del curso',
   'policy.check.eligible': 'Todos los requisitos obligatorios están cumplidos.',
   'policy.check.pending': 'Todavía te queda trabajo. Esta lista muestra lo que falta.',

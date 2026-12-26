@@ -6,6 +6,12 @@ All notable changes to this repository. Versions follow Keep a Changelog.
 
 ### Changed
 
+- A patient tutor voice in natural English and natural Spanish replaces the controlled style (ADR 0031).
+  It covers all 87 lessons, the 43 module assessments, the 217 bank items, the glossary, the module
+  summaries and the interface. An agent wrote and read it; no person reviewed the mathematics or the
+  Spanish.
+- The 12 capstone briefs open with the situation in plain words and a new part, "Where to start". Their
+  tables, rules, code and acceptance criteria did not change.
 - An assessment accepts an answer in your own form: `7`, `seven`, `siete` and `7 cents` are the same. When
   the page cannot judge an answer, it shows the expected one and you decide (ADR 0031).
 - A pass needs 8 of 10 correct answers. You check and correct as often as you like, with a hint for each

@@ -172,7 +172,7 @@ async function expectPopulatedCard(page: Page): Promise<void> {
   await expect(preview).toContainText(PREDICATE_NAME);
   await expect(preview).toContainText(FIELD_NAME);
   await expect(card.locator('[role="status"]')).toContainText(
-    'Enter a value for each input that a condition reads.',
+    'Fill in a value for each input that a condition uses.',
   );
 }
 

@@ -111,7 +111,7 @@ test list. Do not edit the block by hand.
 - A module with no lessons shows as "Roadmap". The gates and the completion rule skip it.
 - Course completion = all written modules + C01 to C06. `tests/e2e/completion.spec.ts` reaches it from
   fresh progress in a browser. The course gives no certificate.
-- Progress schema 7 and course revision 2026.4 keep the work of earlier learners. A learner who finished
+- Progress schema 9 and course revision 2026.4 keep the work of earlier learners. A learner who finished
   v1.0 keeps every pass, and the course asks only for the new modules. A learner who worked
   in M13 before M01 to M12 had assessments keeps M13 open.
 

@@ -76,12 +76,12 @@ describe('rejected progress recovery', () => {
     localStorage.setItem(STORAGE_KEY, BAD);
     await render('en');
     await waitFor(
-      () => (container.querySelector('h1')?.textContent === 'Stored progress needs attention' ? true : null),
+      () => (container.querySelector('h1')?.textContent === "Something's wrong with your saved progress" ? true : null),
       'the recovery screen',
     );
     expect(container.querySelector('[data-testid="child"]')).toBeNull();
     expect(localStorage.getItem(STORAGE_KEY)).toBe(BAD);
-    expect(container.textContent).toContain('It is still in this browser and has not been overwritten.');
+    expect(container.textContent).toContain('Nothing has been deleted: it\'s still in this browser.');
 
     let clicked: { download: string; href: string } | null = null;
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
@@ -138,7 +138,7 @@ describe('rejected progress recovery', () => {
     await render('es');
     await waitFor(
       () =>
-        container.querySelector('h1')?.textContent === 'El progreso guardado necesita atención'
+        container.querySelector('h1')?.textContent === 'Algo va mal con tu progreso guardado'
           ? true
           : null,
       'the Spanish recovery screen',

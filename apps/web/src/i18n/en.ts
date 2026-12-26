@@ -25,16 +25,19 @@ export const en = {
 
   'dash.subtitle': 'From Natural Language to Executable Code through Category Theory',
   'dash.lead':
-    'You will turn written business rules into typed, tested code. Category theory is your design tool. Take one lesson at a time.',
+    "You'll learn to turn a rule that somebody has written in plain words into code that's typed and tested. Category theory helps you with it: it's a way of drawing what fits together. Take one lesson at a time.",
   'dash.idea': 'The idea of the course',
   'dash.progress': 'Modules passed',
   'dash.progressValue': '{passed} of {total}',
   'path.phase': '{title}: {passed} of {total} modules passed',
-  'path.identity': 'You are at the start. In this course that is the identity arrow: it changes nothing, and every path can begin with it.',
-  'path.partial': 'Your path has started. Modules left before phase {phase} is your first full arrow: {left}.',
+  'path.identity':
+    "You're at the very beginning. In this course, that has a name: it's the identity arrow. It changes nothing, and every path can begin with it.",
+  'path.partial':
+    "You're on your way. Modules left until phase {phase} is your first whole arrow: {left}.",
   'path.one': 'Your path is one arrow now: `{path}`.',
-  'path.composite': 'Your path is now `{path}`. Read it from right to left: {first} was first, and {last} was last.',
-  'path.all': 'You composed the eight phases into one arrow: `{path}`.',
+  'path.composite':
+    'Your path is now `{path}`. Read it from right to left: {first} came first and {last} came last.',
+  'path.all': "You've joined all eight phases into a single arrow: `{path}`.",
   'notFound.page': 'That page does not exist',
   'notFound.module': 'That module does not exist',
   'notFound.lesson': 'That lesson does not exist',
@@ -43,7 +46,8 @@ export const en = {
   'recap.title': 'You can now',
   'recap.part': 'Your path in this module is `{path}`. The next arrow starts where this one ends.',
   'recap.all': 'The lessons of {module} are one path now: `{path}`. Read it from right to left.',
-  'recap.gap': 'The arrow {lesson} cannot join your path yet. First complete {missing}.',
+  'recap.gap':
+    "The arrow {lesson} can't join your path yet, because there's a gap. Complete {missing} first.",
   'recap.arrowDone': '{lesson} {title}: complete',
   'recap.arrowOpen': '{lesson} {title}: not complete',
   'assessment.opened': 'You can now open these assessments:',
@@ -52,22 +56,22 @@ export const en = {
   'dash.lessonNext': 'Your next lesson: {title}.',
   'dash.openLesson': 'Open lesson {lesson} →',
   'dash.assessmentNext':
-    'You completed all the lessons of this module. The assessment is next.',
+    "You've finished all the lessons of this module. Now for the assessment.",
   'dash.openAssessment': 'Open the {module} assessment →',
   'dash.noWrittenTitle': 'You passed every module',
   'dash.noWrittenBody':
-    'Good work. The capstones are below, and you can read each lesson again at any time.',
+    'Well done! The projects are waiting for you below, and you can go back to any lesson whenever you like.',
   'dash.completeTitle': 'Course complete',
   'dash.completeBody':
-    'You passed every module and the six required capstones. For the capstones, the course checked your answers, but it did not verify your code. The course gives no certificate.',
+    "You've passed every module and the six required capstones. For the capstones, the course has checked your answers, but it couldn't check your code. It gives no certificate.",
   'dash.openCurriculum': 'View the curriculum',
   'dash.notice.body':
-    'Every lesson is open, so you can look around. We recommend that you start at M01 and follow the order, because later lessons use earlier ones. To pass a module, complete its lessons and pass its assessment. The assessment opens after you pass the module before it.',
+    "Every lesson is open, so look around as much as you like. But the later lessons build on the earlier ones, so it's best to start at M01 and go on in order. You've passed a module when you've completed its lessons and passed its assessment. That opens as soon as you've passed the module before it.",
   'dash.capstones': 'Capstones',
   'dash.capstonesLead':
-    'Twelve larger projects that use the lessons. Six pension projects are required, and six from other domains are optional.',
+    "Twelve larger projects in which you use what you've learned. The six about pensions are required. The other six come from other fields, and you do them if you feel like it.",
   'dash.capstonesBody':
-    'You can read each brief now. The assessment of a project opens when you pass its prerequisites. The course checks your answers to the questions, but it cannot check your project code.',
+    "You can read every brief right now. The questions of a project open once you've passed the modules that it needs. The course checks your answers, but it can't check the code of your project.",
   'dash.runsTitle': 'Course runs',
   'dash.runNone': 'No course run is stored yet.',
   'dash.runActiveLead': 'Active run {id}, started',
@@ -76,7 +80,7 @@ export const en = {
   'dash.runLineArchivedSuffix': ', archived',
   'dash.runLineOpenSuffix': ', not active',
   'dash.runsBody':
-    'When you start the course again, you start a new run with new questions. You can restart the course and export your progress in Settings.',
+    "Would you like to go through the course again from the beginning? Then you start a new run, and the old one is kept. You'll find that in Settings, and there you can export your progress as well.",
   'dash.openSettings': 'Open Settings',
   'dash.archiveTitle': 'Archived progress',
   'dash.archiveNone':
@@ -91,7 +95,7 @@ export const en = {
   'dash.runTimeZone':
     'Dates and times in this history use this device\'s time zone ({zone}).',
   'dash.archiveNoneAfterRestart':
-    'There is no archived progress because the earlier restart had no module or capstone results to save. An archive entry appears after a restart or chapter reset saves module or capstone results.',
+    "Nothing has been archived, because there weren't any module or capstone results yet when you restarted. Next time there are, you'll find them here.",
   'dash.archiveModules': 'Modules',
   'dash.archiveCapstones': 'Capstones',
   'dash.archiveEmpty': 'No module or capstone progress was stored with this entry.',
@@ -106,7 +110,7 @@ export const en = {
 
   'curriculum.title': 'Curriculum',
   'curriculum.lead':
-    '43 modules in eight phases, and then twelve capstones. You can read every lesson now, in any order. An assessment opens after you pass the modules that it needs.',
+    "There are 43 modules in eight phases, and then twelve projects. You can read every lesson now, in any order. Only the assessments wait: each one opens when you've passed the modules that it needs.",
   'curriculum.phases': 'Go to a phase',
   'curriculum.prerequisites': 'Prerequisites',
   'curriculum.none': 'None',
@@ -118,7 +122,7 @@ export const en = {
   'curriculum.phaseCount': '{passed} of {count} modules passed',
   'curriculum.emptyLessons': 'No lessons yet for this module.',
   'curriculum.excel':
-    'An optional track shows the same ideas in Excel formulas. {written} of {total} modules is written. It has no effect on your progress.',
+    'Do you use Excel? An optional track shows the same ideas in formulas. So far, {written} of {total} modules is written. It has no effect on your progress.',
   'curriculum.openExcel': 'Open Excel Casting',
   'curriculum.capstones': 'Capstones',
 
@@ -138,25 +142,26 @@ export const en = {
   'capstone.passed':
     'Capstone {capstone} is passed: answers checked, code not verified.',
   'capstone.draftNotice':
-    'This capstone has no assessment in this build. You can write and save work, but no pass can be recorded yet.',
+    "There aren't any questions for this project yet. You can write and save your work, but you can't pass it for now.",
   'capstone.reviewedNotice':
-    'To pass, get 8 of the 10 questions right and write a few notes about your project. The course cannot compile, run or check your code, so run npx tsc --noEmit and your own tests in your terminal, and put the commands and their results in your notes. An agent wrote and reviewed this capstone. No human expert reviewed it.',
+    "You pass with 8 of the 10 questions right and a few notes about your project. The course can't run or check your code, so do that yourself: run npx tsc --noEmit and your own tests in your terminal, and put the commands and what came out in your notes. An agent wrote and reviewed this capstone. No human expert reviewed it.",
   'capstone.runtimeNotice':
     'TypeScript does not run in this browser build. Run your code in your own terminal or editor.',
   'capstone.brief': 'Project brief',
   'capstone.briefLead':
-    'Read the brief first. It gives the rules, the sample data, the API and the acceptance criteria. An agent wrote it.',
+    'Read this first. It says what the project is about, where you could start, and exactly what your code has to do. An agent wrote it.',
   'capstone.briefToggle': 'Show or hide the brief',
   'capstone.briefFailed': 'The brief did not load. Reload the page.',
   'capstone.testFile': 'Download the C01 test file',
   'capstone.testFileLead':
-    'Run this file against your code in your own terminal. The steps are at the start of the file. It tests samples of the brief rules. The course does not see the result.',
+    "With this file you can test your own code in your own terminal. How to do it is written at the top of the file. It tries out examples of the rules, not every case, and the course doesn't see the result.",
   'capstone.workspace': 'Project workspace',
   'capstone.workspaceLead':
-    'Write your TypeScript project here. The draft is stored in this browser and the progress export includes it.',
+    "You can keep your TypeScript here. It's saved in this browser, and it goes along when you export your progress.",
   'capstone.codeLabel': 'TypeScript source',
   'capstone.notesLabel': 'Evidence and notes',
-  'capstone.notesHint': 'This text is the evidence submitted with the capstone. Limit: {max} characters.',
+  'capstone.notesHint':
+    "What have you built, what did you run, and what came out? This is recorded with your result. There's room for {max} characters.",
   'capstone.run': 'Run TypeScript',
   'capstone.runUnavailable': 'Unavailable in this build.',
   'capstone.submit': 'Submit capstone',
@@ -169,7 +174,7 @@ export const en = {
   'capstone.submitAttempt': 'Finish and record my result',
   'capstone.attemptBlocked': 'The attempt was not recorded.',
   'capstone.tooLong':
-    'This project draft is longer than the {max} character limit and was not saved.',
+    "This is longer than {max} characters, so it hasn't been saved. Shorten it a little.",
 
   'chapter.objectives': 'What you will learn',
   'chapter.example': 'Worked example',
@@ -290,27 +295,29 @@ export const en = {
   'chapter.hideLesson': 'Close lesson',
   'chapter.progress': '{done} of {total} lessons complete',
   'chapter.progressOne': '{done} of 1 lesson complete',
-  'chapter.fiction': 'All domain data is synthetic and the rules are fictional.',
+  'chapter.fiction': 'The people, the amounts and the rules here are all made up.',
   'chapter.terminalNote':
-    'Commands run in your own terminal; this page does not run them and shows no output.',
+    "You run these commands in your own terminal. This page doesn't run them, so it can't show you what comes out.",
   'chapter.prereqAdvice':
-    'It is better to finish {module} first, but you can read these lessons now. The assessment opens after you pass {module}.',
+    "These lessons build on {module}, so it's best to finish that first. But you can read them now if you like. The assessment opens once you've passed {module}.",
   'chapter.roadmap':
-    'Roadmap. This module has no written lesson yet. It does not block other modules and does not count toward course completion.',
+    "This module hasn't been written yet. It doesn't hold up any other module, and you don't need it to complete the course.",
   'chapter.sources': 'Sources ({count})',
   'chapter.sourcesNote':
-    'Each claim below names the record that supports it. The claim and the adaptation note are stored in English.',
+    "Here's where each statement comes from. These notes are only in English.",
   'chapter.sourcesAdaptation': 'How this material departs from its sources',
   'chapter.sourceMissing': 'The manifest has no record for {id}.',
   'chapter.sourcePanel': 'Open in the Sources panel',
   'chapter.resetTitle': 'Reset chapter',
   'chapter.resetBody':
-    'Do you want to study {module} again from the start? A reset clears the current lessons, attempts and pass of this chapter, and it keeps a copy in the archive.',
+    'Would you like to do {module} again from the beginning? Then its lessons, attempts and pass are cleared here, and a copy goes into the archive.',
   'chapter.resetConfirm': 'Reset {module} and start a new cycle?',
-  'chapter.resetScope': 'This also clears current progress for {count} dependent chapters or capstones:',
-  'chapter.resetScopeOne': 'This also clears current progress for 1 dependent chapter or capstone:',
+  'chapter.resetScope':
+    '{count} chapters or capstones build on this one, so their progress is cleared too:',
+  'chapter.resetScopeOne':
+    '1 chapter or capstone builds on this one, so its progress is cleared too:',
   'chapter.resetScopeShow': 'Show affected items ({count})',
-  'chapter.resetScopeNone': 'No other module or capstone depends on this chapter.',
+  'chapter.resetScopeNone': 'Nothing else builds on this chapter, so nothing else is cleared.',
   'chapter.resetAction': 'Reset chapter',
   'chapter.resetYes': 'Yes, reset chapter',
   'chapter.resetNo': 'Cancel',
@@ -318,29 +325,29 @@ export const en = {
 
   'workbench.title': 'Requirements workbench',
   'workbench.lead':
-    'Use this page to work on a rule of your own. Paste a business rule, mark its terms, and turn the predicate terms into typed conditions. The course does not grade this page.',
+    'Here you can work on a rule of your own. Paste it in, mark the words that matter, and turn them step by step into conditions, types and functions. Nobody grades this page.',
   'workbench.status':
-    'This page has seven stages: requirement, annotations, predicates, model, types, functions and tests. You can stop after each one.',
+    'There are seven stages: requirement, annotations, predicates, model, types, functions and tests. You can stop after any of them, and even the first two often show what a rule has left out.',
   'workbench.draftNotice':
-    'Your draft is stored in this browser only. Export it at the end of this page.',
+    'Your draft is saved in this browser only. If you want to keep it, export it at the end of this page.',
   'workbench.projectTitle': 'Project title',
   'workbench.requirement.en': 'Requirement (English)',
   'workbench.requirement.es': 'Requirement (Spanish)',
   'workbench.fiction':
-    'Use a fictional rule. Do not paste a real participant, employer or claim record.',
+    "Please use an invented rule. Don't paste in anything about real people, employers or claims.",
   'workbench.term': 'Term',
   'workbench.role': 'Role',
   'workbench.note': 'Note (optional)',
   'workbench.add': 'Add annotation',
   'workbench.remove': 'Remove',
-  'workbench.stale': 'Stale: not in the requirement text',
+  'workbench.stale': 'No longer in the text of the requirement',
   'workbench.empty': 'No annotations yet.',
   'workbench.saved': 'Saved in this browser.',
   'workbench.saving': 'Saving…',
   'workbench.saveError':
-    'The browser refused the write. Copy your text before you close the page.',
+    "The browser couldn't save this. Copy your text before you close the page.",
   'workbench.blocked':
-    'The stored draft failed its check, so this page did not load it and will not overwrite it.',
+    "There's a saved draft, but something in it is damaged. So this page hasn't opened it, and it won't write over it either.",
   'workbench.startNew': 'Start a new draft',
   'workbench.example': 'Fill in an example',
   'workbench.stage.requirement': 'Original requirement',
@@ -351,7 +358,7 @@ export const en = {
   'workbench.stage.code': 'Functions',
   'workbench.stage.tests': 'Independent tests',
   'workbench.model.lead':
-    'An object is a type. An arrow is a function from one type to another. The drawing follows your lists.',
+    'Each type is an object, and each function is an arrow from one type to another. The drawing changes along with your lists.',
   'workbench.model.figure': 'Diagram with {objects} objects and {arrows} arrows',
   'workbench.model.objects': 'Objects',
   'workbench.model.arrows': 'Arrows',
@@ -369,57 +376,59 @@ export const en = {
   'workbench.model.pick': 'Choose',
   'workbench.model.addArrow': 'Add arrow',
   'workbench.model.equationNote':
-    'An equation says that two paths with the same ends give the same result. You state it. The compiler does not prove it.',
+    "With an equation you say: these two paths lead to the same result. It's your claim, and the compiler doesn't prove it.",
   'workbench.model.left': 'First path',
   'workbench.model.right': 'Second path',
   'workbench.model.addEquation': 'Add equation',
   'workbench.model.noPartner': 'No other path has the same start and end.',
   'workbench.types.lead':
-    'The model and the predicates give these types. Change the model to change them.',
+    "These types come from your model and your predicates. If you'd like them to be different, change the model.",
   'workbench.types.empty':
-    'Add an object or a complete predicate. Its type then appears here.',
+    'Nothing here yet. As soon as you add an object or finish a predicate, its type appears.',
   'workbench.code.lead':
-    'Write the body of each function. Until then, each one throws an error. The types above are available.',
+    'Now write what each function does. Until you have, it throws an error if somebody calls it. You can use the types from above.',
   'workbench.code.reset': 'Go back to the generated functions',
   'workbench.tests.lead':
-    'Read the expected result from the requirement, not from the conditions. A case that differs shows an error in one of them.',
+    "Take the expected result from the requirement, and not from your conditions. Otherwise you'd only be comparing your work with itself. If the two disagree, one of them is wrong.",
   'workbench.tests.needPredicate':
-    'Add a predicate first. Each test case gives its inputs and the expected result.',
+    'You need a predicate first. Then each case says what goes in and what should come out.',
   'workbench.tests.expected': 'Expected result',
   'workbench.tests.add': 'Add case',
   'workbench.tests.agrees': 'Agrees with the conditions',
   'workbench.tests.differs': 'Differs from the conditions',
   'workbench.tests.incomplete': 'Incomplete',
   'workbench.run.lead':
-    'The TypeScript compiler of this course can run in this page. The first load gets 14 MB and uses about 1 GB of memory, so use a computer. The program runs in a closed frame without network access, for {seconds} seconds at most.',
+    "The TypeScript compiler can run right here on this page. It's large, though: the first time, it downloads 14 MB, and it needs about 1 GB of memory, so use a computer and not a phone. Your program runs in a closed frame with no network, for {seconds} seconds at most.",
   'workbench.run.unavailable':
-    'This page cannot load the compiler. The offline file does not contain it, and some browsers cannot run it. Copy the types, the functions and the tests into your own project and run tsc.',
+    "The compiler can't run here. It isn't in the offline file, and some browsers can't handle it. Copy the types, the functions and the tests into a project of your own and run tsc there.",
   'workbench.run.load': 'Load the compiler (14 MB)',
   'workbench.run.loading': 'Loading the compiler…',
   'workbench.run.check': 'Check types',
   'workbench.run.run': 'Check types and run tests',
   'workbench.run.failed':
-    'The compiler did not work. This is not an error in your program:',
+    "Something went wrong with the compiler itself. It isn't the fault of your program:",
   'workbench.run.noErrors': 'The compiler found no type error.',
   'workbench.run.errors': 'Type errors: {count}',
   'workbench.run.place': '{part}, line {line}:',
   'workbench.run.timeout':
-    'The program did not end in {seconds} seconds. The page stopped it.',
+    'Your program was still running after {seconds} seconds, so the page stopped it. Is there a loop that never ends?',
   'workbench.run.threw': 'The program stopped with an error.',
-  'workbench.run.noTests': 'The program ran. It has no complete test case.',
+  'workbench.run.noTests':
+    "Your program ran, but there isn't a complete test case yet, so nothing has been checked.",
   'workbench.run.testsFailed': 'Test cases that failed: {count}',
   'workbench.run.testsPassed': 'All test cases passed.',
   'workbench.run.limits':
-    'The types agree or a sample passes. This is not a proof of the rule for all inputs.',
+    "That's a good sign, but it isn't a proof: only the types and these few cases have been checked, not every input.",
   'workbench.prompt.title': 'Prompt for an external tool',
   'workbench.prompt.lead':
-    'This text has your requirement, types, functions and tests. The course sends it nowhere. Before you paste it into a tool, make sure that it has no real data. Then paste the answer into the functions and run the tests.',
+    "If you'd like help from another tool, you can take this text along. It has your requirement, types, functions and tests in it. The course doesn't send it anywhere. Make sure there's nothing real in it before you paste it. Then put the answer into the functions here and run the tests, because an answer can sound right and still be wrong.",
   'workbench.prompt.copy': 'Copy the prompt',
   'workbench.prompt.copied': 'Copied.',
-  'workbench.prompt.notCopied': 'The browser refused the copy. Select the text and copy it.',
+  'workbench.prompt.notCopied':
+    "The browser won't let the page copy. Select the text and copy it yourself.",
   'workbench.file.title': 'Prompt and project file',
   'workbench.file.lead':
-    'The project file has all seven stages. An import replaces the project on this page.',
+    "The project file holds all seven stages. If you import one, it takes the place of what's on this page.",
   'workbench.file.export': 'Export project',
   'workbench.file.import': 'Import project',
   'workbench.file.undo': 'Bring back the replaced project',
@@ -429,11 +438,9 @@ export const en = {
   'workbench.role.predicate': 'Predicate',
   'workbench.role.rule': 'Rule',
   'workbench.predicates.lead':
-    'Turn a term annotated as a predicate or rule into a typed condition. This stage supports one level of AND/OR over comparisons; nested groups, whole-condition negation and links to value annotations are not built.',
-  'workbench.predicates.needPredicate':
-    'Annotate a term with the Predicate or Rule role first.',
-  'workbench.predicates.needAttribute':
-    'Annotate the attribute terms that predicates read first.',
+    "A predicate is a question with yes or no as the answer. Take a term that you've marked as a predicate or a rule, and write down when the answer is yes. You can join several comparisons with AND or with OR. Groups inside groups, and \"not\" for a whole condition, aren't possible here.",
+  'workbench.predicates.needPredicate': 'First mark a term as a predicate or a rule.',
+  'workbench.predicates.needAttribute': 'First mark the attributes that your predicates look at.',
   'workbench.predicates.allAttributesUsed':
     'Every attribute annotation is already an input of this predicate.',
   'workbench.predicates.pickPredicate': 'Predicate or rule term',
@@ -441,21 +448,21 @@ export const en = {
   'workbench.predicates.functionName': 'TypeScript name',
   'workbench.predicates.add': 'Add predicate',
   'workbench.predicates.nameHint':
-    'Use lower camel case, for example isEligible. The suggestion can be edited.',
+    'Begin with a small letter and write the words together, as in isEligible. You can change the suggestion.',
   'workbench.predicates.empty': 'No predicates yet.',
   'workbench.predicates.remove': 'Remove predicate',
   'workbench.predicates.inputs': 'Inputs',
   'workbench.predicates.noInputs':
-    'No inputs yet. Add the attribute values the condition reads.',
+    'No inputs yet. What does somebody need to know to answer the question? Add those values.',
   'workbench.predicates.inputTerm': 'Attribute term',
   'workbench.predicates.pickAttribute': 'Choose an attribute',
   'workbench.predicates.fieldName': 'Field name',
   'workbench.predicates.valueType': 'Value type',
   'workbench.predicates.addInput': 'Add input',
   'workbench.predicates.removeInput': 'Remove input',
-  'workbench.predicates.unused': 'Read by no condition',
+  'workbench.predicates.unused': 'No condition uses it',
   'workbench.predicates.inputCascade':
-    'Removing an input also removes every condition that reads it.',
+    'If you remove an input, the conditions that use it go too.',
   'workbench.predicates.conditions': 'Conditions',
   'workbench.predicates.needInput': 'Add an input before adding a condition.',
   'workbench.predicates.noConditions': 'No conditions yet.',
@@ -471,25 +478,22 @@ export const en = {
   'workbench.predicates.any': 'Any condition (OR)',
   'workbench.predicates.caseTitle': 'Sample case',
   'workbench.predicates.incomplete':
-    'Add at least one input and one condition to evaluate and preview this predicate.',
-  'workbench.predicates.missingInput':
-    'Enter a value for each input that a condition reads.',
-  'workbench.predicates.invalidInput':
-    'The value does not match the input type:',
+    'Add at least one input and one condition. Then you can try it out here.',
+  'workbench.predicates.missingInput': 'Fill in a value for each input that a condition uses.',
+  'workbench.predicates.invalidInput': "This value doesn't fit the type of the input:",
   'workbench.predicates.caseResult': 'Result',
   'workbench.predicates.caseNote':
-    'These values test one case. They are not stored and do not prove the rule for all inputs.',
+    "You're trying out a single case here. It isn't saved, and it doesn't prove that the rule is right for all the others.",
   'workbench.predicates.previewTitle': 'TypeScript preview',
   'workbench.predicates.staleAnnotation':
-    'Stale annotation: review the predicates that read it.',
+    'This term is no longer in the text. Check the predicates that use it.',
   'workbench.predicates.previewNote':
-    'This is a preview of the draft. The last stage can check it with the TypeScript compiler.',
+    'This is what your draft looks like in TypeScript. In the last stage, the compiler can check it.',
 
   'assessment.rubricLead':
-    'Read your text for each part again. Mark each line that your text meets.',
+    'Read what you wrote once more. Does it have these things in it? Tick what you find.',
   'assessment.blanksOne': 'One thing is still empty:',
-  'assessment.draftTooLong':
-    'These answers are too long to save. Make an explanation shorter.',
+  'assessment.draftTooLong': "That's too long to save. Shorten one of your explanations.",
   'chapter.incomplete':
     'Mark as not complete',
   'exercise.undoClear':
@@ -528,14 +532,15 @@ export const en = {
   'assessment.modulePassed':
     'You passed {module}',
   'assessment.nextModule': 'Go to {module} →',
-  'assessment.pendingPass': 'You passed the assessment. The module itself still needs its lessons marked complete and the module before it passed.',
+  'assessment.pendingPass':
+    "You've passed the assessment. Now the module only needs its lessons marked complete and the module before it passed.",
   'assessment.locked':
-    'Pass {module} first. This assessment opens after that pass. You can read the lessons of this module now.',
+    "This assessment opens when you've passed {module}. You can read the lessons of this module now, though.",
   'assessment.lessonsLabel': 'Lessons complete',
   'assessment.bestLabel':
     'Best result',
   'assessment.lessonsFirst':
-    'Complete all the lessons of this module too. The module pass needs them.',
+    'For the module to count as passed, you still need to complete all of its lessons.',
   'assessment.lastAttempt': 'Your result',
   'assessment.carried': 'The answers you got right last time are still here.',
   'assessment.score':
@@ -584,76 +589,78 @@ export const en = {
   'assessment.assignment.unknown': 'The assignment could not be drawn.',
   'assessment.practiceTitle': 'Additional practice',
   'assessment.practiceLead':
-    'Practice sets target concepts where an earlier part did not earn full marks. Practice does not change grades and does not unlock modules.',
-  'assessment.practiceAction': 'Draw practice set',
-  'assessment.practiceNew': 'Draw another practice set',
-  'assessment.practiceFailed': 'No practice set could be drawn.',
+    "Here you get a few extra questions on the ideas that gave you trouble. They don't change any result, and they don't open any modules.",
+  'assessment.practiceAction': 'Give me some practice',
+  'assessment.practiceNew': 'Give me other questions',
+  'assessment.practiceFailed': "There aren't any suitable questions right now.",
   'assessment.practiceSetNote':
-    'Practice set of {count} verified items. Answers are not stored and do not change your grades.',
+    "{count} questions for practice. Your answers aren't saved, and they don't change your results.",
 
   'excel.title': 'Excel Casting',
   'excel.lead':
-    'An optional engineering track. Take a small calculation written in TypeScript and translate the supported part to an Excel target.',
+    "You've got a small calculation in TypeScript, and somebody would like to have it in Excel. How do you take it across without changing what it does? That's what this optional track is about.",
   'excel.optional':
-    'Optional material. It is not graded. It does not count toward course completion. It does not unlock any module.',
+    "You can leave this out altogether. It isn't graded, you don't need it to complete the course, and it doesn't open any module.",
   'excel.progress':
-    '{modules} modules are planned, with at least {items} practice items in the full track. One module has written material in this revision.',
+    '{modules} modules are planned, with at least {items} practice items. So far, only one is written.',
   'excel.modules': 'Modules',
   'excel.items': '{count} practice items planned',
-  'excel.itemsNote': 'The counts are targets for the full track. No practice items exist in this revision.',
+  'excel.itemsNote': "These numbers are plans. There aren't any practice items yet.",
   'excel.open': 'Open this module',
   'excel.plannedList': '{count} more modules are planned',
   'excel.targetBlocked':
-    'Excel, Office Scripts and VBA do not run in this repository. Every artifact here is candidate text until it runs in a declared target.',
+    "We couldn't try any of this in Excel, because Excel, Office Scripts and VBA don't run here. So treat each formula as a suggestion until you've tried it yourself.",
   'excel.coreIsolation':
-    'This track stays outside the core course. It adds no module to the core total of 43. None of its {count} planned practice items count toward the core course.',
+    'This track stands beside the course, not inside it. The course still has 43 modules, and none of the {count} planned practice items count toward it.',
   'excel.back': 'Back to Excel Casting',
   'excel.missing': 'That casting module does not exist yet.',
   'excel.lesson.lead':
-    'Translate one composition to four targets. The model stays the same; only the representation changes.',
+    "Double a number, then add 10. We'll write these two steps in four ways: as a modern formula, as an old one, as a script and as a macro. Only the spelling changes. The calculation is the same each time, and that's just what you want.",
   'excel.lesson.notRun':
-    'Not run in Excel. The generated text is unverified. Run it in your own target before you trust a result.',
+    'Nobody has run this in Excel. Try it in your own Excel before you rely on a result.',
   'excel.model': 'Model',
   'excel.model.f': 'f(x) = 2x',
   'excel.model.g': 'g(y) = y + 10',
   'excel.model.h': 'h(x) = g(f(x))',
-  'excel.model.input': 'The input cell is A1. The values are synthetic examples.',
-  'excel.target': 'Target profile',
+  'excel.model.input': 'The number goes into cell A1. The values here are invented examples.',
+  'excel.target': 'Where would you like it?',
   'excel.target.preview':
-    'Office Script and VBA are previews. XL11 and XL12 teach them, and XL03 is the prerequisite for this module.',
+    "Office Script and VBA are only here for a first look. They're to be explained in XL11 and XL12. Before this module, XL03 would be useful.",
   'excel.reference': 'TypeScript reference',
-  'excel.referenceNote': 'This is the source for the translation. The page does not run this code.',
+  'excel.referenceNote': "This is where we start from. The page doesn't run this code.",
   'excel.profile.modern': 'Modern formula',
   'excel.profile.legacy': 'Legacy formula',
   'excel.profile.scripts': 'Office Script',
   'excel.profile.vba': 'VBA',
   'excel.lesson.candidate':
-    'Candidate output. A unit test compares the text; no test evaluates it in a spreadsheet.',
-  'excel.cases': 'Independent expected cases',
-  'excel.cases.note': 'Each expected value was written by hand, not taken from the generator.',
+    'This is a suggestion. A test compares the text, but no test has calculated with it in a spreadsheet.',
+  'excel.cases': 'What should come out?',
+  'excel.cases.note':
+    "We worked out these values by hand. If we'd taken them from the program, we'd only be comparing it with itself.",
   'excel.case.input': 'Input',
   'excel.case.expected': 'Expected',
   'excel.case.check': 'Check',
   'excel.case.agrees': 'Agrees',
   'excel.case.differs': 'Differs',
   'excel.cases.independent':
-    'The check column repeats the model arithmetic. It does not prove that a target calculates the same value.',
-  'excel.limits': 'Limits in this revision',
+    "The check here calculates with the model and not with Excel. So it doesn't tell you what Excel will show.",
+  'excel.limits': "What this page can't do",
   'excel.limits.execution':
-    'No Excel, Office Scripts or VBA runtime is available, so execution evidence is blocked.',
+    "It can't start Excel, Office Scripts or VBA, so there's no proof that these versions really run.",
   'excel.limits.subset':
-    'Only a finite numeric factor and offset are supported. Unsupported input returns a diagnostic and no code.',
-  'excel.limits.core': 'This page stores no work and changes no core progress.',
+    'It only knows "multiply by a number, then add a number". For anything else, it says so and gives you no code.',
+  'excel.limits.core': 'It saves nothing, and your progress in the course stays as it is.',
 
   'glossary.filter': 'Find a term',
   'glossary.filterCount': '{count} of {total} terms',
   'assessment.assignmentTitle': 'Technical record of this attempt',
   'glossary.pension': 'In this course (fictional):',
   'search.label': 'Find a lesson, a section or a term',
-  'search.none': 'No result. Try one shorter word.',
+  'search.none': 'Nothing found. Try a single, shorter word.',
   'search.one': '1 result',
   'search.count': '{count} results',
-  'search.first': 'The first {shown} of {count} results. Write one more word.',
+  'search.first':
+    'Here are the first {shown} of {count} results. Add another word to narrow them down.',
   'search.kind.lesson': 'Lesson',
   'search.kind.section': 'Section',
   'search.kind.term': 'Term',
@@ -663,12 +670,12 @@ export const en = {
   'load.again': 'Try again',
   'glossary.title': 'Glossary',
   'glossary.lead':
-    'Each term has a short meaning and the lesson that starts it. The pension words have the meaning of this course only.',
+    'Here you can look up what a word means and in which lesson you first meet it. The words about pensions are used here as this course has invented them, not as a real office would.',
   'glossary.notation': 'Notation',
 
   'sources.title': 'Sources',
   'sources.lead':
-    'Every cited claim comes from one of these records. Each record names the publisher, the document, the section, the edition and the official page. The quote is shown in the language of the source.',
+    'Where does the course get what it tells you? Here you can look it up: the document, the section, the edition, the official page and a short quote in the original language.',
   'sources.filter': 'Find a document, a publisher or a section',
   'sources.filterCount': '{count} of {total} documents',
   'sources.documents': 'Documents',
@@ -677,7 +684,7 @@ export const en = {
   'sources.sectionCount': '{count} sections',
   'sources.sectionCountOne': '1 section',
   'sources.offlineNote':
-    'This list works with no network: the records and the short quotes are part of the page. The full saved copies are in the repository under sources/snapshots. The links below open the publisher page, and are the only action that uses the network.',
+    'You can read this list with no network. Only the links go out to the pages of the publishers. The full saved copies are in the repository, under sources/snapshots.',
   'sources.quoteNote': 'Short quote from the source, in its original language.',
   'sources.publisher': 'Publisher',
   'sources.version': 'Edition',
@@ -693,31 +700,30 @@ export const en = {
   'sources.licenseNote': 'Copied with the notice that this licence requires.',
   'sources.problemBody':
     'The source manifest failed its check, so this page shows no records. Run npm run validate:provenance. Found {count} problem(s).',
-  'sources.fiction': 'All domain data is synthetic and the rules are fictional.',
+  'sources.fiction': 'The people, the amounts and the rules in this course are all made up.',
 
   'settings.title': 'Settings',
   'settings.language': 'Language',
   'settings.theme': 'Theme',
   'settings.data': 'Your data',
   'settings.dataBody':
-    'Progress is stored in this browser only. Export a file to keep it, or to move it to another device.',
+    "Your progress is only in this browser. Export a file if you want to be sure of keeping it, or if you're moving to another device.",
   'settings.export': 'Export progress',
   'settings.import': 'Import progress',
   'settings.restart': 'Restart course',
   'settings.restartBody':
-    'Start a new run with a new seed. The current run is archived. Module progress and passes reset to zero. Drafts, projects, run history and preferences stay.',
+    'This starts the course again from the beginning. Your current run goes into the archive, and modules and passes go back to zero. Your drafts, projects, history and preferences stay as they are.',
   'settings.restartConfirm':
-    'Archive run {run} and start a new run? Module progress and passes reset to zero.',
-  'settings.restartConfirmNoRun':
-    'Start a new run? Module progress and passes reset to zero.',
+    'Archive run {run} and start a new one? Modules and passes go back to zero.',
+  'settings.restartConfirmNoRun': 'Start a new run? Modules and passes go back to zero.',
   'settings.restartYes': 'Yes, restart course',
   'settings.restartNo': 'Cancel',
   'settings.restarted': 'New run {run} started.',
   'settings.imported': 'Progress imported.',
   'settings.exported': 'Progress file downloaded.',
-  'recovery.title': 'Stored progress needs attention',
+  'recovery.title': "Something's wrong with your saved progress",
   'recovery.body':
-    'The saved progress record failed validation. It is still in this browser and has not been overwritten. Download the rejected copy first, then start fresh. You can import a valid export file from Settings later.',
+    "Your saved progress can't be read. Nothing has been deleted: it's still in this browser. Download a copy of it first, and then start fresh. If you have an export file that works, you can import it in Settings afterwards.",
   'recovery.detailLabel': 'Validation detail',
   'recovery.download': 'Download rejected copy',
   'recovery.downloaded':
@@ -730,16 +736,16 @@ export const en = {
   'recovery.working': 'Starting fresh progress…',
   'settings.storageIndexedDb': 'Progress is saved in this browser (IndexedDB).',
   'settings.storageLocal':
-    'IndexedDB is not available. Progress is saved in this browser\u2019s local storage.',
+    "Your progress is saved in this browser, in its local storage, because IndexedDB isn't available.",
   'settings.storageMemory':
-    'This browser refused storage. Progress lives in memory only. Export before you close the page.',
+    "This browser doesn't let the page save anything, so your progress is lost when you close it. Export it first.",
   'settings.revision': 'Course revision',
   'settings.schema': 'Progress schema',
   'settings.lastUpdate': 'Last update',
 
   'version.section': 'Versions',
   'version.lead':
-    'The course targets one exact TypeScript version. This panel shows what this build was checked against; the learner never runs the check.',
+    "The course was written for one exact version of TypeScript. Here you can see which one, and what it was checked with. There's nothing for you to do.",
   'version.application': 'Application',
   'version.curriculum': 'Curriculum',
   'version.target': 'Target TypeScript',
@@ -762,7 +768,7 @@ export const en = {
   'error.titleTag': 'Content error',
   'error.title': 'The course content did not load',
   'error.lead':
-    'One lesson file failed its check. The course stopped before it showed a page. The problem is in the content, not in your browser.',
+    "There's a mistake in one of the lesson files, so the course stopped before showing anything. It's nothing to do with your browser.",
   'error.safe': 'Your progress is stored in this browser. Nothing was deleted.',
   'error.found': 'Problems found: {count}',
   'error.file': 'File',
@@ -785,9 +791,9 @@ export const en = {
     'Pass all {modules} modules and the {capstones} required capstones.',
   'policy.rule.critical': 'Check and correct your answers as often as you like. There is no limit and no penalty.',
   'policy.rule.evidence':
-    'Write notes for each required capstone. The course checks the answers, but it does not verify the code.',
+    "For each required capstone, write a few notes too. The course checks your answers, but it can't check your code.",
   'policy.rule.excel':
-    'The optional Excel extension is ungraded and is not needed for course completion.',
+    "The Excel track is optional. It isn't graded, and you don't need it to complete the course.",
   'policy.check.title': 'Course completion checklist',
   'policy.check.eligible': 'Every mandatory item is met.',
   'policy.check.pending': 'You still have work to do. This list shows what is left.',

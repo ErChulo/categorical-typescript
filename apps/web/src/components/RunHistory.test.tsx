@@ -234,13 +234,13 @@ describe('run history archived progress', () => {
 
     renderHistory(restarted.record);
     expect(container.textContent).toContain(
-      'There is no archived progress because the earlier restart had no module or capstone results to save.',
+      "Nothing has been archived, because there weren't any module or capstone results yet when you restarted.",
     );
     expect(container.textContent).not.toContain('No archived progress yet.');
 
     renderHistory(restarted.record, 'es');
     expect(container.textContent).toContain(
-      'No hay progreso archivado porque el reinicio anterior no tenía resultados de módulos ni proyectos finales que guardar.',
+      'No se ha archivado nada, porque cuando reiniciaste aún no había resultados de módulos ni de proyectos finales.',
     );
   });
 
