@@ -13235,12 +13235,12 @@
         {
           "id": "one-walk-three-reports",
           "title": {
-            "en": "Use one walk for three answers",
-            "es": "Usa un recorrido para tres respuestas"
+            "en": "One walk, three questions",
+            "es": "Un recorrido, tres preguntas"
           },
           "prompt": {
-            "en": "Claims are in a list of offices, and each office has a list of claims in cents: `[[400, 100], [], [250]]`. For each question give the monoid and the function for one claim: (a) How many claims are there? (b) Are all the claims less than 500 cents? (c) What is the smallest claim? Calculate the answers.",
-            "es": "Las reclamaciones están en una lista de oficinas, y cada oficina tiene una lista de reclamaciones en céntimos: `[[400, 100], [], [250]]`. Para cada pregunta da el monoide y la función de una reclamación: (a) ¿Cuántas reclamaciones hay? (b) ¿Son todas las reclamaciones menores que 500 céntimos? (c) ¿Cuál es la reclamación más pequeña? Calcula las respuestas."
+            "en": "The claims are in a list of offices, and each office has a list of claims in cents: `[[400, 100], [], [250]]`. You want to know: (a) How many claims are there? (b) Are all the claims less than 500 cents? (c) What is the smallest claim? For each question, which monoid do you take along, and which function for a single claim? Then answer them.",
+            "es": "Las reclamaciones están en una lista de oficinas, y cada oficina tiene una lista de reclamaciones en céntimos: `[[400, 100], [], [250]]`. Quieres saber: (a) ¿Cuántas reclamaciones hay? (b) ¿Son todas de menos de 500 céntimos? (c) ¿Cuál es la más pequeña? Para cada pregunta, ¿qué monoide te llevas y qué función para una sola reclamación? Respóndelas después."
           },
           "bankItemIds": [
             "B-MA05-0040"
@@ -13250,32 +13250,32 @@
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Uses 1 for each claim.",
-                "es": "Usa 1 en cada reclamación."
+                "en": "You let each claim count for itself in the first question.",
+                "es": "Haces que cada reclamación cuente por sí misma en la primera pregunta."
               }
             },
             {
               "id": "all",
               "points": 5,
               "text": {
-                "en": "Uses `&&` with `true`.",
-                "es": "Usa `&&` con `true`."
+                "en": "You choose the monoid for \"and\" in the second.",
+                "es": "Eliges el monoide de la «y» en la segunda."
               }
             },
             {
               "id": "smallest",
               "points": 5,
               "text": {
-                "en": "Uses `Math.min` with `Infinity` or an option.",
-                "es": "Usa `Math.min` con `Infinity` o una opción."
+                "en": "You find an empty value for the third that never wins.",
+                "es": "Encuentras para la tercera un valor vacío que nunca gana."
               }
             },
             {
               "id": "walk",
               "points": 5,
               "text": {
-                "en": "Keeps the same walk.",
-                "es": "Conserva el mismo recorrido."
+                "en": "You don't change the walk from one question to the next.",
+                "es": "Usas el mismo recorrido para todas las preguntas."
               }
             }
           ],
@@ -13283,35 +13283,51 @@
             {
               "id": "claims-smallest",
               "prompt": {
-                "en": "Give the smallest claim, in cents.",
-                "es": "Da la reclamación más pequeña, en céntimos."
+                "en": "What's the smallest claim, in cents?",
+                "es": "¿Cuál es la reclamación más pequeña, en céntimos?"
               },
               "answers": [
                 "100"
-              ]
+              ],
+              "hint": {
+                "en": "Watch out for the empty office. What should it say, so that it doesn't get in the way?",
+                "es": "Cuidado con la oficina vacía. ¿Qué debería decir para no estorbar?"
+              },
+              "why": {
+                "en": "The offices say 100, `Infinity` and 250, and the smallest of these is 100.",
+                "es": "Las oficinas dicen 100, `Infinity` y 250, y lo más pequeño es 100."
+              }
             },
             {
               "id": "claims-all-empty",
               "prompt": {
-                "en": "Give the answer to (b) when there are no claims: `true` or `false`.",
-                "es": "Da la respuesta a (b) cuando no hay reclamaciones: `true` o `false`."
+                "en": "Suppose there are no claims at all. What's the answer to (b) then, `true` or `false`?",
+                "es": "Supón que no hay ninguna reclamación. ¿Cuál es entonces la respuesta a (b), `true` o `false`?"
               },
               "answers": [
                 "true",
                 "verdadero"
-              ]
+              ],
+              "hint": {
+                "en": "Is there any claim that spoils it?",
+                "es": "¿Hay alguna reclamación que lo estropee?"
+              },
+              "why": {
+                "en": "Without claims you're left with the empty value of \"and\", which is `true`. Whether that's a good answer for the office is another matter.",
+                "es": "Sin reclamaciones te quedas con el valor vacío de la «y», que es `true`. Si es una buena respuesta para la oficina ya es otra cosa."
+              }
             }
           ]
         },
         {
           "id": "fold-direction",
           "title": {
-            "en": "Combine from the left and from the right",
-            "es": "Combina desde la izquierda y desde la derecha"
+            "en": "From the left, from the right",
+            "es": "Por la izquierda, por la derecha"
           },
           "prompt": {
-            "en": "Combine the list `[10, 4, 3]` in two ways: from the left, `((10 ? 4) ? 3)`, and from the right, `(10 ? (4 ? 3))`. Do this with `+`, with `-` and with `Math.max`. Say for which operations the two results are equal, and which law gives this.",
-            "es": "Combina la lista `[10, 4, 3]` de dos formas: desde la izquierda, `((10 ? 4) ? 3)`, y desde la derecha, `(10 ? (4 ? 3))`. Hazlo con `+`, con `-` y con `Math.max`. Di en qué operaciones son iguales los dos resultados y qué ley lo da."
+            "en": "Take the list `[10, 4, 3]` and combine it from the left, `((10 ? 4) ? 3)`, and from the right, `(10 ? (4 ? 3))`. Put in `+` for the question mark, then `-`, then `Math.max`. For which of them does it make no difference? And what's the law called?",
+            "es": "Toma la lista `[10, 4, 3]` y combínala por la izquierda, `((10 ? 4) ? 3)`, y por la derecha, `(10 ? (4 ? 3))`. Pon `+` en lugar del signo de interrogación, después `-` y después `Math.max`. ¿Con cuáles da igual? ¿Y cómo se llama la ley?"
           },
           "bankItemIds": [
             "B-MA04-0049"
@@ -13321,32 +13337,32 @@
               "id": "plus",
               "points": 5,
               "text": {
-                "en": "Calculates the two sums.",
-                "es": "Calcula las dos sumas."
+                "en": "You work out both sums.",
+                "es": "Calculas las dos sumas."
               }
             },
             {
               "id": "minus",
               "points": 5,
               "text": {
-                "en": "Calculates the two subtractions.",
-                "es": "Calcula las dos restas."
+                "en": "You work out both subtractions.",
+                "es": "Calculas las dos restas."
               }
             },
             {
               "id": "max",
               "points": 5,
               "text": {
-                "en": "Calculates the two maxima.",
-                "es": "Calcula los dos máximos."
+                "en": "You work out both maxima.",
+                "es": "Calculas los dos máximos."
               }
             },
             {
               "id": "law",
               "points": 5,
               "text": {
-                "en": "Names associativity.",
-                "es": "Nombra la asociatividad."
+                "en": "You give the law its name.",
+                "es": "Le pones nombre a la ley."
               }
             }
           ],
@@ -13354,38 +13370,54 @@
             {
               "id": "minus-from-right",
               "prompt": {
-                "en": "Give the result with `-` from the right.",
-                "es": "Da el resultado con `-` desde la derecha."
+                "en": "What does `-` give from the right?",
+                "es": "¿Qué da `-` por la derecha?"
               },
               "answers": [
                 "9",
                 "nine",
                 "nueve"
-              ]
+              ],
+              "hint": {
+                "en": "From the right means that 4 and 3 go first.",
+                "es": "Por la derecha significa que primero van el 4 y el 3."
+              },
+              "why": {
+                "en": "4 − 3 = 1, and 10 − 1 = 9.",
+                "es": "4 − 3 = 1, y 10 − 1 = 9."
+              }
             },
             {
               "id": "minus-from-left",
               "prompt": {
-                "en": "Give the result with `-` from the left.",
-                "es": "Da el resultado con `-` desde la izquierda."
+                "en": "And what does `-` give from the left?",
+                "es": "¿Y qué da `-` por la izquierda?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "This time 10 and 4 go first.",
+                "es": "Esta vez primero van el 10 y el 4."
+              },
+              "why": {
+                "en": "10 − 4 = 6, and 6 − 3 = 3. That's far from 9, so subtraction isn't associative.",
+                "es": "10 − 4 = 6, y 6 − 3 = 3. Está lejos de 9, así que la resta no es asociativa."
+              }
             }
           ]
         },
         {
           "id": "list-of-options",
           "title": {
-            "en": "Change the place of two layers",
-            "es": "Cambia el lugar de dos capas"
+            "en": "When does the plan start?",
+            "es": "¿Cuándo empieza el plan?"
           },
           "prompt": {
-            "en": "Fictional rule: \"A family plan starts only when each member of the family has a date.\" You have a list of optional days, `readonly (number | undefined)[]`. Write `allDays`, which gives the list of the days or `undefined`. Give the results for `[3, 8]`, `[3, undefined]` and `[]`. Compare the type with the type that `map` gives.",
-            "es": "Regla ficticia: «Un plan familiar empieza solo cuando cada miembro de la familia tiene una fecha». Tienes una lista de días opcionales, `readonly (number | undefined)[]`. Escribe `allDays`, que da la lista de los días o `undefined`. Da los resultados con `[3, 8]`, `[3, undefined]` y `[]`. Compara el tipo con el tipo que da `map`."
+            "en": "A fictional rule says: \"A family plan starts only when each member of the family has a date.\" You're given a list of days that may be missing, `readonly (number | undefined)[]`. Write `allDays`, which gives the list of all the days, or `undefined`. What does it say for `[3, 8]`, for `[3, undefined]` and for `[]`? And how does its type differ from what `map` would give you?",
+            "es": "Una regla ficticia dice: «Un plan familiar empieza solo cuando cada miembro de la familia tiene una fecha». Te dan una lista de días que pueden faltar, `readonly (number | undefined)[]`. Escribe `allDays`, que da la lista de todos los días o `undefined`. ¿Qué dice con `[3, 8]`, con `[3, undefined]` y con `[]`? ¿Y en qué se diferencia su tipo de lo que te daría `map`?"
           },
           "bankItemIds": [
             "B-MA05-0041"
@@ -13395,32 +13427,32 @@
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Writes the loop or the fold.",
-                "es": "Escribe el bucle o el plegado."
+                "en": "You go through the days once, with a loop or a fold.",
+                "es": "Recorres los días una vez, con un bucle o un pliegue."
               }
             },
             {
               "id": "missing",
               "points": 5,
               "text": {
-                "en": "Gives `undefined` for one missing day.",
-                "es": "Da `undefined` con un día que falta."
+                "en": "You give up the whole list when a day is missing.",
+                "es": "Renuncias a la lista entera cuando falta un día."
               }
             },
             {
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Gives the empty list for the empty list.",
-                "es": "Da la lista vacía con la lista vacía."
+                "en": "You say what happens with an empty family.",
+                "es": "Dices qué pasa con una familia vacía."
               }
             },
             {
               "id": "types",
               "points": 5,
               "text": {
-                "en": "Compares the two types.",
-                "es": "Compara los dos tipos."
+                "en": "You compare one answer for the family with an answer for each person.",
+                "es": "Comparas una respuesta para la familia con una respuesta para cada persona."
               }
             }
           ],
@@ -13428,36 +13460,52 @@
             {
               "id": "all-days-empty",
               "prompt": {
-                "en": "How many elements does `allDays([])` have? If the result is `undefined`, answer undefined.",
-                "es": "¿Cuántos elementos tiene `allDays([])`? Si el resultado es `undefined`, responde undefined."
+                "en": "How many elements are there in `allDays([])`? If it gives `undefined`, write undefined.",
+                "es": "¿Cuántos elementos hay en `allDays([])`? Si da `undefined`, escribe undefined."
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "Is there any day missing in this list?",
+                "es": "¿Falta algún día en esta lista?"
+              },
+              "why": {
+                "en": "Nobody's day is missing, so you get a list, and there's nothing in it. That isn't the same as `undefined`.",
+                "es": "No falta el día de nadie, así que obtienes una lista, y dentro no hay nada. No es lo mismo que `undefined`."
+              }
             },
             {
               "id": "all-days-missing",
               "prompt": {
-                "en": "Give the value of `allDays([3, undefined])`.",
-                "es": "Da el valor de `allDays([3, undefined])`."
+                "en": "And what does `allDays([3, undefined])` give?",
+                "es": "¿Y qué da `allDays([3, undefined])`?"
               },
               "answers": [
                 "undefined"
-              ]
+              ],
+              "hint": {
+                "en": "All of them, or nothing.",
+                "es": "Todos o nada."
+              },
+              "why": {
+                "en": "One day is missing, so the family has no answer yet: `undefined`. It isn't `[3]`.",
+                "es": "Falta un día, así que la familia todavía no tiene respuesta: `undefined`. No es `[3]`."
+              }
             }
           ]
         },
         {
           "id": "two-applicatives",
           "title": {
-            "en": "Use the same walk for two readers",
-            "es": "Usa el mismo recorrido para dos lectores"
+            "en": "Two readers, one walk",
+            "es": "Dos lectores, un recorrido"
           },
           "prompt": {
-            "en": "The texts are `['12', 'a', '7', 'b']`, and a correct text has only digits. The function `traverse` receives an applicative. With the applicative `maybe` it gives the list or nothing. With the applicative `checked` it gives the list or all the wrong texts. Give the two results. Then give them for `['12', '7']`. Say which part of the code is common.",
-            "es": "Los textos son `['12', 'a', '7', 'b']`, y un texto correcto tiene solo cifras. La función `traverse` recibe un aplicativo. Con el aplicativo `maybe` da la lista o nada. Con el aplicativo `checked` da la lista o todos los textos incorrectos. Da los dos resultados. Después dalos con `['12', '7']`. Di qué parte del código es común."
+            "en": "You have the texts `['12', 'a', '7', 'b']`, and a good text is made of digits only. `traverse` is given an applicative. With `maybe` it gives the list or nothing, and with `checked` it gives the list or all the bad texts. What do the two say about this list? And about `['12', '7']`? Which part of the code do they share?",
+            "es": "Tienes los textos `['12', 'a', '7', 'b']`, y un texto bueno está hecho solo de cifras. A `traverse` se le da un aplicativo. Con `maybe` da la lista o nada, y con `checked` da la lista o todos los textos malos. ¿Qué dicen los dos de esta lista? ¿Y de `['12', '7']`? ¿Qué parte del código comparten?"
           },
           "bankItemIds": [
             "B-MA05-0042"
@@ -13467,32 +13515,32 @@
               "id": "maybe",
               "points": 5,
               "text": {
-                "en": "Gives nothing for the first list.",
-                "es": "No da nada con la primera lista."
+                "en": "You say what `maybe` makes of the first list.",
+                "es": "Dices qué hace `maybe` con la primera lista."
               }
             },
             {
               "id": "checked",
               "points": 5,
               "text": {
-                "en": "Gives the two wrong texts in order.",
-                "es": "Da los dos textos incorrectos en orden."
+                "en": "You find all the bad texts, in their order.",
+                "es": "Encuentras todos los textos malos, en su orden."
               }
             },
             {
               "id": "correct",
               "points": 5,
               "text": {
-                "en": "Gives the numbers for the second list.",
-                "es": "Da los números con la segunda lista."
+                "en": "You say what they both make of the good list.",
+                "es": "Dices qué hacen ambos con la lista buena."
               }
             },
             {
               "id": "common",
               "points": 5,
               "text": {
-                "en": "Names the walk as the common part.",
-                "es": "Nombra el recorrido como la parte común."
+                "en": "You point at the part of the code that they share.",
+                "es": "Señalas la parte del código que comparten."
               }
             }
           ],
@@ -13500,36 +13548,52 @@
             {
               "id": "wrong-text-count",
               "prompt": {
-                "en": "How many errors does `checked` give for the first list? Give a number.",
-                "es": "¿Cuántos errores da `checked` con la primera lista? Da un número."
+                "en": "How many errors does `checked` report for the first list?",
+                "es": "¿De cuántos errores informa `checked` con la primera lista?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "`checked` doesn't stop at the first bad text.",
+                "es": "`checked` no se para en el primer texto malo."
+              },
+              "why": {
+                "en": "`a` and `b`. It goes right through to the end and collects them.",
+                "es": "`a` y `b`. Llega hasta el final y los va reuniendo."
+              }
             },
             {
               "id": "traverse-correct-sum",
               "prompt": {
-                "en": "Give the sum of the numbers that `maybe` gives for `['12', '7']`.",
-                "es": "Da la suma de los números que da `maybe` con `['12', '7']`."
+                "en": "Add up the numbers that `maybe` gives for `['12', '7']`. What do you get?",
+                "es": "Suma los números que da `maybe` con `['12', '7']`. ¿Qué obtienes?"
               },
               "answers": [
                 "19"
-              ]
+              ],
+              "hint": {
+                "en": "Both texts are good, so there is a list.",
+                "es": "Los dos textos son buenos, así que hay lista."
+              },
+              "why": {
+                "en": "The list is `[12, 7]`, and 12 + 7 = 19.",
+                "es": "La lista es `[12, 7]`, y 12 + 7 = 19."
+              }
             }
           ]
         },
         {
           "id": "order-in-traverse",
           "title": {
-            "en": "Find the mistake in the order",
-            "es": "Encuentra el error del orden"
+            "en": "Back to front",
+            "es": "Del revés"
           },
           "prompt": {
-            "en": "A version of `traverse` adds each new value at the start: `[next, ...done]`. Say if it compiles. Test the law `traverse(app, list, of)` = `of(list)` for `[]`, `[1]`, `[1, 1]` and `[1, 2]`. Say which lists find the mistake.",
-            "es": "Una versión de `traverse` añade cada valor nuevo al principio: `[next, ...done]`. Di si compila. Prueba la ley `traverse(app, list, of)` = `of(list)` con `[]`, `[1]`, `[1, 1]` y `[1, 2]`. Di qué listas encuentran el error."
+            "en": "Somebody's version of `traverse` puts each new value at the front: `[next, ...done]`. Does it compile? The law says that `traverse(app, list, of)` = `of(list)`. Try it on `[]`, on `[1]`, on `[1, 1]` and on `[1, 2]`. Which of these lists notice that something is wrong?",
+            "es": "La versión de alguien de `traverse` pone cada valor nuevo delante: `[next, ...done]`. ¿Compila? La ley dice que `traverse(app, list, of)` = `of(list)`. Pruébala con `[]`, con `[1]`, con `[1, 1]` y con `[1, 2]`. ¿Cuáles de estas listas se dan cuenta de que algo va mal?"
           },
           "bankItemIds": [
             "B-MA04-0050"
@@ -13539,32 +13603,32 @@
               "id": "compiles",
               "points": 5,
               "text": {
-                "en": "Says that the version compiles.",
-                "es": "Dice que la versión compila."
+                "en": "You say what the compiler thinks of this version.",
+                "es": "Dices qué opina el compilador de esta versión."
               }
             },
             {
               "id": "equal",
               "points": 5,
               "text": {
-                "en": "Finds the lists that are equal to their reverse.",
-                "es": "Encuentra las listas iguales a su inversa."
+                "en": "You spot the lists that look the same from behind.",
+                "es": "Descubres las listas que se ven igual por detrás."
               }
             },
             {
               "id": "finds",
               "points": 5,
               "text": {
-                "en": "Finds the mistake with `[1, 2]`.",
-                "es": "Encuentra el error con `[1, 2]`."
+                "en": "You find a list that reveals the mistake.",
+                "es": "Encuentras la lista que revela el error."
               }
             },
             {
               "id": "lesson",
               "points": 5,
               "text": {
-                "en": "Asks for two different values in a test.",
-                "es": "Pide dos valores distintos en una prueba."
+                "en": "You say what a good test list must have.",
+                "es": "Dices cómo debe ser la lista para que la prueba sirva de algo."
               }
             }
           ],
@@ -13572,27 +13636,43 @@
             {
               "id": "order-lists-that-find",
               "prompt": {
-                "en": "How many of the four lists find the mistake? Give a number.",
-                "es": "¿Cuántas de las cuatro listas encuentran el error? Da un número."
+                "en": "How many of the four lists reveal the mistake?",
+                "es": "¿Cuántas de las cuatro listas revelan el error?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Turn each list round and compare it with itself.",
+                "es": "Da la vuelta a cada lista y compárala consigo misma."
+              },
+              "why": {
+                "en": "Only `[1, 2]`. The others look the same from behind.",
+                "es": "Solo `[1, 2]`. Las otras se ven igual por detrás."
+              }
             },
             {
               "id": "order-first-value",
               "prompt": {
-                "en": "Give the first value of the result of the wrong version for `[1, 2]`.",
-                "es": "Da el primer valor del resultado de la versión incorrecta con `[1, 2]`."
+                "en": "What's the first value in the result of the wrong version for `[1, 2]`?",
+                "es": "¿Cuál es el primer valor del resultado de la versión equivocada con `[1, 2]`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Which value was put in last? And where does it go?",
+                "es": "¿Qué valor entró el último? ¿Y dónde se pone?"
+              },
+              "why": {
+                "en": "The 2 comes last and is put in front, so the result has `[2, 1]`.",
+                "es": "El 2 llega el último y se pone delante, así que el resultado tiene `[2, 1]`."
+              }
             }
           ]
         }

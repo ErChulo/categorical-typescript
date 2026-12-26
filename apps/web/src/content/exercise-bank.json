@@ -7026,16 +7026,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Claims are in a list of offices, and each office has a list of claims in cents: `[[400, 100], [], [250]]`. For each question give the monoid and the function for one claim: (a) How many claims are there? (b) Are all the claims less than 500 cents? (c) What is the smallest claim? Calculate the answers.",
-        "es": "Las reclamaciones están en una lista de oficinas, y cada oficina tiene una lista de reclamaciones en céntimos: `[[400, 100], [], [250]]`. Para cada pregunta da el monoide y la función de una reclamación: (a) ¿Cuántas reclamaciones hay? (b) ¿Son todas las reclamaciones menores que 500 céntimos? (c) ¿Cuál es la reclamación más pequeña? Calcula las respuestas."
+        "en": "The claims are in a list of offices, and each office has a list of claims in cents: `[[400, 100], [], [250]]`. You want to know: (a) How many claims are there? (b) Are all the claims less than 500 cents? (c) What is the smallest claim? For each question, which monoid do you take along, and which function for a single claim? Then answer them.",
+        "es": "Las reclamaciones están en una lista de oficinas, y cada oficina tiene una lista de reclamaciones en céntimos: `[[400, 100], [], [250]]`. Quieres saber: (a) ¿Cuántas reclamaciones hay? (b) ¿Son todas de menos de 500 céntimos? (c) ¿Cuál es la más pequeña? Para cada pregunta, ¿qué monoide te llevas y qué función para una sola reclamación? Respóndelas después."
       },
       "solution": {
-        "en": "(a) `+` with 0, and the function `() => 1`: 3. (b) `&&` with `true`, and the function `(cents) => cents < 500`: `true`. (c) `Math.min` with `Infinity`, and the identity function: 100. The walk is the same for the three questions. For no claims, (c) gives `Infinity`, so the program must handle this case.",
-        "es": "(a) `+` con 0, y la función `() => 1`: 3. (b) `&&` con `true`, y la función `(cents) => cents < 500`: `true`. (c) `Math.min` con `Infinity`, y la función identidad: 100. El recorrido es el mismo en las tres preguntas. Sin reclamaciones, (c) da `Infinity`, así que el programa debe tratar este caso."
+        "en": "(a) `+` with 0, and every claim is worth `() => 1`: that makes 3. (b) `&&` with `true`, and the function `(cents) => cents < 500`: the answer is `true`. (c) `Math.min` with `Infinity`, and each claim just as it is: 100. The walk is the same all three times. One word of warning about (c): if there are no claims, you get `Infinity`, and nobody wants to read that in a report.",
+        "es": "(a) `+` con 0, y cada reclamación vale `() => 1`: son 3. (b) `&&` con `true`, y la función `(cents) => cents < 500`: la respuesta es `true`. (c) `Math.min` con `Infinity`, y cada reclamación tal cual: 100. El recorrido es el mismo las tres veces. Un aviso sobre (c): si no hay reclamaciones, obtienes `Infinity`, y eso no lo quiere leer nadie en un informe."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Uses 1 for each claim. Uses `&&` with `true`. Uses `Math.min` with `Infinity` or an option. Keeps the same walk.",
-        "es": "Una respuesta completa cumple cuatro criterios. Usa 1 en cada reclamación. Usa `&&` con `true`. Usa `Math.min` con `Infinity` o una opción. Conserva el mismo recorrido."
+        "en": "A complete answer does four things. You let each claim count for itself in the first question. You choose the monoid for \"and\" in the second. You find an empty value for the third that never wins. You don't change the walk from one question to the next.",
+        "es": "Una respuesta completa hace cuatro cosas. Haces que cada reclamación cuente por sí misma en la primera pregunta. Eliges el monoide de la «y» en la segunda. Encuentras para la tercera un valor vacío que nunca gana. Usas el mismo recorrido para todas las preguntas."
       },
       "fixtures": [
         "M28-CLAIMS-SMALLEST",
@@ -7043,8 +7043,8 @@
       ],
       "hints": [
         {
-          "en": "The empty value must not change the result.",
-          "es": "El valor vacío no debe cambiar el resultado."
+          "en": "Which value could an empty office give without changing the result?",
+          "es": "¿Qué valor podría dar una oficina vacía sin cambiar el resultado?"
         }
       ]
     },
@@ -7070,16 +7070,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Combine the list `[10, 4, 3]` in two ways: from the left, `((10 ? 4) ? 3)`, and from the right, `(10 ? (4 ? 3))`. Do this with `+`, with `-` and with `Math.max`. Say for which operations the two results are equal, and which law gives this.",
-        "es": "Combina la lista `[10, 4, 3]` de dos formas: desde la izquierda, `((10 ? 4) ? 3)`, y desde la derecha, `(10 ? (4 ? 3))`. Hazlo con `+`, con `-` y con `Math.max`. Di en qué operaciones son iguales los dos resultados y qué ley lo da."
+        "en": "Take the list `[10, 4, 3]` and combine it from the left, `((10 ? 4) ? 3)`, and from the right, `(10 ? (4 ? 3))`. Put in `+` for the question mark, then `-`, then `Math.max`. For which of them does it make no difference? And what's the law called?",
+        "es": "Toma la lista `[10, 4, 3]` y combínala por la izquierda, `((10 ? 4) ? 3)`, y por la derecha, `(10 ? (4 ? 3))`. Pon `+` en lugar del signo de interrogación, después `-` y después `Math.max`. ¿Con cuáles da igual? ¿Y cómo se llama la ley?"
       },
       "solution": {
-        "en": "With `+` both give 17. With `-` the left result is 3, and the right result is 10 − (4 − 3) = 9. With `Math.max` both give 10. Associativity makes the two results equal, and subtraction is not associative.",
-        "es": "Con `+` los dos dan 17. Con `-` el resultado por la izquierda es 3, y por la derecha es 10 − (4 − 3) = 9. Con `Math.max` los dos dan 10. La asociatividad hace iguales los dos resultados, y la resta no es asociativa."
+        "en": "With `+` you get 17 either way, and with `Math.max` 10 either way. With `-` it makes a difference: from the left it's 6 − 3 = 3, and from the right it's 10 − (4 − 3) = 9. The law is associativity. `+` and `Math.max` have it, and subtraction hasn't.",
+        "es": "Con `+` sale 17 de las dos maneras, y con `Math.max` sale 10 de las dos maneras. Con `-` no da igual: por la izquierda es 6 − 3 = 3, y por la derecha es 10 − (4 − 3) = 9. La ley es la asociatividad. `+` y `Math.max` la tienen, y la resta no."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the two sums. Calculates the two subtractions. Calculates the two maxima. Names associativity.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula las dos sumas. Calcula las dos restas. Calcula los dos máximos. Nombra la asociatividad."
+        "en": "A complete answer does four things. You work out both sums. You work out both subtractions. You work out both maxima. You give the law its name.",
+        "es": "Una respuesta completa hace cuatro cosas. Calculas las dos sumas. Calculas las dos restas. Calculas los dos máximos. Le pones nombre a la ley."
       },
       "fixtures": [
         "M28-MINUS-FROM-RIGHT",
@@ -7087,8 +7087,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate the inner parentheses first.",
-          "es": "Calcula primero los paréntesis interiores."
+          "en": "What's inside the brackets always comes first.",
+          "es": "Lo que está entre paréntesis va siempre primero."
         }
       ]
     },
@@ -7114,16 +7114,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A family plan starts only when each member of the family has a date.\" You have a list of optional days, `readonly (number | undefined)[]`. Write `allDays`, which gives the list of the days or `undefined`. Give the results for `[3, 8]`, `[3, undefined]` and `[]`. Compare the type with the type that `map` gives.",
-        "es": "Regla ficticia: «Un plan familiar empieza solo cuando cada miembro de la familia tiene una fecha». Tienes una lista de días opcionales, `readonly (number | undefined)[]`. Escribe `allDays`, que da la lista de los días o `undefined`. Da los resultados con `[3, 8]`, `[3, undefined]` y `[]`. Compara el tipo con el tipo que da `map`."
+        "en": "A fictional rule says: \"A family plan starts only when each member of the family has a date.\" You're given a list of days that may be missing, `readonly (number | undefined)[]`. Write `allDays`, which gives the list of all the days, or `undefined`. What does it say for `[3, 8]`, for `[3, undefined]` and for `[]`? And how does its type differ from what `map` would give you?",
+        "es": "Una regla ficticia dice: «Un plan familiar empieza solo cuando cada miembro de la familia tiene una fecha». Te dan una lista de días que pueden faltar, `readonly (number | undefined)[]`. Escribe `allDays`, que da la lista de todos los días o `undefined`. ¿Qué dice con `[3, 8]`, con `[3, undefined]` y con `[]`? ¿Y en qué se diferencia su tipo de lo que te daría `map`?"
       },
       "solution": {
-        "en": "Start with the present empty list, and add each day. If one day is `undefined`, the result is `undefined`. The results are `[3, 8]`, `undefined` and `[]`. The type is `readonly number[] | undefined`: one answer for the full list. `map` gives `(number | undefined)[]`: one answer for each element.",
-        "es": "Empieza con la lista vacía presente y añade cada día. Si un día es `undefined`, el resultado es `undefined`. Los resultados son `[3, 8]`, `undefined` y `[]`. El tipo es `readonly number[] | undefined`: una respuesta para la lista completa. `map` da `(number | undefined)[]`: una respuesta para cada elemento."
+        "en": "Start with an empty list and add one day after another. As soon as a day is `undefined`, the whole result is `undefined`. So you get `[3, 8]`, then `undefined`, then `[]`. The type is `readonly number[] | undefined`, one answer for the whole family. `map` would give you `(number | undefined)[]`, an answer for each person, and you'd still have to look through them all.",
+        "es": "Empieza con una lista vacía y añade un día tras otro. En cuanto un día es `undefined`, el resultado entero es `undefined`. Así que obtienes `[3, 8]`, después `undefined` y después `[]`. El tipo es `readonly number[] | undefined`, una respuesta para toda la familia. `map` te daría `(number | undefined)[]`, una respuesta para cada persona, y todavía tendrías que mirarlas todas."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the loop or the fold. Gives `undefined` for one missing day. Gives the empty list for the empty list. Compares the two types.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el bucle o el plegado. Da `undefined` con un día que falta. Da la lista vacía con la lista vacía. Compara los dos tipos."
+        "en": "A complete answer does four things. You go through the days once, with a loop or a fold. You give up the whole list when a day is missing. You say what happens with an empty family. You compare one answer for the family with an answer for each person.",
+        "es": "Una respuesta completa hace cuatro cosas. Recorres los días una vez, con un bucle o un pliegue. Renuncias a la lista entera cuando falta un día. Dices qué pasa con una familia vacía. Comparas una respuesta para la familia con una respuesta para cada persona."
       },
       "fixtures": [
         "M28-ALL-DAYS-EMPTY",
@@ -7131,8 +7131,8 @@
       ],
       "hints": [
         {
-          "en": "What must the empty list give?",
-          "es": "¿Qué debe dar la lista vacía?"
+          "en": "Do you want one answer for the family, or one for each person?",
+          "es": "¿Quieres una respuesta para la familia o una para cada persona?"
         }
       ]
     },
@@ -7158,16 +7158,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "The texts are `['12', 'a', '7', 'b']`, and a correct text has only digits. The function `traverse` receives an applicative. With the applicative `maybe` it gives the list or nothing. With the applicative `checked` it gives the list or all the wrong texts. Give the two results. Then give them for `['12', '7']`. Say which part of the code is common.",
-        "es": "Los textos son `['12', 'a', '7', 'b']`, y un texto correcto tiene solo cifras. La función `traverse` recibe un aplicativo. Con el aplicativo `maybe` da la lista o nada. Con el aplicativo `checked` da la lista o todos los textos incorrectos. Da los dos resultados. Después dalos con `['12', '7']`. Di qué parte del código es común."
+        "en": "You have the texts `['12', 'a', '7', 'b']`, and a good text is made of digits only. `traverse` is given an applicative. With `maybe` it gives the list or nothing, and with `checked` it gives the list or all the bad texts. What do the two say about this list? And about `['12', '7']`? Which part of the code do they share?",
+        "es": "Tienes los textos `['12', 'a', '7', 'b']`, y un texto bueno está hecho solo de cifras. A `traverse` se le da un aplicativo. Con `maybe` da la lista o nada, y con `checked` da la lista o todos los textos malos. ¿Qué dicen los dos de esta lista? ¿Y de `['12', '7']`? ¿Qué parte del código comparten?"
       },
       "solution": {
-        "en": "For the first list, `maybe` gives nothing, and `checked` gives the errors `['a', 'b']`. For the second list both give `[12, 7]`. The common part is the walk: start with `of([])`, and add each result with `map2`. Only `of` and `map2` are different.",
-        "es": "Con la primera lista, `maybe` no da nada, y `checked` da los errores `['a', 'b']`. Con la segunda lista los dos dan `[12, 7]`. La parte común es el recorrido: empieza con `of([])` y añade cada resultado con `map2`. Solo `of` y `map2` son distintos."
+        "en": "About the first list, `maybe` just says \"nothing\", and `checked` says which texts were bad: `['a', 'b']`. About the second, both say `[12, 7]`. What they share is the walk: begin with `of([])` and put in one result after another with `map2`. It's only in `of` and `map2` that they differ.",
+        "es": "De la primera lista, `maybe` dice simplemente «nada», y `checked` dice qué textos estaban mal: `['a', 'b']`. De la segunda, los dos dicen `[12, 7]`. Lo que comparten es el recorrido: empieza con `of([])` y mete un resultado tras otro con `map2`. Solo se diferencian en `of` y `map2`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives nothing for the first list. Gives the two wrong texts in order. Gives the numbers for the second list. Names the walk as the common part.",
-        "es": "Una respuesta completa cumple cuatro criterios. No da nada con la primera lista. Da los dos textos incorrectos en orden. Da los números con la segunda lista. Nombra el recorrido como la parte común."
+        "en": "A complete answer does four things. You say what `maybe` makes of the first list. You find all the bad texts, in their order. You say what they both make of the good list. You point at the part of the code that they share.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué hace `maybe` con la primera lista. Encuentras todos los textos malos, en su orden. Dices qué hacen ambos con la lista buena. Señalas la parte del código que comparten."
       },
       "fixtures": [
         "M28-WRONG-TEXT-COUNT",
@@ -7175,8 +7175,8 @@
       ],
       "hints": [
         {
-          "en": "The walk does not know what a failure means.",
-          "es": "El recorrido no sabe qué significa un fallo."
+          "en": "The walk doesn't know what a mistake means. Who does?",
+          "es": "El recorrido no sabe qué significa un fallo. ¿Quién lo sabe?"
         }
       ]
     },
@@ -7203,16 +7203,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A version of `traverse` adds each new value at the start: `[next, ...done]`. Say if it compiles. Test the law `traverse(app, list, of)` = `of(list)` for `[]`, `[1]`, `[1, 1]` and `[1, 2]`. Say which lists find the mistake.",
-        "es": "Una versión de `traverse` añade cada valor nuevo al principio: `[next, ...done]`. Di si compila. Prueba la ley `traverse(app, list, of)` = `of(list)` con `[]`, `[1]`, `[1, 1]` y `[1, 2]`. Di qué listas encuentran el error."
+        "en": "Somebody's version of `traverse` puts each new value at the front: `[next, ...done]`. Does it compile? The law says that `traverse(app, list, of)` = `of(list)`. Try it on `[]`, on `[1]`, on `[1, 1]` and on `[1, 2]`. Which of these lists notice that something is wrong?",
+        "es": "La versión de alguien de `traverse` pone cada valor nuevo delante: `[next, ...done]`. ¿Compila? La ley dice que `traverse(app, list, of)` = `of(list)`. Pruébala con `[]`, con `[1]`, con `[1, 1]` y con `[1, 2]`. ¿Cuáles de estas listas se dan cuenta de que algo va mal?"
       },
       "solution": {
-        "en": "It compiles, because the type does not speak about order. For `[]`, `[1]` and `[1, 1]` the reverse list is equal to the list, so the law seems true. For `[1, 2]` the result has `[2, 1]`. A test needs a list with two different values.",
-        "es": "Compila, porque el tipo no habla del orden. Con `[]`, `[1]` y `[1, 1]` la lista invertida es igual a la lista, así que la ley parece verdad. Con `[1, 2]` el resultado tiene `[2, 1]`. Una prueba necesita una lista con dos valores distintos."
+        "en": "It compiles, because a list in the wrong order is still a list. `[]`, `[1]` and `[1, 1]` are the same from the front and from behind, so with them the law seems to hold. Only `[1, 2]` comes out as `[2, 1]`. If you want to test an order, take at least two different values.",
+        "es": "Compila, porque una lista en el orden equivocado sigue siendo una lista. `[]`, `[1]` y `[1, 1]` son iguales por delante y por detrás, así que con ellas la ley parece cumplirse. Solo `[1, 2]` sale como `[2, 1]`. Si quieres probar un orden, toma al menos dos valores distintos."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Says that the version compiles. Finds the lists that are equal to their reverse. Finds the mistake with `[1, 2]`. Asks for two different values in a test.",
-        "es": "Una respuesta completa cumple cuatro criterios. Dice que la versión compila. Encuentra las listas iguales a su inversa. Encuentra el error con `[1, 2]`. Pide dos valores distintos en una prueba."
+        "en": "A complete answer does four things. You say what the compiler thinks of this version. You spot the lists that look the same from behind. You find a list that reveals the mistake. You say what a good test list must have.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices qué opina el compilador de esta versión. Descubres las listas que se ven igual por detrás. Encuentras la lista que revela el error. Dices cómo debe ser la lista para que la prueba sirva de algo."
       },
       "fixtures": [
         "M28-ORDER-LISTS-THAT-FIND",
@@ -7220,8 +7220,8 @@
       ],
       "hints": [
         {
-          "en": "Which lists are equal to their reverse?",
-          "es": "¿Qué listas son iguales a su inversa?"
+          "en": "Read each list from right to left. Do you notice a difference?",
+          "es": "Lee cada lista de derecha a izquierda. ¿Notas alguna diferencia?"
         }
       ]
     },

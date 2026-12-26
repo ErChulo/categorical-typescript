@@ -124,16 +124,16 @@
   },
   "objectives": [
     {
-      "en": "Change a list of optional values into an optional list.",
-      "es": "Convertir una lista de valores opcionales en una lista opcional."
+      "en": "Turn a list of \"perhaps\" into one \"perhaps\" with a list inside.",
+      "es": "Convertir una lista de «quizás» en un solo «quizá» con una lista dentro."
     },
     {
-      "en": "Write one `traverse` for two applicatives.",
-      "es": "Escribir un `traverse` para dos aplicativos."
+      "en": "Write a single `traverse` that serves two different readers.",
+      "es": "Escribir un solo `traverse` que sirva a dos lectores distintos."
     },
     {
-      "en": "Compare `map` and `traverse`.",
-      "es": "Comparar `map` y `traverse`."
+      "en": "Tell when you want `map` and when you want `traverse`.",
+      "es": "Distinguir cuándo quieres `map` y cuándo quieres `traverse`."
     }
   ],
   "sections": [
@@ -144,32 +144,32 @@
       },
       "paragraphs": [
         {
-          "en": "One amount in a list of 200 is not a number. Must the other 199 people get their money today? This rule gives a clear answer.",
-          "es": "Un importe de una lista de 200 no es un número. ¿Deben cobrar hoy las otras 199 personas? Esta regla da una respuesta clara."
+          "en": "There are 200 amounts to be paid today, and one of them reads \"12o\" with a letter at the end. Do the other 199 people get their money? You could argue either way. This office has made up its mind.",
+          "es": "Hoy hay que pagar 200 importes, y en uno de ellos pone «12o», con una letra al final. ¿Cobran las otras 199 personas? Se podría defender lo uno y lo otro. Esta oficina lo tiene decidido."
         },
         {
           "en": "The rule (fictional): \"The office sends a list of amounts as texts. An amount is from 1 to 12 digits. If all are correct, pay the list. If one is wrong, pay nothing. The payment program needs only the list or nothing. The office also needs all the wrong texts.\"",
-          "es": "La regla (ficticia): «La oficina envía una lista de importes como textos. Un importe tiene de 1 a 12 cifras. Si todos son correctos, paga la lista. Si uno es incorrecto, no pagues nada. El programa de pagos necesita solo la lista o nada. La oficina necesita también todos los textos incorrectos»."
+          "es": "La regla (ficticia): «La oficina envía una lista de importes como textos. Un importe tiene de 1 a 12 cifras. Si todos son correctos, paga la lista. Si uno está mal, no pagues nada. El programa de pagos solo necesita la lista o nada. La oficina necesita además todos los textos equivocados»."
         },
         {
-          "en": "The walk over the list is the same for the two readers. The result for a wrong text is different.",
-          "es": "El recorrido de la lista es el mismo para los dos lectores. El resultado de un texto incorrecto es distinto."
+          "en": "So there are two readers. Both want one answer for the whole list, and not 200 little ones. They only differ in what they want to hear when something is wrong.",
+          "es": "Así que hay dos lectores. Los dos quieren una sola respuesta para la lista entera, y no 200 pequeñas. Solo se diferencian en lo que quieren oír cuando algo está mal."
         }
       ]
     },
     {
       "heading": {
-        "en": "Stop at the first wrong text",
-        "es": "Para en el primer texto incorrecto"
+        "en": "A loop for each reader",
+        "es": "Un bucle para cada lector"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is a loop that returns `undefined` at the first wrong text. A second loop collects the wrong texts. The two are short and correct.",
-          "es": "La solución simple es un bucle que devuelve `undefined` en el primer texto incorrecto. Un segundo bucle reúne los textos incorrectos. Los dos son cortos y correctos."
+          "en": "For the payment program, a loop goes through the texts and gives up with `undefined` at the first bad one. For the office, a second loop collects the bad ones. Both are short, and both are correct.",
+          "es": "Para el programa de pagos, un bucle recorre los textos y se rinde con `undefined` en el primero que está mal. Para la oficina, un segundo bucle reúne los que están mal. Los dos son cortos, y los dos son correctos."
         },
         {
-          "en": "The two loops must agree about what is wrong and about the order. If you use `map` in place of a loop, you get a list with holes, `(number | undefined)[]`, and not one answer.",
-          "es": "Los dos bucles deben concordar sobre qué es incorrecto y sobre el orden. Si usas `map` en lugar de un bucle, recibes una lista con huecos, `(number | undefined)[]`, y no una sola respuesta."
+          "en": "They'd better stay in agreement, though, about what counts as bad. And what if you just use `map`? Then you get `(number | undefined)[]`, a list with holes in it. That's 200 answers, and somebody still has to look through them all before a single cent goes out.",
+          "es": "Eso sí, más vale que sigan de acuerdo sobre lo que cuenta como malo. ¿Y si usas simplemente `map`? Entonces obtienes `(number | undefined)[]`, una lista con agujeros. Son 200 respuestas, y alguien tiene que mirarlas todas antes de que salga un solo céntimo."
         }
       ],
       "predict": {
@@ -185,8 +185,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The text `x` is wrong, so the loop stops there. It does not look at the other texts.",
-              "es": "El texto `x` es incorrecto, así que el bucle se detiene ahí. No mira los otros textos."
+              "en": "Right. The very first text is bad, and with that the matter is settled. It never sees the others.",
+              "es": "Eso es. Ya el primer texto está mal, y con eso el asunto queda resuelto. A los demás no llega a verlos."
             }
           },
           {
@@ -196,8 +196,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The rule says: if one is wrong, pay nothing. A list with only the correct amounts breaks the rule.",
-              "es": "La regla dice: si uno es incorrecto, no pagues nada. Una lista con solo los importes correctos rompe la regla."
+              "en": "That would mean paying the good ones and quietly leaving out the rest. The rule doesn't want that: if one is wrong, nobody is paid.",
+              "es": "Eso sería pagar los buenos y dejar fuera a los demás sin decir nada. La regla no quiere eso: si uno está mal, no cobra nadie."
             }
           }
         ]
@@ -205,27 +205,27 @@
     },
     {
       "heading": {
-        "en": "Traverse",
-        "es": "Traverse"
+        "en": "Turn the layers inside out",
+        "es": "Da la vuelta a las capas"
       },
       "paragraphs": [
         {
-          "en": "`map` with a function `A → F<B>` gives a list of `F<B>`. `traverse` gives one `F` with the full list in it: `F<readonly B[]>`. The two layers change places.",
-          "es": "`map` con una función `A → F<B>` da una lista de `F<B>`. `traverse` da un solo `F` con la lista completa dentro: `F<readonly B[]>`. Las dos capas cambian de lugar."
+          "en": "With `map`, you have a list, and in it, for each text, a box that may be empty. What you want is one box, and in it the list. The layers have to change places: `F<readonly B[]>` in place of a list of `F<B>`. That's what **traverse** does.",
+          "es": "Con `map` tienes una lista y, dentro, para cada texto, una caja que puede estar vacía. Lo que quieres es una sola caja y, dentro, la lista. Las capas tienen que intercambiarse: `F<readonly B[]>` en lugar de una lista de `F<B>`. Eso es lo que hace **traverse** («recorrer»)."
         },
         {
-          "en": "To do this, `traverse` needs two operations of `F`: `of([])` for the empty list, and `map2` to add one element. This is an applicative (lesson 25.1). The loop starts with `of([])` and adds each result in order.",
-          "es": "Para hacerlo, `traverse` necesita dos operaciones de `F`: `of([])` para la lista vacía, y `map2` para añadir un elemento. Es un aplicativo (lección 25.1). El bucle empieza con `of([])` y añade cada resultado en orden."
+          "en": "How does it manage? Begin with an empty list in a good box: `of([])`. Then go through the texts, and each time put the box with the list so far and the box with the new value together, with `map2`. If one of the two is empty, the result is empty, and it stays like that to the end. So all we need is `of` and `map2`. That's an applicative, from lesson 25.1.",
+          "es": "¿Cómo lo consigue? Empieza con una lista vacía en una caja buena: `of([])`. Después recorre los textos, y cada vez junta, con `map2`, la caja que lleva la lista hecha hasta ahora y la caja con el valor nuevo. Si una de las dos está vacía, el resultado está vacío, y así se queda hasta el final. Así que solo hacen falta `of` y `map2`. Es un aplicativo, de la lección 25.1."
         },
         {
-          "en": "The table `Kinds<A>` is the technique of lesson 21.2. It has one row for \"a value or nothing\" and one row for \"a value or a list of errors\". So one `traverse` serves the payment program and the office.",
-          "es": "La tabla `Kinds<A>` es la técnica de la lección 21.2. Tiene una fila para «un valor o nada» y una fila para «un valor o una lista de errores». Por eso un solo `traverse` sirve al programa de pagos y a la oficina."
+          "en": "And here comes the best part. `traverse` doesn't know what a \"box\" is. It asks the applicative. Give it `maybe`, and you have the answer for the payment program. Give it `checked`, which collects errors, and you have the one for the office. It's one walk with two readers. (The table `Kinds<A>` is the trick from lesson 21.2, with a row for each kind of box.)",
+          "es": "Y ahora viene lo mejor. `traverse` no sabe qué es una «caja». Se lo pregunta al aplicativo. Dale `maybe`, y tienes la respuesta para el programa de pagos. Dale `checked`, que reúne errores, y tienes la de la oficina. Es un solo recorrido con dos lectores. (La tabla `Kinds<A>` es el truco de la lección 21.2, con una fila para cada clase de caja)."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The same function `f` checks each text. `map` leaves one answer for each text. `traverse` puts the list inside, so there is one answer for the full list.",
-          "es": "La misma función `f` comprueba cada texto. `map` deja una respuesta para cada texto. `traverse` pone la lista dentro, así que hay una sola respuesta para la lista completa."
+          "en": "The same `f` checks each text. With `map` you're left with one answer for each. With `traverse` the list goes into the box, and there's one answer for all.",
+          "es": "La misma `f` comprueba cada texto. Con `map` te queda una respuesta para cada uno. Con `traverse` la lista entra en la caja, y hay una respuesta para todos."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -288,8 +288,8 @@
         },
         "check": {
           "question": {
-            "en": "The list has 200 texts. How many answers does the payment program receive from `traverse`?",
-            "es": "La lista tiene 200 textos. ¿Cuántas respuestas recibe de `traverse` el programa de pagos?"
+            "en": "There are 200 texts in the list. How many answers does the payment program get from `traverse`?",
+            "es": "En la lista hay 200 textos. ¿Cuántas respuestas recibe de `traverse` el programa de pagos?"
           },
           "options": [
             {
@@ -299,8 +299,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "It is the full list or nothing, and this is what the rule asks for.",
-                "es": "Es la lista completa o nada, y eso es lo que pide la regla."
+                "en": "Right. Either here's your list, or there's nothing. That's just what the rule wants.",
+                "es": "Eso es. O aquí tienes tu lista, o no hay nada. Es justo lo que quiere la regla."
               }
             },
             {
@@ -310,8 +310,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the result of `map`. Then the program must look at each answer before it can pay.",
-                "es": "Este es el resultado de `map`. Entonces el programa debe mirar cada respuesta antes de poder pagar."
+                "en": "That's `map`. Then the program would have to look at each of them before it could pay.",
+                "es": "Eso es `map`. Entonces el programa tendría que mirar cada una antes de poder pagar."
               }
             }
           ]
@@ -320,21 +320,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Nothing lost, nothing swapped",
+        "es": "Nada perdido, nada cambiado de sitio"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the function and the applicative use the same row of the table. It does not check the order or the length of the list.",
-          "es": "El compilador comprueba que la función y el aplicativo usen la misma fila de la tabla. No comprueba el orden ni la longitud de la lista."
+          "en": "The compiler checks that your function and the applicative talk about the same kind of box. It doesn't notice if a value goes missing on the way, or if the list comes out back to front.",
+          "es": "El compilador comprueba que tu función y el aplicativo hablen de la misma clase de caja. No se da cuenta si por el camino se pierde un valor o si la lista sale al revés."
         },
         {
-          "en": "The tests sample a correct list, an empty list and a list with two wrong texts, with the two applicatives.",
-          "es": "Las pruebas muestrean una lista correcta, una lista vacía y una lista con dos textos incorrectos, con los dos aplicativos."
+          "en": "So the tests try a good list, an empty one, and one with two bad texts, each with both applicatives. The last one says: if nothing can fail, then nothing may change.",
+          "es": "Así que las pruebas usan una lista buena, una vacía y una con dos textos malos, cada una con los dos aplicativos. La última dice: si nada puede fallar, nada puede cambiar."
         },
         {
-          "en": "A proof by induction on the list: for the empty list, the result is `of([])`. Assume that after `n` elements the result holds the first `n` values in order. `map2` adds the next value at the end when both are present. So a present result always has all the values, in order and with the same length.",
-          "es": "Una demostración por inducción sobre la lista: con la lista vacía, el resultado es `of([])`. Supón que después de `n` elementos el resultado tiene los primeros `n` valores en orden. `map2` añade el valor siguiente al final cuando los dos están presentes. Por eso un resultado presente tiene siempre todos los valores, en orden y con la misma longitud."
+          "en": "The proof goes along the list, one step at a time. At the start, the box holds the empty list, which is right. Suppose that after some steps it holds all the values so far, in order. Then `map2` puts the next one at the end, if both boxes are full. So that's right too, and so on to the last text. If there's a list in the box at the end, it's complete, and it's in order.",
+          "es": "La demostración va por la lista, paso a paso. Al principio, la caja contiene la lista vacía, y es correcto. Supón que después de unos pasos contiene todos los valores vistos hasta ahora, en orden. Entonces `map2` pone el siguiente al final, si las dos cajas están llenas. Así que también es correcto, y así hasta el último texto. Si al final hay una lista en la caja, está completa y en orden."
         }
       ],
       "evidence": [
@@ -346,8 +346,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare two loops with one traverse.",
-      "es": "Continúa en pension-lab. Compara dos bucles con un traverse."
+      "en": "In `pension-lab`, let one walk answer both the payment program and the office.",
+      "es": "En `pension-lab`, haz que un solo recorrido responda al programa de pagos y a la oficina."
     },
     "steps": [
       {
@@ -355,7 +355,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -364,8 +364,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two loops use the same check.",
-          "es": "Dos bucles usan la misma comprobación."
+          "en": "Two loops, two readers, and the check that both have to share.",
+          "es": "Dos bucles, dos lectores, y la comprobación que tienen que compartir."
         }
       },
       {
@@ -373,8 +373,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "One traverse serves the two readers.",
-          "es": "Un traverse sirve a los dos lectores."
+          "en": "Find the loop: there's a single one, in `traverse`. Above it are the two kinds of box, and below it the two readers, `payable` and `reviewed`.",
+          "es": "Busca el bucle: hay uno solo, en `traverse`. Encima están las dos clases de caja y, debajo, los dos lectores, `payable` y `reviewed`."
         }
       },
       {
@@ -382,8 +382,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors.",
-          "es": "Las dos líneas marcadas son errores esperados."
+          "en": "Two errors on purpose. In the second, somebody mixes up the boxes.",
+          "es": "Dos errores a propósito. En el segundo, alguien confunde las cajas."
         }
       },
       {
@@ -391,8 +391,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test is a law of traverse.",
-          "es": "La última prueba es una ley de traverse."
+          "en": "The last test is a law of `traverse`: if nothing can fail, nothing changes.",
+          "es": "La última prueba es una ley de `traverse`: si nada puede fallar, no cambia nada."
         }
       },
       {
@@ -400,8 +400,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -420,34 +420,34 @@
     {
       "id": "M28.L2.P1",
       "question": {
-        "en": "What are the types of `['5', 'x'].map(f)` and `traverse<'maybe', string, number>(maybe, ['5', 'x'], f)`, if `f` gives a `{ value: number } | undefined`? What are the values?",
-        "es": "¿Cuáles son los tipos de `['5', 'x'].map(f)` y `traverse<'maybe', string, number>(maybe, ['5', 'x'], f)`, si `f` da un `{ value: number } | undefined`? ¿Cuáles son los valores?"
+        "en": "Say `f` gives `{ value: number } | undefined`. Compare `['5', 'x'].map(f)` with `traverse<'maybe', string, number>(maybe, ['5', 'x'], f)`. What are the types, and what are the values?",
+        "es": "Digamos que `f` da `{ value: number } | undefined`. Compara `['5', 'x'].map(f)` con `traverse<'maybe', string, number>(maybe, ['5', 'x'], f)`. ¿Cuáles son los tipos y cuáles los valores?"
       },
       "answer": {
-        "en": "`map` has the type `({ value: number } | undefined)[]` and gives `[{ value: 5 }, undefined]`. `traverse` has the type `{ value: readonly number[] } | undefined` and gives `undefined`.",
-        "es": "`map` tiene el tipo `({ value: number } | undefined)[]` y da `[{ value: 5 }, undefined]`. `traverse` tiene el tipo `{ value: readonly number[] } | undefined` y da `undefined`."
+        "en": "`map` gives a list of boxes, `({ value: number } | undefined)[]`, and here that's `[{ value: 5 }, undefined]`. `traverse` gives one box with a list, `{ value: readonly number[] } | undefined`, and here it's `undefined`, because of the `x`.",
+        "es": "`map` da una lista de cajas, `({ value: number } | undefined)[]`, y aquí es `[{ value: 5 }, undefined]`. `traverse` da una sola caja con una lista, `{ value: readonly number[] } | undefined`, y aquí es `undefined`, por culpa de la `x`."
       }
     },
     {
       "id": "M28.L2.P2",
       "question": {
-        "en": "A colleague changes `[...done, next]` to `[next, ...done]`. Does the code compile? Which test fails?",
-        "es": "Una persona del equipo cambia `[...done, next]` por `[next, ...done]`. ¿Compila el código? ¿Qué prueba falla?"
+        "en": "Somebody on your team turns `[...done, next]` into `[next, ...done]`. \"Same type,\" they say. Does it compile, and which tests don't agree?",
+        "es": "Alguien de tu equipo cambia `[...done, next]` por `[next, ...done]`. «El mismo tipo», dice. ¿Compila, y qué pruebas no están de acuerdo?"
       },
       "answer": {
-        "en": "It compiles, because the two lists have the same type. The amounts come in the opposite order. The first test and the last test fail.",
-        "es": "Compila, porque las dos listas tienen el mismo tipo. Los importes salen en el orden contrario. Fallan la primera prueba y la última."
+        "en": "It compiles, and it is the same type. But all the amounts now come out back to front. The first test and the last one fail. If the payments went out in that order, everybody would get somebody else's money.",
+        "es": "Compila, y es el mismo tipo. Pero ahora todos los importes salen al revés. Fallan la primera prueba y la última. Si los pagos se hicieran en ese orden, cada cual cobraría el dinero de otra persona."
       }
     },
     {
       "id": "M28.L2.P3",
       "question": {
-        "en": "New fictional rule: \"The office also wants the position of each wrong text, from 1.\" What do you change? Does `traverse` change?",
-        "es": "Regla ficticia nueva: «La oficina quiere también la posición de cada texto incorrecto, desde 1». ¿Qué cambias? ¿Cambia `traverse`?"
+        "en": "A new fictional rule: \"The office also wants the position of each wrong text, from 1.\" What do you change? Do you have to touch `traverse`?",
+        "es": "Una nueva regla ficticia: «La oficina quiere también la posición de cada texto equivocado, desde 1». ¿Qué cambias? ¿Tienes que tocar `traverse`?"
       },
       "answer": {
-        "en": "Give `traverse` a list of pairs: `texts.map((text, i) => ({ text, position: i + 1 }))`. The function for one item then makes the error `${position}: ${text}`. For `['x', '700', '-1']` the errors are `1: x` and `3: -1`. `traverse` and the applicatives do not change. The third test must change: the expected errors are now `['1: x', '3: -1']` and not `wrongTexts(texts)`.",
-        "es": "Da a `traverse` una lista de pares: `texts.map((text, i) => ({ text, position: i + 1 }))`. Entonces la función de un elemento crea el error `${position}: ${text}`. Con `['x', '700', '-1']` los errores son `1: x` y `3: -1`. `traverse` y los aplicativos no cambian. La tercera prueba debe cambiar: los errores esperados son ahora `['1: x', '3: -1']` y no `wrongTexts(texts)`."
+        "en": "No. Give it richer things to walk through: `texts.map((text, i) => ({ text, position: i + 1 }))`. The function for a single item can then say `${position}: ${text}`. For `['x', '700', '-1']` you get `1: x` and `3: -1`. In the third test, the expected errors are now `['1: x', '3: -1']`, where it used to say `wrongTexts(texts)`.",
+        "es": "No. Dale cosas más ricas que recorrer: `texts.map((text, i) => ({ text, position: i + 1 }))`. La función para un solo elemento puede decir entonces `${position}: ${text}`. Con `['x', '700', '-1']` obtienes `1: x` y `3: -1`. En la tercera prueba, los errores esperados son ahora `['1: x', '3: -1']`, donde antes ponía `wrongTexts(texts)`."
       }
     }
   ]

@@ -121,16 +121,16 @@
   },
   "objectives": [
     {
-      "en": "Write one walk for a structure and use it with many monoids.",
-      "es": "Escribir un recorrido de una estructura y usarlo con muchos monoides."
+      "en": "Write the walk through a structure once, and ask it many different questions.",
+      "es": "Escribir una sola vez el recorrido de una estructura y hacerle muchas preguntas distintas."
     },
     {
-      "en": "Compose the walks of two structures.",
-      "es": "Componer los recorridos de dos estructuras."
+      "en": "Build the walk through a nested structure out of two small ones.",
+      "es": "Construir el recorrido de una estructura anidada a partir de dos pequeños."
     },
     {
-      "en": "Say when the order of the elements changes the result.",
-      "es": "Decir cuándo el orden de los elementos cambia el resultado."
+      "en": "Say when it matters in which order you visit the elements.",
+      "es": "Decir cuándo importa en qué orden visitas los elementos."
     }
   ],
   "sections": [
@@ -141,38 +141,38 @@
       },
       "paragraphs": [
         {
-          "en": "You go through a full archive to find a sum. Then somebody asks for the number of payments. Must you go again?",
-          "es": "Recorres un archivo completo para hallar una suma. Después alguien pide el número de pagos. ¿Debes recorrerlo otra vez?"
+          "en": "You've gone down to the cellar and through the whole archive, folder by folder, to add up all the payments. Dusty and proud, you come back up. \"Great,\" says somebody, \"and how many payments were there?\" Down you go again. And after that they'd like to know the largest one.",
+          "es": "Has bajado al sótano y has recorrido el archivo entero, carpeta por carpeta, para sumar todos los pagos. Vuelves a subir con polvo hasta en las cejas y con la cabeza muy alta. «Estupendo», dice alguien, «¿y cuántos pagos había?». Otra vez abajo. Y después querrán saber cuál era el más grande."
         },
         {
           "en": "The rule (fictional): \"The archive has a list of years. Each year has a list of payments in cents. Show the sum of all the payments, the number of payments and the largest payment. If there are no payments, the largest is 0.\"",
           "es": "La regla (ficticia): «El archivo tiene una lista de años. Cada año tiene una lista de pagos en céntimos. Muestra la suma de todos los pagos, el número de pagos y el pago más grande. Si no hay pagos, el más grande es 0»."
         },
         {
-          "en": "There are three calculations, and the walk over the archive is the same for all three.",
-          "es": "Hay tres cálculos, y el recorrido del archivo es el mismo en los tres."
+          "en": "There are three questions, but the way through the cellar is the same every time. Couldn't you write down the way once, and take a different question along each time?",
+          "es": "Son tres preguntas, pero el camino por el sótano es siempre el mismo. ¿No podrías escribir el camino una vez y llevarte cada vez una pregunta distinta?"
         }
       ]
     },
     {
       "heading": {
-        "en": "Two loops, three variables",
-        "es": "Dos bucles, tres variables"
+        "en": "All three on the same trip",
+        "es": "Las tres en el mismo viaje"
       },
       "paragraphs": [
         {
-          "en": "The simple solution writes two nested loops and keeps three variables. For one report it is fast and clear.",
-          "es": "La solución simple escribe dos bucles, uno dentro del otro, y guarda tres variables. Con un solo informe es rápida y clara."
+          "en": "Two loops, one inside the other, and three variables that you update on the way. It's fast and clear, and you only go down once. For this one report, that's fine.",
+          "es": "Dos bucles, uno dentro de otro, y tres variables que vas actualizando por el camino. Es rápido y claro, y solo bajas una vez. Para este informe está bien."
         },
         {
-          "en": "If the archive later also has months, each report needs a third loop. If a new calculation comes, you write the two loops again.",
-          "es": "Si más tarde el archivo tiene también meses, cada informe necesita un tercer bucle. Si llega un cálculo nuevo, escribes otra vez los dos bucles."
+          "en": "But the way and the questions are now knotted together. If the archive gets months one day, you have to add a third loop to every report you've ever written. And for each new question, you write the loops all over again.",
+          "es": "Pero el camino y las preguntas han quedado hechos un nudo. Si algún día el archivo tiene meses, tendrás que añadir un tercer bucle a todos los informes que hayas escrito. Y para cada pregunta nueva vuelves a escribir los bucles enteros."
         }
       ],
       "predict": {
         "question": {
-          "en": "The archive has three years with the payments `[500, 700]`, `[]` and `[900]`. Which number of payments does the report show?",
-          "es": "El archivo tiene tres años con los pagos `[500, 700]`, `[]` y `[900]`. ¿Qué número de pagos muestra el informe?"
+          "en": "There are three years in the archive, with the payments `[500, 700]`, `[]` and `[900]`. How many payments does the report count?",
+          "es": "En el archivo hay tres años, con los pagos `[500, 700]`, `[]` y `[900]`. ¿Cuántos pagos cuenta el informe?"
         },
         "options": [
           {
@@ -182,8 +182,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The inner loop does not run for the empty year, so that year adds nothing.",
-              "es": "El bucle interior no se ejecuta en el año vacío, así que ese año no añade nada."
+              "en": "Right. In the year without payments, the inner loop has nothing to do, so it adds nothing.",
+              "es": "Eso es. En el año sin pagos, el bucle de dentro no tiene nada que hacer, así que no añade nada."
             }
           },
           {
@@ -193,8 +193,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "An empty year is a year, but it has no payment to count.",
-              "es": "Un año vacío es un año, pero no tiene ningún pago que contar."
+              "en": "You've counted the empty year. It's a year, but there's no payment in it.",
+              "es": "Has contado el año vacío. Es un año, pero dentro no hay ningún pago."
             }
           }
         ]
@@ -202,27 +202,27 @@
     },
     {
       "heading": {
-        "en": "Foldable",
-        "es": "Foldable"
+        "en": "The way here, the question there",
+        "es": "El camino por un lado, la pregunta por otro"
       },
       "paragraphs": [
         {
-          "en": "A `Fold<S, A>` is a walk: it visits each `A` in a structure `S`. It receives a monoid (an empty value and an associative operation, module 22) and a function from `A` to the monoid. It gives one combined value.",
-          "es": "Un `Fold<S, A>` es un recorrido: visita cada `A` en una estructura `S`. Recibe un monoide (un valor vacío y una operación asociativa, módulo 22) y una función de `A` al monoide. Da un valor combinado."
+          "en": "A `Fold<S, A>` is a way through a structure `S` that passes by every `A`. You give it two things to take along: a monoid, which says how to put two results together and what to say when there's nothing, and a function that turns each `A` into a little result. What you get back is one combined result. Something that you can walk through like this is called **foldable**.",
+          "es": "Un `Fold<S, A>` es un camino por una estructura `S` que pasa por todas las `A`. Le das dos cosas para el viaje: un monoide, que dice cómo juntar dos resultados y qué decir cuando no hay nada, y una función que convierte cada `A` en un pequeño resultado. Lo que recibes es un solo resultado combinado. A algo que se puede recorrer así se le llama **plegable** (en inglés, «foldable»)."
         },
         {
-          "en": "Two walks compose. `inside(years, payments)` first visits each year and then each payment in the year. You write one small walk for each level.",
-          "es": "Dos recorridos se componen. `inside(years, payments)` visita primero cada año y después cada pago del año. Escribes un recorrido pequeño para cada nivel."
+          "en": "And ways can be joined. `inside(years, payments)` walks from year to year, and in each year from payment to payment. So you describe one small way for each level, and the big one builds itself.",
+          "es": "Y los caminos se pueden unir. `inside(years, payments)` va de año en año y, dentro de cada año, de pago en pago. Así que describes un camino pequeño para cada nivel, y el grande se construye solo."
         },
         {
-          "en": "Now a report is only a monoid. The sum uses `+` and 0. The number of payments uses the same monoid with the function `() => 1`. The largest uses `Math.max` and 0, because no payment is negative.",
-          "es": "Ahora un informe es solo un monoide. La suma usa `+` y 0. El número de pagos usa el mismo monoide con la función `() => 1`. El más grande usa `Math.max` y 0, porque ningún pago es negativo."
+          "en": "What's left of a report then? Hardly more than a monoid. For the sum, it's `+` with 0. For the number of payments, it's the same monoid, but every payment counts as 1: `() => 1`. For the largest, it's `Math.max` with 0. (Why may we use 0 there? Because no payment is negative. You remember -50 and -20 from lesson 22.2.)",
+          "es": "¿Qué queda entonces de un informe? Poco más que un monoide. Para la suma, es `+` con 0. Para el número de pagos, es el mismo monoide, pero cada pago cuenta como 1: `() => 1`. Para el más grande, es `Math.max` con 0. (¿Por qué podemos usar ahí el 0? Porque ningún pago es negativo. Acuérdate de -50 y -20, en la lección 22.2)."
         }
       ],
       "figure": {
         "caption": {
-          "en": "Path 1 puts all the payments in one list and adds them. Path 2 adds each year, and then adds the years. The empty year gives 0, the empty value of the monoid.",
-          "es": "El camino 1 pone todos los pagos en una lista y los suma. El camino 2 suma cada año y después suma los años. El año vacío da 0, el valor vacío del monoide."
+          "en": "Path 1 throws all the payments on one heap and adds them up. Path 2 adds up each year and then the years. The empty year brings a 0, and that changes nothing.",
+          "es": "El camino 1 echa todos los pagos en un solo montón y los suma. El camino 2 suma cada año y después los años. El año vacío trae un 0, y eso no cambia nada."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -330,8 +330,8 @@
         ],
         "check": {
           "question": {
-            "en": "You use the monoid `largest` in place of `sum` at the two levels. What does path 2 give?",
-            "es": "Usas el monoide `largest` en lugar de `sum` en los dos niveles. ¿Qué da el camino 2?"
+            "en": "Now use `largest` where we had `sum`, on both levels. Where does path 2 end?",
+            "es": "Usa ahora `largest` donde teníamos `sum`, en los dos niveles. ¿Dónde acaba el camino 2?"
           },
           "options": [
             {
@@ -341,8 +341,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The years give 700, 0 and 900, and the largest of these is 900. Path 1 gives the same.",
-                "es": "Los años dan 700, 0 y 900, y el más grande es 900. El camino 1 da lo mismo."
+                "en": "Right. The years say 700, 0 and 900, and the largest of those is 900. Path 1 gets there too.",
+                "es": "Eso es. Los años dicen 700, 0 y 900, y el mayor es 900. El camino 1 también llega ahí."
               }
             },
             {
@@ -352,8 +352,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "This is the largest sum of a year. It uses `sum` in the years and `largest` after it, so these are two different monoids.",
-                "es": "Esta es la suma anual más grande. Usa `sum` en los años y `largest` después, así que son dos monoides distintos."
+                "en": "That's the best year, not the largest payment. You've added up inside the years and only then looked for the largest. Those are two different monoids.",
+                "es": "Ese es el mejor año, no el pago más grande. Has sumado dentro de los años y solo después has buscado el mayor. Son dos monoides distintos."
               }
             }
           ]
@@ -374,21 +374,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "One heap or several",
+        "es": "Un montón o varios"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the function gives a value of the monoid. It does not check that the operation is associative. Subtraction compiles, and its result depends on the groups.",
-          "es": "El compilador comprueba que la función dé un valor del monoide. No comprueba que la operación sea asociativa. La resta compila, y su resultado depende de los grupos."
+          "en": "The compiler checks that the function makes the kind of thing that the monoid works with. It doesn't check that it really is a monoid. Subtraction gets through, and then the result depends on how you bundle.",
+          "es": "El compilador comprueba que la función haga la clase de cosa con la que trabaja el monoide. No comprueba que sea un monoide de verdad. La resta pasa, y entonces el resultado depende de cómo agrupes."
         },
         {
-          "en": "The tests sample three years, one of them with no payments. A test with texts shows the order of the visits.",
-          "es": "Las pruebas muestrean tres años, uno de ellos sin pagos. Una prueba con textos muestra el orden de las visitas."
+          "en": "The tests use three years, one of them empty. And there's a neat trick in there: if you let the walk collect texts, you can read off in which order it went by.",
+          "es": "Las pruebas usan tres años, uno de ellos vacío. Y hay un truco muy apañado: si haces que el recorrido vaya juntando textos, puedes leer en qué orden ha pasado."
         },
         {
-          "en": "A proof about the composed walk: the inner walk gives the combination of one year. The outer walk combines these values in the order of the years. The empty value of each year changes nothing (identity law). By this law and by associativity, this is equal to one combination of all the payments in order. So the two levels give the same result as one flat list.",
-          "es": "Una demostración sobre el recorrido compuesto: el recorrido interior da la combinación de un año. El recorrido exterior combina estos valores en el orden de los años. El valor vacío de cada año no cambia nada (ley de identidad). Por esta ley y por asociatividad, esto es igual a una combinación de todos los pagos en orden. Por eso los dos niveles dan el mismo resultado que una lista plana."
+          "en": "Why does walking in two levels give the same as one big heap? Each year is combined by itself, and then the years are combined in their order. Associativity says that the bundles don't matter. The identity law says that the `empty` of each year doesn't matter. Take away both, and all that's left is one long row of payments.",
+          "es": "¿Por qué recorrer en dos niveles da lo mismo que un solo montón? Cada año se combina por su cuenta, y después se combinan los años en su orden. La asociatividad dice que da igual cómo se agrupe. La ley de la identidad dice que el `empty` de cada año no importa. Quita las dos cosas, y lo que queda es una sola fila larga de pagos."
         }
       ],
       "evidence": [
@@ -400,8 +400,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare nested loops with a composed walk.",
-      "es": "Continúa en pension-lab. Compara bucles anidados con un recorrido compuesto."
+      "en": "In `pension-lab`, untie the knot: one way through the archive, and three questions.",
+      "es": "En `pension-lab`, deshaz el nudo: un camino por el archivo y tres preguntas."
     },
     "steps": [
       {
@@ -409,7 +409,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -418,8 +418,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The walk and the three calculations are together.",
-          "es": "El recorrido y los tres cálculos están juntos."
+          "en": "The way and all three questions in one function.",
+          "es": "El camino y las tres preguntas en una sola función."
         }
       },
       {
@@ -427,8 +427,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "There is one walk, and each result has its own monoid.",
-          "es": "Hay un recorrido, y cada resultado tiene su propio monoide."
+          "en": "`list` is the way through any list. `paymentsOf` goes from a year to its payments, and `inside` joins the two. In `report`, count the monoids.",
+          "es": "`list` es el camino por cualquier lista. `paymentsOf` va de un año a sus pagos, e `inside` une los dos. En `report`, cuenta los monoides."
         }
       },
       {
@@ -436,8 +436,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "One line is an expected error. `notMonoid` compiles.",
-          "es": "Una línea es un error esperado. `notMonoid` compila."
+          "en": "An error on purpose. And `notMonoid`, which compiles and isn't one.",
+          "es": "Un error a propósito. Y `notMonoid`, que compila y no lo es."
         }
       },
       {
@@ -445,8 +445,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test is a counterexample.",
-          "es": "La última prueba es un contraejemplo."
+          "en": "The second test lets the walk write down where it has been. The last one shows what's wrong with subtraction.",
+          "es": "La segunda prueba hace que el recorrido apunte por dónde ha pasado. La última muestra qué tiene de malo la resta."
         }
       },
       {
@@ -454,8 +454,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -474,34 +474,34 @@
     {
       "id": "M28.L1.P1",
       "question": {
-        "en": "Which monoid and which function give the answer to: \"Is there a payment of more than 800 cents?\"",
-        "es": "¿Qué monoide y qué función responden a: «¿Hay un pago de más de 800 céntimos?»?"
+        "en": "\"Is there any payment of more than 800 cents?\" Which monoid and which function do you take along for this question?",
+        "es": "«¿Hay algún pago de más de 800 céntimos?». ¿Qué monoide y qué función te llevas para esta pregunta?"
       },
       "answer": {
-        "en": "The monoid `{ empty: false, combine: (a, b) => a || b }` and the function `(payment) => payment > 800`. For the archive in the test, the result is `true`.",
-        "es": "El monoide `{ empty: false, combine: (a, b) => a || b }` y la función `(payment) => payment > 800`. Con el archivo de la prueba, el resultado es `true`."
+        "en": "The monoid for \"or\", `{ empty: false, combine: (a, b) => a || b }`, and the function `(payment) => payment > 800`. In the archive of the tests there's a payment of 900, so the answer is `true`.",
+        "es": "El monoide de la «o», `{ empty: false, combine: (a, b) => a || b }`, y la función `(payment) => payment > 800`. En el archivo de las pruebas hay un pago de 900, así que la respuesta es `true`."
       }
     },
     {
       "id": "M28.L1.P2",
       "question": {
-        "en": "Two servers each walk one half of the archive. Which property of the monoid lets you join the two results? Which property do you need if the halves can arrive in the wrong order?",
-        "es": "Dos servidores recorren cada uno una mitad del archivo. ¿Qué propiedad del monoide te permite unir los dos resultados? ¿Qué propiedad necesitas si las mitades pueden llegar en el orden incorrecto?"
+        "en": "Two people walk through half of the archive each, and then you put their results together. What must be true of the monoid? And what if they come back in the wrong order?",
+        "es": "Dos personas recorren cada una medio archivo, y después juntas sus resultados. ¿Qué tiene que cumplir el monoide? ¿Y si vuelven en el orden equivocado?"
       },
       "answer": {
-        "en": "Associativity lets you join halves in the correct order. For a wrong order you also need commutativity: `a · b = b · a`. The sum has it, and the join of texts does not.",
-        "es": "La asociatividad te permite unir las mitades en el orden correcto. Con un orden incorrecto necesitas también la conmutatividad: `a · b = b · a`. La suma la tiene, y la unión de textos no."
+        "en": "As long as you put the halves together in the right order, associativity is enough. If they may come back in any order, you also need `a · b = b · a`, which is called commutativity. A sum has it, so there it doesn't matter who's first. Joining texts doesn't have it.",
+        "es": "Mientras juntes las mitades en el orden correcto, basta con la asociatividad. Si pueden volver en cualquier orden, necesitas además `a · b = b · a`, que se llama conmutatividad. La suma la tiene, así que ahí da igual quién llegue antes. Unir textos no la tiene."
       }
     },
     {
       "id": "M28.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The archive now has countries, and each country has a list of years.\" Write the new walk. What occurs to `report`?",
-        "es": "Regla ficticia nueva: «El archivo tiene ahora países, y cada país tiene una lista de años». Escribe el recorrido nuevo. ¿Qué ocurre con `report`?"
+        "en": "A new fictional rule: \"The archive now has countries, and each country has a list of years.\" Write the new way. What happens to `report`?",
+        "es": "Una nueva regla ficticia: «El archivo tiene ahora países, y cada país tiene una lista de años». Escribe el nuevo camino. ¿Qué pasa con `report`?"
       },
       "answer": {
-        "en": "Write a walk `yearsOf: Fold<Country, Year>` with `list<Year>()` on `country.years`. The new walk is `inside(list<Country>(), inside(yearsOf, paymentsOf))`. In `report` only the walk and the type of the input change. The three monoids do not change.",
-        "es": "Escribe un recorrido `yearsOf: Fold<Country, Year>` con `list<Year>()` sobre `country.years`. El recorrido nuevo es `inside(list<Country>(), inside(yearsOf, paymentsOf))`. En `report` cambian solo el recorrido y el tipo de la entrada. Los tres monoides no cambian."
+        "en": "You need one more small way, `yearsOf: Fold<Country, Year>`, which uses `list<Year>()` on `country.years`. The big way is then `inside(list<Country>(), inside(yearsOf, paymentsOf))`. In `report`, you put in the new way and the new type of the input. The questions, all three of them, stay as they are.",
+        "es": "Necesitas un camino pequeño más, `yearsOf: Fold<Country, Year>`, que usa `list<Year>()` sobre `country.years`. El camino grande es entonces `inside(list<Country>(), inside(yearsOf, paymentsOf))`. En `report` pones el camino nuevo y el nuevo tipo de la entrada. Las preguntas, las tres, se quedan como están."
       }
     }
   ]
