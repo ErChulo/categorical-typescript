@@ -6153,12 +6153,12 @@
         {
           "id": "exp-counts",
           "title": {
-            "en": "Exponential counts and evaluation",
-            "es": "Conteos exponenciales y evaluación"
+            "en": "Count the functions, then use one",
+            "es": "Cuenta las funciones y usa una"
           },
           "prompt": {
-            "en": "Let `A = {a, b}` and `B = {0, 1}`. Give all result pairs in `B^A` and the size `|B^A|`. Write `eval` for one function, state the exponential universal property for a map `g: C × A → B`, say what the equation means, and name one fact the compiler does not prove.",
-            "es": "Sean `A = {a, b}` y `B = {0, 1}`. Da todos los pares de resultados en `B^A` y el tamaño `|B^A|`. Escribe `eval` para una función, enuncia la propiedad universal exponencial para un mapa `g: C × A → B`, di qué significa la ecuación y nombra un hecho que el compilador no demuestra."
+            "en": "Take `A = {a, b}` and `B = {0, 1}`. Write down every function in `B^A` by its two results. How many are there? Choose one of them and show what `eval` does with it. Then take any function `g: C × A → B`. What does `curry(g)` do, which equation connects it with `eval`, and what does the equation say in plain words? Finish with something about your functions that the compiler doesn't prove.",
+            "es": "Toma `A = {a, b}` y `B = {0, 1}`. Escribe todas las funciones de `B^A` por sus dos resultados. ¿Cuántas hay? Elige una y muestra qué hace `eval` con ella. Toma después una función cualquiera `g: C × A → B`. ¿Qué hace `curry(g)`, qué ecuación la relaciona con `eval` y qué dice la ecuación en palabras sencillas? Termina con algo de tus funciones que el compilador no demuestre."
           },
           "bankItemIds": [
             "B-MA02-0007"
@@ -6168,32 +6168,32 @@
               "id": "pairs",
               "points": 5,
               "text": {
-                "en": "Gives the correct count and lists all result pairs.",
-                "es": "Da el conteo correcto y enumera todos los pares de resultados."
+                "en": "You list all the functions and count them.",
+                "es": "Escribes todas las funciones y las cuentas."
               }
             },
             {
               "id": "eval",
               "points": 5,
               "text": {
-                "en": "Writes an eval function and shows how it applies a rule to an input.",
-                "es": "Escribe una función eval y muestra cómo aplica una regla a una entrada."
+                "en": "You use `eval` to apply one function to an input.",
+                "es": "Usas `eval` para aplicar una función a una entrada."
               }
             },
             {
               "id": "universal",
               "points": 5,
               "text": {
-                "en": "States the unique factor curry(g) and the universal-property equation.",
-                "es": "Enuncia el factor único curry(g) y la ecuación de la propiedad universal."
+                "en": "You write the equation for `curry(g)` and say that there's only one.",
+                "es": "Escribes la ecuación de `curry(g)` y dices que solo hay una."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Explains that both paths agree for every input and names a fact the compiler does not prove.",
-                "es": "Explica que ambos caminos coinciden para cada entrada y nombra un hecho que el compilador no demuestra."
+                "en": "You explain it in plain words, and name something that the compiler doesn't prove.",
+                "es": "La explicas en palabras sencillas y nombras algo que el compilador no demuestra."
               }
             }
           ],
@@ -6201,36 +6201,52 @@
             {
               "id": "exponential-count",
               "prompt": {
-                "en": "For `A = {a, b}` and `B = {0, 1}`, give `|B^A|` as a number.",
-                "es": "Para `A = {a, b}` y `B = {0, 1}`, da `|B^A|` como número."
+                "en": "With `A = {a, b}` and `B = {0, 1}`, how much is `|B^A|`?",
+                "es": "Con `A = {a, b}` y `B = {0, 1}`, ¿cuánto es `|B^A|`?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Choose a result for `a`, and then one for `b`. In how many ways can you do it?",
+                "es": "Elige un resultado para `a` y después uno para `b`. ¿De cuántas formas puedes hacerlo?"
+              },
+              "why": {
+                "en": "Two choices for `a` and two for `b`: 2 × 2 = 4.",
+                "es": "Dos opciones para `a` y dos para `b`: 2 × 2 = 4."
+              }
             },
             {
               "id": "eval-value",
               "prompt": {
-                "en": "Let `f(a) = 0` and `f(b) = 1`. Give `eval(f, b)`.",
-                "es": "Sean `f(a) = 0` y `f(b) = 1`. Da `eval(f, b)`."
+                "en": "A function has `f(a) = 0` and `f(b) = 1`. What does `eval(f, b)` give?",
+                "es": "Una función tiene `f(a) = 0` y `f(b) = 1`. ¿Qué da `eval(f, b)`?"
               },
               "answers": [
                 "1"
-              ]
+              ],
+              "hint": {
+                "en": "`eval` just uses the function on the input next to it.",
+                "es": "`eval` solo aplica la función a la entrada que tiene al lado."
+              },
+              "why": {
+                "en": "`eval(f, b)` is `f(b)`, and that's 1.",
+                "es": "`eval(f, b)` es `f(b)`, y eso es 1."
+              }
             }
           ]
         },
         {
           "id": "payment-rule-types",
           "title": {
-            "en": "Payment rules and types",
-            "es": "Reglas de pago y tipos"
+            "en": "A rule, or a function that makes rules",
+            "es": "Una regla, o una función que hace reglas"
           },
           "prompt": {
-            "en": "For `type PaymentRule = (participant: Participant) => number`, explain why `const wrong: PaymentRule = (participant) => participant.plan` fails and why `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age` compiles. Write `PaymentRule`, `RulePair`, `evalRule` and `constantRule`. When a type `A` has 3 values and a type `B` has 2, give `|B^A|`, state the universal property, and name a fact the compiler does not prove.",
-            "es": "Para `type PaymentRule = (participant: Participant) => number`, explica por qué falla `const wrong: PaymentRule = (participant) => participant.plan` y por qué compila `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age`. Escribe `PaymentRule`, `RulePair`, `evalRule` y `constantRule`. Cuando un tipo `A` tiene 3 valores y un tipo `B` tiene 2, da `|B^A|`, enuncia la propiedad universal y nombra un hecho que el compilador no demuestra."
+            "en": "You have `type PaymentRule = (participant: Participant) => number`. Why does `const wrong: PaymentRule = (participant) => participant.plan` fail, and why does `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age` compile? Now write `PaymentRule`, `RulePair`, `evalRule` and `constantRule` yourself. If `A` has 3 values and `B` has 2, how much is `|B^A|`? Which equation belongs to `curry(g)`, and what doesn't the compiler prove?",
+            "es": "Tienes `type PaymentRule = (participant: Participant) => number`. ¿Por qué falla `const wrong: PaymentRule = (participant) => participant.plan`, y por qué compila `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age`? Escribe ahora tú `PaymentRule`, `RulePair`, `evalRule` y `constantRule`. Si `A` tiene 3 valores y `B` tiene 2, ¿cuánto es `|B^A|`? ¿Qué ecuación corresponde a `curry(g)` y qué no demuestra el compilador?"
           },
           "bankItemIds": [
             "B-MA02-0008",
@@ -6241,32 +6257,32 @@
               "id": "wrong-line",
               "points": 5,
               "text": {
-                "en": "Explains that the rule returns a plan string where the declared rule type needs a number.",
-                "es": "Explica que la regla devuelve una cadena de plan donde el tipo de regla declarado necesita un número."
+                "en": "You explain that the first rule gives a text where a number was promised.",
+                "es": "Explicas que la primera regla da un texto donde se había prometido un número."
               }
             },
             {
               "id": "returning-line",
               "points": 5,
               "text": {
-                "en": "Explains why a function that returns a function fits the curried function type.",
-                "es": "Explica por qué una función que devuelve una función encaja con el tipo de función currificado."
+                "en": "You explain why a function may give back another function.",
+                "es": "Explicas por qué una función puede devolver otra función."
               }
             },
             {
               "id": "typed-definitions",
               "points": 5,
               "text": {
-                "en": "Writes PaymentRule, RulePair, evalRule and constantRule with the requested types.",
-                "es": "Escribe PaymentRule, RulePair, evalRule y constantRule con los tipos pedidos."
+                "en": "You write the two types and the two functions.",
+                "es": "Escribes los dos tipos y las dos funciones."
               }
             },
             {
               "id": "count-and-property",
               "points": 5,
               "text": {
-                "en": "Gives the size of the function set from the counts of A and B, states the universal property and names a compiler limit.",
-                "es": "Da el tamaño del conjunto de funciones a partir de los conteos de A y B, enuncia la propiedad universal y nombra un límite del compilador."
+                "en": "You count the functions, write the equation for `curry(g)`, and name a limit of the compiler.",
+                "es": "Cuentas las funciones, escribes la ecuación de `curry(g)` y nombras un límite del compilador."
               }
             }
           ],
@@ -6274,36 +6290,82 @@
             {
               "id": "assignment-code",
               "prompt": {
-                "en": "Give the TypeScript error code for `const wrong: PaymentRule = (participant) => participant.plan`.",
-                "es": "Da el código de error de TypeScript para `const wrong: PaymentRule = (participant) => participant.plan`."
+                "en": "What does the compiler say about `const wrong: PaymentRule = (participant) => participant.plan`?",
+                "es": "¿Qué dice el compilador de `const wrong: PaymentRule = (participant) => participant.plan`?"
               },
               "answers": [
                 "TS2322"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2322",
+                  "text": {
+                    "en": "The rule gives back a text, and a number was promised. (`TS2322`)",
+                    "es": "La regla devuelve un texto, y se había prometido un número. (`TS2322`)"
+                  }
+                },
+                {
+                  "value": "TS2339",
+                  "text": {
+                    "en": "A participant has no field `plan`. (`TS2339`)",
+                    "es": "Un participante no tiene ningún campo `plan`. (`TS2339`)"
+                  }
+                },
+                {
+                  "value": "TS7006",
+                  "text": {
+                    "en": "`participant` has no type. (`TS7006`)",
+                    "es": "`participant` no tiene tipo. (`TS7006`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. A rule may give back anything.",
+                    "es": "Nada. Una regla puede devolver cualquier cosa."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "The field `plan` exists, and the type of `participant` comes from `PaymentRule`. So look at what comes out.",
+                "es": "El campo `plan` existe, y el tipo de `participant` viene de `PaymentRule`. Así que mira lo que sale."
+              },
+              "why": {
+                "en": "`PaymentRule` promises a number, but `participant.plan` is a text such as `'basic'`.",
+                "es": "`PaymentRule` promete un número, pero `participant.plan` es un texto como `'basic'`."
+              }
             },
             {
               "id": "rule-count",
               "prompt": {
-                "en": "When `A` has 3 values and `B` has 2, give `|B^A|` as a number.",
-                "es": "Cuando `A` tiene 3 valores y `B` tiene 2, da `|B^A|` como número."
+                "en": "`A` has 3 values and `B` has 2. How much is `|B^A|`?",
+                "es": "`A` tiene 3 valores y `B` tiene 2. ¿Cuánto es `|B^A|`?"
               },
               "answers": [
                 "8",
                 "eight",
                 "ocho"
-              ]
+              ],
+              "hint": {
+                "en": "Each input chooses its output. Which of the two numbers tells you how often you choose?",
+                "es": "Cada entrada elige su salida. ¿Cuál de los dos números te dice cuántas veces eliges?"
+              },
+              "why": {
+                "en": "You choose 3 times between 2 outputs: 2 × 2 × 2 = 8. The 9 you get from 3 × 3 counts the functions the other way round.",
+                "es": "Eliges 3 veces entre 2 salidas: 2 × 2 × 2 = 8. El 9 que sale de 3 × 3 cuenta las funciones en la otra dirección."
+              }
             }
           ]
         },
         {
           "id": "curry-counts",
           "title": {
-            "en": "Currying counts",
-            "es": "Conteos de currificación"
+            "en": "Together or one at a time?",
+            "es": "¿Juntas o de una en una?"
           },
           "prompt": {
-            "en": "Let `A = {basic, plus}`, `B = {1000, 2000}` and `C` have 3 values. Give `|C^(A × B)|` and `|(C^B)^A|`. State what `curry(g)` does for `g: A × B → C`, what `uncurry` does to `curry(g)`, and why the counts agree.",
-            "es": "Sean `A = {basic, plus}`, `B = {1000, 2000}` y `C` con 3 valores. Da `|C^(A × B)|` y `|(C^B)^A|`. Enuncia qué hace `curry(g)` para `g: A × B → C`, qué hace `uncurry` con `curry(g)` y por qué coinciden los conteos."
+            "en": "Take `A = {basic, plus}`, `B = {1000, 2000}`, and let `C` have 3 values. How much are `|C^(A × B)|` and `|(C^B)^A|`? What does `curry(g)` make out of `g: A × B → C`, and what does `uncurry` do with the result? Why do the two counts have to be the same?",
+            "es": "Toma `A = {basic, plus}`, `B = {1000, 2000}`, y que `C` tenga 3 valores. ¿Cuánto son `|C^(A × B)|` y `|(C^B)^A|`? ¿Qué hace `curry(g)` a partir de `g: A × B → C`, y qué hace `uncurry` con el resultado? ¿Por qué los dos números tienen que ser iguales?"
           },
           "bankItemIds": [
             "B-MA02-0010"
@@ -6313,32 +6375,32 @@
               "id": "curry-action",
               "points": 5,
               "text": {
-                "en": "Says curry sends each plan to a function from salary to the result.",
-                "es": "Dice que curry envía cada plan a una función del salario al resultado."
+                "en": "You say that `curry` gives each plan its own function of the salary.",
+                "es": "Dices que `curry` le da a cada plan su propia función del salario."
               }
             },
             {
               "id": "uncurry-action",
               "points": 5,
               "text": {
-                "en": "Says uncurry sends the curried function back to the two-argument map.",
-                "es": "Dice que uncurry envía la función currificada de vuelta al mapa de dos argumentos."
+                "en": "You say that `uncurry` puts the two inputs back together.",
+                "es": "Dices que `uncurry` vuelve a juntar las dos entradas."
               }
             },
             {
               "id": "product-count",
               "points": 5,
               "text": {
-                "en": "Computes the count of maps from plan and salary pairs to the result.",
-                "es": "Calcula el conteo de mapas desde pares de plan y salario hasta el resultado."
+                "en": "You count the functions that take both inputs at once.",
+                "es": "Cuentas las funciones que reciben las dos entradas a la vez."
               }
             },
             {
               "id": "exponential-count",
               "points": 5,
               "text": {
-                "en": "Computes the count of functions from plans to functions from salaries to the result, and says the two types are in bijection.",
-                "es": "Calcula el conteo de funciones de planes a funciones de salarios al resultado y dice que los dos tipos están en biyección."
+                "en": "You count the ones that take them one at a time, and say that each has a partner on the other side.",
+                "es": "Cuentas las que las reciben de una en una y dices que cada una tiene pareja en el otro lado."
               }
             }
           ],
@@ -6346,34 +6408,50 @@
             {
               "id": "curry-product-count",
               "prompt": {
-                "en": "With `A = {basic, plus}`, `B = {1000, 2000}` and `C` of size 3, give `|C^(A × B)|`.",
-                "es": "Con `A = {basic, plus}`, `B = {1000, 2000}` y `C` de tamaño 3, da `|C^(A × B)|`."
+                "en": "There are 2 plans, 2 salaries and 3 possible results. How much is `|C^(A × B)|`?",
+                "es": "Hay 2 planes, 2 salarios y 3 resultados posibles. ¿Cuánto es `|C^(A × B)|`?"
               },
               "answers": [
                 "81"
-              ]
+              ],
+              "hint": {
+                "en": "How many different pairs of a plan and a salary are there? Each of them chooses one of 3 results.",
+                "es": "¿Cuántos pares distintos de plan y salario hay? Cada uno elige uno de los 3 resultados."
+              },
+              "why": {
+                "en": "There are 4 pairs, and each chooses among 3 results: 3 × 3 × 3 × 3 = 81.",
+                "es": "Hay 4 pares, y cada uno elige entre 3 resultados: 3 × 3 × 3 × 3 = 81."
+              }
             },
             {
               "id": "curry-exponential-count",
               "prompt": {
-                "en": "For the same A, B and C, give `|(C^B)^A|`.",
-                "es": "Para los mismos A, B y C, da `|(C^B)^A|`."
+                "en": "And how much is `|(C^B)^A|` for the same sets?",
+                "es": "¿Y cuánto es `|(C^B)^A|` con los mismos conjuntos?"
               },
               "answers": [
                 "81"
-              ]
+              ],
+              "hint": {
+                "en": "Go from the inside out. First count the functions from the 2 salaries to the 3 results. Then each of the 2 plans chooses one of those.",
+                "es": "Ve de dentro hacia fuera. Cuenta primero las funciones de los 2 salarios a los 3 resultados. Después, cada uno de los 2 planes elige una de ellas."
+              },
+              "why": {
+                "en": "There are 3 × 3 = 9 functions of the salary, and two plans choose one each: 9 × 9 = 81.",
+                "es": "Hay 3 × 3 = 9 funciones del salario, y cada uno de los dos planes elige una: 9 × 9 = 81."
+              }
             }
           ]
         },
         {
           "id": "curried-payment-rule",
           "title": {
-            "en": "Curried payment rule",
-            "es": "Regla de pago currificada"
+            "en": "A salary that's a text",
+            "es": "Un salario que es un texto"
           },
           "prompt": {
-            "en": "The contribution rule is `contribution('basic', salary) = 5% of salary` and `contribution('plus', salary) = 8% of salary`. Explain why `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)` compiles and why the same line with `(salary: string)` fails. Say what the compiler checks and what it cannot prove about `uncurry(curry(contribution))`.",
-            "es": "La regla de contribución es `contribution('basic', salary) = 5% del salario` y `contribution('plus', salary) = 8% del salario`. Explica por qué compila `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)` y por qué falla la misma línea con `(salary: string)`. Di qué comprueba el compilador y qué no puede demostrar sobre `uncurry(curry(contribution))`."
+            "en": "In a fictional rule, `contribution('basic', salary)` is 5% of the salary and `contribution('plus', salary)` is 8% of it. Why does `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)` compile, and why does it fail with `(salary: string)`? What does the compiler check here? And what can't it tell you about `uncurry(curry(contribution))`?",
+            "es": "En una regla ficticia, `contribution('basic', salary)` es el 5% del salario y `contribution('plus', salary)` es el 8%. ¿Por qué compila `const curried: (plan: Plan) => (salary: number) => number = (plan) => (salary) => contribution(plan, salary)`, y por qué falla con `(salary: string)`? ¿Qué comprueba aquí el compilador? ¿Y qué no puede decirte de `uncurry(curry(contribution))`?"
           },
           "bankItemIds": [
             "B-MA02-0011"
@@ -6383,32 +6461,32 @@
               "id": "curried-line",
               "points": 5,
               "text": {
-                "en": "Explains why the curried assignment with a number salary parameter compiles.",
-                "es": "Explica por qué compila la asignación currificada con un parámetro de salario numérico."
+                "en": "You explain why the version with a number fits.",
+                "es": "Explicas por qué encaja la versión con un número."
               }
             },
             {
               "id": "string-line",
               "points": 5,
               "text": {
-                "en": "Explains that a string parameter cannot be used where a number parameter is expected.",
-                "es": "Explica que un parámetro de cadena no se puede usar donde se espera un parámetro numérico."
+                "en": "You explain why a text can't take the place of the number.",
+                "es": "Explicas por qué un texto no puede ocupar el lugar del número."
               }
             },
             {
               "id": "compiler-checks",
               "points": 5,
               "text": {
-                "en": "Says the compiler checks parameter and return types at each call.",
-                "es": "Dice que el compilador comprueba los tipos de parámetro y de retorno en cada llamada."
+                "en": "You say that the compiler compares what goes in and what comes out.",
+                "es": "Dices que el compilador compara lo que entra y lo que sale."
               }
             },
             {
               "id": "roundtrip-limit",
               "points": 5,
               "text": {
-                "en": "Names the round-trip equality and says the compiler cannot prove it for every input.",
-                "es": "Nombra la igualdad de ida y vuelta y dice que el compilador no puede demostrarla para cada entrada."
+                "en": "You name the round trip that it can't prove.",
+                "es": "Nombras el viaje de ida y vuelta que no puede demostrar."
               }
             }
           ],
@@ -6416,34 +6494,80 @@
             {
               "id": "salary-code",
               "prompt": {
-                "en": "Give the TypeScript error code for the same curried assignment with `(salary: string)`.",
-                "es": "Da el código de error de TypeScript para la misma asignación currificada con `(salary: string)`."
+                "en": "You write `(salary: string)` in that line. What does the compiler say about the call `contribution(plan, salary)`?",
+                "es": "Escribes `(salary: string)` en esa línea. ¿Qué dice el compilador de la llamada `contribution(plan, salary)`?"
               },
               "answers": [
                 "TS2345"
-              ]
+              ],
+              "options": [
+                {
+                  "value": "TS2345",
+                  "text": {
+                    "en": "It gets a text where it needs a number. (`TS2345`)",
+                    "es": "Recibe un texto donde necesita un número. (`TS2345`)"
+                  }
+                },
+                {
+                  "value": "TS2339",
+                  "text": {
+                    "en": "A text has no field `salary`. (`TS2339`)",
+                    "es": "Un texto no tiene ningún campo `salary`. (`TS2339`)"
+                  }
+                },
+                {
+                  "value": "TS18048",
+                  "text": {
+                    "en": "The salary might be `undefined`. (`TS18048`)",
+                    "es": "El salario podría ser `undefined`. (`TS18048`)"
+                  }
+                },
+                {
+                  "value": "OK",
+                  "text": {
+                    "en": "Nothing. The text is turned into a number.",
+                    "es": "Nada. El texto se convierte en un número."
+                  }
+                }
+              ],
+              "hint": {
+                "en": "Somebody hands the function a value of the wrong type. TypeScript never converts it for you.",
+                "es": "Alguien le entrega a la función un valor del tipo equivocado. TypeScript nunca lo convierte por ti."
+              },
+              "why": {
+                "en": "`contribution` wants a number as its second input, and here it's handed a text.",
+                "es": "`contribution` quiere un número como segunda entrada, y aquí se le entrega un texto."
+              }
             },
             {
               "id": "roundtrip-plus",
               "prompt": {
-                "en": "With the contribution rule above, give `uncurry(curry(contribution))('plus', 2000)`.",
-                "es": "Con la regla de contribución anterior, da `uncurry(curry(contribution))('plus', 2000)`."
+                "en": "What does `uncurry(curry(contribution))('plus', 2000)` give?",
+                "es": "¿Qué da `uncurry(curry(contribution))('plus', 2000)`?"
               },
               "answers": [
                 "160"
-              ]
+              ],
+              "hint": {
+                "en": "You've gone there and back. Which function are you holding now?",
+                "es": "Has hecho el viaje de ida y vuelta. ¿Qué función tienes ahora en la mano?"
+              },
+              "why": {
+                "en": "After the round trip it's `contribution` again, and 8% of 2000 is 160.",
+                "es": "Después del viaje vuelve a ser `contribution`, y el 8% de 2000 es 160."
+              }
             }
           ]
         },
         {
           "id": "curry-uncurry",
           "title": {
-            "en": "Curry, uncurry and round trips",
-            "es": "Curry, uncurry e idas y vueltas"
+            "en": "Build your own curry",
+            "es": "Construye tu propio curry"
           },
           "prompt": {
-            "en": "Write generic `curry<A, B, C>` and `uncurry<A, B, C>`. Apply `curry` to the contribution rule (`basic` 5% of salary, `plus` 8% of salary) and evaluate the result for one plan and salary. State both round-trip equalities and one thing the compiler does not check.",
-            "es": "Escribe `curry<A, B, C>` y `uncurry<A, B, C>` genéricos. Aplica `curry` a la regla de contribución (`basic` 5% del salario, `plus` 8% del salario) y evalúa el resultado para un plan y un salario. Enuncia las dos igualdades de ida y vuelta y una cosa que el compilador no comprueba."
+            "en": "Write `curry<A, B, C>` and `uncurry<A, B, C>` so that they work with any types. Use `curry` on this fictional rule: a contribution is 5% of the salary for `basic` and 8% for `plus`. Give it a plan first and a salary afterwards. Which two equations describe the round trips? And what does the compiler not check about them?",
+            "es": "Escribe `curry<A, B, C>` y `uncurry<A, B, C>` de modo que funcionen con cualquier tipo. Usa `curry` con esta regla ficticia: una aportación es el 5% del salario con `basic` y el 8% con `plus`. Dale primero un plan y después un salario. ¿Qué dos ecuaciones describen los viajes de ida y vuelta? ¿Y qué no comprueba de ellas el compilador?"
           },
           "bankItemIds": [
             "B-MA02-0012"
@@ -6453,32 +6577,32 @@
               "id": "curry-code",
               "points": 5,
               "text": {
-                "en": "Writes a generic curry that returns nested functions calling the original two-argument rule.",
-                "es": "Escribe un curry genérico que devuelve funciones anidadas que llaman a la regla original de dos argumentos."
+                "en": "You write a `curry` that waits for the second input.",
+                "es": "Escribes un `curry` que espera la segunda entrada."
               }
             },
             {
               "id": "uncurry-code",
               "points": 5,
               "text": {
-                "en": "Writes a generic uncurry that calls the curried function in order.",
-                "es": "Escribe un uncurry genérico que llama a la función currificada en orden."
+                "en": "You write an `uncurry` that takes both at once.",
+                "es": "Escribes un `uncurry` que recibe las dos a la vez."
               }
             },
             {
               "id": "application-and-roundtrip",
               "points": 5,
               "text": {
-                "en": "Applies curry to the contribution rule, evaluates it for a plan and salary, and states both round-trip equalities.",
-                "es": "Aplica curry a la regla de contribución, la evalúa para un plan y un salario y enuncia ambas igualdades de ida y vuelta."
+                "en": "You use it for a plan and a salary, and give both equations.",
+                "es": "Lo usas con un plan y un salario, y das las dos ecuaciones."
               }
             },
             {
               "id": "compiler-limit",
               "points": 5,
               "text": {
-                "en": "Names a property of functions the compiler does not prove.",
-                "es": "Nombra una propiedad de las funciones que el compilador no demuestra."
+                "en": "You name something that the compiler doesn't check.",
+                "es": "Nombras algo que el compilador no comprueba."
               }
             }
           ],
@@ -6486,22 +6610,38 @@
             {
               "id": "basic-contribution",
               "prompt": {
-                "en": "With the contribution rule above, give `curry(contribution)('basic')(2000)`.",
-                "es": "Con la regla de contribución anterior, da `curry(contribution)('basic')(2000)`."
+                "en": "What does `curry(contribution)('basic')(2000)` give?",
+                "es": "¿Qué da `curry(contribution)('basic')(2000)`?"
               },
               "answers": [
                 "100"
-              ]
+              ],
+              "hint": {
+                "en": "First settle the plan, and with it the percentage. Then take that part of 2000.",
+                "es": "Decide primero el plan y, con él, el porcentaje. Después toma esa parte de 2000."
+              },
+              "why": {
+                "en": "The basic plan takes 5%, and 5% of 2000 is 100.",
+                "es": "El plan básico toma el 5%, y el 5% de 2000 es 100."
+              }
             },
             {
               "id": "plus-contribution",
               "prompt": {
-                "en": "With the contribution rule above, give `curry(contribution)('plus')(2500)`.",
-                "es": "Con la regla de contribución anterior, da `curry(contribution)('plus')(2500)`."
+                "en": "And `curry(contribution)('plus')(2500)`?",
+                "es": "¿Y `curry(contribution)('plus')(2500)`?"
               },
               "answers": [
                 "200"
-              ]
+              ],
+              "hint": {
+                "en": "This time it's the other plan, and another salary.",
+                "es": "Esta vez es el otro plan, y otro salario."
+              },
+              "why": {
+                "en": "The plus plan takes 8%, and 8% of 2500 is 200.",
+                "es": "El plan plus toma el 8%, y el 8% de 2500 es 200."
+              }
             }
           ]
         }

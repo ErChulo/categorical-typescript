@@ -78,14 +78,22 @@ function setTextValue(element: HTMLInputElement | HTMLTextAreaElement, value: st
   });
 }
 
-function fillCorrectAnswers(): void {
-  let index = 0;
-  for (const part of M13_ASSESSMENT!.parts) {
-    for (const check of part.checks) {
-      setTextValue(factInputs()[index]!, check.answers[0] ?? '');
-      index += 1;
-    }
-  }
+const M13_CHECKS = M13_ASSESSMENT.parts.flatMap((part) => part.checks);
+
+/** Answer question `index`: choose an option of a closed question, or write in an open one. */
+function answer(index: number, value: string): void {
+  const question = container.querySelectorAll('.question')[index]!;
+  const option = Array.from(question.querySelectorAll<HTMLInputElement>('input[type="radio"]')).find(
+    (item) => item.value === value,
+  );
+  if (option !== undefined) act(() => option.click());
+  else setTextValue(question.querySelector<HTMLInputElement>('.fact-check-input')!, value);
+}
+
+function fillCorrectAnswers(leaveOut: readonly number[] = []): void {
+  M13_CHECKS.forEach((check, index) => {
+    if (!leaveOut.includes(index)) answer(index, check.answers[0] ?? '');
+  });
 }
 
 function fillPartEvidence(): void {
@@ -161,7 +169,7 @@ describe('AssessmentPage reviewed attempt form', () => {
   it('stores one attempt when the learner finishes with all answers right', async () => {
     await renderAssessmentPage();
     expect(container.querySelectorAll('ol.assessment-parts > li')).toHaveLength(5);
-    expect(factInputs()).toHaveLength(10);
+    expect(container.querySelectorAll('.question')).toHaveLength(10);
     expect(partEvidenceInputs()).toHaveLength(5);
 
     fillCorrectAnswers();
@@ -195,11 +203,7 @@ describe('AssessmentPage reviewed attempt form', () => {
 
   it('lets the learner check and correct without a limit, and passes with 8 of 10', async () => {
     await renderAssessmentPage();
-    fillCorrectAnswers();
-    const right = factInputs().map((input) => input.value);
-    setTextValue(factInputs()[0]!, '');
-    setTextValue(factInputs()[1]!, '');
-    setTextValue(factInputs()[2]!, '');
+    fillCorrectAnswers([0, 1, 2]);
     for (let time = 0; time < 5; time += 1) await press('Check my answers');
     expect(container.querySelector('.check-summary')?.textContent).toContain('7 of 10 correct');
     expect(findButton('Finish and record my result')).toBeUndefined();
@@ -208,7 +212,7 @@ describe('AssessmentPage reviewed attempt form', () => {
     expect(latest!.record.modules['M13']?.attempts ?? []).toHaveLength(0);
 
     // The result of a question goes away as soon as its text changes.
-    setTextValue(factInputs()[2]!, right[2]!);
+    answer(2, M13_CHECKS[2]!.answers[0]!);
     expect(feedback(2)).toBeNull();
     await press('Check my answers');
     expect(container.querySelector('.check-summary')?.textContent).toContain('8 of 10 correct');

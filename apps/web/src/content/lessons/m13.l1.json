@@ -123,16 +123,16 @@
   },
   "objectives": [
     {
-      "en": "Define the exponential object `B^A` and its evaluation map, and state the universal property with `math:curry(g)`.",
-      "es": "Definir el objeto exponencial `B^A` y su mapa de evaluación, y enunciar la propiedad universal con `math:curry(g)`."
+      "en": "Treat a function as a value: pass it on, store it, return it.",
+      "es": "Tratar una función como un valor: pasarla, guardarla, devolverla."
     },
     {
-      "en": "Use `|B^A| = |B|^|A|` to count functions, including the Unit and Never cases from lesson 12.1.",
-      "es": "Usar `|B^A| = |B|^|A|` para contar funciones, incluidos los casos Unit y Never de la lección 12.1."
+      "en": "Count how many functions there are between two small types, and explain why the answer is a power.",
+      "es": "Contar cuántas funciones hay entre dos tipos pequeños y explicar por qué la respuesta es una potencia."
     },
     {
-      "en": "Write and assign TypeScript function types, and separate assignability from the mathematical universal property.",
-      "es": "Escribir y asignar tipos de función de TypeScript, y separar la asignabilidad de la propiedad universal matemática."
+      "en": "Say what `eval` and `curry` do, and which part of the story the compiler doesn't check.",
+      "es": "Decir qué hacen `eval` y `curry`, y qué parte de la historia no comprueba el compilador."
     }
   ],
   "sections": [
@@ -143,34 +143,38 @@
       },
       "paragraphs": [
         {
-          "en": "The rule (fictional): \"In the basic plan, a member of 65 or more gets 900 euros each month, and a younger member gets 1200. In the fixed plan, each member gets 1000.\"",
-          "es": "La regla (ficticia): «En el plan básico, un miembro de 65 años o más recibe 900 euros cada mes, y uno más joven recibe 1200. En el plan fijo, cada miembro recibe 1000.»"
+          "en": "You're cooking for friends, and somebody asks for the recipe. You could say \"it's the one on page 40 of my book\". That only helps if they have the same book, and if the pages haven't changed. Or you could simply give them the recipe.",
+          "es": "Estás cocinando para unos amigos y alguien te pide la receta. Podrías decir «es la de la página 40 de mi libro». Eso solo ayuda si tiene el mismo libro y si las páginas no han cambiado. O podrías simplemente darle la receta."
         },
         {
-          "en": "The program must apply the rule of the plan. More plans will come later.",
-          "es": "El programa debe aplicar la regla del plan. Más tarde llegarán otros planes."
+          "en": "The rule (fictional): \"In the basic plan, a member of 65 or more gets 900 euros each month, and a younger member gets 1200. In the fixed plan, each member gets 1000.\"",
+          "es": "La regla (ficticia): «En el plan básico, un miembro de 65 años o más recibe 900 euros al mes, y uno más joven recibe 1200. En el plan fijo, cada miembro recibe 1000»."
+        },
+        {
+          "en": "So each plan has its own recipe for a payment, and more plans will certainly come. The program has to apply the right one. Do we send it the page number, or the recipe itself?",
+          "es": "Así que cada plan tiene su propia receta para un pago, y seguro que llegarán más planes. El programa tiene que aplicar la adecuada. ¿Le enviamos el número de página o la propia receta?"
         }
       ]
     },
     {
       "heading": {
-        "en": "Send the name of the rule",
-        "es": "Enviar el nombre de la regla"
+        "en": "Send the page number",
+        "es": "Enviar el número de página"
       },
       "paragraphs": [
         {
-          "en": "The simple function gets a name and has one branch for each rule: `payByName(name, participant)`.",
-          "es": "La función simple recibe un nombre y tiene una rama para cada regla: `payByName(name, participant)`."
+          "en": "The simple version sends a name: `payByName(name, participant)`. Inside there's one branch for each rule, `'age'` first, and at the end whatever is left.",
+          "es": "La versión sencilla envía un nombre: `payByName(name, participant)`. Dentro hay una rama para cada regla, primero `'age'`, y al final lo que quede."
         },
         {
-          "en": "Each new plan changes this function. A name with a spelling error compiles, and the function then uses the last branch. The name is not the rule. It only points to a rule in a different place.",
-          "es": "Cada plan nuevo cambia esta función. Un nombre con una errata compila, y la función usa entonces la última rama. El nombre no es la regla. Solo apunta a una regla en otro lugar."
+          "en": "It works today. When a new plan arrives, somebody has to open this function and add a branch, and then again for the next plan. Worse, a name is only a text. If you misspell it, nothing complains. The function doesn't find it, falls through to the last branch and quietly pays the amount of another plan. A name isn't a rule. It only points to one, and it may point to the wrong place.",
+          "es": "Hoy funciona. Cuando llega un plan nuevo, alguien tiene que abrir esta función y añadir una rama, y otra vez con el plan siguiente. Peor aún, un nombre es solo un texto. Si lo escribes mal, nada protesta. La función no lo encuentra, cae en la última rama y paga en silencio el importe de otro plan. Un nombre no es una regla. Solo apunta a una, y puede apuntar al sitio equivocado."
         }
       ],
       "predict": {
         "question": {
-          "en": "You keep the functions themselves in a record: `rules = { age: ageRule, fixed: fixedRule }`. Then you write `rules.aeg`, with a spelling error. What occurs?",
-          "es": "Guardas las propias funciones en un registro: `rules = { age: ageRule, fixed: fixedRule }`. Después escribes `rules.aeg`, con una errata. ¿Qué ocurre?"
+          "en": "Let's put the functions themselves in a record: `rules = { age: ageRule, fixed: fixedRule }`. Now you mistype it as `rules.aeg`. What happens?",
+          "es": "Metamos las propias funciones en un registro: `rules = { age: ageRule, fixed: fixedRule }`. Ahora te equivocas y escribes `rules.aeg`. ¿Qué ocurre?"
         },
         "options": [
           {
@@ -180,8 +184,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The record has no field with this name. The same mistake in a text was invisible.",
-              "es": "El registro no tiene ningún campo con ese nombre. El mismo error en un texto era invisible."
+              "en": "Right. The record has no such field, and the compiler tells you at once. The very same mistake inside a text was invisible.",
+              "es": "Eso es. El registro no tiene ese campo, y el compilador te lo dice enseguida. Exactamente el mismo error dentro de un texto era invisible."
             }
           },
           {
@@ -191,8 +195,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "That occurs with a text and a last branch. A record has no last branch.",
-              "es": "Eso ocurre con un texto y una última rama. Un registro no tiene última rama."
+              "en": "That's what `payByName` does, because it ends with \"whatever is left\". A record has no such ending.",
+              "es": "Eso es lo que hace `payByName`, porque termina con «lo que quede». Un registro no tiene ese final."
             }
           },
           {
@@ -202,8 +206,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The program does not guess the correct name.",
-              "es": "El programa no adivina el nombre correcto."
+              "en": "A person would guess what you meant. A program doesn't guess.",
+              "es": "Una persona adivinaría lo que querías decir. Un programa no adivina."
             }
           }
         ]
@@ -211,21 +215,25 @@
     },
     {
       "heading": {
-        "en": "The type of all the functions",
-        "es": "El tipo de todas las funciones"
+        "en": "Send the recipe itself",
+        "es": "Enviar la propia receta"
       },
       "paragraphs": [
         {
-          "en": "Send the rule itself. A function is a value: you can pass it, keep it in a record, and return it. `PaymentRule` is the type of each function from a `Participant` to a number.",
-          "es": "Envía la propia regla. Una función es un valor: puedes pasarla, guardarla en un registro y devolverla. `PaymentRule` es el tipo de cada función de un `Participant` a un número."
+          "en": "You've seen it in lesson 7.2: a function is a value. You can keep it in a record, pass it to somebody and get it back from another function. Here `PaymentRule` is the type of all the recipes that turn a `Participant` into an amount. When a new plan arrives, you write one more value of this type, and the rest of the program stays as it is.",
+          "es": "Lo viste en la lección 7.2: una función es un valor. Puedes guardarla en un registro, pasársela a alguien y recibirla de otra función. Aquí `PaymentRule` es el tipo de todas las recetas que convierten un `Participant` en un importe. Cuando llega un plan nuevo, escribes un valor más de este tipo, y el resto del programa se queda como está."
         },
         {
-          "en": "There is one thing to do with a rule: apply it. `evalRule` is the arrow `eval`. Its input is a pair, a rule and a `Participant`.",
-          "es": "Con una regla hay una cosa que hacer: aplicarla. `evalRule` es la flecha `eval`. Su entrada es un par, una regla y un `Participant`."
+          "en": "What can you do with a recipe once you have it? Just one thing: use it on something. That step has a name, `eval`, short for \"evaluate\". It takes a pair, a rule and a person, and gives you the amount. In the code it's `evalRule`.",
+          "es": "¿Qué puedes hacer con una receta cuando la tienes? Solo una cosa: aplicarla a algo. Ese paso tiene un nombre, `eval`, de «evaluar». Recibe un par, una regla y una persona, y te da el importe. En el código es `evalRule`."
         },
         {
-          "en": "Why is it a power? Each input selects one output, and the selections are independent. So multiply `|B|` by itself, one time for each input. The table shows small cases.",
-          "es": "¿Por qué es una potencia? Cada entrada elige una salida, y las elecciones son independientes. Así que multiplica `|B|` por sí mismo, una vez para cada entrada. La tabla muestra casos pequeños."
+          "en": "Mathematicians write the type of all functions from `A` to `B` as a power, `B^A`, and call it the **exponential object**. Why a power? Count them. For each input you choose one output, and one choice doesn't affect the next. So you multiply the number of outputs by itself, once for each input. With 3 inputs and 2 outputs, that's 2 × 2 × 2. You did this in lesson 7.1 without the name.",
+          "es": "En matemáticas, el tipo de todas las funciones de `A` a `B` se escribe como una potencia, `B^A`, y se llama **objeto exponencial**. ¿Por qué una potencia? Cuéntalas. Para cada entrada eliges una salida, y una elección no afecta a la siguiente. Así que multiplicas el número de salidas por sí mismo, una vez por cada entrada. Con 3 entradas y 2 salidas son 2 × 2 × 2. Ya lo hiciste en la lección 7.1, sin ponerle nombre."
+        },
+        {
+          "en": "And `curry`? Suppose you have a function `g` that needs two things at the same time. `curry(g)` lets you hand over the first one now and gives you a function that waits for the second. The drawing says that you get the same answer either way. The next lesson is all about this.",
+          "es": "¿Y `curry`? Supón que tienes una función `g` que necesita dos cosas a la vez. `curry(g)` te permite entregar ahora la primera y te da una función que espera la segunda. El dibujo dice que obtienes la misma respuesta de las dos maneras. La próxima lección trata de esto."
         }
       ],
       "statements": [
@@ -237,8 +245,8 @@
           },
           "formula": "B^A",
           "meaning": {
-            "en": "The type of all the total functions from `A` to `B`, with the arrow `eval : B^A × A → B`, where `eval(f, a) = f(a)`.",
-            "es": "El tipo de todas las funciones totales de `A` a `B`, con la flecha `eval : B^A × A → B`, donde `eval(f, a) = f(a)`."
+            "en": "The type of all total functions from `A` to `B`. It comes with an arrow `eval : B^A × A → B` that uses a function on an input: `eval(f, a) = f(a)`.",
+            "es": "El tipo de todas las funciones totales de `A` a `B`. Viene con una flecha `eval : B^A × A → B` que aplica una función a una entrada: `eval(f, a) = f(a)`."
           }
         },
         {
@@ -249,8 +257,8 @@
           },
           "formula": "eval ∘ (curry(g) × id_A) = g",
           "meaning": {
-            "en": "For each `g : C × A → B`, exactly one function `curry(g) : C → B^A` obeys the equation. For values: `curry(g)(c)(a) = g(c, a)`.",
-            "es": "Para cada `g : C × A → B`, exactamente una función `curry(g) : C → B^A` cumple la ecuación. Con valores: `curry(g)(c)(a) = g(c, a)`."
+            "en": "For each `g : C × A → B` there's exactly one `curry(g) : C → B^A` that makes this true. With values it's easier to read: `curry(g)(c)(a) = g(c, a)`.",
+            "es": "Para cada `g : C × A → B` hay exactamente una `curry(g) : C → B^A` que lo cumple. Con valores se lee mejor: `curry(g)(c)(a) = g(c, a)`."
           }
         },
         {
@@ -261,8 +269,8 @@
           },
           "formula": "|B^A| = |B|^|A|",
           "meaning": {
-            "en": "For finite types, count the functions with a power.",
-            "es": "Con tipos finitos, cuenta las funciones con una potencia."
+            "en": "With finite types, the number of functions is a power: outputs to the power of inputs.",
+            "es": "Con tipos finitos, el número de funciones es una potencia: las salidas elevadas a las entradas."
           }
         }
       ],
@@ -360,8 +368,8 @@
       },
       "figure": {
         "caption": {
-          "en": "Path 1 first makes a rule from `c`, and then applies the rule to `a`. Path 2 gives both values to `g` at once. The result is the same.",
-          "es": "El camino 1 primero forma una regla con `c` y después aplica la regla a `a`. El camino 2 da los dos valores a `g` a la vez. El resultado es el mismo."
+          "en": "Path 1 first uses `c` to make a rule, and then uses the rule on `a`. Path 2 hands both to `g` at once. They arrive at the same amount.",
+          "es": "El camino 1 usa primero `c` para hacer una regla y después aplica la regla a `a`. El camino 2 le entrega los dos a `g` a la vez. Llegan al mismo importe."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -437,8 +445,8 @@
         },
         "check": {
           "question": {
-            "en": "Let `g(c, a) = c + a`. What is `curry(g)(10)`?",
-            "es": "Sea `g(c, a) = c + a`. ¿Qué es `curry(g)(10)`?"
+            "en": "Take `g(c, a) = c + a`. What's `curry(g)(10)`?",
+            "es": "Toma `g(c, a) = c + a`. ¿Qué es `curry(g)(10)`?"
           },
           "options": [
             {
@@ -448,8 +456,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`curry(g)` gives an element of `B^A`, and that is a function.",
-                "es": "`curry(g)` da un elemento de `B^A`, y eso es una función."
+                "en": "You've handed over the 10, but there's still nothing to add it to. What you get back is a function.",
+                "es": "Has entregado el 10, pero todavía no hay nada a lo que sumarlo. Lo que recibes es una función."
               }
             },
             {
@@ -459,8 +467,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "It still waits for `a`. `eval` supplies `a` later.",
-                "es": "Todavía espera `a`. `eval` da `a` después."
+                "en": "Right. It remembers the 10 and waits for `a`. When `eval` brings the `a`, you get the sum.",
+                "es": "Eso es. Recuerda el 10 y espera a `a`. Cuando `eval` trae la `a`, obtienes la suma."
               }
             },
             {
@@ -470,8 +478,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "A missing `a` is the purpose of `curry`: the result is a rule that waits for it.",
-                "es": "Que falte `a` es el propósito de `curry`: el resultado es una regla que lo espera."
+                "en": "With an ordinary function of two inputs you'd be in trouble. But waiting for the missing `a` is exactly what `curry` is for.",
+                "es": "Con una función normal de dos entradas tendrías un problema. Pero esperar la `a` que falta es justo para lo que sirve `curry`."
               }
             }
           ]
@@ -492,25 +500,25 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "How sure can we be about a recipe?",
+        "es": "¿Cuánto podemos fiarnos de una receta?"
       },
       "paragraphs": [
         {
-          "en": "The compiler rejects a rule that returns the plan and not a number. It accepts `(threshold: number) => PaymentRule`, a function that returns a rule. That is the shape `C → B^A`.",
-          "es": "El compilador rechaza una regla que devuelve el plan y no un número. Acepta `(threshold: number) => PaymentRule`, una función que devuelve una regla. Esa es la forma `C → B^A`."
+          "en": "The compiler checks what goes in and what comes out. It refuses a rule that gives back the plan instead of an amount. It accepts `(threshold: number) => PaymentRule`, a function that makes rules, and that's the shape `C → B^A` from the drawing.",
+          "es": "El compilador comprueba lo que entra y lo que sale. Rechaza una regla que devuelve el plan en vez de un importe. Acepta `(threshold: number) => PaymentRule`, una función que fabrica reglas, y esa es la forma `C → B^A` del dibujo."
         },
         {
-          "en": "The tests apply three rules, and they find four different functions from `Bool` to `Bool`. One test shows the name with a spelling error.",
-          "es": "Las pruebas aplican tres reglas, y encuentran cuatro funciones distintas de `Bool` a `Bool`. Una prueba muestra el nombre con una errata."
+          "en": "The tests use three rules on different people. They also show the misspelled name paying the wrong amount, and they check that the four functions from `Bool` to `Bool` really are different.",
+          "es": "Las pruebas aplican tres reglas a personas distintas. También muestran cómo el nombre mal escrito paga un importe equivocado, y comprueban que las cuatro funciones de `Bool` a `Bool` son de verdad distintas."
         },
         {
-          "en": "Why exactly one `curry(g)`? Let `h` and `k` obey the equation. Then `h(c)(a) = g(c, a) = k(c)(a)` for each `c` and each `a`. Two functions with the same result for each input are equal, so `h = k`.",
-          "es": "¿Por qué exactamente un `curry(g)`? Supón que `h` y `k` cumplen la ecuación. Entonces `h(c)(a) = g(c, a) = k(c)(a)` para cada `c` y cada `a`. Dos funciones con el mismo resultado para cada entrada son iguales, así que `h = k`."
+          "en": "Why is there exactly one `curry(g)`? Suppose somebody shows you two of them, `h` and `k`, and both satisfy the equation. Then for each `c` and each `a`, `h(c)(a) = g(c, a) = k(c)(a)`. They answer every question in the same way, and two functions that always give the same answers are the same function. So there was only one.",
+          "es": "¿Por qué hay exactamente una `curry(g)`? Supón que alguien te enseña dos, `h` y `k`, y las dos cumplen la ecuación. Entonces, para cada `c` y cada `a`, `h(c)(a) = g(c, a) = k(c)(a)`. Responden igual a todas las preguntas, y dos funciones que siempre dan las mismas respuestas son la misma función. Así que solo había una."
         },
         {
-          "en": "The count is for total functions only. The compiler does not check that a function always returns, or that two functions are equal.",
-          "es": "El conteo es solo para funciones totales. El compilador no comprueba que una función siempre retorne, ni que dos funciones sean iguales."
+          "en": "Be careful with the counting, though. It's only about functions that always give an answer. The compiler doesn't check that yours always finishes, and it can't tell you whether two functions are equal.",
+          "es": "Pero ten cuidado al contar. Solo vale para funciones que siempre dan una respuesta. El compilador no comprueba que la tuya termine siempre, y no puede decirte si dos funciones son iguales."
         }
       ],
       "evidence": [
@@ -523,8 +531,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare the name of a rule with the rule itself.",
-      "es": "Continúa en pension-lab. Compara el nombre de una regla con la propia regla."
+      "en": "In `pension-lab`, compare a program that gets the name of a rule with one that gets the rule itself.",
+      "es": "En `pension-lab`, compara un programa que recibe el nombre de una regla con uno que recibe la propia regla."
     },
     "steps": [
       {
@@ -532,7 +540,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -541,8 +549,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Each new rule needs a new branch here.",
-          "es": "Cada regla nueva necesita una rama nueva aquí."
+          "en": "For every new rule, somebody has to come back here and add a branch.",
+          "es": "Con cada regla nueva, alguien tiene que volver aquí y añadir una rama."
         }
       },
       {
@@ -550,8 +558,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "A new plan is a new value of the type `PaymentRule`. `evalRule` does not change.",
-          "es": "Un plan nuevo es un valor nuevo del tipo `PaymentRule`. `evalRule` no cambia."
+          "en": "`thresholdRule` and `constantRule` make rules. `evalRule` uses any of them, and it never has to change. At the end are all four functions from `boolean` to `boolean`.",
+          "es": "`thresholdRule` y `constantRule` fabrican reglas. `evalRule` usa cualquiera de ellas y nunca tiene que cambiar. Al final están las cuatro funciones de `boolean` a `boolean`."
         }
       },
       {
@@ -559,8 +567,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The compiler checks the input and the output of a rule.",
-          "es": "El compilador comprueba la entrada y la salida de una regla."
+          "en": "First, a function that returns a rule, and that's fine. Then an error on purpose: a rule that gives back a text instead of an amount.",
+          "es": "Primero, una función que devuelve una regla, y está bien. Después, un error a propósito: una regla que devuelve un texto en vez de un importe."
         }
       },
       {
@@ -568,8 +576,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test counts the four functions by their results.",
-          "es": "La última prueba cuenta las cuatro funciones por sus resultados."
+          "en": "The first test shows the misspelled name. The last one asks each of the four functions the same two questions and compares the answers.",
+          "es": "La primera prueba muestra el nombre mal escrito. La última les hace las mismas dos preguntas a las cuatro funciones y compara las respuestas."
         }
       },
       {
@@ -577,8 +585,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -597,34 +605,34 @@
     {
       "id": "M13.L1.P1",
       "question": {
-        "en": "Let `A = {a, b}` and `B = {0, 1}`. How many functions are in `B^A`? Give the four result pairs. Write `eval` for one of them, state the universal property in one sentence, and say what `eval ∘ (curry(g) × id_A) = g` means for a map `g: C × A → B`.",
-        "es": "Sean `A = {a, b}` y `B = {0, 1}`. ¿Cuántas funciones hay en `B^A`? Da los cuatro pares de resultados. Escribe `eval` para una de ellas, enuncia la propiedad universal en una frase y di qué significa `eval ∘ (curry(g) × id_A) = g` para un mapa `g: C × A → B`."
+        "en": "Take `A = {a, b}` and `B = {0, 1}`. Write down every function in `B^A` by its two results. Choose one and say what `eval` gives for it. Then explain in your own words what `eval ∘ (curry(g) × id_A) = g` says about a function `g: C × A → B`.",
+        "es": "Toma `A = {a, b}` y `B = {0, 1}`. Escribe todas las funciones de `B^A` por sus dos resultados. Elige una y di qué da `eval` con ella. Después explica con tus palabras qué dice `eval ∘ (curry(g) × id_A) = g` sobre una función `g: C × A → B`."
       },
       "answer": {
-        "en": "`|B^A| = 2^2 = 4`. A function on two inputs is fixed by its two results, so the four pairs are `(0, 0)`, `(0, 1)`, `(1, 0)` and `(1, 1)`. For the first, `eval(f, a) = f(a)`, so `eval(f, a) = 0` and `eval(f, b) = 0`. The universal property: for every `g: C × A → B` there is exactly one `curry(g): C → B^A` such that `eval ∘ (curry(g) × id_A) = g`. The equation says the two paths from `C × A` to `B` agree: applying `curry(g)` to `c` and then evaluating at `a` gives `g(c, a)`.",
-        "es": "`|B^A| = 2^2 = 4`. Una función sobre dos entradas queda fijada por sus dos resultados, así que los cuatro pares son `(0, 0)`, `(0, 1)`, `(1, 0)` y `(1, 1)`. Para la primera, `eval(f, a) = f(a)`, así que `eval(f, a) = 0` y `eval(f, b) = 0`. La propiedad universal: para cada `g: C × A → B` existe exactamente un `curry(g): C → B^A` tal que `eval ∘ (curry(g) × id_A) = g`. La ecuación dice que los dos caminos de `C × A` a `B` coinciden: aplicar `curry(g)` a `c` y luego evaluar en `a` da `g(c, a)`."
+        "en": "There are `|B^A| = 2^2 = 4` of them: `(0, 0)`, `(0, 1)`, `(1, 0)` and `(1, 1)`, where the first number is the result for `a` and the second the result for `b`. Take the first one and call it `f`. As `eval(f, a) = f(a)`, you get `eval(f, a) = 0` and `eval(f, b) = 0`. The equation says that it doesn't matter whether you give `g` both things at once, or give `c` to `curry(g)` first and `a` afterwards. The answer is `g(c, a)` in either case, and there's only one `curry(g)` that manages this.",
+        "es": "Hay `|B^A| = 2^2 = 4`: `(0, 0)`, `(0, 1)`, `(1, 0)` y `(1, 1)`, donde el primer número es el resultado para `a` y el segundo el resultado para `b`. Toma la primera y llámala `f`. Como `eval(f, a) = f(a)`, obtienes `eval(f, a) = 0` y `eval(f, b) = 0`. La ecuación dice que da igual darle a `g` las dos cosas a la vez o darle primero `c` a `curry(g)` y después `a`. La respuesta es `g(c, a)` en los dos casos, y solo hay una `curry(g)` que lo consigue."
       }
     },
     {
       "id": "M13.L1.P2",
       "question": {
-        "en": "`type PaymentRule = (participant: Participant) => number`. Why does `const wrong: PaymentRule = (participant) => participant.plan` fail? Why does `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age` compile? What do these lines show, and what do they not prove?",
-        "es": "`type PaymentRule = (participant: Participant) => number`. ¿Por qué falla `const wrong: PaymentRule = (participant) => participant.plan`? ¿Por qué compila `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age`? ¿Qué muestran estas líneas y qué no demuestran?"
+        "en": "You have `type PaymentRule = (participant: Participant) => number`. Why does `const wrong: PaymentRule = (participant) => participant.plan` fail? Why does `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age` compile? And what have you still not shown about these functions?",
+        "es": "Tienes `type PaymentRule = (participant: Participant) => number`. ¿Por qué falla `const wrong: PaymentRule = (participant) => participant.plan`? ¿Por qué compila `const returning: (threshold: number) => PaymentRule = (t) => (p) => p.age`? ¿Y qué no has mostrado todavía de estas funciones?"
       },
       "answer": {
-        "en": "The first line fails with TS2322 because `participant.plan` has type `'basic' | 'plus'`, which is a string and not a number. The second compiles because `returning` is a function from a number to a function from a `Participant` to a number, and that shape is exactly `(threshold: number) => PaymentRule`. The lines show that a function type is an object type: it can be a return type, and its values are checked by assignability. They do not prove that the functions are total, pure or equal on every input. The compiler checks types; the universal property is a mathematical statement about all maps.",
-        "es": "La primera línea falla con TS2322 porque `participant.plan` tiene tipo `'basic' | 'plus'`, que es una cadena y no un número. La segunda compila porque `returning` es una función de un número a una función de un `Participant` a un número, y esa forma es exactamente `(threshold: number) => PaymentRule`. Las líneas muestran que un tipo de función es un tipo de objeto: puede ser un tipo de retorno, y sus valores se comprueban por asignabilidad. No demuestran que las funciones sean totales, puras o iguales en cada entrada. El compilador comprueba tipos; la propiedad universal es una afirmación matemática sobre todos los mapas."
+        "en": "The first one promises a number and returns the plan, `'basic' | 'fixed'`, which is a text. That's a TS2322. The second takes a number and gives back a function from a `Participant` to a number, and that's exactly what `(threshold: number) => PaymentRule` asks for. So a function type is a type like any other, and it can stand after an arrow. What you haven't shown is that the rules are right, that they always finish, or that two of them are equal. The types say nothing about that.",
+        "es": "La primera promete un número y devuelve el plan, `'basic' | 'fixed'`, que es un texto. Eso es un TS2322. La segunda recibe un número y devuelve una función de `Participant` a número, y eso es exactamente lo que pide `(threshold: number) => PaymentRule`. Así que un tipo de función es un tipo como cualquier otro, y puede ir después de una flecha. Lo que no has mostrado es que las reglas sean correctas, que terminen siempre o que dos de ellas sean iguales. De eso los tipos no dicen nada."
       }
     },
     {
       "id": "M13.L1.P3",
       "question": {
-        "en": "Write `type PaymentRule = (participant: Participant) => number`, `type RulePair = readonly [PaymentRule, Participant]`, `evalRule(pair: RulePair): number` and `constantRule(amount: number): PaymentRule`. A type `A` has 3 values and a type `B` has 2. Give `|B^A|`. State the universal property and one thing the compiler does not check.",
-        "es": "Escribe `type PaymentRule = (participant: Participant) => number`, `type RulePair = readonly [PaymentRule, Participant]`, `evalRule(pair: RulePair): number` y `constantRule(amount: number): PaymentRule`. Un tipo `A` tiene 3 valores y un tipo `B` tiene 2. Da `|B^A|`. Enuncia la propiedad universal y una cosa que el compilador no comprueba."
+        "en": "Write `type PaymentRule = (participant: Participant) => number`, `type RulePair = readonly [PaymentRule, Participant]`, `evalRule(pair: RulePair): number` and `constantRule(amount: number): PaymentRule`. Then a counting question: `A` has 3 values and `B` has 2. What's `|B^A|`? And what doesn't the compiler check about your functions?",
+        "es": "Escribe `type PaymentRule = (participant: Participant) => number`, `type RulePair = readonly [PaymentRule, Participant]`, `evalRule(pair: RulePair): number` y `constantRule(amount: number): PaymentRule`. Después, una pregunta de contar: `A` tiene 3 valores y `B` tiene 2. ¿Cuánto es `|B^A|`? ¿Y qué no comprueba el compilador de tus funciones?"
       },
       "answer": {
-        "en": "`type PaymentRule = (participant: Participant) => number;` `type RulePair = readonly [PaymentRule, Participant];` `function evalRule(pair: RulePair): number { const [rule, participant] = pair; return rule(participant); }` `function constantRule(amount: number): PaymentRule { return () => amount; }` `|B^A| = 2^3 = 8`. The universal property: for every `g: C × A → B` there is exactly one `curry(g): C → B^A` with `eval ∘ (curry(g) × id_A) = g`. The compiler checks that `evalRule` and `constantRule` have the declared types. It does not prove that a function is total, that `constantRule` covers every possible rule, or that two functions agree on every input.",
-        "es": "`type PaymentRule = (participant: Participant) => number;` `type RulePair = readonly [PaymentRule, Participant];` `function evalRule(pair: RulePair): number { const [rule, participant] = pair; return rule(participant); }` `function constantRule(amount: number): PaymentRule { return () => amount; }` `|B^A| = 2^3 = 8`. La propiedad universal: para cada `g: C × A → B` existe exactamente un `curry(g): C → B^A` con `eval ∘ (curry(g) × id_A) = g`. El compilador comprueba que `evalRule` y `constantRule` tienen los tipos declarados. No demuestra que una función sea total, que `constantRule` cubra cada regla posible, ni que dos funciones coincidan en cada entrada."
+        "en": "`type PaymentRule = (participant: Participant) => number;` `type RulePair = readonly [PaymentRule, Participant];` `function evalRule(pair: RulePair): number { const [rule, participant] = pair; return rule(participant); }` `function constantRule(amount: number): PaymentRule { return () => amount; }`. There are `|B^A| = 2^3 = 8` functions, because each of the 3 inputs chooses between 2 outputs. If you got 9, you turned the power upside down. The compiler checks that each function has the type you wrote. Whether it always finishes, and whether it follows the plan, is up to you and your tests.",
+        "es": "`type PaymentRule = (participant: Participant) => number;` `type RulePair = readonly [PaymentRule, Participant];` `function evalRule(pair: RulePair): number { const [rule, participant] = pair; return rule(participant); }` `function constantRule(amount: number): PaymentRule { return () => amount; }`. Hay `|B^A| = 2^3 = 8` funciones, porque cada una de las 3 entradas elige entre 2 salidas. Si te ha salido 9, has puesto la potencia al revés. El compilador comprueba que cada función tenga el tipo que has escrito. Si termina siempre, y si sigue el plan, es cosa tuya y de tus pruebas."
       }
     }
   ]
