@@ -4,14 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All office names, account identifiers, entry identifiers, period numbers, amounts, units,
-thresholds, checks and rules in this brief are synthetic. The data, formulas, checks and rules
-are **fictional course data for Categorical TypeScript D03**, written on 2026-12-19. They are
-not real accounting, bookkeeping, double-entry, audit, tax, financial-reporting, legal or
-regulatory data, rules or advice. No real business, ledger, account, accounting standard,
-statute, regulation or record is described or cited. `amountUnits`, opening balances, movement
-totals, closing balances and summary values are synthetic ledger units, not money. Period
-numbers 1 to 12 are synthetic course period labels, not months, quarters or dates.
+Nothing in this project is real. The Briar Cove studio, its accounts, its entries, the periods and all the amounts are made up. They're **fictional course data for Categorical TypeScript D03**, written on 2026-12-19. They don't follow any accounting standard, and nobody should keep real books with them. The units aren't money, and a period isn't a real month.
 
 ## Project brief
 
@@ -22,22 +15,23 @@ balanced-entry posting, trial balance and summary
 
 ### Situation
 
-The fictional Briar Cove accounting studio needs one small, dependable TypeScript library for
-its synthetic ledger. The studio records a small chart of accounts with opening debit and
-credit balances, posts synthetic journal entries with two or more debit and credit lines, and
-checks that each entry balances. It needs exact rules for validating and normalizing untrusted
-entries, computing account balances, filtering entries by period, building a trial balance and
-summarizing the ledger by account type. Reviewers need exact rules they can test without a
-network connection, real accounting system or external data.
+You pay 40 for paper. What has happened? There's less money in the cash box, and there's more spent on paper. So one event, but two places in which something changes. That's why bookkeepers write down each amount twice, once on the left and once on the right. It seems like twice the work. But it gives you something wonderful: if you add up everything on the left and everything on the right, the two sums must be equal. If they aren't, there's a mistake in the book, and you know it even before you know where.
 
-You build a **pure functional TypeScript library**. It owns the readonly model, strict intake
-parsing, entry checks, posting, period filtering, trial balance and summary. It uses no React,
-browser APIs, storage, network, clock, random calls, `any`, unchecked type assertion or
-unexpected suppressed error. The app workspace in this course keeps your source and notes only;
-you run TypeScript and tests in your own terminal or editor. D03 is an optional domain capstone,
-independent of C01 to C06, D01 and D02, and opens after modules M13 and M14.
-It does not depend on a pension library, claims library, bond library or a real accounting
-system.
+The Briar Cove studio keeps its books in just this way, and you're going to build the engine for it. It checks each entry, writes it into the accounts only if all of them are in order, picks out single periods, and does the great sum at the end.
+
+This project is optional, and you don't need any of the others for it. Modules 13 and 14 are enough. You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+From here on, the page is exact. You don't need to learn it, only to find your way about in it. A good order:
+
+1. The types and the two samples. Read `JE-101` aloud: what went where?
+2. `normalSide`, `lineSignedUnits`, `entryTotals` and `isEntryBalanced`. Small functions, quickly tested.
+3. `postEntries`. First only the checks, and return the issues. Not until those are right do you calculate any balances.
+4. `entriesInPeriod`, `trialBalance` and `summarizeLedger`.
+5. The doorkeeper, `parseJournalEntry`. It's the longest one in these projects, because there's a list inside. Write a function of its own for a single line.
+
+"Debit" and "credit" trip everybody up. Forget what these words mean at your bank. Here they mean "left" and "right", and nothing else. An account for what you own grows on the left. An account for what you owe grows on the right. If you stick to that, there's nothing else you need to know about bookkeeping for this project.
 
 ### Scope
 

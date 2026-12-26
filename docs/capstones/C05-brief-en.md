@@ -4,13 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All case records, rule identifiers, priorities, thresholds, effects, values, numbers, dates
-and rules in this brief are synthetic. The rules are **fictional course rules for Categorical
-TypeScript C05**, written on 2026-12-18. They are not pension, claims, underwriting, billing,
-tax, legal, accounting or plan-administration rules. No real plan, policy, table, statute,
-regulation, employer or case record is described or cited. The annual units and weighted
-units are synthetic course units, not money. The rule identifiers and rule set are synthetic
-examples, not a real rule language or vendor product.
+Nothing in this project is real. The case, the rules, the priorities and all the numbers are made up. They're **fictional course rules for Categorical TypeScript C05**, written on 2026-12-18. They aren't rules for pensions, claims, billing or taxes, and this isn't the rule language of any real product. The units are invented and aren't money.
 
 ## Project brief
 
@@ -20,24 +14,24 @@ C05 — Larkspur configurable business-rule engine (fictional)
 
 ### Situation
 
-The fictional Larkspur plan office changes its pension adjustment rules often. Each change
-currently edits code inside several functions, so reviewers cannot see the whole rule set in
-one place and two copies can disagree. The office needs a small pure TypeScript engine that
-reads rules as data, evaluates explicit conditions with no hidden fallback, orders matching
-rules deterministically and records every effect it applies. Rules are data only: the engine
-never uses `eval`, `new Function`, generated source or dynamic property names to run them.
+"From Monday, whoever has long service gets a little less, but nobody gets more than the cap." At Larkspur, somebody calls out a sentence like that every few weeks. And each time, a programmer goes looking for the right place in the code, changes an `if`, and hopes that there isn't a second one somewhere.
 
-You build a pure library that takes a trusted rule set and trusted case facts, evaluates
-conditions, selects enabled matching rules in priority order, applies exact integer effects
-with stated floors and returns a trace of every decision. The app workspace keeps your source
-and notes only; you run TypeScript in your own terminal or editor. C04 is the prerequisite
-capstone: C05 takes trusted case facts mapped from a C04 benefit outcome and its participant
-record, plus a trusted rule set. The mapping reads `participantId` as `caseId`, the outcome
-`tag` as `retirementTag`, the participant `serviceMonths` as `serviceMonths`, and the outcome
-`annualUnits` and `weightedUnits` as the same fields (use 0 for `not-eligible`, whose
-outcome has neither field). `dependentCount` is an additional trusted synthetic input from the
-case fixture, not a C04 field. C05 defines no C04 converter and does not validate
-untrusted input, classify retirement, compute accrued units, or calculate weighted totals.
+What if a rule weren't code but a card in a box? On the card it says when it applies, what it does, and how important it is. If you want to know what the rules are, you read the cards. If one's no longer valid, you mark it, and it stays in the box. And a small machine takes the cards that apply, puts them in order, and carries them out one after the other. It writes down each step, so that afterwards anybody can see how the result came about.
+
+You're building this machine. It takes the case from C04 and the rules as they are, without checking either again. (There's one new field in the case, `dependentCount`. It's invented for this project.) And it never turns text into code: there's no `eval` in here, and no `new Function`. A condition is a tagged value, and you know how to handle those.
+
+You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+From here on, everything is exact, so that your machine and ours agree. A good order to work in:
+
+1. Copy the types, the sample case and the sample rules. Read the rules aloud, as sentences. If you can do that, you've understood the model.
+2. Write `matches`. Begin with the three simple kinds. Then the three that contain other conditions: there the function calls itself, as in the lessons about folds.
+3. Write `selectRules`: throw out, then sort.
+4. Write `applyEffect`, and then `runRules`, which only has to pass the units on from one rule to the next.
+
+Two traps. A rule that's switched off can still have a condition that fits. That's two different questions, so keep them apart. And two rules can have the same priority. Then the id decides, or else the result depends on the order in which somebody typed them in.
 
 ### Scope
 

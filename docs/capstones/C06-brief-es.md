@@ -4,14 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de planes, identificadores de casos, identificadores de espacios de trabajo,
-filas de participantes, etiquetas, unidades, motivos de revisión, números, fechas y reglas de
-este brief son sintéticos. Los datos y las reglas son **datos ficticios del curso Categorical
-TypeScript C06**, escritos el 2026-12-18. No son datos ni reglas de pensiones, actuariales,
-reclamaciones, suscripción, facturación, impuestos, legales, contables ni de administración de
-planes. No se describe ni se cita ningún plan, póliza, tabla, estatuto, regulación, empleador,
-oficina ni registro real de participantes. `annualUnits`, `weightedUnits` y `finalUnits`
-son unidades sintéticas del curso, no dinero.
+En este proyecto no hay nada real. Los casos, los id, los motivos de revisión y todos los números son inventados. Son **datos ficticios del curso para Categorical TypeScript C06**, escritos el 2026-12-18. No tienen que ver con ningún plan, oficina ni persona real. `annualUnits`, `weightedUnits` y `finalUnits` son unidades inventadas y no dinero.
 
 ## Brief del proyecto
 
@@ -22,28 +15,26 @@ conexión
 
 ### Situación
 
-La oficina ficticia del plan Larkspur tiene bibliotecas puras separadas de C01 a C05:
-elegibilidad, equivalencia actuarial, conciliación de participantes, clasificación de beneficios
-y reglas de negocio configurables. Los revisores pueden ejecutar cada biblioteca de
-forma aislada, pero no pueden revisar una cartera completa en una sola aplicación de navegador
-sin conexión de red. Necesitan una aplicación de página única local-first que conserve filas
-de casos confiables, permita filtrar casos y limpiar o restaurar marcas de revisión, registre
-un caso seleccionado, importe y exporte un espacio de trabajo versionado, sobreviva recargas y
-fallos de almacenamiento, funcione en inglés y español y siga siendo utilizable en una
-pantalla pequeña sin red.
+Ya tienes cinco bibliotecas, y todas funcionan. Pero solo puede usarlas alguien con una terminal. A quienes revisan los casos en Larkspur les gustaría tener algo que mirar: una lista, un filtro, un botón de «esto ya lo he visto». Lo quieren también en el tren, sin red. Lo quieren en dos idiomas. Y si cierran la ventana, mañana debería seguir todo ahí.
 
-Construyes la SPA actuarial completa sin conexión alrededor de un **núcleo funcional puro** y
-un **shell imperativo**. El núcleo posee el modelo del espacio de trabajo, el reducer, los
-selectores, la validación de importación, la migración de la versión 1, la exportación
-canónica y los datos de muestra. El shell posee el renderizado de React o DOM, los adaptadores
-de IndexedDB y `localStorage`, la importación de archivos y la descarga, la selección de
-idioma, el foco y la compilación sin conexión. El espacio de trabajo de la app de este curso
-guarda solo tu código fuente y tus notas; ejecutas TypeScript, las pruebas y las compilaciones
-en tu propia terminal o editor. C05 es el capstone prerrequisito: C06 trata la forma de
-participante validada y las unidades de resultado de C04 y los resultados de ejecución de
-reglas de C05 como filas de casos confiables. No recalcula fórmulas de ponderación, no concilia
-registros crudos de participantes ni vuelve a ejecutar reglas de C05, y no valida entradas no
-confiables de participantes o reglas.
+Así que ahora construyes la aplicación entera. Es el proyecto más grande de este curso, y todo depende de una decisión que conoces de la lección 42.2: un **núcleo puro** y una **carcasa** alrededor. El núcleo sabe qué es un espacio de trabajo, qué le hace un clic y qué le pasa a un archivo. No ha oído hablar de navegadores. La carcasa dibuja, guarda, carga y escucha. No conoce ninguna regla. Si mantienes separadas las dos cosas, casi todo se puede probar sin abrir siquiera una ventana.
+
+Los casos vienen de C04 y C05, ya calculados. Aquí nadie vuelve a calcular una pensión. La aplicación solo muestra, ordena, da por revisado y guarda.
+
+Todo lo escribes, lo ejecutas y lo compilas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+Esta página es larga. No la leas toda de una vez. Lee la sección en la que estás trabajando y deja las demás para luego. Este orden tiene la ventaja de que en cada paso puedes probar algo:
+
+1. Los tipos y el espacio de trabajo de ejemplo.
+2. `reduceWorkspace` y `viewWorkbench`, con pruebas, y todavía sin ninguna página. Cuando esto esté terminado, habrás dejado atrás lo más difícil.
+3. `serializeWorkspace` y después `parseWorkspaceImport`. La primera te enseña qué tiene que leer la segunda.
+4. Una página sencilla: lista, filtro, detalles, un idioma. Después el segundo idioma, antes de que haya demasiado texto.
+5. Guardar y cargar. Después, qué pasa cuando eso falla.
+6. La versión en un solo archivo. Apaga la red y ábrela.
+
+¿Qué se suele subestimar? La selección. Cada vez que algo desaparece de la lista, pregunta qué pasa con el caso que estaba seleccionado. Y el teclado: aparta el ratón diez minutos e intenta usar tu propia aplicación. Aprenderás más con eso que con cualquier lista de comprobación.
 
 ### Alcance
 

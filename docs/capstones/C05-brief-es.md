@@ -4,15 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los registros de casos, identificadores de reglas, prioridades, umbrales, efectos,
-valores, números, fechas y reglas de este enunciado son sintéticos. Las reglas son **reglas
-ficticias del curso Categorical TypeScript C05**, escritas el 2026-12-18. No son reglas de
-pensiones, siniestros, suscripción, facturación, impuestos, legales, contables ni de
-administración de planes. No se describe ni se cita ningún plan, póliza, tabla, estatuto,
-reglamento, empleador ni registro real de casos. Las unidades anuales y las unidades
-ponderadas son unidades ficticias del curso, no dinero. Los identificadores de reglas y el
-conjunto de reglas son ejemplos sintéticos, no un lenguaje de reglas ni un producto comercial
-real.
+En este proyecto no hay nada real. El caso, las reglas, las prioridades y todos los números son inventados. Son **reglas ficticias del curso para Categorical TypeScript C05**, escritas el 2026-12-18. No son reglas de pensiones, de reclamaciones, de facturación ni de impuestos, y esto no es el lenguaje de reglas de ningún producto real. Las unidades son inventadas y no son dinero.
 
 ## Enunciado del proyecto
 
@@ -22,27 +14,24 @@ C05 — Motor configurable de reglas de negocio de Larkspur (ficticio)
 
 ### Situación
 
-La oficina ficticia del plan Larkspur cambia a menudo sus reglas de ajuste de pensiones. Cada
-cambio modifica hoy el código dentro de varias funciones, así que quien revisa no puede ver
-todo el conjunto de reglas en un solo lugar y dos copias pueden discrepar. La oficina necesita
-un motor TypeScript puro y pequeño que lea las reglas como datos, evalúe condiciones
-explícitas sin una rama oculta, ordene las reglas coincidentes de forma determinista y
-registre cada efecto que aplica. Las reglas son solo datos: el motor nunca usa `eval`,
-`new Function`, código generado ni nombres de propiedades dinámicos para ejecutarlas.
+«Desde el lunes, quien tenga mucho servicio recibe un poco menos, pero nadie recibe más del tope». En Larkspur alguien suelta una frase así cada pocas semanas. Y cada vez alguien busca el sitio del código, cambia un `if` y espera que no haya un segundo en alguna parte.
 
-Construyes una biblioteca pura que recibe un conjunto de reglas confiable y hechos confiables
-de un caso, evalúa condiciones, selecciona las reglas habilitadas que coinciden en orden de
-prioridad, aplica efectos enteros exactos con los suelos indicados y devuelve una traza de cada
-decisión. El espacio de trabajo de la aplicación solo guarda tu código y tus notas; ejecutas
-TypeScript en tu propia terminal o editor. C04 es el proyecto final previo: C05 toma hechos
-confiables del caso asignados desde un resultado de beneficio de C04 y su registro de
-participante, además de un conjunto de reglas confiable. La asignación lee `participantId`
-como `caseId`, la etiqueta `tag` del resultado como `retirementTag`, `serviceMonths` del
-participante como `serviceMonths`, y `annualUnits` y `weightedUnits` del resultado como los
-mismos campos (usa 0 para `not-eligible`, cuyo resultado no tiene esos campos). `dependentCount`
-es una entrada sintética confiable adicional del caso de prueba, no un campo de
-C04. C05 no define un conversor de C04 y no valida entradas no confiables, no clasifica la
-jubilación, no calcula unidades acumuladas ni calcula valores presentes.
+¿Y si una regla no fuera código, sino una ficha en una caja? En la ficha pone cuándo se aplica, qué hace y qué importancia tiene. Si quieres saber cuáles son las reglas, lees las fichas. Si una ya no vale, la marcas y se queda en la caja. Y una pequeña máquina toma las fichas que se aplican, las pone en orden y las ejecuta una tras otra. Apunta cada paso, para que después cualquiera pueda ver cómo ha salido el resultado.
+
+Vas a construir esa máquina. Toma el caso de C04 y las reglas tal como están, sin volver a comprobar ninguna de las dos cosas. (En el caso hay un campo nuevo, `dependentCount`. Está inventado para este proyecto). Y nunca convierte texto en código: aquí no hay `eval` ni `new Function`. Una condición es un valor etiquetado, y esos ya sabes tratarlos.
+
+El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+A partir de aquí todo es exacto, para que tu máquina y la nuestra coincidan. Un buen orden para trabajar:
+
+1. Copia los tipos, el caso y las reglas de ejemplo. Lee las reglas en voz alta, como frases. Si eres capaz, has entendido el modelo.
+2. Escribe `matches`. Empieza por las tres clases sencillas. Después, las tres que contienen otras condiciones: ahí la función se llama a sí misma, como en las lecciones de los pliegues.
+3. Escribe `selectRules`: descartar y después ordenar.
+4. Escribe `applyEffect`, y después `runRules`, que solo tiene que pasar las unidades de una regla a la siguiente.
+
+Dos trampas. Una regla apagada puede tener igualmente una condición que encaja. Son dos preguntas distintas, así que no las mezcles. Y dos reglas pueden tener la misma prioridad. Entonces decide el id, o el resultado dependerá del orden en que alguien las escribió.
 
 ### Alcance
 

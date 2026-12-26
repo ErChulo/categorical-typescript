@@ -4,18 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de oficina, identificadores de bonos, identificadores de emisores, frecuencias,
-niveles de crédito, precios, números, fechas, diferenciales de crédito, rendimientos de mercado,
-puntos básicos, factores, pisos y reglas de este brief son sintéticos. Los datos, fórmulas y
-reglas son **datos ficticios del curso Categorical TypeScript D02**, escritos el 2026-12-19. No
-son datos, fórmulas, reglas ni consejo reales de precios de bonos, flujos de caja, duración,
-rendimiento, tasas de interés, inversión, contabilidad, impuestos, legales ni regulatorios. No
-se describe ni se cita ningún bono, emisor, mesa de bonos, mercado, índice, curva de
-rendimiento, estatuto, regulación, oficina ni registro real. `faceUnits`, `couponUnits`,
-`principalUnits`, `totalUnits`, `undiscountedUnits`, `presentValueUnits` y los valores de
-duración son unidades sintéticas del curso, no dinero. `couponRateBps`, `marketYieldBps`, los
-diferenciales, rendimientos y factores de descuento son convenciones ficticias del curso en
-puntos básicos o enteros, no tasas ni cotizaciones reales de mercado.
+En este proyecto no hay nada real. Los bonos, los emisores, los diferenciales, los rendimientos y todas las fórmulas son inventados. Son **datos ficticios del curso para Categorical TypeScript D02**, escritos el 2026-12-19. La manera de descontar es aquí una simplificación que no usaría ningún banco, y nada de esto es un consejo de inversión. Las unidades no son dinero.
 
 ## Brief del proyecto
 
@@ -26,23 +15,25 @@ calendarios de flujos de caja, valor presente, duración y resumen de cartera
 
 ### Situación
 
-La mesa ficticia de bonos Alder Basin necesita una biblioteca pequeña y confiable de TypeScript
-para sus términos sintéticos de bonos. La mesa registra bonos con tres frecuencias de cupón y
-tres niveles de crédito. Debe normalizar y validar cada hoja de términos, construir los flujos
-de caja de cupones y principal, calcular rendimientos de descuento ficticios, factores de
-descuento, valor presente y duración, clasificar el precio de cada bono y resumir una cartera
-antes y después de una sacudida sintética de rendimiento. Los revisores necesitan reglas exactas
-que puedan probar sin conexión de red, sin fuente de datos de mercado y sin un sistema real de
-negociación.
+Prestas 1000 a alguien. A cambio te promete 40 cada año, y a los cuatro años recuperas tus 1000. Eso es un bono. Ahora alguien de tu calle se ofrece a comprarte hoy esa promesa. ¿Cuánto debería pagar?
 
-Construyes una **biblioteca funcional pura de TypeScript**. Posee el modelo readonly, la
-validación, el calendario de cupones, el factor de descuento, la valoración, la duración, el
-lote de cartera y el resumen. No usa React, APIs del navegador, almacenamiento, red, reloj,
-llamadas aleatorias, `any`, conversiones de tipo no comprobadas ni errores suprimidos
-inesperados. El espacio de trabajo de la app de este curso guarda solo tu código fuente y tus
-notas; ejecutas TypeScript y las pruebas en tu propia terminal o editor. D02 es un capstone
-opcional de dominio, independiente de C01 a C06 y D01, y se abre después de los módulos M13 y M14. No depende de una biblioteca de pensiones, de siniestros ni de un sistema
-de mercado de bonos.
+Menos de 1160, claro, porque casi todo el dinero queda lejos, y es mejor tenerlo antes. Pero ¿cuánto menos? Y si mañana otra persona ofrece mejores condiciones, tu promesa vale de pronto menos, aunque no haya cambiado ni una palabra. A la mesa de bonos de Alder Basin le hacen preguntas así todo el día.
+
+Vas a construir la biblioteca que las responde: lee un bono, escribe el calendario de pagos, dice cuánto vale hoy cada pago y cuánto vas a esperar de media tu dinero. Y después hace lo mismo con una cartera entera, y otra vez más para un día en que ha subido el rendimiento del mercado.
+
+Este proyecto es opcional, y no necesitas ninguno de los demás. Bastan los módulos 13 y 14. El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+El resto de la página es exacto, hasta en cada redondeo. Úsala para consultar. Un buen orden:
+
+1. Los tipos y los bonos de ejemplo. Después `periodsPerYear` y `couponPerPeriodUnits`.
+2. `buildCashFlows`. Muestra la lista de un bono y mírala. ¿Ves el calendario?
+3. `periodYieldBps` y `discountFactorTenThousandths`, y después `presentValueUnits`. Haz antes en papel el bono de ejemplo más corto.
+4. `durationMilliYears`, `priceClass` y `valueBond`.
+5. La cartera y, por último, el portero `parseBondTerms`.
+
+Aquí hay algo que confunde: tantos ceros. Un punto básico es la centésima parte de un uno por ciento, así que 450 puntos básicos son un 4.5 por ciento. Y los factores se dan en diezmilésimas, así que 10000 significa «la cantidad entera». Lo hacemos para que todo sean números enteros. Y redondea hacia abajo justo donde lo dice la página. Si sumas primero y redondeas después, te saldrá algo casi correcto, y ese es el error más difícil de encontrar.
 
 ### Alcance
 

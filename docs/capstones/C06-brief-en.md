@@ -4,13 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All plan names, case identifiers, workspace identifiers, participant rows, tags, units, review
-reasons, numbers, dates and rules in this brief are synthetic. The data and rules are
-**fictional course data for Categorical TypeScript C06**, written on 2026-12-18. They are not
-pension, actuarial, claims, underwriting, billing, tax, legal, accounting or
-plan-administration data or rules. No real plan, policy, table, statute, regulation, employer,
-office or participant record is described or cited. `annualUnits`, `weightedUnits` and
-`finalUnits` are synthetic course units, not money.
+Nothing in this project is real. The cases, the ids, the reasons for a review and all the numbers are made up. They're **fictional course data for Categorical TypeScript C06**, written on 2026-12-18. They have nothing to do with a real plan, office or person. `annualUnits`, `weightedUnits` and `finalUnits` are invented units and not money.
 
 ## Project brief
 
@@ -20,24 +14,26 @@ C06 — Larkspur offline actuarial workbench (fictional): complete offline actua
 
 ### Situation
 
-The fictional Larkspur plan office has separate pure libraries from C01 to C05: eligibility,
-actuarial equivalence, participant reconciliation, benefit classification and configurable
-business rules. Reviewers can run each library in isolation, but they cannot review a whole
-portfolio in one browser application without a network connection. They need a local-first
-single-page application that keeps trusted case rows, lets them filter cases and clear or
-restore review flags, records a selected case, imports and exports a versioned workspace,
-survives reloads and storage failures, works in English and Spanish, and remains usable on a
-small screen with no network.
+You've got five libraries by now, and they all work. But only somebody with a terminal can use them. The people who review the cases at Larkspur would like to have something to look at: a list, a filter, a button for "I've looked at this". They want it on the train too, with no network. They want it in two languages. And if they close the window, it should all still be there tomorrow.
 
-You build the complete offline actuarial SPA around a **pure functional core** and an
-**imperative shell**. The core owns the workspace model, reducer, selectors, import validation,
-version 1 migration, canonical export and sample data. The shell owns React or DOM rendering,
-IndexedDB and `localStorage` adapters, file import and download, language selection, focus and
-the offline build. The app workspace in this course keeps your source and notes only; you run
-TypeScript, tests and builds in your own terminal or editor. C05 is the prerequisite capstone:
-C06 treats the validated participant shape and the C04 outcome units and C05 rule-run results
-as trusted case rows. It does not recompute weighting formulas, reconcile raw participant
-records or run C05 rules again, and it does not validate untrusted participant or rule input.
+So now you're building the whole app. It's the largest project in this course, and it stands or falls by one decision that you know from lesson 42.2: a **pure core** and a **shell** around it. The core knows what a workspace is, what a click does to it, and what's wrong with a file. It has never heard of a browser. The shell draws, saves, loads and listens. It knows no rules. If you keep these two apart, most of it can be tested without opening a window at all.
+
+The cases come from C04 and C05, already calculated. Here nobody works out a pension again. The app only shows, sorts, ticks off and stores.
+
+You write, run and build everything on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+This page is long. Don't read it all at once. Read the section that you're working on, and leave the others for later. This order has the advantage that you can test something at each step:
+
+1. The types and the sample workspace.
+2. `reduceWorkspace` and `viewWorkbench`, with tests, and still without any page. When this is finished, the hardest part is behind you.
+3. `serializeWorkspace`, and then `parseWorkspaceImport`. The first shows you what the second has to read.
+4. A plain page: list, filter, details, one language. Then the second language, before there's too much text.
+5. Saving and loading. Then what happens when that fails.
+6. The build as a single file. Switch the network off and open it.
+
+What do people underestimate? The selection. Whenever something disappears from the list, ask what happens to the case that was selected. And the keyboard: put the mouse away for ten minutes and try to use your own app. You'll learn more from that than from any checklist.
 
 ### Scope
 

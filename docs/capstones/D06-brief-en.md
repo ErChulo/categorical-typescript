@@ -4,14 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All bench names, identifiers, dimensions, quantity kinds, values, limits, tolerances, units,
-formulas, checks and rules in this brief are synthetic. The data, formulas, checks and rules are
-**fictional course data for Categorical TypeScript D06**, written on 2026-12-19. They are not
-real engineering, physics, thermodynamics, mechanics, safety, environmental, industrial, legal,
-regulatory or metrology data, rules or advice. No real organisation, test bench, device,
-material, physical constant, unit system, standard, law or record is described or cited. Values
-use synthetic `milli-units` and synthetic `energyUnits` scores, not SI units, measured quantities
-or real physical constants.
+Nothing in this project is real. The Brindlemoor test bench, its quantities, limits, tolerances and all the formulas are made up. They're **fictional course data for Categorical TypeScript D06**, written on 2026-12-19. They aren't engineering or physics that you could rely on, and nobody should run a machine by them. The `milli-units` and `energyUnits` aren't SI units.
 
 ## Project brief
 
@@ -22,23 +15,24 @@ strict row intake, dimension algebra, thermal balance checks, mechanical energy 
 
 ### Situation
 
-The fictional Brindlemoor Test Bench needs one small, dependable TypeScript library for its
-synthetic dimensional mechanics and thermodynamics exercises. The bench holds quantity rows,
-thermal benches and runs, and mechanical states. The library validates untrusted quantity rows,
-checks dimension consistency, checks thermal balance and bench heat limits, checks mechanical
-energy scores and limits, and reports one complete registry audit. Reviewers need exact rules
-they can test without a laboratory, instrument, network connection, real measurement data or
-external service.
+Somebody has added a length to a time. The computer didn't mind: 3 and 4 are 7, that's all it knows. That the 3 was a distance and the 4 was a number of seconds was written in the heading of a column, and nobody reads those. At the Brindlemoor test bench, mistakes like that turn up again and again, always in the report and never before.
 
-You build a **pure functional TypeScript library**. It owns the readonly dimensional model,
-strict quantity row intake, dimension algebra and checks, thermal checks, mechanical energy
-checks and the registry audit. It uses no React, browser APIs, storage, network, clock, random
-calls, `any`, unchecked type assertion or unexpected suppressed error. The app workspace in this
-course keeps your source and notes only; you run TypeScript and tests in your own terminal or
-editor. D06 is an optional domain capstone, independent of C01 to C06 and D01 to D05, and opens
-after modules M13 and M14. It does not depend on a laboratory device,
-instrument driver, numerical simulation package, unit library, physics engine, engineering
-standard or real data source.
+What if a number carried its unit with it? Then the program could look: do these two fit together at all? And something lovely comes to light: you can calculate with units, just as you can with numbers. If you multiply two quantities, the exponents are added, and if you divide them, they're subtracted.
+
+Your library uses this to check quantities. It also checks that as much energy comes out of a machine as went in, and that nothing is too hot, too fast or too high up. At the end, there's a report with everything on it.
+
+This project is optional, and you don't need any of the others for it. Modules 13 and 14 are enough, and you don't have to be good at physics. You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+From here on, the page is exact. It's long, but it consists of three parts that have hardly anything to do with one another, so you can take them one at a time:
+
+1. The dimensions. Write `multiplyDimensions` and `divideDimensions`, and try them out: divide a length by a time. Then `formatDimension`, `equalDimensions` and `expectedDimension`, and finally `validateDimensions`.
+2. The heat, `checkThermalRuns`. For each run it's one line of arithmetic: everything in, minus everything out.
+3. The mechanics, `checkMechanics`. Two short formulas and a limit.
+4. `auditRegistry`, which puts the three together, and then the doorkeeper `parseQuantityRow`.
+
+Look closely at the limits. "Exactly at the limit" is still allowed in this project, for the tolerance and for the heat and for the energy. So always test three numbers: one below, the limit itself, one above. And the difference in a run can be negative, too. Too little is just as wrong as too much, so compare the absolute value.
 
 ### Scope
 

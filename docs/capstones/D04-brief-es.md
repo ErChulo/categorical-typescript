@@ -4,18 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de estudio, identificadores de ejecución, identificadores de pares, semillas,
-pesos, desplazamientos, valores de sorteo, coordenadas, unidades, umbrales, comprobaciones y
-reglas de este brief son sintéticos. Los datos, fórmulas, comprobaciones y reglas son **datos
-ficticios del curso Categorical TypeScript D04**, escritos el 2026-12-19. No son datos, reglas ni
-asesoría reales de simulación, muestreo, estadística, regresión, pronóstico, ciencia, finanzas o
-inversión. No se describe ni se cita ninguna población, experimento, muestra, conjunto de datos,
-método estadístico, modelo de pronóstico, norma o registro real. Los valores de sorteo, las
-coordenadas x, las coordenadas y, los totales y los diagnósticos usan unidades sintéticas de
-simulación, no cantidades medidas ni dinero; los valores que terminan en `MilliUnits` o `Milli`
-están escalados por 1.000 y redondeados según la regla indicada. El generador usa constantes
-sintéticas del curso, no una norma real de números aleatorios, y no es adecuado para
-criptografía, seguridad, sorteos de lotería, muestreo sin sesgo ni trabajo de Monte Carlo.
+En este proyecto no hay nada real. El estudio Fernhill, sus peticiones, sus puntos y todos los números son inventados. Son **datos ficticios del curso para Categorical TypeScript D04**, escritos el 2026-12-19. No son medidas, y de ellos no se puede sacar ninguna conclusión. El generador solo juega al azar: no lo uses nunca para contraseñas, seguridad, loterías ni simulaciones de verdad. Los valores que acaban en `MilliUnits` o `Milli` se dan en milésimas.
 
 ## Brief del proyecto
 
@@ -26,24 +15,27 @@ simulación, sorteos deterministas, ajuste de regresión lineal y resumen de dia
 
 ### Situación
 
-El estudio estadístico ficticio Fernhill necesita una biblioteca pequeña y confiable de
-TypeScript para sus ejercicios sintéticos de simulación y regresión. El estudio describe
-ejecuciones de simulación con semilla con dos canales, pesos y desplazamientos, genera sorteos
-enteros repetibles, valida lotes pequeños de observaciones sintéticas, ajusta una regresión
-lineal simple e informa valores de diagnóstico exactos. Los revisores necesitan reglas exactas
-que puedan probar sin conexión de red, sin un conjunto de datos real, sin una biblioteca de
-generadores aleatorios y sin un servicio externo.
+«Ayer mi simulación daba 1734 y hoy da 902». ¿Hay un fallo dentro, o solo ha sido el azar? Nadie lo sabe, y ahí se acaba cualquier prueba. El estudio estadístico Fernhill está harto. Quiere un azar que se pueda rebobinar: le das la misma **semilla** y te da los mismos números, hoy, mañana y en cualquier otro ordenador.
 
-Construyes una **biblioteca funcional pura de TypeScript**. Es dueña del modelo readonly, la
-entrada estricta de solicitudes, el generador determinista, el resumen de muestra, la validación
-de observaciones, el ajuste de regresión, la predicción y el resumen de estudio. No usa React,
-APIs del navegador, almacenamiento, red, reloj, llamadas aleatorias, `any`, conversiones de tipo
-no comprobadas ni errores suprimidos inesperados. El espacio de trabajo de la aplicación en este
-curso guarda solo tu código y tus notas; ejecutas TypeScript y las pruebas en tu propia terminal
-o editor. D04 es un proyecto final opcional de dominio, independiente de C01 a C06, D01, D02 y
-D03, y se abre después de los módulos M13 y M14. No depende de una biblioteca
-de pensiones, de siniestros, de bonos, de libros ni de paquetes estadísticos, ni de una fuente
-de datos real.
+El estudio tiene un segundo deseo. Tiene pares de números y, si los dibujas como puntos, quedan más o menos a lo largo de una recta. ¿Qué recta? ¿Y qué tal encaja? Seguro que has visto algo parecido en una hoja de cálculo, con pulsar un botón. Esta vez el botón lo construyes tú.
+
+Así que tu biblioteca tiene dos mitades: una máquina de dados que se repite y una recta que falla los puntos lo menos posible. Y en medio hay una comprobación que dice cuándo una recta no tiene sentido.
+
+Este proyecto es opcional, y no necesitas ninguno de los demás. Bastan los módulos 13 y 14. El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+El resto de esta página es exacto, porque dos personas con la misma semilla tienen que obtener los mismos números. Un buen orden:
+
+1. Los tipos y los ejemplos. Después `nextSeedState`, que es una línea por canal.
+2. `drawUnits` y `summarizeSample`. En esta página hay un ejemplo resuelto, `SIM-103`. Si tu código da los mismos sorteos, vas por buen camino.
+3. `validateObservationBatch`. Pregunta antes de calcular.
+4. `fitRegression`. Escribe primero las cuatro sumas y compruébalas a mano. Lo demás sale de las fórmulas, línea a línea.
+5. `predictYMilliUnits`, `summarizeStudy` y después el portero `parseSimulationRequest`.
+
+Dos sitios donde se suele atascar la gente. En el generador, el estado avanza antes de sortear, así que la propia semilla no sale nunca. Y en la recta, no redondees por el camino. Calcula con todo lo que tienes y redondea solo lo que entregas.
+
+Que no te asusten las fórmulas. No hace falta que sepas deducirlas. Basta con que sepas decir qué es cada suma.
 
 ### Alcance
 

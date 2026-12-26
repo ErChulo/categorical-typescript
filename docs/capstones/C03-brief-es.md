@@ -4,13 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los registros de participantes, identificadores, oficinas, números, fechas y reglas de
-este enunciado son sintéticos. Las reglas son **reglas ficticias del curso Categorical
-TypeScript C03**, escritas el 2026-12-18. No son reglas legales, fiscales, de nómina, de
-privacidad, de identidad, de administración de pensiones ni de registros de participantes. No
-se describe ni se cita ningún plan, empleador, oficina, estatuto, reglamento ni registro real
-de participantes. Las unidades anuales son unidades ficticias del curso, no dinero, paga,
-beneficios, aportes ni horas.
+En este proyecto no hay nada real. Las personas, sus números, las dos oficinas y todas las reglas son inventadas. Son **reglas ficticias del curso para Categorical TypeScript C03**, escritas el 2026-12-18. No son reglas de nóminas, de privacidad, de impuestos ni de administración de un plan de pensiones. Las unidades anuales también son inventadas: no son dinero, ni salario, ni horas, ni aportaciones.
 
 ## Enunciado del proyecto
 
@@ -20,20 +14,24 @@ C03 — Biblioteca de validación y conciliación de datos de participantes de L
 
 ### Situación
 
-La oficina ficticia del plan Larkspur recibe registros de participantes de dos oficinas, una
-fuente de registro (roster) y una fuente de nómina (payroll). Los archivos llegan como datos no
-confiables y no siempre coinciden. Algunas filas tienen campos faltantes, tipos incorrectos,
-números fuera de rango, identificadores inválidos o claves extra. Algunas filas repiten un
-identificador dentro de un mismo archivo. Los dos archivos pueden coincidir, discrepar en
-algunos campos o contener un identificador que el otro archivo no tiene.
+Dos oficinas llevan una lista de las mismas personas. Claro, las listas no coinciden. En una falta una edad. En la otra, alguien ha escrito `lk-041` con un espacio delante. Alguien aparece dos veces. Y sobre una persona las dos oficinas cuentan historias totalmente distintas.
 
-Construyes una biblioteca TypeScript pura que valida entradas desconocidas, normaliza los
-identificadores de participantes, reúne todos los problemas de validación en un orden fijo,
-rechaza duplicados dentro de un lote, concilia dos listas validadas por identificador y resume
-las unidades anuales confirmadas sin contar los conflictos. El espacio de trabajo de la
-aplicación solo guarda tu código y tus notas; ejecutas TypeScript en tu propia terminal o
-editor. C02 es el proyecto final previo: C03 usa sus registros de solo lectura, uniones
-literales, sumas etiquetadas y coincidencia exhaustiva, pero trabaja con datos de participantes.
+¿Qué harías si tuvieras que sacar de ahí una sola lista? Primero revisarías cada lista por separado. Después las pondrías una al lado de otra. Y donde se contradicen no elegirías una sin más. Pondrías un signo de interrogación y preguntarías a alguien.
+
+Eso es exactamente lo que va a hacer tu biblioteca. Comprueba datos desconocidos y comunica todo lo que está mal, en un orden del que te puedes fiar. Arregla los id. Compara dos listas comprobadas y pone a cada persona en una de cuatro cajas. Y suma solo aquello de lo que podemos estar seguros. Las herramientas ya las conoces de C01 y C02: registros de solo lectura, sumas etiquetadas y un `switch` que no puede olvidar a nadie.
+
+El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+Lo que sigue es exacto a propósito, hasta en el orden de los mensajes de error. No hace falta que lo recuerdes, solo que lo encuentres. Un buen orden para trabajar:
+
+1. Escribe una pequeña función por campo: «aquí tienes un valor, ¿qué le pasa?». Así `parseParticipant` solo tiene que preguntarles una tras otra.
+2. Escribe `parseParticipants` alrededor. Lo único que añade es el número del registro delante y la pregunta por los repetidos.
+3. Escribe `reconcile`. Empieza con todos los id, ordenados, cada uno una vez. Después es una pregunta por id: ¿quién conoce a esta persona?
+4. Escribe `matchReconciliation` y úsala enseguida para el resumen.
+
+¿Dónde se suele tropezar? En lo que «falta»: si un campo está pero contiene `undefined`, también falta. En los repetidos: `lk-041` y `LK-041` son la misma persona, así que primero arregla y después compara. Y en los conflictos, porque es muy tentador decidir quién tiene razón. No lo hagas. Eso lo decide una persona.
 
 ### Alcance
 

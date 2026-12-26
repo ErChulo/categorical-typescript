@@ -4,10 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All plan names, people, numbers, dates and rules in this draft are synthetic. The rules are
-**fictional course rules for Categorical TypeScript C01**, written on 2026-12-17. They are not
-legal, tax, actuarial or plan-administration rules. No real plan, statute, regulation or
-participant record is described or cited.
+Nothing in this project is real. The Larkspur plan, its people, its numbers and its rules are made up. They're **fictional course rules for Categorical TypeScript C01**, written on 2026-12-17, and they come from no law, no tax rule, no actuarial table and no real pension plan. So please don't use them to work out anybody's pension.
 
 ## Project brief
 
@@ -17,15 +14,25 @@ C01 — Larkspur eligible-service and vesting engine (fictional)
 
 ### Situation
 
-The fictional Larkspur plan office decides retirement eligibility and vesting in spreadsheets.
-Different sheets hardcode age limits, count missing service as zero and disagree on which tag
-wins when a participant meets more than one condition. The office needs one small TypeScript
-core that is deterministic, easy to test and honest about what it does not calculate.
+At the Larkspur office, a spreadsheet decides who may retire. In fact there are several, and that's the trouble. In one of them, the age limit is typed into a formula. In another, a missing number counts as zero, so somebody with no record suddenly has no service. And if a person fits two rules at once, each sheet has its own opinion about which one wins.
 
-You build a pure library. A boundary parser turns untrusted input into validated `Facts`.
-Pure functions compute vesting and eligibility. Plan thresholds are explicit data, and one
-curried function configures the decision from plan rules. The app workspace keeps your source
-and notes only; you run TypeScript in your own terminal or editor.
+You're going to replace them with a small library in TypeScript. It has a doorkeeper at the front that turns unknown data into checked `Facts`, or else says exactly what's wrong. Behind the door, there are only pure functions: one for vesting, and one that decides who's eligible for what. The limits of the plan aren't buried in the code. They're data that you hand over, so another plan can use the same functions with other numbers.
+
+You write and run the code on your own computer, in your editor and your terminal. This app keeps your notes and answers. It can't run your project for you.
+
+### Where to start
+
+The rest of this page is exact on purpose. It's what your code will be measured by, so use it to look things up, and don't try to learn it by heart. This is a good order to work in:
+
+1. Write down the types. If they're right, the compiler will help you with all the rest.
+2. Write `vestingPercent`. It's a staircase, short and quickly tested, and you'll have something green on your first evening.
+3. Write `eligibility`. The order of the rules is everything here.
+4. Now the doorkeeper, `parseFacts`. It's the longest part, but each field works in the same way.
+5. Last come `toCurried`, `project` and `matchEligibility`. They're only a few lines each.
+
+Two things trip nearly everybody up. The first is the limits: is it "more than" or "at least"? Test the number on the limit and also the one before it. The second is a person who has left the company. That alone doesn't decide anything, because the earlier rules are asked first.
+
+And if you're stuck, go back to modules 13 and 14. You have written a function there that takes its rules first and its people afterwards.
 
 ### Scope
 

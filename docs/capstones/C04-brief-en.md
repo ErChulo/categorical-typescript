@@ -4,14 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All participant records, basis values, payment weights, pension formulas, ages, numbers, dates
-and rules in this brief are synthetic. The rules are **fictional course rules for Categorical
-TypeScript C04**, written on 2026-12-18. They are not actuarial, pension, mortality, interest,
-discount, inflation, funding, accounting, legal, tax or plan-administration rules. No real
-plan, table, statute, regulation, employer or participant record is described or cited. The
-annual units and weighted units are synthetic course units, not money.
-The payment weights are synthetic, not discount factors, survival probabilities or
-present-value factors from a real table. This exercise is not a valuation engine.
+Nothing in this project is real. The people, both bases, the weights, the ages and every formula are made up. They're **fictional course rules for Categorical TypeScript C04**, written on 2026-12-18. The payment weights aren't discount factors or chances of survival, and the weighted totals aren't present values. The units aren't money. This is an exercise in programming, and nobody should value a pension with it.
 
 ## Project brief
 
@@ -21,20 +14,24 @@ C04 — Larkspur benefit classification and weighting exercise (fictional)
 
 ### Situation
 
-The fictional Larkspur plan office classifies defined-benefit pensions and applies
-fictional weights to them in spreadsheets. Each sheet hides its accrual rate, retirement-age thresholds, reduction and augmentation factors, and
-payment weights, so two sheets can give different numbers for the same participant. The office
-needs one small pure TypeScript library where every benefit basis assumption is explicit data,
-every step is deterministic, and a missing case cannot fall through silently.
+Two people at the Larkspur office calculate the pension of the same participant, and they get two different numbers. They go through it together, line by line, and neither has made a mistake. They've only assumed different things: how quickly a pension grows, when somebody counts as old enough, how much it costs to go early. But those assumptions are somewhere in the depths of a spreadsheet, and nobody sees them.
 
-You build a pure library that takes trusted validated participant records and a benefit basis,
-computes accrued synthetic annual units, classifies the retirement outcome, applies the stated
-adjustment, computes a four-year weighted total, builds a sorted portfolio of tagged outcomes and
-summarizes it. The app workspace keeps your source and notes only; you run TypeScript in your own
-terminal or editor. C03 is the prerequisite capstone: C04 takes the validated, reconciled
-participant shape from C03 (canonical `participantId`, `ageYears`, `serviceMonths`, `status` and
-`annualUnits`) and trusts it. C04 does not validate untrusted input or reconcile conflicting
-records.
+So this time the assumptions come first. You'll put all of them into one record, a **basis**, and hand it to every function. Then you can ask "what would come out if…" just by handing over another basis. The library works out what somebody has earned, puts them in one of four boxes, adjusts the amount, and draws up a list for the whole office.
+
+You begin where C03 left off: the participants have been checked, and you may trust them. Here you don't check anything again.
+
+You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+The rest of this page is exact, because your numbers have to come out exactly. Use it to look things up. A good order:
+
+1. The two bases, copied from this page. Then `accruedAnnualUnits`. Take a pencil and work out one person first.
+2. `classify`. You know this from C01: the first rule that fits wins.
+3. `weighParticipant`. Take one box after the other, beginning with `normal`, where nothing is adjusted.
+4. `weightedUnits`, `weighPortfolio` and `summarizeBenefits`. If the rest is right, these are nearly finished.
+
+What goes wrong most often is rounding. In each formula, there's just one place where you round down, right at the end of the step. If you round anywhere before that, you'll often be off by one, and you'll be looking for it all evening. And if you catch yourself typing 65 into a function, stop: that number lives in the basis.
 
 ### Scope
 

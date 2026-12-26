@@ -4,12 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de bases, pesos, flujos, números, fechas y reglas de este enunciado son
-sintéticos. Las reglas son **reglas ficticias del curso Categorical TypeScript C02**, escritas
-el 2026-12-18. No son reglas legales, tributarias, actuariales, de mortalidad, descuento,
-interés ni de administración de planes. No se describe ni se cita ningún plan, tabla,
-estatuto, reglamento o registro real de participante. Los pesos no son probabilidades de
-supervivencia, factores de descuento ni factores de valor presente.
+En este proyecto no hay nada real. Los nombres de las bases, los pesos, los pagos y las reglas son inventados. Son **reglas ficticias del curso para Categorical TypeScript C02**, escritas el 2026-12-18. En particular, los pesos no son factores de descuento, ni intereses, ni probabilidades de supervivencia, y detrás no hay ninguna tabla real. Solo se parecen un poco, para que se vea la idea.
 
 ## Enunciado del proyecto
 
@@ -19,19 +14,24 @@ C02 — Biblioteca de equivalencia actuarial de Larkspur (ficticia)
 
 ### Situación
 
-La oficina ficticia del plan Larkspur compara calendarios de pago de cuatro años en hojas de
-cálculo. Cada hoja oculta sus propios pesos, así que dos calendarios pueden parecer iguales en
-una hoja y distintos en otra. La oficina necesita una pequeña biblioteca en TypeScript donde
-los pesos sean datos explícitos, los valores sean enteros exactos y la equivalencia siempre
-nombre la base que usa. La biblioteca también necesita conversiones seguras entre
-representaciones equivalentes de reglas y opciones, para que quien llama no repita
-comprobaciones de etiqueta ni código de pares.
+¿Qué prefieres, 100 ahora y 400 dentro de tres años, o al revés? Los dos planes pagan lo mismo en total. Y, sin embargo, casi todo el mundo elegiría uno sin dudar, porque importa cuándo llega el dinero.
 
-Construyes una biblioteca pura. No importa React, almacenamiento, API del navegador, red ni
-reloj, y no usa aleatoriedad. El espacio de trabajo de la aplicación solo guarda tu código y
-tus notas; ejecutas TypeScript en tu propia terminal o editor. C01 es el proyecto final
-requisito previo: C02 usa sus hábitos de registros de solo lectura, uniones literales y
-coincidencia exhaustiva, pero sigue siendo una biblioteca separada.
+La oficina Larkspur compara planes así en hojas de cálculo, y cada hoja lleva escondidos sus propios pesos. Así, los mismos dos planes son «iguales» en una pantalla y «distintos» en la siguiente, y todo el mundo piensa que alguien se ha equivocado. Nadie se ha equivocado. Solo han olvidado decir con qué estaban midiendo.
+
+Vas a construir una pequeña biblioteca que no puede olvidarlo. Los pesos son datos con nombre, una **base**. Cada valor es un número entero exacto. Y nadie puede preguntar si dos planes son equivalentes sin decir con qué base. También escribirás unas conversiones entre funciones que dicen lo mismo de dos maneras, y ahí entra la teoría de categorías. En cuanto a costumbres, es como C01: registros de solo lectura, sumas etiquetadas, ningún caso olvidado. Pero es una biblioteca aparte.
+
+El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+A partir de aquí el texto es exacto, porque tu código se medirá con él. Consúltalo sobre la marcha. Yo trabajaría en este orden:
+
+1. Las dos bases y `valueUnits`. Son cuatro productos y una suma. Calcula antes un ejemplo a mano, para reconocer la respuesta correcta.
+2. `equivalent`. Es una línea, pero piensa por qué necesita la base.
+3. Las conversiones: `toCurried`, `toHandlers`, `toProjections`, y la vuelta de cada una. Déjate llevar por los tipos. Casi siempre encaja una sola cosa.
+4. Las opciones y `equivalenceClasses`. Piensa en cajones: cada valor tiene uno, y cada plan va al cajón de su valor.
+
+Algo que confunde a mucha gente: un cajón no es un plan. Varios planes distintos pueden valer lo mismo, y entonces están todos en un cajón. Y si cambias de base, se vuelve a ordenar todo.
 
 ### Alcance
 

@@ -4,12 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All participant records, identifiers, offices, numbers, dates and rules in this brief are
-synthetic. The rules are **fictional course rules for Categorical TypeScript C03**, written on
-2026-12-18. They are not legal, tax, payroll, privacy, identity, pension-administration or
-participant-record rules. No real plan, employer, office, statute, regulation or participant
-record is described or cited. The annual units are fictional course units, not money, pay,
-benefits, contributions or hours.
+Nothing in this project is real. The people, their numbers, both offices and all the rules are made up. They're **fictional course rules for Categorical TypeScript C03**, written on 2026-12-18. They aren't rules for payroll, privacy, taxes or running a pension plan. The annual units are invented too: they aren't money, pay, hours or contributions.
 
 ## Project brief
 
@@ -19,18 +14,24 @@ C03 — Larkspur participant data validation and reconciliation library (fiction
 
 ### Situation
 
-The fictional Larkspur plan office receives participant records from two offices, a roster
-source and a payroll source. The files arrive as untrusted data and do not always agree. Some
-rows have missing fields, wrong types, out-of-range numbers, invalid ids or extra keys. Some
-rows repeat an id inside one file. The two files can match, disagree on some fields, or contain
-an id that the other file lacks.
+Two offices keep a list of the same people. Of course the lists don't agree. In one of them, an age is missing. In the other, somebody has typed `lk-041` with a space in front. Somebody appears twice. And about one person, the two offices tell completely different stories.
 
-You build a pure TypeScript library that validates unknown input, normalizes participant ids,
-collects every validation issue in a fixed order, rejects duplicates inside a batch, reconciles
-two validated lists by id and summarizes confirmed annual units without counting conflicts.
-The app workspace keeps your source and notes only; you run TypeScript in your own terminal or
-editor. C02 is the prerequisite capstone: C03 uses its readonly records, literal unions,
-tagged sums and exhaustive matching, but works on participant data.
+What would you do if you had to make one list out of them? You'd check each list on its own first. Then you'd put them side by side. And where they contradict each other, you wouldn't just pick one. You'd put a question mark there and ask somebody.
+
+That's exactly what your library is going to do. It checks unknown data and reports everything that's wrong with it, in an order that you can rely on. It tidies up the ids. It compares two checked lists and sorts each person into one of four boxes. And it adds up only what we can be sure of. You already know the tools from C01 and C02: readonly records, tagged sums, and a `switch` that can't forget anybody.
+
+You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+What follows is exact on purpose, down to the order of the error messages. You don't need to remember it, only to find it again. A good order to work in:
+
+1. Write a small function for each field: "here's a value, what's wrong with it?" Then `parseParticipant` only has to ask them one after the other.
+2. Write `parseParticipants` around it. All it adds is the number of the record in front, and the question about twins.
+3. Write `reconcile`. Begin with all the ids, sorted, each one once. Then it's one question for each id: who knows this person?
+4. Write `matchReconciliation`, and use it straight away for the summary.
+
+Where do people come to grief? With "missing": if a field is there but contains `undefined`, it's missing as well. With twins: `lk-041` and `LK-041` are the same person, so tidy up first and compare afterwards. And with conflicts, because it's so tempting to decide who's right. Don't. That's for a person to decide.
 
 ### Scope
 

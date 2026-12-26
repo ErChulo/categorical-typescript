@@ -4,15 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de banco, identificadores, dimensiones, tipos de cantidad, valores, límites,
-tolerancias, unidades, fórmulas, comprobaciones y reglas de este brief son sintéticos. Los datos,
-fórmulas, comprobaciones y reglas son **datos ficticios del curso Categorical TypeScript D06**,
-escritos el 2026-12-19. No son datos, reglas ni asesoría reales de ingeniería, física,
-termodinámica, mecánica, seguridad, medio ambiente, industria, derecho, regulación ni metrología.
-No se describe ni se cita ninguna organización, banco de pruebas, dispositivo, material,
-constante física, sistema de unidades, norma, ley o registro reales. Los valores usan
-`milli-units` sintéticas y puntuaciones sintéticas en `energyUnits`, no unidades del SI,
-cantidades medidas ni constantes físicas reales.
+En este proyecto no hay nada real. El banco de pruebas Brindlemoor, sus magnitudes, límites, tolerancias y todas las fórmulas son inventados. Son **datos ficticios del curso para Categorical TypeScript D06**, escritos el 2026-12-19. No son ingeniería ni física de las que te puedas fiar, y nadie debería manejar una máquina con ellos. Las `milli-units` y las `energyUnits` no son unidades del SI.
 
 ## Brief del proyecto
 
@@ -24,26 +16,24 @@ puntuaciones de energía mecánica y auditoría
 
 ### Situación
 
-El banco de pruebas ficticio Brindlemoor necesita una biblioteca pequeña y confiable de
-TypeScript para sus ejercicios sintéticos de mecánica dimensional y termodinámica. El banco
-contiene filas de cantidades, bancos y ejecuciones térmicas, y estados mecánicos. La biblioteca
-valida filas de cantidad no confiables, comprueba la coherencia de dimensiones, comprueba el
-balance térmico y los límites de calor por banco, comprueba las puntuaciones de energía mecánica
-y sus límites, e informa una auditoría completa del registro. Los revisores necesitan reglas
-exactas que puedan probar sin laboratorio, instrumento, conexión de red, datos de medición reales
-ni servicio externo.
+Alguien ha sumado una longitud y un tiempo. Al ordenador no le importó: 3 y 4 son 7, no sabe más. Que el 3 era una distancia y el 4 una cantidad de segundos lo ponía en el encabezado de una columna, y esos no los lee nadie. En el banco de pruebas Brindlemoor aparecen fallos así una y otra vez, siempre en el informe y nunca antes.
 
-Construyes una **biblioteca funcional pura de TypeScript**. Es dueña del modelo dimensional
-readonly, la entrada estricta de filas de cantidad, el álgebra y las comprobaciones de
-dimensiones, las comprobaciones térmicas, las comprobaciones de energía mecánica y la auditoría
-del registro. No usa React, APIs del navegador, almacenamiento, red, reloj, llamadas aleatorias,
-`any`, conversiones de tipo no comprobadas ni errores suprimidos inesperados. El espacio de
-trabajo de la aplicación en este curso guarda solo tu código y tus notas; ejecutas TypeScript y
-las pruebas en tu propia terminal o editor. D06 es un proyecto final opcional de dominio,
-independiente de C01 a C06 y D01 a D05, y se abre después de los módulos M13 y
-M14. No depende de un dispositivo de laboratorio, controlador de instrumentos, paquete de
-simulación numérica, biblioteca de unidades, motor de física, norma de ingeniería ni fuente de
-datos real.
+¿Y si un número llevara consigo su unidad? Entonces el programa podría mirar: ¿encajan siquiera estas dos cosas? Y sale a la luz algo precioso: con las unidades se puede calcular, igual que con los números. Si multiplicas dos magnitudes, los exponentes se suman, y si las divides, se restan.
+
+Tu biblioteca usa esto para comprobar magnitudes. También comprueba que de una máquina sale tanta energía como entró, y que nada está demasiado caliente, ni va demasiado rápido, ni está demasiado alto. Al final hay un informe con todo.
+
+Este proyecto es opcional, y no necesitas ninguno de los demás. Bastan los módulos 13 y 14, y no hace falta que se te dé bien la física. El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+A partir de aquí la página es exacta. Es larga, pero se compone de tres partes que apenas tienen que ver entre sí, así que puedes ir de una en una:
+
+1. Las dimensiones. Escribe `multiplyDimensions` y `divideDimensions` y pruébalas: divide una longitud entre un tiempo. Después `formatDimension`, `equalDimensions` y `expectedDimension`, y por último `validateDimensions`.
+2. El calor, `checkThermalRuns`. En cada ejecución es una línea de cuentas: todo lo que entra menos todo lo que sale.
+3. La mecánica, `checkMechanics`. Dos fórmulas cortas y un límite.
+4. `auditRegistry`, que junta las tres, y después el portero `parseQuantityRow`.
+
+Mira bien los límites. «Justo en el límite» todavía está permitido en este proyecto, en la tolerancia, en el calor y en la energía. Así que prueba siempre tres números: uno menos, el propio límite y uno más. Y la diferencia de una ejecución también puede ser negativa. Que falte es tan malo como que sobre, así que compara el valor absoluto.
 
 ### Alcance
 

@@ -4,14 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All office names, claim identifiers, policy identifiers, channels, coverage tiers, reserve bands,
-numbers, dates, factors, fees, bounds and rules in this brief are synthetic. The data and
-rules are **fictional course data for Categorical TypeScript D01**, written on 2026-12-19. They
-are not insurance, claims, underwriting, reserve, actuarial, accounting, tax, billing, legal
-or regulatory data or rules. No real insurer, policy, claimant, claim, reserve table, statute,
-regulation, office or record is described or cited. `claimedUnits`, `reserveUnits`,
-`paidUnits`, `deductibleUnits`, `payableUnits`, `appliedUnits` and `excessUnits` are synthetic
-course units, not money.
+Nothing in this project is real. The Juniper Ridge office, the claims, the policies, the bands, the fees and all the numbers are made up. They're **fictional course data for Categorical TypeScript D01**, written on 2026-12-19. No insurer works by these rules, and they aren't rules for claims, reserves, accounting or taxes. The units aren't money.
 
 ## Project brief
 
@@ -22,20 +15,23 @@ payment pipeline
 
 ### Situation
 
-The fictional Juniper Ridge claims office needs one small, dependable TypeScript library for
-its synthetic claim notices. The office receives claim notices from three channels. It must
-normalize and validate each notice, classify the claim into a reserve band, calculate an
-initial reserve, apply payments across a deductible and a reserve until the claim settles, and
-summarize a batch of claims. Reviewers need exact rules they can test without a network
-connection or a real claims system.
+A pipe has burst, and somebody reports it. On the web, by phone, through a broker: at the Juniper Ridge claims office, notices come in from everywhere, and each looks a little different. Before anybody has paid a single unit, the office puts something aside for the claim. That's the **reserve**. Then the payments come, one by one. Part of each claim is covered by the deductible, the rest comes out of the reserve, and at some point the claim is settled. Or somebody has paid too much, and nobody notices.
 
-You build a **pure functional TypeScript library**. It owns the readonly model, validation,
-reserve rules, payment allocation, claim reducer, batch processor and summary. It uses no
-React, browser APIs, storage, network, clock, random calls, `any`, unchecked type assertion or
-unexpected suppressed error. The app workspace in this course keeps your source and notes
-only; you run TypeScript and tests in your own terminal or editor. D01 is an optional domain
-capstone, independent of C01 to C06, and opens after modules M13 and M14.
-It does not depend on a pension library or a claims system.
+You're going to build the library that does notice. It checks each notice, works out how much to put aside, and shares out every payment. And it knows what may happen to a claim: nobody can pay for something that hasn't been approved.
+
+This project is optional, and you don't need any of the others for it. Modules 13 and 14 are enough. You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+From here on, the page is exact, because your numbers should come out exactly. Look things up in it as you need them. A good order:
+
+1. The types and the sample notices. Then `claimBand`, `deductibleUnits` and the other small helpers.
+2. `initialReserveUnits`. Work out one notice on paper before you run anything.
+3. `allocatePayment`. Draw two pots, and pour the payment in. This is the heart of the project.
+4. `reduceClaim`. Draw the statuses as circles and the actions as arrows. Every arrow that you haven't drawn is forbidden.
+5. `processPayments` and `pipelineSummary`, and at the end the doorkeeper, `parseClaimNotice`.
+
+What usually goes wrong? The deductible. It's natural to think that the customer pays it and that it has nothing to do with the office. Here, though, a payment fills the deductible first, and only then does it touch the reserve. If you've got that the wrong way round, all your sums at the end will be off, and by the same amounts each time.
 
 ### Scope
 

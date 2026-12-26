@@ -4,16 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de registro, identificadores de departamento, identificadores de empleado,
-identificadores de asignación, códigos de proyecto, regiones, presupuestos, salarios, grados,
-horas, unidades, umbrales, comprobaciones y reglas de este brief son sintéticos. Los datos,
-fórmulas, comprobaciones y reglas son **datos ficticios del curso Categorical TypeScript D05**,
-escritos el 2026-12-19. No son datos, reglas ni asesoría reales de bases de datos, SQL, motores
-de almacenamiento, recursos humanos, nómina, presupuesto, auditoría, contabilidad, finanzas,
-derecho, cumplimiento ni regulación. No se describe ni se cita ninguna organización,
-departamento, persona, empleado, proyecto, esquema de base de datos, producto de base de datos,
-norma o registro reales. Los valores de presupuesto, salario y horas usan unidades sintéticas
-del registro, no dinero ni tiempo de trabajo medido.
+En este proyecto no hay nada real. El registro Oakhollow, sus departamentos, personas, proyectos, presupuestos, salarios y horas son inventados. Son **datos ficticios del curso para Categorical TypeScript D05**, escritos el 2026-12-19. Esto no es una base de datos real, y no son reglas de personal, de pagos ni de protección de datos. Las unidades no son dinero ni tiempo de trabajo.
 
 ## Brief del proyecto
 
@@ -25,24 +16,23 @@ borrado y auditoría de integridad
 
 ### Situación
 
-El registro relacional ficticio Oakhollow necesita una biblioteca pequeña y confiable de
-TypeScript para sus ejercicios sintéticos de integridad relacional. El registro contiene
-departamentos, empleados y asignaciones. La biblioteca valida filas de empleado no confiables,
-detecta claves primarias y claves únicas compuestas duplicadas, comprueba claves foráneas y
-presupuestos de departamento, planifica borrados restringidos o en cascada e informa un resumen
-completo de integridad. Los revisores necesitan reglas exactas que puedan probar sin servidor de
-base de datos, conexión de red, datos de organización real ni servicio externo.
+Alguien en Oakhollow ha borrado un departamento. Fue cosa de un momento. Una semana después, en un informe hay dos personas que no pertenecen a nada y tres asignaciones de gente que nadie encuentra. Otra lista tiene el mismo número dos veces, para dos personas distintas. Y una tercera muestra un departamento que gasta más de lo que tiene. Cada fila, por sí sola, tiene un aspecto perfecto. Solo juntas dejan de tener sentido.
 
-Construyes una **biblioteca funcional pura de TypeScript**. Es dueña del modelo relacional
-readonly, la entrada estricta de filas de empleado, las comprobaciones de claves primarias y
-únicas compuestas, las comprobaciones de claves foráneas y presupuesto, la planificación de
-borrados y la auditoría del registro. No usa React, APIs del navegador, almacenamiento, red,
-reloj, llamadas aleatorias, `any`, conversiones de tipo no comprobadas ni errores suprimidos
-inesperados. El espacio de trabajo de la aplicación en este curso guarda solo tu código y tus
-notas; ejecutas TypeScript y las pruebas en tu propia terminal o editor. D05 es un proyecto final
-opcional de dominio, independiente de C01 a C06, D01, D02, D03 y D04, y se abre después de los módulos M13 y M14. No depende de un producto de base de datos, controlador SQL,
-ORM, biblioteca de pensiones, de siniestros, de bonos, de libros, paquetes estadísticos ni fuente
-de datos real.
+Una base de datos de verdad vigila esas cosas por ti. ¿Te has preguntado alguna vez cómo? En este proyecto construyes tú esa parte, en pequeño y con funciones puras. Tu biblioteca encuentra claves que aparecen dos veces y flechas que no llevan a ninguna parte. Suma los presupuestos. Y antes de borrar nada, traza un plan: esto se iría, esto se quedaría y esto lo impide.
+
+Este proyecto es opcional, y no necesitas ninguno de los demás. Bastan los módulos 13 y 14. El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+Lo que sigue es exacto a propósito, sobre todo el orden en que se comunican los problemas. Una buena manera de abordarlo:
+
+1. Dibuja en papel tres cajas: departamentos, empleados, asignaciones. Dibuja las flechas entre ellas. Necesitarás este dibujo todo el rato.
+2. Los tipos y los ejemplos, y después `validateKeys`. Un `Set` con lo que ya has visto hace casi todo el trabajo.
+3. `checkReferences`. Otra vez un `Set`, esta vez con todo lo que existe.
+4. `planDelete`. Usa tu dibujo: pon un dedo en el departamento y sigue las flechas hacia atrás.
+5. `auditRegistry`, que sobre todo junta lo que ya tienes, y después el portero `parseEmployeeRow`.
+
+¿Qué se pasa por alto con facilidad? Una fila que ya está mal cuenta igualmente como «vista». Y el orden de los id en la lista importa, porque alguien lo va a comparar. Lo más importante, sin embargo, es que `planDelete` no borra nada. Solo dice lo que pasaría. Por eso es tan fácil de probar y tan inofensivo de usar.
 
 ### Alcance
 

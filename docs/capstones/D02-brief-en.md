@@ -4,16 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All office names, bond identifiers, issuer identifiers, frequencies, credit tiers, prices,
-numbers, dates, credit spreads, market yields, basis points, factors, floors and rules in this
-brief are synthetic. The data, formulas and rules are **fictional course data for Categorical
-TypeScript D02**, written on 2026-12-19. They are not real bond pricing, cash-flow, duration,
-yield, interest-rate, investment, accounting, tax, legal or regulatory data, formulas, rules or
-advice. No real bond, issuer, bond desk, market, index, yield curve, statute, regulation, office
-or record is described or cited. `faceUnits`, `couponUnits`, `principalUnits`, `totalUnits`,
-`undiscountedUnits`, `presentValueUnits` and duration values are synthetic course units, not
-money. `couponRateBps`, `marketYieldBps`, spreads, yields and discount factors are fictional
-course basis-point or integer conventions, not real rates or market quotes.
+Nothing in this project is real. The bonds, the issuers, the spreads, the yields and every formula are made up. They're **fictional course data for Categorical TypeScript D02**, written on 2026-12-19. The way of discounting here is a simplification that no bank would use, and none of this is advice on investments. The units aren't money.
 
 ## Project brief
 
@@ -24,20 +15,25 @@ cash-flow schedules, present value, duration and portfolio summary
 
 ### Situation
 
-The fictional Alder Basin bond desk needs one small, dependable TypeScript library for its
-synthetic bond terms. The desk records bonds with three coupon frequencies and three credit
-tiers. It must normalize and validate each term sheet, build coupon and principal cash flows,
-compute fictional discount yields, discount factors, present value and duration, classify each
-bond price, and summarize a portfolio before and after a synthetic yield shock. Reviewers need
-exact rules they can test without a network connection, market feed or real trading system.
+You lend somebody 1000. In return they promise you 40 every year, and after four years you get your 1000 back. That's a bond. Now a neighbor offers to buy this promise from you today. How much should they pay?
 
-You build a **pure functional TypeScript library**. It owns the readonly model, validation,
-coupon schedule, discount factor, valuation, duration, portfolio batch and summary. It uses no
-React, browser APIs, storage, network, clock, random calls, `any`, unchecked type assertion or
-unexpected suppressed error. The app workspace in this course keeps your source and notes only;
-you run TypeScript and tests in your own terminal or editor. D02 is an optional domain capstone,
-independent of C01 to C06 and D01, and opens after modules M13 and M14. It
-does not depend on a pension library, claims library or a bond market system.
+Less than 1160, obviously, because most of the money is far off, and it's better to have it sooner. But how much less? And if tomorrow somebody else offers better terms, your promise is suddenly worth less, although not a word in it has changed. The Alder Basin bond desk is asked questions like that all day.
+
+You're going to build the library that answers them: it reads a bond, writes down the calendar of payments, says what each payment is worth today, and how long on average you'll be waiting for your money. And then it does the same for a whole portfolio, and once more for a day on which the market yield has gone up.
+
+This project is optional, and you don't need any of the others for it. Modules 13 and 14 are enough. You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+The rest of the page is exact, down to each rounding. Use it to look things up. A good order:
+
+1. The types and the sample bonds. Then `periodsPerYear` and `couponPerPeriodUnits`.
+2. `buildCashFlows`. Print the list for one bond and look at it. Can you see the calendar?
+3. `periodYieldBps` and `discountFactorTenThousandths`, and then `presentValueUnits`. Do the shortest sample bond on paper first.
+4. `durationMilliYears`, `priceClass` and `valueBond`.
+5. The portfolio, and finally the doorkeeper `parseBondTerms`.
+
+One thing here is confusing: the many zeros. A basis point is one hundredth of a percent, so 450 basis points are 4.5 percent. And the factors are given in ten-thousandths, so 10000 means "the whole amount". We do that so that everything stays a whole number. And round down exactly where the page says so. If you add first and round afterwards, you'll get something that's nearly right, and that's the hardest sort of wrong to find.
 
 ### Scope
 

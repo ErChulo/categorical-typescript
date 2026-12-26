@@ -4,17 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All studio names, run identifiers, pair identifiers, seeds, weights, offsets, draw values,
-coordinates, units, thresholds, checks and rules in this brief are synthetic. The data, formulas,
-checks and rules are **fictional course data for Categorical TypeScript D04**, written on
-2026-12-19. They are not real simulation, sampling, statistical, regression, forecasting,
-scientific, financial or investment data, rules or advice. No real population, experiment,
-sample, data set, statistical method, forecasting model, standard or record is described or
-cited. Draw values, x coordinates, y coordinates, totals and diagnostics use synthetic
-simulation units, not measured quantities or money; values ending in `MilliUnits` or `Milli` are
-scaled by 1,000 and rounded by the stated rule. The generator uses synthetic course constants,
-not a real random-number standard, and is not suitable for cryptography, security, lottery
-draws, unbiased sampling or Monte Carlo work.
+Nothing in this project is real. The Fernhill studio, its requests, its points and all the numbers are made up. They're **fictional course data for Categorical TypeScript D04**, written on 2026-12-19. They aren't measurements, and no conclusion can be drawn from them. The generator only plays at chance: never use it for passwords, security, lotteries or real simulations. Values ending in `MilliUnits` or `Milli` are given in thousandths.
 
 ## Project brief
 
@@ -25,21 +15,27 @@ deterministic draws, linear regression fit and diagnostic summary
 
 ### Situation
 
-The fictional Fernhill Statistical Studio needs one small, dependable TypeScript library for
-its synthetic simulation and regression exercises. The studio describes seeded simulation runs
-with two channels, weights and offsets, generates repeatable integer draws, validates small
-synthetic observation batches, fits a simple linear regression and reports exact diagnostic
-values. Reviewers need exact rules they can test without a network connection, real data set,
-random generator library or external service.
+"My simulation gave 1,734 yesterday, and today it gives 902." Is there a mistake in it, or was it only chance? Nobody can say, and that's the end of any test. The Fernhill Statistical Studio has had enough of that. It wants chance that you can rewind: give it the same **seed**, and you'll get the same numbers, today, tomorrow, and on any other computer.
 
-You build a **pure functional TypeScript library**. It owns the readonly model, strict request
-intake, deterministic generator, sample summary, observation validation, regression fit,
-prediction and study summary. It uses no React, browser APIs, storage, network, clock, random
-calls, `any`, unchecked type assertion or unexpected suppressed error. The app workspace in
-this course keeps your source and notes only; you run TypeScript and tests in your own terminal
-or editor. D04 is an optional domain capstone, independent of C01 to C06, D01, D02 and D03,
-and opens after modules M13 and M14. It does not depend on a pension library,
-claims library, bond library, ledger library, statistical package or real data source.
+The studio has a second wish. It has pairs of numbers, and if you draw them as points, they lie more or less along a line. Which line? And how well does it fit? You've certainly seen something like it in a spreadsheet, at the click of a button. This time you build the button.
+
+So your library has two halves: a dice machine that repeats itself, and a line that misses the points by as little as possible. And in between there's a check that says when a line makes no sense.
+
+This project is optional, and you don't need any of the others for it. Modules 13 and 14 are enough. You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+The rest of this page is exact, because two people with the same seed must get the same numbers. A good order:
+
+1. The types and the samples. Then `nextSeedState`, which is one line for each channel.
+2. `drawUnits` and `summarizeSample`. There's a worked example on this page, `SIM-103`. If your code gives the same draws, you're on the right path.
+3. `validateObservationBatch`. Ask before you calculate.
+4. `fitRegression`. Write down the four sums first and check them by hand. The rest follows from the formulas, line by line.
+5. `predictYMilliUnits`, `summarizeStudy`, and then the doorkeeper `parseSimulationRequest`.
+
+Two places where people get stuck. In the generator, you move the state on before you draw, so the seed itself is never drawn. And for the line, don't round in between. Calculate with everything you've got, and round only what you give out.
+
+Don't be put off by the formulas. You needn't be able to derive them. It's enough if you can say what each sum is.
 
 ### Scope
 

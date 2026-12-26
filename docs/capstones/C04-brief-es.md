@@ -4,15 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los registros de participantes, valores de base, pesos de pago, fórmulas de pensión,
-edades, números, fechas y reglas de este enunciado son sintéticos. Las reglas son **reglas
-ficticias del curso Categorical TypeScript C04**, escritas el 2026-12-18. No son reglas
-actuariales, de pensiones, de mortalidad, de interés, de descuento, de inflación, de
-financiamiento, de contabilidad, legales, fiscales ni de administración de planes. No se
-describe ni se cita ningún plan, tabla, estatuto, reglamento, empleador ni registro real de
-participantes. Las unidades anuales y las unidades ponderadas son unidades ficticias del curso, no dinero. Los pesos de pago son sintéticos, no
-factores de descuento, probabilidades de supervivencia ni factores de valor presente de una
-tabla real. Este ejercicio no es un motor de valoración.
+En este proyecto no hay nada real. Las personas, las dos bases, los pesos, las edades y todas las fórmulas son inventadas. Son **reglas ficticias del curso para Categorical TypeScript C04**, escritas el 2026-12-18. Los pesos de los pagos no son factores de descuento ni probabilidades de supervivencia, y los totales ponderados no son valores presentes. Las unidades no son dinero. Esto es un ejercicio de programación, y nadie debería valorar una pensión con él.
 
 ## Enunciado del proyecto
 
@@ -22,21 +14,24 @@ C04 — Ejercicio de clasificación y ponderación de beneficios de Larkspur (fi
 
 ### Situación
 
-La oficina ficticia del plan Larkspur clasifica pensiones de beneficio definido y les aplica
-pesos ficticios en hojas de cálculo. Cada hoja oculta su tasa de acumulación, sus umbrales de edad de jubilación, sus
-factores de reducción y aumento y sus pesos de pago, así que dos hojas pueden dar números
-distintos para el mismo participante. La oficina necesita una biblioteca TypeScript pura y
-pequeña donde cada supuesto de la base de beneficios sea un dato explícito, cada paso sea
-determinista y un caso ausente no pueda caer en silencio a otra rama.
+Dos personas de la oficina Larkspur calculan la pensión del mismo participante y les salen dos números distintos. Lo repasan juntas, línea a línea, y ninguna se ha equivocado. Solo han supuesto cosas distintas: con qué rapidez crece una pensión, cuándo se tiene edad suficiente, cuánto cuesta irse antes. Pero esos supuestos están en lo más hondo de una hoja de cálculo, y nadie los ve.
 
-Construyes una biblioteca pura que recibe registros validados de participantes y una base de
-beneficios, calcula unidades anuales sintéticas acumuladas, clasifica el resultado de
-jubilación, aplica el ajuste indicado, calcula un total ponderado a cuatro años, construye una
-cartera ordenada de resultados etiquetados y la resume. El espacio de trabajo de la aplicación
-solo guarda tu código y tus notas; ejecutas TypeScript en tu propia terminal o editor. C03 es el
-proyecto final previo: C04 toma la forma de participante validado y conciliado de C03
-(`participantId` canónico, `ageYears`, `serviceMonths`, `status` y `annualUnits`) y confía en
-ella. C04 no valida entradas no confiables ni concilia registros en conflicto.
+Así que esta vez los supuestos van primero. Los pondrás todos en un registro, una **base**, y se lo entregarás a cada función. Entonces puedes preguntar «¿qué saldría si…?» con solo entregar otra base. La biblioteca calcula lo que alguien ha acumulado, le asigna una de cuatro cajas, ajusta el importe y hace una lista de toda la oficina.
+
+Empiezas donde lo dejó C03: los participantes ya están comprobados, y puedes fiarte. Aquí no se vuelve a comprobar nada.
+
+El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+El resto de esta página es exacto, porque tus números tienen que salir exactos. Úsalo para consultar. Un buen orden:
+
+1. Las dos bases, copiadas de esta página. Después, `accruedAnnualUnits`. Coge un lápiz y calcula antes a una persona.
+2. `classify`. Esto lo conoces de C01: gana la primera regla que encaja.
+3. `weighParticipant`. Haz una caja tras otra, empezando por `normal`, donde no se ajusta nada.
+4. `weightedUnits`, `weighPortfolio` y `summarizeBenefits`. Si el resto está bien, estas ya están casi hechas.
+
+Lo que falla más a menudo es el redondeo. En cada fórmula hay un solo sitio donde se redondea hacia abajo, justo al final del paso. Si redondeas en cualquier punto anterior, a menudo te desviarás en uno, y te pasarás la tarde buscándolo. Y si te ves escribiendo 65 dentro de una función, para: ese número vive en la base.
 
 ### Alcance
 

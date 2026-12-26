@@ -4,14 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All registry names, department identifiers, employee identifiers, assignment identifiers,
-project codes, regions, budgets, salaries, grades, hours, units, thresholds, checks and rules in
-this brief are synthetic. The data, formulas, checks and rules are **fictional course data for
-Categorical TypeScript D05**, written on 2026-12-19. They are not real database, SQL, storage
-engine, human-resources, payroll, budgeting, audit, accounting, financial, legal, compliance or
-regulatory data, rules or advice. No real organisation, department, person, employee, project,
-database schema, database product, standard or record is described or cited. Budget, salary and
-hours values use synthetic registry units, not money or measured working time.
+Nothing in this project is real. The Oakhollow registry, its departments, people, projects, budgets, salaries and hours are made up. They're **fictional course data for Categorical TypeScript D05**, written on 2026-12-19. This isn't a real database, and these aren't rules for staff, pay or data protection. The units aren't money or working time.
 
 ## Project brief
 
@@ -22,22 +15,23 @@ intake, key checks, reference checks, delete plans and integrity audit
 
 ### Situation
 
-The fictional Oakhollow Relational Registry needs one small, dependable TypeScript library for
-its synthetic relational integrity exercises. The registry holds departments, employees and
-assignments. The library validates untrusted employee rows, detects duplicate primary and
-composite unique keys, checks foreign keys and department budgets, plans restricted or cascading
-deletes, and reports a complete integrity summary. Reviewers need exact rules they can test
-without a database server, network connection, real organisation data or external service.
+Somebody at Oakhollow has deleted a department. It was quickly done. A week later, a report has two people in it who belong to nothing, and three assignments of people nobody can find. Another list has the same number twice, for two different people. And a third shows a department that spends more than it has. Each row looks perfectly fine on its own. It's only together that they make no sense.
 
-You build a **pure functional TypeScript library**. It owns the readonly relational model,
-strict employee row intake, primary and composite unique key checks, foreign-key and budget
-checks, delete planning and the registry audit. It uses no React, browser APIs, storage, network,
-clock, random calls, `any`, unchecked type assertion or unexpected suppressed error. The app
-workspace in this course keeps your source and notes only; you run TypeScript and tests in your
-own terminal or editor. D05 is an optional domain capstone, independent of C01 to C06, D01, D02,
-D03 and D04, and opens after modules M13 and M14. It does not depend on a
-database product, SQL driver, ORM, pension library, claims library, bond library, ledger
-library, statistical package or real data source.
+A real database watches over things like that for you. Have you ever wondered how? In this project, you build that part yourself, in a small way and as pure functions. Your library finds keys that occur twice and arrows that lead nowhere. It adds up the budgets. And before anything's deleted, it draws up a plan: this would go, this would stay, and this is in the way.
+
+This project is optional, and you don't need any of the others for it. Modules 13 and 14 are enough. You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+What follows is exact on purpose, especially the order in which problems are reported. A good way to go about it:
+
+1. Draw three boxes on paper: departments, employees, assignments. Draw the arrows between them. You'll need this picture all the time.
+2. The types and the samples, and then `validateKeys`. A `Set` of what you've already seen does nearly all the work.
+3. `checkReferences`. Again a `Set`, this time of everything that exists.
+4. `planDelete`. Use your picture: put a finger on the department and follow the arrows backwards.
+5. `auditRegistry`, which mostly puts together what you already have, and then the doorkeeper `parseEmployeeRow`.
+
+What's easily overlooked? A row that's already wrong still counts as "seen". And the order of the ids in the list matters, because somebody's going to compare it. The most important thing, though, is that `planDelete` deletes nothing. It only says what would happen. That's what makes it so easy to test, and so harmless to try out.
 
 ### Scope
 

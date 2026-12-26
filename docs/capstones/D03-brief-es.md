@@ -4,16 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de oficina, identificadores de cuentas, identificadores de asientos, números
-de periodo, importes, unidades, umbrales, comprobaciones y reglas de este brief son sintéticos.
-Los datos, fórmulas, comprobaciones y reglas son **datos ficticios del curso Categorical
-TypeScript D03**, escritos el 2026-12-19. No son datos, reglas ni asesoría reales de
-contabilidad, teneduría de libros, partida doble, auditoría, impuestos, informes financieros,
-derecho o regulación. No se describe ni se cita ningún negocio, libro, cuenta, norma contable,
-estatuto, regulación o registro real. `amountUnits`, los saldos iniciales, los totales de
-movimientos, los saldos de cierre y los valores de resumen son unidades sintéticas de libro, no
-dinero. Los números de periodo 1 a 12 son etiquetas sintéticas de periodo del curso, no meses,
-trimestres ni fechas.
+En este proyecto no hay nada real. El estudio Briar Cove, sus cuentas, sus asientos, los periodos y todos los importes son inventados. Son **datos ficticios del curso para Categorical TypeScript D03**, escritos el 2026-12-19. No siguen ninguna norma contable, y nadie debería llevar con ellos una contabilidad de verdad. Las unidades no son dinero, y un periodo no es un mes de verdad.
 
 ## Brief del proyecto
 
@@ -24,24 +15,23 @@ tipada del libro, registro de asientos cuadrados, balance de comprobación y res
 
 ### Situación
 
-El estudio contable ficticio Briar Cove necesita una biblioteca pequeña y confiable de
-TypeScript para su libro sintético. El estudio registra un plan pequeño de cuentas con saldos
-iniciales de débito y crédito, registra asientos sintéticos de diario con dos o más líneas de
-débito y crédito y comprueba que cada asiento cuadra. Necesita reglas exactas para validar y
-normalizar asientos no confiables, calcular saldos de cuentas, filtrar asientos por periodo,
-construir un balance de comprobación y resumir el libro por tipo de cuenta. Los revisores
-necesitan reglas exactas que puedan probar sin conexión de red, sin un sistema contable real y
-sin datos externos.
+Pagas 40 por papel. ¿Qué ha pasado? Hay menos dinero en la caja, y se ha gastado más en papel. Así que es un solo hecho, pero cambia algo en dos sitios. Por eso en contabilidad se apunta cada importe dos veces, una a la izquierda y otra a la derecha. Parece el doble de trabajo. Pero te da algo maravilloso: si sumas todo lo de la izquierda y todo lo de la derecha, las dos sumas tienen que ser iguales. Si no lo son, hay un fallo en el libro, y lo sabes incluso antes de saber dónde.
 
-Construyes una **biblioteca funcional pura de TypeScript**. Es dueña del modelo readonly, el
-análisis estricto de entrada, las comprobaciones de asientos, el registro, el filtro por
-periodo, el balance de comprobación y el resumen. No usa React, APIs del navegador,
-almacenamiento, red, reloj, llamadas aleatorias, `any`, conversiones de tipo no comprobadas ni
-errores suprimidos inesperados. El espacio de trabajo de la aplicación en este curso guarda
-solo tu código y tus notas; ejecutas TypeScript y las pruebas en tu propia terminal o editor.
-D03 es un proyecto final opcional de dominio, independiente de C01 a C06, D01 y D02, y se abre
-después de los módulos M13 y M14. No depende de una biblioteca de pensiones,
-de siniestros, de bonos ni de un sistema contable real.
+El estudio Briar Cove lleva sus libros justo así, y vas a construir su motor. Comprueba cada asiento, lo escribe en las cuentas solo si todos están en orden, elige periodos sueltos y hace la gran suma del final.
+
+Este proyecto es opcional, y no necesitas ninguno de los demás. Bastan los módulos 13 y 14. El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+A partir de aquí la página es exacta. No hace falta aprenderla, solo orientarse en ella. Un buen orden:
+
+1. Los tipos y los dos ejemplos. Lee `JE-101` en voz alta: ¿qué ha ido adónde?
+2. `normalSide`, `lineSignedUnits`, `entryTotals` e `isEntryBalanced`. Funciones pequeñas, rápidas de probar.
+3. `postEntries`. Primero solo las comprobaciones, y devuelve los problemas. Hasta que no estén bien, no calcules ningún saldo.
+4. `entriesInPeriod`, `trialBalance` y `summarizeLedger`.
+5. El portero, `parseJournalEntry`. Es el más largo de estos proyectos, porque lleva una lista dentro. Escribe una función aparte para una sola línea.
+
+«Debe» y «haber» hacen tropezar a todo el mundo. Olvida lo que te sugieren esas palabras. Aquí significan «izquierda» y «derecha», y nada más. Una cuenta de lo que tienes crece por la izquierda. Una cuenta de lo que debes crece por la derecha. Si te quedas con eso, no necesitas saber nada más de contabilidad para este proyecto.
 
 ### Alcance
 

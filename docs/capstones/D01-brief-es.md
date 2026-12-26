@@ -4,15 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de oficina, identificadores de siniestro, identificadores de póliza, canales,
-niveles de cobertura, bandas de reserva, números, fechas, factores, tarifas, límites y reglas de este brief
-son sintéticos. Los datos y las reglas son **datos ficticios del curso Categorical TypeScript
-D01**, escritos el 2026-12-19. No son datos ni reglas de seguros, siniestros, suscripción,
-reservas, actuariales, contabilidad, impuestos, facturación, legales ni regulatorios. No se
-describe ni se cita ninguna aseguradora, póliza, reclamante, siniestro, tabla de reservas,
-estatuto, regulación, oficina ni registro real. `claimedUnits`, `reserveUnits`, `paidUnits`,
-`deductibleUnits`, `payableUnits`, `appliedUnits` y `excessUnits` son unidades sintéticas del
-curso, no dinero.
+En este proyecto no hay nada real. La oficina Juniper Ridge, los siniestros, las pólizas, las bandas, las tarifas y todos los números son inventados. Son **datos ficticios del curso para Categorical TypeScript D01**, escritos el 2026-12-19. Ninguna aseguradora trabaja con estas reglas, y no son reglas de siniestros, reservas, contabilidad ni impuestos. Las unidades no son dinero.
 
 ## Brief del proyecto
 
@@ -23,20 +15,23 @@ reserva y pagos de siniestros
 
 ### Situación
 
-La oficina ficticia de siniestros Juniper Ridge necesita una biblioteca pequeña y confiable de
-TypeScript para sus avisos de siniestro sintéticos. La oficina recibe avisos de siniestro por
-tres canales. Debe normalizar y validar cada aviso, clasificar el siniestro en una banda de
-reserva, calcular una reserva inicial, aplicar pagos entre una franquicia y una reserva hasta
-que el siniestro se liquide, y resumir un lote de siniestros. Los revisores necesitan reglas
-exactas que puedan probar sin conexión de red ni un sistema real de siniestros.
+Ha reventado una tubería, y alguien lo comunica. Por la web, por teléfono, a través de un corredor: a la oficina de siniestros Juniper Ridge le llegan avisos de todas partes, y cada uno tiene un aspecto algo distinto. Antes de que nadie haya pagado una sola unidad, la oficina aparta algo para el siniestro. Eso es la **reserva**. Después llegan los pagos, uno a uno. Una parte de cada siniestro la cubre la franquicia, el resto sale de la reserva, y en algún momento el siniestro queda liquidado. O alguien ha pagado de más, y nadie se da cuenta.
 
-Construyes una **biblioteca funcional pura de TypeScript**. Posee el modelo readonly, la
-validación, las reglas de reserva, la asignación de pagos, el reducer de siniestros, el
-procesador de lotes y el resumen. No usa React, APIs del navegador, almacenamiento, red, reloj,
-llamadas aleatorias, `any`, conversiones de tipo no comprobadas ni errores suprimidos
-inesperados. El espacio de trabajo de la app de este curso guarda solo tu código fuente y tus
-notas; ejecutas TypeScript y las pruebas en tu propia terminal o editor. D01 es un capstone
-opcional de dominio, independiente de C01 a C06, y se abre después de los módulos M13 y M14. No depende de una biblioteca de pensiones ni de un sistema de siniestros.
+Vas a construir la biblioteca que sí se da cuenta. Comprueba cada aviso, calcula cuánto hay que apartar y reparte cada pago. Y sabe qué le puede pasar a un siniestro: nadie puede pagar algo que no se ha aprobado.
+
+Este proyecto es opcional, y no necesitas ninguno de los demás. Bastan los módulos 13 y 14. El código lo escribes y lo ejecutas en tu ordenador. Esta aplicación guarda tus notas y tus respuestas, y no puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+A partir de aquí la página es exacta, porque tus números deben salir exactos. Consúltala cuando lo necesites. Un buen orden:
+
+1. Los tipos y los avisos de ejemplo. Después `claimBand`, `deductibleUnits` y las demás funciones pequeñas.
+2. `initialReserveUnits`. Calcula un aviso en papel antes de ejecutar nada.
+3. `allocatePayment`. Dibuja dos botes y vierte el pago dentro. Este es el corazón del proyecto.
+4. `reduceClaim`. Dibuja los estados como círculos y las acciones como flechas. Toda flecha que no hayas dibujado está prohibida.
+5. `processPayments` y `pipelineSummary`, y al final el portero, `parseClaimNotice`.
+
+¿Qué suele salir mal? La franquicia. Es natural pensar que la paga el cliente y que a la oficina no le importa. Aquí, sin embargo, un pago llena primero la franquicia, y solo después toca la reserva. Si lo tienes al revés, todas tus sumas del final se desviarán, y siempre en las mismas cantidades.
 
 ### Alcance
 

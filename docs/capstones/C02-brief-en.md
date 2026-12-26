@@ -4,11 +4,7 @@ Status: agent-written and agent-reviewed brief. No human expert reviewed it.
 
 ## Fictional-domain notice
 
-All basis names, weights, streams, numbers, dates and rules in this brief are synthetic. The
-rules are **fictional course rules for Categorical TypeScript C02**, written on 2026-12-18.
-They are not legal, tax, actuarial, mortality, discount, interest or plan-administration
-rules. No real plan, table, statute, regulation or participant record is described or cited.
-The weights are not survival probabilities, discount factors or present-value factors.
+Nothing in this project is real. The names of the bases, the weights, the payments and the rules are made up. They're **fictional course rules for Categorical TypeScript C02**, written on 2026-12-18. In particular, the weights aren't discount factors, interest or chances of survival, and no real table stands behind them. They only look a little like it, so that you can see the idea.
 
 ## Project brief
 
@@ -18,17 +14,24 @@ C02 — Larkspur actuarial equivalence library (fictional)
 
 ### Situation
 
-The fictional Larkspur plan office compares four-year payment schedules in spreadsheets.
-Each spreadsheet hides its own weights, so two schedules can appear equal in one sheet and
-different in another. The office needs one small TypeScript library where the weights are
-explicit data, values are exact integers, and equivalence always names the basis it uses.
-The library also needs safe conversions between equivalent representations of rules and
-options, so callers do not repeat tag checks or pair code.
+Would you rather have 100 now and 400 in three years, or the other way round? Both plans pay the same in total. And yet most people would choose one of them without hesitating, because it matters to them when the money comes.
 
-You build a pure library. It imports no React, storage, browser API, network or clock, and it
-uses no randomness. The app workspace keeps your source and notes only; you run TypeScript in
-your own terminal or editor. C01 is the prerequisite capstone: C02 uses its readonly-record,
-literal-union and exhaustive-match habits but stays a separate library.
+The Larkspur office compares plans like that in spreadsheets, and each sheet has its own weights hidden in it. So the same two plans are "equal" on one screen and "different" on the next, and everybody thinks that somebody has made a mistake. Nobody has. They've only forgotten to say what they were measuring with.
+
+You're going to build a small library that can't forget it. The weights are data with a name, a **basis**. Every value is an exact whole number. And nobody can ask whether two plans are equivalent without saying under which basis. You'll also write a few conversions between functions that say the same thing in two ways, and that's where the category theory comes in. It's C01 all over again as far as habits go: readonly records, tagged sums, no forgotten cases. But it's a library of its own.
+
+You write and run the code on your own computer. This app keeps your notes and answers, and can't run your project for you.
+
+### Where to start
+
+From here on, the text is exact, because your code will be measured by it. Look things up in it as you go along. I'd work in this order:
+
+1. The two bases and `valueUnits`. That's four products and a sum. Work out one example by hand first, so that you'll recognize the right answer.
+2. `equivalent`. It's one line, but think about why it needs the basis.
+3. The conversions: `toCurried`, `toHandlers`, `toProjections`, and the way back for each. Let the types lead you. There's almost always just one thing that fits.
+4. The options and `equivalenceClasses`. Think of drawers: each value has one, and each plan goes into the drawer of its value.
+
+Something that confuses a lot of people: a drawer isn't a plan. Several different plans can be worth the same, and then they're all in one drawer. And if you change the basis, everything gets sorted anew.
 
 ### Scope
 

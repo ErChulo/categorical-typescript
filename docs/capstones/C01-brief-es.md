@@ -4,10 +4,7 @@ Estado: guía escrita y revisada por agentes. Ninguna persona experta la revisó
 
 ## Aviso de dominio ficticio
 
-Todos los nombres de planes, personas, números, fechas y reglas de este borrador son sintéticos.
-Las reglas son **reglas ficticias del curso Categorical TypeScript C01**, escritas el 2026-12-17.
-No son reglas legales, tributarias, actuariales ni de administración de planes. No se describe ni
-se cita ningún plan, estatuto, reglamento o registro real de participante.
+En este proyecto no hay nada real. El plan Larkspur, su gente, sus números y sus reglas son inventados. Son **reglas ficticias del curso para Categorical TypeScript C01**, escritas el 2026-12-17, y no vienen de ninguna ley, norma fiscal, tabla actuarial ni plan de pensiones real. Así que, por favor, no las uses para calcular la pensión de nadie.
 
 ## Enunciado del proyecto
 
@@ -17,17 +14,25 @@ C01 — Motor de servicio acreditado y consolidación de Larkspur (ficticio)
 
 ### Situación
 
-La oficina ficticia del plan Larkspur decide la elegibilidad para la jubilación y la
-consolidación en hojas de cálculo. Hojas distintas fijan las edades límite en el código, cuentan
-el servicio faltante como cero y no coinciden sobre qué etiqueta gana cuando un participante
-cumple más de una condición. La oficina necesita un pequeño núcleo en TypeScript que sea
-determinista, fácil de probar y honesto sobre lo que no calcula.
+En la oficina Larkspur, una hoja de cálculo decide quién puede jubilarse. En realidad son varias, y ahí está el problema. En una, el límite de edad está escrito dentro de una fórmula. En otra, un número que falta cuenta como cero, así que alguien sin registro de pronto no tiene servicio. Y si una persona encaja en dos reglas a la vez, cada hoja tiene su propia opinión sobre cuál gana.
 
-Construyes una biblioteca pura. Un analizador de frontera convierte entradas no confiables en
-`Facts` validados. Funciones puras calculan la consolidación y la elegibilidad. Los umbrales del
-plan son datos explícitos, y una función currificada configura la decisión a partir de las reglas
-del plan. El espacio de trabajo de la aplicación solo guarda tu código y tus notas; ejecutas
-TypeScript en tu propia terminal o editor.
+Vas a sustituirlas por una pequeña biblioteca en TypeScript. Tiene un portero a la entrada que convierte datos desconocidos en `Facts` comprobados o te dice exactamente qué está mal. Detrás de la puerta solo hay funciones puras: una para la consolidación y otra que decide quién tiene derecho a qué. Los límites del plan no están enterrados en el código. Son datos que se entregan, así que otro plan puede usar las mismas funciones con otros números.
+
+El código lo escribes y lo ejecutas en tu ordenador, en tu editor y tu terminal. Esta aplicación guarda tus notas y tus respuestas. No puede ejecutar tu proyecto por ti.
+
+### Por dónde empezar
+
+El resto de esta página es exacto a propósito. Es la medida de tu código, así que úsalo para consultar y no intentes aprenderlo de memoria. Este es un buen orden para trabajar:
+
+1. Escribe los tipos. Si están bien, el compilador te ayudará con todo lo demás.
+2. Escribe `vestingPercent`. Es una escalera, corta y rápida de probar, y ya la primera tarde tendrás algo en verde.
+3. Escribe `eligibility`. Aquí el orden de las reglas lo es todo.
+4. Ahora el portero, `parseFacts`. Es la parte más larga, pero todos los campos funcionan igual.
+5. Al final vienen `toCurried`, `project` y `matchEligibility`. Son solo unas líneas cada una.
+
+En dos cosas tropieza casi todo el mundo. La primera son los límites: ¿es «más de» o «al menos»? Prueba el número del límite y también el anterior. La segunda es la persona que ha dejado la empresa. Eso por sí solo no decide nada, porque antes se pregunta por las reglas anteriores.
+
+Y si te atascas, vuelve a los módulos 13 y 14. Allí ya has escrito una función que recibe primero las reglas y después las personas.
 
 ### Alcance
 
