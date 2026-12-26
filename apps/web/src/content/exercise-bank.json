@@ -9475,16 +9475,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A fictional team wants a library for each of these tasks: (a) the last element of a list; (b) the text of an amount in English and in Spanish; (c) the check of a password with cryptography. Library (a) brings 3 other packages. For each task, select your own code, the platform or a library, and give a reason. Name the five questions that you ask first.",
-        "es": "Un equipo ficticio quiere una biblioteca para cada una de estas tareas: (a) el último elemento de una lista; (b) el texto de un importe en inglés y en español; (c) la comprobación de una contraseña con criptografía. La biblioteca (a) trae otros 3 paquetes. En cada tarea, elige tu propio código, la plataforma o una biblioteca, y da una razón. Nombra las cinco preguntas que haces primero."
+        "en": "A fictional team wants a library for each of three things: (a) the last element of a list; (b) amounts written in English and in Spanish; (c) checking a password with cryptography. The library for (a) brings along 3 more packages. In each case, would you write it yourself, use the platform, or take a library? Say why. And which five questions do you ask before you decide?",
+        "es": "Un equipo ficticio quiere una biblioteca para cada una de tres cosas: (a) el último elemento de una lista; (b) importes escritos en inglés y en español; (c) comprobar una contraseña con criptografía. La biblioteca para (a) trae consigo 3 paquetes más. En cada caso, ¿lo escribirías tú, usarías la plataforma o tomarías una biblioteca? Di por qué. ¿Y qué cinco preguntas haces antes de decidir?"
       },
       "solution": {
-        "en": "The questions: Does the platform do it? How long and how difficult is my version? Which packages come with it? Who corrects it? How do I remove it? (a) The platform: `list.at(-1)` gives the last element. Four packages for one expression are not a good choice. (b) The platform: `Intl.NumberFormat`. (c) The platform or a library that many people examine, and never your own code: a mistake is expensive, and your tests do not find it.",
-        "es": "Las preguntas: ¿Lo hace la plataforma? ¿Qué longitud y qué dificultad tiene mi versión? ¿Qué paquetes vienen con ella? ¿Quién la corrige? ¿Cómo la quito? (a) La plataforma: `list.at(-1)` da el último elemento. Cuatro paquetes para una expresión no son una buena elección. (b) La plataforma: `Intl.NumberFormat`. (c) La plataforma o una biblioteca que muchas personas examinan, y nunca tu propio código: un error es caro, y tus pruebas no lo encuentran."
+        "en": "The questions: Can the platform do it? How long and how nasty is my own version? What else comes along? Who repairs it? How do I get rid of it? (a) The platform: `list.at(-1)`. Four packages for that would be absurd. (b) The platform too: `Intl.NumberFormat`. (c) The platform, or a library that many people look at, but never your own code. A mistake there is expensive, and your tests won't show it.",
+        "es": "Las preguntas: ¿Sabe hacerlo la plataforma? ¿Qué longitud y qué dificultad tiene mi propia versión? ¿Qué más viene con ella? ¿Quién la arregla? ¿Cómo me libro de ella? (a) La plataforma: `list.at(-1)`. Cuatro paquetes para eso sería absurdo. (b) También la plataforma: `Intl.NumberFormat`. (c) La plataforma o una biblioteca que revise mucha gente, pero nunca tu propio código. Ahí un fallo sale caro, y tus pruebas no lo mostrarán."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Names the five questions. Uses no library for the small task. Uses the platform for the amount. Does not write cryptography.",
-        "es": "Una respuesta completa cumple cuatro criterios. Nombra las cinco preguntas. No usa una biblioteca en la tarea pequeña. Usa la plataforma para el importe. No escribe criptografía."
+        "en": "A complete answer does four things. You ask your questions before you install anything. You don't carry home a library for something tiny. You know what the platform can already do with amounts. You know where your own code would be dangerous.",
+        "es": "Una respuesta completa hace cuatro cosas. Haces tus preguntas antes de instalar nada. Rechazas las bibliotecas para algo diminuto. Sabes qué sabe hacer ya la plataforma con los importes. Sabes dónde sería peligroso tu propio código."
       },
       "fixtures": [
         "M43-PACKAGES-FOR-LAST",
@@ -9492,8 +9492,8 @@
       ],
       "hints": [
         {
-          "en": "Look at the platform first.",
-          "es": "Mira primero la plataforma."
+          "en": "Always begin with what's already there.",
+          "es": "Empieza siempre por lo que ya hay."
         }
       ]
     },
@@ -9520,16 +9520,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional type: `type Slug = (title: string) => string`. Contract: `'Hello World'` gives `'hello-world'`, `'A  B'` (two spaces) gives `'a-b'`, and `' Yes '` gives `'yes'`. Solution 1 is `(t) => t.toLowerCase().split(' ').join('-')`. Solution 2 is `(t) => t.trim().toLowerCase().split(/ +/).join('-')`, where `/ +/` is one or more spaces and `trim` removes the spaces at the two ends. Write the function that counts the broken examples. Give the number for each solution. Say if the type shows the difference.",
-        "es": "Tipo ficticio: `type Slug = (title: string) => string`. Contrato: `'Hello World'` da `'hello-world'`, `'A  B'` (dos espacios) da `'a-b'`, y `' Yes '` da `'yes'`. La solución 1 es `(t) => t.toLowerCase().split(' ').join('-')`. La solución 2 es `(t) => t.trim().toLowerCase().split(/ +/).join('-')`, donde `/ +/` es uno o más espacios y `trim` quita los espacios de los dos extremos. Escribe la función que cuenta los ejemplos rotos. Da el número en cada solución. Di si el tipo muestra la diferencia."
+        "en": "A fictional type: `type Slug = (title: string) => string`. The contract: `'Hello World'` gives `'hello-world'`, `'A  B'` (with two spaces) gives `'a-b'`, and `' Yes '` gives `'yes'`. Solution 1 is `(t) => t.toLowerCase().split(' ').join('-')`. Solution 2 is `(t) => t.trim().toLowerCase().split(/ +/).join('-')`. (`trim` takes away the spaces at both ends, and `/ +/` means one space or more.) Write a function that counts how many examples a solution breaks. What does it say about each? And would the type have told you?",
+        "es": "Un tipo ficticio: `type Slug = (title: string) => string`. El contrato: `'Hello World'` da `'hello-world'`, `'A  B'` (con dos espacios) da `'a-b'`, y `' Yes '` da `'yes'`. La solución 1 es `(t) => t.toLowerCase().split(' ').join('-')`. La solución 2 es `(t) => t.trim().toLowerCase().split(/ +/).join('-')`. (`trim` quita los espacios de los extremos, y `/ +/` significa un espacio o más). Escribe una función que cuente cuántos ejemplos rompe una solución. ¿Qué dice de cada una? ¿Y te lo habría dicho el tipo?"
       },
       "solution": {
-        "en": "`const broken = (slug: Slug) => contract.filter(([title, text]) => slug(title) !== text).length`. Solution 1 breaks 2 examples: `'a--b'` and `'-yes-'`. Solution 2 breaks 0. The two have the same type, so the compiler sees no difference. A library for this task must pass the same contract before you use it.",
-        "es": "`const broken = (slug: Slug) => contract.filter(([title, text]) => slug(title) !== text).length`. La solución 1 rompe 2 ejemplos: `'a--b'` y `'-yes-'`. La solución 2 rompe 0. Las dos tienen el mismo tipo, así que el compilador no ve ninguna diferencia. Una biblioteca para esta tarea debe pasar el mismo contrato antes de que la uses."
+        "en": "`const broken = (slug: Slug) => contract.filter(([title, text]) => slug(title) !== text).length`. Solution 1 breaks 2: it makes `'a--b'` and `'-yes-'`. Solution 2 breaks 0. Both have the type `Slug`, so to the compiler they're equally good. If somebody proposes a library for this, let it sit the same exam before it moves in.",
+        "es": "`const broken = (slug: Slug) => contract.filter(([title, text]) => slug(title) !== text).length`. La solución 1 rompe 2: hace `'a--b'` y `'-yes-'`. La solución 2 rompe 0. Las dos tienen el tipo `Slug`, así que para el compilador son igual de buenas. Si alguien propone una biblioteca para esto, que haga el mismo examen antes de instalarse en casa."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Receives the solution as a parameter. Finds the two broken examples. Finds no broken example in solution 2. Says that the type does not show the difference.",
-        "es": "Una respuesta completa cumple cuatro criterios. Recibe la solución como un parámetro. Encuentra los dos ejemplos rotos. No encuentra ningún ejemplo roto en la solución 2. Dice que el tipo no muestra la diferencia."
+        "en": "A complete answer does four things. You write an examiner that takes any solution. You find out where the first solution slips. You let the second one sit the same exam. You say what the type can't show.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un examinador que acepta cualquier solución. Descubres dónde resbala la primera solución. Haces pasar a la segunda por el mismo examen. Dices qué no puede mostrar el tipo."
       },
       "fixtures": [
         "M43-BROKEN-SLUG-EXAMPLES",
@@ -9537,8 +9537,8 @@
       ],
       "hints": [
         {
-          "en": "Two spaces give an empty text between them.",
-          "es": "Dos espacios dan un texto vacío entre ellos."
+          "en": "Try each example on paper, one space at a time.",
+          "es": "Prueba cada ejemplo en papel, espacio a espacio."
         }
       ]
     },
@@ -9564,16 +9564,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional program looks for each of `n` orders in a list of `n` customers. Algorithm 1 goes over the full list for each order. Algorithm 2 first puts each customer in a `Map`, with one step for each one, and then asks the `Map` one time for each order. Give the steps of the two algorithms for `n` = 10 and `n` = 1000. Say how the steps grow when `n` is 10 times larger. Say when algorithm 1 is good enough.",
-        "es": "Un programa ficticio busca cada uno de `n` pedidos en una lista de `n` clientes. El algoritmo 1 recorre la lista completa con cada pedido. El algoritmo 2 pone primero cada cliente en un `Map`, con un paso por cada uno, y después pregunta al `Map` una vez por cada pedido. Da los pasos de los dos algoritmos con `n` = 10 y `n` = 1000. Di cómo crecen los pasos cuando `n` es 10 veces mayor. Di cuándo es suficiente el algoritmo 1."
+        "en": "A fictional program looks up each of `n` orders in a list of `n` customers. Algorithm 1 goes through the whole list of customers for each order. Algorithm 2 first puts each customer into a `Map`, with one step for each, and then asks the `Map` once for each order. How many steps does each take for `n` = 10, and for `n` = 1000? What happens if `n` becomes 10 times as large? And when would you still be content with algorithm 1?",
+        "es": "Un programa ficticio busca cada uno de `n` pedidos en una lista de `n` clientes. El algoritmo 1 recorre la lista entera de clientes para cada pedido. El algoritmo 2 mete primero cada cliente en un `Map`, con un paso para cada uno, y después pregunta al `Map` una vez por pedido. ¿Cuántos pasos da cada uno con `n` = 10 y con `n` = 1000? ¿Qué pasa si `n` se hace 10 veces mayor? ¿Y cuándo te conformarías con el algoritmo 1?"
       },
       "solution": {
-        "en": "Algorithm 1 has `n × n` steps: 100 and 1 000 000. Algorithm 2 has `n + n` steps: 20 and 2 000. When `n` is 10 times larger, the steps are 100 times more in algorithm 1 and 10 times more in algorithm 2. For a small list that does not grow, algorithm 1 is good enough, and it has less code. Measure before you change it.",
-        "es": "El algoritmo 1 tiene `n × n` pasos: 100 y 1 000 000. El algoritmo 2 tiene `n + n` pasos: 20 y 2 000. Cuando `n` es 10 veces mayor, los pasos son 100 veces más en el algoritmo 1 y 10 veces más en el algoritmo 2. Con una lista pequeña que no crece, el algoritmo 1 es suficiente, y tiene menos código. Mide antes de cambiarlo."
+        "en": "Algorithm 1 takes `n × n` steps, so 100 and 1 000 000. Algorithm 2 takes `n + n`, so 20 and 2 000. If `n` becomes 10 times as large, the first has 100 times as much to do and the second 10 times as much. For a small list that stays small, I'd be quite content with algorithm 1. It's shorter, and nobody waits. If in doubt, measure.",
+        "es": "El algoritmo 1 da `n × n` pasos, así que 100 y 1 000 000. El algoritmo 2 da `n + n`, así que 20 y 2 000. Si `n` se hace 10 veces mayor, el primero tiene 100 veces más trabajo, y el segundo, 10 veces más. Con una lista pequeña que sigue siendo pequeña me conformaría tranquilamente con el algoritmo 1. Es más corto, y nadie espera. En caso de duda, mide."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the steps of algorithm 1. Gives the steps of algorithm 2. Compares the growth. Says when the simple algorithm is good enough.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da los pasos del algoritmo 1. Da los pasos del algoritmo 2. Compara el crecimiento. Dice cuándo es suficiente el algoritmo simple."
+        "en": "A complete answer does four things. You count the steps when everybody looks at everybody. You count the filling and the asking. You compare how the two grow. You say when none of this matters.",
+        "es": "Una respuesta completa hace cuatro cosas. Cuentas los pasos cuando todos miran a todos. Cuentas el llenar y el preguntar. Comparas cómo crecen los dos. Dices cuándo da igual todo esto."
       },
       "fixtures": [
         "M43-NESTED-STEPS-THOUSAND",
@@ -9581,8 +9581,8 @@
       ],
       "hints": [
         {
-          "en": "One is a product, and the other is a sum.",
-          "es": "Uno es un producto y el otro es una suma."
+          "en": "In one of them you multiply, in the other you add.",
+          "es": "En uno se multiplica, en el otro se suma."
         }
       ]
     },
@@ -9609,16 +9609,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fictional package has `files: ['dist']` and `exports: { '.': './dist/index.js', './money': './src/money.js' }`. The folder `dist` also has the file `helper.js`. Say which public path does not work after the installation, and why. Say if another program can import `helper.js`. Write the corrected `exports`. The version is 2.3.1, and you remove `./money`. Give the new version.",
-        "es": "Un paquete ficticio tiene `files: ['dist']` y `exports: { '.': './dist/index.js', './money': './src/money.js' }`. La carpeta `dist` tiene también el archivo `helper.js`. Di qué ruta pública no funciona después de la instalación, y por qué. Di si otro programa puede importar `helper.js`. Escribe el campo `exports` corregido. La versión es 2.3.1, y quitas `./money`. Da la versión nueva."
+        "en": "A fictional package has `files: ['dist']` and `exports: { '.': './dist/index.js', './money': './src/money.js' }`. In `dist`, there's also a file `helper.js`. Somebody installs the package. Which door doesn't work, and why? Can they get at `helper.js`? Repair the `exports`. Then you take `./money` out altogether. The version was 2.3.1. What is it now?",
+        "es": "Un paquete ficticio tiene `files: ['dist']` y `exports: { '.': './dist/index.js', './money': './src/money.js' }`. En `dist` hay además un archivo `helper.js`. Alguien instala el paquete. ¿Qué puerta no funciona y por qué? ¿Puede llegar a `helper.js`? Arregla los `exports`. Después quitas `./money` del todo. La versión era 2.3.1. ¿Cuál es ahora?"
       },
       "solution": {
-        "en": "`./money` does not work, because the folder `src` is not in `files`, so it is not in the installed package. Another program cannot import `helper.js`, because `exports` does not name it. The correction is `'./money': './dist/money.js'`, if the compiler writes this file. If you remove a public door, programs that use it break. So the new version is 3.0.0.",
-        "es": "`./money` no funciona, porque la carpeta `src` no está en `files`, así que no está en el paquete instalado. Otro programa no puede importar `helper.js`, porque `exports` no lo nombra. La corrección es `'./money': './dist/money.js'`, si el compilador escribe este archivo. Si quitas una puerta pública, los programas que la usan se rompen. Por eso la versión nueva es 3.0.0."
+        "en": "`./money` leads into `src`, and that folder isn't in `files`. So it isn't in the parcel, and whoever opens the door finds nothing. Nobody can get at `helper.js`: it's packed, but `exports` doesn't mention it. The repair is `'./money': './dist/money.js'` (as long as the compiler really writes that file). If you remove the door, you may break somebody's program. So it's 3.0.0.",
+        "es": "`./money` lleva a `src`, y esa carpeta no está en `files`. Así que no va en el paquete, y quien abre la puerta no encuentra nada. A `helper.js` no puede llegar nadie: va en el paquete, pero `exports` no lo menciona. El arreglo es `'./money': './dist/money.js'` (siempre que el compilador escriba de verdad ese archivo). Si quitas la puerta, puedes romper el programa de alguien. Así que es la 3.0.0."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the path outside the published folder. Says that `helper.js` is not public. Corrects the path. Increases the first number of the version.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra la ruta fuera de la carpeta publicada. Dice que `helper.js` no es público. Corrige la ruta. Aumenta el primer número de la versión."
+        "en": "A complete answer does four things. You check whether each door leads into the parcel. You know what isn't on the list of doors. You give the broken door a path that works. You choose the new version so that others are warned.",
+        "es": "Una respuesta completa hace cuatro cosas. Compruebas si cada puerta lleva al interior del paquete. Sabes qué falta en la lista de puertas. Das a la puerta rota una ruta que funcione. Eliges la versión nueva de modo que los demás queden avisados."
       },
       "fixtures": [
         "M43-HELPER-IS-PUBLIC",
@@ -9626,8 +9626,8 @@
       ],
       "hints": [
         {
-          "en": "Compare each path with the list `files`.",
-          "es": "Compara cada ruta con la lista `files`."
+          "en": "Follow each path. Which folder does it lead to, and does that folder get packed?",
+          "es": "Sigue cada ruta. ¿A qué carpeta lleva, y se empaqueta esa carpeta?"
         }
       ]
     },
@@ -9655,16 +9655,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "A fictional program needs 10 seconds: 6 for reading, 3 for a sort and 1 for writing. A person proposes a library that sorts 3 times faster. Give the new total time. Give the smallest possible total if the sort needs no time at all. Write the steps for a safe change: interface, contract, measurement, decision. Say what you do if the reading can become 2 times faster in place of the sort.",
-        "es": "Un programa ficticio necesita 10 segundos: 6 para leer, 3 para ordenar y 1 para escribir. Una persona propone una biblioteca que ordena 3 veces más rápido. Da el tiempo total nuevo. Da el total más pequeño posible si la ordenación no necesita ningún tiempo. Escribe los pasos de un cambio seguro: interfaz, contrato, medida, decisión. Di qué haces si la lectura puede ser 2 veces más rápida en lugar de la ordenación."
+        "en": "A fictional program takes 10 seconds: 6 for reading, 3 for sorting and 1 for writing. Somebody suggests a library that sorts 3 times as fast. How long would it take then? How long would it take at best, if the sorting took no time at all? What would you do, step by step, to change it safely? And what if you could make the reading 2 times as fast instead?",
+        "es": "Un programa ficticio tarda 10 segundos: 6 en leer, 3 en ordenar y 1 en escribir. Alguien propone una biblioteca que ordena 3 veces más rápido. ¿Cuánto tardaría entonces? ¿Cuánto tardaría en el mejor de los casos, si ordenar no costara nada? ¿Qué harías, paso a paso, para cambiarlo con seguridad? ¿Y si en lugar de eso pudieras leer 2 veces más rápido?"
       },
       "solution": {
-        "en": "The new total is 6 + 1 + 1 = 8 seconds. With no time for the sort, it is 7 seconds, so no sort library can give less. Steps: put the sort behind a function type; test the old and the new solution with the same contract; measure the two on the real data, more than one time; decide with the five questions. The faster reading gives 3 + 3 + 1 = 7 seconds. This is better than the library, and it brings no new package.",
-        "es": "El total nuevo es 6 + 1 + 1 = 8 segundos. Sin tiempo para la ordenación, son 7 segundos, así que ninguna biblioteca de ordenación puede dar menos. Pasos: pon la ordenación detrás de un tipo de función; prueba la solución antigua y la nueva con el mismo contrato; mide las dos con los datos reales, más de una vez; decide con las cinco preguntas. La lectura más rápida da 3 + 3 + 1 = 7 segundos. Es mejor que la biblioteca, y no trae ningún paquete nuevo."
+        "en": "With the library it's 6 + 1 + 1 = 8 seconds. At best it would be 7, and that's where every sorting library in the world has to stop. To change it safely: put the sorting behind a type for a function, let the old and the new solution sit the same exam, measure both with real data and more than once, and then ask the five questions. But look: with faster reading, it's 3 + 3 + 1 = 7 seconds. That's better than the library, and you don't have to install anything.",
+        "es": "Con la biblioteca son 6 + 1 + 1 = 8 segundos. En el mejor de los casos serían 7, y ahí tiene que pararse cualquier biblioteca de ordenar del mundo. Para cambiarlo con seguridad: pon el ordenar detrás de un tipo de función, haz que la solución antigua y la nueva pasen el mismo examen, mide las dos con datos reales y más de una vez, y después haz las cinco preguntas. Pero mira: con una lectura más rápida son 3 + 3 + 1 = 7 segundos. Es mejor que con la biblioteca, y no tienes que instalar nada."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Calculates the new total. Calculates the limit of the gain. Tests and measures before the decision. Compares with the faster reading.",
-        "es": "Una respuesta completa cumple cuatro criterios. Calcula el total nuevo. Calcula el límite de la ganancia. Prueba y mide antes de la decisión. Compara con la lectura más rápida."
+        "en": "A complete answer does four things. You work out the time with the library. You see how much there is to gain at most. You examine and measure before you decide. You look for the place where it's really worth it.",
+        "es": "Una respuesta completa hace cuatro cosas. Calculas el tiempo con la biblioteca. Ves cuánto se puede ganar como mucho. Examinas y mides antes de decidir. Buscas el sitio donde de verdad merece la pena."
       },
       "fixtures": [
         "M43-TOTAL-WITH-LIBRARY",
@@ -9672,8 +9672,8 @@
       ],
       "hints": [
         {
-          "en": "Only the part of the sort becomes smaller.",
-          "es": "Solo disminuye la parte de la ordenación."
+          "en": "Draw the 10 seconds as a bar with three pieces. Which one is worth your trouble?",
+          "es": "Dibuja los 10 segundos como una barra de tres trozos. ¿Con cuál merece la pena molestarse?"
         }
       ]
     }

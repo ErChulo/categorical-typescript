@@ -125,16 +125,16 @@
   },
   "objectives": [
     {
-      "en": "Compare your own code, the platform and a library.",
-      "es": "Comparar tu propio código, la plataforma y una biblioteca."
+      "en": "Choose between writing it yourself, using what's there, and a library.",
+      "es": "Elegir entre escribirlo tú, usar lo que ya hay y una biblioteca."
     },
     {
-      "en": "Put one interface before a library.",
-      "es": "Poner una interfaz delante de una biblioteca."
+      "en": "Keep a library behind a small interface of your own.",
+      "es": "Mantener una biblioteca detrás de una pequeña interfaz tuya."
     },
     {
-      "en": "Test two solutions with the same contract.",
-      "es": "Probar dos soluciones con el mismo contrato."
+      "en": "Judge two solutions by the same examples.",
+      "es": "Juzgar dos soluciones con los mismos ejemplos."
     }
   ],
   "sections": [
@@ -145,28 +145,32 @@
       },
       "paragraphs": [
         {
-          "en": "Another person solved this problem before you. Do you write ten lines, or do you take a library that you must then care for?",
-          "es": "Otra persona resolvió este problema antes que tú. ¿Escribes diez líneas, o tomas una biblioteca que después debes cuidar?"
+          "en": "A dog is quickly bought. It's only later that you find out who has to go out with it in the rain. With a library, it's just the same: a single command, and it's yours. And from then on, so are its mistakes, its updates and its friends.",
+          "es": "Un perro se compra enseguida. Solo después descubres quién tiene que sacarlo cuando llueve. Con una biblioteca pasa lo mismo: una sola orden, y es tuya. Y a partir de ahí también lo son sus fallos, sus actualizaciones y sus amistades."
         },
         {
           "en": "The rule (fictional): \"Show each amount in euros with two decimals and with a mark for the thousands. In English, 1234567 cents is `12,345.67`. In Spanish, it is `12.345,67`. A negative amount starts with a minus sign.\"",
-          "es": "La regla (ficticia): «Muestra cada importe en euros con dos decimales y con una marca para los miles. En inglés, 1234567 céntimos es `12,345.67`. En español, es `12.345,67`. Un importe negativo empieza con un signo menos»."
+          "es": "La regla (ficticia): «Muestra cada importe en euros con dos decimales y con un separador de miles. En inglés, 1234567 céntimos son `12,345.67`. En español son `12.345,67`. Un importe negativo empieza con un signo menos»."
+        },
+        {
+          "en": "Surely somebody has already done that? They certainly have. The question is only whether you want their dog.",
+          "es": "¿Seguro que alguien lo ha hecho ya? Desde luego. La cuestión es solo si quieres su perro."
         }
       ]
     },
     {
       "heading": {
-        "en": "Use `toFixed`",
-        "es": "Usa `toFixed`"
+        "en": "Nearly right in one line",
+        "es": "Casi bien en una línea"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is `(cents / 100).toFixed(2)`. For a small amount in English it is correct, and it needs nothing more.",
-          "es": "La solución simple es `(cents / 100).toFixed(2)`. Con un importe pequeño en inglés es correcta, y no necesita nada más."
+          "en": "`(cents / 100).toFixed(2)`. Two decimals, all done. For small amounts in English, nobody could tell the difference.",
+          "es": "`(cents / 100).toFixed(2)`. Dos decimales, y listo. Con importes pequeños en inglés nadie notaría la diferencia."
         },
         {
-          "en": "It has no mark for the thousands, and it always uses a point for the decimals. Now you have three choices: write the marks yourself, use a part of JavaScript, or install a library.",
-          "es": "No tiene marca para los miles, y usa siempre un punto para los decimales. Ahora tienes tres opciones: escribir tú las marcas, usar una parte de JavaScript o instalar una biblioteca."
+          "en": "But 12345.67 has no comma to help you read it, and somebody in Madrid expects a comma where you've put a point. So now you have three ways to go: build the rest yourself, look at whether JavaScript can already do it, or install something.",
+          "es": "Pero 12345.67 no lleva nada que ayude a leerlo, y en Madrid alguien espera una coma donde has puesto un punto. Así que ahora tienes tres caminos: construir tú el resto, mirar si JavaScript ya sabe hacerlo o instalar algo."
         }
       ],
       "predict": {
@@ -182,8 +186,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The decimals are correct. The mark for the thousands is missing.",
-              "es": "Los decimales son correctos. Falta la marca de los miles."
+              "en": "Right. The decimals are fine. Only the mark for the thousands is missing.",
+              "es": "Eso es. Los decimales están bien. Solo falta el separador de miles."
             }
           },
           {
@@ -193,8 +197,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "`toFixed` never writes a mark for the thousands.",
-              "es": "`toFixed` no escribe nunca una marca para los miles."
+              "en": "That's how it should look. But `toFixed` has never heard of thousands.",
+              "es": "Así debería verse. Pero `toFixed` no ha oído hablar nunca de los miles."
             }
           },
           {
@@ -204,8 +208,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The input is in cents, and the function divides by 100.",
-              "es": "La entrada está en céntimos, y la función divide entre 100."
+              "en": "They're cents, and the function divides by 100 first.",
+              "es": "Son céntimos, y la función divide antes entre 100."
             }
           }
         ]
@@ -213,27 +217,27 @@
     },
     {
       "heading": {
-        "en": "Five questions and one interface",
-        "es": "Cinco preguntas y una interfaz"
+        "en": "Five questions before you say yes",
+        "es": "Cinco preguntas antes de decir que sí"
       },
       "paragraphs": [
         {
-          "en": "Ask five questions in this order. (1) Does the platform already do this? (2) How many lines is my own version, and which cases are difficult? (3) Which other packages does the library bring? (4) Who corrects a mistake in it, and when? (5) How do I remove it later?",
-          "es": "Haz cinco preguntas en este orden. (1) ¿Lo hace ya la plataforma? (2) ¿Cuántas líneas tiene mi propia versión, y qué casos son difíciles? (3) ¿Qué otros paquetes trae la biblioteca? (4) ¿Quién corrige un error en ella, y cuándo? (5) ¿Cómo la quito más tarde?"
+          "en": "Before you bring something home, ask, and in this order. (1) Can the platform do it already? (2) How long would my own version be, and where are the nasty cases? (3) What else comes along with the library? (4) Who repairs it when something's broken, and how quickly? (5) How do I get rid of it again?",
+          "es": "Antes de llevarte algo a casa, pregunta, y en este orden. (1) ¿Sabe hacerlo ya la plataforma? (2) ¿Qué longitud tendría mi propia versión y dónde están los casos malos? (3) ¿Qué más viene con la biblioteca? (4) ¿Quién la arregla cuando algo se rompe, y con qué rapidez? (5) ¿Cómo me vuelvo a librar de ella?"
         },
         {
-          "en": "Here the answer to question 1 is yes: `Intl.NumberFormat` is a part of JavaScript and knows the rules of many languages. So a library is not necessary.",
-          "es": "Aquí la respuesta a la pregunta 1 es sí: `Intl.NumberFormat` es una parte de JavaScript y conoce las reglas de muchos idiomas. Por eso no es necesaria una biblioteca."
+          "en": "Here we can already stop at (1). `Intl.NumberFormat` is built into JavaScript and knows how amounts are written in a great many languages. So we don't need a library.",
+          "es": "Aquí ya podemos parar en (1). `Intl.NumberFormat` viene incluido en JavaScript y sabe cómo se escriben los importes en muchísimos idiomas. Así que no necesitamos una biblioteca."
         },
         {
-          "en": "For question 5, write the interface that your program needs: `ShowMoney = (cents: number) => string`. The rest of the program knows only this type. `withIntl` and `byHand` are two solutions for it. One contract, a list of examples, tests the two. If you later use a library, you write one more small function and test it with the same contract.",
-          "es": "Para la pregunta 5, escribe la interfaz que necesita tu programa: `ShowMoney = (cents: number) => string`. El resto del programa conoce solo este tipo. `withIntl` y `byHand` son dos soluciones para él. Un contrato, una lista de ejemplos, prueba las dos. Si más tarde usas una biblioteca, escribes una pequeña función más y la pruebas con el mismo contrato."
+          "en": "But let's look at (5) all the same, because that's the one most people forget. How do you keep a way out? By letting your program know as little as possible. All it needs is `ShowMoney = (cents: number) => string`. Whether there's `withIntl` behind it, or our home-made `byHand`, it can't tell. And how do you know that both are any good? You write a **contract**: a list of examples that every solution has to pass. If a library turns up one day, it needs a few lines to fit it in, and it has to sit the same exam.",
+          "es": "Pero miremos igualmente la (5), porque es la que casi todo el mundo olvida. ¿Cómo te guardas una salida? Haciendo que tu programa sepa lo menos posible. Solo necesita `ShowMoney = (cents: number) => string`. Si detrás está `withIntl` o nuestro `byHand` casero, no lo puede saber. ¿Y cómo sabes que los dos valen? Escribes un **contrato**: una lista de ejemplos que toda solución tiene que superar. Si un día aparece una biblioteca, hacen falta unas líneas para encajarla, y tiene que hacer el mismo examen."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The three solutions have the type `ShowMoney`, so the compiler accepts each one. Below each is the number of examples of the contract that it passes. `lineFor` knows only the type.",
-          "es": "Las tres soluciones tienen el tipo `ShowMoney`, así que el compilador acepta cada una. Debajo está el número de ejemplos del contrato que pasa. `lineFor` conoce solo el tipo."
+          "en": "All three have the type `ShowMoney`, so the compiler is happy with each. Below you can see how many examples of the contract each one passes. `lineFor` only knows the type.",
+          "es": "Las tres tienen el tipo `ShowMoney`, así que el compilador está conforme con todas. Debajo ves cuántos ejemplos del contrato supera cada una. `lineFor` solo conoce el tipo."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -326,8 +330,8 @@
         },
         "check": {
           "question": {
-            "en": "Somebody gives `simpleMoney` to `lineFor`. What finds the mistake?",
-            "es": "Alguien da `simpleMoney` a `lineFor`. ¿Qué encuentra el error?"
+            "en": "Somebody hands `simpleMoney` to `lineFor`. Who finds the mistake?",
+            "es": "Alguien le entrega `simpleMoney` a `lineFor`. ¿Quién encuentra el fallo?"
           },
           "options": [
             {
@@ -337,8 +341,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "The type is correct. It says nothing about commas and points.",
-                "es": "El tipo es correcto. No dice nada sobre comas y puntos."
+                "en": "The type fits. Nothing in it says anything about commas.",
+                "es": "El tipo encaja. En él no hay nada que hable de comas."
               }
             },
             {
@@ -348,8 +352,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Five of its six examples fail. A type gives the form, and examples give the meaning.",
-                "es": "Fallan cinco de sus seis ejemplos. Un tipo da la forma, y los ejemplos dan el significado."
+                "en": "Right. It fails five of the six examples. The type says what form something has. The examples say what it means.",
+                "es": "Eso es. Falla en cinco de los seis ejemplos. El tipo dice qué forma tiene algo. Los ejemplos dicen qué significa."
               }
             },
             {
@@ -359,8 +363,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "It writes the text that it receives. It does not look at it.",
-                "es": "Escribe el texto que recibe. No lo mira."
+                "en": "That one writes down whatever it's given, without looking at it.",
+                "es": "Esa escribe lo que le den, sin mirarlo."
               }
             }
           ]
@@ -369,21 +373,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "What the examination found out",
+        "es": "Lo que descubrió el examen"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that each solution has the type `ShowMoney`. The type says nothing about commas and points.",
-          "es": "El compilador comprueba que cada solución tenga el tipo `ShowMoney`. El tipo no dice nada sobre comas y puntos."
+          "en": "The compiler makes sure that each solution turns a number into a text. Any text will do.",
+          "es": "El compilador se asegura de que cada solución convierta un número en un texto. Le vale cualquier texto."
         },
         {
-          "en": "The tests check the two solutions with the same examples: a small amount, thousands, millions and a negative amount. They also check 2001 other amounts and compare the two solutions.",
-          "es": "Las pruebas comprueban las dos soluciones con los mismos ejemplos: un importe pequeño, miles, millones y un importe negativo. También comprueban otros 2001 importes y comparan las dos soluciones."
+          "en": "The tests give both solutions the same examples: something small, thousands, millions, something negative. And then they compare the two with each other, for 2001 more amounts.",
+          "es": "Las pruebas dan a las dos soluciones los mismos ejemplos: algo pequeño, miles, millones, algo negativo. Y después las comparan entre sí con otros 2001 importes."
         },
         {
-          "en": "The equal results do not prove that the two are equal for each amount. In Spanish, the platform gives `1234,56` with no mark for a number of four digits, unless you ask for the mark with `useGrouping`. The contract found this difference.",
-          "es": "Los resultados iguales no demuestran que las dos sean iguales con cualquier importe. En español, la plataforma da `1234,56` sin marca con un número de cuatro cifras, si no pides la marca con `useGrouping`. El contrato encontró esta diferencia."
+          "en": "Is that a proof that they're always equal? No. And there's a nice story to it. In Spanish, the platform writes `1234,56`, without a point, if there are only four digits before the comma. Nobody would have thought of that. You have to ask for the point with `useGrouping`. The contract stumbled over it, and that's just what it's for.",
+          "es": "¿Demuestra eso que sean siempre iguales? No. Y hay una buena anécdota. En español, la plataforma escribe `1234,56`, sin punto, si solo hay cuatro cifras delante de la coma. A nadie se le habría ocurrido. El punto hay que pedirlo con `useGrouping`. El contrato tropezó con ello, y para eso está."
         }
       ],
       "evidence": [
@@ -395,8 +399,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare your own code with a part of the platform.",
-      "es": "Continúa en pension-lab. Compara tu propio código con una parte de la plataforma."
+      "en": "In `pension-lab`, let your own code and the platform sit the same exam.",
+      "es": "En `pension-lab`, haz que tu código y la plataforma se sometan al mismo examen."
     },
     "steps": [
       {
@@ -404,7 +408,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -413,8 +417,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "This version has no mark for the thousands.",
-          "es": "Esta versión no tiene marca para los miles."
+          "en": "One line, two decimals, and no commas anywhere.",
+          "es": "Una línea, dos decimales y ningún separador."
         }
       },
       {
@@ -422,8 +426,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`padStart(3, '0')` adds zeros at the start up to 3 characters. The text between `/` and `/g` is a regular expression, a pattern for text. It finds each place inside the number where the count of digits up to the end is 3, 6, 9 and so on. It is difficult to read, and this is a reason to use the platform.",
-          "es": "`padStart(3, '0')` añade ceros al inicio hasta 3 caracteres. El texto entre `/` y `/g` es una expresión regular, un patrón para texto. Encuentra cada lugar dentro del número donde quedan 3, 6, 9… cifras hasta el final. Es difícil de leer, y es una razón para usar la plataforma."
+          "en": "In `byHand`, there's a pattern between `/` and `/g`, a regular expression. It finds the places in the number from which there are 3, 6, 9 and so on digits left. If you think that's hard to read, you're right. It's the best argument for the platform. `padStart(3, '0')` puts zeros in front until there are 3 characters.",
+          "es": "En `byHand` hay un patrón entre `/` y `/g`, una expresión regular. Encuentra los sitios del número desde los que quedan 3, 6, 9, etc. cifras. Si te parece difícil de leer, tienes razón. Es el mejor argumento a favor de la plataforma. `padStart(3, '0')` pone ceros delante hasta que hay 3 caracteres."
         }
       },
       {
@@ -431,8 +435,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors. `lineFor` works with each solution.",
-          "es": "Las dos líneas marcadas son errores esperados. `lineFor` trabaja con cualquier solución."
+          "en": "Two errors on purpose. And `lineFor`, which doesn't care who writes the amount.",
+          "es": "Dos errores a propósito. Y `lineFor`, a la que le da igual quién escribe el importe."
         }
       },
       {
@@ -440,8 +444,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The second test shows how many examples the simple solution breaks.",
-          "es": "La segunda prueba muestra cuántos ejemplos rompe la solución simple."
+          "en": "In the second test, the simple solution fails 5 of the 6 examples.",
+          "es": "En la segunda prueba, la solución sencilla falla en 5 de los 6 ejemplos."
         }
       },
       {
@@ -449,8 +453,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -469,34 +473,34 @@
     {
       "id": "M43.L1.P1",
       "question": {
-        "en": "A library gives `chunk(list, size)`, which divides a list into parts. Use the five questions. What do you decide?",
-        "es": "Una biblioteca da `chunk(list, size)`, que divide una lista en partes. Usa las cinco preguntas. ¿Qué decides?"
+        "en": "There's a library with `chunk(list, size)`, which cuts a list into pieces. Go through the five questions. What would you do?",
+        "es": "Hay una biblioteca con `chunk(list, size)`, que corta una lista en trozos. Repasa las cinco preguntas. ¿Qué harías?"
       },
       "answer": {
-        "en": "The platform has no such function in the TypeScript configuration of this course, but your own version is one short function with `slice`, and the difficult cases are few: a size less than 1 and an empty list. So write it and test it. A library for this one function brings a dependency for a small gain. The answer can change if you need many functions of the library.",
-        "es": "La plataforma no tiene esa función en la configuración de TypeScript de este curso, pero tu propia versión es una función corta con `slice`, y los casos difíciles son pocos: un tamaño menor que 1 y una lista vacía. Por eso escríbela y pruébala. Una biblioteca para esta única función trae una dependencia por una ganancia pequeña. La respuesta puede cambiar si necesitas muchas funciones de la biblioteca."
+        "en": "With the TypeScript settings of this course, the platform hasn't got that. But your own version is a short function with `slice`, and there are only two nasty cases: a size below 1, and an empty list. So write it yourself and test it. One function isn't worth a dog. If you needed twenty from that library, you might well decide differently.",
+        "es": "Con la configuración de TypeScript de este curso, la plataforma no lo tiene. Pero tu propia versión es una función corta con `slice`, y solo hay dos casos malos: un tamaño menor que 1 y una lista vacía. Así que escríbela tú y pruébala. Por una función no merece la pena un perro. Si necesitaras veinte de esa biblioteca, quizá decidirías otra cosa."
       }
     },
     {
       "id": "M43.L1.P2",
       "question": {
-        "en": "Name one thing that you must almost never write yourself. Give the reason.",
-        "es": "Nombra algo que casi nunca debes escribir tú. Da la razón."
+        "en": "Can you think of something that you should hardly ever write yourself? Why not?",
+        "es": "¿Se te ocurre algo que casi nunca deberías escribir tú? ¿Por qué no?"
       },
       "answer": {
-        "en": "Cryptography is a good example, and also the rules of time zones. The difficult cases are many, a mistake is expensive, and your tests do not find it. Use the platform or a library that many people examine.",
-        "es": "La criptografía es un buen ejemplo, y también las reglas de las zonas horarias. Los casos difíciles son muchos, un error es caro, y tus pruebas no lo encuentran. Usa la plataforma o una biblioteca que muchas personas examinan."
+        "en": "Cryptography, above all. The rules for time zones are another good example. There are lots of nasty cases, a mistake costs you dearly, and the worst of it is that your own tests won't find it. Take the platform, or something that many people look at.",
+        "es": "Criptografía, sobre todo. Las reglas de los husos horarios son otro buen ejemplo. Hay muchísimos casos malos, un fallo sale caro, y lo peor es que tus propias pruebas no lo encontrarán. Usa la plataforma o algo que revise mucha gente."
       }
     },
     {
       "id": "M43.L1.P3",
       "question": {
-        "en": "New fictional rule: \"Show the sign of the euro after the amount in Spanish, and before it in English.\" Which lines change? How does the contract help?",
-        "es": "Regla ficticia nueva: «Muestra el signo del euro después del importe en español, y antes en inglés». ¿Qué líneas cambian? ¿Cómo ayuda el contrato?"
+        "en": "A new fictional rule: \"Show the sign of the euro after the amount in Spanish, and before it in English.\" Where do you begin? How does the contract help you?",
+        "es": "Una nueva regla ficticia: «Muestra el signo del euro después del importe en español y antes en inglés». ¿Por dónde empiezas? ¿Cómo te ayuda el contrato?"
       },
       "answer": {
-        "en": "First change the texts in `contract`, for example `€12,345.67` and `12.345,67 €`. The two solutions now fail, and the failures say what to do. In `withIntl` add the options `style: 'currency', currency: 'EUR'`. The platform puts a special space, `\\u00a0`, before the sign in Spanish, so the texts in the contract need this space, and `byHand` must add the sign and the same space. In `money-checks.ts`, `lineFor` must lose the text ` EUR`. The second test changes, because the simple solution now breaks all 6 examples. The last test also changes. The negative example needs a decision of the office: `-€2,500.00`.",
-        "es": "Primero cambia los textos de `contract`, por ejemplo `€12,345.67` y `12.345,67 €`. Las dos soluciones fallan ahora, y los fallos dicen qué hacer. En `withIntl` añade las opciones `style: 'currency', currency: 'EUR'`. La plataforma pone un espacio especial, `\\u00a0`, antes del signo en español, así que los textos del contrato necesitan este espacio, y `byHand` debe añadir el signo y el mismo espacio. En `money-checks.ts`, `lineFor` debe perder el texto ` EUR`. La segunda prueba cambia, porque la solución simple rompe ahora los 6 ejemplos. La última prueba también cambia. El ejemplo negativo necesita una decisión de la oficina: `-€2,500.00`."
+        "en": "Begin with the contract: `€12,345.67` and `12.345,67 €`. Now both solutions fail, and the failures tell you what to do. In `withIntl`, add `style: 'currency', currency: 'EUR'`. And here comes the next surprise: in Spanish, the platform puts a special space before the sign, `\\u00a0`. So the contract needs that one too, and `byHand` has to write it. In `lineFor`, take out ` EUR`, or it'll say it twice. The simple solution now fails all 6, so the second test changes, and the last one as well. One question is for the office: is it `-€2,500.00`?",
+        "es": "Empieza por el contrato: `€12,345.67` y `12.345,67 €`. Ahora fallan las dos soluciones, y los fallos te dicen qué hacer. En `withIntl`, añade `style: 'currency', currency: 'EUR'`. Y ahí llega la siguiente sorpresa: en español, la plataforma pone delante del signo un espacio especial, `\\u00a0`. Así que el contrato también lo necesita, y `byHand` tiene que escribirlo. En `lineFor`, quita ` EUR`, o lo dirá dos veces. La solución sencilla falla ahora en los 6, así que cambia la segunda prueba, y la última también. Una pregunta es para la oficina: ¿es `-€2,500.00`?"
       }
     }
   ]
