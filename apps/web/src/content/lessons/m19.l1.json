@@ -128,16 +128,16 @@
   },
   "objectives": [
     {
-      "en": "Read `keyof T`, `typeof value` and `T[K]`.",
-      "es": "Leer `keyof T`, `typeof valor` y `T[K]`."
+      "en": "Read `keyof T`, `typeof value` and `T[K]` without stumbling.",
+      "es": "Leer `keyof T`, `typeof value` y `T[K]` sin atascarte."
     },
     {
-      "en": "Join a field name with the type of its value in one function.",
-      "es": "Unir un nombre de campo con el tipo de su valor en una función."
+      "en": "Write one function in which the type of the value depends on the field you choose.",
+      "es": "Escribir una sola función en la que el tipo del valor dependa del campo que elijas."
     },
     {
-      "en": "Say when this connection is lost.",
-      "es": "Decir cuándo se pierde esta conexión."
+      "en": "Say when the compiler loses sight of that connection.",
+      "es": "Decir cuándo pierde de vista el compilador esa conexión."
     }
   ],
   "sections": [
@@ -148,38 +148,38 @@
       },
       "paragraphs": [
         {
-          "en": "A member moves to another city, and the office corrects one field. Next year, somebody will ask what the old value was.",
-          "es": "Un miembro se muda a otra ciudad y la oficina corrige un campo. El año próximo alguien preguntará cuál era el valor anterior."
+          "en": "Somebody moves house and rings up to give you the new address. You correct it, and you're glad that it was so easy. A year later the phone rings again: \"What was the old address?\" If you just wrote over it, you've got nothing to say.",
+          "es": "Alguien se muda y te llama para darte la nueva dirección. La corriges y te alegras de que haya sido tan fácil. Un año después vuelve a sonar el teléfono: «¿Cuál era la dirección antigua?». Si simplemente escribiste encima, no tienes nada que decir."
         },
         {
           "en": "The rule (fictional): \"The office can correct the city and the salary of a member. It must not change the member number. Each correction gives the corrected record and a line for the archive with the old value and the new value.\"",
-          "es": "La regla (ficticia): «La oficina puede corregir la ciudad y el salario de un miembro. No debe cambiar el número de miembro. Cada corrección da el registro corregido y una línea para el archivo con el valor antiguo y el valor nuevo»."
+          "es": "La regla (ficticia): «La oficina puede corregir la ciudad y el salario de un miembro. No debe cambiar el número de miembro. Cada corrección da el registro corregido y una línea para el archivo con el valor antiguo y el nuevo»."
         },
         {
-          "en": "The city is a text and the salary is a whole number of cents. So the correct type of the value depends on the field.",
-          "es": "La ciudad es un texto y el salario es un número entero de céntimos. Por eso el tipo correcto del valor depende del campo."
+          "en": "There's a little trap in here. The city is a text, and the salary is a whole number of cents. So before you know what kind of value to expect, you have to know which field somebody wants to correct.",
+          "es": "Aquí hay una pequeña trampa. La ciudad es un texto, y el salario es un número entero de céntimos. Así que, antes de saber qué clase de valor esperar, tienes que saber qué campo quiere corregir alguien."
         }
       ]
     },
     {
       "heading": {
-        "en": "One function for each field",
-        "es": "Una función para cada campo"
+        "en": "A little function for every field",
+        "es": "Una pequeña función para cada campo"
       },
       "paragraphs": [
         {
-          "en": "The simple solution has one function for each field: `correctCity` and `correctSalary`. Each function is clear, and its type is exact. For two fields this is a good solution.",
-          "es": "La solución simple tiene una función para cada campo: `correctCity` y `correctSalary`. Cada función es clara, y su tipo es exacto. Con dos campos es una buena solución."
+          "en": "With two fields, the simplest thing is two functions, `correctCity` and `correctSalary`. Each says exactly what it takes. Honestly, if it were to stay at two, you could stop reading here.",
+          "es": "Con dos campos, lo más sencillo son dos funciones, `correctCity` y `correctSalary`. Cada una dice exactamente lo que recibe. Sinceramente, si se fuera a quedar en dos, podrías dejar de leer aquí."
         },
         {
-          "en": "With ten fields you write the archive line ten times. One function with `field: string` and `value: unknown` is short, but it accepts a text as a salary.",
-          "es": "Con diez campos escribes la línea del archivo diez veces. Una función con `field: string` y `value: unknown` es corta, pero acepta un texto como salario."
+          "en": "With ten fields, you write the same archive line ten times. So you might be tempted by a shortcut: one function with `field: string` and `value: unknown`. It's short, and it'll take anything. That's the trouble. It'll take the word \"tomorrow\" as a salary.",
+          "es": "Con diez campos escribes la misma línea del archivo diez veces. Así que quizá te tiente un atajo: una sola función con `field: string` y `value: unknown`. Es corta y acepta cualquier cosa. Ese es el problema. Acepta la palabra «mañana» como salario."
         }
       ],
       "predict": {
         "question": {
-          "en": "The salary of `member` is 300000. You run `correctSalary(member, 320000)`. What is the salary of `member` after this call?",
-          "es": "El salario de `member` es 300000. Ejecutas `correctSalary(member, 320000)`. ¿Cuál es el salario de `member` después de esta llamada?"
+          "en": "The salary of `member` is 300000. You call `correctSalary(member, 320000)`. What's the salary of `member` now?",
+          "es": "El salario de `member` es 300000. Llamas a `correctSalary(member, 320000)`. ¿Cuál es ahora el salario de `member`?"
         },
         "options": [
           {
@@ -189,8 +189,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "The function makes a new record with the new salary. The original record keeps the old value.",
-              "es": "La función crea un registro nuevo con el salario nuevo. El registro original conserva el valor antiguo."
+              "en": "Right. The function makes a new record with the new salary, and the old one stays as it was. That's how you can still say what it used to be.",
+              "es": "Eso es. La función hace un registro nuevo con el salario nuevo, y el antiguo se queda como estaba. Por eso todavía puedes decir cuál era antes."
             }
           },
           {
@@ -200,8 +200,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "Only the new record has this salary. The spread copies the fields and does not write to `member`.",
-              "es": "Solo el registro nuevo tiene este salario. La copia con `...` no escribe en `member`."
+              "en": "That's the salary in the new record, the one you get back. The three dots copy the fields and never write into `member`.",
+              "es": "Ese es el salario del registro nuevo, el que recibes. Los tres puntos copian los campos y nunca escriben en `member`."
             }
           }
         ]
@@ -209,27 +209,27 @@
     },
     {
       "heading": {
-        "en": "Keys and indexed access",
-        "es": "Claves y acceso indexado"
+        "en": "First the field, then the value",
+        "es": "Primero el campo, después el valor"
       },
       "paragraphs": [
         {
-          "en": "`keyof Member` is the union of the field names. `Member['salary']` is the type of the field `salary`, here `number`. These two operators work on types. The program has no trace of them at run time.",
-          "es": "`keyof Member` es la unión de los nombres de los campos. `Member['salary']` es el tipo del campo `salary`, aquí `number`. Estos dos operadores trabajan con tipos. En ejecución no queda nada de ellos en el programa."
+          "en": "You know `keyof Member` from lesson 17.2: it's the type of all the field names. Now there's a partner for it. `Member['salary']` looks like reading a field, but it's a question about types: \"what kind of thing is in the field `salary`?\" The answer is `number`. Both only exist for the compiler. When the program runs, nothing is left of them.",
+          "es": "Conoces `keyof Member` de la lección 17.2: es el tipo de todos los nombres de campo. Ahora tiene una pareja. `Member['salary']` parece leer un campo, pero es una pregunta sobre tipos: «¿qué clase de cosa hay en el campo `salary`?». La respuesta es `number`. Los dos existen solo para el compilador. Cuando el programa se ejecuta, no queda nada de ellos."
         },
         {
-          "en": "The list of correctable fields is a value: `const editable = ['city', 'salary'] as const`. In a type position, `typeof editable` is the type of this value. `(typeof editable)[number]` is the type of its elements: `'city' | 'salary'`. You write the names one time, and you get a value and a type.",
-          "es": "La lista de campos corregibles es un valor: `const editable = ['city', 'salary'] as const`. En una posición de tipo, `typeof editable` es el tipo de este valor. `(typeof editable)[number]` es el tipo de sus elementos: `'city' | 'salary'`. Escribes los nombres una vez, y obtienes un valor y un tipo."
+          "en": "Which fields may the office correct? You'd like to have that list twice, once as a value, so that the program can look through it, and once as a type, so that the compiler can use it. Writing it twice means that one day the two will disagree. So write it once, as a value: `const editable = ['city', 'salary'] as const`. The words `as const` say \"exactly these texts, and they won't change\". Then `typeof editable` gives you the type of that value, and `(typeof editable)[number]` the type of its elements: `'city' | 'salary'`. It looks frightening the first time. Read it from the inside out: \"the type of `editable`, and in it, whatever is at a number\".",
+          "es": "¿Qué campos puede corregir la oficina? Te gustaría tener esa lista dos veces, una como valor, para que el programa pueda recorrerla, y otra como tipo, para que el compilador pueda usarla. Escribirla dos veces significa que algún día no coincidirán. Así que escríbela una vez, como valor: `const editable = ['city', 'salary'] as const`. Las palabras `as const` dicen «exactamente estos textos, y no van a cambiar». Después, `typeof editable` te da el tipo de ese valor, y `(typeof editable)[number]`, el tipo de sus elementos: `'city' | 'salary'`. La primera vez asusta. Léelo de dentro hacia fuera: «el tipo de `editable` y, en él, lo que haya en un número»."
         },
         {
-          "en": "Now join them with a type variable: `field: K` and `value: Member[K]`. If `K` is `'salary'`, the value must be a number. The type of the second argument depends on the first.",
-          "es": "Ahora únelos con una variable de tipo: `field: K` y `value: Member[K]`. Si `K` es `'salary'`, el valor debe ser un número. El tipo del segundo argumento depende del primero."
+          "en": "Now the good part. Give the function a type variable, with `field: K` and `value: Member[K]`. As soon as you choose the field, the compiler knows what may follow. Choose `'salary'`, and it wants a number. Choose `'city'`, and it wants a text. The type of the second input depends on the first.",
+          "es": "Ahora viene lo bueno. Dale a la función una variable de tipo, con `field: K` y `value: Member[K]`. En cuanto eliges el campo, el compilador sabe qué puede venir después. Elige `'salary'`, y querrá un número. Elige `'city'`, y querrá un texto. El tipo de la segunda entrada depende de la primera."
         }
       ],
       "figure": {
         "caption": {
-          "en": "The type `Member[K]` is an arrow from a key to a type. Choose the key first. Then the type of the value has only one possible answer.",
-          "es": "El tipo `Member[K]` es una flecha de una clave a un tipo. Elige primero la clave. Entonces el tipo del valor tiene una sola respuesta posible."
+          "en": "Think of `Member[K]` as arrows from field names to types. Choose the field first, and only one type is left for the value.",
+          "es": "Piensa en `Member[K]` como flechas que van de nombres de campo a tipos. Elige primero el campo, y para el valor solo queda un tipo."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -296,8 +296,8 @@
         },
         "check": {
           "question": {
-            "en": "`K` is the full union `'city' | 'salary'`. Which type does `Member[K]` have?",
-            "es": "`K` es la unión completa `'city' | 'salary'`. ¿Qué tipo tiene `Member[K]`?"
+            "en": "Suppose nobody has decided yet, so `K` is still `'city' | 'salary'`. What's `Member[K]` then?",
+            "es": "Supón que nadie ha decidido todavía, así que `K` sigue siendo `'city' | 'salary'`. ¿Qué es entonces `Member[K]`?"
           },
           "options": [
             {
@@ -307,8 +307,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "Both arrows start now, so the value can come from either end. A number as a city compiles.",
-                "es": "Ahora salen las dos flechas, así que el valor puede venir de cualquiera de los dos finales. Un número como ciudad compila."
+                "en": "Right. Both arrows are possible, so the value may come from either. And now a number as a city gets through.",
+                "es": "Eso es. Las dos flechas son posibles, así que el valor puede venir de cualquiera. Y ahora pasa un número como ciudad."
               }
             },
             {
@@ -318,8 +318,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "That is true when `K` is one key. The union does not say which key you have.",
-                "es": "Eso es verdad cuando `K` es una sola clave. La unión no dice qué clave tienes."
+                "en": "That's how it is once you've chosen one field. But here the compiler doesn't know which one it'll be.",
+                "es": "Así es cuando has elegido un campo. Pero aquí el compilador no sabe cuál será."
               }
             }
           ]
@@ -328,21 +328,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "Where the thread breaks",
+        "es": "Donde se rompe el hilo"
       },
       "paragraphs": [
         {
-          "en": "The compiler rejects a text as a salary and a change of the member number. It has one limit: if the type of the field is the full union `Editable`, then `Member[K]` is `string | number`. The connection is lost, and a number as a city compiles.",
-          "es": "El compilador rechaza un texto como salario y un cambio del número de miembro. Tiene un límite: si el tipo del campo es la unión completa `Editable`, entonces `Member[K]` es `string | number`. La conexión se pierde, y un número como ciudad compila."
+          "en": "The compiler refuses a text as a salary, and it refuses to touch the member number. But there's a weak spot, and you've just met it. If all it knows about the field is \"one of the two\", then for the value it only knows \"one of the two types\". It has lost the thread between them, and a city called 5 slips through.",
+          "es": "El compilador rechaza un texto como salario y se niega a tocar el número de miembro. Pero hay un punto débil, y acabas de encontrarlo. Si lo único que sabe del campo es «uno de los dos», del valor solo sabe «uno de los dos tipos». Ha perdido el hilo que los une, y se cuela una ciudad llamada 5."
         },
         {
-          "en": "The tests sample one correction of each field, the original record and names that come from outside. `isEditable` makes this last check at run time.",
-          "es": "Las pruebas muestrean una corrección de cada campo, el registro original y nombres que vienen de fuera. `isEditable` hace esta última comprobación en ejecución."
+          "en": "The tests correct each field once, and make sure that the original record hasn't changed. And they try names that come from outside. There the types can't help, because a name from a file or a form is only known when the program runs. That's what `isEditable` is for.",
+          "es": "Las pruebas corrigen cada campo una vez y se aseguran de que el registro original no ha cambiado. Y prueban nombres que vienen de fuera. Ahí los tipos no pueden ayudar, porque un nombre que llega de un archivo o de un formulario solo se conoce cuando el programa se ejecuta. Para eso está `isEditable`."
         },
         {
-          "en": "A proof reads `{ ...member, [field]: value }`. The spread copies each field, and then one field gets the new value. So each other field is equal to the original field, for each member and each value.",
-          "es": "Una demostración lee `{ ...member, [field]: value }`. Los tres puntos copian cada campo, y después un campo recibe el valor nuevo. Por eso cada campo restante es igual al original, para cada miembro y cada valor."
+          "en": "Can a correction ever damage another field? Read `{ ...member, [field]: value }`. First every field is copied. Then a single one gets a new value. So all the others are what they were, for any member and any value.",
+          "es": "¿Puede una corrección estropear otro campo? Lee `{ ...member, [field]: value }`. Primero se copian todos los campos. Después, uno solo recibe un valor nuevo. Así que todos los demás son lo que eran, para cualquier miembro y cualquier valor."
         }
       ],
       "evidence": [
@@ -354,8 +354,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare one function for each field with one function for all the fields.",
-      "es": "Continúa en pension-lab. Compara una función para cada campo con una función para todos los campos."
+      "en": "In `pension-lab`, replace a function for every field with one function that knows which value belongs to which field.",
+      "es": "En `pension-lab`, cambia una función para cada campo por una sola que sabe qué valor corresponde a cada campo."
     },
     "steps": [
       {
@@ -363,7 +363,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -372,8 +372,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "There is one function for each field.",
-          "es": "Hay una función para cada campo."
+          "en": "Two fields, two functions, and the same archive line in both.",
+          "es": "Dos campos, dos funciones y la misma línea del archivo en las dos."
         }
       },
       {
@@ -381,8 +381,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The type of value depends on the field. In `[field]: value`, the square brackets use the value of `field` as the key.",
-          "es": "El tipo del valor depende del campo. En `[field]: value`, los corchetes usan el valor de `field` como clave."
+          "en": "Look at the parameters of `correct`: `value` is of type `Member[K]`, so it follows `field`. In `[field]: value`, the square brackets mean \"use the text that's in `field` as the name\".",
+          "es": "Fíjate en los parámetros de `correct`: `value` es de tipo `Member[K]`, así que sigue a `field`. En `[field]: value`, los corchetes significan «usa como nombre el texto que hay en `field`»."
         }
       },
       {
@@ -390,8 +390,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two lines are expected errors. looseCorrect shows the limit.",
-          "es": "Dos líneas son errores esperados. looseCorrect muestra el límite."
+          "en": "Two errors on purpose. Then `looseCorrect`, which compiles, and which you should look at with suspicion.",
+          "es": "Dos errores a propósito. Después, `looseCorrect`, que compila y que deberías mirar con desconfianza."
         }
       },
       {
@@ -399,8 +399,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The last test puts a number in the city.",
-          "es": "La última prueba pone un número en la ciudad."
+          "en": "The last test moves somebody to a city called 5.",
+          "es": "La última prueba muda a alguien a una ciudad llamada 5."
         }
       },
       {
@@ -408,8 +408,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -428,34 +428,34 @@
     {
       "id": "M19.L1.P1",
       "question": {
-        "en": "What are `keyof Member`, `Member['city']` and `Member['city' | 'salary']`?",
-        "es": "¿Qué son `keyof Member`, `Member['city']` y `Member['city' | 'salary']`?"
+        "en": "Translate these three into plain types: `keyof Member`, `Member['city']` and `Member['city' | 'salary']`.",
+        "es": "Traduce estos tres a tipos corrientes: `keyof Member`, `Member['city']` y `Member['city' | 'salary']`."
       },
       "answer": {
-        "en": "`'memberId' | 'city' | 'salary'`, `string` and `string | number`. An indexed access with a union of keys gives the union of the types.",
-        "es": "`'memberId' | 'city' | 'salary'`, `string` y `string | number`. Un acceso indexado con una unión de claves da la unión de los tipos."
+        "en": "They're `'memberId' | 'city' | 'salary'`, then `string`, and then `string | number`. In the last one you ask about two fields at once, so you get both answers with an \"or\" in between.",
+        "es": "Son `'memberId' | 'city' | 'salary'`, después `string`, y después `string | number`. En el último preguntas por dos campos a la vez, así que recibes las dos respuestas con una «o» en medio."
       }
     },
     {
       "id": "M19.L1.P2",
       "question": {
-        "en": "Remove `as const` from `editable`. What is the type `Editable` then? What does the predicate in `isEditable` protect now?",
-        "es": "Quita `as const` de `editable`. ¿Cuál es entonces el tipo `Editable`? ¿Qué protege ahora el predicado de `isEditable`?"
+        "en": "Take away `as const` after the list `editable`. What does the type `Editable` become? And what is `isEditable` still good for?",
+        "es": "Quita `as const` de detrás de la lista `editable`. ¿En qué se convierte el tipo `Editable`? ¿Y para qué sirve todavía `isEditable`?"
       },
       "answer": {
-        "en": "The list has the type `string[]`, so `Editable` is `string`. The compiler reports errors in `correct`, because a `string` is not a key of `Member`. In `isEditable`, the predicate `text is Editable` is now true for each text by its type, so the name `Editable` protects nothing.",
-        "es": "La lista tiene el tipo `string[]`, así que `Editable` es `string`. El compilador informa de errores en `correct`, porque un `string` no es una clave de `Member`. En `isEditable`, el predicado `text is Editable` ahora es verdad para cada texto según su tipo, así que el nombre `Editable` no protege nada."
+        "en": "Without it, TypeScript thinks of an ordinary list of texts, `string[]`, so `Editable` is just `string`. In `correct` you get errors at once, because not every `string` is a field of `Member`. And `isEditable` now promises `text is Editable`, which means \"this text is a text\". It still gives the right answer when it runs, but the compiler doesn't learn anything from it any more.",
+        "es": "Sin eso, TypeScript piensa en una lista corriente de textos, `string[]`, así que `Editable` es simplemente `string`. En `correct` aparecen errores enseguida, porque no todo `string` es un campo de `Member`. E `isEditable` promete ahora `text is Editable`, que significa «este texto es un texto». Al ejecutarse sigue dando la respuesta correcta, pero el compilador ya no aprende nada de ella."
       }
     },
     {
       "id": "M19.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The office can also correct the start year.\" Which lines change in the two source files? Which archive line do you test?",
-        "es": "Regla ficticia nueva: «La oficina puede corregir también el año de inicio». ¿Qué líneas cambian en los dos archivos de código? ¿Qué línea del archivo pruebas?"
+        "en": "A new fictional rule: \"The office can also correct the start year.\" Which lines do you have to change in the two source files? And which archive line would you test?",
+        "es": "Una nueva regla ficticia: «La oficina también puede corregir el año de inicio». ¿Qué líneas tienes que cambiar en los dos archivos de código? ¿Y qué línea del archivo probarías?"
       },
       "answer": {
-        "en": "Add `readonly startYear: number` to `Member` in `correction-simple.ts`, and add `'startYear'` to the list `editable` in `correction.ts`. Nothing changes in `correct` or in `isEditable`. Test for example `correct(member, 'startYear', 2011).line`, which is `startYear: 2010 -> 2011` for a member who started in 2010.",
-        "es": "Añade `readonly startYear: number` a `Member` en `correction-simple.ts` y añade `'startYear'` a la lista `editable` en `correction.ts`. Nada cambia en `correct` ni en `isEditable`. Prueba por ejemplo `correct(member, 'startYear', 2011).line`, que es `startYear: 2010 -> 2011` con un miembro que empezó en 2010."
+        "en": "Just two: `readonly startYear: number` in `Member`, in `correction-simple.ts`, and `'startYear'` in the list `editable`, in `correction.ts`. `correct` and `isEditable` work it out for themselves. For somebody who started in 2010, you could test `correct(member, 'startYear', 2011).line`, which should be `startYear: 2010 -> 2011`.",
+        "es": "Solo dos: `readonly startYear: number` en `Member`, en `correction-simple.ts`, y `'startYear'` en la lista `editable`, en `correction.ts`. `correct` e `isEditable` se las arreglan solas. Con alguien que empezó en 2010 podrías probar `correct(member, 'startYear', 2011).line`, que debería ser `startYear: 2010 -> 2011`."
       }
     }
   ]

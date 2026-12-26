@@ -5028,16 +5028,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Let `interface Invoice { number: string; cents: number; paid: boolean }`. Give `keyof Invoice`, `Invoice['cents']` and `Invoice['number' | 'paid']`. Then write `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]`, and give the return type of `read(invoice, 'paid')`.",
-        "es": "Sea `interface Invoice { number: string; cents: number; paid: boolean }`. Da `keyof Invoice`, `Invoice['cents']` e `Invoice['number' | 'paid']`. Después escribe `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]` y da el tipo de retorno de `read(invoice, 'paid')`."
+        "en": "You have `interface Invoice { number: string; cents: number; paid: boolean }`. What are `keyof Invoice`, `Invoice['cents']` and `Invoice['number' | 'paid']`, written as plain types? Then write `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]`. What does the compiler know about the result of `read(invoice, 'paid')`?",
+        "es": "Tienes `interface Invoice { number: string; cents: number; paid: boolean }`. ¿Qué son `keyof Invoice`, `Invoice['cents']` e `Invoice['number' | 'paid']`, escritos como tipos corrientes? Escribe después `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]`. ¿Qué sabe el compilador del resultado de `read(invoice, 'paid')`?"
       },
       "solution": {
-        "en": "`keyof Invoice` is `'number' | 'cents' | 'paid'`. `Invoice['cents']` is `number`. `Invoice['number' | 'paid']` is `string | boolean`. The body of `read` is `return invoice[key]`. For the key `'paid'`, `K` is `'paid'`, so the return type is `boolean`.",
-        "es": "`keyof Invoice` es `'number' | 'cents' | 'paid'`. `Invoice['cents']` es `number`. `Invoice['number' | 'paid']` es `string | boolean`. El cuerpo de `read` es `return invoice[key]`. Con la clave `'paid'`, `K` es `'paid'`, así que el tipo de retorno es `boolean`."
+        "en": "`keyof Invoice` is `'number' | 'cents' | 'paid'`. `Invoice['cents']` is `number`, and `Invoice['number' | 'paid']` is `string | boolean`, because you've asked about two fields at once. The body of `read` is simply `return invoice[key]`. In the call `read(invoice, 'paid')` the compiler sees that `K` is `'paid'`, so it knows that you'll get a `boolean`.",
+        "es": "`keyof Invoice` es `'number' | 'cents' | 'paid'`. `Invoice['cents']` es `number`, e `Invoice['number' | 'paid']` es `string | boolean`, porque has preguntado por dos campos a la vez. El cuerpo de `read` es simplemente `return invoice[key]`. En la llamada `read(invoice, 'paid')` el compilador ve que `K` es `'paid'`, así que sabe que recibirás un `boolean`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the three keys. Gives the type of one field. Gives the union for two keys. Writes the generic function.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da las tres claves. Da el tipo de un campo. Da la unión con dos claves. Escribe la función genérica."
+        "en": "A complete answer does four things. You list the names of the fields. You give the type of a single field. You give the type for a choice between fields. You write `read` and follow `K` into its result.",
+        "es": "Una respuesta completa hace cuatro cosas. Haces la lista de los nombres de campo. Das el tipo de un solo campo. Das el tipo cuando se elige entre varios campos. Escribes `read` y sigues a `K` hasta su resultado."
       },
       "fixtures": [
         "M19-INVOICE-KEY-COUNT",
@@ -5045,8 +5045,8 @@
       ],
       "hints": [
         {
-          "en": "An indexed access with two keys gives a union.",
-          "es": "Un acceso indexado con dos claves da una unión."
+          "en": "If you ask about two fields at once, you get two answers with an \"or\".",
+          "es": "Si preguntas por dos campos a la vez, recibes dos respuestas con una «o»."
         }
       ]
     },
@@ -5073,16 +5073,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A document is a contract, a letter or a form.\" Write a list `documents` and a type `DocumentKind` from it, so that you write each name one time. Write `isDocument(text: string): text is DocumentKind`. Explain what `as const` changes.",
-        "es": "Regla ficticia: «Un documento es un contract, una letter o un form». Escribe una lista `documents` y obtén de ella un tipo `DocumentKind`, de modo que escribas cada nombre una vez. Escribe `isDocument(text: string): text is DocumentKind`. Explica qué cambia `as const`."
+        "en": "A fictional rule says: \"A document is a contract, a letter or a form.\" Write a list `documents`, and get a type `DocumentKind` out of it, in such a way that you type each name only once. Then write `isDocument(text: string): text is DocumentKind` for texts that come from outside. What difference do the words `as const` make?",
+        "es": "Una regla ficticia dice: «Un documento es un contrato, una carta o un formulario». Escribe una lista `documents` con los nombres en inglés (`contract`, `letter`, `form`) y saca de ella un tipo `DocumentKind`, de modo que teclees cada nombre una sola vez. Escribe después `isDocument(text: string): text is DocumentKind` para los textos que vienen de fuera. ¿Qué diferencia hacen las palabras `as const`?"
       },
       "solution": {
-        "en": "`const documents = ['contract', 'letter', 'form'] as const` and `type DocumentKind = (typeof documents)[number]`. The check is `documents.some((kind) => kind === text)`. With no `as const`, the list has the type `string[]`, and `DocumentKind` is `string`. Then the compiler accepts each text as a kind.",
-        "es": "`const documents = ['contract', 'letter', 'form'] as const` y `type DocumentKind = (typeof documents)[number]`. La comprobación es `documents.some((kind) => kind === text)`. Sin `as const`, la lista tiene el tipo `string[]`, y `DocumentKind` es `string`. Entonces el compilador acepta cualquier texto como clase."
+        "en": "Write the list once, `const documents = ['contract', 'letter', 'form'] as const`, and let the type follow: `type DocumentKind = (typeof documents)[number]`. For a text from outside, look through the list: `documents.some((kind) => kind === text)`. Without `as const`, TypeScript sees an ordinary `string[]`. `DocumentKind` would then be `string`, and the compiler would take any text at all for a document.",
+        "es": "Escribe la lista una vez, `const documents = ['contract', 'letter', 'form'] as const`, y deja que el tipo la siga: `type DocumentKind = (typeof documents)[number]`. Para un texto que viene de fuera, recorre la lista: `documents.some((kind) => kind === text)`. Sin `as const`, TypeScript ve un `string[]` corriente. `DocumentKind` sería entonces `string`, y el compilador tomaría cualquier texto por un documento."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes each name one time. Uses `typeof` and `[number]`. Checks the text at run time. Explains `as const`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe cada nombre una vez. Usa `typeof` y `[number]`. Comprueba el texto en ejecución. Explica `as const`."
+        "en": "A complete answer does four things. You type each name only once, in the list. You get the type from the list with `typeof` and `[number]`. You look through the list when a text comes from outside. You say what the type would be without `as const`.",
+        "es": "Una respuesta completa hace cuatro cosas. Tecleas cada nombre una sola vez, en la lista. Sacas el tipo de la lista con `typeof` y `[number]`. Recorres la lista cuando llega un texto de fuera. Dices qué sería el tipo sin `as const`."
       },
       "fixtures": [
         "M19-KIND-WITHOUT-CONST",
@@ -5090,8 +5090,8 @@
       ],
       "hints": [
         {
-          "en": "`typeof` changes a value into its type.",
-          "es": "`typeof` pasa de un valor a su tipo."
+          "en": "Begin with the value. `typeof` can turn it into a type afterwards.",
+          "es": "Empieza por el valor. Después, `typeof` puede convertirlo en un tipo."
         }
       ]
     },
@@ -5117,16 +5117,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `type Policy = { code: string; cents: number }` and `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Look at three calls: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` and (3) `set(p, key, '500')`, where `key` is a parameter of type `keyof Policy`. Say which calls compile. Explain call (3).",
-        "es": "Sean `type Policy = { code: string; cents: number }` y `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Mira tres llamadas: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` y (3) `set(p, key, '500')`, donde `key` es un parámetro de tipo `keyof Policy`. Di qué llamadas compilan. Explica la llamada (3)."
+        "en": "You have `type Policy = { code: string; cents: number }` and `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Here are three calls: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` and (3) `set(p, key, '500')`, where `key` is a parameter of type `keyof Policy`. Which of them compile? For the third, say what the compiler doesn't know, and what might happen because of that.",
+        "es": "Tienes `type Policy = { code: string; cents: number }` y `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Aquí hay tres llamadas: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` y (3) `set(p, key, '500')`, donde `key` es un parámetro de tipo `keyof Policy`. ¿Cuáles compilan? En la tercera, di qué no sabe el compilador y qué podría pasar por eso."
       },
       "solution": {
-        "en": "Calls (1) and (3) compile. In (2), `K` is `'cents'`, so the value must be a number, and there is an error. In (3), `K` is `'code' | 'cents'`, so `Policy[K]` is `string | number`. The compiler no longer knows which key arrives. If the key is `cents`, the record gets a text as an amount.",
-        "es": "Las llamadas (1) y (3) compilan. En (2), `K` es `'cents'`, así que el valor debe ser un número, y hay un error. En (3), `K` es `'code' | 'cents'`, así que `Policy[K]` es `string | number`. El compilador ya no sabe qué clave llega. Si la clave es `cents`, el registro recibe un texto como importe."
+        "en": "(1) and (3) compile. In (2), `K` is `'cents'`, so the value has to be a number, and `'500'` is a text. In (3), nobody has decided on a field, so `K` is `'code' | 'cents'`, and `Policy[K]` is `string | number`. A text is allowed there. But if `key` turns out to be `cents` when the program runs, the policy has a text for an amount, and nobody has noticed. The connection between field and value only holds while the compiler knows the field.",
+        "es": "(1) y (3) compilan. En (2), `K` es `'cents'`, así que el valor tiene que ser un número, y `'500'` es un texto. En (3) nadie se ha decidido por un campo, así que `K` es `'code' | 'cents'`, y `Policy[K]` es `string | number`. Ahí se permite un texto. Pero si `key` resulta ser `cents` cuando el programa se ejecuta, la póliza tiene un texto como importe, y nadie se ha dado cuenta. La conexión entre campo y valor solo se mantiene mientras el compilador conoce el campo."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Accepts call (1). Rejects call (2) with a reason. Accepts call (3) and gives `K`. Names the wrong value that can appear.",
-        "es": "Una respuesta completa cumple cuatro criterios. Acepta la llamada (1). Rechaza la llamada (2) con una razón. Acepta la llamada (3) y da `K`. Nombra el valor incorrecto que puede aparecer."
+        "en": "A complete answer does four things. You say why the first call is fine. You say why the second one is refused. You work out what `K` and `Policy[K]` are in the third. You describe the wrong value that may end up in the policy.",
+        "es": "Una respuesta completa hace cuatro cosas. Dices por qué la primera llamada está bien. Dices por qué se rechaza la segunda. Averiguas qué son `K` y `Policy[K]` en la tercera. Describes el valor equivocado que puede acabar en la póliza."
       },
       "fixtures": [
         "M19-SET-CALLS-COMPILE",
@@ -5134,8 +5134,8 @@
       ],
       "hints": [
         {
-          "en": "Write `K` for each call.",
-          "es": "Escribe `K` en cada llamada."
+          "en": "What does the compiler know about the field in each call?",
+          "es": "¿Qué sabe el compilador del campo en cada llamada?"
         }
       ]
     },
@@ -5161,16 +5161,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A bill has a code that is not empty, an amount of more than 0 cents and a day from 1 to 31.\" Let `interface Bill { code: string; cents: number; day: number }`. Write `Rules<T>` with one function `(value: T[K]) => boolean` for each field. Write the table and `failed`, which gives the names of the fields that are wrong.",
-        "es": "Regla ficticia: «Un recibo tiene un código que no está vacío, un importe de más de 0 céntimos y un día de 1 a 31». Sea `interface Bill { code: string; cents: number; day: number }`. Escribe `Rules<T>` con una función `(value: T[K]) => boolean` para cada campo. Escribe la tabla y `failed`, que da los nombres de los campos incorrectos."
+        "en": "A fictional rule says: \"A bill has a code that is not empty, an amount of more than 0 cents and a day from 1 to 31.\" The type is `interface Bill { code: string; cents: number; day: number }`. Write `Rules<T>`, a type that asks for a function `(value: T[K]) => boolean` for each field. Then write the table for a bill, and a function `failed` that gives the names of the fields that are wrong.",
+        "es": "Una regla ficticia dice: «Un recibo tiene un código que no está vacío, un importe de más de 0 céntimos y un día del 1 al 31». El tipo es `interface Bill { code: string; cents: number; day: number }`. Escribe `Rules<T>`, un tipo que pide una función `(value: T[K]) => boolean` para cada campo. Escribe después la tabla de un recibo y una función `failed` que dé los nombres de los campos que están mal."
       },
       "solution": {
-        "en": "`type Rules<T> = { readonly [K in keyof T]: (value: T[K]) => boolean }`. The table is `{ code: (v) => v !== '', cents: (v) => v > 0, day: (v) => v >= 1 && v <= 31 }`. `failed` is a loop over the keys of the table that keeps the key when `!rules[key](value[key])`. If you forget a rule, the table does not compile.",
-        "es": "`type Rules<T> = { readonly [K in keyof T]: (value: T[K]) => boolean }`. La tabla es `{ code: (v) => v !== '', cents: (v) => v > 0, day: (v) => v >= 1 && v <= 31 }`. `failed` es un bucle sobre las claves de la tabla que guarda la clave cuando `!rules[key](value[key])`. Si olvidas una regla, la tabla no compila."
+        "en": "The type goes through the fields: `type Rules<T> = { readonly [K in keyof T]: (value: T[K]) => boolean }`. The table is `{ code: (v) => v !== '', cents: (v) => v > 0, day: (v) => v >= 1 && v <= 31 }`. `failed` walks through the names in the table and keeps a name when `!rules[key](value[key])`. If you forget a field, the table doesn't compile, so nobody can leave a check out by accident.",
+        "es": "El tipo recorre los campos: `type Rules<T> = { readonly [K in keyof T]: (value: T[K]) => boolean }`. La tabla es `{ code: (v) => v !== '', cents: (v) => v > 0, day: (v) => v >= 1 && v <= 31 }`. `failed` recorre los nombres de la tabla y se queda con un nombre cuando `!rules[key](value[key])`. Si olvidas un campo, la tabla no compila, así que nadie puede saltarse una comprobación por accidente."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the mapped type with `T[K]`. Writes one rule for each field. Uses the correct limits. Collects the names of the wrong fields.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el tipo mapeado con `T[K]`. Escribe una regla para cada campo. Usa los límites correctos. Reúne los nombres de los campos incorrectos."
+        "en": "A complete answer does four things. You write a mapped type that uses `T[K]`. You write a function for each field of the bill. You get the limits right, zero and the last day of the month included. You collect the names of all the wrong fields, not just the first.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un tipo mapeado que usa `T[K]`. Escribes una función para cada campo del recibo. Aciertas con los límites, incluidos el cero y el último día del mes. Reúnes los nombres de todos los campos equivocados, en vez de parar en el primero."
       },
       "fixtures": [
         "M19-BILL-FAILED-COUNT",
@@ -5178,8 +5178,8 @@
       ],
       "hints": [
         {
-          "en": "Use the key and the type of the field in the mapped type.",
-          "es": "Usa la clave y el tipo del campo en el tipo mapeado."
+          "en": "For each field: which kind of value does its function get?",
+          "es": "Para cada campo: ¿qué clase de valor recibe su función?"
         }
       ]
     },
@@ -5206,16 +5206,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Let `interface Person { name: string; city: string; health: string }`. Write a mapped type `Public<T>` that removes the key `health` and makes the other fields read-only. Give the keys of `Public<Person>`. Then look at `const show = (p: Person): Public<Person> => p`. Say if it compiles, and if the health data is in the result at run time. Write a correct function.",
-        "es": "Sea `interface Person { name: string; city: string; health: string }`. Escribe un tipo mapeado `Public<T>` que quite la clave `health` y haga los demás campos de solo lectura. Da las claves de `Public<Person>`. Después mira `const show = (p: Person): Public<Person> => p`. Di si compila y si los datos de salud están en el resultado en ejecución. Escribe una función correcta."
+        "en": "You have `interface Person { name: string; city: string; health: string }`. Write a mapped type `Public<T>` that drops the field `health` and makes the rest read-only. Which fields does `Public<Person>` have? Now look at `const show = (p: Person): Public<Person> => p`. Does it compile? Where is the health data when the program runs? Write a function that really keeps it private.",
+        "es": "Tienes `interface Person { name: string; city: string; health: string }`. Escribe un tipo mapeado `Public<T>` que quite el campo `health` y haga de solo lectura el resto. ¿Qué campos tiene `Public<Person>`? Mira ahora `const show = (p: Person): Public<Person> => p`. ¿Compila? ¿Dónde están los datos de salud cuando el programa se ejecuta? Escribe una función que los mantenga de verdad en privado."
       },
       "solution": {
-        "en": "`type Public<T> = { readonly [K in keyof T as Exclude<K, 'health'>]: T[K] }`. Its keys are `name` and `city`. `show` compiles, because a person has the two fields and an extra field of a variable is permitted. The result is the same object, so the health data is in it. A correct function makes a new object: `({ name: p.name, city: p.city })`.",
-        "es": "`type Public<T> = { readonly [K in keyof T as Exclude<K, 'health'>]: T[K] }`. Sus claves son `name` y `city`. `show` compila, porque una persona tiene los dos campos y se permite un campo extra en una variable. El resultado es el mismo objeto, así que los datos de salud están en él. Una función correcta crea un objeto nuevo: `({ name: p.name, city: p.city })`."
+        "en": "`type Public<T> = { readonly [K in keyof T as Exclude<K, 'health'>]: T[K] }`, and for a person that leaves `name` and `city`. `show` compiles, because a person has both fields and one field more does no harm to the compiler. But it hands out the very same object, so the health data goes along. Only the type has forgotten it. To keep it private, build a new object: `({ name: p.name, city: p.city })`.",
+        "es": "`type Public<T> = { readonly [K in keyof T as Exclude<K, 'health'>]: T[K] }`, y para una persona eso deja `name` y `city`. `show` compila, porque una persona tiene los dos campos y al compilador no le molesta un campo de más. Pero entrega exactamente el mismo objeto, así que los datos de salud van con él. Solo el tipo los ha olvidado. Para mantenerlos en privado, construye un objeto nuevo: `({ name: p.name, city: p.city })`."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Removes the key with `as`. Makes the fields read-only. Finds the data in the result. Makes a new object with two fields.",
-        "es": "Una respuesta completa cumple cuatro criterios. Quita la clave con `as`. Hace los campos de solo lectura. Encuentra los datos en el resultado. Crea un objeto nuevo con dos campos."
+        "en": "A complete answer does four things. You drop the field with `as` and `Exclude`. You make the other fields read-only. You say where the health data is after `show`. You build a new object that contains only the public fields.",
+        "es": "Una respuesta completa hace cuatro cosas. Quitas el campo con `as` y `Exclude`. Haces de solo lectura los demás campos. Dices dónde están los datos de salud después de `show`. Construyes un objeto nuevo que contiene solo los campos públicos."
       },
       "fixtures": [
         "M19-PUBLIC-KEY-COUNT",
@@ -5223,8 +5223,8 @@
       ],
       "hints": [
         {
-          "en": "A type does not remove a field from a value.",
-          "es": "Un tipo no quita un campo de un valor."
+          "en": "Taking a field out of a type is one thing. What about the object?",
+          "es": "Quitar un campo de un tipo es una cosa. ¿Y el objeto?"
         }
       ]
     },

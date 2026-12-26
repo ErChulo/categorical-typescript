@@ -9042,12 +9042,12 @@
         {
           "id": "keys-of-invoice",
           "title": {
-            "en": "Read the keys and the types",
-            "es": "Lee las claves y los tipos"
+            "en": "Questions about an invoice",
+            "es": "Preguntas sobre una factura"
           },
           "prompt": {
-            "en": "Let `interface Invoice { number: string; cents: number; paid: boolean }`. Give `keyof Invoice`, `Invoice['cents']` and `Invoice['number' | 'paid']`. Then write `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]`, and give the return type of `read(invoice, 'paid')`.",
-            "es": "Sea `interface Invoice { number: string; cents: number; paid: boolean }`. Da `keyof Invoice`, `Invoice['cents']` e `Invoice['number' | 'paid']`. Después escribe `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]` y da el tipo de retorno de `read(invoice, 'paid')`."
+            "en": "You have `interface Invoice { number: string; cents: number; paid: boolean }`. What are `keyof Invoice`, `Invoice['cents']` and `Invoice['number' | 'paid']`, written as plain types? Then write `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]`. What does the compiler know about the result of `read(invoice, 'paid')`?",
+            "es": "Tienes `interface Invoice { number: string; cents: number; paid: boolean }`. ¿Qué son `keyof Invoice`, `Invoice['cents']` e `Invoice['number' | 'paid']`, escritos como tipos corrientes? Escribe después `read<K extends keyof Invoice>(invoice: Invoice, key: K): Invoice[K]`. ¿Qué sabe el compilador del resultado de `read(invoice, 'paid')`?"
           },
           "bankItemIds": [
             "B-TS13-0010"
@@ -9057,32 +9057,32 @@
               "id": "keys",
               "points": 5,
               "text": {
-                "en": "Gives the three keys.",
-                "es": "Da las tres claves."
+                "en": "You list the names of the fields.",
+                "es": "Haces la lista de los nombres de campo."
               }
             },
             {
               "id": "access",
               "points": 5,
               "text": {
-                "en": "Gives the type of one field.",
-                "es": "Da el tipo de un campo."
+                "en": "You give the type of a single field.",
+                "es": "Das el tipo de un solo campo."
               }
             },
             {
               "id": "union",
               "points": 5,
               "text": {
-                "en": "Gives the union for two keys.",
-                "es": "Da la unión con dos claves."
+                "en": "You give the type for a choice between fields.",
+                "es": "Das el tipo cuando se elige entre varios campos."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Writes the generic function.",
-                "es": "Escribe la función genérica."
+                "en": "You write `read` and follow `K` into its result.",
+                "es": "Escribes `read` y sigues a `K` hasta su resultado."
               }
             }
           ],
@@ -9090,39 +9090,55 @@
             {
               "id": "invoice-key-count",
               "prompt": {
-                "en": "How many texts are in `keyof Invoice`? Give a number.",
-                "es": "¿Cuántos textos hay en `keyof Invoice`? Da un número."
+                "en": "How many texts are there in the type `keyof Invoice`?",
+                "es": "¿Cuántos textos hay en el tipo `keyof Invoice`?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "There's one for each field, whatever is in the field.",
+                "es": "Hay uno por cada campo, haya lo que haya dentro."
+              },
+              "why": {
+                "en": "They're `'number'`, `'cents'` and `'paid'`. Here `'number'` is just the name of a field, not the type.",
+                "es": "Son `'number'`, `'cents'` y `'paid'`. Aquí `'number'` es solo el nombre de un campo, no el tipo."
+              }
             },
             {
               "id": "read-paid-type",
               "prompt": {
-                "en": "Give the return type of `read(invoice, 'paid')`.",
-                "es": "Da el tipo de retorno de `read(invoice, 'paid')`."
+                "en": "What's the return type of `read(invoice, 'paid')`?",
+                "es": "¿Cuál es el tipo de retorno de `read(invoice, 'paid')`?"
               },
               "answers": [
                 "boolean",
                 "'boolean'",
                 "\"boolean\"",
                 "`boolean`"
-              ]
+              ],
+              "hint": {
+                "en": "Here `K` is `'paid'`. So what's `Invoice[K]`?",
+                "es": "Aquí `K` es `'paid'`. Entonces, ¿qué es `Invoice[K]`?"
+              },
+              "why": {
+                "en": "`Invoice['paid']` is the type of that field, `boolean`.",
+                "es": "`Invoice['paid']` es el tipo de ese campo, `boolean`."
+              }
             }
           ]
         },
         {
           "id": "list-to-type",
           "title": {
-            "en": "Get a type from a list",
-            "es": "Obtén un tipo de una lista"
+            "en": "Write the names once",
+            "es": "Escribe los nombres una sola vez"
           },
           "prompt": {
-            "en": "Fictional rule: \"A document is a contract, a letter or a form.\" Write a list `documents` and a type `DocumentKind` from it, so that you write each name one time. Write `isDocument(text: string): text is DocumentKind`. Explain what `as const` changes.",
-            "es": "Regla ficticia: «Un documento es un contract, una letter o un form». Escribe una lista `documents` y obtén de ella un tipo `DocumentKind`, de modo que escribas cada nombre una vez. Escribe `isDocument(text: string): text is DocumentKind`. Explica qué cambia `as const`."
+            "en": "A fictional rule says: \"A document is a contract, a letter or a form.\" Write a list `documents`, and get a type `DocumentKind` out of it, in such a way that you type each name only once. Then write `isDocument(text: string): text is DocumentKind` for texts that come from outside. What difference do the words `as const` make?",
+            "es": "Una regla ficticia dice: «Un documento es un contrato, una carta o un formulario». Escribe una lista `documents` con los nombres en inglés (`contract`, `letter`, `form`) y saca de ella un tipo `DocumentKind`, de modo que teclees cada nombre una sola vez. Escribe después `isDocument(text: string): text is DocumentKind` para los textos que vienen de fuera. ¿Qué diferencia hacen las palabras `as const`?"
           },
           "bankItemIds": [
             "B-TS13-0011"
@@ -9132,32 +9148,32 @@
               "id": "list",
               "points": 5,
               "text": {
-                "en": "Writes each name one time.",
-                "es": "Escribe cada nombre una vez."
+                "en": "You type each name only once, in the list.",
+                "es": "Tecleas cada nombre una sola vez, en la lista."
               }
             },
             {
               "id": "type",
               "points": 5,
               "text": {
-                "en": "Uses `typeof` and `[number]`.",
-                "es": "Usa `typeof` y `[number]`."
+                "en": "You get the type from the list with `typeof` and `[number]`.",
+                "es": "Sacas el tipo de la lista con `typeof` y `[number]`."
               }
             },
             {
               "id": "check",
               "points": 5,
               "text": {
-                "en": "Checks the text at run time.",
-                "es": "Comprueba el texto en ejecución."
+                "en": "You look through the list when a text comes from outside.",
+                "es": "Recorres la lista cuando llega un texto de fuera."
               }
             },
             {
               "id": "const",
               "points": 5,
               "text": {
-                "en": "Explains `as const`.",
-                "es": "Explica `as const`."
+                "en": "You say what the type would be without `as const`.",
+                "es": "Dices qué sería el tipo sin `as const`."
               }
             }
           ],
@@ -9165,38 +9181,54 @@
             {
               "id": "kind-without-const",
               "prompt": {
-                "en": "With no `as const`, which type is `DocumentKind`? Give the name of the type.",
-                "es": "Sin `as const`, ¿qué tipo es `DocumentKind`? Da el nombre del tipo."
+                "en": "Somebody forgets `as const`. What does the type `DocumentKind` become?",
+                "es": "Alguien olvida `as const`. ¿En qué se convierte el tipo `DocumentKind`?"
               },
               "answers": [
                 "string",
                 "'string'",
                 "\"string\"",
                 "`string`"
-              ]
+              ],
+              "hint": {
+                "en": "What kind of list does TypeScript see when nobody says that the texts are fixed?",
+                "es": "¿Qué clase de lista ve TypeScript cuando nadie dice que los textos son fijos?"
+              },
+              "why": {
+                "en": "Without `as const`, it's a list of any texts, `string[]`, so its elements are of type `string`.",
+                "es": "Sin `as const`, es una lista de textos cualesquiera, `string[]`, así que sus elementos son de tipo `string`."
+              }
             },
             {
               "id": "document-check-result",
               "prompt": {
-                "en": "Give the result of `isDocument('Letter')`, with a capital letter.",
-                "es": "Da el resultado de `isDocument('Letter')`, con mayúscula inicial."
+                "en": "What does `isDocument('Letter')` give? Mind the capital letter.",
+                "es": "¿Qué da `isDocument('Letter')`? Fíjate en la mayúscula."
               },
               "answers": [
                 "false",
                 "falso"
-              ]
+              ],
+              "hint": {
+                "en": "Compare it with the names in the list, character by character.",
+                "es": "Compáralo con los nombres de la lista, carácter por carácter."
+              },
+              "why": {
+                "en": "The list contains `'letter'`, and for a program that's a different text.",
+                "es": "La lista contiene `'letter'`, y para un programa ese es otro texto."
+              }
             }
           ]
         },
         {
           "id": "lost-connection",
           "title": {
-            "en": "Find the lost connection",
-            "es": "Encuentra la conexión perdida"
+            "en": "Who chose the field?",
+            "es": "¿Quién ha elegido el campo?"
           },
           "prompt": {
-            "en": "Let `type Policy = { code: string; cents: number }` and `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Look at three calls: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` and (3) `set(p, key, '500')`, where `key` is a parameter of type `keyof Policy`. Say which calls compile. Explain call (3).",
-            "es": "Sean `type Policy = { code: string; cents: number }` y `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Mira tres llamadas: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` y (3) `set(p, key, '500')`, donde `key` es un parámetro de tipo `keyof Policy`. Di qué llamadas compilan. Explica la llamada (3)."
+            "en": "You have `type Policy = { code: string; cents: number }` and `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Here are three calls: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` and (3) `set(p, key, '500')`, where `key` is a parameter of type `keyof Policy`. Which of them compile? For the third, say what the compiler doesn't know, and what might happen because of that.",
+            "es": "Tienes `type Policy = { code: string; cents: number }` y `set<K extends keyof Policy>(policy: Policy, key: K, value: Policy[K]): Policy`. Aquí hay tres llamadas: (1) `set(p, 'cents', 500)`, (2) `set(p, 'cents', '500')` y (3) `set(p, key, '500')`, donde `key` es un parámetro de tipo `keyof Policy`. ¿Cuáles compilan? En la tercera, di qué no sabe el compilador y qué podría pasar por eso."
           },
           "bankItemIds": [
             "B-TS10-0008"
@@ -9206,32 +9238,32 @@
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Accepts call (1).",
-                "es": "Acepta la llamada (1)."
+                "en": "You say why the first call is fine.",
+                "es": "Dices por qué la primera llamada está bien."
               }
             },
             {
               "id": "two",
               "points": 5,
               "text": {
-                "en": "Rejects call (2) with a reason.",
-                "es": "Rechaza la llamada (2) con una razón."
+                "en": "You say why the second one is refused.",
+                "es": "Dices por qué se rechaza la segunda."
               }
             },
             {
               "id": "three",
               "points": 5,
               "text": {
-                "en": "Accepts call (3) and gives `K`.",
-                "es": "Acepta la llamada (3) y da `K`."
+                "en": "You work out what `K` and `Policy[K]` are in the third.",
+                "es": "Averiguas qué son `K` y `Policy[K]` en la tercera."
               }
             },
             {
               "id": "danger",
               "points": 5,
               "text": {
-                "en": "Names the wrong value that can appear.",
-                "es": "Nombra el valor incorrecto que puede aparecer."
+                "en": "You describe the wrong value that may end up in the policy.",
+                "es": "Describes el valor equivocado que puede acabar en la póliza."
               }
             }
           ],
@@ -9239,39 +9271,55 @@
             {
               "id": "set-calls-compile",
               "prompt": {
-                "en": "How many of the three calls compile? Give a number.",
-                "es": "¿Cuántas de las tres llamadas compilan? Da un número."
+                "en": "How many of the three calls compile?",
+                "es": "¿Cuántas de las tres llamadas compilan?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "For each call, write down what `K` is, and then what may stand in the place of the value.",
+                "es": "Para cada llamada, apunta qué es `K` y después qué puede ir en el lugar del valor."
+              },
+              "why": {
+                "en": "(1) is fine, and (2) is refused, because `cents` wants a number. (3) gets through: `key` may be either field, so the value may be a text or a number.",
+                "es": "(1) está bien, y (2) se rechaza, porque `cents` quiere un número. (3) pasa: `key` puede ser cualquiera de los campos, así que el valor puede ser un texto o un número."
+              }
             },
             {
               "id": "set-loose-typeof",
               "prompt": {
-                "en": "In call (3), `key` is `'cents'` at run time. Give `typeof` of the field `cents` in the result.",
-                "es": "En la llamada (3), `key` es `'cents'` en ejecución. Da `typeof` del campo `cents` en el resultado."
+                "en": "In call (3), `key` turns out to be `'cents'` when the program runs. What does `typeof` give for the field `cents` in the result?",
+                "es": "En la llamada (3), `key` resulta ser `'cents'` cuando el programa se ejecuta. ¿Qué da `typeof` para el campo `cents` del resultado?"
               },
               "answers": [
                 "string",
                 "'string'",
                 "\"string\"",
                 "`string`"
-              ]
+              ],
+              "hint": {
+                "en": "Look at the third input: what's between the brackets, and are there quotes around it?",
+                "es": "Mira la tercera entrada: ¿qué valor es, y lleva comillas?"
+              },
+              "why": {
+                "en": "The value was `'500'`, with quotes, so there's now a text where an amount should be.",
+                "es": "El valor era `'500'`, con comillas, así que ahora hay un texto donde debería haber un importe."
+              }
             }
           ]
         },
         {
           "id": "table-of-rules",
           "title": {
-            "en": "Write one rule for each field",
-            "es": "Escribe una regla para cada campo"
+            "en": "A rule for every field",
+            "es": "Una regla para cada campo"
           },
           "prompt": {
-            "en": "Fictional rule: \"A bill has a code that is not empty, an amount of more than 0 cents and a day from 1 to 31.\" Let `interface Bill { code: string; cents: number; day: number }`. Write `Rules<T>` with one function `(value: T[K]) => boolean` for each field. Write the table and `failed`, which gives the names of the fields that are wrong.",
-            "es": "Regla ficticia: «Un recibo tiene un código que no está vacío, un importe de más de 0 céntimos y un día de 1 a 31». Sea `interface Bill { code: string; cents: number; day: number }`. Escribe `Rules<T>` con una función `(value: T[K]) => boolean` para cada campo. Escribe la tabla y `failed`, que da los nombres de los campos incorrectos."
+            "en": "A fictional rule says: \"A bill has a code that is not empty, an amount of more than 0 cents and a day from 1 to 31.\" The type is `interface Bill { code: string; cents: number; day: number }`. Write `Rules<T>`, a type that asks for a function `(value: T[K]) => boolean` for each field. Then write the table for a bill, and a function `failed` that gives the names of the fields that are wrong.",
+            "es": "Una regla ficticia dice: «Un recibo tiene un código que no está vacío, un importe de más de 0 céntimos y un día del 1 al 31». El tipo es `interface Bill { code: string; cents: number; day: number }`. Escribe `Rules<T>`, un tipo que pide una función `(value: T[K]) => boolean` para cada campo. Escribe después la tabla de un recibo y una función `failed` que dé los nombres de los campos que están mal."
           },
           "bankItemIds": [
             "B-TS13-0012"
@@ -9281,32 +9329,32 @@
               "id": "mapped",
               "points": 5,
               "text": {
-                "en": "Writes the mapped type with `T[K]`.",
-                "es": "Escribe el tipo mapeado con `T[K]`."
+                "en": "You write a mapped type that uses `T[K]`.",
+                "es": "Escribes un tipo mapeado que usa `T[K]`."
               }
             },
             {
               "id": "table",
               "points": 5,
               "text": {
-                "en": "Writes one rule for each field.",
-                "es": "Escribe una regla para cada campo."
+                "en": "You write a function for each field of the bill.",
+                "es": "Escribes una función para cada campo del recibo."
               }
             },
             {
               "id": "limits",
               "points": 5,
               "text": {
-                "en": "Uses the correct limits.",
-                "es": "Usa los límites correctos."
+                "en": "You get the limits right, zero and the last day of the month included.",
+                "es": "Aciertas con los límites, incluidos el cero y el último día del mes."
               }
             },
             {
               "id": "loop",
               "points": 5,
               "text": {
-                "en": "Collects the names of the wrong fields.",
-                "es": "Reúne los nombres de los campos incorrectos."
+                "en": "You collect the names of all the wrong fields, not just the first.",
+                "es": "Reúnes los nombres de todos los campos equivocados, en vez de parar en el primero."
               }
             }
           ],
@@ -9314,36 +9362,52 @@
             {
               "id": "bill-failed-count",
               "prompt": {
-                "en": "How many names does `failed` give for `{ code: '', cents: 0, day: 31 }`? Give a number.",
-                "es": "¿Cuántos nombres da `failed` con `{ code: '', cents: 0, day: 31 }`? Da un número."
+                "en": "How many names does `failed` give for `{ code: '', cents: 0, day: 31 }`?",
+                "es": "¿Cuántos nombres da `failed` con `{ code: '', cents: 0, day: 31 }`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Take the fields one by one. \"Not empty\"? \"More than 0\"? \"From 1 to 31\"?",
+                "es": "Ve campo por campo. ¿«No está vacío»? ¿«Más de 0»? ¿«Del 1 al 31»?"
+              },
+              "why": {
+                "en": "The code is empty, and 0 isn't more than 0. Day 31 is still allowed. So there are 2 names.",
+                "es": "El código está vacío, y 0 no es más que 0. El día 31 todavía se permite. Así que hay 2 nombres."
+              }
             },
             {
               "id": "bill-missing-rule",
               "prompt": {
-                "en": "Does a table of type `Rules<Bill>` compile when the rule for `day` is missing? Answer yes or no.",
-                "es": "¿Compila una tabla de tipo `Rules<Bill>` cuando falta la regla de `day`? Responde sí o no."
+                "en": "You forget the function for `day`. Does a table of type `Rules<Bill>` still compile?",
+                "es": "Olvidas la función de `day`. ¿Sigue compilando una tabla de tipo `Rules<Bill>`?"
               },
               "answers": [
                 "no"
-              ]
+              ],
+              "hint": {
+                "en": "What does the mapped type ask for, for each field of `Bill`?",
+                "es": "¿Qué pide el tipo mapeado para cada campo de `Bill`?"
+              },
+              "why": {
+                "en": "The type wants a function for every field, so the compiler tells you that the one for `day` is missing.",
+                "es": "El tipo quiere una función para cada campo, así que el compilador te dice que falta la de `day`."
+              }
             }
           ]
         },
         {
           "id": "remove-private-key",
           "title": {
-            "en": "Remove a private field from a type",
-            "es": "Quita un campo privado de un tipo"
+            "en": "Gone from the type, still in the data",
+            "es": "Fuera del tipo, pero no de los datos"
           },
           "prompt": {
-            "en": "Let `interface Person { name: string; city: string; health: string }`. Write a mapped type `Public<T>` that removes the key `health` and makes the other fields read-only. Give the keys of `Public<Person>`. Then look at `const show = (p: Person): Public<Person> => p`. Say if it compiles, and if the health data is in the result at run time. Write a correct function.",
-            "es": "Sea `interface Person { name: string; city: string; health: string }`. Escribe un tipo mapeado `Public<T>` que quite la clave `health` y haga los demás campos de solo lectura. Da las claves de `Public<Person>`. Después mira `const show = (p: Person): Public<Person> => p`. Di si compila y si los datos de salud están en el resultado en ejecución. Escribe una función correcta."
+            "en": "You have `interface Person { name: string; city: string; health: string }`. Write a mapped type `Public<T>` that drops the field `health` and makes the rest read-only. Which fields does `Public<Person>` have? Now look at `const show = (p: Person): Public<Person> => p`. Does it compile? Where is the health data when the program runs? Write a function that really keeps it private.",
+            "es": "Tienes `interface Person { name: string; city: string; health: string }`. Escribe un tipo mapeado `Public<T>` que quite el campo `health` y haga de solo lectura el resto. ¿Qué campos tiene `Public<Person>`? Mira ahora `const show = (p: Person): Public<Person> => p`. ¿Compila? ¿Dónde están los datos de salud cuando el programa se ejecuta? Escribe una función que los mantenga de verdad en privado."
           },
           "bankItemIds": [
             "B-TS13-0013"
@@ -9353,32 +9417,32 @@
               "id": "mapped",
               "points": 5,
               "text": {
-                "en": "Removes the key with `as`.",
-                "es": "Quita la clave con `as`."
+                "en": "You drop the field with `as` and `Exclude`.",
+                "es": "Quitas el campo con `as` y `Exclude`."
               }
             },
             {
               "id": "readonly",
               "points": 5,
               "text": {
-                "en": "Makes the fields read-only.",
-                "es": "Hace los campos de solo lectura."
+                "en": "You make the other fields read-only.",
+                "es": "Haces de solo lectura los demás campos."
               }
             },
             {
               "id": "leak",
               "points": 5,
               "text": {
-                "en": "Finds the data in the result.",
-                "es": "Encuentra los datos en el resultado."
+                "en": "You say where the health data is after `show`.",
+                "es": "Dices dónde están los datos de salud después de `show`."
               }
             },
             {
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Makes a new object with two fields.",
-                "es": "Crea un objeto nuevo con dos campos."
+                "en": "You build a new object that contains only the public fields.",
+                "es": "Construyes un objeto nuevo que contiene solo los campos públicos."
               }
             }
           ],
@@ -9386,26 +9450,42 @@
             {
               "id": "public-key-count",
               "prompt": {
-                "en": "How many keys does `Public<Person>` have? Give a number.",
-                "es": "¿Cuántas claves tiene `Public<Person>`? Da un número."
+                "en": "How many fields does `Public<Person>` have?",
+                "es": "¿Cuántos campos tiene `Public<Person>`?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Start with the fields of `Person`, and drop the private one.",
+                "es": "Empieza con los campos de `Person` y quita el privado."
+              },
+              "why": {
+                "en": "`name` and `city` are left.",
+                "es": "Quedan `name` y `city`."
+              }
             },
             {
               "id": "health-still-present",
               "prompt": {
-                "en": "Is the field `health` in the result of the given `show` at run time? Answer yes or no.",
-                "es": "¿Está el campo `health` en el resultado de la función `show` dada, en ejecución? Responde sí o no."
+                "en": "When the program runs, is `health` still in what `show` gives you?",
+                "es": "Cuando el programa se ejecuta, ¿sigue estando `health` en lo que te da `show`?"
               },
               "answers": [
                 "yes",
                 "sí",
                 "si"
-              ]
+              ],
+              "hint": {
+                "en": "Look at the body of `show`: `=> p`. Has anybody removed anything from the object?",
+                "es": "Mira el cuerpo de `show`: `=> p`. ¿Ha quitado alguien algo del objeto?"
+              },
+              "why": {
+                "en": "`show` gives back the very same object. A type only describes a value. It doesn't take anything out of it.",
+                "es": "`show` devuelve exactamente el mismo objeto. Un tipo solo describe un valor. No le quita nada."
+              }
             }
           ]
         }
