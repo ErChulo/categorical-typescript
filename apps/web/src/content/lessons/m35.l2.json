@@ -129,16 +129,16 @@
   },
   "objectives": [
     {
-      "en": "Join two lists by a key.",
-      "es": "Unir dos listas por una clave."
+      "en": "Bring two lists together by something they have in common.",
+      "es": "Unir dos listas por algo que tienen en común."
     },
     {
-      "en": "Read a join as a pullback.",
-      "es": "Leer una unión como un producto fibrado."
+      "en": "See such a join as a pullback.",
+      "es": "Ver una unión así como un pullback."
     },
     {
-      "en": "Handle a missing key correctly.",
-      "es": "Tratar bien una clave que falta."
+      "en": "Do the right thing when the key is missing.",
+      "es": "Hacer lo correcto cuando falta la clave."
     }
   ],
   "sections": [
@@ -149,38 +149,38 @@
       },
       "paragraphs": [
         {
-          "en": "You have a pile of claims and a pile of policies. The only thing that connects them is a number, and sometimes it is missing.",
-          "es": "Tienes un montón de reclamaciones y un montón de pólizas. Solo las conecta un número, y a veces falta."
+          "en": "At the cloakroom, everybody gets a ticket, and the coat gets the same number. Later you put the two together. What about a coat that lost its ticket, and a guest who lost theirs? \"Neither has a number, so they belong together!\" Nobody would think that. Computers do.",
+          "es": "En el guardarropa, cada persona recibe un número, y el abrigo lleva el mismo. Después se juntan los dos. ¿Y un abrigo que ha perdido su número y una persona que ha perdido el suyo? «Ninguno tiene número, ¡así que van juntos!». Eso no lo pensaría nadie. Los ordenadores, sí."
         },
         {
           "en": "The rule (fictional): \"Join each claim with the policy that has the same number. A claim with no policy number must not match a policy with no number. A policy can have many claims.\"",
           "es": "La regla (ficticia): «Une cada reclamación con la póliza que tiene el mismo número. Una reclamación sin número de póliza no debe coincidir con una póliza sin número. Una póliza puede tener muchas reclamaciones»."
         },
         {
-          "en": "A policy that is not complete can have no number yet.",
-          "es": "Una póliza que no está completa puede no tener número todavía."
+          "en": "So there are claims without a number, and policies too: the ones that somebody has only half filled in.",
+          "es": "Así que hay reclamaciones sin número, y también pólizas: las que alguien ha dejado a medio rellenar."
         }
       ]
     },
     {
       "heading": {
-        "en": "Compare all the pairs",
-        "es": "Compara todos los pares"
+        "en": "Everybody tries every coat",
+        "es": "Todos se prueban todos los abrigos"
       },
       "paragraphs": [
         {
-          "en": "The simple solution makes all the pairs, and keeps those with equal numbers. It is the definition of a join. For 3 claims and 3 policies it looks at 9 pairs.",
-          "es": "La solución simple crea todos los pares y conserva los que tienen números iguales. Es la definición de una unión. Con 3 reclamaciones y 3 pólizas mira 9 pares."
+          "en": "Take each claim, hold it next to each policy, and keep the pairs with the same number. You can't say more plainly what a join is. For 3 claims and 3 policies that makes 9 looks.",
+          "es": "Toma cada reclamación, ponla al lado de cada póliza y quédate con las parejas del mismo número. No se puede decir más claro qué es una unión. Con 3 reclamaciones y 3 pólizas son 9 miradas."
         },
         {
-          "en": "It has two problems. In JavaScript `undefined === undefined` is true, so two records with no number match. In a database, a missing value matches nothing. And for 10000 claims and 10000 policies there are 100 000 000 pairs.",
-          "es": "Tiene dos problemas. En JavaScript `undefined === undefined` es verdadero, así que dos registros sin número coinciden. En una base de datos, un valor que falta no coincide con nada. Y con 10000 reclamaciones y 10000 pólizas hay 100 000 000 de pares."
+          "en": "There are two snags. The first is the cloakroom: in JavaScript, `undefined === undefined` is true, so two records without a number are happily married. (In a database that doesn't happen. There, a missing value doesn't match anything.) The second shows up later. For 10000 claims and 10000 policies, it's 100 000 000 looks.",
+          "es": "Hay dos pegas. La primera es la del guardarropa: en JavaScript, `undefined === undefined` es verdadero, así que dos registros sin número acaban felizmente casados. (En una base de datos no pasa. Allí, un valor que falta no coincide con nada). La segunda aparece más tarde. Con 10000 reclamaciones y 10000 pólizas son 100 000 000 miradas."
         }
       ],
       "predict": {
         "question": {
-          "en": "You correct the function: it leaves out each record whose number is `undefined`. But one form writes the empty text `''` when the number is missing. Do a claim and a policy from this form match?",
-          "es": "Corriges la función: deja fuera cada registro cuyo número es `undefined`. Pero un formulario escribe el texto vacío `''` cuando falta el número. ¿Coinciden una reclamación y una póliza de este formulario?"
+          "en": "You repair that: records whose number is `undefined` are left out. But one of the forms writes the empty text `''` if there's no number. Are a claim and a policy from this form joined?",
+          "es": "Lo arreglas: los registros cuyo número es `undefined` se dejan fuera. Pero uno de los formularios escribe el texto vacío `''` si no hay número. ¿Se unen una reclamación y una póliza de ese formulario?"
         },
         "options": [
           {
@@ -190,8 +190,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "`'' === ''` is `true`, and `''` is not `undefined`. Change `''` to `undefined` where the data comes in.",
-              "es": "`'' === ''` es `true`, y `''` no es `undefined`. Cambia `''` por `undefined` donde entran los datos."
+              "en": "Right, unfortunately. `'' === ''` is `true`, and `''` isn't `undefined`. The best place to put this straight is where the data comes in: turn `''` into `undefined` there.",
+              "es": "Eso es, por desgracia. `'' === ''` es `true`, y `''` no es `undefined`. El mejor sitio para arreglarlo es por donde entran los datos: convierte ahí `''` en `undefined`."
             }
           },
           {
@@ -201,8 +201,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The correction finds only `undefined`. For the program, the empty text is a normal text.",
-              "es": "La corrección encuentra solo `undefined`. Para el programa, el texto vacío es un texto normal."
+              "en": "Your repair only knows `undefined`. An empty text is a text like any other to the program.",
+              "es": "Tu arreglo solo conoce `undefined`. Para el programa, un texto vacío es un texto como cualquier otro."
             }
           }
         ]
@@ -210,21 +210,21 @@
     },
     {
       "heading": {
-        "en": "The pullback",
-        "es": "El producto fibrado"
+        "en": "Every pair with the same number",
+        "es": "Todas las parejas con el mismo número"
       },
       "paragraphs": [
         {
-          "en": "Two functions go to the same set of numbers: `f` from claims and `g` from policies. The pullback is a product with one condition, so it is also a limit.",
-          "es": "Dos funciones van al mismo conjunto de números: `f` desde las reclamaciones y `g` desde las pólizas. El producto fibrado es un producto con una condición, así que también es un límite."
+          "en": "Think of it as arrows. `f` leads from the claims to the numbers, and `g` from the policies to the same numbers. All the pairs for which `f` and `g` end at the same number form the **pullback** of the two. It's a product, but only with those pairs that meet a condition. And since it's again the best answer to that condition, it's a limit too. (You've been using pullbacks for years, if you know a little SQL: there, it's called an inner join.)",
+          "es": "Piénsalo como flechas. `f` lleva de las reclamaciones a los números, y `g`, de las pólizas a los mismos números. Todas las parejas en las que `f` y `g` acaban en el mismo número forman el **pullback** de las dos. Es un producto, pero solo con las parejas que cumplen una condición. Y como vuelve a ser la mejor respuesta a esa condición, también es un límite. (Llevas años usando pullbacks, si sabes algo de SQL: allí se llama inner join)."
         },
         {
-          "en": "`pullback(as, bs, f, g)` receives two key functions that can give `undefined`, and leaves out these records. So a missing number is not a number. First it puts the records of `bs` in a table by key. Then it reads this table one time for each record of `as`.",
-          "es": "`pullback(as, bs, f, g)` recibe dos funciones de clave que pueden dar `undefined`, y deja fuera esos registros. Así, un número que falta no es un número. Primero pone los registros de `bs` en una tabla por clave. Después lee esta tabla una vez con cada registro de `as`."
+          "en": "What about a missing number? The function `pullback(as, bs, f, g)` allows a key to be `undefined`, and it leaves such records out. A missing number just isn't a number, so no arrow leads anywhere.",
+          "es": "¿Y si falta el número? La función `pullback(as, bs, f, g)` permite que una clave sea `undefined`, y deja fuera esos registros. Un número que falta sencillamente no es un número, así que ninguna flecha lleva a ningún sitio."
         },
         {
-          "en": "The table changes the speed and not the meaning. The result is the same as the definition with all the pairs, after you remove the missing keys.",
-          "es": "La tabla cambia la velocidad y no el significado. El resultado es el mismo que el de la definición con todos los pares, después de quitar las claves que faltan."
+          "en": "And the 100 million looks? First sort the policies into pigeonholes, one for each number. Then go through the claims once, and reach straight into the right pigeonhole. That only makes it faster. The meaning is the same: all the pairs with the same key.",
+          "es": "¿Y los 100 millones de miradas? Reparte primero las pólizas en casilleros, uno por número. Recorre después las reclamaciones una sola vez y mete la mano directamente en el casillero correcto. Eso solo lo hace más rápido. El significado es el mismo: todas las parejas con la misma clave."
         }
       ],
       "statements": [
@@ -236,15 +236,15 @@
           },
           "formula": "f(a) = g(b)",
           "meaning": {
-            "en": "All the pairs `(a, b)` that have the same key.",
-            "es": "Todos los pares `(a, b)` que tienen la misma clave."
+            "en": "All the pairs `(a, b)` whose keys are the same.",
+            "es": "Todas las parejas `(a, b)` con la misma clave."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "The pair is permitted because claim C-1 and the policy of P-1 have the same number, A.",
-          "es": "El par está permitido porque la reclamación C-1 y la póliza de P-1 tienen el mismo número, A."
+          "en": "C-1 and the policy of P-1 may be a pair, because both arrows end at the same number, A.",
+          "es": "C-1 y la póliza de P-1 pueden ser pareja, porque las dos flechas acaban en el mismo número, A."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -342,30 +342,30 @@
         },
         "check": {
           "question": {
-            "en": "Claim C-2 also has the number A. What occurs?",
-            "es": "La reclamación C-2 también tiene el número A. ¿Qué ocurre?"
+            "en": "Now claim C-2 has the number A as well. What happens?",
+            "es": "Ahora la reclamación C-2 también tiene el número A. ¿Qué pasa?"
           },
           "options": [
             {
               "text": {
-                "en": "It replaces C-1.",
-                "es": "Reemplaza a C-1."
+                "en": "It takes the place of C-1.",
+                "es": "Ocupa el lugar de C-1."
               },
               "correct": false,
               "feedback": {
-                "en": "The pullback keeps every pair that agrees.",
-                "es": "El pullback conserva cada par que coincide."
+                "en": "Nobody has to make room. The pullback keeps every pair that fits.",
+                "es": "Nadie tiene que hacer sitio. El pullback conserva todas las parejas que encajan."
               }
             },
             {
               "text": {
-                "en": "There is a second pair with the same policy.",
-                "es": "Hay un segundo par con la misma póliza."
+                "en": "There's a second pair, with the same policy.",
+                "es": "Hay otra pareja, con la misma póliza."
               },
               "correct": true,
               "feedback": {
-                "en": "The pullback has all the pairs `(a, b)` with `f(a) = g(b)`.",
-                "es": "El pullback tiene todos los pares `(a, b)` con `f(a) = g(b)`."
+                "en": "Right. All the pairs `(a, b)` with `f(a) = g(b)` are in it, and a policy may turn up in several.",
+                "es": "Eso es. Están todas las parejas `(a, b)` con `f(a) = g(b)`, y una póliza puede aparecer en varias."
               }
             }
           ]
@@ -380,21 +380,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "None too many, none too few",
+        "es": "Ni una de más ni una de menos"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that the two key functions give the same type. Then you cannot join a policy number (text) with an age (number).",
-          "es": "El compilador comprueba que las dos funciones de clave den el mismo tipo. Así no puedes unir un número de póliza (texto) con una edad (número)."
+          "en": "The compiler makes sure that both keys are of the same type. You can't join a policy number to an age by accident.",
+          "es": "El compilador se asegura de que las dos claves sean del mismo tipo. No puedes unir por descuido un número de póliza con una edad."
         },
         {
-          "en": "The tests sample a policy with two claims, a claim with an unknown policy and two missing numbers. They compare the fast join with the definition.",
-          "es": "Las pruebas muestrean una póliza con dos reclamaciones, una reclamación con una póliza desconocida y dos números que faltan. Comparan la unión rápida con la definición."
+          "en": "The tests have a policy with two claims, a claim with an unknown number, and two records without any. And they compare the fast join with the plain one.",
+          "es": "Las pruebas tienen una póliza con dos reclamaciones, una reclamación con un número desconocido y dos registros sin número. Y comparan la unión rápida con la sencilla."
         },
         {
-          "en": "The proof that a pair in the result has equal keys: the table puts `b` in the list of the key `g(b)`, and the function reads the list of the key `f(a)`. So each pair has `f(a) = g(b)`. In the other direction, each `b` with this key is in this list, so no pair is lost.",
-          "es": "La demostración de que un par del resultado tiene claves iguales: la tabla pone `b` en la lista de la clave `g(b)`, y la función lee la lista de la clave `f(a)`. Por eso cada par tiene `f(a) = g(b)`. En la otra dirección, cada `b` con esta clave está en esta lista, así que ningún par se pierde."
+          "en": "Is the fast one really the same? Look at a pair in the result. `b` was in the pigeonhole `g(b)`, and `a` reached into the pigeonhole `f(a)`. So it was the same one, and `f(a) = g(b)`. None too many. And the other way round: every `b` with this key was put into this pigeonhole, and `a` takes all that's in there. None too few.",
+          "es": "¿De verdad es lo mismo la rápida? Mira una pareja del resultado. `b` estaba en el casillero `g(b)`, y `a` metió la mano en el casillero `f(a)`. Así que era el mismo, y `f(a) = g(b)`. Ni una de más. Y al revés: todo `b` con esta clave se puso en este casillero, y `a` se lleva todo lo que hay. Ni una de menos."
         }
       ],
       "evidence": [
@@ -406,8 +406,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare all the pairs with a table by key.",
-      "es": "Continúa en pension-lab. Compara todos los pares con una tabla por clave."
+      "en": "In `pension-lab`, bring claims and policies together, without marrying the ones that have no number.",
+      "es": "En `pension-lab`, junta reclamaciones y pólizas sin casar a las que no tienen número."
     },
     "steps": [
       {
@@ -415,7 +415,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -424,8 +424,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "This is the definition: all the pairs, and then a condition. It joins two missing numbers.",
-          "es": "Esta es la definición: todos los pares, y después una condición. Une dos números que faltan."
+          "en": "Every claim with every policy, and then a question. It's the definition in code, snag and all.",
+          "es": "Cada reclamación con cada póliza, y después una pregunta. Es la definición en código, con su pega y todo."
         }
       },
       {
@@ -433,8 +433,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`continue` goes to the next element of the loop. `x ?? []` gives the empty list when `x` is missing.",
-          "es": "`continue` pasa al elemento siguiente del bucle. `x ?? []` da la lista vacía cuando falta `x`."
+          "en": "The loop at the top fills the pigeonholes. `continue` skips to the next element, so a record without a key isn't put anywhere. `x ?? []` means: if `x` is missing, take the empty list.",
+          "es": "El bucle de arriba llena los casilleros. `continue` salta al siguiente elemento, así que un registro sin clave no se guarda en ningún sitio. `x ?? []` significa: si falta `x`, toma la lista vacía."
         }
       },
       {
@@ -442,8 +442,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The marked line is an expected error.",
-          "es": "La línea marcada es un error esperado."
+          "en": "An error on purpose: a policy number and an age can't be the same.",
+          "es": "Un error a propósito: un número de póliza y una edad no pueden ser iguales."
         }
       },
       {
@@ -451,8 +451,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The second test shows the mistake of the simple join.",
-          "es": "La segunda prueba muestra el error de la unión simple."
+          "en": "In the second test you can see the wedding: C-4 and P-3, neither of which has a number.",
+          "es": "En la segunda prueba puedes ver la boda: C-4 y P-3, que no tienen número ninguno de los dos."
         }
       },
       {
@@ -460,8 +460,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -480,34 +480,34 @@
     {
       "id": "M35.L2.P1",
       "question": {
-        "en": "Three claims have the number A, and two policies have the number A by mistake. How many pairs does the join give? What does this tell the office?",
-        "es": "Tres reclamaciones tienen el número A, y dos pólizas tienen el número A por error. ¿Cuántos pares da la unión? ¿Qué dice esto a la oficina?"
+        "en": "Three claims have the number A. By mistake, there are two policies with the number A. How many pairs do you get? And what should the office learn from that?",
+        "es": "Tres reclamaciones tienen el número A. Por error, hay dos pólizas con el número A. ¿Cuántas parejas obtienes? ¿Y qué debería aprender de eso la oficina?"
       },
       "answer": {
-        "en": "3 × 2 = 6 pairs. Each claim is there two times, so a sum of the claims would be double. The office must check that a policy number is unique before the join.",
-        "es": "3 × 2 = 6 pares. Cada reclamación está dos veces, así que una suma de las reclamaciones sería el doble. La oficina debe comprobar que un número de póliza es único antes de la unión."
+        "en": "3 × 2 = 6. Every claim appears twice, so if somebody adds up the claims after the join, the sum is twice as large as it should be. It's one of the most common mistakes in reports. Make sure that each number belongs to a single policy before you join.",
+        "es": "3 × 2 = 6. Cada reclamación aparece dos veces, así que si alguien suma las reclamaciones después de la unión, la suma es el doble de lo que debería. Es uno de los errores más frecuentes en los informes. Asegúrate, antes de unir, de que cada número pertenezca a una sola póliza."
       }
     },
     {
       "id": "M35.L2.P2",
       "question": {
-        "en": "When is the pullback equal to the full product of the two lists? When is it empty?",
-        "es": "¿Cuándo es el producto fibrado igual al producto completo de las dos listas? ¿Cuándo está vacío?"
+        "en": "When does the pullback contain every possible pair of the two lists? And when is it empty?",
+        "es": "¿Cuándo contiene el pullback todas las parejas posibles de las dos listas? ¿Y cuándo está vacío?"
       },
       "answer": {
-        "en": "It is the full product when all the records of the two lists have the same key and no key is missing. It is empty when there is no common key.",
-        "es": "Es el producto completo cuando todos los registros de las dos listas tienen la misma clave y ninguna clave falta. Está vacío cuando no hay ninguna clave común."
+        "en": "Every pair is in it if all the records have the same key and none is missing. Then the condition doesn't exclude anybody, and you have the product again. It's empty if the two lists haven't a single key in common.",
+        "es": "Están todas las parejas si todos los registros tienen la misma clave y no falta ninguna. Entonces la condición no excluye a nadie, y vuelves a tener el producto. Está vacío si las dos listas no tienen ni una clave en común."
       }
     },
     {
       "id": "M35.L2.P3",
       "question": {
-        "en": "New fictional rule: \"Also show the claims that have no policy, with the text `none`.\" In a database this is a left join. Write it with `joinClaims`. Which claims get the text for the test data?",
-        "es": "Regla ficticia nueva: «Muestra también las reclamaciones que no tienen póliza, con el texto `none`». En una base de datos es una unión por la izquierda. Escríbela con `joinClaims`. ¿Qué reclamaciones reciben el texto con los datos de la prueba?"
+        "en": "A new fictional rule: \"Also show the claims that have no policy, with the text `none`.\" In a database, that's a left join. Write it with `joinClaims`. In the test data, which claims get the text?",
+        "es": "Una nueva regla ficticia: «Muestra también las reclamaciones que no tienen póliza, con el texto `none`». En una base de datos, eso es un left join. Escríbelo con `joinClaims`. En los datos de las pruebas, ¿qué reclamaciones reciben el texto?"
       },
       "answer": {
-        "en": "`claims.flatMap((claim): readonly (readonly [Claim, Policy | 'none'])[] => { const pairs = joinClaims([claim], policies); return pairs.length === 0 ? [[claim, 'none']] : pairs; })`. The return type says that the second part is a policy or the text. Without it, the compiler reports an error. The claims C-3 and C-4 get the text. This code makes the table again for each claim, so for long lists use one table for all the claims.",
-        "es": "`claims.flatMap((claim): readonly (readonly [Claim, Policy | 'none'])[] => { const pairs = joinClaims([claim], policies); return pairs.length === 0 ? [[claim, 'none']] : pairs; })`. El tipo de retorno dice que la segunda parte es una póliza o el texto. Sin él, el compilador informa de un error. Las reclamaciones C-3 y C-4 reciben el texto. Este código crea otra vez la tabla con cada reclamación, así que con listas largas usa una sola tabla para todas las reclamaciones."
+        "en": "`claims.flatMap((claim): readonly (readonly [Claim, Policy | 'none'])[] => { const pairs = joinClaims([claim], policies); return pairs.length === 0 ? [[claim, 'none']] : pairs; })`. The return type tells the compiler that the second part is either a policy or the text. Without it, you get an error. C-3 and C-4 get the text. Beware, though: this fills the pigeonholes anew for each claim. For long lists, do it once for all of them.",
+        "es": "`claims.flatMap((claim): readonly (readonly [Claim, Policy | 'none'])[] => { const pairs = joinClaims([claim], policies); return pairs.length === 0 ? [[claim, 'none']] : pairs; })`. El tipo de retorno le dice al compilador que la segunda parte es una póliza o el texto. Sin él, obtienes un error. Reciben el texto C-3 y C-4. Pero ojo: esto vuelve a llenar los casilleros para cada reclamación. Con listas largas, hazlo una sola vez para todas."
       }
     }
   ]

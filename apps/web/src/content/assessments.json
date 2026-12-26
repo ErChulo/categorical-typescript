@@ -16607,12 +16607,12 @@
         {
           "id": "where-two-rules-agree",
           "title": {
-            "en": "Find the equalizer of two fees",
-            "es": "Encuentra el ecualizador de dos comisiones"
+            "en": "On which day do they agree?",
+            "es": "¿Qué día coinciden?"
           },
           "prompt": {
-            "en": "Two fictional fee rules for a number of days are `f(d) = d * 3` and `g(d) = d + 10`. Find the days from 0 to 20 for which they agree. Say what the equalizer contains. Let `h` be a function that always gives the day 5. Say why `h` goes through the equalizer. Do the same for a function that always gives 6.",
-            "es": "Dos reglas ficticias de comisión para un número de días son `f(d) = d * 3` y `g(d) = d + 10`. Encuentra los días de 0 a 20 en los que coinciden. Di qué contiene el ecualizador. Sea `h` una función que da siempre el día 5. Di por qué `h` pasa por el ecualizador. Haz lo mismo con una función que da siempre 6."
+            "en": "Two fictional rules for a fee, given a number of days: `f(d) = d * 3` and `g(d) = d + 10`. On which of the days from 0 to 20 do they agree? What's in the equalizer, then? Now take a function `h` that always gives the day 5. Why does it go through the equalizer? And one that always gives 6?",
+            "es": "Dos reglas ficticias para una tarifa, según un número de días: `f(d) = d * 3` y `g(d) = d + 10`. ¿En cuáles de los días de 0 a 20 coinciden? ¿Qué hay entonces en el ecualizador? Toma ahora una función `h` que da siempre el día 5. ¿Por qué pasa por el ecualizador? ¿Y otra que da siempre 6?"
           },
           "bankItemIds": [
             "B-MA05-0045"
@@ -16622,32 +16622,32 @@
               "id": "solve",
               "points": 5,
               "text": {
-                "en": "Finds the day 5.",
-                "es": "Encuentra el día 5."
+                "en": "You find the day on which both fees are the same.",
+                "es": "Encuentras el día en que las dos tarifas son iguales."
               }
             },
             {
               "id": "set",
               "points": 5,
               "text": {
-                "en": "Says that the equalizer is a selection of days.",
-                "es": "Dice que el ecualizador es una selección de días."
+                "en": "You say what an equalizer is a selection of.",
+                "es": "Dices de qué es una selección el ecualizador."
               }
             },
             {
               "id": "through",
               "points": 5,
               "text": {
-                "en": "Explains why `h` goes through it.",
-                "es": "Explica por qué `h` pasa por él."
+                "en": "You explain why `h` fits into it.",
+                "es": "Explicas por qué `h` cabe en él."
               }
             },
             {
               "id": "not",
               "points": 5,
               "text": {
-                "en": "Explains why the function for 6 does not.",
-                "es": "Explica por qué la función de 6 no pasa."
+                "en": "You explain why the other function doesn't.",
+                "es": "Explicas por qué la otra función no cabe."
               }
             }
           ],
@@ -16655,36 +16655,52 @@
             {
               "id": "equalizer-day",
               "prompt": {
-                "en": "Give the day in the equalizer.",
-                "es": "Da el día del ecualizador."
+                "en": "Which day is in the equalizer?",
+                "es": "¿Qué día está en el ecualizador?"
               },
               "answers": [
                 "5",
                 "five",
                 "cinco"
-              ]
+              ],
+              "hint": {
+                "en": "Three times the day should be as much as ten more than the day.",
+                "es": "El triple del día debe ser lo mismo que el día más diez."
+              },
+              "why": {
+                "en": "5 × 3 = 15, and 5 + 10 = 15 too. On no other day do they meet.",
+                "es": "5 × 3 = 15, y 5 + 10 = 15 también. Ningún otro día se encuentran."
+              }
             },
             {
               "id": "equalizer-of-same-rule",
               "prompt": {
-                "en": "How many of the days from 0 to 20 are in the equalizer of `f` and `f`? Give a number.",
-                "es": "¿Cuántos de los días de 0 a 20 están en el ecualizador de `f` y `f`? Da un número."
+                "en": "Now take the equalizer of `f` and `f`. How many of the days from 0 to 20 are in it?",
+                "es": "Toma ahora el ecualizador de `f` y `f`. ¿Cuántos de los días de 0 a 20 están en él?"
               },
               "answers": [
                 "21"
-              ]
+              ],
+              "hint": {
+                "en": "Can a function disagree with itself? And don't forget day 0.",
+                "es": "¿Puede una función discrepar de sí misma? Y no olvides el día 0."
+              },
+              "why": {
+                "en": "A function always agrees with itself, so all the days are in it, and from 0 to 20 that's 21.",
+                "es": "Una función coincide siempre consigo misma, así que están todos los días, y de 0 a 20 son 21."
+              }
             }
           ]
         },
         {
           "id": "leave-a-sum",
           "title": {
-            "en": "Join two cases with two functions",
-            "es": "Une dos casos con dos funciones"
+            "en": "By mail or by phone",
+            "es": "Por correo o por teléfono"
           },
           "prompt": {
-            "en": "A message is `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Write `cases(onMail, onPhone)`, which gives one function for the message. Use it to calculate the cost in cents: a mail costs 90, and a phone call costs 5 for each digit. Say why a sum needs two functions, but a product gives you two functions.",
-            "es": "Un mensaje es `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Escribe `cases(onMail, onPhone)`, que da una sola función para el mensaje. Úsala para calcular el coste en céntimos: una carta cuesta 90, y una llamada cuesta 5 por cada cifra. Di por qué una suma necesita dos funciones, pero un producto te da dos funciones."
+            "en": "A message is `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Write `cases(onMail, onPhone)`, which makes a single function for messages out of the two. Then use it for the cost: a mail costs 90 cents, and a phone call 5 cents for each digit. And here's something to think about: to get out of a sum you have to bring two functions along, but a product gives you two. Why?",
+            "es": "Un mensaje es `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Escribe `cases(onMail, onPhone)`, que hace con las dos una sola función para mensajes. Úsala después para el coste: un correo cuesta 90 céntimos, y una llamada, 5 céntimos por cada dígito. Y algo para pensar: para salir de una suma tienes que traer tú dos funciones, pero un producto te las da él. ¿Por qué?"
           },
           "bankItemIds": [
             "B-TS09-0011"
@@ -16694,32 +16710,32 @@
               "id": "cases",
               "points": 5,
               "text": {
-                "en": "Writes one function for the union.",
-                "es": "Escribe una sola función para la unión."
+                "en": "You make one function out of the two.",
+                "es": "Haces con las dos funciones una sola."
               }
             },
             {
               "id": "cost",
               "points": 5,
               "text": {
-                "en": "Writes the two cost functions.",
-                "es": "Escribe las dos funciones de coste."
+                "en": "You write a cost for each kind of message.",
+                "es": "Escribes un coste para cada clase de mensaje."
               }
             },
             {
               "id": "sum",
               "points": 5,
               "text": {
-                "en": "Explains that you need a function for each case.",
-                "es": "Explica que necesitas una función para cada caso."
+                "en": "You say why no case may be missing.",
+                "es": "Dices por qué no puede faltar ningún caso."
               }
             },
             {
               "id": "product",
               "points": 5,
               "text": {
-                "en": "Compares with the two projections of a product.",
-                "es": "Compara con las dos proyecciones de un producto."
+                "en": "You compare this with the two ways out of a pair.",
+                "es": "Lo comparas con las dos salidas de un par."
               }
             }
           ],
@@ -16727,36 +16743,52 @@
             {
               "id": "phone-cost",
               "prompt": {
-                "en": "Give the cost, in cents, of `{ tag: 'phone', digits: 9 }`.",
-                "es": "Da el coste, en céntimos, de `{ tag: 'phone', digits: 9 }`."
+                "en": "What does `{ tag: 'phone', digits: 9 }` cost, in cents?",
+                "es": "¿Cuánto cuesta `{ tag: 'phone', digits: 9 }`, en céntimos?"
               },
               "answers": [
                 "45"
-              ]
+              ],
+              "hint": {
+                "en": "Which of the two functions gets its turn here?",
+                "es": "¿A cuál de las dos funciones le toca aquí?"
+              },
+              "why": {
+                "en": "It's a phone call, so 9 × 5 = 45.",
+                "es": "Es una llamada, así que 9 × 5 = 45."
+              }
             },
             {
               "id": "cases-needed-three",
               "prompt": {
-                "en": "A new message has three tags. How many functions must `cases` receive? Give a number.",
-                "es": "Un mensaje nuevo tiene tres etiquetas. ¿Cuántas funciones debe recibir `cases`? Da un número."
+                "en": "Another kind of message has three tags. How many functions does its `cases` need?",
+                "es": "Otra clase de mensaje tiene tres etiquetas. ¿Cuántas funciones necesita su `cases`?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Every case wants to know what's to be done with it.",
+                "es": "Cada caso quiere saber qué se hace con él."
+              },
+              "why": {
+                "en": "One for each tag, so 3. If one were missing, some messages would have no answer.",
+                "es": "Una por etiqueta, así que 3. Si faltara alguna, habría mensajes sin respuesta."
+              }
             }
           ]
         },
         {
           "id": "join-by-key",
           "title": {
-            "en": "Join payments and members",
-            "es": "Une pagos y miembros"
+            "en": "Counting pairs",
+            "es": "Contar parejas"
           },
           "prompt": {
-            "en": "Payments have the member keys `A, A, B, C, C, C`. Members have the keys `A, C, D`. Give the number of pairs in the pullback, and the number in the full product. Say which payment and which member are in no pair. Then a person adds a second member with the key `C` by mistake. Give the new number of pairs.",
-            "es": "Los pagos tienen las claves de miembro `A, A, B, C, C, C`. Los miembros tienen las claves `A, C, D`. Da el número de pares del producto fibrado y el número del producto completo. Di qué pago y qué miembro no están en ningún par. Después una persona añade por error un segundo miembro con la clave `C`. Da el nuevo número de pares."
+            "en": "Some payments have the keys `A, A, B, C, C, C`, and the members have the keys `A, C, D`. How many pairs are there in the pullback, and how many in the full product? Which payment and which member are left alone? Then somebody adds another member with the key `C` by mistake. How many pairs are there now?",
+            "es": "Unos pagos tienen las claves `A, A, B, C, C, C`, y los miembros tienen las claves `A, C, D`. ¿Cuántas parejas hay en el pullback y cuántas en el producto completo? ¿Qué pago y qué miembro se quedan solos? Después alguien añade por error otro miembro con la clave `C`. ¿Cuántas parejas hay ahora?"
           },
           "bankItemIds": [
             "B-MA05-0046"
@@ -16766,32 +16798,32 @@
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Multiplies the numbers for each key.",
-                "es": "Multiplica los números de cada clave."
+                "en": "You count the pairs for each key separately.",
+                "es": "Cuentas las parejas de cada clave por separado."
               }
             },
             {
               "id": "product",
               "points": 5,
               "text": {
-                "en": "Calculates the full product.",
-                "es": "Calcula el producto completo."
+                "en": "You work out the full product.",
+                "es": "Calculas el producto completo."
               }
             },
             {
               "id": "none",
               "points": 5,
               "text": {
-                "en": "Finds the keys with no partner.",
-                "es": "Encuentra las claves sin pareja."
+                "en": "You find those who have no partner.",
+                "es": "Encuentras a quienes no tienen pareja."
               }
             },
             {
               "id": "double",
               "points": 5,
               "text": {
-                "en": "Finds the effect of a double key.",
-                "es": "Encuentra el efecto de una clave doble."
+                "en": "You say what the key that appears twice does to the count.",
+                "es": "Dices qué le hace a la cuenta la clave repetida."
               }
             }
           ],
@@ -16799,38 +16831,54 @@
             {
               "id": "pullback-pair-count",
               "prompt": {
-                "en": "How many pairs does the first pullback have? Give a number.",
-                "es": "¿Cuántos pares tiene el primer producto fibrado? Da un número."
+                "en": "How many pairs are there in the first pullback?",
+                "es": "¿Cuántas parejas hay en el primer pullback?"
               },
               "answers": [
                 "5",
                 "five",
                 "cinco"
-              ]
+              ],
+              "hint": {
+                "en": "For each key: how many payments, times how many members?",
+                "es": "Para cada clave: ¿cuántos pagos, por cuántos miembros?"
+              },
+              "why": {
+                "en": "A gives 2 × 1, C gives 3 × 1, and B and D have nobody: 5.",
+                "es": "A da 2 × 1, C da 3 × 1, y B y D no tienen a nadie: 5."
+              }
             },
             {
               "id": "pullback-double-key",
               "prompt": {
-                "en": "How many pairs are there after the mistake? Give a number.",
-                "es": "¿Cuántos pares hay después del error? Da un número."
+                "en": "And how many after the mistake?",
+                "es": "¿Y cuántas después del error?"
               },
               "answers": [
                 "8",
                 "eight",
                 "ocho"
-              ]
+              ],
+              "hint": {
+                "en": "Only the key `C` changes. Now there are two members for it.",
+                "es": "Solo cambia la clave `C`. Ahora tiene dos miembros."
+              },
+              "why": {
+                "en": "2 + 3 × 2 = 8. The payments of C are all counted twice.",
+                "es": "2 + 3 × 2 = 8. Los pagos de C se cuentan todos dos veces."
+              }
             }
           ]
         },
         {
           "id": "missing-keys",
           "title": {
-            "en": "Handle missing keys in a join",
-            "es": "Trata las claves que faltan en una unión"
+            "en": "Two that have lost their number",
+            "es": "Dos que han perdido su número"
           },
           "prompt": {
-            "en": "Invoices have the client keys `['X', undefined, undefined]`, and clients have the keys `['X', undefined]`. A join uses `===`. Give the number of pairs. Then write a join that ignores missing keys, and give its number of pairs. Say why a table by key must also ignore them.",
-            "es": "Las facturas tienen las claves de cliente `['X', undefined, undefined]`, y los clientes tienen las claves `['X', undefined]`. Una unión usa `===`. Da el número de pares. Después escribe una unión que ignore las claves que faltan y da su número de pares. Di por qué una tabla por clave debe ignorarlas también."
+            "en": "The invoices have the client keys `['X', undefined, undefined]`, and the clients have `['X', undefined]`. Somebody joins them with `===`. How many pairs come out? Now write a join that ignores missing keys. How many pairs does that give? And if you use a `Map` with pigeonholes, is the problem solved by itself?",
+            "es": "Las facturas tienen las claves de cliente `['X', undefined, undefined]`, y los clientes tienen `['X', undefined]`. Alguien las une con `===`. ¿Cuántas parejas salen? Escribe ahora una unión que ignore las claves que faltan. ¿Cuántas parejas da? Y si usas un `Map` con casilleros, ¿se resuelve el problema por sí solo?"
           },
           "bankItemIds": [
             "B-TS18-0005"
@@ -16840,32 +16888,32 @@
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Counts the pairs with `===`.",
-                "es": "Cuenta los pares con `===`."
+                "en": "You count what `===` makes of it.",
+                "es": "Cuentas lo que hace `===` con esto."
               }
             },
             {
               "id": "wrong",
               "points": 5,
               "text": {
-                "en": "Finds the two wrong pairs.",
-                "es": "Encuentra los dos pares incorrectos."
+                "en": "You point at the pairs that don't belong together.",
+                "es": "Señalas las parejas que no van juntas."
               }
             },
             {
               "id": "condition",
               "points": 5,
               "text": {
-                "en": "Writes the correct condition.",
-                "es": "Escribe la condición correcta."
+                "en": "You write a condition that leaves missing keys out.",
+                "es": "Escribes la condición que deja fuera las claves que faltan."
               }
             },
             {
               "id": "map",
               "points": 5,
               "text": {
-                "en": "Explains the key `undefined` in a table.",
-                "es": "Explica la clave `undefined` en una tabla."
+                "en": "You say what a table does with the key `undefined`.",
+                "es": "Dices qué hace la tabla con la clave `undefined`."
               }
             }
           ],
@@ -16873,39 +16921,55 @@
             {
               "id": "join-with-missing",
               "prompt": {
-                "en": "How many pairs does the join with `===` give? Give a number.",
-                "es": "¿Cuántos pares da la unión con `===`? Da un número."
+                "en": "How many pairs does the join with `===` give?",
+                "es": "¿Cuántas parejas da la unión con `===`?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Each invoice without a key finds something. What?",
+                "es": "Cada factura sin clave encuentra algo. ¿Qué?"
+              },
+              "why": {
+                "en": "One for `X`, and each of the two invoices without a key finds the client without a key.",
+                "es": "Una por `X`, y cada una de las dos facturas sin clave encuentra al cliente sin clave."
+              }
             },
             {
               "id": "join-without-missing",
               "prompt": {
-                "en": "How many pairs does the correct join give? Give a number.",
-                "es": "¿Cuántos pares da la unión correcta? Da un número."
+                "en": "And how many does the correct join give?",
+                "es": "¿Y cuántas da la unión correcta?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Whoever has no key stays at home.",
+                "es": "Quien no tiene clave se queda en casa."
+              },
+              "why": {
+                "en": "Only `X` and `X` are left.",
+                "es": "Solo quedan `X` y `X`."
+              }
             }
           ]
         },
         {
           "id": "pullback-special-cases",
           "title": {
-            "en": "Get a product and an equalizer from a pullback",
-            "es": "Obtén un producto y un ecualizador de un producto fibrado"
+            "en": "One function, three joins",
+            "es": "Una función, tres uniones"
           },
           "prompt": {
-            "en": "Let `as = [1, 2, 3]` and `bs = [2, 3, 4, 5]`. Calculate the pullback for three pairs of key functions: (1) both functions always give 0; (2) both functions give the number itself; (3) `f(a) = a` and `g(b) = b - 1`. Say which one is the full product. Say what (2) gives.",
-            "es": "Sean `as = [1, 2, 3]` y `bs = [2, 3, 4, 5]`. Calcula el producto fibrado con tres pares de funciones de clave: (1) las dos funciones dan siempre 0; (2) las dos funciones dan el propio número; (3) `f(a) = a` y `g(b) = b - 1`. Di cuál es el producto completo. Di qué da (2)."
+            "en": "Take `as = [1, 2, 3]` and `bs = [2, 3, 4, 5]`. What's the pullback if (1) both key functions always give 0, (2) both give the number itself, (3) `f(a) = a` and `g(b) = b - 1`? Which of them is the full product? And what does (2) give you, in plain words?",
+            "es": "Toma `as = [1, 2, 3]` y `bs = [2, 3, 4, 5]`. ¿Cuál es el pullback si (1) las dos funciones de clave dan siempre 0, (2) las dos dan el propio número, (3) `f(a) = a` y `g(b) = b - 1`? ¿Cuál de ellos es el producto completo? ¿Y qué te da (2), con palabras sencillas?"
           },
           "bankItemIds": [
             "B-MA05-0047"
@@ -16915,32 +16979,32 @@
               "id": "product",
               "points": 5,
               "text": {
-                "en": "Finds the full product in (1).",
-                "es": "Encuentra el producto completo en (1)."
+                "en": "You see what happens when all the keys are equal.",
+                "es": "Ves qué pasa cuando todas las claves son iguales."
               }
             },
             {
               "id": "common",
               "points": 5,
               "text": {
-                "en": "Finds the common elements in (2).",
-                "es": "Encuentra los elementos comunes en (2)."
+                "en": "You recognize what the numbers themselves as keys mean.",
+                "es": "Reconoces qué significa usar los propios números como clave."
               }
             },
             {
               "id": "three",
               "points": 5,
               "text": {
-                "en": "Gives the three pairs in (3).",
-                "es": "Da los tres pares en (3)."
+                "en": "You find the pairs with the shifted key.",
+                "es": "Encuentras las parejas con la clave desplazada."
               }
             },
             {
               "id": "same",
               "points": 5,
               "text": {
-                "en": "Says that only the key functions change.",
-                "es": "Dice que solo cambian las funciones de clave."
+                "en": "You say what changes from one case to the next, and what doesn't.",
+                "es": "Dices qué cambia de un caso a otro y qué no."
               }
             }
           ],
@@ -16948,24 +17012,40 @@
             {
               "id": "constant-key-pairs",
               "prompt": {
-                "en": "How many pairs does (1) give? Give a number.",
-                "es": "¿Cuántos pares da (1)? Da un número."
+                "en": "How many pairs does (1) give?",
+                "es": "¿Cuántas parejas da (1)?"
               },
               "answers": [
                 "12"
-              ]
+              ],
+              "hint": {
+                "en": "If every key is 0, who fits with whom?",
+                "es": "Si todas las claves son 0, ¿quién encaja con quién?"
+              },
+              "why": {
+                "en": "Everybody fits with everybody: 3 × 4 = 12.",
+                "es": "Todos encajan con todos: 3 × 4 = 12."
+              }
             },
             {
               "id": "identity-key-pairs",
               "prompt": {
-                "en": "How many pairs does (2) give? Give a number.",
-                "es": "¿Cuántos pares da (2)? Da un número."
+                "en": "And how many does (2) give?",
+                "es": "¿Y cuántas da (2)?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Which numbers are in both lists?",
+                "es": "¿Qué números están en las dos listas?"
+              },
+              "why": {
+                "en": "2 and 3 are in both, so there are the pairs (2, 2) and (3, 3).",
+                "es": "2 y 3 están en ambas, así que están las parejas (2, 2) y (3, 3)."
+              }
             }
           ]
         }

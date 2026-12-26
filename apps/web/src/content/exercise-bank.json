@@ -7691,16 +7691,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Two fictional fee rules for a number of days are `f(d) = d * 3` and `g(d) = d + 10`. Find the days from 0 to 20 for which they agree. Say what the equalizer contains. Let `h` be a function that always gives the day 5. Say why `h` goes through the equalizer. Do the same for a function that always gives 6.",
-        "es": "Dos reglas ficticias de comisión para un número de días son `f(d) = d * 3` y `g(d) = d + 10`. Encuentra los días de 0 a 20 en los que coinciden. Di qué contiene el ecualizador. Sea `h` una función que da siempre el día 5. Di por qué `h` pasa por el ecualizador. Haz lo mismo con una función que da siempre 6."
+        "en": "Two fictional rules for a fee, given a number of days: `f(d) = d * 3` and `g(d) = d + 10`. On which of the days from 0 to 20 do they agree? What's in the equalizer, then? Now take a function `h` that always gives the day 5. Why does it go through the equalizer? And one that always gives 6?",
+        "es": "Dos reglas ficticias para una tarifa, según un número de días: `f(d) = d * 3` y `g(d) = d + 10`. ¿En cuáles de los días de 0 a 20 coinciden? ¿Qué hay entonces en el ecualizador? Toma ahora una función `h` que da siempre el día 5. ¿Por qué pasa por el ecualizador? ¿Y otra que da siempre 6?"
       },
       "solution": {
-        "en": "`3d = d + 10` gives `d = 5`. The equalizer contains only the day 5. The function `h` gives only values for which the two rules agree, so each of its results is in the equalizer. The function that gives 6 does not go through it, because `f(6)` is 18 and `g(6)` is 16.",
-        "es": "`3d = d + 10` da `d = 5`. El ecualizador contiene solo el día 5. La función `h` da solo valores en los que las dos reglas coinciden, así que cada uno de sus resultados está en el ecualizador. La función que da 6 no pasa por él, porque `f(6)` es 18 y `g(6)` es 16."
+        "en": "`3d = d + 10` means `d = 5`, so there's just the day 5 in the equalizer. `h` only ever gives a day on which both rules agree, so all it gives is in there, and that's what \"goes through it\" means. For 6, `f(6)` is 18 and `g(6)` is 16. They disagree, so the other function doesn't fit through.",
+        "es": "`3d = d + 10` significa `d = 5`, así que en el ecualizador está solo el día 5. `h` nunca da más que un día en el que las dos reglas coinciden, así que todo lo que da está ahí, y eso es lo que significa «pasa por él». Con 6, `f(6)` es 18 y `g(6)` es 16. No coinciden, así que la otra función no pasa."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the day 5. Says that the equalizer is a selection of days. Explains why `h` goes through it. Explains why the function for 6 does not.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el día 5. Dice que el ecualizador es una selección de días. Explica por qué `h` pasa por él. Explica por qué la función de 6 no pasa."
+        "en": "A complete answer does four things. You find the day on which both fees are the same. You say what an equalizer is a selection of. You explain why `h` fits into it. You explain why the other function doesn't.",
+        "es": "Una respuesta completa hace cuatro cosas. Encuentras el día en que las dos tarifas son iguales. Dices de qué es una selección el ecualizador. Explicas por qué `h` cabe en él. Explicas por qué la otra función no cabe."
       },
       "fixtures": [
         "M35-EQUALIZER-DAY",
@@ -7708,8 +7708,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate the two fees for each day.",
-          "es": "Calcula las dos comisiones con cada día."
+          "en": "Make a little table with both fees. Where are they the same?",
+          "es": "Haz una pequeña tabla con las dos tarifas. ¿Dónde son iguales?"
         }
       ]
     },
@@ -7735,16 +7735,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "A message is `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Write `cases(onMail, onPhone)`, which gives one function for the message. Use it to calculate the cost in cents: a mail costs 90, and a phone call costs 5 for each digit. Say why a sum needs two functions, but a product gives you two functions.",
-        "es": "Un mensaje es `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Escribe `cases(onMail, onPhone)`, que da una sola función para el mensaje. Úsala para calcular el coste en céntimos: una carta cuesta 90, y una llamada cuesta 5 por cada cifra. Di por qué una suma necesita dos funciones, pero un producto te da dos funciones."
+        "en": "A message is `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Write `cases(onMail, onPhone)`, which makes a single function for messages out of the two. Then use it for the cost: a mail costs 90 cents, and a phone call 5 cents for each digit. And here's something to think about: to get out of a sum you have to bring two functions along, but a product gives you two. Why?",
+        "es": "Un mensaje es `{ tag: 'mail'; address: string } | { tag: 'phone'; digits: number }`. Escribe `cases(onMail, onPhone)`, que hace con las dos una sola función para mensajes. Úsala después para el coste: un correo cuesta 90 céntimos, y una llamada, 5 céntimos por cada dígito. Y algo para pensar: para salir de una suma tienes que traer tú dos funciones, pero un producto te las da él. ¿Por qué?"
       },
       "solution": {
-        "en": "`cases = (onMail, onPhone) => (m) => (m.tag === 'mail' ? onMail(m) : onPhone(m))`. The cost is `cases(() => 90, (m) => m.digits * 5)`. A sum is a colimit: to leave it, you must say what to do in each case. A product is a limit: it gives you a function to each part. The arrows have the opposite direction.",
-        "es": "`cases = (onMail, onPhone) => (m) => (m.tag === 'mail' ? onMail(m) : onPhone(m))`. El coste es `cases(() => 90, (m) => m.digits * 5)`. Una suma es un colímite: para salir de ella, debes decir qué hacer en cada caso. Un producto es un límite: te da una función a cada parte. Las flechas tienen la dirección contraria."
+        "en": "`cases = (onMail, onPhone) => (m) => (m.tag === 'mail' ? onMail(m) : onPhone(m))`, and the cost is `cases(() => 90, (m) => m.digits * 5)`. If somebody gives you \"a mail or a phone call\", you don't know which, so you have to be ready for both: that's a sum, a colimit. If they give you a pair, you've got both and may look at either: that's a product, a limit. It's the same picture with the arrows turned round.",
+        "es": "`cases = (onMail, onPhone) => (m) => (m.tag === 'mail' ? onMail(m) : onPhone(m))`, y el coste es `cases(() => 90, (m) => m.digits * 5)`. Si alguien te da «un correo o una llamada», no sabes cuál, así que tienes que estar listo para ambas cosas: es una suma, un colímite. Si te da un par, tienes las dos y puedes mirar la que quieras: es un producto, un límite. Es el mismo dibujo con las flechas dadas la vuelta."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes one function for the union. Writes the two cost functions. Explains that you need a function for each case. Compares with the two projections of a product.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe una sola función para la unión. Escribe las dos funciones de coste. Explica que necesitas una función para cada caso. Compara con las dos proyecciones de un producto."
+        "en": "A complete answer does four things. You make one function out of the two. You write a cost for each kind of message. You say why no case may be missing. You compare this with the two ways out of a pair.",
+        "es": "Una respuesta completa hace cuatro cosas. Haces con las dos funciones una sola. Escribes un coste para cada clase de mensaje. Dices por qué no puede faltar ningún caso. Lo comparas con las dos salidas de un par."
       },
       "fixtures": [
         "M35-PHONE-COST",
@@ -7752,8 +7752,8 @@
       ],
       "hints": [
         {
-          "en": "One function for each tag.",
-          "es": "Una función para cada etiqueta."
+          "en": "Ask the message for its tag, and then call the function that's made for it.",
+          "es": "Pregunta al mensaje por su etiqueta y llama después a la función hecha para ella."
         }
       ]
     },
@@ -7780,16 +7780,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Payments have the member keys `A, A, B, C, C, C`. Members have the keys `A, C, D`. Give the number of pairs in the pullback, and the number in the full product. Say which payment and which member are in no pair. Then a person adds a second member with the key `C` by mistake. Give the new number of pairs.",
-        "es": "Los pagos tienen las claves de miembro `A, A, B, C, C, C`. Los miembros tienen las claves `A, C, D`. Da el número de pares del producto fibrado y el número del producto completo. Di qué pago y qué miembro no están en ningún par. Después una persona añade por error un segundo miembro con la clave `C`. Da el nuevo número de pares."
+        "en": "Some payments have the keys `A, A, B, C, C, C`, and the members have the keys `A, C, D`. How many pairs are there in the pullback, and how many in the full product? Which payment and which member are left alone? Then somebody adds another member with the key `C` by mistake. How many pairs are there now?",
+        "es": "Unos pagos tienen las claves `A, A, B, C, C, C`, y los miembros tienen las claves `A, C, D`. ¿Cuántas parejas hay en el pullback y cuántas en el producto completo? ¿Qué pago y qué miembro se quedan solos? Después alguien añade por error otro miembro con la clave `C`. ¿Cuántas parejas hay ahora?"
       },
       "solution": {
-        "en": "For each key, multiply the two numbers: A gives 2 × 1, C gives 3 × 1, and B and D give 0. The pullback has 5 pairs. The full product has 6 × 3 = 18. The payment with B and the member D are in no pair. With two members C, the number is 2 + 3 × 2 = 8, so the payments of C are counted two times.",
-        "es": "Para cada clave, multiplica los dos números: A da 2 × 1, C da 3 × 1, y B y D dan 0. El producto fibrado tiene 5 pares. El producto completo tiene 6 × 3 = 18. El pago con B y el miembro D no están en ningún par. Con dos miembros C, el número es 2 + 3 × 2 = 8, así que los pagos de C se cuentan dos veces."
+        "en": "A gives 2 × 1 and C gives 3 × 1, so the pullback has 5 pairs. The full product has 6 × 3 = 18. The payment with B and the member with D find nobody. After the mistake it's 2 + 3 × 2 = 8, and each payment of C is there twice. If you added up the money now, you'd count it twice as well.",
+        "es": "A da 2 × 1 y C da 3 × 1, así que el pullback tiene 5 parejas. El producto completo tiene 6 × 3 = 18. El pago con B y el miembro con D no encuentran a nadie. Después del error son 2 + 3 × 2 = 8, y cada pago de C está dos veces. Si sumaras ahora el dinero, también lo contarías dos veces."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Multiplies the numbers for each key. Calculates the full product. Finds the keys with no partner. Finds the effect of a double key.",
-        "es": "Una respuesta completa cumple cuatro criterios. Multiplica los números de cada clave. Calcula el producto completo. Encuentra las claves sin pareja. Encuentra el efecto de una clave doble."
+        "en": "A complete answer does four things. You count the pairs for each key separately. You work out the full product. You find those who have no partner. You say what the key that appears twice does to the count.",
+        "es": "Una respuesta completa hace cuatro cosas. Cuentas las parejas de cada clave por separado. Calculas el producto completo. Encuentras a quienes no tienen pareja. Dices qué le hace a la cuenta la clave repetida."
       },
       "fixtures": [
         "M35-PULLBACK-PAIR-COUNT",
@@ -7797,8 +7797,8 @@
       ],
       "hints": [
         {
-          "en": "Count for each key.",
-          "es": "Cuenta para cada clave."
+          "en": "Don't write down all the pairs. Take one key at a time.",
+          "es": "No escribas todas las parejas. Ve clave por clave."
         }
       ]
     },
@@ -7824,16 +7824,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Invoices have the client keys `['X', undefined, undefined]`, and clients have the keys `['X', undefined]`. A join uses `===`. Give the number of pairs. Then write a join that ignores missing keys, and give its number of pairs. Say why a table by key must also ignore them.",
-        "es": "Las facturas tienen las claves de cliente `['X', undefined, undefined]`, y los clientes tienen las claves `['X', undefined]`. Una unión usa `===`. Da el número de pares. Después escribe una unión que ignore las claves que faltan y da su número de pares. Di por qué una tabla por clave debe ignorarlas también."
+        "en": "The invoices have the client keys `['X', undefined, undefined]`, and the clients have `['X', undefined]`. Somebody joins them with `===`. How many pairs come out? Now write a join that ignores missing keys. How many pairs does that give? And if you use a `Map` with pigeonholes, is the problem solved by itself?",
+        "es": "Las facturas tienen las claves de cliente `['X', undefined, undefined]`, y los clientes tienen `['X', undefined]`. Alguien las une con `===`. ¿Cuántas parejas salen? Escribe ahora una unión que ignore las claves que faltan. ¿Cuántas parejas da? Y si usas un `Map` con casilleros, ¿se resuelve el problema por sí solo?"
       },
       "solution": {
-        "en": "With `===`, `X` gives 1 pair, and the missing keys give 2 × 1 = 2 pairs, so there are 3 pairs. Two of them are wrong: they connect an invoice with an unknown client. The correct condition is `a !== undefined && a === b`, and it gives 1 pair. A `Map` also accepts `undefined` as a key, so the same mistake occurs there.",
-        "es": "Con `===`, `X` da 1 par, y las claves que faltan dan 2 × 1 = 2 pares, así que hay 3 pares. Dos de ellos son incorrectos: conectan una factura con un cliente desconocido. La condición correcta es `a !== undefined && a === b`, y da 1 par. Un `Map` también acepta `undefined` como clave, así que ahí ocurre el mismo error."
+        "en": "With `===`, there's 1 pair for `X` and 2 × 1 = 2 for the missing keys, so 3. The last two are nonsense: they put an invoice together with a client about whom nobody knows anything. With `a !== undefined && a === b`, only 1 is left. And a `Map` doesn't save you: it accepts `undefined` as a key like any other, and makes a pigeonhole for it.",
+        "es": "Con `===`, hay 1 pareja por `X` y 2 × 1 = 2 por las claves que faltan, así que 3. Las dos últimas son un disparate: juntan una factura con un cliente del que nadie sabe nada. Con `a !== undefined && a === b` queda solo 1. Y un `Map` no te salva: acepta `undefined` como una clave cualquiera y le hace su casillero."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Counts the pairs with `===`. Finds the two wrong pairs. Writes the correct condition. Explains the key `undefined` in a table.",
-        "es": "Una respuesta completa cumple cuatro criterios. Cuenta los pares con `===`. Encuentra los dos pares incorrectos. Escribe la condición correcta. Explica la clave `undefined` en una tabla."
+        "en": "A complete answer does four things. You count what `===` makes of it. You point at the pairs that don't belong together. You write a condition that leaves missing keys out. You say what a table does with the key `undefined`.",
+        "es": "Una respuesta completa hace cuatro cosas. Cuentas lo que hace `===` con esto. Señalas las parejas que no van juntas. Escribes la condición que deja fuera las claves que faltan. Dices qué hace la tabla con la clave `undefined`."
       },
       "fixtures": [
         "M35-JOIN-WITH-MISSING",
@@ -7841,8 +7841,8 @@
       ],
       "hints": [
         {
-          "en": "What does `undefined === undefined` give?",
-          "es": "¿Qué da `undefined === undefined`?"
+          "en": "Remember the cloakroom. What does `undefined === undefined` say?",
+          "es": "Acuérdate del guardarropa. ¿Qué dice `undefined === undefined`?"
         }
       ]
     },
@@ -7869,16 +7869,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Let `as = [1, 2, 3]` and `bs = [2, 3, 4, 5]`. Calculate the pullback for three pairs of key functions: (1) both functions always give 0; (2) both functions give the number itself; (3) `f(a) = a` and `g(b) = b - 1`. Say which one is the full product. Say what (2) gives.",
-        "es": "Sean `as = [1, 2, 3]` y `bs = [2, 3, 4, 5]`. Calcula el producto fibrado con tres pares de funciones de clave: (1) las dos funciones dan siempre 0; (2) las dos funciones dan el propio número; (3) `f(a) = a` y `g(b) = b - 1`. Di cuál es el producto completo. Di qué da (2)."
+        "en": "Take `as = [1, 2, 3]` and `bs = [2, 3, 4, 5]`. What's the pullback if (1) both key functions always give 0, (2) both give the number itself, (3) `f(a) = a` and `g(b) = b - 1`? Which of them is the full product? And what does (2) give you, in plain words?",
+        "es": "Toma `as = [1, 2, 3]` y `bs = [2, 3, 4, 5]`. ¿Cuál es el pullback si (1) las dos funciones de clave dan siempre 0, (2) las dos dan el propio número, (3) `f(a) = a` y `g(b) = b - 1`? ¿Cuál de ellos es el producto completo? ¿Y qué te da (2), con palabras sencillas?"
       },
       "solution": {
-        "en": "(1) All the keys are equal, so this is the full product: 3 × 4 = 12 pairs. (2) `(2, 2)` and `(3, 3)`: the common elements of the two lists. (3) `(1, 2)`, `(2, 3)` and `(3, 4)`: 3 pairs. The definition is the same for the three. Only the key functions change.",
-        "es": "(1) Todas las claves son iguales, así que es el producto completo: 3 × 4 = 12 pares. (2) `(2, 2)` y `(3, 3)`: los elementos comunes de las dos listas. (3) `(1, 2)`, `(2, 3)` y `(3, 4)`: 3 pares. La definición es la misma en los tres. Solo cambian las funciones de clave."
+        "en": "(1) All the keys are 0, so everybody fits with everybody, and that's the full product: 3 × 4 = 12. (2) gives `(2, 2)` and `(3, 3)`, the numbers that both lists have. (3) gives `(1, 2)`, `(2, 3)` and `(3, 4)`, so 3 pairs. A product, a list of common elements, a shifted join: it's always the same function, only the keys are different.",
+        "es": "(1) Todas las claves son 0, así que todos encajan con todos, y eso es el producto completo: 3 × 4 = 12. (2) da `(2, 2)` y `(3, 3)`, los números que tienen las dos listas. (3) da `(1, 2)`, `(2, 3)` y `(3, 4)`, así que 3 parejas. Un producto, una lista de elementos comunes, una unión desplazada: es siempre la misma función, solo cambian las claves."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Finds the full product in (1). Finds the common elements in (2). Gives the three pairs in (3). Says that only the key functions change.",
-        "es": "Una respuesta completa cumple cuatro criterios. Encuentra el producto completo en (1). Encuentra los elementos comunes en (2). Da los tres pares en (3). Dice que solo cambian las funciones de clave."
+        "en": "A complete answer does four things. You see what happens when all the keys are equal. You recognize what the numbers themselves as keys mean. You find the pairs with the shifted key. You say what changes from one case to the next, and what doesn't.",
+        "es": "Una respuesta completa hace cuatro cosas. Ves qué pasa cuando todas las claves son iguales. Reconoces qué significa usar los propios números como clave. Encuentras las parejas con la clave desplazada. Dices qué cambia de un caso a otro y qué no."
       },
       "fixtures": [
         "M35-CONSTANT-KEY-PAIRS",
@@ -7886,8 +7886,8 @@
       ],
       "hints": [
         {
-          "en": "Write the key of each element first.",
-          "es": "Escribe primero la clave de cada elemento."
+          "en": "Write the key next to each number, and then look for equal keys.",
+          "es": "Escribe la clave al lado de cada número y busca después claves iguales."
         }
       ]
     },
