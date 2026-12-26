@@ -11888,12 +11888,12 @@
         {
           "id": "join-two-reads",
           "title": {
-            "en": "Join two optional numbers",
-            "es": "Une dos números opcionales"
+            "en": "Two numbers from two offices",
+            "es": "Dos números de dos oficinas"
           },
           "prompt": {
-            "en": "Fictional rule: \"The refund is the premium minus the used part. Each number comes from a different office and can be missing.\" Write `Option<A>`, `of` and `map2`. Write the calculation as a normal function, and make the refund function with `map2`. Give the result when the used part is missing.",
-            "es": "Regla ficticia: «El reembolso es la prima menos la parte usada. Cada número viene de una oficina distinta y puede faltar». Escribe `Option<A>`, `of` y `map2`. Escribe el cálculo como una función normal y crea la función de reembolso con `map2`. Da el resultado cuando falta la parte usada."
+            "en": "A fictional rule says: \"The refund is the premium minus the used part. Each number comes from a different office and can be missing.\" Write `Option<A>`, `of` and `map2`. Then write the formula as an ordinary function, and let `map2` make the refund out of it. What do you get when the used part hasn't arrived?",
+            "es": "Una regla ficticia dice: «El reembolso es la prima menos la parte usada. Cada número viene de una oficina distinta y puede faltar». Escribe `Option<A>`, `of` y `map2`. Escribe después la fórmula como una función corriente y deja que `map2` haga con ella el reembolso. ¿Qué obtienes cuando la parte usada no ha llegado?"
           },
           "bankItemIds": [
             "B-MA05-0025"
@@ -11903,32 +11903,32 @@
               "id": "option",
               "points": 5,
               "text": {
-                "en": "Writes the two cases of `Option`.",
-                "es": "Escribe los dos casos de `Option`."
+                "en": "You write `Option` with its two cases.",
+                "es": "Escribes `Option` con sus dos casos."
               }
             },
             {
               "id": "map2",
               "points": 5,
               "text": {
-                "en": "Gives a value only when the two are present.",
-                "es": "Da un valor solo cuando los dos están presentes."
+                "en": "You let `map2` give a value only if nothing is missing.",
+                "es": "Haces que `map2` dé un valor solo si no falta nada."
               }
             },
             {
               "id": "pure",
               "points": 5,
               "text": {
-                "en": "Keeps the calculation free of missing values.",
-                "es": "Mantiene el cálculo libre de valores que faltan."
+                "en": "You keep every question about missing values out of the formula.",
+                "es": "Dejas fuera de la fórmula toda pregunta sobre valores que faltan."
               }
             },
             {
               "id": "missing",
               "points": 5,
               "text": {
-                "en": "Gives `none` and not 0 or the premium.",
-                "es": "Da `none` y no 0 ni la prima."
+                "en": "You don't put a 0 or the whole premium where there's no result.",
+                "es": "No pones un 0 ni la prima entera donde no hay resultado."
               }
             }
           ],
@@ -11936,37 +11936,53 @@
             {
               "id": "refund-present",
               "prompt": {
-                "en": "Give the refund, in cents, for a premium of 900 and a used part of 250.",
-                "es": "Da el reembolso, en céntimos, con una prima de 900 y una parte usada de 250."
+                "en": "The premium is 900 and the used part is 250. What's the refund, in cents?",
+                "es": "La prima es 900 y la parte usada es 250. ¿Cuánto es el reembolso, en céntimos?"
               },
               "answers": [
                 "650"
-              ]
+              ],
+              "hint": {
+                "en": "Both numbers are there, so it's just the formula.",
+                "es": "Están los dos números, así que es simplemente la fórmula."
+              },
+              "why": {
+                "en": "900 − 250 = 650.",
+                "es": "900 − 250 = 650."
+              }
             },
             {
               "id": "refund-present-cases",
               "prompt": {
-                "en": "Each of the two inputs can be present or missing. In how many of the 4 cases does `refund` give a value? Give a number.",
-                "es": "Cada una de las dos entradas puede estar o faltar. ¿En cuántos de los 4 casos da `refund` un valor? Da un número."
+                "en": "Each of the two inputs may be there or not. In how many of these 4 cases does `refund` give you a value?",
+                "es": "Cada una de las dos entradas puede estar o no. ¿En cuántos de estos 4 casos te da `refund` un valor?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "Go through: there and there, there and missing, missing and there, missing and missing.",
+                "es": "Recorre: está y está, está y falta, falta y está, falta y falta."
+              },
+              "why": {
+                "en": "Only when both have arrived. In the other three something is missing, and you get `none`.",
+                "es": "Solo cuando han llegado los dos. En los otros tres falta algo, y obtienes `none`."
+              }
             }
           ]
         },
         {
           "id": "all-combinations",
           "title": {
-            "en": "Calculate all the scenarios",
-            "es": "Calcula todos los escenarios"
+            "en": "Every salary with every rate",
+            "es": "Cada salario con cada tasa"
           },
           "prompt": {
-            "en": "Fictional rule: \"Show the contribution for each salary and each rate.\" The salaries are 1000, 2000 and 3000 cents, and the rates are 5 and 10 percent. Write `listMap2` with `flatMap` and `map`. Give the full list, first by salary and then by rate. Say what occurs when the list of rates is empty.",
-            "es": "Regla ficticia: «Muestra la contribución para cada salario y cada tasa». Los salarios son 1000, 2000 y 3000 céntimos, y las tasas son 5 y 10 por ciento. Escribe `listMap2` con `flatMap` y `map`. Da la lista completa, primero por salario y después por tasa. Di qué ocurre cuando la lista de tasas está vacía."
+            "en": "A fictional rule says: \"Show the contribution for each salary and each rate.\" The salaries are 1000, 2000 and 3000 cents, and the rates are 5 and 10 percent. Write `listMap2` with `flatMap` and `map`, and write out the whole list, first by salary and then by rate. What happens if somebody gives you no rates at all?",
+            "es": "Una regla ficticia dice: «Muestra la aportación para cada salario y cada tasa». Los salarios son 1000, 2000 y 3000 céntimos, y las tasas son del 5 y del 10 por ciento. Escribe `listMap2` con `flatMap` y `map`, y escribe la lista entera, primero por salario y después por tasa. ¿Qué pasa si alguien no te da ninguna tasa?"
           },
           "bankItemIds": [
             "B-MA05-0026"
@@ -11976,32 +11992,32 @@
               "id": "function",
               "points": 5,
               "text": {
-                "en": "Writes the two loops with list functions.",
-                "es": "Escribe los dos bucles con funciones de lista."
+                "en": "You put one list function inside the other.",
+                "es": "Metes una función de lista dentro de la otra."
               }
             },
             {
               "id": "order",
               "points": 5,
               "text": {
-                "en": "Keeps the order of the rule.",
-                "es": "Conserva el orden de la regla."
+                "en": "You write the results in the order that the rule asks for.",
+                "es": "Escribes los resultados en el orden que pide la regla."
               }
             },
             {
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Calculates the number of results as a product.",
-                "es": "Calcula el número de resultados como un producto."
+                "en": "You get the number of results by multiplying.",
+                "es": "Obtienes el número de resultados multiplicando."
               }
             },
             {
               "id": "empty",
               "points": 5,
               "text": {
-                "en": "Gives an empty list for no rates.",
-                "es": "Da una lista vacía sin tasas."
+                "en": "You say what happens without any rates.",
+                "es": "Dices qué pasa sin ninguna tasa."
               }
             }
           ],
@@ -12009,36 +12025,52 @@
             {
               "id": "scenario-count",
               "prompt": {
-                "en": "How many results does the list have? Give a number.",
-                "es": "¿Cuántos resultados tiene la lista? Da un número."
+                "en": "How many results are there in the list?",
+                "es": "¿Cuántos resultados hay en la lista?"
               },
               "answers": [
                 "6",
                 "six",
                 "seis"
-              ]
+              ],
+              "hint": {
+                "en": "Each salary meets each rate.",
+                "es": "Cada salario se encuentra con cada tasa."
+              },
+              "why": {
+                "en": "3 salaries × 2 rates = 6.",
+                "es": "3 salarios × 2 tasas = 6."
+              }
             },
             {
               "id": "scenario-sum",
               "prompt": {
-                "en": "Give the sum, in cents, of all the results.",
-                "es": "Da la suma, en céntimos, de todos los resultados."
+                "en": "And what do all the results add up to, in cents?",
+                "es": "¿Y cuánto suman todos los resultados, en céntimos?"
               },
               "answers": [
                 "900"
-              ]
+              ],
+              "hint": {
+                "en": "For each salary, take 5 percent and 10 percent, and add everything up.",
+                "es": "De cada salario, toma el 5 por ciento y el 10 por ciento, y súmalo todo."
+              },
+              "why": {
+                "en": "50 + 100 + 100 + 200 + 150 + 300 = 900. Shorter: 15 percent of 6000.",
+                "es": "50 + 100 + 100 + 200 + 150 + 300 = 900. Más corto: el 15 por ciento de 6000."
+              }
             }
           ]
         },
         {
           "id": "independent-or-chain",
           "title": {
-            "en": "Select the form of each check",
-            "es": "Elige la forma de cada comprobación"
+            "en": "Who waits for whom?",
+            "es": "¿Quién espera a quién?"
           },
           "prompt": {
-            "en": "Fictional rule: \"A bank form has a country, an account and an amount. The country must be in a list. The amount must be more than 0. The format of the account depends on the country. Show the errors of the country and of the amount together. Check the account only when the country is correct.\" Say which checks are independent and which check is a chain. Write the plan of the code with `both` and `then`.",
-            "es": "Regla ficticia: «Un formulario bancario tiene un país, una cuenta y un importe. El país debe estar en una lista. El importe debe ser mayor que 0. El formato de la cuenta depende del país. Muestra juntos los errores del país y del importe. Comprueba la cuenta solo cuando el país es correcto». Di qué comprobaciones son independientes y cuál es una cadena. Escribe el plan del código con `both` y `then`."
+            "en": "A fictional rule says: \"A bank form has a country, an account and an amount. The country must be in a list. The amount must be more than 0. The format of the account depends on the country. Show the errors of the country and of the amount together. Check the account only when the country is correct.\" Which checks can stand side by side, and which one has to wait? Sketch the code with `both` and `then`.",
+            "es": "Una regla ficticia dice: «Un formulario bancario tiene un país, una cuenta y un importe. El país debe estar en una lista. El importe debe ser mayor que 0. El formato de la cuenta depende del país. Muestra juntos los errores del país y del importe. Comprueba la cuenta solo cuando el país sea correcto». ¿Qué comprobaciones pueden ir una al lado de otra y cuál tiene que esperar? Esboza el código con `both` y `then`."
           },
           "bankItemIds": [
             "B-MA03-0018"
@@ -12048,32 +12080,32 @@
               "id": "chain",
               "points": 5,
               "text": {
-                "en": "Uses `then` for the account.",
-                "es": "Usa `then` para la cuenta."
+                "en": "You make the account wait for the country, with `then`.",
+                "es": "Haces que la cuenta espere al país, con `then`."
               }
             },
             {
               "id": "independent",
               "points": 5,
               "text": {
-                "en": "Uses `both` for the amount.",
-                "es": "Usa `both` para el importe."
+                "en": "You put the amount beside them, with `both`.",
+                "es": "Pones el importe al lado, con `both`."
               }
             },
             {
               "id": "errors",
               "points": 5,
               "text": {
-                "en": "Collects the errors of the country and the amount.",
-                "es": "Reúne los errores del país y del importe."
+                "en": "You show the errors of the country and the amount together.",
+                "es": "Muestras juntos los errores del país y del importe."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Gives the dependence as the reason.",
-                "es": "Da la dependencia como razón."
+                "en": "You give the reason: who needs whose result.",
+                "es": "Das la razón: quién necesita el resultado de quién."
               }
             }
           ],
@@ -12081,38 +12113,54 @@
             {
               "id": "bank-form-error-count",
               "prompt": {
-                "en": "The country, the account and the amount are all wrong. How many errors does the rule show? Give a number.",
-                "es": "El país, la cuenta y el importe son todos incorrectos. ¿Cuántos errores muestra la regla? Da un número."
+                "en": "The country, the account and the amount are all wrong. How many errors does the rule want you to show?",
+                "es": "El país, la cuenta y el importe están mal. ¿Cuántos errores quiere la regla que muestres?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Can you check an account if you don't know the country?",
+                "es": "¿Puedes comprobar una cuenta si no conoces el país?"
+              },
+              "why": {
+                "en": "The country and the amount. Without a country, nobody knows what the account should look like, so it isn't checked.",
+                "es": "El país y el importe. Sin país, nadie sabe qué aspecto debería tener la cuenta, así que no se comprueba."
+              }
             },
             {
               "id": "bank-form-error-count-country-correct",
               "prompt": {
-                "en": "The country is correct, but the account and the amount are wrong. How many errors does the rule show? Give a number.",
-                "es": "El país es correcto, pero la cuenta y el importe son incorrectos. ¿Cuántos errores muestra la regla? Da un número."
+                "en": "Now the country is fine, but the account and the amount are wrong. How many errors this time?",
+                "es": "Ahora el país está bien, pero la cuenta y el importe están mal. ¿Cuántos errores esta vez?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "Now the account can be checked. Does the amount care about that?",
+                "es": "Ahora se puede comprobar la cuenta. ¿Le importa eso al importe?"
+              },
+              "why": {
+                "en": "The account is checked now, and the amount is checked in any case. So both errors are shown together.",
+                "es": "Ahora se comprueba la cuenta, y el importe se comprueba en cualquier caso. Así que los dos errores se muestran juntos."
+              }
             }
           ]
         },
         {
           "id": "collect-in-order",
           "title": {
-            "en": "Collect errors in order",
-            "es": "Reúne los errores en orden"
+            "en": "Don't lose any errors",
+            "es": "No pierdas ningún error"
           },
           "prompt": {
-            "en": "Let `Checked<A>` be `{ ok: true; value: A }` or `{ ok: false; errors: string[] }`. Write `both(x, y)`, which keeps all the errors, first those of `x`. Compare `both(both(a, b), c)` with `both(a, both(b, c))` when `a` has the error `A`, `b` is correct and `c` has the errors `C1` and `C2`. Say which property of the join of lists you use.",
-            "es": "Sea `Checked<A>` `{ ok: true; value: A }` o `{ ok: false; errors: string[] }`. Escribe `both(x, y)`, que conserva todos los errores, primero los de `x`. Compara `both(both(a, b), c)` con `both(a, both(b, c))` cuando `a` tiene el error `A`, `b` es correcto y `c` tiene los errores `C1` y `C2`. Di qué propiedad de la unión de listas usas."
+            "en": "A `Checked<A>` is `{ ok: true; value: A }` or `{ ok: false; errors: string[] }`. Write `both(x, y)` so that it keeps all the errors, those of `x` first. Now `a` has the error `A`, `b` is fine, and `c` has the errors `C1` and `C2`. Compare `both(both(a, b), c)` with `both(a, both(b, c))`. What is it about joining lists that makes them agree?",
+            "es": "Un `Checked<A>` es `{ ok: true; value: A }` o `{ ok: false; errors: string[] }`. Escribe `both(x, y)` de modo que conserve todos los errores, primero los de `x`. Ahora `a` tiene el error `A`, `b` está bien, y `c` tiene los errores `C1` y `C2`. Compara `both(both(a, b), c)` con `both(a, both(b, c))`. ¿Qué tiene el juntar listas para que coincidan?"
           },
           "bankItemIds": [
             "B-TS18-0001"
@@ -12122,32 +12170,32 @@
               "id": "pair",
               "points": 5,
               "text": {
-                "en": "Gives the pair for two correct values.",
-                "es": "Da el par con dos valores correctos."
+                "en": "You give the pair when nothing is wrong.",
+                "es": "Das la pareja cuando nada está mal."
               }
             },
             {
               "id": "join",
               "points": 5,
               "text": {
-                "en": "Keeps the errors of the two.",
-                "es": "Conserva los errores de los dos."
+                "en": "You keep the errors of either side.",
+                "es": "Conservas los errores de los dos lados."
               }
             },
             {
               "id": "groups",
               "points": 5,
               "text": {
-                "en": "Calculates the two groups.",
-                "es": "Calcula los dos grupos."
+                "en": "You work out both ways of putting the brackets.",
+                "es": "Calculas las dos maneras de poner los paréntesis."
               }
             },
             {
               "id": "property",
               "points": 5,
               "text": {
-                "en": "Names associativity.",
-                "es": "Nombra la asociatividad."
+                "en": "You name the property that makes them agree.",
+                "es": "Nombras la propiedad que hace que coincidan."
               }
             }
           ],
@@ -12155,39 +12203,55 @@
             {
               "id": "both-errors-count",
               "prompt": {
-                "en": "How many errors does `both(both(a, b), c)` have? Give a number.",
-                "es": "¿Cuántos errores tiene `both(both(a, b), c)`? Da un número."
+                "en": "How many errors does `both(both(a, b), c)` have?",
+                "es": "¿Cuántos errores tiene `both(both(a, b), c)`?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "A check that's fine brings an empty list.",
+                "es": "Una comprobación correcta trae una lista vacía."
+              },
+              "why": {
+                "en": "`A` from the first, nothing from the second, and `C1` and `C2` from the third.",
+                "es": "`A` de la primera, nada de la segunda, y `C1` y `C2` de la tercera."
+              }
             },
             {
               "id": "both-first-error",
               "prompt": {
-                "en": "Give the first error of `both(c, a)`.",
-                "es": "Da el primer error de `both(c, a)`."
+                "en": "Which error comes first in `both(c, a)`?",
+                "es": "¿Qué error va primero en `both(c, a)`?"
               },
               "answers": [
                 "C1",
                 "'C1'",
                 "\"C1\"",
                 "`C1`"
-              ]
+              ],
+              "hint": {
+                "en": "Look at the order: this time `c` is on the left.",
+                "es": "Fíjate en el orden: esta vez `c` está a la izquierda."
+              },
+              "why": {
+                "en": "The errors of the left side come first, so it's `C1`, `C2`, `A`. You may move the brackets, but not swap the sides.",
+                "es": "Los errores del lado izquierdo van primero, así que es `C1`, `C2`, `A`. Puedes mover los paréntesis, pero no intercambiar los lados."
+              }
             }
           ]
         },
         {
           "id": "then-loses-errors",
           "title": {
-            "en": "Compare a chain with an applicative",
-            "es": "Compara una cadena con un aplicativo"
+            "en": "Almost the same function",
+            "es": "Casi la misma función"
           },
           "prompt": {
-            "en": "A colleague writes `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))` in place of `both`. The type is the same. Compare `pair` and `both` in the four cases: `x` correct or wrong, and `y` correct or wrong. Say in which case the results are different and why.",
-            "es": "Una persona del equipo escribe `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))` en lugar de `both`. El tipo es el mismo. Compara `pair` y `both` en los cuatro casos: `x` correcto o incorrecto, e `y` correcto o incorrecto. Di en qué caso son distintos los resultados y por qué."
+            "en": "Somebody on your team finds `both` superfluous and writes `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))`. The type is the same. Compare the two in all four cases: `x` fine or wrong, and `y` fine or wrong. Where do they part company, and why?",
+            "es": "Alguien de tu equipo cree que `both` sobra y escribe `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))`. El tipo es el mismo. Compara las dos en los cuatro casos: `x` bien o mal, e `y` bien o mal. ¿Dónde se separan y por qué?"
           },
           "bankItemIds": [
             "B-MA04-0035"
@@ -12197,32 +12261,32 @@
               "id": "correct",
               "points": 5,
               "text": {
-                "en": "Compares the case with two correct values.",
-                "es": "Compara el caso con dos valores correctos."
+                "en": "You compare them when nothing is wrong.",
+                "es": "Las comparas cuando nada está mal."
               }
             },
             {
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Compares the cases with one wrong value.",
-                "es": "Compara los casos con un valor incorrecto."
+                "en": "You compare them when just a single side is wrong.",
+                "es": "Las comparas cuando falla un solo lado."
               }
             },
             {
               "id": "two",
               "points": 5,
               "text": {
-                "en": "Finds the different case.",
-                "es": "Encuentra el caso distinto."
+                "en": "You find the case in which they part company.",
+                "es": "Encuentras el caso en el que se separan."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Explains that the chain needs a value.",
-                "es": "Explica que la cadena necesita un valor."
+                "en": "You explain what a chain needs before it can go on.",
+                "es": "Explicas qué necesitan las cadenas para poder seguir."
               }
             }
           ],
@@ -12230,28 +12294,44 @@
             {
               "id": "pair-different-cases",
               "prompt": {
-                "en": "In how many of the four cases do `pair` and `both` give different results? Give a number.",
-                "es": "¿En cuántos de los cuatro casos dan `pair` y `both` resultados distintos? Da un número."
+                "en": "In how many of the four cases do `pair` and `both` give different results?",
+                "es": "¿En cuántos de los cuatro casos dan `pair` y `both` resultados distintos?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "If only `y` is wrong, does `pair` notice? And if only `x` is?",
+                "es": "Si solo está mal `y`, ¿lo nota `pair`? ¿Y si solo lo está `x`?"
+              },
+              "why": {
+                "en": "Only when `x` and `y` are wrong together. In the other three cases nobody can tell them apart.",
+                "es": "Solo cuando `x` e `y` están mal a la vez. En los otros tres casos nadie puede distinguirlas."
+              }
             },
             {
               "id": "pair-two-wrong-errors",
               "prompt": {
-                "en": "`x` and `y` are both wrong, and each has one error. How many errors does `pair` give? Give a number.",
-                "es": "`x` e `y` son incorrectos, y cada uno tiene un error. ¿Cuántos errores da `pair`? Da un número."
+                "en": "Both `x` and `y` are wrong, with one error each. How many errors does `pair` show?",
+                "es": "Tanto `x` como `y` están mal, con un error cada uno. ¿Cuántos errores muestra `pair`?"
               },
               "answers": [
                 "1",
                 "one",
                 "uno",
                 "una"
-              ]
+              ],
+              "hint": {
+                "en": "What does `then` do when there's no value?",
+                "es": "¿Qué hace `then` cuando no hay valor?"
+              },
+              "why": {
+                "en": "It stops at `x`, because there's no `a` to go on with. The error of `y` is never found.",
+                "es": "Se para en `x`, porque no hay `a` con la que seguir. El error de `y` no se encuentra nunca."
+              }
             }
           ]
         }
@@ -13704,12 +13784,12 @@
         {
           "id": "algebra-for-levels",
           "title": {
-            "en": "Write an algebra for a fee",
-            "es": "Escribe un álgebra de una comisión"
+            "en": "What does it cost?",
+            "es": "¿Cuánto cuesta?"
           },
           "prompt": {
-            "en": "A fee formula has three kinds of level: `fixed` with `cents`, `double` with one part `of`, and `max` with two parts `left` and `right`. Write the algebra that calculates the fee, with parts of type `number`. Calculate the fee of `max(double(fixed 30), fixed 50)`. Say where the recursion is.",
-            "es": "Una fórmula de comisión tiene tres clases de nivel: `fixed` con `cents`, `double` con una parte `of`, y `max` con dos partes `left` y `right`. Escribe el álgebra que calcula la comisión, con partes de tipo `number`. Calcula la comisión de `max(double(fixed 30), fixed 50)`. Di dónde está la recursión."
+            "en": "A formula for a fee has three kinds of level: `fixed` with `cents`, `double` with one part `of`, and `max` with two parts, `left` and `right`. Write the algebra that works out the fee. In it, the parts already are of type `number`. Then work out the fee for `max(double(fixed 30), fixed 50)`. Where in all this is the recursion?",
+            "es": "La fórmula de una tarifa tiene tres clases de nivel: `fixed` con `cents`, `double` con una parte `of`, y `max` con dos partes, `left` y `right`. Escribe el álgebra que calcula la tarifa. En ella, las partes ya son de tipo `number`. Calcula después la tarifa de `max(double(fixed 30), fixed 50)`. ¿Dónde está la recursión en todo esto?"
           },
           "bankItemIds": [
             "B-MA03-0020"
@@ -13719,32 +13799,32 @@
               "id": "fixed",
               "points": 5,
               "text": {
-                "en": "Handles the level with no parts.",
-                "es": "Trata el nivel sin partes."
+                "en": "You deal with the level that has no parts.",
+                "es": "Resuelves el nivel que no tiene partes."
               }
             },
             {
               "id": "double",
               "points": 5,
               "text": {
-                "en": "Uses the part as a number.",
-                "es": "Usa la parte como un número."
+                "en": "You use the part of `double` as a finished number.",
+                "es": "Usas la parte de `double` como un número ya terminado."
               }
             },
             {
               "id": "max",
               "points": 5,
               "text": {
-                "en": "Joins two parts.",
-                "es": "Une dos partes."
+                "en": "You put the parts of `max` together.",
+                "es": "Juntas las partes de `max`."
               }
             },
             {
               "id": "recursion",
               "points": 5,
               "text": {
-                "en": "Puts the recursion in `cata`.",
-                "es": "Pone la recursión en `cata`."
+                "en": "You say who does the walking.",
+                "es": "Dices quién hace el recorrido."
               }
             }
           ],
@@ -13752,36 +13832,52 @@
             {
               "id": "fee-formula-value",
               "prompt": {
-                "en": "Give the fee, in cents.",
-                "es": "Da la comisión, en céntimos."
+                "en": "What's the fee, in cents?",
+                "es": "¿Cuánto es la tarifa, en céntimos?"
               },
               "answers": [
                 "60"
-              ]
+              ],
+              "hint": {
+                "en": "Begin with what's inside: double the 30 first.",
+                "es": "Empieza por lo de dentro: duplica primero el 30."
+              },
+              "why": {
+                "en": "Twice 30 is 60, and 60 is more than 50.",
+                "es": "El doble de 30 es 60, y 60 es más que 50."
+              }
             },
             {
               "id": "fee-formula-calls",
               "prompt": {
-                "en": "How many times does `cata` call the algebra for this formula? Give a number.",
-                "es": "¿Cuántas veces llama `cata` al álgebra con esta fórmula? Da un número."
+                "en": "How many times does `cata` ask the algebra for this formula?",
+                "es": "¿Cuántas veces pregunta `cata` al álgebra con esta fórmula?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "Once for each level. Count the `fixed` as well.",
+                "es": "Una por cada nivel. Cuenta también los `fixed`."
+              },
+              "why": {
+                "en": "`fixed 30`, `double`, `fixed 50` and `max`: four levels, four questions.",
+                "es": "`fixed 30`, `double`, `fixed 50` y `max`: cuatro niveles, cuatro preguntas."
+              }
             }
           ]
         },
         {
           "id": "two-meanings",
           "title": {
-            "en": "Give two results from one formula",
-            "es": "Da dos resultados de una fórmula"
+            "en": "Read it, and count it",
+            "es": "Léela y cuéntala"
           },
           "prompt": {
-            "en": "A condition has the levels `test` with a `name`, `and` with `left` and `right`, and `not` with `of`. Write one algebra that gives a text, with parentheses for `and` and the prefix `not ` for `not`. Write a second algebra that counts the tests. Use the two on `not(and(test a, not(test b)))`.",
-            "es": "Una condición tiene los niveles `test` con un `name`, `and` con `left` y `right`, y `not` con `of`. Escribe un álgebra que dé un texto, con paréntesis en `and` y el prefijo `not ` en `not`. Escribe una segunda álgebra que cuente las pruebas. Usa las dos con `not(and(test a, not(test b)))`."
+            "en": "A condition has these levels: `test` with a `name`, `and` with `left` and `right`, and `not` with `of`. Write an algebra that turns a condition into a text, with brackets around an `and` and the prefix `not ` for a `not`. Then write a second one that counts the tests. Try both on `not(and(test a, not(test b)))`.",
+            "es": "Una condición tiene estos niveles: `test` con un `name`, `and` con `left` y `right`, y `not` con `of`. Escribe un álgebra que convierta una condición en un texto, con paréntesis alrededor de un `and` y el prefijo `not ` para un `not`. Escribe después otra que cuente los tests. Prueba las dos con `not(and(test a, not(test b)))`."
           },
           "bankItemIds": [
             "B-MA05-0029"
@@ -13791,32 +13887,32 @@
               "id": "text",
               "points": 5,
               "text": {
-                "en": "Writes the text for the three levels.",
-                "es": "Escribe el texto de los tres niveles."
+                "en": "You write a text for each kind of level.",
+                "es": "Escribes un texto para cada clase de nivel."
               }
             },
             {
               "id": "result",
               "points": 5,
               "text": {
-                "en": "Gives the complete text.",
-                "es": "Da el texto completo."
+                "en": "You put the whole text together, brackets included.",
+                "es": "Montas el texto entero, con sus paréntesis."
               }
             },
             {
               "id": "count",
               "points": 5,
               "text": {
-                "en": "Counts the tests and not the levels.",
-                "es": "Cuenta las pruebas y no los niveles."
+                "en": "You count the tests, and not everything there is.",
+                "es": "Cuentas los tests, y no todo lo que hay."
               }
             },
             {
               "id": "shared",
               "points": 5,
               "text": {
-                "en": "Uses the same `cata`.",
-                "es": "Usa el mismo `cata`."
+                "en": "You leave the walking to `cata`, for either question.",
+                "es": "Dejas el recorrido a `cata`, en ambas preguntas."
               }
             }
           ],
@@ -13824,39 +13920,55 @@
             {
               "id": "condition-text",
               "prompt": {
-                "en": "Give the text of the condition.",
-                "es": "Da el texto de la condición."
+                "en": "What's the text of this condition?",
+                "es": "¿Cuál es el texto de esta condición?"
               },
               "answers": [
                 "not (a and not b)",
                 "'not (a and not b)'",
                 "\"not (a and not b)\"",
                 "`not (a and not b)`"
-              ]
+              ],
+              "hint": {
+                "en": "Start in the middle: what does `not(test b)` become? Then put the `and` around it.",
+                "es": "Empieza por el centro: ¿en qué se convierte `not(test b)`? Después ponle el `and` alrededor."
+              },
+              "why": {
+                "en": "`not b`, then `(a and not b)`, and then `not (a and not b)`.",
+                "es": "`not b`, después `(a and not b)` y después `not (a and not b)`."
+              }
             },
             {
               "id": "condition-test-count",
               "prompt": {
-                "en": "Give the result of the algebra that counts the tests.",
-                "es": "Da el resultado del álgebra que cuenta las pruebas."
+                "en": "And what does the algebra that counts the tests say?",
+                "es": "¿Y qué dice el álgebra que cuenta los tests?"
               },
               "answers": [
                 "2",
                 "two",
                 "dos"
-              ]
+              ],
+              "hint": {
+                "en": "What should `not` add to the count?",
+                "es": "¿Qué debería añadir a la cuenta un `not`?"
+              },
+              "why": {
+                "en": "There are `test a` and `test b`. A `not` adds nothing, it only passes on what it has.",
+                "es": "Están `test a` y `test b`. Un `not` no añade nada, solo pasa lo que tiene."
+              }
             }
           ]
         },
         {
           "id": "step-and-state",
           "title": {
-            "en": "Build a list of deadlines",
-            "es": "Construye una lista de plazos"
+            "en": "A letter every 30 days",
+            "es": "Una carta cada 30 días"
           },
           "prompt": {
-            "en": "Fictional rule: \"A notice goes out on the start day and then each 30 days. No notice goes out after the last day.\" The state is the next day. Write the step, which gives the value and the next state or `undefined`. Build the list for the start day 10 and the last day 100. Show that the list ends.",
-            "es": "Regla ficticia: «Un aviso sale el día de inicio y después cada 30 días. Ningún aviso sale después del último día». El estado es el día siguiente. Escribe el paso, que da el valor y el estado siguiente o `undefined`. Construye la lista con el día de inicio 10 y el último día 100. Muestra que la lista termina."
+            "en": "A fictional rule says: \"A notice goes out on the start day and then each 30 days. No notice goes out after the last day.\" The state is the next day. Write the step, which gives a value and the next state, or `undefined`. Which list grows out of it if the start day is 10 and the last day is 100? And how do you know that it comes to an end?",
+            "es": "Una regla ficticia dice: «Un aviso sale el día de inicio y después cada 30 días. Ningún aviso sale después del último día». El estado es el siguiente día. Escribe el paso, que da un valor y el estado siguiente, o `undefined`. ¿Qué lista crece de él si el día de inicio es el 10 y el último es el 100? ¿Y cómo sabes que se acaba?"
           },
           "bankItemIds": [
             "B-MA03-0021"
@@ -13866,32 +13978,32 @@
               "id": "step",
               "points": 5,
               "text": {
-                "en": "Gives the value and the next state.",
-                "es": "Da el valor y el estado siguiente."
+                "en": "You write a step that gives the day and the next state.",
+                "es": "Escribes un paso que da el día y el estado siguiente."
               }
             },
             {
               "id": "limit",
               "points": 5,
               "text": {
-                "en": "Includes the last day.",
-                "es": "Incluye el último día."
+                "en": "You decide correctly about the last day itself.",
+                "es": "Decides bien qué pasa con el propio último día."
               }
             },
             {
               "id": "list",
               "points": 5,
               "text": {
-                "en": "Builds the complete list.",
-                "es": "Construye la lista completa."
+                "en": "You write down the whole list.",
+                "es": "Escribes la lista entera."
               }
             },
             {
               "id": "ends",
               "points": 5,
               "text": {
-                "en": "Finds a number that becomes smaller.",
-                "es": "Encuentra un número que disminuye."
+                "en": "You find a number that shrinks at each step.",
+                "es": "Encuentras un número que encoge en cada paso."
               }
             }
           ],
@@ -13899,38 +14011,54 @@
             {
               "id": "deadline-count",
               "prompt": {
-                "en": "How many notices go out? Give a number.",
-                "es": "¿Cuántos avisos salen? Da un número."
+                "en": "How many notices go out?",
+                "es": "¿Cuántos avisos salen?"
               },
               "answers": [
                 "4",
                 "four",
                 "cuatro"
-              ]
+              ],
+              "hint": {
+                "en": "\"No notice after the last day.\" And on the last day?",
+                "es": "«Ningún aviso después del último día». ¿Y ese mismo día?"
+              },
+              "why": {
+                "en": "On days 10, 40, 70 and 100. The last day still counts.",
+                "es": "Los días 10, 40, 70 y 100. El último día todavía cuenta."
+              }
             },
             {
               "id": "deadline-count-99",
               "prompt": {
-                "en": "How many notices go out when the last day is 99? Give a number.",
-                "es": "¿Cuántos avisos salen cuando el último día es 99? Da un número."
+                "en": "And if the last day is 99?",
+                "es": "¿Y si el último día es el 99?"
               },
               "answers": [
                 "3",
                 "three",
                 "tres"
-              ]
+              ],
+              "hint": {
+                "en": "Which of the days doesn't fit any more?",
+                "es": "¿Cuál de los días ya no cabe?"
+              },
+              "why": {
+                "en": "Day 100 is too late now, so 10, 40 and 70 are left.",
+                "es": "El día 100 llega ahora tarde, así que quedan 10, 40 y 70."
+              }
             }
           ]
         },
         {
           "id": "unfold-then-fold",
           "title": {
-            "en": "Build and then add",
-            "es": "Construye y después suma"
+            "en": "Half as much each year",
+            "es": "La mitad cada año"
           },
           "prompt": {
-            "en": "Fictional rule: \"A bonus starts at 80 cents. Each year it is half of the bonus of the year before, and a part of a cent is removed. The bonuses end when the value is 0.\" Write the step for `unfold`. Then write the fold that gives the total. Calculate the list and the total.",
-            "es": "Regla ficticia: «Una prima empieza en 80 céntimos. Cada año es la mitad de la prima del año anterior, y se elimina la parte de un céntimo. Las primas terminan cuando el valor es 0». Escribe el paso para `unfold`. Después escribe el plegado que da el total. Calcula la lista y el total."
+            "en": "A fictional rule says: \"A bonus starts at 80 cents. Each year it is half of the bonus of the year before, and a part of a cent is removed. The bonuses end when the value is 0.\" Write the step for `unfold`. Then write the fold that adds everything up. What's the list, and what's the total?",
+            "es": "Una regla ficticia dice: «Una bonificación empieza en 80 céntimos. Cada año es la mitad de la del año anterior, y se quita la parte de céntimo que sobre. Las bonificaciones acaban cuando el valor es 0». Escribe el paso para `unfold`. Escribe después el pliegue que lo suma todo. ¿Cuál es la lista y cuál es el total?"
           },
           "bankItemIds": [
             "B-MA05-0030"
@@ -13940,32 +14068,32 @@
               "id": "step",
               "points": 5,
               "text": {
-                "en": "Halves the state and removes the part of a cent.",
-                "es": "Divide el estado y elimina la parte de un céntimo."
+                "en": "You halve the state and drop any part of a cent.",
+                "es": "Divides el estado entre dos y quitas la parte de céntimo que sobre."
               }
             },
             {
               "id": "stop",
               "points": 5,
               "text": {
-                "en": "Stops at 0.",
-                "es": "Para en 0."
+                "en": "You stop at the right moment.",
+                "es": "Paras en el momento justo."
               }
             },
             {
               "id": "list",
               "points": 5,
               "text": {
-                "en": "Gives the seven values.",
-                "es": "Da los siete valores."
+                "en": "You write down all the bonuses.",
+                "es": "Escribes todas las bonificaciones."
               }
             },
             {
               "id": "total",
               "points": 5,
               "text": {
-                "en": "Adds the values with a fold.",
-                "es": "Suma los valores con un plegado."
+                "en": "You add them up with a fold.",
+                "es": "Las sumas con un pliegue."
               }
             }
           ],
@@ -13973,36 +14101,52 @@
             {
               "id": "bonus-year-count",
               "prompt": {
-                "en": "How many values does the list have? Give a number.",
-                "es": "¿Cuántos valores tiene la lista? Da un número."
+                "en": "How many values are there in the list?",
+                "es": "¿Cuántos valores hay en la lista?"
               },
               "answers": [
                 "7",
                 "seven",
                 "siete"
-              ]
+              ],
+              "hint": {
+                "en": "Keep halving until there's nothing left: 80, 40, 20 …",
+                "es": "Sigue dividiendo entre dos hasta que no quede nada: 80, 40, 20…"
+              },
+              "why": {
+                "en": "80, 40, 20, 10, 5, 2, 1. Half of 5 is 2.5, and the half cent is dropped.",
+                "es": "80, 40, 20, 10, 5, 2, 1. La mitad de 5 es 2,5, y el medio céntimo se quita."
+              }
             },
             {
               "id": "bonus-total",
               "prompt": {
-                "en": "Give the total, in cents.",
-                "es": "Da el total, en céntimos."
+                "en": "What's the total, in cents?",
+                "es": "¿Cuánto es el total, en céntimos?"
               },
               "answers": [
                 "158"
-              ]
+              ],
+              "hint": {
+                "en": "Add up all the values, the small ones at the end too.",
+                "es": "Suma todos los valores, también los pequeños del final."
+              },
+              "why": {
+                "en": "80 + 40 + 20 + 10 + 5 + 2 + 1 = 158.",
+                "es": "80 + 40 + 20 + 10 + 5 + 2 + 1 = 158."
+              }
             }
           ]
         },
         {
           "id": "step-that-never-ends",
           "title": {
-            "en": "Find the step that never ends",
-            "es": "Encuentra el paso que no termina"
+            "en": "Which one never stops?",
+            "es": "¿Cuál no para nunca?"
           },
           "prompt": {
-            "en": "Three steps for a state `n` give `{ value: n, next: … }` while a condition is true, and then `undefined`. (1) While `n > 0`, `next` is `n - 2`. (2) While `n !== 0`, `next` is `n - 2`. (3) While `n < 50`, `next` is `n * 2`. Say for which start values each step ends. Use the start values 0, 5 and 6.",
-            "es": "Tres pasos para un estado `n` dan `{ value: n, next: … }` mientras una condición es verdad, y después `undefined`. (1) Mientras `n > 0`, `next` es `n - 2`. (2) Mientras `n !== 0`, `next` es `n - 2`. (3) Mientras `n < 50`, `next` es `n * 2`. Di con qué valores de inicio termina cada paso. Usa los valores de inicio 0, 5 y 6."
+            "en": "Three steps for a state `n` give `{ value: n, next: … }` as long as a condition holds, and `undefined` after that. (1) While `n > 0`, `next` is `n - 2`. (2) While `n !== 0`, `next` is `n - 2`. (3) While `n < 50`, `next` is `n * 2`. Try them with 0, 5 and 6 at the start. When does each of them stop, and why?",
+            "es": "Tres pasos para un estado `n` dan `{ value: n, next: … }` mientras se cumple una condición, y después `undefined`. (1) Mientras `n > 0`, `next` es `n - 2`. (2) Mientras `n !== 0`, `next` es `n - 2`. (3) Mientras `n < 50`, `next` es `n * 2`. Pruébalos con 0, 5 y 6 al principio. ¿Cuándo para cada uno y por qué?"
           },
           "bankItemIds": [
             "B-MA04-0037"
@@ -14012,32 +14156,32 @@
               "id": "one",
               "points": 5,
               "text": {
-                "en": "Shows that step (1) always ends.",
-                "es": "Muestra que el paso (1) termina siempre."
+                "en": "You explain why step (1) always stops.",
+                "es": "Explicas por qué el paso (1) siempre para."
               }
             },
             {
               "id": "two",
               "points": 5,
               "text": {
-                "en": "Finds the start value 5 for step (2).",
-                "es": "Encuentra el valor de inicio 5 en el paso (2)."
+                "en": "You find the start from which step (2) goes on for ever.",
+                "es": "Encuentras el comienzo con el que el paso (2) sigue para siempre."
               }
             },
             {
               "id": "three",
               "points": 5,
               "text": {
-                "en": "Finds the start value 0 for step (3).",
-                "es": "Encuentra el valor de inicio 0 en el paso (3)."
+                "en": "You find the start from which step (3) goes on for ever.",
+                "es": "Encuentras el comienzo con el que el paso (3) sigue para siempre."
               }
             },
             {
               "id": "reason",
               "points": 5,
               "text": {
-                "en": "Gives a reason and not only examples.",
-                "es": "Da una razón y no solo ejemplos."
+                "en": "You give reasons, and not just examples.",
+                "es": "Das razones, y no solo ejemplos."
               }
             }
           ],
@@ -14045,26 +14189,42 @@
             {
               "id": "endless-start-step-two",
               "prompt": {
-                "en": "For which of the three start values does step (2) never end?",
-                "es": "¿Con cuál de los tres valores de inicio no termina nunca el paso (2)?"
+                "en": "For which of the three starts does step (2) never stop?",
+                "es": "¿Con cuál de los tres comienzos no para nunca el paso (2)?"
               },
               "answers": [
                 "5",
                 "five",
                 "cinco"
-              ]
+              ],
+              "hint": {
+                "en": "Go down in twos. Do you land exactly on 0, or do you jump over it?",
+                "es": "Baja de dos en dos. ¿Caes justo en el 0 o te lo saltas?"
+              },
+              "why": {
+                "en": "5, 3, 1, −1, −3 … It jumps over 0 and keeps going.",
+                "es": "5, 3, 1, −1, −3… Se salta el 0 y sigue."
+              }
             },
             {
               "id": "endless-start-step-three",
               "prompt": {
-                "en": "For which of the three start values does step (3) never end?",
-                "es": "¿Con cuál de los tres valores de inicio no termina nunca el paso (3)?"
+                "en": "For which of the three starts does step (3) never stop?",
+                "es": "¿Con cuál de los tres comienzos no para nunca el paso (3)?"
               },
               "answers": [
                 "0",
                 "zero",
                 "cero"
-              ]
+              ],
+              "hint": {
+                "en": "Which number doesn't get any larger when you double it?",
+                "es": "¿Qué número no crece al duplicarlo?"
+              },
+              "why": {
+                "en": "Twice 0 is 0, so the state never moves.",
+                "es": "El doble de 0 es 0, así que el estado no se mueve nunca."
+              }
             }
           ]
         }

@@ -121,16 +121,16 @@
   },
   "objectives": [
     {
-      "en": "Join two optional values with one function.",
-      "es": "Unir dos valores opcionales con una función."
+      "en": "Combine two values that may be missing with an ordinary function.",
+      "es": "Combinar con una función corriente dos valores que pueden faltar."
     },
     {
-      "en": "Build a function for three values from the function for two.",
-      "es": "Construir una función para tres valores a partir de la función para dos."
+      "en": "Get from two values to three without starting again.",
+      "es": "Pasar de dos valores a tres sin empezar de cero."
     },
     {
-      "en": "Say when values are independent.",
-      "es": "Decir cuándo los valores son independientes."
+      "en": "Tell whether two values depend on each other.",
+      "es": "Distinguir si dos valores dependen el uno del otro."
     }
   ],
   "sections": [
@@ -141,38 +141,38 @@
       },
       "paragraphs": [
         {
-          "en": "You wait for a salary and for a number of years. Neither one needs the other, but you need the two of them.",
-          "es": "Esperas un salario y un número de años. Ninguno necesita al otro, pero tú necesitas los dos."
+          "en": "You're cooking for friends. One is bringing the bread, another the cheese. Neither has to wait for the other, but without both of them there'll be no fondue. Many calculations are like that.",
+          "es": "Cocinas para unos amigos. Uno trae el pan, y otro, el queso. Ninguno tiene que esperar al otro, pero si no llegan los dos no hay fondue. Muchos cálculos son así."
         },
         {
           "en": "The rule (fictional): \"The yearly pension is the salary, times the years of service, times 2 percent. The salary comes from one office, and the years come from another office. If one of them is missing, there is no result.\"",
-          "es": "La regla (ficticia): «La pensión anual es el salario, por los años de servicio, por el 2 por ciento. El salario viene de una oficina, y los años vienen de otra. Si falta uno de ellos, no hay resultado»."
+          "es": "La regla (ficticia): «La pensión anual es el salario, por los años de servicio, por el 2 por ciento. El salario viene de una oficina, y los años, de otra. Si falta uno de los dos, no hay resultado»."
         },
         {
-          "en": "The two reads are independent: you can read the years before you know the salary.",
-          "es": "Las dos lecturas son independientes: puedes leer los años antes de conocer el salario."
+          "en": "You can ask for the years before you know the salary, or the other way round. The two are independent. You only need them together at the end.",
+          "es": "Puedes pedir los años antes de conocer el salario, o al revés. Los dos son independientes. Solo los necesitas juntos al final."
         }
       ]
     },
     {
       "heading": {
-        "en": "One `if` for two values",
-        "es": "Un `if` para dos valores"
+        "en": "Check both, then calculate",
+        "es": "Comprueba los dos y después calcula"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one `if` that checks the two values, and then the calculation. It is clear and correct. For one rule with two values, use it.",
-          "es": "La solución simple es un `if` que comprueba los dos valores, y después el cálculo. Es clara y correcta. Con una regla de dos valores, úsala."
+          "en": "One `if` looks whether both are there, and then you calculate. It's short and clear, and for a single rule with two values it's just what you want.",
+          "es": "Un `if` mira si están los dos, y después calculas. Es corto y claro, y para una sola regla con dos valores es justo lo que quieres."
         },
         {
-          "en": "Each new rule has the same `if` again. If you forget one value in the check, you get `NaN` or a compiler error. The calculation and the check for missing values are mixed in each function.",
-          "es": "Cada regla nueva tiene otra vez el mismo `if`. Si olvidas un valor en la comprobación, recibes `NaN` o un error del compilador. El cálculo y la comprobación de los valores que faltan están mezclados en cada función."
+          "en": "With the next rule, you write that `if` again, and with the one after that, once more. Sooner or later somebody forgets one of the values. Then either the compiler complains or a `NaN` wanders through the program. And you can never test the formula by itself, because the question \"is it there?\" is always mixed up with it.",
+          "es": "Con la siguiente regla vuelves a escribir ese `if`, y con la otra, una vez más. Tarde o temprano alguien olvida uno de los valores. Entonces, o protesta el compilador, o anda un `NaN` suelto por el programa. Y nunca puedes probar la fórmula sola, porque la pregunta «¿está?» va siempre mezclada con ella."
         }
       ],
       "predict": {
         "question": {
-          "en": "A new member has a salary and 0 years, so the correct pension is 0. Somebody writes the check as `if (!salary || !years) return undefined`. What does the function give?",
-          "es": "Un miembro nuevo tiene un salario y 0 años, así que la pensión correcta es 0. Alguien escribe la comprobación como `if (!salary || !years) return undefined`. ¿Qué da la función?"
+          "en": "Somebody new has a salary and 0 years of service, so the pension is 0. The check says `if (!salary || !years) return undefined`. What comes out?",
+          "es": "Alguien que acaba de entrar tiene salario y 0 años de servicio, así que la pensión es 0. La comprobación dice `if (!salary || !years) return undefined`. ¿Qué sale?"
         },
         "options": [
           {
@@ -182,8 +182,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "The calculation gives 0, but the program does not arrive there.",
-              "es": "El cálculo da 0, pero el programa no llega ahí."
+              "en": "That's what should come out. But the program never gets as far as the calculation.",
+              "es": "Eso es lo que debería salir. Pero el programa no llega nunca al cálculo."
             }
           },
           {
@@ -193,8 +193,8 @@
             },
             "correct": true,
             "feedback": {
-              "en": "`!0` is `true`, so the check says that the years are missing. A known 0 and an unknown value are now the same.",
-              "es": "`!0` es `true`, así que la comprobación dice que faltan los años. Un 0 conocido y un valor desconocido son ahora lo mismo."
+              "en": "Right. `!0` is `true`, so the check believes that the years are missing. \"I know it's 0\" and \"I don't know\" have become the same thing.",
+              "es": "Eso es. `!0` es `true`, así que la comprobación cree que faltan los años. «Sé que son 0» y «no lo sé» se han convertido en lo mismo."
             }
           },
           {
@@ -204,8 +204,8 @@
             },
             "correct": false,
             "feedback": {
-              "en": "`NaN` comes from a calculation with a missing value. Here there is no calculation.",
-              "es": "`NaN` viene de un cálculo con un valor que falta. Aquí no hay cálculo."
+              "en": "You'd get `NaN` if you calculated with something that's missing. Here nobody calculates at all.",
+              "es": "Saldría `NaN` si calcularas con algo que falta. Aquí nadie llega a calcular."
             }
           }
         ]
@@ -213,21 +213,21 @@
     },
     {
       "heading": {
-        "en": "The applicative",
-        "es": "El aplicativo"
+        "en": "Two containers, one function",
+        "es": "Dos contenedores, una función"
       },
       "paragraphs": [
         {
-          "en": "A functor (module 23) puts a function of one value into a container. An applicative also does this for a function of two values. `of(a)` puts a value in the container. `map2(f)` changes `f: (a, b) => c` into a function on two containers.",
-          "es": "Un funtor (módulo 23) lleva una función de un valor a un contenedor. Un aplicativo lo hace también con una función de dos valores. `of(a)` pone un valor en el contenedor. `map2(f)` convierte `f: (a, b) => c` en una función sobre dos contenedores."
+          "en": "With the `map` of a functor (module 23) you can take a function of one value and let it work inside a container. Our formula needs two values, though, and they sit in two containers. What we want is a helper that takes `f: (a, b) => c` and makes a function on two containers out of it. Let's call it `map2(f)`. And we want `of(a)`, which puts an ordinary value into a container. A functor that has these two is called an **applicative**, if they obey a few laws.",
+          "es": "Con el `map` de un funtor (módulo 23) puedes tomar una función de un valor y hacerla trabajar dentro de un contenedor. Pero nuestra fórmula necesita dos valores, y están en dos contenedores. Lo que queremos es una función auxiliar que tome `f: (a, b) => c` y la convierta en una función sobre dos contenedores. Llamémosla `map2(f)`. Y queremos `of(a)`, que mete un valor corriente en un contenedor. Un funtor que tiene estas dos operaciones se llama **aplicativo**, si cumplen unas cuantas leyes."
         },
         {
-          "en": "For `Option`, `map2` gives a value only when the two values are present. The calculation `f` knows nothing about missing values, so you can test it alone.",
-          "es": "En `Option`, `map2` da un valor solo cuando los dos valores están presentes. El cálculo `f` no sabe nada de valores que faltan, así que puedes probarlo solo."
+          "en": "What does `map2` do for `Option`? It asks \"are both there?\" If so, it hands them to `f`, and if not, you get `none`. So that annoying `if` is written once, in one place, and `f` never hears about missing values. You can test it with ordinary numbers.",
+          "es": "¿Qué hace `map2` con `Option`? Pregunta: «¿están los dos?». Si están, se los entrega a `f`, y si no, obtienes `none`. Así que ese `if` tan pesado se escribe una sola vez, en un solo sitio, y `f` no se entera nunca de que puedan faltar valores. Puedes probarla con números corrientes."
         },
         {
-          "en": "Two operations are sufficient for more values. `map3` first makes a pair of two containers and then joins the third. The same is possible for a list: there `map2` gives all the combinations.",
-          "es": "Dos operaciones son suficientes para más valores. `map3` crea primero un par de dos contenedores y después une el tercero. Lo mismo es posible con una lista: ahí `map2` da todas las combinaciones."
+          "en": "And three values? Do we need a `map3` with an `if` of its own? No. Join the first two into a pair, and then join this pair with the third. It goes on like that for four or five. By the way, lists can do it as well. There, `map2` takes each value from the one list with each value from the other, and gives you all the combinations.",
+          "es": "¿Y con tres valores? ¿Hace falta un `map3` con su propio `if`? No. Une los dos primeros en una pareja y después une esa pareja con el tercero. Y así sigue con cuatro o cinco. Por cierto, las listas también saben hacerlo. En ellas, `map2` toma cada valor de una lista con cada valor de la otra y te da todas las combinaciones."
         }
       ],
       "statements": [
@@ -238,8 +238,8 @@
             "es": "Aplicativo"
           },
           "meaning": {
-            "en": "A functor with two more operations, `of` and `map2`, that obey laws. One law is below.",
-            "es": "Un funtor con dos operaciones más, `of` y `map2`, que cumplen leyes. Una ley está abajo."
+            "en": "A functor that can also combine two containers with `map2` and wrap up a value with `of`. The next line is one of its laws.",
+            "es": "Un funtor que además sabe combinar dos contenedores con `map2` y envolver un valor con `of`. La siguiente línea es una de sus leyes."
           }
         },
         {
@@ -250,15 +250,15 @@
           },
           "formula": "map2(first)(x, of(u)) = x",
           "meaning": {
-            "en": "Here `first` keeps the first value. A constant that is always present changes nothing.",
-            "es": "Aquí `first` conserva el primer valor. Una constante que siempre está presente no cambia nada."
+            "en": "`first` keeps the first value and forgets the second. If the second is certainly there, you get back exactly what you had.",
+            "es": "`first` se queda con el primer valor y olvida el segundo. Si el segundo está seguro ahí, recuperas exactamente lo que tenías."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "A salary of 30000 euros and 10 years. Put both values in a container and use `map2`, or calculate first and then use `of`: the result is the same.",
-          "es": "Un salario de 30000 euros y 10 años. Pon los dos valores en un contenedor y usa `map2`, o calcula primero y después usa `of`: el resultado es el mismo."
+          "en": "A salary of 30000 euros and 10 years. Wrap up both values and use `map2`, or calculate first and wrap up the result. You arrive at the same place.",
+          "es": "Un salario de 30000 euros y 10 años. Envuelve los dos valores y usa `map2`, o calcula primero y envuelve el resultado. Llegas al mismo sitio."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -360,8 +360,8 @@
         },
         "check": {
           "question": {
-            "en": "The years are `none`. What does `map2(f)` give?",
-            "es": "Los años son `none`. ¿Qué da `map2(f)`?"
+            "en": "Now the years haven't arrived: `none`. What does `map2(f)` give?",
+            "es": "Ahora los años no han llegado: `none`. ¿Qué da `map2(f)`?"
           },
           "options": [
             {
@@ -371,8 +371,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "Zero is an amount. The rule says that there is no result.",
-                "es": "Cero es un importe. La regla dice que no hay resultado."
+                "en": "Zero would be an amount, and quite a sad one. The rule says that there's no result.",
+                "es": "Cero sería un importe, y bastante triste. La regla dice que no hay resultado."
               }
             },
             {
@@ -382,8 +382,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "`f` needs two values, so `map2` does not call it.",
-                "es": "`f` necesita dos valores, así que `map2` no la llama."
+                "en": "Right. `f` needs both, so `map2` doesn't even call it.",
+                "es": "Eso es. `f` necesita los dos, así que `map2` ni siquiera la llama."
               }
             }
           ]
@@ -392,21 +392,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "A lazy impostor",
+        "es": "Un impostor perezoso"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks the types of the two values and the type of the result. It accepts a wrong `map2` that always gives `none`.",
-          "es": "El compilador comprueba los tipos de los dos valores y el tipo del resultado. Acepta un `map2` incorrecto que da siempre `none`."
+          "en": "The compiler checks that the types fit. But there's a very lazy function of the right type, which always answers `none`, whatever you give it. The compiler thinks it's lovely.",
+          "es": "El compilador comprueba que los tipos encajen. Pero hay una función muy perezosa del tipo correcto que siempre responde `none`, le des lo que le des. Al compilador le parece estupenda."
         },
         {
-          "en": "The tests sample the four cases of present and missing values. They also test one law: to join with a constant value `of(u)`, and to keep the first value, changes nothing.",
-          "es": "Las pruebas muestrean los cuatro casos de valores presentes y ausentes. También prueban una ley: unir con un valor constante `of(u)` y conservar el primer valor no cambia nada."
+          "en": "So the tests have to do more. They try all four cases of there and not there, and they try the law from above. Combine something with a value that's certainly there, keep the first, and you should have what you had before. The lazy function fails at once.",
+          "es": "Así que las pruebas tienen que hacer más. Usan los cuatro casos de «está» y «no está», y prueban la ley de arriba. Combina algo con un valor que está seguro ahí, quédate con el primero, y deberías tener lo que tenías antes. La función perezosa falla enseguida."
         },
         {
-          "en": "A proof of this law has two cases. If `x` is `none`, `map2` gives `none`, which is `x`. If `x` is `some(a)`, both values are present, and the function gives `a`, so the result is `some(a)`. There is no other case, so the law is true for each `x`.",
-          "es": "La demostración de esta ley tiene dos casos. Si `x` es `none`, `map2` da `none`, que es `x`. Si `x` es `some(a)`, los dos valores están presentes, y la función da `a`, así que el resultado es `some(a)`. No hay otro caso, así que la ley es verdad para cada `x`."
+          "en": "And for every `x`? There are only two kinds. If `x` is `none`, then `map2` gives `none`, and that's `x`. If `x` is `some(a)`, both values are there, `first` keeps `a`, and you get `some(a)`, which is `x` again. That's all there is, so the law always holds.",
+          "es": "¿Y para cualquier `x`? Solo hay dos clases. Si `x` es `none`, entonces `map2` da `none`, que es `x`. Si `x` es `some(a)`, están los dos valores, `first` se queda con `a`, y obtienes `some(a)`, que otra vez es `x`. No hay más, así que la ley se cumple siempre."
         }
       ],
       "evidence": [
@@ -418,8 +418,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare an if in the rule with a function that joins two optional values.",
-      "es": "Continúa en pension-lab. Compara un if dentro de la regla con una función que une dos valores opcionales."
+      "en": "In `pension-lab`, take the question \"is it there?\" out of the formula.",
+      "es": "En `pension-lab`, saca de la fórmula la pregunta «¿está?»."
     },
     "steps": [
       {
@@ -427,7 +427,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -436,8 +436,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The check and the calculation are together.",
-          "es": "La comprobación y el cálculo están juntos."
+          "en": "The check and the formula live in the same function.",
+          "es": "La comprobación y la fórmula viven en la misma función."
         }
       },
       {
@@ -445,8 +445,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "`map2` receives a function and gives a function on two containers.",
-          "es": "`map2` recibe una función y da una función sobre dos contenedores."
+          "en": "`map2` takes a function and gives you back a function on two containers. See how `pension` is made in a single line, and how `map3` uses `map2` twice.",
+          "es": "`map2` recibe una función y te devuelve una función sobre dos contenedores. Mira cómo `pension` se hace en una sola línea y cómo `map3` usa `map2` dos veces."
         }
       },
       {
@@ -454,8 +454,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Two lines are expected errors. `lazy` compiles, and a test must find it.",
-          "es": "Dos líneas son errores esperados. `lazy` compila, y una prueba debe encontrarlo."
+          "en": "Two errors on purpose. Below them is the impostor, `lazy`, and it compiles.",
+          "es": "Dos errores a propósito. Debajo está el impostor, `lazy`, y compila."
         }
       },
       {
@@ -463,8 +463,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The third test finds the wrong function `lazy`.",
-          "es": "La tercera prueba encuentra la función incorrecta `lazy`."
+          "en": "The third test unmasks `lazy`.",
+          "es": "La tercera prueba desenmascara a `lazy`."
         }
       },
       {
@@ -472,8 +472,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -492,34 +492,34 @@
     {
       "id": "M25.L1.P1",
       "question": {
-        "en": "Which pair is independent? (a) The salary and the birth year of a member. (b) The number of an employer, and the rate that you read with this number.",
-        "es": "¿Qué par es independiente? (a) El salario y el año de nacimiento de un miembro. (b) El número de un empleador y la tasa que lees con ese número."
+        "en": "Which of these pairs are independent? (a) The salary and the birth year of a member. (b) The number of an employer, and the rate that you look up with that number.",
+        "es": "¿Cuál de estas parejas es independiente? (a) El salario y el año de nacimiento de un miembro. (b) El número de un empleador y la tasa que buscas con ese número."
       },
       "answer": {
-        "en": "Pair (a) is independent, so `map2` is sufficient. In (b), the second read needs the result of the first. This is a chain, and it needs the monad of module 26.",
-        "es": "El par (a) es independiente, así que `map2` es suficiente. En (b), la segunda lectura necesita el resultado de la primera. Es una cadena, y necesita la mónada del módulo 26."
+        "en": "(a) is: you can ask for either one first, so `map2` will do. In (b) you can't look up the rate before you have the number. That's a chain, one step after another, and for chains you need the monad from module 26.",
+        "es": "La (a): puedes pedir primero cualquiera de los dos, así que basta con `map2`. En (b) no puedes buscar la tasa antes de tener el número. Eso es una cadena, un paso detrás de otro, y para las cadenas necesitas la mónada del módulo 26."
       }
     },
     {
       "id": "M25.L1.P2",
       "question": {
-        "en": "How many results does `listMap2` give for a list of 3 and a list of 4? And for a list of 3 and an empty list?",
-        "es": "¿Cuántos resultados da `listMap2` con una lista de 3 y una lista de 4? ¿Y con una lista de 3 y una lista vacía?"
+        "en": "How many results does `listMap2` give for a list of 3 and a list of 4? And what if the second list is empty?",
+        "es": "¿Cuántos resultados da `listMap2` con una lista de 3 y una de 4? ¿Y si la segunda lista está vacía?"
       },
       "answer": {
-        "en": "It gives 3 × 4 = 12, and 3 × 0 = 0. The empty list is the \"missing value\" of lists: it removes all the results.",
-        "es": "Da 3 × 4 = 12, y 3 × 0 = 0. La lista vacía es el «valor que falta» de las listas: elimina todos los resultados."
+        "en": "3 × 4 = 12, and with an empty list 3 × 0 = 0. For lists, the empty one plays the part of \"missing\": if there's nothing on one side, there are no combinations at all.",
+        "es": "3 × 4 = 12, y con una lista vacía 3 × 0 = 0. En las listas, la vacía hace el papel de «falta»: si en un lado no hay nada, no hay ninguna combinación."
       }
     },
     {
       "id": "M25.L1.P3",
       "question": {
-        "en": "New fictional rule: \"The percentage also comes from an office, and it can be missing.\" Write the new calculation and the new `pension`.",
-        "es": "Regla ficticia nueva: «El porcentaje viene también de una oficina, y puede faltar». Escribe el cálculo nuevo y la nueva función `pension`."
+        "en": "A new fictional rule: \"The percentage also comes from an office, and it can be missing.\" Write the new formula and the new `pension`. Where do you have to think about missing values?",
+        "es": "Una nueva regla ficticia: «El porcentaje también viene de una oficina y puede faltar». Escribe la nueva fórmula y la nueva `pension`. ¿Dónde tienes que pensar en los valores que faltan?"
       },
       "answer": {
-        "en": "Write `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` and `const pension = map3(pensionOf)`. No check for missing values changes. The tests that use `pensionOf` or `pension` must change: give them the percentage as a third value. In the list test, give `listMap2` a function of two values, for example `(salary, years) => pensionOf(salary, years, 2)`. Then test one case for each missing value.",
-        "es": "Escribe `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` y `const pension = map3(pensionOf)`. No cambia ninguna comprobación de valores que faltan. Las pruebas que usan `pensionOf` o `pension` deben cambiar: dales el porcentaje como tercer valor. En la prueba de la lista, da a `listMap2` una función de dos valores, por ejemplo `(salary, years) => pensionOf(salary, years, 2)`. Después prueba un caso para cada valor que falta."
+        "en": "Nowhere. You write `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` and then `const pension = map3(pensionOf)`. The tests that use `pensionOf` or `pension` need the percentage as a third value. `listMap2` still wants a function of two, so give it `(salary, years) => pensionOf(salary, years, 2)`. And then, one test for each value that might be missing.",
+        "es": "En ningún sitio. Escribes `const pensionOf = (salary: number, years: number, percent: number): number => Math.floor((salary * years * percent) / 100)` y después `const pension = map3(pensionOf)`. Las pruebas que usan `pensionOf` o `pension` necesitan el porcentaje como tercer valor. `listMap2` sigue queriendo una función de dos, así que dale `(salary, years) => pensionOf(salary, years, 2)`. Y luego, una prueba por cada valor que podría faltar."
       }
     }
   ]

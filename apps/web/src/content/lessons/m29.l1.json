@@ -122,16 +122,16 @@
   },
   "objectives": [
     {
-      "en": "Describe one level of a formula with a type variable in the place of the parts.",
-      "es": "Describir un nivel de una fórmula con una variable de tipo en el lugar de las partes."
+      "en": "Describe a single level of a formula and leave its parts open.",
+      "es": "Describir un solo nivel de una fórmula y dejar abiertas sus partes."
     },
     {
-      "en": "Write a calculation as an algebra for one level.",
-      "es": "Escribir un cálculo como un álgebra de un nivel."
+      "en": "Write a calculation as an algebra, which only looks at one level.",
+      "es": "Escribir un cálculo como un álgebra, que solo mira un nivel."
     },
     {
-      "en": "Say when normal recursion is better.",
-      "es": "Decir cuándo es mejor la recursión normal."
+      "en": "Say when an ordinary recursive function is the better choice.",
+      "es": "Decir cuándo es mejor una función recursiva corriente."
     }
   ],
   "sections": [
@@ -142,38 +142,38 @@
       },
       "paragraphs": [
         {
-          "en": "The member wants a number. The auditor wants to read how you got it. The two of them ask about the same formula.",
-          "es": "El miembro quiere un número. La persona que audita quiere leer cómo lo obtuviste. Los dos preguntan por la misma fórmula."
+          "en": "\"How much do I get?\" asks the member, and wants to hear a number. \"How did you work that out?\" asks the auditor, and wants to read something. Both are asking about the same formula. If they get different answers, you've got a problem.",
+          "es": "«¿Cuánto cobro?», pregunta el miembro, y quiere oír un número. «¿Cómo han llegado a eso?», pregunta quien hace la auditoría, y quiere leer algo. Los dos preguntan por la misma fórmula. Si reciben respuestas distintas, tienes un problema."
         },
         {
           "en": "The rule (fictional): \"The office writes the pension of each plan as a formula. A formula is an amount in cents, the salary, the sum of two formulas, or a percentage of a formula. Calculate the pension of a member. Also show the formula as a text for the auditor.\"",
-          "es": "La regla (ficticia): «La oficina escribe la pensión de cada plan como una fórmula. Una fórmula es un importe en céntimos, el salario, la suma de dos fórmulas, o un porcentaje de una fórmula. Calcula la pensión de un miembro. Muestra también la fórmula como texto para el auditor»."
+          "es": "La regla (ficticia): «La oficina escribe la pensión de cada plan como una fórmula. Una fórmula es un importe en céntimos, el salario, la suma de dos fórmulas o un porcentaje de una fórmula. Calcula la pensión de un miembro. Muestra también la fórmula como texto para la auditoría»."
         },
         {
-          "en": "A part of a cent is removed at each percentage.",
-          "es": "En cada porcentaje se elimina la parte de un céntimo."
+          "en": "Look: \"the sum of two formulas\". A formula may have formulas inside, just as a company had companies in lesson 21.1. And whenever we take a percentage, we drop any part of a cent.",
+          "es": "Fíjate: «la suma de dos fórmulas». Una fórmula puede llevar fórmulas dentro, igual que una empresa tenía empresas en la lección 21.1. Y siempre que tomamos un porcentaje, quitamos la parte de céntimo que sobre."
         }
       ]
     },
     {
       "heading": {
-        "en": "One recursive function",
-        "es": "Una función recursiva"
+        "en": "A function that calls itself",
+        "es": "Una función que se llama a sí misma"
       },
       "paragraphs": [
         {
-          "en": "The simple solution is one recursive function with a `switch`: `simplePay(formula, salary)`. For one calculation it is the best solution. Everybody can read it.",
-          "es": "La solución simple es una función recursiva con un `switch`: `simplePay(formula, salary)`. Con un solo cálculo es la mejor solución. Todas las personas pueden leerla."
+          "en": "`simplePay(formula, salary)` has a `switch` with four cases, and for the inner formulas it calls itself. Anybody can read that. If you only need the payment, please write it like this and leave it alone.",
+          "es": "`simplePay(formula, salary)` tiene un `switch` con cuatro casos, y para las fórmulas de dentro se llama a sí misma. Eso lo puede leer cualquiera. Si solo necesitas el pago, por favor, escríbelo así y no lo toques."
         },
         {
-          "en": "The text for the auditor needs a second recursive function, and a third report needs a third one. Each function calls itself in the same places. If one forgets a part, the auditor sees a formula that is different from the payment.",
-          "es": "El texto del auditor necesita una segunda función recursiva, y un tercer informe necesita una tercera. Cada función se llama a sí misma en los mismos lugares. Si una olvida una parte, el auditor ve una fórmula distinta del pago."
+          "en": "For the auditor's text you need a second function, for the next report a third. Each has the same four cases and calls itself in the same places. And if one of them forgets something, a bracket perhaps, the auditor reads a formula that isn't the one that was paid.",
+          "es": "Para el texto de la auditoría necesitas una segunda función, y para el siguiente informe, una tercera. Cada una tiene los mismos cuatro casos y se llama a sí misma en los mismos sitios. Y si una olvida algo, quizá un paréntesis, en la auditoría leen una fórmula que no es la que se ha pagado."
         }
       ],
       "predict": {
         "question": {
-          "en": "The function for the auditor forgets the parentheses. It writes `50% of 50000 + 20% of salary`, but the formula is 50% of the sum. The auditor calculates from the text. What does the auditor get?",
-          "es": "La función para el auditor olvida los paréntesis. Escribe `50% of 50000 + 20% of salary`, pero la fórmula es el 50% de la suma. El auditor calcula a partir del texto. ¿Qué obtiene?"
+          "en": "That's just what happens: the brackets are missing. The text says `50% of 50000 + 20% of salary`, but the formula meant 50% of the whole sum. The auditor calculates from the text. What do they get?",
+          "es": "Es justo lo que pasa: faltan los paréntesis. El texto dice `50% of 50000 + 20% of salary`, pero la fórmula quería decir el 50 % de toda la suma. En la auditoría calculan a partir del texto. ¿Qué les sale?"
         },
         "options": [
           {
@@ -183,30 +183,30 @@
             },
             "correct": false,
             "feedback": {
-              "en": "In the formula, the 50% applies to the two parts. In the text, it applies only to 50000.",
-              "es": "En la fórmula, el 50% se aplica a las dos partes. En el texto, se aplica solo a 50000."
+              "en": "In the formula, both parts are halved. In the text, only the 50000 are.",
+              "es": "En la fórmula se reducen a la mitad las dos partes. En el texto, solo los 50000."
             }
           },
           {
             "text": {
-              "en": "A larger pension",
-              "es": "Una pensión mayor"
+              "en": "A larger one",
+              "es": "Una más grande"
             },
             "correct": true,
             "feedback": {
-              "en": "The second part is not divided by 2 any more. The payment is correct, but the text describes a different formula.",
-              "es": "La segunda parte ya no se divide por 2. El pago es correcto, pero el texto describe una fórmula distinta."
+              "en": "Right. The second part isn't halved any more. The payment was correct all along, but the text describes another formula.",
+              "es": "Eso es. La segunda parte ya no se divide entre 2. El pago estaba bien desde el principio, pero el texto describe otra fórmula."
             }
           },
           {
             "text": {
-              "en": "A smaller pension",
-              "es": "Una pensión menor"
+              "en": "A smaller one",
+              "es": "Una más pequeña"
             },
             "correct": false,
             "feedback": {
-              "en": "One part stays the same, and the other part is two times as large.",
-              "es": "Una parte queda igual, y la otra parte es el doble de grande."
+              "en": "Look at the parts: one stays the same, and the other is now twice as large.",
+              "es": "Mira las partes: una se queda igual, y la otra es ahora el doble de grande."
             }
           }
         ]
@@ -214,21 +214,21 @@
     },
     {
       "heading": {
-        "en": "Algebra and catamorphism",
-        "es": "Álgebra y catamorfismo"
+        "en": "One level, with holes in it",
+        "es": "Un nivel con huecos"
       },
       "paragraphs": [
         {
-          "en": "Take the type of a formula, and put a type variable `R` in the place of each inner formula. The result is `Level<R>`: one level only. `mapLevel` changes the parts and keeps the level. So `Level` is a functor (module 23).",
-          "es": "Toma el tipo de una fórmula y pon una variable de tipo `R` en el lugar de cada fórmula interior. El resultado es `Level<R>`: un solo nivel. `mapLevel` cambia las partes y conserva el nivel. Por eso `Level` es un funtor (módulo 23)."
+          "en": "Take a formula and cover up everything that's inside another formula. What you see then is a single level: \"a sum of ▢ and ▢\", or \"20% of ▢\". As a type that's `Level<R>`, where `R` stands for whatever is in the holes. You can change what's in the holes and leave the level as it is, with `mapLevel`. So `Level` is a functor, and you've known about those since module 23.",
+          "es": "Toma una fórmula y tapa todo lo que esté dentro de otra fórmula. Lo que ves entonces es un solo nivel: «una suma de ▢ y ▢», o «el 20 % de ▢». Como tipo es `Level<R>`, donde `R` representa lo que haya en los huecos. Puedes cambiar lo que hay en los huecos y dejar el nivel como está, con `mapLevel`. Así que `Level` es un funtor, y de esos sabes desde el módulo 23."
         },
         {
-          "en": "An algebra receives one level whose parts are already results, and gives the result of this level. It has no recursion.",
-          "es": "Un álgebra recibe un nivel cuyas partes son ya resultados, y da el resultado de ese nivel. No tiene recursión."
+          "en": "Now suppose that somebody has already worked out what goes in the holes, and it's numbers. Then what's left for you? Hardly anything: \"a sum of 300 and 200\" is 500. A function that does this, from one level with finished results to one result, is called an **algebra**. Look at `pay`: it doesn't call itself anywhere.",
+          "es": "Supón ahora que alguien ya ha calculado lo que va en los huecos, y que son números. ¿Qué te queda a ti? Casi nada: «una suma de 300 y 200» es 500. Una función que hace esto, de un nivel con resultados ya terminados a un solo resultado, se llama **álgebra**. Mira `pay`: no se llama a sí misma en ningún sitio."
         },
         {
-          "en": "A formula contains levels in levels: `interface Formula { level: Level<Formula> }`. This is the fixed point of `Level`. The function `cata` contains the only recursion: first the results of the parts, and then the algebra. The payment and the text are two algebras for the same `cata`.",
-          "es": "Una fórmula contiene niveles dentro de niveles: `interface Formula { level: Level<Formula> }`. Es el punto fijo de `Level`. La función `cata` contiene la única recursión: primero los resultados de las partes, y después el álgebra. El pago y el texto son dos álgebras del mismo `cata`."
+          "en": "But somebody has to do the walking, and that's `cata`. It opens the formula, gets the results of the parts by calling itself, puts them into the holes and asks the algebra. It's called a **catamorphism**. The word is Greek, and the idea is the fold of module 21. The payment and the text are now two small algebras, and there's only one walk. So they can't disagree about where the parts are.",
+          "es": "Pero alguien tiene que hacer el recorrido, y eso es `cata`. Abre la fórmula, consigue los resultados de las partes llamándose a sí misma, los mete en los huecos y pregunta al álgebra. Se llama **catamorfismo**. La palabra es griega, y la idea es el pliegue del módulo 21. El pago y el texto son ahora dos álgebras pequeñas, y hay un solo recorrido. Así que no pueden discrepar sobre dónde están las partes."
         }
       ],
       "statements": [
@@ -240,8 +240,8 @@
           },
           "formula": "algebra : Level<R> → R",
           "meaning": {
-            "en": "The result of one level, when the results of its parts are known.",
-            "es": "El resultado de un nivel, cuando se conocen los resultados de sus partes."
+            "en": "If you know the results of the parts, what's the result of this level?",
+            "es": "Si conoces los resultados de las partes, ¿cuál es el resultado de este nivel?"
           }
         },
         {
@@ -252,15 +252,15 @@
           },
           "formula": "cata(algebra)(formula) = algebra(mapLevel(formula.level, cata(algebra)))",
           "meaning": {
-            "en": "First the results of the parts, and then the algebra.",
-            "es": "Primero los resultados de las partes, y después el álgebra."
+            "en": "First get the results of all the parts, then ask the algebra.",
+            "es": "Consigue primero los resultados de todas las partes y pregunta después al álgebra."
           }
         }
       ],
       "figure": {
         "caption": {
-          "en": "A salary of 3000000 cents. Path 1 opens one level, gets the results of the parts, and then the algebra `pay` calculates this level.",
-          "es": "Un salario de 3000000 céntimos. El camino 1 abre un nivel, obtiene los resultados de las partes, y después el álgebra `pay` calcula este nivel."
+          "en": "The salary is 3000000 cents. Path 1 opens one level, puts the results into the holes, and lets the algebra `pay` do the rest.",
+          "es": "El salario es de 3000000 céntimos. El camino 1 abre un nivel, mete los resultados en los huecos y deja el resto al álgebra `pay`."
         },
         "diagram": {
           "schemaVersion": 1,
@@ -358,8 +358,8 @@
         },
         "check": {
           "question": {
-            "en": "You want text in the place of a payment. What do you change?",
-            "es": "Quieres un texto en lugar de un pago. ¿Qué cambias?"
+            "en": "Now you want the text for the auditor and not the payment. What do you exchange?",
+            "es": "Ahora quieres el texto para la auditoría, y no el pago. ¿Qué cambias?"
           },
           "options": [
             {
@@ -369,8 +369,8 @@
               },
               "correct": false,
               "feedback": {
-                "en": "`cata` works for each algebra. It stays the same.",
-                "es": "`cata` funciona con cada álgebra. Sigue igual."
+                "en": "`cata` doesn't care what the results are. It works for every algebra.",
+                "es": "A `cata` le da igual qué sean los resultados. Sirve para cualquier álgebra."
               }
             },
             {
@@ -380,8 +380,8 @@
               },
               "correct": true,
               "feedback": {
-                "en": "The algebra says what one level means. The recursion does not change.",
-                "es": "El álgebra dice qué significa un nivel. La recursión no cambia."
+                "en": "Right. The algebra says what one level means. How you get to the parts stays the same.",
+                "es": "Eso es. El álgebra dice qué significa un nivel. La manera de llegar a las partes no cambia."
               }
             }
           ]
@@ -402,21 +402,21 @@
     },
     {
       "heading": {
-        "en": "What each check shows",
-        "es": "Qué muestra cada comprobación"
+        "en": "You can't forget a part",
+        "es": "No puedes olvidar una parte"
       },
       "paragraphs": [
         {
-          "en": "The compiler checks that each algebra handles the four kinds of level. In an algebra, the parts have the type `number` or `string`, so you cannot forget to calculate them.",
-          "es": "El compilador comprueba que cada álgebra trate las cuatro clases de nivel. En un álgebra, las partes tienen el tipo `number` o `string`, así que no puedes olvidar calcularlas."
+          "en": "The compiler makes sure that each algebra has an answer for all four kinds of level. And here's something subtle: in an algebra, the parts already are numbers, or texts. You couldn't forget to work them out if you tried.",
+          "es": "El compilador se asegura de que cada álgebra tenga respuesta para las cuatro clases de nivel. Y hay un detalle sutil: en un álgebra, las partes ya son números, o textos. No podrías olvidarte de calcularlas ni queriendo."
         },
         {
-          "en": "The tests sample each kind of level and one formula with three levels. They compare the payment with the simple solution.",
-          "es": "Las pruebas muestrean cada clase de nivel y una fórmula con tres niveles. Comparan el pago con la solución simple."
+          "en": "The tests try each kind of level and a formula with three levels, and compare the payment with `simplePay`.",
+          "es": "Las pruebas usan cada clase de nivel y una fórmula de tres niveles, y comparan el pago con `simplePay`."
         },
         {
-          "en": "The proof that `cata(pay)` is equal to `simplePay` is an induction on the formula. For an amount or the salary, the two functions read the same value. For a sum or a percentage, assume that the two agree on the parts. Then they do the same operation on equal numbers.",
-          "es": "La demostración de que `cata(pay)` es igual a `simplePay` es una inducción sobre la fórmula. En un importe o en el salario, las dos funciones leen el mismo valor. En una suma o un porcentaje, supón que las dos coinciden en las partes. Entonces hacen la misma operación con números iguales."
+          "en": "Are the two really always the same? Climb up the formula, as we did with the companies. For an amount and for the salary, both simply read the same value. Now take a sum or a percentage, and suppose that both agree about the parts. Then they do the same calculation with the same numbers. So they agree about this level too, and the next, and all the way up.",
+          "es": "¿De verdad son siempre iguales? Sube por la fórmula, como hicimos con las empresas. Con un importe y con el salario, las dos leen simplemente el mismo valor. Toma ahora una suma o un porcentaje y supón que las dos coinciden en las partes. Entonces hacen el mismo cálculo con los mismos números. Así que coinciden también en este nivel, y en el siguiente, y así hasta arriba."
         }
       ],
       "evidence": [
@@ -428,8 +428,8 @@
   ],
   "example": {
     "intro": {
-      "en": "Continue in pension-lab. Compare a recursive function with an algebra.",
-      "es": "Continúa en pension-lab. Compara una función recursiva con un álgebra."
+      "en": "In `pension-lab`, give one formula two meanings.",
+      "es": "En `pension-lab`, dale dos significados a una misma fórmula."
     },
     "steps": [
       {
@@ -437,7 +437,7 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Enters the project folder.",
+          "en": "Go into the project folder.",
           "es": "Entra en la carpeta del proyecto."
         }
       },
@@ -446,8 +446,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The function calls itself for each inner formula.",
-          "es": "La función se llama a sí misma en cada fórmula interior."
+          "en": "At the top is `Level<R>`, the level with the holes. In a `Formula`, there are formulas in the holes again.",
+          "es": "Arriba está `Level<R>`, el nivel con los huecos. En una `Formula`, en los huecos hay otra vez fórmulas."
         }
       },
       {
@@ -455,8 +455,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "Only `cata` is recursive. The last lines make formulas.",
-          "es": "Solo `cata` es recursiva. Las últimas líneas crean fórmulas."
+          "en": "Look for the recursion: it's in `cata`, and nowhere else. The last lines are only there so that you can write formulas comfortably.",
+          "es": "Busca la recursión: está en `cata`, y en ningún otro sitio. Las últimas líneas solo están para que puedas escribir fórmulas con comodidad."
         }
       },
       {
@@ -464,8 +464,8 @@
         "language": "typescript",
         "kind": "code",
         "comment": {
-          "en": "The two marked lines are expected errors.",
-          "es": "Las dos líneas marcadas son errores esperados."
+          "en": "Two errors on purpose: a text where a number should be, and an algebra that has forgotten the percentage.",
+          "es": "Dos errores a propósito: un texto donde debería haber un número y un álgebra que ha olvidado el porcentaje."
         }
       },
       {
@@ -473,8 +473,8 @@
         "language": "javascript",
         "kind": "code",
         "comment": {
-          "en": "The same formula gives a number and a text.",
-          "es": "La misma fórmula da un número y un texto."
+          "en": "The last test reads the formula as the auditor does. The brackets are there.",
+          "es": "La última prueba lee la fórmula como lo haría la auditoría. Los paréntesis están."
         }
       },
       {
@@ -482,8 +482,8 @@
         "language": "bash",
         "kind": "command",
         "comment": {
-          "en": "Checks the types and writes dist. A clean run prints nothing and exits with code 0.",
-          "es": "Comprueba los tipos y escribe dist. Una ejecución limpia no muestra nada y termina con código 0."
+          "en": "Checks the types and writes the result in dist. If everything is fine it prints nothing and exits with code 0.",
+          "es": "Comprueba los tipos y escribe el resultado en dist. Si todo va bien, no muestra nada y termina con código 0."
         }
       },
       {
@@ -502,34 +502,34 @@
     {
       "id": "M29.L1.P1",
       "question": {
-        "en": "In an algebra for the text, what is the type of `level.left` when the level is a sum? What is it in `simplePay`?",
-        "es": "En el álgebra del texto, ¿cuál es el tipo de `level.left` cuando el nivel es una suma? ¿Cuál es en `simplePay`?"
+        "en": "You're writing the algebra for the text, and the level is a sum. What type does `level.left` have? And in `simplePay`?",
+        "es": "Estás escribiendo el álgebra del texto, y el nivel es una suma. ¿Qué tipo tiene `level.left`? ¿Y en `simplePay`?"
       },
       "answer": {
-        "en": "In the algebra it is `string`: the part is already a result. In `simplePay` it is `Formula`, so the function must call itself.",
-        "es": "En el álgebra es `string`: la parte es ya un resultado. En `simplePay` es `Formula`, así que la función debe llamarse a sí misma."
+        "en": "In the algebra it's a `string`, a part that's already finished. In `simplePay` it's a `Formula`, so the function still has work to do and calls itself.",
+        "es": "En el álgebra es un `string`, una parte ya terminada. En `simplePay` es una `Formula`, así que a la función le queda trabajo y se llama a sí misma."
       }
     },
     {
       "id": "M29.L1.P2",
       "question": {
-        "en": "Write an algebra that counts the places where the salary is used. What is the result for `sum(salary, percent(20, salary))`?",
-        "es": "Escribe un álgebra que cuente los lugares donde se usa el salario. ¿Cuál es el resultado de `sum(salary, percent(20, salary))`?"
+        "en": "How many times does a formula use the salary? Write an algebra for this question. What does it say about `sum(salary, percent(20, salary))`?",
+        "es": "¿Cuántas veces usa una fórmula el salario? Escribe un álgebra para esta pregunta. ¿Qué dice de `sum(salary, percent(20, salary))`?"
       },
       "answer": {
-        "en": "An amount gives 0, the salary gives 1, a sum gives `left + right`, and a percentage gives `of`. The result is 2.",
-        "es": "Un importe da 0, el salario da 1, una suma da `left + right`, y un porcentaje da `of`. El resultado es 2."
+        "en": "An amount says 0, and the salary says 1. A sum says `left + right`, and a percentage just passes on `of`. For this formula you get 2. Four short lines, and not a word about how to walk through the formula.",
+        "es": "Un importe dice 0, y el salario dice 1. Una suma dice `left + right`, y un porcentaje simplemente pasa `of`. Con esta fórmula obtienes 2. Cuatro líneas cortas, y ni una palabra sobre cómo recorrer la fórmula."
       }
     },
     {
       "id": "M29.L1.P3",
       "question": {
-        "en": "New fictional rule: \"A formula can also be the smaller of two formulas.\" Which places does the compiler show you? Which function has recursion that you must change?",
-        "es": "Regla ficticia nueva: «Una fórmula puede ser también la menor de dos fórmulas». ¿Qué lugares te muestra el compilador? ¿Qué función con recursión debes cambiar?"
+        "en": "A new fictional rule: \"A formula can also be the smaller of two formulas.\" You add this to the type. Where does the compiler send you? And which function with recursion do you have to change?",
+        "es": "Una nueva regla ficticia: «Una fórmula también puede ser la menor de dos fórmulas». Lo añades al tipo. ¿Adónde te manda el compilador? ¿Y qué función con recursión tienes que cambiar?"
       },
       "answer": {
-        "en": "Add `{ kind: 'min', left: R, right: R }` to `Level`. The compiler reports TS2366 in `simplePay`, `mapLevel`, `pay` and `show`. In `pay` the new case is `Math.min(level.left, level.right)`. `cata` does not change. Of the functions with recursion, only `simplePay` changes.",
-        "es": "Añade `{ kind: 'min', left: R, right: R }` a `Level`. El compilador informa de TS2366 en `simplePay`, `mapLevel`, `pay` y `show`. En `pay` el caso nuevo es `Math.min(level.left, level.right)`. `cata` no cambia. De las funciones con recursión, solo cambia `simplePay`."
+        "en": "Once `Level` has `{ kind: 'min', left: R, right: R }`, you get TS2366 in `simplePay`, `mapLevel`, `pay` and `show`, because each of them has a case without an answer. In `pay`, it's `Math.min(level.left, level.right)`. You don't touch `cata`. The only function with recursion that has to change is the old `simplePay`.",
+        "es": "En cuanto `Level` tiene `{ kind: 'min', left: R, right: R }`, aparece TS2366 en `simplePay`, `mapLevel`, `pay` y `show`, porque a cada una le falta la respuesta de un caso. En `pay` es `Math.min(level.left, level.right)`. A `cata` no la tocas. La única función con recursión que tiene que cambiar es la vieja `simplePay`."
       }
     }
   ]

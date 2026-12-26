@@ -5694,16 +5694,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"The refund is the premium minus the used part. Each number comes from a different office and can be missing.\" Write `Option<A>`, `of` and `map2`. Write the calculation as a normal function, and make the refund function with `map2`. Give the result when the used part is missing.",
-        "es": "Regla ficticia: «El reembolso es la prima menos la parte usada. Cada número viene de una oficina distinta y puede faltar». Escribe `Option<A>`, `of` y `map2`. Escribe el cálculo como una función normal y crea la función de reembolso con `map2`. Da el resultado cuando falta la parte usada."
+        "en": "A fictional rule says: \"The refund is the premium minus the used part. Each number comes from a different office and can be missing.\" Write `Option<A>`, `of` and `map2`. Then write the formula as an ordinary function, and let `map2` make the refund out of it. What do you get when the used part hasn't arrived?",
+        "es": "Una regla ficticia dice: «El reembolso es la prima menos la parte usada. Cada número viene de una oficina distinta y puede faltar». Escribe `Option<A>`, `of` y `map2`. Escribe después la fórmula como una función corriente y deja que `map2` haga con ella el reembolso. ¿Qué obtienes cuando la parte usada no ha llegado?"
       },
       "solution": {
-        "en": "`const refundOf = (premium: number, used: number) => premium - used` and `const refund = map2(refundOf)`. `map2(f)(x, y)` gives `of(f(x.value, y.value))` when the two values are present, and `none` in the other three cases. If the used part is missing, the result is `none`. It is not the premium.",
-        "es": "`const refundOf = (premium: number, used: number) => premium - used` y `const refund = map2(refundOf)`. `map2(f)(x, y)` da `of(f(x.value, y.value))` cuando los dos valores están presentes, y `none` en los otros tres casos. Si falta la parte usada, el resultado es `none`. No es la prima."
+        "en": "The formula is `const refundOf = (premium: number, used: number) => premium - used`, and the refund is `const refund = map2(refundOf)`. If both values are there, `map2(f)(x, y)` gives `of(f(x.value, y.value))`. In the other three cases it gives `none`. If the used part hasn't arrived, we simply don't know the refund. Paying out the whole premium would be a guess, and a dear one.",
+        "es": "La fórmula es `const refundOf = (premium: number, used: number) => premium - used`, y el reembolso es `const refund = map2(refundOf)`. Si están los dos valores, `map2(f)(x, y)` da `of(f(x.value, y.value))`. En los otros tres casos da `none`. Si la parte usada no ha llegado, sencillamente no sabemos cuánto es el reembolso. Pagar la prima entera sería adivinar, y saldría caro."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the two cases of `Option`. Gives a value only when the two are present. Keeps the calculation free of missing values. Gives `none` and not 0 or the premium.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe los dos casos de `Option`. Da un valor solo cuando los dos están presentes. Mantiene el cálculo libre de valores que faltan. Da `none` y no 0 ni la prima."
+        "en": "A complete answer does four things. You write `Option` with its two cases. You let `map2` give a value only if nothing is missing. You keep every question about missing values out of the formula. You don't put a 0 or the whole premium where there's no result.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes `Option` con sus dos casos. Haces que `map2` dé un valor solo si no falta nada. Dejas fuera de la fórmula toda pregunta sobre valores que faltan. No pones un 0 ni la prima entera donde no hay resultado."
       },
       "fixtures": [
         "M25-REFUND-PRESENT",
@@ -5711,8 +5711,8 @@
       ],
       "hints": [
         {
-          "en": "A missing number is not 0.",
-          "es": "Un número que falta no es 0."
+          "en": "Is \"I don't know\" the same as 0?",
+          "es": "¿Es «no lo sé» lo mismo que 0?"
         }
       ]
     },
@@ -5738,16 +5738,16 @@
       ],
       "difficulty": 2,
       "prompt": {
-        "en": "Fictional rule: \"Show the contribution for each salary and each rate.\" The salaries are 1000, 2000 and 3000 cents, and the rates are 5 and 10 percent. Write `listMap2` with `flatMap` and `map`. Give the full list, first by salary and then by rate. Say what occurs when the list of rates is empty.",
-        "es": "Regla ficticia: «Muestra la contribución para cada salario y cada tasa». Los salarios son 1000, 2000 y 3000 céntimos, y las tasas son 5 y 10 por ciento. Escribe `listMap2` con `flatMap` y `map`. Da la lista completa, primero por salario y después por tasa. Di qué ocurre cuando la lista de tasas está vacía."
+        "en": "A fictional rule says: \"Show the contribution for each salary and each rate.\" The salaries are 1000, 2000 and 3000 cents, and the rates are 5 and 10 percent. Write `listMap2` with `flatMap` and `map`, and write out the whole list, first by salary and then by rate. What happens if somebody gives you no rates at all?",
+        "es": "Una regla ficticia dice: «Muestra la aportación para cada salario y cada tasa». Los salarios son 1000, 2000 y 3000 céntimos, y las tasas son del 5 y del 10 por ciento. Escribe `listMap2` con `flatMap` y `map`, y escribe la lista entera, primero por salario y después por tasa. ¿Qué pasa si alguien no te da ninguna tasa?"
       },
       "solution": {
-        "en": "`listMap2(f)(xs, ys)` is `xs.flatMap((a) => ys.map((b) => f(a, b)))`. The list is `[50, 100, 100, 200, 150, 300]`. It has 3 × 2 = 6 results. With no rates, it has 3 × 0 = 0 results.",
-        "es": "`listMap2(f)(xs, ys)` es `xs.flatMap((a) => ys.map((b) => f(a, b)))`. La lista es `[50, 100, 100, 200, 150, 300]`. Tiene 3 × 2 = 6 resultados. Sin tasas, tiene 3 × 0 = 0 resultados."
+        "en": "`listMap2(f)(xs, ys)` is `xs.flatMap((a) => ys.map((b) => f(a, b)))`. Here that gives `[50, 100, 100, 200, 150, 300]`, which is 3 × 2 = 6 results. Without any rates you get 3 × 0 = 0 results, an empty list. No error, just nothing to show.",
+        "es": "`listMap2(f)(xs, ys)` es `xs.flatMap((a) => ys.map((b) => f(a, b)))`. Aquí da `[50, 100, 100, 200, 150, 300]`, que son 3 × 2 = 6 resultados. Sin ninguna tasa salen 3 × 0 = 0 resultados, una lista vacía. Ningún error, simplemente nada que mostrar."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the two loops with list functions. Keeps the order of the rule. Calculates the number of results as a product. Gives an empty list for no rates.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe los dos bucles con funciones de lista. Conserva el orden de la regla. Calcula el número de resultados como un producto. Da una lista vacía sin tasas."
+        "en": "A complete answer does four things. You put one list function inside the other. You write the results in the order that the rule asks for. You get the number of results by multiplying. You say what happens without any rates.",
+        "es": "Una respuesta completa hace cuatro cosas. Metes una función de lista dentro de la otra. Escribes los resultados en el orden que pide la regla. Obtienes el número de resultados multiplicando. Dices qué pasa sin ninguna tasa."
       },
       "fixtures": [
         "M25-SCENARIO-COUNT",
@@ -5755,8 +5755,8 @@
       ],
       "hints": [
         {
-          "en": "The number of results is a product.",
-          "es": "El número de resultados es un producto."
+          "en": "Take the first salary and go through all the rates. Then take the next one.",
+          "es": "Toma el primer salario y recorre todas las tasas. Después, el siguiente."
         }
       ]
     },
@@ -5782,16 +5782,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A bank form has a country, an account and an amount. The country must be in a list. The amount must be more than 0. The format of the account depends on the country. Show the errors of the country and of the amount together. Check the account only when the country is correct.\" Say which checks are independent and which check is a chain. Write the plan of the code with `both` and `then`.",
-        "es": "Regla ficticia: «Un formulario bancario tiene un país, una cuenta y un importe. El país debe estar en una lista. El importe debe ser mayor que 0. El formato de la cuenta depende del país. Muestra juntos los errores del país y del importe. Comprueba la cuenta solo cuando el país es correcto». Di qué comprobaciones son independientes y cuál es una cadena. Escribe el plan del código con `both` y `then`."
+        "en": "A fictional rule says: \"A bank form has a country, an account and an amount. The country must be in a list. The amount must be more than 0. The format of the account depends on the country. Show the errors of the country and of the amount together. Check the account only when the country is correct.\" Which checks can stand side by side, and which one has to wait? Sketch the code with `both` and `then`.",
+        "es": "Una regla ficticia dice: «Un formulario bancario tiene un país, una cuenta y un importe. El país debe estar en una lista. El importe debe ser mayor que 0. El formato de la cuenta depende del país. Muestra juntos los errores del país y del importe. Comprueba la cuenta solo cuando el país sea correcto». ¿Qué comprobaciones pueden ir una al lado de otra y cuál tiene que esperar? Esboza el código con `both` y `then`."
       },
       "solution": {
-        "en": "The account depends on the country, so it is a chain: `then(country(form), (c) => account(c, form))`. The amount is independent of this chain. The plan is `both(then(country(form), (c) => account(c, form)), amount(form))`. A wrong country and a wrong amount give two errors, and the account is not checked.",
-        "es": "La cuenta depende del país, así que es una cadena: `then(country(form), (c) => account(c, form))`. El importe es independiente de esta cadena. El plan es `both(then(country(form), (c) => account(c, form)), amount(form))`. Un país incorrecto y un importe incorrecto dan dos errores, y la cuenta no se comprueba."
+        "en": "The account has to wait for the country: `then(country(form), (c) => account(c, form))`. The amount needs neither of them, so it stands beside this chain: `both(then(country(form), (c) => account(c, form)), amount(form))`. If the country and the amount are wrong, you see both errors, and the account isn't even looked at.",
+        "es": "La cuenta tiene que esperar al país: `then(country(form), (c) => account(c, form))`. El importe no necesita a ninguno de los dos, así que va al lado de esa cadena: `both(then(country(form), (c) => account(c, form)), amount(form))`. Si el país y el importe están mal, ves los dos errores, y la cuenta ni se mira."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Uses `then` for the account. Uses `both` for the amount. Collects the errors of the country and the amount. Gives the dependence as the reason.",
-        "es": "Una respuesta completa cumple cuatro criterios. Usa `then` para la cuenta. Usa `both` para el importe. Reúne los errores del país y del importe. Da la dependencia como razón."
+        "en": "A complete answer does four things. You make the account wait for the country, with `then`. You put the amount beside them, with `both`. You show the errors of the country and the amount together. You give the reason: who needs whose result.",
+        "es": "Una respuesta completa hace cuatro cosas. Haces que la cuenta espere al país, con `then`. Pones el importe al lado, con `both`. Muestras juntos los errores del país y del importe. Das la razón: quién necesita el resultado de quién."
       },
       "fixtures": [
         "M25-BANK-FORM-ERROR-COUNT",
@@ -5799,8 +5799,8 @@
       ],
       "hints": [
         {
-          "en": "Which check needs a result of another check?",
-          "es": "¿Qué comprobación necesita un resultado de otra?"
+          "en": "Which check would be at a loss without the result of another?",
+          "es": "¿Qué comprobación no sabría qué hacer sin el resultado de otra?"
         }
       ]
     },
@@ -5826,16 +5826,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Let `Checked<A>` be `{ ok: true; value: A }` or `{ ok: false; errors: string[] }`. Write `both(x, y)`, which keeps all the errors, first those of `x`. Compare `both(both(a, b), c)` with `both(a, both(b, c))` when `a` has the error `A`, `b` is correct and `c` has the errors `C1` and `C2`. Say which property of the join of lists you use.",
-        "es": "Sea `Checked<A>` `{ ok: true; value: A }` o `{ ok: false; errors: string[] }`. Escribe `both(x, y)`, que conserva todos los errores, primero los de `x`. Compara `both(both(a, b), c)` con `both(a, both(b, c))` cuando `a` tiene el error `A`, `b` es correcto y `c` tiene los errores `C1` y `C2`. Di qué propiedad de la unión de listas usas."
+        "en": "A `Checked<A>` is `{ ok: true; value: A }` or `{ ok: false; errors: string[] }`. Write `both(x, y)` so that it keeps all the errors, those of `x` first. Now `a` has the error `A`, `b` is fine, and `c` has the errors `C1` and `C2`. Compare `both(both(a, b), c)` with `both(a, both(b, c))`. What is it about joining lists that makes them agree?",
+        "es": "Un `Checked<A>` es `{ ok: true; value: A }` o `{ ok: false; errors: string[] }`. Escribe `both(x, y)` de modo que conserve todos los errores, primero los de `x`. Ahora `a` tiene el error `A`, `b` está bien, y `c` tiene los errores `C1` y `C2`. Compara `both(both(a, b), c)` con `both(a, both(b, c))`. ¿Qué tiene el juntar listas para que coincidan?"
       },
       "solution": {
-        "en": "If the two are correct, give the pair. If not, give `[...errorsOf(x), ...errorsOf(y)]`, where a correct value has the empty list. The two groups give `['A', 'C1', 'C2']`. The join of lists is associative, and the empty list is its identity.",
-        "es": "Si los dos son correctos, da el par. Si no, da `[...errorsOf(x), ...errorsOf(y)]`, donde un valor correcto tiene la lista vacía. Los dos grupos dan `['A', 'C1', 'C2']`. La unión de listas es asociativa, y la lista vacía es su identidad."
+        "en": "If both are fine, give the pair. Otherwise give `[...errorsOf(x), ...errorsOf(y)]`, where something that's fine brings an empty list. Wherever you put the brackets, you get `['A', 'C1', 'C2']`. That's because joining lists is associative, and the empty list of `b` changes nothing: it's the identity.",
+        "es": "Si los dos están bien, da la pareja. Si no, da `[...errorsOf(x), ...errorsOf(y)]`, donde lo que está bien trae una lista vacía. Pongas donde pongas los paréntesis, obtienes `['A', 'C1', 'C2']`. Es porque juntar listas es asociativo, y la lista vacía de `b` no cambia nada: es la identidad."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the pair for two correct values. Keeps the errors of the two. Calculates the two groups. Names associativity.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da el par con dos valores correctos. Conserva los errores de los dos. Calcula los dos grupos. Nombra la asociatividad."
+        "en": "A complete answer does four things. You give the pair when nothing is wrong. You keep the errors of either side. You work out both ways of putting the brackets. You name the property that makes them agree.",
+        "es": "Una respuesta completa hace cuatro cosas. Das la pareja cuando nada está mal. Conservas los errores de los dos lados. Calculas las dos maneras de poner los paréntesis. Nombras la propiedad que hace que coincidan."
       },
       "fixtures": [
         "M25-BOTH-ERRORS-COUNT",
@@ -5843,8 +5843,8 @@
       ],
       "hints": [
         {
-          "en": "Write the list of errors for each inner group first.",
-          "es": "Escribe primero la lista de errores de cada grupo interior."
+          "en": "Work out the inner `both` first and write down its list of errors.",
+          "es": "Calcula primero el `both` de dentro y apunta su lista de errores."
         }
       ]
     },
@@ -5871,16 +5871,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "A colleague writes `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))` in place of `both`. The type is the same. Compare `pair` and `both` in the four cases: `x` correct or wrong, and `y` correct or wrong. Say in which case the results are different and why.",
-        "es": "Una persona del equipo escribe `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))` en lugar de `both`. El tipo es el mismo. Compara `pair` y `both` en los cuatro casos: `x` correcto o incorrecto, e `y` correcto o incorrecto. Di en qué caso son distintos los resultados y por qué."
+        "en": "Somebody on your team finds `both` superfluous and writes `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))`. The type is the same. Compare the two in all four cases: `x` fine or wrong, and `y` fine or wrong. Where do they part company, and why?",
+        "es": "Alguien de tu equipo cree que `both` sobra y escribe `pair(x, y) = then(x, (a) => then(y, (b) => good([a, b])))`. El tipo es el mismo. Compara las dos en los cuatro casos: `x` bien o mal, e `y` bien o mal. ¿Dónde se separan y por qué?"
       },
       "solution": {
-        "en": "When the two are correct, both functions give the pair. When only one is wrong, both functions give its errors. When the two are wrong, `both` gives the errors of the two, and `pair` gives only the errors of `x`. The chain has no value `a`, so it cannot start the second part.",
-        "es": "Cuando los dos son correctos, las dos funciones dan el par. Cuando solo uno es incorrecto, las dos funciones dan sus errores. Cuando los dos son incorrectos, `both` da los errores de los dos, y `pair` da solo los errores de `x`. La cadena no tiene un valor `a`, así que no puede empezar la segunda parte."
+        "en": "If both are fine, both functions give the pair. If only one is wrong, both functions show its errors. The difference comes when `x` and `y` are both wrong: `both` shows the errors of the two, and `pair` shows only those of `x`. A chain needs the value `a` to go on, and there isn't one. So a test with a single error would never have told you.",
+        "es": "Si los dos están bien, las dos funciones dan la pareja. Si solo uno está mal, las dos muestran sus errores. La diferencia llega cuando `x` e `y` están mal a la vez: `both` muestra los errores de los dos, y `pair`, solo los de `x`. Una cadena necesita el valor `a` para seguir, y no lo hay. Así que una prueba con un solo error no te lo habría dicho nunca."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Compares the case with two correct values. Compares the cases with one wrong value. Finds the different case. Explains that the chain needs a value.",
-        "es": "Una respuesta completa cumple cuatro criterios. Compara el caso con dos valores correctos. Compara los casos con un valor incorrecto. Encuentra el caso distinto. Explica que la cadena necesita un valor."
+        "en": "A complete answer does four things. You compare them when nothing is wrong. You compare them when just a single side is wrong. You find the case in which they part company. You explain what a chain needs before it can go on.",
+        "es": "Una respuesta completa hace cuatro cosas. Las comparas cuando nada está mal. Las comparas cuando falla un solo lado. Encuentras el caso en el que se separan. Explicas qué necesitan las cadenas para poder seguir."
       },
       "fixtures": [
         "M25-PAIR-DIFFERENT-CASES",
@@ -5888,8 +5888,8 @@
       ],
       "hints": [
         {
-          "en": "A test with one error does not find the difference.",
-          "es": "Una prueba con un error no encuentra la diferencia."
+          "en": "Try a form with two mistakes, not just one.",
+          "es": "Prueba con un formulario que tenga dos fallos, no solo uno."
         }
       ]
     },
@@ -6137,16 +6137,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "A fee formula has three kinds of level: `fixed` with `cents`, `double` with one part `of`, and `max` with two parts `left` and `right`. Write the algebra that calculates the fee, with parts of type `number`. Calculate the fee of `max(double(fixed 30), fixed 50)`. Say where the recursion is.",
-        "es": "Una fórmula de comisión tiene tres clases de nivel: `fixed` con `cents`, `double` con una parte `of`, y `max` con dos partes `left` y `right`. Escribe el álgebra que calcula la comisión, con partes de tipo `number`. Calcula la comisión de `max(double(fixed 30), fixed 50)`. Di dónde está la recursión."
+        "en": "A formula for a fee has three kinds of level: `fixed` with `cents`, `double` with one part `of`, and `max` with two parts, `left` and `right`. Write the algebra that works out the fee. In it, the parts already are of type `number`. Then work out the fee for `max(double(fixed 30), fixed 50)`. Where in all this is the recursion?",
+        "es": "La fórmula de una tarifa tiene tres clases de nivel: `fixed` con `cents`, `double` con una parte `of`, y `max` con dos partes, `left` y `right`. Escribe el álgebra que calcula la tarifa. En ella, las partes ya son de tipo `number`. Calcula después la tarifa de `max(double(fixed 30), fixed 50)`. ¿Dónde está la recursión en todo esto?"
       },
       "solution": {
-        "en": "The algebra gives `cents` for `fixed`, `of * 2` for `double` and `Math.max(left, right)` for `max`. The value of `double(fixed 30)` is 60, and the maximum of 60 and 50 is 60. The recursion is only in `cata`. The algebra sees one level, and its parts are already numbers.",
-        "es": "El álgebra da `cents` en `fixed`, `of * 2` en `double` y `Math.max(left, right)` en `max`. El valor de `double(fixed 30)` es 60, y el máximo de 60 y 50 es 60. La recursión está solo en `cata`. El álgebra ve un nivel, y sus partes son ya números."
+        "en": "The algebra answers `cents` for `fixed`, `of * 2` for `double`, and `Math.max(left, right)` for `max`. In the example, `double(fixed 30)` is 60, and the larger of 60 and 50 is 60. The recursion is in `cata`, and only there. Your algebra sees one level at a time, and by then its parts are numbers.",
+        "es": "El álgebra responde `cents` con `fixed`, `of * 2` con `double` y `Math.max(left, right)` con `max`. En el ejemplo, `double(fixed 30)` es 60, y el mayor de 60 y 50 es 60. La recursión está en `cata`, y solo ahí. Tu álgebra ve un nivel cada vez, y para entonces sus partes ya son números."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Handles the level with no parts. Uses the part as a number. Joins two parts. Puts the recursion in `cata`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Trata el nivel sin partes. Usa la parte como un número. Une dos partes. Pone la recursión en `cata`."
+        "en": "A complete answer does four things. You deal with the level that has no parts. You use the part of `double` as a finished number. You put the parts of `max` together. You say who does the walking.",
+        "es": "Una respuesta completa hace cuatro cosas. Resuelves el nivel que no tiene partes. Usas la parte de `double` como un número ya terminado. Juntas las partes de `max`. Dices quién hace el recorrido."
       },
       "fixtures": [
         "M29-FEE-FORMULA-VALUE",
@@ -6154,8 +6154,8 @@
       ],
       "hints": [
         {
-          "en": "Calculate the inner formulas first.",
-          "es": "Calcula primero las fórmulas interiores."
+          "en": "Imagine that somebody hands you the finished numbers for the parts. What do you do with them?",
+          "es": "Imagina que alguien te da ya los números de las partes. ¿Qué haces con ellos?"
         }
       ]
     },
@@ -6181,16 +6181,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "A condition has the levels `test` with a `name`, `and` with `left` and `right`, and `not` with `of`. Write one algebra that gives a text, with parentheses for `and` and the prefix `not ` for `not`. Write a second algebra that counts the tests. Use the two on `not(and(test a, not(test b)))`.",
-        "es": "Una condición tiene los niveles `test` con un `name`, `and` con `left` y `right`, y `not` con `of`. Escribe un álgebra que dé un texto, con paréntesis en `and` y el prefijo `not ` en `not`. Escribe una segunda álgebra que cuente las pruebas. Usa las dos con `not(and(test a, not(test b)))`."
+        "en": "A condition has these levels: `test` with a `name`, `and` with `left` and `right`, and `not` with `of`. Write an algebra that turns a condition into a text, with brackets around an `and` and the prefix `not ` for a `not`. Then write a second one that counts the tests. Try both on `not(and(test a, not(test b)))`.",
+        "es": "Una condición tiene estos niveles: `test` con un `name`, `and` con `left` y `right`, y `not` con `of`. Escribe un álgebra que convierta una condición en un texto, con paréntesis alrededor de un `and` y el prefijo `not ` para un `not`. Escribe después otra que cuente los tests. Prueba las dos con `not(and(test a, not(test b)))`."
       },
       "solution": {
-        "en": "Text: `name`, `(${left} and ${right})` and `not ${of}`. The result is `not (a and not b)`. Count: 1 for `test`, `left + right` for `and`, and `of` for `not`. The result is 2. The two algebras use the same `cata`, so no part of the condition can be in one report only.",
-        "es": "Texto: `name`, `(${left} and ${right})` y `not ${of}`. El resultado es `not (a and not b)`. Cuenta: 1 en `test`, `left + right` en `and`, y `of` en `not`. El resultado es 2. Las dos álgebras usan el mismo `cata`, así que ninguna parte de la condición puede estar en un solo informe."
+        "en": "For the text: `name`, `(${left} and ${right})` and `not ${of}`. That gives `not (a and not b)`. For the count: 1 for a `test`, `left + right` for an `and`, and simply `of` for a `not`. That gives 2. Both use the same `cata`, so it can't happen that one report sees a part that the other has overlooked.",
+        "es": "Para el texto: `name`, `(${left} and ${right})` y `not ${of}`. Sale `not (a and not b)`. Para la cuenta: 1 con un `test`, `left + right` con un `and`, y simplemente `of` con un `not`. Sale 2. Las dos usan la misma `cata`, así que no puede pasar que un informe vea una parte que el otro ha pasado por alto."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Writes the text for the three levels. Gives the complete text. Counts the tests and not the levels. Uses the same `cata`.",
-        "es": "Una respuesta completa cumple cuatro criterios. Escribe el texto de los tres niveles. Da el texto completo. Cuenta las pruebas y no los niveles. Usa el mismo `cata`."
+        "en": "A complete answer does four things. You write a text for each kind of level. You put the whole text together, brackets included. You count the tests, and not everything there is. You leave the walking to `cata`, for either question.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un texto para cada clase de nivel. Montas el texto entero, con sus paréntesis. Cuentas los tests, y no todo lo que hay. Dejas el recorrido a `cata`, en ambas preguntas."
       },
       "fixtures": [
         "M29-CONDITION-TEXT",
@@ -6198,8 +6198,8 @@
       ],
       "hints": [
         {
-          "en": "In each algebra, the parts are already texts or already numbers.",
-          "es": "En cada álgebra, las partes son ya textos o ya números."
+          "en": "In the first algebra the parts are texts, and in the second they're numbers. The levels are the same.",
+          "es": "En la primera álgebra las partes son textos, y en la segunda, números. Los niveles son los mismos."
         }
       ]
     },
@@ -6225,16 +6225,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Fictional rule: \"A notice goes out on the start day and then each 30 days. No notice goes out after the last day.\" The state is the next day. Write the step, which gives the value and the next state or `undefined`. Build the list for the start day 10 and the last day 100. Show that the list ends.",
-        "es": "Regla ficticia: «Un aviso sale el día de inicio y después cada 30 días. Ningún aviso sale después del último día». El estado es el día siguiente. Escribe el paso, que da el valor y el estado siguiente o `undefined`. Construye la lista con el día de inicio 10 y el último día 100. Muestra que la lista termina."
+        "en": "A fictional rule says: \"A notice goes out on the start day and then each 30 days. No notice goes out after the last day.\" The state is the next day. Write the step, which gives a value and the next state, or `undefined`. Which list grows out of it if the start day is 10 and the last day is 100? And how do you know that it comes to an end?",
+        "es": "Una regla ficticia dice: «Un aviso sale el día de inicio y después cada 30 días. Ningún aviso sale después del último día». El estado es el siguiente día. Escribe el paso, que da un valor y el estado siguiente, o `undefined`. ¿Qué lista crece de él si el día de inicio es el 10 y el último es el 100? ¿Y cómo sabes que se acaba?"
       },
       "solution": {
-        "en": "The step is `(day) => (day <= last ? { value: day, next: day + 30 } : undefined)`. The list is `[10, 40, 70, 100]`. The day 130 is after the last day, so the step stops. The distance `last - day` becomes 30 smaller at each step, so it goes under 0 after a finite number of steps.",
-        "es": "El paso es `(day) => (day <= last ? { value: day, next: day + 30 } : undefined)`. La lista es `[10, 40, 70, 100]`. El día 130 es posterior al último día, así que el paso para. La distancia `last - day` disminuye 30 en cada paso, así que baja de 0 después de un número finito de pasos."
+        "en": "`(day) => (day <= last ? { value: day, next: day + 30 } : undefined)`. The list is `[10, 40, 70, 100]`. Next would be day 130, and that's after the last day, so the step says `undefined`. Why does it end? Look at `last - day`, the time that's left. It shrinks by 30 at each step, so sooner or later it's below 0.",
+        "es": "`(day) => (day <= last ? { value: day, next: day + 30 } : undefined)`. La lista es `[10, 40, 70, 100]`. El siguiente sería el día 130, que va después del último, así que el paso dice `undefined`. ¿Por qué se acaba? Mira `last - day`, el tiempo que queda. Encoge 30 en cada paso, así que tarde o temprano está por debajo de 0."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Gives the value and the next state. Includes the last day. Builds the complete list. Finds a number that becomes smaller.",
-        "es": "Una respuesta completa cumple cuatro criterios. Da el valor y el estado siguiente. Incluye el último día. Construye la lista completa. Encuentra un número que disminuye."
+        "en": "A complete answer does four things. You write a step that gives the day and the next state. You decide correctly about the last day itself. You write down the whole list. You find a number that shrinks at each step.",
+        "es": "Una respuesta completa hace cuatro cosas. Escribes un paso que da el día y el estado siguiente. Decides bien qué pasa con el propio último día. Escribes la lista entera. Encuentras un número que encoge en cada paso."
       },
       "fixtures": [
         "M29-DEADLINE-COUNT",
@@ -6242,8 +6242,8 @@
       ],
       "hints": [
         {
-          "en": "Can a notice go out on the last day?",
-          "es": "¿Puede salir un aviso en el último día?"
+          "en": "Is a notice allowed on the last day itself? Read the rule closely.",
+          "es": "¿Se permite un aviso el propio último día? Lee bien la regla."
         }
       ]
     },
@@ -6271,16 +6271,16 @@
       ],
       "difficulty": 4,
       "prompt": {
-        "en": "Fictional rule: \"A bonus starts at 80 cents. Each year it is half of the bonus of the year before, and a part of a cent is removed. The bonuses end when the value is 0.\" Write the step for `unfold`. Then write the fold that gives the total. Calculate the list and the total.",
-        "es": "Regla ficticia: «Una prima empieza en 80 céntimos. Cada año es la mitad de la prima del año anterior, y se elimina la parte de un céntimo. Las primas terminan cuando el valor es 0». Escribe el paso para `unfold`. Después escribe el plegado que da el total. Calcula la lista y el total."
+        "en": "A fictional rule says: \"A bonus starts at 80 cents. Each year it is half of the bonus of the year before, and a part of a cent is removed. The bonuses end when the value is 0.\" Write the step for `unfold`. Then write the fold that adds everything up. What's the list, and what's the total?",
+        "es": "Una regla ficticia dice: «Una bonificación empieza en 80 céntimos. Cada año es la mitad de la del año anterior, y se quita la parte de céntimo que sobre. Las bonificaciones acaban cuando el valor es 0». Escribe el paso para `unfold`. Escribe después el pliegue que lo suma todo. ¿Cuál es la lista y cuál es el total?"
       },
       "solution": {
-        "en": "The step is `(cents) => (cents > 0 ? { value: cents, next: Math.floor(cents / 2) } : undefined)`. The list is `[80, 40, 20, 10, 5, 2, 1]`. The fold is `reduce((sum, cents) => sum + cents, 0)`, and the total is 158. The state is a whole number that becomes smaller at each step, so the list ends.",
-        "es": "El paso es `(cents) => (cents > 0 ? { value: cents, next: Math.floor(cents / 2) } : undefined)`. La lista es `[80, 40, 20, 10, 5, 2, 1]`. El plegado es `reduce((sum, cents) => sum + cents, 0)`, y el total es 158. El estado es un número entero que disminuye en cada paso, así que la lista termina."
+        "en": "The step is `(cents) => (cents > 0 ? { value: cents, next: Math.floor(cents / 2) } : undefined)`, and out of 80 grows `[80, 40, 20, 10, 5, 2, 1]`. The fold `reduce((sum, cents) => sum + cents, 0)` makes 158 of it. It has to end, because the state is a whole number that gets smaller every time and never goes below 0.",
+        "es": "El paso es `(cents) => (cents > 0 ? { value: cents, next: Math.floor(cents / 2) } : undefined)`, y de 80 crece `[80, 40, 20, 10, 5, 2, 1]`. El pliegue `reduce((sum, cents) => sum + cents, 0)` lo convierte en 158. Tiene que acabar, porque el estado es un número entero que cada vez es más pequeño y nunca baja de 0."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Halves the state and removes the part of a cent. Stops at 0. Gives the seven values. Adds the values with a fold.",
-        "es": "Una respuesta completa cumple cuatro criterios. Divide el estado y elimina la parte de un céntimo. Para en 0. Da los siete valores. Suma los valores con un plegado."
+        "en": "A complete answer does four things. You halve the state and drop any part of a cent. You stop at the right moment. You write down all the bonuses. You add them up with a fold.",
+        "es": "Una respuesta completa hace cuatro cosas. Divides el estado entre dos y quitas la parte de céntimo que sobre. Paras en el momento justo. Escribes todas las bonificaciones. Las sumas con un pliegue."
       },
       "fixtures": [
         "M29-BONUS-YEAR-COUNT",
@@ -6288,8 +6288,8 @@
       ],
       "hints": [
         {
-          "en": "Half of 5 is 2 after you remove the part of a cent.",
-          "es": "La mitad de 5 es 2 después de eliminar la parte de un céntimo."
+          "en": "What's half of 5 if nobody pays half cents?",
+          "es": "¿Cuánto es la mitad de 5 si nadie paga medios céntimos?"
         }
       ]
     },
@@ -6315,16 +6315,16 @@
       ],
       "difficulty": 3,
       "prompt": {
-        "en": "Three steps for a state `n` give `{ value: n, next: … }` while a condition is true, and then `undefined`. (1) While `n > 0`, `next` is `n - 2`. (2) While `n !== 0`, `next` is `n - 2`. (3) While `n < 50`, `next` is `n * 2`. Say for which start values each step ends. Use the start values 0, 5 and 6.",
-        "es": "Tres pasos para un estado `n` dan `{ value: n, next: … }` mientras una condición es verdad, y después `undefined`. (1) Mientras `n > 0`, `next` es `n - 2`. (2) Mientras `n !== 0`, `next` es `n - 2`. (3) Mientras `n < 50`, `next` es `n * 2`. Di con qué valores de inicio termina cada paso. Usa los valores de inicio 0, 5 y 6."
+        "en": "Three steps for a state `n` give `{ value: n, next: … }` as long as a condition holds, and `undefined` after that. (1) While `n > 0`, `next` is `n - 2`. (2) While `n !== 0`, `next` is `n - 2`. (3) While `n < 50`, `next` is `n * 2`. Try them with 0, 5 and 6 at the start. When does each of them stop, and why?",
+        "es": "Tres pasos para un estado `n` dan `{ value: n, next: … }` mientras se cumple una condición, y después `undefined`. (1) Mientras `n > 0`, `next` es `n - 2`. (2) Mientras `n !== 0`, `next` es `n - 2`. (3) Mientras `n < 50`, `next` es `n * 2`. Pruébalos con 0, 5 y 6 al principio. ¿Cuándo para cada uno y por qué?"
       },
       "solution": {
-        "en": "Step (1) ends for 0, 5 and 6: the state becomes smaller, and the condition stops under 1. Step (2) ends for 0 and 6. For 5 the states are 5, 3, 1, −1, −3, and they never are 0. Step (3) ends for 5 and 6, because the state doubles. For 0 the state stays 0, so it never ends.",
-        "es": "El paso (1) termina con 0, 5 y 6: el estado disminuye, y la condición para por debajo de 1. El paso (2) termina con 0 y 6. Con 5 los estados son 5, 3, 1, −1, −3, y nunca son 0. El paso (3) termina con 5 y 6, porque el estado se duplica. Con 0 el estado sigue siendo 0, así que no termina nunca."
+        "en": "Step (1) stops for every start: the state keeps getting smaller, and everything up to 0 means stop. Step (2) stops for 0 and for 6, but from 5 it goes 5, 3, 1, −1, −3 and never meets 0. Step (3) stops for 5 and for 6, because doubling takes them past 50. But 0 stays 0 for ever. One wrong sign, `!==` where there should be `>`, and the program hangs, though not with every number.",
+        "es": "El paso (1) para con cualquier comienzo: el estado es cada vez más pequeño, y todo lo que llega a 0 o baja de ahí significa parar. El paso (2) para con 0 y con 6, pero desde 5 va 5, 3, 1, −1, −3 y nunca se encuentra con el 0. El paso (3) para con 5 y con 6, porque al duplicarlos pasan de 50. Pero el 0 se queda en 0 para siempre. Un pequeño signo, `!==` donde debería ir `>`, y el programa se cuelga, aunque no con todos los números."
       },
       "rubric": {
-        "en": "A complete answer meets four criteria. Shows that step (1) always ends. Finds the start value 5 for step (2). Finds the start value 0 for step (3). Gives a reason and not only examples.",
-        "es": "Una respuesta completa cumple cuatro criterios. Muestra que el paso (1) termina siempre. Encuentra el valor de inicio 5 en el paso (2). Encuentra el valor de inicio 0 en el paso (3). Da una razón y no solo ejemplos."
+        "en": "A complete answer does four things. You explain why step (1) always stops. You find the start from which step (2) goes on for ever. You find the start from which step (3) goes on for ever. You give reasons, and not just examples.",
+        "es": "Una respuesta completa hace cuatro cosas. Explicas por qué el paso (1) siempre para. Encuentras el comienzo con el que el paso (2) sigue para siempre. Encuentras el comienzo con el que el paso (3) sigue para siempre. Das razones, y no solo ejemplos."
       },
       "fixtures": [
         "M29-ENDLESS-START-STEP-TWO",
@@ -6332,8 +6332,8 @@
       ],
       "hints": [
         {
-          "en": "Write the first five states.",
-          "es": "Escribe los cinco primeros estados."
+          "en": "Write down the first few states for each start. Do you see a pattern?",
+          "es": "Escribe los primeros estados de cada comienzo. ¿Ves un patrón?"
         }
       ]
     },
