@@ -28,7 +28,7 @@ names a count only when the number is part of the criterion, such as the 1,025 e
 
 | ID | Requirement | Spec | Status |
 |---|---|---|---|
-| R-A01 | Bilingual EN/ES single-page application, parity in content, navigation and settings | §1 | PARTIAL: shell parity only, content parity pending |
+| R-A01 | Bilingual EN/ES single-page application, parity in content, navigation and settings | §1 | PARTIAL: shell parity only. Spanish lesson parity deferred by ADR 0032 |
 | R-A02 | Category theory used as a modelling instrument, not as an isolated academic topic | §0, §2 | PARTIAL: curriculum order encodes this |
 | R-A03 | Synthetic data only; fictional actuarial rules, labelled | §0 | MET: fixtures are fictional and labelled |
 | R-A04 | No embedded LLM, no API key, no provider SDK, no automatic external transmission | §1, §6 | MET: no network client exists |
