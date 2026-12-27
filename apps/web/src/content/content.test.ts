@@ -4,7 +4,6 @@ import {
   COURSE_MODULES,
   authoredLessons,
   COURSE_REVISION,
-  INSTRUCTIONAL_ELEMENTS,
   createEmptyRecord,
   evaluateExerciseBank,
   gradeAttempt,
@@ -48,13 +47,9 @@ const authoredLessonIds = (): string[] =>
     module.lessons.filter((lesson) => lesson.authored).map((lesson) => lesson.id),
   );
 
-const plannedContract = (): Record<string, unknown> =>
-  Object.fromEntries(INSTRUCTIONAL_ELEMENTS.map((key) => [key, { status: 'planned' }]));
-
 const validLesson = (): Record<string, unknown> => ({
-  schemaVersion: 5,
+  schemaVersion: 6,
   concepts: ['C-SHELL-PATHS'],
-  instructionalContract: plannedContract(),
   id: 'M01.L1',
   moduleId: 'M01',
   title: { en: 'Title', es: 'Título' },

@@ -109,6 +109,8 @@ export const en = {
   'dash.archiveEvidence': 'Evidence: {evidence}',
 
   'curriculum.title': 'Curriculum',
+  'spine.title': 'Model with functions: 12 questions',
+  'spine.lead': 'A shorter path through the course, in its own order. It assumes the setup modules {modules}.',
   'curriculum.lead':
     "There are 43 modules in eight phases, and then twelve projects. You can read every lesson now, in any order. Only the assessments wait: each one opens when you've passed the modules that it needs.",
   'curriculum.phases': 'Go to a phase',

@@ -18,6 +18,7 @@ import { useProgress } from '../state/ProgressContext.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { CourseSearch } from '../components/CourseSearch.tsx';
 import { CapstoneList } from '../components/CapstoneList.tsx';
+import { SpinePath } from '../components/SpinePath.tsx';
 
 const PHASES: readonly PhaseId[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
@@ -44,6 +45,8 @@ export function CurriculumPage() {
       </header>
 
       <CourseSearch />
+
+      <SpinePath />
 
       <nav className="phase-nav" aria-label={t('curriculum.phases')}>
         <ul>

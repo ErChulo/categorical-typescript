@@ -26,3 +26,4 @@ export * from './validation.ts';
 export * from './version.ts';
 export * from './workbench.ts';
 export * from './workbenchModel.ts';
+export * from './spine.ts';

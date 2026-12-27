@@ -24,15 +24,15 @@
  * the text cannot disagree. A lesson without a visual is unchanged.
  *
  * Version 5 adds AMD-007 §7 and §8: `concepts` names the concept registry ids the
- * lesson teaches or uses, and `instructionalContract` records IC01–IC16. Every
- * element says `present` with evidence or `planned`. A verified lesson must present
- * all sixteen elements.
+ * lesson teaches or uses, and `instructionalContract` records IC01–IC16.
+ *
+ * Version 6 removes `instructionalContract` (ADR 0032): its entries were self-attested.
  *
  * A section can also have a `figure`: a diagram document (ADR 0008) with a caption and one
  * question, `statements` (definitions and laws, each with its formula on its own line) and a
  * `table`. In place of a figure it can have a `chart` of one pension idea, or
  * only a `predict` question. A section about evidence says the `evidence` kind of each paragraph. These fields are
- * optional, so version 5 files without them stay valid.
+ * optional, so files without them stay valid.
  *
  * Pure: no browser, no React, no file system, no clock.
  */
@@ -44,29 +44,7 @@ import type { CourseModule } from './curriculum.ts';
 import { diagramDocumentSchema, validateDiagram } from './diagram.ts';
 import { compareVersions } from './version.ts';
 
-export const LESSON_SCHEMA_VERSION = 5;
-
-/** The AMD-007 §7 instructional contract, in order. */
-export const INSTRUCTIONAL_ELEMENTS = [
-  'IC01',
-  'IC02',
-  'IC03',
-  'IC04',
-  'IC05',
-  'IC06',
-  'IC07',
-  'IC08',
-  'IC09',
-  'IC10',
-  'IC11',
-  'IC12',
-  'IC13',
-  'IC14',
-  'IC15',
-  'IC16',
-] as const;
-
-export type InstructionalElementId = (typeof INSTRUCTIONAL_ELEMENTS)[number];
+export const LESSON_SCHEMA_VERSION = 6;
 
 /** Block languages the course teaches. `text` means no grammar (AMD-005 §2.1). */
 export const BLOCK_LANGUAGES = [
@@ -642,43 +620,6 @@ const provenanceSchema = z
     });
   });
 
-const instructionalElementSchema = z
-  .object({
-    status: z.enum(['present', 'planned']),
-    /** Where the element is, for example `sections.0`. Required when present. */
-    evidence: nonBlank.max(300).optional(),
-  })
-  .strict()
-  .superRefine((value, ctx) => {
-    if (value.status === 'present' && value.evidence === undefined) {
-      ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'A present element names its evidence.' });
-    }
-    if (value.status === 'planned' && value.evidence !== undefined) {
-      ctx.addIssue({ code: 'custom', path: ['evidence'], message: 'A planned element has no evidence yet.' });
-    }
-  });
-
-const instructionalContractSchema = z
-  .object({
-    IC01: instructionalElementSchema,
-    IC02: instructionalElementSchema,
-    IC03: instructionalElementSchema,
-    IC04: instructionalElementSchema,
-    IC05: instructionalElementSchema,
-    IC06: instructionalElementSchema,
-    IC07: instructionalElementSchema,
-    IC08: instructionalElementSchema,
-    IC09: instructionalElementSchema,
-    IC10: instructionalElementSchema,
-    IC11: instructionalElementSchema,
-    IC12: instructionalElementSchema,
-    IC13: instructionalElementSchema,
-    IC14: instructionalElementSchema,
-    IC15: instructionalElementSchema,
-    IC16: instructionalElementSchema,
-  })
-  .strict();
-
 const conceptIdListSchema = z
   .array(z.string().regex(CONCEPT_ID_PATTERN, 'Concept id must look like C-SHELL-PATHS.'))
   .superRefine((value, ctx) => {
@@ -862,8 +803,6 @@ export const lessonContentSchema = z
     title: localizedTextSchema,
     /** Concept registry ids that this lesson teaches or uses. */
     concepts: conceptIdListSchema,
-    /** The AMD-007 §7 checklist. Every key is required; an absent element is `planned`. */
-    instructionalContract: instructionalContractSchema,
     prerequisites: prerequisitesSchema,
     version: versionSchema,
     provenance: provenanceSchema,
@@ -894,17 +833,6 @@ export const lessonContentSchema = z
     if (value.prerequisites.lessons.includes(value.id)) {
       ctx.addIssue({ code: 'custom', path: ['prerequisites', 'lessons'], message: 'A lesson cannot require itself.' });
     }
-    if (value.provenance.status === 'verified') {
-      for (const element of INSTRUCTIONAL_ELEMENTS) {
-        if (value.instructionalContract[element].status !== 'present') {
-          ctx.addIssue({
-            code: 'custom',
-            path: ['instructionalContract', element],
-            message: 'A verified lesson presents every IC01–IC16 element.',
-          });
-        }
-      }
-    }
     const ids = value.practice.map((item) => item.id);
     if (!uniqueList(ids)) {
       ctx.addIssue({ code: 'custom', path: ['practice'], message: 'Two questions use the same id.' });
@@ -929,15 +857,19 @@ export function migrateLessonV4ToV5(raw: unknown): unknown {
   if (typeof raw !== 'object' || raw === null) return raw;
   const document = raw as Record<string, unknown>;
   if (document.schemaVersion !== 4) return raw;
-  const planned = { status: 'planned' };
   return {
     ...document,
     schemaVersion: 5,
     concepts: Array.isArray(document.concepts) ? document.concepts : [],
-    instructionalContract: Object.fromEntries(
-      INSTRUCTIONAL_ELEMENTS.map((element) => [element, planned]),
-    ),
   };
+}
+
+/** Version 6 has no `instructionalContract` (ADR 0032). Every other field is unchanged. */
+export function migrateLessonV5ToV6(raw: unknown): unknown {
+  if (typeof raw !== 'object' || raw === null) return raw;
+  const { instructionalContract: _removed, ...document } = raw as Record<string, unknown>;
+  if (document.schemaVersion !== 5) return raw;
+  return { ...document, schemaVersion: 6 };
 }
 
 export function migrateLessonV2ToV3(raw: unknown): unknown {
@@ -964,8 +896,6 @@ export function migrateLessonV2ToV3(raw: unknown): unknown {
 }
 
 export type LocalizedContent = z.infer<typeof localizedTextSchema>;
-export type InstructionalElement = z.infer<typeof instructionalElementSchema>;
-export type InstructionalContract = z.infer<typeof instructionalContractSchema>;
 export type LessonSection = z.infer<typeof sectionSchema>;
 export type LessonFigure = z.infer<typeof figureSchema>;
 export type LessonChart = z.infer<typeof chartSchema>;

@@ -77,14 +77,18 @@ Nothing is pushed, merged or deployed without owner authorization.
 - Agent-written examples converge on one style. Vary them on purpose.
 - The pension domain can hide the category theory behind actuarial detail. Keep each formula short.
 
-## Open points, found after acceptance
+## Closed points, 2026-12-27
 
-The accepted table above does not decide these points. Each one stays as before until the owner
-decides it. The draft also said "four gap registers"; the correct count is 11.
+The owner accepted each recommendation and asked for no more questions. These replace the rows
+above where they differ.
 
-| Item | Conflict | Latest phase to decide |
-|---|---|---|
-| R-B01: 85 baseline modules covered, with a crosswalk | A short spine does not cover 85 modules | Phase 3, before a lesson moves to the archive |
-| Completion rule of ADR 0027: all written modules and C01 to C06 | C01 to C06 are deferred | Phase 4 |
-| R-B06: seven applied domains | The spine uses the pension domain | Phase 3 |
-| Run history and archived progress | The plan defers them; the table above does not list them | Phase 4 |
+| Point | Decision |
+|---|---|
+| Lessons off the spine | Nothing moves to `docs/archive/` and nothing is deleted |
+| Spine size | Whole modules (26 modules, 52 lessons), not one new lesson pair per question. Lessons are not rewritten |
+| R-B01, 85 baseline modules | Unchanged |
+| Completion rule of ADR 0027 | Unchanged, capstones included |
+| Capstones, Excel, run history, R-B06 | Unchanged in the app |
+| Instructional contract | Removed in lesson schema 6 |
+
+The draft also said "four gap registers"; the correct count is 11.

@@ -1,6 +1,6 @@
 # Lesson content schema
 
-Status: version 5, P2.
+Status: version 6, P2.
 
 A lesson body is data. It is a JSON file in `apps/web/src/content/lessons/`. The schema lives in
 `packages/course-core/src/content.ts` and uses Zod with `.strict()`, so an unknown key fails.
@@ -14,9 +14,9 @@ grammar from the data and a test can prove which grammar a lesson asks for.
 Version 4 adds the optional `visual` block (AMD-010). It names one typed model, with its bounds and
 constants.
 
-Version 5 adds `concepts` and `instructionalContract` (AMD-007 §7 and §8). `concepts` names the
-registry ids that the lesson teaches or uses. `instructionalContract` records IC01–IC16: every
-element is `present` with evidence or `planned`. A verified lesson must present all sixteen.
+Version 5 adds `concepts` (AMD-007 §8). It names the registry ids that the lesson teaches or uses.
+Version 6 removes `instructionalContract` (ADR 0032), because its entries were self-attested.
+`migrateLessonV5ToV6` drops the field.
 
 A section can have an optional `figure`. It came after version 5 and is not required, so the version
 did not change.
@@ -26,16 +26,15 @@ did not change.
 Use the lesson id in lower case: `m01.l1.json` for `M01.L1`. The loader reads every `*.json` file
 in the folder, so a new file is picked up without a code change.
 
-## Document, version 5
+## Document, version 6
 
 | Field | Type | Rule |
 |---|---|---|
-| `schemaVersion` | number | Must be `5`. |
+| `schemaVersion` | number | Must be `6`. |
 | `id` | string | `M01.L1` shape, no leading zero in the lesson number; must start with `moduleId.`. |
 | `moduleId` | string | `M01` shape; must exist in the curriculum. |
 | `title` | text | Must equal the lesson title in the curriculum. |
 | `concepts` | string[] | Concept registry ids. Each id must exist and be introduced in this lesson or earlier. No repeats. |
-| `instructionalContract` | object | All sixteen keys IC01–IC16. Each is `{ status, evidence? }`. |
 | `prerequisites.modules` | string[] | Module ids. Each must exist in the curriculum. |
 | `prerequisites.lessons` | string[] | Lesson ids. Each must exist and come earlier in teaching order; no self-reference. |
 | `version.minimum` | string | Exact compiler version, for example `7.0.2`. Must not be newer than the release target. |
@@ -126,38 +125,6 @@ elements `planned`; the lesson then fails the set check until its concepts and e
 `text` is an object with both languages: `{ "en": "...", "es": "..." }`. Each string holds at most
 4000 characters. The schema rejects an empty string, a string of spaces only, and a missing Spanish
 string. There are no fixed limits on the number of items, so a long lesson does not fail.
-
-## Instructional contract (version 5)
-
-The contract is the AMD-007 §7 checklist. Every element is one of two states:
-
-| State | Rule |
-|---|---|
-| `present` | Names its `evidence`, for example `sections.0` or `exercise M01.L2.E1`. |
-| `planned` | Has no `evidence` yet. The element is missing on purpose. |
-
-| ID | Element |
-|---|---|
-| IC01 | Engineering motivation |
-| IC02 | Explicit prerequisite list |
-| IC03 | Informal explanation |
-| IC04 | Mathematical definition |
-| IC05 | Explanation of every new symbol |
-| IC06 | Visual representation |
-| IC07 | TypeScript representation |
-| IC08 | Explanation of the relevant syntax |
-| IC09 | Valid examples |
-| IC10 | Invalid examples and counterexamples |
-| IC11 | Mathematical and engineering limitations |
-| IC12 | Guided executable exercise |
-| IC13 | Independent graded exercise |
-| IC14 | Verification evidence |
-| IC15 | Connection to previous and subsequent concepts |
-| IC16 | Authoritative source references |
-
-A `pending` or `blocked` lesson may plan an element. A `verified` lesson may not: the schema rejects
-a planned element at `instructionalContract.ICxx`. The draft lessons mark most elements
-`planned`; lessons 8.1, 9.1, 9.2, 10.1, 10.2, 11.1, 11.2, 12.1, 12.2, 13.1 and 13.2 present all but one.
 
 ## Concepts (version 5)
 
@@ -261,7 +228,7 @@ production build too, so a broken course never shows a blank page.
 ## How to add a lesson
 
 1. Mark the lesson `authored: true` in `packages/course-core/src/curriculum.ts`.
-2. Add `apps/web/src/content/lessons/mNN.lM.json` with `schemaVersion: 5`, and give every step a
+2. Add `apps/web/src/content/lessons/mNN.lM.json` with `schemaVersion: 6`, and give every step a
    `language` and a `kind` from the table above.
 3. Fill `prerequisites`, `version` and `provenance`. Use `status: "pending"` and
    `reviewStatus: "draft"` until a source record exists.

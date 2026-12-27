@@ -10,7 +10,7 @@ Local-first static single-page application. Functional core, imperative shell.
 sources/                   source manifest and retrieved snapshots (development data)
 scripts/                   version, upgrade and provenance checks
 apps/web/                  shell: routes, React components, browser adapters
-  src/content/             lesson JSON (schema 5), loaders and validation
+  src/content/             lesson JSON (schema 6), loaders and validation
   src/i18n/                UI strings, English and Spanish
   src/storage/             IndexedDB wrapper, progress and workbench stores, export/import
 packages/course-core/      pure: curriculum graph, progress rules, validation
@@ -45,8 +45,8 @@ passed in as an argument. This keeps the rules testable in Node and reusable by 
 ## Lesson content
 
 Lesson bodies are JSON files in `apps/web/src/content/lessons/`, one per lesson. The schema lives in
-`packages/course-core/src/content.ts` (version 5) and is strict. Version 5 adds `concepts` and the
-IC01–IC16 `instructionalContract`. `content/index.ts` reads every file with
+`packages/course-core/src/content.ts` (version 6) and is strict. Version 5 added `concepts`. Version 6
+removed the self-attested `instructionalContract` (ADR 0032). `content/index.ts` reads every file with
 `import.meta.glob`, parses it, and cross-checks the set against the curriculum. It is for the tests
 and for `npm run validate:content`, which fails the build. The application loads the lessons of one
 module with `content/lessons.ts`, and the graded files with `content/graded.ts` at startup. A bad

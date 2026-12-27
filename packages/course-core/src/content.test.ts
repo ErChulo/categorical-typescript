@@ -1,25 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { CourseModule } from './curriculum.ts';
 import {
-  INSTRUCTIONAL_ELEMENTS,
   LESSON_SCHEMA_VERSION,
   migrateLessonV2ToV3,
   migrateLessonV4ToV5,
+  migrateLessonV5ToV6,
   parseLessonContent,
   validateLessonSet,
   type LessonContent,
 } from './content.ts';
-
-const plannedContract = (): Record<string, { status: 'planned' }> =>
-  Object.fromEntries(INSTRUCTIONAL_ELEMENTS.map((element) => [element, { status: 'planned' }])) as Record<
-    string,
-    { status: 'planned' }
-  >;
-
-const presentContract = (): Record<string, { status: 'present'; evidence: string }> =>
-  Object.fromEntries(
-    INSTRUCTIONAL_ELEMENTS.map((element) => [element, { status: 'present', evidence: 'The lesson has this element.' }]),
-  ) as Record<string, { status: 'present'; evidence: string }>;
 
 const base = (): Record<string, unknown> => ({
   schemaVersion: LESSON_SCHEMA_VERSION,
@@ -27,7 +16,6 @@ const base = (): Record<string, unknown> => ({
   moduleId: 'M01',
   title: { en: 'Title', es: 'Título' },
   concepts: ['C-SHELL-PATHS'],
-  instructionalContract: plannedContract(),
   prerequisites: { modules: [], lessons: [] },
   version: {
     minimum: '7.0.2',
@@ -115,46 +103,26 @@ const withStep = (patch: Record<string, unknown>): Record<string, unknown> => {
 const pairAccepted = (language: string, kind: string): boolean =>
   parseLessonContent(withStep({ language, kind })).ok;
 
-describe('instructional contract and concepts', () => {
-  it('requires every IC01–IC16 key', () => {
-    const raw = base();
-    const contract = raw.instructionalContract as Record<string, unknown>;
-    delete contract.IC16;
-    expect(fields(raw)).toContain('instructionalContract.IC16');
-  });
-
-  it('requires evidence on a present element', () => {
-    const raw = base();
-    (raw.instructionalContract as Record<string, unknown>).IC03 = { status: 'present' };
-    expect(fields(raw)).toContain('instructionalContract.IC03.evidence');
-  });
-
-  it('rejects evidence on a planned element', () => {
-    const raw = base();
-    (raw.instructionalContract as Record<string, unknown>).IC03 = {
-      status: 'planned',
-      evidence: 'not yet',
-    };
-    expect(fields(raw)).toContain('instructionalContract.IC03.evidence');
-  });
-
+describe('concepts and migrations', () => {
   it('rejects a repeated concept id', () => {
     const raw = base();
     raw.concepts = ['C-SHELL-PATHS', 'C-SHELL-PATHS'];
     expect(fields(raw)).toContain('concepts');
   });
 
-  it('migrates version 4 to version 5 with an empty concept list and planned elements', () => {
+  it('migrates version 4 to version 5 with an empty concept list', () => {
     const raw = base();
     delete raw.concepts;
-    delete raw.instructionalContract;
     raw.schemaVersion = 4;
     const migrated = migrateLessonV4ToV5(raw) as Record<string, unknown>;
     expect(migrated.schemaVersion).toBe(5);
     expect(migrated.concepts).toEqual([]);
-    const contract = migrated.instructionalContract as Record<string, { status: string }>;
-    expect(Object.keys(contract)).toHaveLength(16);
-    expect(contract.IC01?.status).toBe('planned');
+  });
+
+  it('migrates version 5 to version 6 without the instructional contract', () => {
+    const old = { ...base(), schemaVersion: 5, instructionalContract: {} };
+    expect(migrateLessonV5ToV6(old)).toEqual({ ...base(), schemaVersion: 6 });
+    expect(migrateLessonV5ToV6(base())).toEqual(base());
   });
 });
 
@@ -470,7 +438,7 @@ describe('provenance rules', () => {
     expect(fields(withProvenance({ status: 'verified', reviewStatus: 'verified' }))).toContain('provenance.sourceRefs');
   });
 
-  it('accepts a verified item with a source reference and every IC element', () => {
+  it('accepts a verified item with a source reference', () => {
     const raw = withProvenance({
       status: 'verified',
       reviewStatus: 'verified',
@@ -478,21 +446,7 @@ describe('provenance rules', () => {
         { sourceId: 'SRC-BASH-MANUAL', locator: 'Shell Grammar, Simple Commands', supportedClaim: 'A command is a word and its arguments.' },
       ],
     });
-    raw.instructionalContract = presentContract();
     expect(parseLessonContent(raw).ok).toBe(true);
-  });
-
-  it('rejects a verified item with a planned IC element', () => {
-    const raw = withProvenance({
-      status: 'verified',
-      reviewStatus: 'verified',
-      sourceRefs: [
-        { sourceId: 'SRC-BASH-MANUAL', locator: 'Shell Grammar, Simple Commands', supportedClaim: 'A command is a word and its arguments.' },
-      ],
-    });
-    const contract = raw.instructionalContract as Record<string, unknown>;
-    contract.IC06 = { status: 'planned' };
-    expect(fields(raw)).toContain('instructionalContract.IC06');
   });
 
   it('rejects a pending item that is marked verified', () => {

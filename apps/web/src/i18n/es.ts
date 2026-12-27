@@ -111,6 +111,8 @@ export const es: Dictionary = {
     'Puedes leer todas las guías ahora mismo. Las preguntas de un proyecto se abren cuando has aprobado los módulos que necesita. El curso comprueba tus respuestas, pero no puede comprobar el código de tu proyecto.',
 
   'curriculum.title': 'Plan de estudios',
+  'spine.title': 'Modelar con funciones: 12 preguntas',
+  'spine.lead': 'Un camino más corto por el curso, con su propio orden. Da por hechos los módulos de preparación {modules}.',
   'curriculum.lead':
     'Hay 43 módulos en ocho fases, y después doce proyectos finales. Puedes leer todas las lecciones ahora, en cualquier orden. Solo esperan las evaluaciones: cada una se abre cuando has aprobado los módulos que necesita.',
   'curriculum.phases': 'Ir a una fase',

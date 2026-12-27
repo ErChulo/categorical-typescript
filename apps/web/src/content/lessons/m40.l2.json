@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "id": "M40.L2",
   "moduleId": "M40",
   "title": {
@@ -9,71 +9,6 @@
   "concepts": [
     "C-BOUNDARY-VALIDATION"
   ],
-  "instructionalContract": {
-    "IC01": {
-      "status": "present",
-      "evidence": "sections.0 states a fictional pension rule in prose"
-    },
-    "IC02": {
-      "status": "present",
-      "evidence": "prerequisites"
-    },
-    "IC03": {
-      "status": "present",
-      "evidence": "sections.1 shows the simple solution before the abstraction in sections.2"
-    },
-    "IC04": {
-      "status": "present",
-      "evidence": "sections.2 gives the definition"
-    },
-    "IC05": {
-      "status": "present",
-      "evidence": "sections.2 explains each symbol and new term"
-    },
-    "IC06": {
-      "status": "planned"
-    },
-    "IC07": {
-      "status": "present",
-      "evidence": "example.steps TypeScript"
-    },
-    "IC08": {
-      "status": "present",
-      "evidence": "sections and example.steps explain the syntax"
-    },
-    "IC09": {
-      "status": "present",
-      "evidence": "example.steps"
-    },
-    "IC10": {
-      "status": "present",
-      "evidence": "the files show an expected compiler error or a failing counterexample"
-    },
-    "IC11": {
-      "status": "present",
-      "evidence": "sections.3 separates what the compiler checks, what tests sample and what a proof shows"
-    },
-    "IC12": {
-      "status": "present",
-      "evidence": "example.steps"
-    },
-    "IC13": {
-      "status": "present",
-      "evidence": "practice"
-    },
-    "IC14": {
-      "status": "present",
-      "evidence": "example.steps gives the compile and test commands and the number of tests"
-    },
-    "IC15": {
-      "status": "present",
-      "evidence": "sections.0 or sections.3 connects the other lessons"
-    },
-    "IC16": {
-      "status": "present",
-      "evidence": "provenance.sourceRefs"
-    }
-  },
   "prerequisites": {
     "modules": [
       "M39"
@@ -223,8 +158,8 @@
           "es": "Construyamos un portero con porteros pequeños. Un `Reader<A>` recibe unos datos de los que nadie sabe nada, y además el sitio donde estaban. Te da un valor de tipo `A` o una lista de errores. `text` sabe de textos, `cents` de números enteros. No saben hacer nada más. Pero `list(reader)` hace un lector de listas enteras a partir de un lector de un elemento, y `record({ … })` hace lo mismo con registros. Así puedes montar un lector para un archivo tan grande como quieras."
         },
         {
-          "en": "And the type? You don't write it down, you ask for it: `type Delivery = Read<typeof delivery>`. `Read` looks inside with `infer`, as in lesson 20.1. If you add a field to the reader, it's in the type at once. You can't forget it any more, because it's only written in one place.",
-          "es": "¿Y el tipo? No lo escribes, lo pides: `type Delivery = Read<typeof delivery>`. `Read` mira dentro con `infer`, como en la lección 20.1. Si añades un campo al lector, está enseguida en el tipo. Ya no se te puede olvidar, porque solo está escrito en un sitio."
+          "en": "And the type? You don't write it down, you ask for it: `type Delivery = Read<typeof delivery>`. `Read` looks inside with `infer`, which names a part of a type so that you can use it. If you add a field to the reader, it's in the type at once. You can't forget it any more, because it's only written in one place.",
+          "es": "¿Y el tipo? No lo escribes, lo pides: `type Delivery = Read<typeof delivery>`. `Read` mira dentro con `infer`, que da nombre a una parte de un tipo para que puedas usarla. Si añades un campo al lector, está enseguida en el tipo. Ya no se te puede olvidar, porque solo está escrito en un sitio."
         },
         {
           "en": "One more thing, and people often overlook it. The reader doesn't hand on the original, it builds a new value with just the fields that it knows. So if the sender changes something in the file afterwards, we don't notice, and unknown fields stay outside. (There's also `structuredClone(value)` for copying things thoroughly. But that copies nonsense just as thoroughly. It isn't a check.)",
